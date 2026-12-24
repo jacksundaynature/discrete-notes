@@ -1,0 +1,4 @@
+trees in the support [1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 5, 6, 7, 6, 11, 12]
+largest (moment norm)/(bound), n=2..12: 0.992 0.977 0.602 0.709 0.379 0.286 0.089 0.100 0.077 0.023 0.012
+control without factor 2:               1.984 3.907 4.819 13.498 17.134 34.705 32.072 81.290 187.594 178.561 298.765
+bound holds: True  control exceeded: True
