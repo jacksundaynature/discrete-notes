@@ -1,0 +1,30 @@
+Direct DP / direct transfer / shifted endpoints: 4410 cases PASS
+Positive monomial conjugacy at t=1/7: all entries and rotations PASS
+Root bracket width < 2^-300; positive polynomial eigenvectors: PASS
+Root display: 0.002421918842953655
+Certificate 0 L vertices 31 contracting edges 50 theta 562947148785823/562949953421312
+Certificate 1 L vertices 31 contracting edges 50 theta 1125894291890653/1125899906842624
+Certificate 2 R vertices 44 contracting edges 76 theta 562947152444893/562949953421312
+Certificate 3 R vertices 44 contracting edges 76 theta 1125894291857487/1125899906842624
+Rotation 0 001101 0.988320933 0.985435573 0.976698446
+Rotation 1 001101 0.998921712 0.998830701 0.973935751
+Rotation 2 001011 0.998921712 0.973935751 0.998830701
+Rotation 3 001011 0.988320933 0.976698446 0.985435573
+Rotation 4 001011 0.978516208 0.974995280 0.977363798
+Rotation 5 001011 0.983922581 0.978871836 0.978871835
+Rotation 6 001011 0.978516208 0.977363799 0.974995279
+Rotation 7 001011 0.988320933 0.985435573 0.976698446
+Rotation 8 001011 0.998921712 0.998830702 0.973935750
+Rotation 9 001101 0.998921712 0.973935750 0.998830702
+Rotation 10 001101 0.988320933 0.976698446 0.985435573
+Rotation 11 001101 0.978516208 0.974995279 0.977363799
+Rotation 12 001101 0.983922581 0.978871835 0.978871836
+Rotation 13 001101 0.978516208 0.977363798 0.974995280
+All 42 comparison ratios < 0.998921712
+Minimum relative margin > 0.00107828: True
+Contracting edges 252 maximum theta 562947152444893/562949953421312
+Control zero left combination REJECTED: componentwise domination
+Control zero right combination REJECTED: componentwise domination
+Control deleted edge REJECTED: complete edge coverage
+Control weak endpoint witnesses REJECTED: unique dominant cycle
+INDEPENDENT EXACT VERIFICATION: ALL PASS

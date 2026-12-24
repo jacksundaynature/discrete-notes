@@ -1,0 +1,15 @@
+k3p18 PASS (121, 363, 6534) bound (137300, 100000) sha256 ead723ae3ab8ecc4fd8f7d60cce59fc7920de7138c1836d4aa063a655ab387d9
+k3p18 REJECTED lower_bound
+k3p18 REJECTED missing_edge
+k3p18 REJECTED zero_rhs
+k3p18 REJECTED negative_weight
+k4p16 PASS (82, 328, 5248) bound (129150, 100000) sha256 439b5d10e7066e896a525b3b1a6edcafaa224c584cd8134e297f62dbbc7c6e2b
+k4p16 REJECTED lower_bound
+k4p16 REJECTED missing_edge
+k4p16 REJECTED zero_rhs
+k4p16 REJECTED negative_weight
+k3p3 PASS (3, 9, 27) bound (146558, 100000) sha256 f7726f3755cdee199291946a2fdb81df62734ea444f33561d810f675ca7f345d
+k3p3 REJECTED lower_bound
+k3p3 REJECTED missing_edge
+k3p3 REJECTED zero_rhs
+k3p3 REJECTED negative_weight

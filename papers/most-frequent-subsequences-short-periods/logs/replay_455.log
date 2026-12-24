@@ -1,0 +1,4 @@
+EXACT REPLAY PASS 455/455; standard library only
+THETA_MAX 999998550008371/1000000000000000
+PF_ERROR < 4/10**11
+REJECTED corrupted rational witness: ('coordinate', 0, 1)

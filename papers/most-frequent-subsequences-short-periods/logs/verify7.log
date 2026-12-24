@@ -1,0 +1,20 @@
+L vertices 8 + 0  edges of weight 1 9  contracting edges 7  largest coefficient sum 0.997411
+R vertices 9 + 4  edges of weight 1 10  contracting edges 16  largest coefficient sum 0.999500
+cyclic shift 0 0001011 start, maximum at vertex 0, unique and an image: True, ratio of the next 0.99006  end, maximum at vertex 3, unique and an image: True, ratio of the next 0.96403
+cyclic shift 1 0010110 start, maximum at vertex 0, unique and an image: True, ratio of the next 0.98027  end, maximum at vertex 1, unique and an image: True, ratio of the next 0.99975
+cyclic shift 2 0101100 start, maximum at vertex 2, unique and an image: True, ratio of the next 0.99963  end, maximum at vertex 4, unique and an image: True, ratio of the next 0.98957
+cyclic shift 3 1011000 start, maximum at vertex 3, unique and an image: True, ratio of the next 0.88332  end, maximum at vertex 2, unique and an image: True, ratio of the next 0.99978
+cyclic shift 4 0110001 start, maximum at vertex 2, unique and an image: True, ratio of the next 0.99371  end, maximum at vertex 0, unique and an image: True, ratio of the next 0.99391
+cyclic shift 5 1100010 start, maximum at vertex 1, unique and an image: True, ratio of the next 0.99120  end, maximum at vertex 1, unique and an image: True, ratio of the next 0.99642
+cyclic shift 6 1000101 start, maximum at vertex 1, unique and an image: True, ratio of the next 0.99216  end, maximum at vertex 0, unique and an image: True, ratio of the next 0.99964
+weight of the insertion 01 = 1 (exact)
+nu (Fraction(49, 44), Fraction(53, 22), Fraction(7, 44)) 1.2250253155219655  sigma^2 0.22410806226748395  gamma1 0.6930947688069145  gamma2 0.3309258921057892  kappa' 0.20413004255319092
+nu*gamma1-gamma1^2-kappa' = 0.164548236743613
+nu is irrational; the inequalities hold
+control one combination of L reduced by 1% -> rejected
+control one combination of R reduced by 1% -> rejected
+control one edge deleted -> rejected
+control an additional vertex enlarged by 1% -> rejected
+control an additional vertex made negative -> rejected
+control one coefficient replaced by 2 -> rejected
+finished

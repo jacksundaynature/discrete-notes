@@ -1,0 +1,23 @@
+Direct DP / direct transfer / rotated endpoints: 3780 cases PASS
+Root bracket width < 2^-240; eigenvector identities modulo F: PASS
+Certificate 0 L vertices 21 contracting edges 32 max sum 1125843639981257/1125899906842624
+Certificate 1 L vertices 20 contracting edges 30 max sum 1125843626584185/1125899906842624
+Certificate 2 R vertices 26 contracting edges 42 max sum 1125843626853637/1125899906842624
+Certificate 3 R vertices 26 contracting edges 42 max sum 140730453356579/140737488355328
+Rotation 0 dominant 00111 0.96701793 0.96556677 0.96701793
+Rotation 1 dominant 00011 0.97861282 0.97861282 0.96556677
+Rotation 2 dominant 00111 0.96685517 0.96685517 0.96556677
+Rotation 3 dominant 00011 0.96561505 0.96561505 0.96556677
+Rotation 4 dominant 00011 0.97364335 0.96556677 0.97364335
+Rotation 5 dominant 00011 0.99139829 0.96556677 0.99139829
+Rotation 6 dominant 00011 0.96701771 0.96556677 0.96701771
+Rotation 7 dominant 00111 0.97861260 0.97861260 0.96556677
+Rotation 8 dominant 00011 0.96685539 0.96685539 0.96556677
+Rotation 9 dominant 00111 0.96561505 0.96561505 0.96556677
+Rotation 10 dominant 00111 0.97364357 0.96556677 0.97364357
+Rotation 11 dominant 00111 0.99139852 0.96556677 0.99139852
+All 36 ratios < 0.99139852
+All 36 ratios < 99141/100000: True
+Root bracket width < 2^-240; eigenvector identities modulo F: PASS
+REJECTED: noncycle domination
+Independent zero-combination control: REJECTED

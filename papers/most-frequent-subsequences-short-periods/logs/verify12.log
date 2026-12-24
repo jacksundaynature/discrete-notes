@@ -1,0 +1,26 @@
+width of the enclosure of t* < 2^-165, t* = 0.005826654191257817
+certificate 0 L scale 0.906239293 vertices 21 contracting edges 32 largest coefficient sum 0.9999500
+certificate 1 L scale 0.938556844 vertices 20 contracting edges 30 largest coefficient sum 0.9999500
+certificate 2 R scale 1.065465567 vertices 26 contracting edges 42 largest coefficient sum 0.9999500
+certificate 3 R scale 1.103461313 vertices 26 contracting edges 42 largest coefficient sum 0.9999500
+G01 <= 1.065466, G10 <= 0.906239
+k= 0 000100111011 dominant cycle 00111  ratio of C 0.96702  via the other cycle: start 0.96557, end 0.96702
+k= 1 001001110110 dominant cycle 00011  ratio of C 0.97861  via the other cycle: start 0.97861, end 0.96557
+k= 2 010011101100 dominant cycle 00111  ratio of C 0.96686  via the other cycle: start 0.96686, end 0.96557
+k= 3 100111011000 dominant cycle 00011  ratio of C 0.96562  via the other cycle: start 0.96562, end 0.96557
+k= 4 001110110001 dominant cycle 00011  ratio of C 0.97364  via the other cycle: start 0.96557, end 0.97364
+k= 5 011101100010 dominant cycle 00011  ratio of C 0.99140  via the other cycle: start 0.96557, end 0.99140
+k= 6 111011000100 dominant cycle 00011  ratio of C 0.96702  via the other cycle: start 0.96557, end 0.96702
+k= 7 110110001001 dominant cycle 00111  ratio of C 0.97861  via the other cycle: start 0.97861, end 0.96557
+k= 8 101100010011 dominant cycle 00011  ratio of C 0.96686  via the other cycle: start 0.96686, end 0.96557
+k= 9 011000100111 dominant cycle 00111  ratio of C 0.96562  via the other cycle: start 0.96562, end 0.96557
+k=10 110001001110 dominant cycle 00111  ratio of C 0.97364  via the other cycle: start 0.96557, end 0.97364
+k=11 100010011101 dominant cycle 00111  ratio of C 0.99140  via the other cycle: start 0.96557, end 0.99140
+ALL OK. smallest margin 0.00860 (rounded)
+control t shifted by 1e-6 -> rejected
+control one combination of L reduced by 1% -> rejected
+control one combination of R reduced by 1% -> rejected
+control one edge deleted -> rejected
+control scale 1% smaller -> rejected
+control two certificates removed (weaker upper bounds) -> rejected
+control words for the lower bounds replaced -> rejected

@@ -1,0 +1,3 @@
+p=14: certificates accepted 351, classes in total 352, classes without certificate ['00011001110011']
+control coefficients set to 0 -> rejected ('coordinate', 0, 1)
+control x shifted by 0.1% -> rejected root bracket

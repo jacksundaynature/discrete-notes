@@ -1,0 +1,19 @@
+nu (Fraction(49, 44), Fraction(53, 22), Fraction(7, 44)) decimal 1.2250253155219655
+sigma2 (Fraction(10691, 10648), Fraction(-89731, 5324), Fraction(-15111, 10648)) decimal 0.22410806226748395
+gamma1 (Fraction(4, 121), Fraction(1726, 121), Fraction(142, 121)) decimal 0.6930947688069145
+gamma2 (Fraction(78186, 14641), Fraction(-1586876, 14641), Fraction(-90040, 14641)) decimal 0.3309258921057892
+kappa (Fraction(-17672, 14641), Fraction(446200, 14641), Fraction(43468, 14641)) decimal 0.20413004255319092
+gap (Fraction(-135913, 14641), Fraction(2992574, 14641), Fraction(176321, 14641)) decimal 0.164548236743613
+certificate L 8 vertices 9 exact 7 contracting max mass 4386659949637/4398046511104
+certificate R 13 vertices 10 exact 16 contracting max mass 17583394364799/17592186044416
+rotation 0 unique endpoint indices [0, 3]
+rotation 1 unique endpoint indices [0, 1]
+rotation 2 unique endpoint indices [2, 4]
+rotation 3 unique endpoint indices [3, 2]
+rotation 4 unique endpoint indices [2, 0]
+rotation 5 unique endpoint indices [1, 1]
+rotation 6 unique endpoint indices [1, 0]
+BROKEN CONTROL REJECTED: first L contracting RHS replaced by zero ('L', 0, 0)
+unused equality S(0010)=S(0) is FALSE; ratio = 1.0881096672489174
+EXACT DENSITY WITNESS: Q0-Q1 > 9/100 on (14/25,33/50)
+ALL INDEPENDENT CHECKS PASSED

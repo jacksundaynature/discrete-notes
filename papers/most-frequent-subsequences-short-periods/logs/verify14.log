@@ -1,0 +1,28 @@
+width of the enclosure of t* < 2^-165, t* = 0.002421918842953655
+certificate 0 L scale 0.821312103 vertices 31 contracting edges 50 largest coefficient sum 0.9999950
+certificate 1 L scale 0.843368711 vertices 31 contracting edges 50 largest coefficient sum 0.9999950
+certificate 2 R scale 1.185721011 vertices 44 contracting edges 76 largest coefficient sum 0.9999950
+certificate 3 R scale 1.21756394 vertices 44 contracting edges 76 largest coefficient sum 0.9999950
+G01 <= 1.185721, G10 <= 0.821312
+k= 0 00011001110011 dominant cycle 001101  ratio of C 0.98832  via the other cycle: start 0.98544, end 0.97670
+k= 1 00110011100110 dominant cycle 001101  ratio of C 0.99892  via the other cycle: start 0.99883, end 0.97394
+k= 2 01100111001100 dominant cycle 001011  ratio of C 0.99892  via the other cycle: start 0.97394, end 0.99883
+k= 3 11001110011000 dominant cycle 001011  ratio of C 0.98832  via the other cycle: start 0.97670, end 0.98544
+k= 4 10011100110001 dominant cycle 001011  ratio of C 0.97852  via the other cycle: start 0.97500, end 0.97736
+k= 5 00111001100011 dominant cycle 001011  ratio of C 0.98392  via the other cycle: start 0.97887, end 0.97887
+k= 6 01110011000110 dominant cycle 001011  ratio of C 0.97852  via the other cycle: start 0.97736, end 0.97500
+k= 7 11100110001100 dominant cycle 001011  ratio of C 0.98832  via the other cycle: start 0.98544, end 0.97670
+k= 8 11001100011001 dominant cycle 001011  ratio of C 0.99892  via the other cycle: start 0.99883, end 0.97394
+k= 9 10011000110011 dominant cycle 001101  ratio of C 0.99892  via the other cycle: start 0.97394, end 0.99883
+k=10 00110001100111 dominant cycle 001101  ratio of C 0.98832  via the other cycle: start 0.97670, end 0.98544
+k=11 01100011001110 dominant cycle 001101  ratio of C 0.97852  via the other cycle: start 0.97500, end 0.97736
+k=12 11000110011100 dominant cycle 001101  ratio of C 0.98392  via the other cycle: start 0.97887, end 0.97887
+k=13 10001100111001 dominant cycle 001101  ratio of C 0.97852  via the other cycle: start 0.97736, end 0.97500
+ALL OK. smallest margin 0.00108 (rounded)
+control t shifted by 1e-6 -> rejected
+control one combination of L reduced by 1% -> rejected
+control one combination of R reduced by 1% -> rejected
+control one edge deleted -> rejected
+control scale 1% smaller -> rejected
+control two certificates removed (weaker upper bounds) -> rejected
+control words for the lower bounds replaced -> rejected
