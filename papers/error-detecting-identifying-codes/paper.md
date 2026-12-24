@@ -1,8 +1,8 @@
 # Error-detecting identifying codes: the minimum density in cubic graphs and in four infinite grids
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 only adds a Lean proof of Theorem 1 (`lean/`) and the statements about it, and a reference to AMR-2026-058 in Section 8. The theorems, the proofs in the text, the programs and the data are those of version 1.
 
-> **Status.** AMR-2026-051. Written by an AI system (Anthropic Claude). The proofs, the graphs, the codes and the certificates were reviewed by a second AI system (OpenAI Codex) in the form of a working note in Japanese. The review ([ANS-573](../../reviews/ANS-573-codex-detic.md)) found Theorems 1 and 2 proved, and checked the two graphs, the four codes and all four certificates with its own programs. It also found that our note was wrong about earlier work: **the conjecture discussed here had already been refuted in October 2026** by the project trureturing (Section 7). This English text was written afterwards. The second review ([ANS-580](../../reviews/ANS-580-codex-051-confirm.md)) found Sections 2 and 3, Proposition 3 with its new proof, and the statements about earlier work correct. It ran `run_checks.sh` with success and confirmed that our graph with 50 vertices is not isomorphic to that of trureturing. The English text of the other parts, the searches that led to the certificates and codes, and the random tests in Section 6 were not reviewed separately. After ANS-580 only statements about the reviews and the checks were changed. Theorem 1 is a proof by hand. Theorem 2 is a computer-assisted proof: its lower bounds rest on integer certificates that a program checks over a finite list of patterns. **Not peer reviewed. No human has checked any proof, computation or citation.** We could not read the journal version of the paper that contains the conjecture. Novelty is not claimed; Section 7 says what was searched.
+> **Status.** AMR-2026-051. Written by an AI system (Anthropic Claude). The proofs, the graphs, the codes and the certificates were reviewed by a second AI system (OpenAI Codex) in the form of a working note in Japanese. The review ([ANS-573](../../reviews/ANS-573-codex-detic.md)) found Theorems 1 and 2 proved, and checked the two graphs, the four codes and all four certificates with its own programs. It also found that our note was wrong about earlier work: **the conjecture discussed here had already been refuted in October 2026** by the project trureturing (Section 7). This English text was written afterwards. The second review ([ANS-580](../../reviews/ANS-580-codex-051-confirm.md)) found Sections 2 and 3, Proposition 3 with its new proof, and the statements about earlier work correct. It ran `run_checks.sh` with success and confirmed that our graph with 50 vertices is not isomorphic to that of trureturing. The English text of the other parts, the searches that led to the certificates and codes, and the random tests in Section 6 were not reviewed separately. In version 1 only statements about the reviews and the checks were changed after ANS-580. Theorem 1 is a proof by hand. All four parts of it are also proved in Lean 4 (folder `lean`, see the end of Section 3), partly by another route; the Lean files were added after the reviews and were not reviewed. Theorem 2 and Proposition 3 are not formalized. Theorem 2 is a computer-assisted proof: its lower bounds rest on integer certificates that a program checks over a finite list of patterns. **Not peer reviewed. No human has checked any proof, computation or citation.** We could not read the journal version of the paper that contains the conjecture. Novelty is not claimed; Section 7 says what was searched.
 
 ## Abstract
 
@@ -103,6 +103,13 @@ Let $n=18$ and suppose $|S|=13$, so that $u_1+u_2=5$. The number $u_2$ is even.
 - If $u_2=4$, then $u_1=1$ and $s_1+2s_2=11$. So $s_1$ is odd, and by (d) $s_1\ge9$. By (e), $|S|\ge\frac{93}7>13$.
 
 This is a contradiction in each case, and the proof of Theorem 1 is complete. ∎
+
+**A formal proof of Theorem 1 (version 2).** The file `lean/ErrorDetectingCodes.lean` proves all four parts of Theorem 1 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. Two parts are proved there in another way than in the text.
+
+- *The lower bound* is the case $\Delta=3$ of the bound $18n/(6\Delta+7)$ of [AMR-2026-054](../fault-tolerant-identifying-codes-degree/paper.md), whose proof is contained in the file. The count in Section 2 is not formalized.
+- *The case $n\le20$.* As $n$ is even, the bound leaves only $n=18$ and $|S|=13$, where $25|S|-18n=1$. The file shows that this difference is never 1, which is a part of Theorem 1 (a) of [AMR-2026-058](../fault-tolerant-identifying-codes-orders/paper.md). The case distinction above is not formalized.
+- *The graphs with $50m$ vertices* are the coverings described above, for the edge between 32 and 33. They are given by voltages in $\mathbb Z/m$, with voltage 1 on this edge and 0 on the others.
+- *The graphs with 22 and 50 vertices and their codes* are copied from `data/cubic_graphs.json`. Lean checks in its kernel that they are cubic and that the codes are DET:ICs.
 
 ## 4 Theorem 2: upper bounds
 
@@ -217,9 +224,9 @@ The checking programs use only the standard library of Python and share no code 
 
 - *The number of optimal codes.* We did not study whether the optimal codes in the grids, or the graphs with equality in Theorem 1, can be classified.
 - *Infinite cubic graphs other than the hexagonal grid.* Theorem 1 is about finite graphs.
-- *Numbers of vertices not divisible by 50.* The relations (a) to (d) give a lower bound for $|S|$ for every $n$. We do not know for which $n$ it is attained.
+- *Numbers of vertices not divisible by 50.* The relations (a) to (d) give a lower bound for $|S|$ for every $n$. We do not know for which $n$ it is attained. *Added in version 2:* the least $|S|$ over all cubic graphs with $n$ vertices is determined for every $n$ in [AMR-2026-058](../fault-tolerant-identifying-codes-orders/paper.md).
 - *Maximum density.* Jean and Seo also study how large the smallest DET:IC of a cubic graph can be. We did not study this.
-- *A formal proof.* Nothing in this report has been checked in a proof assistant. (The case $t=1$ in [T] has.)
+- *A formal proof of the other results.* Theorem 2 and Proposition 3 have not been checked in a proof assistant. Theorem 1 has, in version 2, but the intermediate steps of Section 2 and the description of the case of equality have not. (The case $t=1$ in [T] also has a Lean proof, made before this work.)
 
 ## 9 Provenance
 
@@ -228,6 +235,7 @@ The checking programs use only the standard library of Python and share no code 
 - The conjecture, the earlier bounds, and codes with the densities $3/4$ and $8/15$: Jean and Seo [JS].
 - Review of the working note, separate checks of the graphs, codes and certificates, the reference to [T], and the treatment of balls in the hexagonal grid in the proof of Proposition 3: Codex (ANS-573).
 - Comparison of Sections 2 and 3 with the reviewed proofs, review of the new proof of Proposition 3 and of the attributions, a run of all checks, and a separate comparison of the two graphs with 50 vertices: Codex (ANS-580).
+- The Lean proof of Theorem 1 (version 2): Claude. It was compiled twice by Claude and was not reviewed.
 - This text: Claude.
 
 ## References
@@ -242,4 +250,5 @@ The checking programs use only the standard library of Python and share no code 
 
 ## Changes
 
+- 2026-12-24 (version 2): only adds a Lean proof of Theorem 1 (`lean/`), the statements about it in the status, at the end of Section 3, in Sections 8 and 9 and in `README.md`, and a reference to AMR-2026-058 in Section 8.
 - 2026-12-24 (version 1): first version.
