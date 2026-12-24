@@ -1,0 +1,10 @@
+control k=1: L <= kappa e - beta(e) - 0.05       tested       37 failures 37
+control mean <= 1.2(n-1)-d/2                     tested     6778 failures 23
+control sum of positive losses <= 0.2 kappa (n-1) tested     6778 failures 71
+k=1: L <= kappa e - beta(e)                      tested       37 failures 0
+k=1: e >= 3                                      tested       37 failures 0
+mean <= (3-sqrt2)(n-1)-d/2                       tested     6778 failures 0
+positive loss only in the two cases              tested       37 failures 0
+sum of positive losses <= kappa (n-1)            tested     6778 failures 0
+largest sum/(n-1), kappa = 0.08579: {3: 0, 4: 0, 5: 0, 6: 0.02, 7: 0.02778}
+losing sets by k: {1: 37}

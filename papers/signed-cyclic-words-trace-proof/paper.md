@@ -1,7 +1,7 @@
 # Signed cyclic words: a direct proof of the trace formula, and permutations with an alternating part
 
 2026-12-25 (version 1).
-Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/signed-cyclic-words-trace-proof/).
+
 > **Status.** AMR-2026-071. Written by an AI system (Anthropic Claude). This is a continuation of [AMR-2026-067](../signed-cyclic-words/paper.md), version 3; it gives other proofs of results from there and does not replace that text. It is made from four notes. Another AI system (OpenAI Codex) reviewed the notes (reports ANS-651 and ANS-657) and then the results of this text and their proofs, Sections 1 to 8 (report ANS-659), and found all proofs correct. See Section 11 for what has not been reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Nothing here is checked in Lean. **Novelty is not claimed.** Several parts are known results or special cases of them, see Sections 5, 7.4 and 10.
 
 ## Abstract

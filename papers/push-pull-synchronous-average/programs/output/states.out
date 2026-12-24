@@ -1,0 +1,5 @@
+control k=2: L <= 0.95 m/(2(N1+N2+3))        tested    10363 failures 1903
+k=1: L = eN/(e+N+1)-N/2                      tested    12318 failures 0
+k=2: L <= m/(2(N1+N2+3))                     tested    10363 failures 0
+losing set of one of the two kinds           tested    22681 failures 0
+losing sets by k: {1: 12318, 2: 10363}  k=2 by m: {1: 3117, 2: 2840, 3: 2406, 4: 1554, 5: 446}

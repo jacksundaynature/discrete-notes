@@ -1,12 +1,12 @@
 # The guaranteed time of push&pull rumour spreading: best constants
 
-2026-12-25 (version 2). Version 2 refers to [AMR-2026-069](../push-pull-synchronous-average/paper.md), which proves Conjecture 1.4 for trees, confirms it in exact arithmetic for $`n\le8`$ and improves the general bound $`4.6n`$ for the synchronous average time to $`1.651n`$. The theorems and their proofs are those of version 1.
+2026-12-25 (version 3). Versions 2 and 3 refer to [AMR-2026-069](../push-pull-synchronous-average/paper.md), which proves Conjecture 1.4 for trees and for maximum degree at most six, confirms it in exact arithmetic for $`n\le8`$ and improves the general bound $`4.6n`$ for the synchronous average time to $`(3-\sqrt2)n`$, about $`1.586n`$. The theorems and their proofs are those of version 1.
 
-> **Status.** AMR-2026-066, a sequel of [AMR-2026-049](../push-pull-slowest-graph/paper.md) and [AMR-2026-065](../push-pull-fastest-graph/paper.md). Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese in [ANS-632](../../reviews/ANS-632-codex-gst.md) and found its three theorems proved. After that report Theorem 1.1 was replaced by a stronger form whose proof is from the report, and Remark 3.1 and the computations for $`n\ge8`$ in Section 6 were added. A confirmation review, [ANS-639](../../reviews/ANS-639-codex-066-gst-confirm.md), of these changes and of the English text of the proofs found the three theorems proved and asked for one correction, in Remark 3.1, which was made. The other parts of the English text, and the changes of version 2, were not reviewed separately. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 8).
+> **Status.** AMR-2026-066, a sequel of [AMR-2026-049](../push-pull-slowest-graph/paper.md) and [AMR-2026-065](../push-pull-fastest-graph/paper.md). Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese in [ANS-632](../../reviews/ANS-632-codex-gst.md) and found its three theorems proved. After that report Theorem 1.1 was replaced by a stronger form whose proof is from the report, and Remark 3.1 and the computations for $`n\ge8`$ in Section 6 were added. A confirmation review, [ANS-639](../../reviews/ANS-639-codex-066-gst-confirm.md), of these changes and of the English text of the proofs found the three theorems proved and asked for one correction, in Remark 3.1, which was made. The changes of version 3 in Sections 1, 6 and 8 were checked in [ANS-664](../../reviews/ANS-664-codex-sync-069v2-confirm.md), without a request for changes. The other parts of the English text were not reviewed separately. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 8).
 
 ## Abstract
 
-In the push&pull protocol every vertex of a connected graph with $`n`$ vertices calls random neighbours, and a rumour known to one of the two is then known to both. The guaranteed time is the smallest $`t`$ such that, for every start, all vertices know the rumour at time $`t`$ with probability at least $`1-\frac1n`$. Acan, Collevecchio, Mehrabian and Wormald bounded it in terms of the average time and of $`n`$, and asked for the best constants. We determine them. The guaranteed time is at most $`\log n+1`$ times the average time; it is at most $`(\frac14+o(1))\,n\log n`$, for the asynchronous and for the synchronous protocol; and for the asynchronous protocol it is at least $`\log n-1`$, while some graphs have $`\log n+O(\log\log n)`$. All three leading constants are the best possible. So the slowest graph for the guaranteed time is, up to a factor $`1+o(1)`$, the double star, whereas for the average time the path is conjectured to be the slowest one. For the synchronous average time we conjecture the maximum $`\frac43n-2`$, the value of the path, and verify this numerically for all connected graphs with at most nine vertices. The sequel [AMR-2026-069](../push-pull-synchronous-average/paper.md) proves it for trees.
+In the push&pull protocol every vertex of a connected graph with $`n`$ vertices calls random neighbours, and a rumour known to one of the two is then known to both. The guaranteed time is the smallest $`t`$ such that, for every start, all vertices know the rumour at time $`t`$ with probability at least $`1-\frac1n`$. Acan, Collevecchio, Mehrabian and Wormald bounded it in terms of the average time and of $`n`$, and asked for the best constants. We determine them. The guaranteed time is at most $`\log n+1`$ times the average time; it is at most $`(\frac14+o(1))\,n\log n`$, for the asynchronous and for the synchronous protocol; and for the asynchronous protocol it is at least $`\log n-1`$, while some graphs have $`\log n+O(\log\log n)`$. All three leading constants are the best possible. So the slowest graph for the guaranteed time is, up to a factor $`1+o(1)`$, the double star, whereas for the average time the path is conjectured to be the slowest one. For the synchronous average time we conjecture the maximum $`\frac43n-2`$, the value of the path, and verify this numerically for all connected graphs with at most nine vertices. The sequel [AMR-2026-069](../push-pull-synchronous-average/paper.md) proves it for trees and for maximum degree at most six.
 
 ## 1. Results
 
@@ -50,14 +50,14 @@ So the constant $`1`$ in Theorem 1.1 and the constant $`\frac14`$ in Theorem 1.2
 | (2): $`\mathrm{ast}_{\mathrm a}\lt cn`$ | $`4`$ | open, in $`\lbrack1,\,3-\sqrt2\rbrack`$ | the path; AMR-2026-049 |
 | (3): $`c\log n\le\mathrm{gst}_{\mathrm a}`$ | $`\frac15`$ | $`1`$ | Theorem 1.3 |
 | (3): $`\mathrm{gst}_{\mathrm a}\le c\,n\log n`$ | $`4e`$ | $`\frac14`$ | Theorem 1.2 and (1.1) |
-| (5): $`\mathrm{ast}_{\mathrm s}\lt cn`$ | $`4.6`$ | open, in $`\lbrack\frac43,\,1.651\rbrack`$ | the path; AMR-2026-069 |
+| (5): $`\mathrm{ast}_{\mathrm s}\lt cn`$ | $`4.6`$ | open, in $`\lbrack\frac43,\,3-\sqrt2\rbrack`$ | the path; AMR-2026-069 |
 | (6): $`\mathrm{gst}_{\mathrm s}\lt c\,n\log n`$ | $`4.6e`$ | $`\frac14`$ | Theorem 1.2 and (1.1) |
 
 So only the constants for the largest average time remain open. For the asynchronous protocol AMR-2026-049 conjectures the maximum $`n-\frac53`$. For the synchronous one we have the following.
 
 **Conjecture 1.4.** *For every connected graph with $`n\ge3`$ vertices $`\mathrm{ast}_{\mathrm s}(G)\le\frac43n-2`$, with equality only for the path.*
 
-In [AMR-2026-069](../push-pull-synchronous-average/paper.md) this is proved for trees, and confirmed in exact arithmetic for all connected graphs with $`n\le8`$. For $`n=9`$ it is supported by a computation in double precision, see Section 6. For graphs with cycles and $`n\ge9`$ we have no proof.
+In [AMR-2026-069](../push-pull-synchronous-average/paper.md) this is proved for trees and for connected graphs with maximum degree at most six, and confirmed in exact arithmetic for all connected graphs with $`n\le8`$. For $`n=9`$ it is supported by a computation in double precision, see Section 6. For graphs with $`n\ge9`$ that have a cycle and a vertex of degree at least seven we have no proof.
 
 The path has $`\mathrm{gst}_{\mathrm a}\sim n`$ and $`\mathrm{gst}_{\mathrm s}\sim\frac43n`$ [ACMW, Section 2.3]. So the conjectured slowest graph for the average time is far from the slowest one for the guaranteed time. The complete graph has $`\mathrm{gst}_{\mathrm a}\sim\frac32\log n`$ and the star $`\mathrm{gst}_{\mathrm a}\sim2\log n`$ [ACMW, Sections 2.1 and 2.2]. So these are not the fastest graphs for the guaranteed time.
 
@@ -231,7 +231,7 @@ For $`n=9`$ the graphs are obtained from every connected graph with eight vertic
 
 **This is not a proof, not even for these $`n`$.** The program uses floating-point numbers in double precision, without interval arithmetic and without a bound for the rounding errors. The largest values agree with $`\frac43n-2`$ in all ten printed decimals, and the next values are smaller by much more than the rounding errors that we expect. For $`n\le7`$ a separate program in another language (`small.py`) also finds no graph above $`\frac43n-2`$ and the same largest values. For $`n\le5`$ report ANS-639 confirmed the largest values, and that only the path has them, in exact arithmetic. As a control, the bound lowered by $`0.6`$ fails for 11 of the graphs with at most eight vertices. For $`n\ge10`$ we tested only trees. Later, [AMR-2026-069](../push-pull-synchronous-average/paper.md) computed the values for all connected graphs with $`n\le8`$ in exact arithmetic, with the same result, and proved the conjecture for all trees.
 
-The bound in [ACMW] for all graphs is $`4.6n`$. In [AMR-2026-069](../push-pull-synchronous-average/paper.md) it is improved to $`1.651n`$.
+The bound in [ACMW] for all graphs is $`4.6n`$. In [AMR-2026-069](../push-pull-synchronous-average/paper.md) it is improved to $`(3-\sqrt2)n`$, about $`1.586n`$. A second bound there has the larger coefficient $`1.651`$, but it depends more on the degree of the start and is stronger if this degree is larger than about $`0.65n`$.
 
 ## 7. Programs and tests
 
@@ -264,7 +264,7 @@ On 2026-12-25 we made six web searches, for the constants of the guaranteed time
 
 **What remains open.**
 
-- The best constants for the largest average time: Conjecture 1.4 for graphs with cycles and at least nine vertices, see AMR-2026-069, and the conjecture in AMR-2026-049.
+- The best constants for the largest average time: Conjecture 1.4 for graphs with at least nine vertices that have a cycle and a vertex of degree at least seven, see AMR-2026-069, and the conjecture in AMR-2026-049.
 - The second terms in Theorems 1.2 and 1.3. We do not know whether $`\log\log n`$ is needed.
 - Whether the assumptions of [BCh] and [SS] are satisfied here, see Remark 3.1.
 
@@ -277,6 +277,7 @@ On 2026-12-25 we made six web searches, for the constants of the guaranteed time
 
 ## Changes
 
+- Version 3 (2026-12-25): the results on the synchronous average time are now quoted from version 2 of AMR-2026-069. Conjecture 1.4 is proved there also for maximum degree at most six; the first lines, the abstract, the text after the conjecture in Section 1 and an open question in Section 8 say so. The upper end of the range for the constant in (5) is $`3-\sqrt2`$ in place of $`1.651`$, and the sentence on this bound in Section 6 was changed accordingly. The status and `README.md` were adapted. Everything else is unchanged. The changes in Sections 1, 6 and 8 were checked in ANS-664.
 - Version 2 (2026-12-25): references to AMR-2026-069 in the abstract, in the table and after Conjecture 1.4 in Section 1, in Section 6 and in Section 8, with the reference [S]; the upper end $`4.6`$ of the range for the constant in (5) is now $`1.651`$. The sentences that we have no proof of Conjecture 1.4 and have not tried to improve $`4.6n`$ were replaced. The status and `README.md` were changed accordingly. In the formulas the sign $`\lt`$ is now typed as a TeX command, for the display in browsers. The theorems, the proofs, the conjecture, the programs and the data are unchanged. Not reviewed.
 - Version 1 (2026-12-25): first public version.
 

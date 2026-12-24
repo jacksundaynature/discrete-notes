@@ -1,0 +1,19 @@
+maximum degree 6, push bound 1/6
+  largest loss by hub degree {1: '0', 2: '0', 3: '1/6', 4: '1/3', 5: '1/2', 6: '2/3'}
+  (1) hub degree 1, 2: no loss: smallest margin 0 = 0.0000 ok
+  (2) i>=2: gain, N>=1: smallest margin 8/249 = 0.0321 ok
+  (3) |B|>=2: D-1 for |B|<4 (at |B|, N = (2, (1, 1))): smallest margin 29/243 = 0.1193 ok
+  (3) |B|>=4: D-1: smallest margin 2/9 = 0.2222 ok
+  (T1) h=3: smallest margin 1/108 = 0.0093 ok
+  (T2) h=3: smallest margin 13/18 = 0.7222 ok
+  (T3) h=3, without the gain of the set Y: smallest margin 1/168 = 0.0060 ok
+  (T1) h=4: smallest margin 1/18 = 0.0556 ok
+  (T2) h=4: smallest margin 1/2 = 0.5000 ok
+  (T3) h=4, without the gain of the set Y: smallest margin 67/1536 = 0.0436 ok
+  (T1) h=5: smallest margin 5/72 = 0.0694 ok
+  (T2) h=5: smallest margin 3/10 = 0.3000 ok
+  (T3) h=5, without the gain of the set Y: smallest margin 49/486 = 0.1008 ok
+  (T1) h=6: smallest margin 26/729 = 0.0357 ok
+  (T2) h=6: smallest margin 1/12 = 0.0833 ok
+  (T3) h=6, without the gain of the set Y: smallest margin 25506311/181398528 = 0.1406 ok
+  all ok

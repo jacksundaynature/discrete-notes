@@ -1,0 +1,4 @@
+configurations 24070
+smallest D 272/243 1.1193415637860082 at (M1,M2,b,i1,i2,z,m,a1,a2,a) = (3, 3, 1, 1, 1, 0, 1, 1, 1, 0)
+smallest gain 29/168 0.17261904761904762 at (3, 3, 1, 1, 1, 0, 1, 1, 1, 0)
+smallest gain by number z of common informed neighbours {0: '29/168', 1: '10/57', 2: '87/154', 3: '307/424', 4: '13075/16072', 5: '60609/69728', 6: '1'}

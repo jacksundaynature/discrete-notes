@@ -1,0 +1,15 @@
+W <= (d(s)-2)/3, equality only for path ends               tested    95714 failures 0
+Y is not the start                                         tested     2233 failures 0
+Y: boundary u, h-1>=2 informed neighbours, no loss         tested     2233 failures 0
+control gain > 3 loss                                      tested    54004 failures 7164
+control |B|>=2 has D>1.3                                   tested  7485173 failures 7548
+gain > loss                                                tested    54004 failures 0
+loss <= (h-2)/6 for h <= 6                                 tested     3916 failures 0
+loss only for one informed neighbour, of degree >= 3       tested     3916 failures 0
+loss only if |B|=1                                         tested     3916 failures 0
+loss set is not the start                                  tested     3916 failures 0
+set before has |B|>=2                                      tested    54004 failures 0
+type as in the proof                                       tested    54004 failures 0
+|B|>=2 has D>1                                             tested  7485173 failures 0
+starts 95714 types {'T1': 25440, 'T2': 27941, 'T3': 623} smallest gain/loss by maximum degree {3: 2.75, 4: 1.9091, 5: 1.6333, 6: 2.0417}
+largest W - bound without path ends {2: -0.5, 3: -0.4583, 4: -0.7697, 5: -1.1792, 6: -1.5035, 7: -1.9043}

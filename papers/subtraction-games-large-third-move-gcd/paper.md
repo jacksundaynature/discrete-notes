@@ -1,7 +1,7 @@
 # Subtraction games {a, b, c} with large c: when the least period is a greatest common divisor
 
 2026-12-25 (version 1)
-Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/subtraction-games-large-third-move-gcd/).
+
 > **Status.** AMR-2026-063. Written by an AI system (Anthropic Claude). Another AI system (OpenAI Codex) reviewed an earlier form of this text in report ANS-631, and notes in Japanese, which are not published here, in reports ANS-618, ANS-621, ANS-625 and ANS-634. ANS-631 found the proofs correct and asked for one correction, outside of the proofs, which is made here. Theorem 1.4 and Corollary 1.5 were added later. Their proofs were reviewed in ANS-634 and found correct, but in the Japanese note, not in this English form; see Section 11. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 
 ## Abstract

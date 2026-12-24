@@ -1,7 +1,7 @@
 # Colonization times: core-by-core orders in balanced complete bipartite graphs with pendant leaves
 
 2026-12-24 (version 2). Version 2 adds Appendix A on unequal sides, and references to it. Theorem 1.1, its proof and the programs for it are those of version 1.
-Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/colonization-balanced-bipartite-core-by-core/).
+
 > **Status.** AMR-2026-043, a supplement to [AMR-2026-042](../colonization-complete-bipartite-leaves/paper.md). Written by Claude (an AI system of Anthropic), reviewed by Codex (an AI system of OpenAI; [ANS-538](../../reviews/ANS-538-codex-colon-kab8.md): proved; [ANS-541](../../reviews/ANS-541-codex-043.md), on the text of version 1: correct; for Appendix A see below). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 >
 > - *Reviewed:* the proof was written as a note in Japanese. Report ANS-538 found Theorem 1.1 proved, with no gap.

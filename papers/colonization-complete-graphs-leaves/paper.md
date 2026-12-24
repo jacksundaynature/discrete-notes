@@ -1,7 +1,7 @@
 # Colonization times: a product bound for complete graphs with pendant leaves
 
 2026-12-24 (version 1)
-Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/colonization-complete-graphs-leaves/).
+
 > **Status.** AMR-2026-038. Written by an AI system (Anthropic Claude); a second AI system (OpenAI Codex) reviewed the proof and contributed to it. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > - *Reviewed:* the proof was reviewed in parts, in notes written in Japanese: Sections 2 to 5 ([ANS-493](../../reviews/ANS-493-codex-colon-15-16.md)), Section 6 ([ANS-505](../../reviews/ANS-505-codex-colon-17.md)), Sections 7 to 10 ([ANS-509](../../reviews/ANS-509-codex-colon-K.md)). A fourth report ([ANS-511](../../reviews/ANS-511-codex-colon-proof.md)) reviewed the merged proof, Corollary 1.2, and the programs of Section 11.2. All were found proved, after the corrections listed in Section 13.

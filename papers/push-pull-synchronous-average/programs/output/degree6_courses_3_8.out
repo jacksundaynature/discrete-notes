@@ -1,0 +1,6 @@
+max degree 2: graphs 12, sets with |B|>=2 and D<1: 0, starts 66, W > bound: 0, wrong equality: 0, largest W - bound without path ends: -0.5
+max degree 3: graphs 293, sets with |B|>=2 and D<1: 0, starts 2188, W > bound: 0, wrong equality: 0, largest W - bound without path ends: -0.4583333333333333
+max degree 4: graphs 2084, sets with |B|>=2 and D<1: 0, starts 16252, W > bound: 0, wrong equality: 0, largest W - bound without path ends: -0.7696969696969697
+max degree 5: graphs 4835, sets with |B|>=2 and D<1: 0, starts 38268, W > bound: 0, wrong equality: 0, largest W - bound without path ends: -1.1791666666666667
+max degree 6: graphs 3843, sets with |B|>=2 and D<1: 0, starts 30588, W > bound: 0, wrong equality: 0, largest W - bound without path ends: -1.5034920634920634
+max degree 7: graphs 1044, sets with |B|>=2 and D<1: 0, starts 8352, W > bound: 0, wrong equality: 0, largest W - bound without path ends: -1.904262945910699

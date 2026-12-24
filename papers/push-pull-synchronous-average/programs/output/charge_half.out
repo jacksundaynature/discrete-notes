@@ -1,0 +1,14 @@
+N(u) meets older Q at most in x                      tested    80081 failures 0
+Q sets disjoint and Q inside later doubles           tested   247907 failures 0
+at most one vertex lost, not in A of the own single  tested   598270 failures 0
+control every group pays its losses with kappa/2     tested   598270 failures 47720
+control sum of all losses <= 0.4 kappa n             tested   598270 failures 5683
+every group pays its losses                          tested   598270 failures 0
+groups disjoint                                      tested   598270 failures 0
+hub in the last block, e >= 3                        tested   112475 failures 0
+hub not informed at the last double                  tested    80081 failures 0
+size of A: e+1, in case 2 e                          tested   112475 failures 0
+sum of all losses <= kappa (n-1)                     tested   598270 failures 0
+sum of all losses <= kappa n                         tested   598270 failures 0
+u in the pair: not case 2                            tested    18089 failures 0
+types {'case 1': 72225, 'case 2': 5834, 'case 3': 34416, 'no double before': 32394, 'several singles after one double': 8980, 'u common neighbour': 11157, 'u in the pair': 18089, 'u other': 50835, 'x taken from an older Q': 1035}  largest sum/(n-1) 0.06278, kappa 0.08579

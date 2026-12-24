@@ -1,0 +1,8 @@
+control k=1: L <= kappa e - beta(e) - 0.05       tested      309 failures 309
+control sum of positive losses <= 0.2 kappa (n-1) tested    88936 failures 851
+k=1: L <= kappa e - beta(e)                      tested      309 failures 0
+k=1: e >= 3                                      tested      309 failures 0
+positive loss only in the two cases              tested      309 failures 0
+sum of positive losses <= kappa (n-1)            tested    88936 failures 0
+largest sum/(n-1), kappa = 0.08579: {8: 0.03061}
+losing sets by k: {1: 309}
