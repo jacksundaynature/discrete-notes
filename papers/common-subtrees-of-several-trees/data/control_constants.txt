@@ -1,0 +1,5 @@
+CONTROL 1: k=2, N = 4030 | groups 26 | proof: fewer than 32 | weakened: fewer than 16
+  unchanged passes ('short', 0) | edited FAILS (assertion)
+CONTROL 2: k=2, N = 4104 
+  unchanged passes ('C', 0) | edited FAILS (no level with the claimed share)
+CONTROL 3 (floating point): k=2..8, 3037 values of m | largest ratio sum/bound 0.7285 | with ratio 1 the bound fails for 21154 of 21259 pairs

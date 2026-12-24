@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Direct check of the recursion of Section 4 for small n. For a random tree L_n (split i of r with probability p_i, sizes ceil(in/r))
+"""Direct check of the recursion of Section 5 for small n. For a random tree L_n (split i of r with probability p_i, sizes ceil(in/r))
 the moment E Q_X(L_n)^{lam_n}, lam_n=min(1,r/n), is computed exactly from all trees in the support, for many trees X with weighted leaves,
 and compared with the bound k_n from the recursion of the proof,
  k_n = sup_x sum_i p_i 2 x^{lam a_i}(1-x)^{lam(n-a_i)} (K_{a_i} K_{n-a_i})^lam /(1-x^{lam n}-(1-x)^{lam n}),  K_n=k_n^{1/lam_n}.

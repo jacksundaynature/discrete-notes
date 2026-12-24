@@ -26,4 +26,4 @@ python3 programs/check_moment.py   # must agree with data/check_moment.txt; incl
 python3 programs/small.py 7        # must agree with data/small.txt
 ```
 
-Only `gamma_exact.py` is used in a proof. The SHA-256 values of all files are in `SHA256SUMS`.
+Only `gamma_exact.py` is used in a proof. In the first comment of `check_moment.py` a section number was corrected after the first publication (5 in place of 4); the code was not changed. The SHA-256 values of all files are in `SHA256SUMS`.
