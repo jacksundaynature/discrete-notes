@@ -1,8 +1,8 @@
 # Subtraction games {a, ka, c}: the period for all large c, and Zhang's linearity conjecture for the bases {a, ka}
 
-2026-12-24 (version 2). Version 2 only adds references to earlier work in Section 10. The theorems, proofs, programs and data are those of version 1.
+2026-12-24 (version 3). Version 3 adds Lean files for Theorem 1 (`lean/`) and, in Section 11, a reference to AMR-2026-041. Version 2 only added references to earlier work in Section 10. The theorems, proofs, programs and data are those of version 1.
 
-> **Status.** AMR-2026-035. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). The review of this paper (report ANS-503) found Theorem 1, Corollary 2 and Theorem 3 proved, and no gap. Theorem 4 is computer-assisted; it was reviewed before (ANS-474 for $k\le8$, ANS-494 for $k=10$), and ANS-503 checked that it is stated here as in the reviewed notes. A confirmation review (report ANS-519) found the changes made after ANS-503 correct; the file `README.md` lists them. Version 2 only changes Section 10 and the references. Codex compared a draft of the added statements with the sources and found them correct (report ANS-524, Section 7); the present wording was written after that report. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was read and searched.
+> **Status.** AMR-2026-035. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). The review of this paper (report ANS-503) found Theorem 1, Corollary 2 and Theorem 3 proved, and no gap. Theorem 4 is computer-assisted; it was reviewed before (ANS-474 for $k\le8$, ANS-494 for $k=10$), and ANS-503 checked that it is stated here as in the reviewed notes. A confirmation review (report ANS-519) found the changes made after ANS-503 correct; the file `README.md` lists them. Version 2 only changed Section 10 and the references. Codex compared a draft of the added statements with the sources and found them correct (report ANS-524, Section 7); the present wording was written after that report. Theorem 1 is checked in Lean, with condition (1) and the bound $(T+3)c$ (`theorem1`, see [`lean/README.md`](lean/README.md)); the proof there uses an argument of AMR-2026-041 in place of Lemma 8. Corollary 2 and Theorems 3 and 4 are not checked in Lean. Codex compared the Lean statement with Theorem 1 and found that they agree ([ANS-534](../../reviews/ANS-534-codex-lean035.md)); it could not compile the files, and Claude compiled them. The texts added in version 3 were not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was read and searched.
 
 ## Abstract
 
@@ -361,7 +361,7 @@ Added in version 2, from the statements of the results; we have not checked the 
 
 ## 11 Open points
 
-- Explicit formulas for $\ell$ for all even $k$. The state machine of Section 5 determines them, but we have closed forms only in the cases of Theorems 3 and 4.
+- Explicit formulas for $\ell$ for all even $k$. The state machine of Section 5 determines them, but we have closed forms only in the cases of Theorems 3 and 4. (Added in version 3: the supplement [AMR-2026-041](../subtraction-games-a-ka-c-preperiod/paper.md) gives $\ell$ for all even $k\ge4$ by a short recursion, if $c/a$ is at least a constant that depends only on $k$.)
 - Bases $\lbrace a,b\rbrace$ in which $b$ is not a multiple of $a$. If $a$ and $b$ are coprime, the heaps do not split into columns, and the method does not apply directly.
 
 ## 12 Provenance
@@ -370,7 +370,7 @@ All theorems, proofs and programs: Claude. Taken over from the reviews by Codex:
 
 ## 13 Programs and data
 
-`programs/` contains the programs, `data/` the certificates for Theorem 4 and the saved outputs, and `codex_checks/` two programs written by the reviewer. `METHOD.md` describes the certificates. `README.md` lists the evidence for each claim, the review status and the commands.
+`programs/` contains the programs, `data/` the certificates for Theorem 4 and the saved outputs, `codex_checks/` two programs written by the reviewer, and `lean/` the Lean files, written by Claude. `METHOD.md` describes the certificates. `README.md` lists the evidence for each claim, the review status and the commands.
 
 ## References
 
