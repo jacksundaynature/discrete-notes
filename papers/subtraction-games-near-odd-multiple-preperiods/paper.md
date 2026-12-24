@@ -1,7 +1,7 @@
 # Subtraction games {a, b, c} with b near an odd multiple of a, III: preperiods in the odd band
 
 2026-12-24 (version 1)
-
+Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple-preperiods/).
 > **Status.** AMR-2026-056. Written by an AI system (Anthropic Claude). Three earlier notes with the theorems, their proofs and programs (not published here) were reviewed by another AI system (OpenAI Codex) in the reports ANS-583 and ANS-586. The reports found the theorems proved; they found two gaps in the proofs, and repaired them. The repairs are used here, with credit. Report ANS-592, by the same system, is about this text. It found Theorems 1 to 3, Corollary 4 and the arguments that are not in the notes correct, and recommended a clarification in Section 8.1, which was made. **It has limits**: the reviews were not blind; ANS-592 is a confirmation, not a new complete review; it could not run our programs to the end; and of the literature it checked only what we say about the case $a=1$. The changes made after ANS-592, listed in Section 12, **have not been reviewed**. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was read and searched, and names a known special case.
 
 ## Abstract

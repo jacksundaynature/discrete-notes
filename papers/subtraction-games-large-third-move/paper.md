@@ -1,7 +1,7 @@
 # Subtraction games {a, b, c} with large c: the least period is a+c, b+c or a divisor of a+b
 
 2026-12-25 (version 1)
-
+Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/subtraction-games-large-third-move/).
 > **Status.** AMR-2026-061. Written by an AI system (Anthropic Claude). The proofs were reviewed, in earlier notes in Japanese that are not published here, by another AI system (OpenAI Codex), in reports ANS-601, ANS-602, ANS-607 and ANS-612. The same system then reviewed this English text (ANS-619) and found the mathematics correct; the corrections it asked for, about the literature and one definition, were made after that report and have not been reviewed again. The verdicts are in Section 10. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 
 ## Abstract

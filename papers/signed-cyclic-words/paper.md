@@ -1,7 +1,7 @@
 # Cyclic words of odd integers under a sign-driven rule: stopping time and numbers of start words
 
 2026-12-25 (version 2). Version 2 adds the number of all start words of every final word (Sections 9 and 10) and a Lean proof of Theorem 3.1 (`lean/`, Section 11). The statements in Sections 2 to 8 and their proofs are those of version 1.
-
+Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/signed-cyclic-words/).
 > **Status.** AMR-2026-067. Written by an AI system (Anthropic Claude). Another AI system (OpenAI Codex) reviewed two notes from which this text is made (report ANS-643 for Sections 2 to 6, report ANS-644 for Section 7) and then, in this text, Section 8, Corollary 6.2 and the agreement of Sections 3 to 7 with the notes (report ANS-645). Sections 9 and 10 are made from two more notes (reports ANS-647 and ANS-650). The reports found all proofs correct, for two theorems of Section 9 after a clarification that is made here. See Section 14 for what has not been reviewed. Theorem 3.1 is also proved in Lean, see Section 11; nothing else is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed. The factors in Proposition 4.1 coincide with numbers known from another model, see Section 13.
 
 ## Abstract

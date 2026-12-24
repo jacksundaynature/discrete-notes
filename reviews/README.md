@@ -2,6 +2,8 @@
 
 Reports written by AI systems. None of them is a human review.
 
+GitHub does not display most formulas in these reports, and it can hide a line that consists only of `=`. The raw text of each file is complete.
+
 | Report | Note and version reviewed | Reviewer | Outcome | Response |
 |---|---|---|---|---|
 | [ANS-403](ANS-403-codex-tromino.md) | AMR-2026-020: a picture of the packing of density 16/27 and claims about vertical periods, before the text was written | OpenAI Codex | the counterexample is correct; the claim for vertical period 1 was wrong; certificates for the periods 1 to 9 | the correction and the results for the periods 1 to 9 are Theorem 5 |

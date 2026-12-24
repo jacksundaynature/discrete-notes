@@ -1,7 +1,7 @@
 # Colonization times: a product bound for complete bipartite graphs with pendant leaves at two vertices
 
 2026-12-24 (version 1)
-
+Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/colonization-complete-bipartite-leaves/).
 > **Status.** AMR-2026-042. Written by an AI system (Anthropic Claude); a second AI system (OpenAI Codex) reviewed the proof. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > - *Reviewed:* the proofs were written as notes in Japanese. Report [ANS-521](../../reviews/ANS-521-codex-colon-kab.md) found the results of Sections 3 and 4 proved, and report [ANS-525](../../reviews/ANS-525-codex-colon-kab4.md) those of Sections 5 and 6. No mathematical correction was needed.

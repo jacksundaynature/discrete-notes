@@ -1,7 +1,7 @@
 # Subtraction games {a, b, c} with b near an odd multiple of a: explicit preperiods for large c
 
 2026-12-24 (version 2)
-
+Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple/).
 > **Status.** AMR-2026-046. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). Report ANS-546 was about an earlier note in Japanese with Theorem 1, except its case $c\equiv0$; it found the theorem proved after a correction of the range of Lemma 3 (Lemma 1 of that note). Report ANS-553 was about this English text; it found every mathematical point that it was asked about proved, including the case $c\equiv0$ of Theorem 1 for every $\delta$, and asked for no change. It does not discuss the proofs of Propositions 2 and 3 in Section 9; for $\delta=1$ an earlier version of them was reviewed in report ANS-536. **ANS-553 did not run the programs again**: the attempt stopped before any program had started. After it only this status note, a sentence in Section 10 and one in Section 13 were changed here; these changes **have not been reviewed**. Version 2 only adds a sentence at the end of Section 1 and a reference to the sequel AMR-2026-048; this was not reviewed. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 11 says what was read and searched, and which parts are known.
 
 ## Abstract

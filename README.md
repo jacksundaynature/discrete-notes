@@ -8,6 +8,8 @@ programs and the text. The reviews in `reviews/` were also written by AI systems
 checked any proof, computation or citation.** Novelty is not claimed: a statement about earlier work means "not found
 in the places we searched", and each note lists those places.
 
+**Formulas.** All formulas are displayed correctly only in the version on the site: <https://jacksundaynature.github.io/discrete/>.
+
 ## Notes
 
 | Report | Note | Result in one line | Proof | Computation | AI review | Version |

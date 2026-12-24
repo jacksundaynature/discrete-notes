@@ -1,7 +1,7 @@
 # Subtraction games {a, b, c} with b near an odd multiple of a, II: the odd band
 
 2026-12-24 (version 2)
-
+Rendering note: all formulas are displayed correctly only in the [version on the site](https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple-odd-band/).
 > **Status.** AMR-2026-048. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). Report ANS-576 is about this text. It found Theorems 1, 2 and 3 proved under their stated hypotheses, and found one error of scope in an explanation in Section 1 (on the bound $C$), which has been corrected here. **It has limits**: the reviewer read our proofs before deriving every step, so the review was not blind; it did not run our full set of programs again, but compared parts of the results with programs of its own; and it did not check the literature. Reports ANS-564, ANS-567 and ANS-570 were about earlier notes (not published here) with the results of Sections 2 to 9; the gaps that they found are repaired in this text. The changes made after ANS-576, listed in `README.md`, **have not been reviewed**. Version 2 only adds a sentence in Section 1, a sentence at the end of Section 14 and a reference to the sequel AMR-2026-056; this was not reviewed. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 13 says what was read and searched.
 
 ## Abstract
