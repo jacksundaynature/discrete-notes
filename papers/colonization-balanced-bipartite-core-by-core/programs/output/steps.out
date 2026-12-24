@@ -1,0 +1,10 @@
+mode ok orders 1500
+  core (c>=1): net<=G(y)-G(w)        checks    48437 fail      0 min slack -0.00000
+  core (c=0): net<=P(y)-P(w)         checks    12392 fail      0 min slack 0.14842
+  inactive: net<=0                   checks    60999 fail      0 min slack -0.00000
+  side sum 1/y<1                     checks    25192 fail      0 min slack 0.00000
+  z: Z<=G^[l+1](y)                   checks    21046 fail      0 min slack 0.00000
+  X0 step (w>1)                      checks    12567 fail      0 min slack 0.12019
+  total C<=P(j)                      checks    21046 fail      0 min slack 0.00000
+  C = direct sum                     checks    21046 fail      0 min slack 0.00000
+  paid<=G_{c-1}(y/lam)               checks   142874 fail      0 min slack -0.00000

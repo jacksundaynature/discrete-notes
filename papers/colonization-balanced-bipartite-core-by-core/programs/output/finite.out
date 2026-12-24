@@ -1,0 +1,13 @@
+E: n=1,2,3  max E <= 0.05982932541377695   y*E<=1/8 and E<0.06: True
+B2: margin >= 0.06815380825785369 True
+B3: margin >= 0.05242752545335836 True
+H4: margin >= 0.04946245405854512 True
+B4: s=2 margin >= 0.09767 (a,b<16), 0.08856 (a or b>=16) True
+B4: s=3 margin >= 0.09621 (a,b<16), 0.14583 (a or b>=16) True
+B4: s=4 margin >= 0.21612 (a,b<16), 0.27392 (a or b>=16) True
+B4: s=5 margin >= 0.38238 (a,b<16), 0.45590 (a or b>=16) True
+B4: s=6 margin >= 0.48338 (a,b<16), 0.56378 (a or b>=16) True
+B4: s=7 margin >= 0.58891 (a,b<16), 0.63483 (a or b>=16) True
+B4: s=8 margin >= 0.67748 (a,b<16), 0.69436 (a or b>=16) True
+B4: s=9 margin >= 0.74244 (a,b<16), 0.74403 (a or b>=16) True
+ALL True

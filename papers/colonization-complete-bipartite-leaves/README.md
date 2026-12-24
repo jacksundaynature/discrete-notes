@@ -6,7 +6,9 @@ One vertex of a connected graph is occupied. In each step a uniformly random ver
 a uniformly random neighbour. [AMR-2026-024](../colonization-times/paper.md) studies which graph takes the longest time to be
 filled, and states a product inequality, (II), that would show that it is the star. This report proves (II) for every complete
 bipartite graph K_{a,b} with a, b ≥ 2 in which at most two vertices have pendant leaves, with any numbers of leaves.
-For general connected graphs (II) remains a conjecture.
+For general connected graphs (II) remains a conjecture. A supplement, [AMR-2026-043](../colonization-balanced-bipartite-core-by-core/paper.md),
+considers K_{s,s} with leaves at all vertices, but proves the inequality only for the orders that occupy all leaves at one vertex of
+K_{s,s} before the next one.
 
 ## Status
 

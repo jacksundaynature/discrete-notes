@@ -1,0 +1,8 @@
+N 49 l [2, 2, 2, 40] j 49 | all>form1 exactly: True | ratio all/form1 16339475243952/15395353758125 ~1.061325 | all<=j^j/j!: True ~0.0193
+worst order 3x40 1x3 2x3 0x3 3x1
+N 52 l [3, 3, 3, 40] j 38 | all>form1 exactly: True | ratio all/form1 323921997/293827456 ~1.102422 | all<=j^j/j!: True ~0.0095
+worst order 3x40 1x4 2x4 0x4 3x1
+N 47 l [0, 6, 6, 0, 0, 30] j 44 | all>form1 exactly: True | ratio all/form1 116602373459/115938682748 ~1.005724 | all<=j^j/j!: True ~0.0001
+worst order 5x30 2x7 4x1 0x1 3x1 1x7 5x1
+N 7 l [0, 0, 1, 0, 0, 1] j 6 | all>form1 exactly: False | ratio all/form1 1 ~1.000000 | all<=j^j/j!: True ~0.0907
+worst order 5x1 2x1 4x1 3x1 1x1 0x1 5x1 2x1

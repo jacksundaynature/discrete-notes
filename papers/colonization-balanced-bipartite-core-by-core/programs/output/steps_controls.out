@@ -1,0 +1,30 @@
+mode lam orders 300
+  core (c>=1): net<=G(y)-G(w)        checks     8945 fail   2276 min slack -5.09621
+  core (c=0): net<=P(y)-P(w)         checks     2447 fail      0 min slack 3.49651
+  inactive: net<=0                   checks    11464 fail      0 min slack -0.00000
+  side sum 1/y<1                     checks     4845 fail      0 min slack 0.00000
+  z: Z<=G^[l+1](y)                   checks     4131 fail     17 min slack -1.25276
+  X0 step (w>1)                      checks     2499 fail      0 min slack 0.13087
+  total C<=P(j)                      checks     4131 fail      0 min slack 0.00000
+  C = direct sum                     checks     4131 fail      0 min slack 0.00000
+  paid<=G_{c-1}(y/lam)               checks    26987 fail      0 min slack -0.00000
+mode g orders 300
+  core (c>=1): net<=G(y)-G(w)        checks     8544 fail    550 min slack -6.57925
+  core (c=0): net<=P(y)-P(w)         checks     2447 fail      0 min slack 0.11551
+  inactive: net<=0                   checks    11865 fail      0 min slack -0.00000
+  side sum 1/y<1                     checks     4788 fail      0 min slack 0.00063
+  z: Z<=G^[l+1](y)                   checks     4131 fail     23 min slack -2.81449
+  X0 step (w>1)                      checks     2499 fail      0 min slack 0.13087
+  total C<=P(j)                      checks     4131 fail      0 min slack 0.00000
+  C = direct sum                     checks     4131 fail      0 min slack 0.00000
+  paid<=G_{c-1}(y/lam)               checks    26987 fail   3987 min slack -6.57925
+mode neq orders 300
+  core (c>=1): net<=G(y)-G(w)        checks    14396 fail    806 min slack -3.12574
+  core (c=0): net<=P(y)-P(w)         checks     5905 fail      0 min slack 0.09531
+  inactive: net<=0                   checks    24307 fail      0 min slack -0.00000
+  side sum 1/y<1                     checks     5398 fail      0 min slack 0.00178
+  z: Z<=G^[l+1](y)                   checks     4460 fail     46 min slack -1.24479
+  X0 step (w>1)                      checks        0 fail      0 min slack 9000000000.00000
+  total C<=P(j)                      checks     4460 fail      0 min slack 0.00000
+  C = direct sum                     checks     4460 fail      0 min slack 0.00000
+  paid<=G_{c-1}(y/lam)               checks    49068 fail   5459 min slack -14.48494
