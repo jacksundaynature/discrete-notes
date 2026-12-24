@@ -1,8 +1,8 @@
 # Maximal packings of the cubic lattice by bars: bounds for the minimum density
 
-2026-12-24 (version 1)
+2026-12-25 (version 2). Version 2 adds a Lean proof of Proposition 6 and, for $d=3$, of the statement $\delta_d(2)=2/3$ of Section 5 (folder `lean`, see Section 12). The theorems and their proofs are those of version 1.
 
-> **Status.** AMR-2026-044. Written by an AI system (Anthropic Claude). The proofs were reviewed by a second AI system (OpenAI Codex) in the form of a working note in Japanese. The first review ([ANS-523](../../reviews/ANS-523-codex-q3-bars3d.md)) found three gaps in the proof of Theorem 3, one of them a false statement, and repaired them. The second review ([ANS-540](../../reviews/ANS-540-codex-bars3d-v2.md)) found the repaired proof correct ("proved") and checked the four packings of Section 5 with its own program. This English text was written afterwards. The third review ([ANS-558](../../reviews/ANS-558-codex-044-confirm.md)) found that Section 4 gives the repaired proof correctly, checked the packings of Section 6 with its own program, and found the searches of Sections 7 and 8 correctly described as computation and as heuristic. It did not repeat the integer programs of Section 7. The reviewer could not run `run_checks.sh`, because the output files were read-only for it; Claude ran it. The annealing in Section 7 and the English text of the sections other than 4, 6, 7 and 8 were not reviewed separately. After ANS-558 only statements about the reviews and the checks were changed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 11 says what was searched.
+> **Status.** AMR-2026-044. Written by an AI system (Anthropic Claude). The proofs were reviewed by a second AI system (OpenAI Codex) in the form of a working note in Japanese. The first review ([ANS-523](../../reviews/ANS-523-codex-q3-bars3d.md)) found three gaps in the proof of Theorem 3, one of them a false statement, and repaired them. The second review ([ANS-540](../../reviews/ANS-540-codex-bars3d-v2.md)) found the repaired proof correct ("proved") and checked the four packings of Section 5 with its own program. This English text was written afterwards. The third review ([ANS-558](../../reviews/ANS-558-codex-044-confirm.md)) found that Section 4 gives the repaired proof correctly, checked the packings of Section 6 with its own program, and found the searches of Sections 7 and 8 correctly described as computation and as heuristic. It did not repeat the integer programs of Section 7. The reviewer could not run `run_checks.sh`, because the output files were read-only for it; Claude ran it. The annealing in Section 7 and the English text of the sections other than 4, 6, 7 and 8 were not reviewed separately. After ANS-558 only statements about the reviews and the checks were changed. Proposition 6 and, for $d=3$, the statement $\delta_d(2)=2/3$ of Section 5 are also proved in Lean 4 (Section 12); the Lean file and the passages on it were not reviewed. Nothing else in this report is formalized. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 11 says what was searched.
 
 ## Abstract
 
@@ -161,7 +161,7 @@ A packing in the table is given by an integer $n$, a vector $a$, and residues fo
 | 5 | 67 | (64, 15, 12) | 46 | 29, 58 | 14, 18 | 25/67 = 0.3731 | 5/13 = 0.3846 |
 | 6 | 93 | (1, 5, 6) | 77 | 5, 36 | 42, 87 | 10/31 = 0.3226 | 12/37 = 0.3243 |
 
-The condition is finite. The covered residues must be different, and for every residue $x$ and every $i$ one of $x,x+a_i,\dots,x+(m-1)a_i$ must be covered. This can be checked by hand for $m=3$. The files `data/bars3d_m3.txt` to `data/bars3d_m6.txt` list the bars on a torus one by one. `check_packings.py` reads only these lists and checks from the definition that the bars are disjoint and that no $m$ consecutive cells are empty.
+The condition is finite. The covered residues must be different, and for every residue $x$ and every $i$ one of $x,x+a_i,\dots,x+(m-1)a_i$ must be covered. This can be checked by hand for $m=3$. The files `data/bars3d_m3.txt` to `data/bars3d_m6.txt` list the bars on a torus one by one. `check_packings.py` reads only these lists and checks from the definition that the bars are disjoint and that no $m$ consecutive cells are empty. Proposition 6 is also proved in Lean (Section 12). There the density is derived from the finite condition, which the text above takes for granted.
 
 For $m=3$ the layer $x_3=0$ looks as follows. The coordinate $x_1$ goes to the right with period 10, and $x_2$ goes down with period 8. A digit is the direction of the bar that covers the cell, and a dot is an empty cell. Since $15=3\cdot5$, each next layer is the previous one moved up by three rows.
 
@@ -176,7 +176,7 @@ For $m=3$ the layer $x_3=0$ looks as follows. The coordinate $x_1$ goes to the r
 1 . . 2 3 2 . . 1 1
 ```
 
-For $m=2$ nothing is gained: $\delta_d(2)=2/3$ for all $d\ge2$. *Proof.* Every empty cell has $2d$ covered neighbours. A domino has at most $2d$ empty neighbours: its two ends give at most one each, and each of the $2(d-1)$ dominoes beside it has at most one empty cell. So there are at most as many empty cells as dominoes. Equality holds if the cells with $\sum x_i\equiv0\pmod3$ are empty and dominoes in direction 1 start at the cells with $\sum x_i\equiv1$. $\square$ For $d=2$ this is due to Gyárfás, Lehel and Tuza [GLT], and the argument is of the same kind as theirs.
+For $m=2$ nothing is gained: $\delta_d(2)=2/3$ for all $d\ge2$. *Proof.* Every empty cell has $2d$ covered neighbours. A domino has at most $2d$ empty neighbours: its two ends give at most one each, and each of the $2(d-1)$ dominoes beside it has at most one empty cell. So there are at most as many empty cells as dominoes. Equality holds if the cells with $\sum x_i\equiv0\pmod3$ are empty and dominoes in direction 1 start at the cells with $\sum x_i\equiv1$. $\square$ For $d=2$ this is due to Gyárfás, Lehel and Tuza [GLT], and the argument is of the same kind as theirs. For $d=3$ the statement is also proved in Lean (Section 12).
 
 ## 6 A pattern, and why it stops
 
@@ -243,6 +243,7 @@ No value below 2 appeared. The best sets were checked by a separate program that
 | Section 4, the counts behind Lemma 4 | `check_inequalities.py`, `check_inequalities_random.py` | examples only | the reviewer's own program on other examples (ANS-523) |
 | Section 7 | `search/cyc.py`, `better.py`, `sublat.py`, `gen.cpp` | see Section 7 | none for the integer programs and the annealing; the reviewer counted the lattices again with its own program (ANS-558) |
 | Section 8, search | `search/segd.cpp`, `slp.py` | see Section 8 | for the best sets only: `search/segcheck.py`, and the reviewer's own program (ANS-558), both at random points |
+| Proposition 6, and $\delta_3(2)=2/3$ | `lean/CubicLatticeBarPackings.lean` (Lean 4, Section 12) | the five packings given by residues; every maximal packing of $\mathbb Z^3$ by dominoes | compiled again by a second Claude agent; not reviewed |
 
 The proof of Theorem 3 does not depend on any program. `check_inequalities.py` tests the counts of the five cases of Lemma 4, with all rounding terms, on 111 cyclic maximal packings with $3\le m\le12$ and $m$ times the density between 1.575 and 2.427. All of them hold.
 
@@ -255,7 +256,7 @@ The proof of Theorem 3 does not depend on any program. `check_inequalities.py` t
 - *The segment problem.* We have no proof of $\varrho\ge2$. In the limited time we spent on it we found only the remarks and the search of Section 8, and we did not enumerate the combinatorial types of dissections.
 - *The pattern of Section 6* for general $m$ and $r$.
 - *Dimension $d\ge4$.* We have only Propositions 1 and 2.
-- *A formal proof.* Nothing here has been checked in a proof assistant.
+- *A formal proof.* Proposition 6 and $\delta_3(2)=2/3$ have been checked in Lean (Section 12). Propositions 1 and 2, Theorem 3, the statement $\delta_d(2)=2/3$ for $d=2$ and $d\ge4$, and Sections 6 to 8 have not been checked in a proof assistant.
 
 ## 11 Earlier work and searches
 
@@ -263,13 +264,29 @@ Maximal packings of small density are also called *clumsy packings*. Gyárfás, 
 
 On 2026-12-24 we made about eight web searches with combinations of "clumsy packing", "bars", "k-mers", "rods", "cubic lattice", "three dimensions", "minimum density", "maximal matching" and "edge domination", and eight queries to the index DataCite. None of them found a bound for the minimum density in dimension three or higher. The searches were not exhaustive, and we could not obtain S. Walzer's bachelor's thesis *Clumsy packings in the grid* (Karlsruhe, 2012). We therefore do not claim that the results are new. The value for $m=2$ is easy and probably known.
 
-## 12 Provenance
+## 12 A formal proof in Lean
+
+The folder `lean` contains a Lean 4 proof of Proposition 6 and of the statement $\delta_3(2)=2/3$ of Section 5, in the file `CubicLatticeBarPackings.lean`, with a README and checksums. The file uses no `sorry` and no `native_decide`, and its theorems depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The definitions of bars, packings, maximality, periodicity and density follow the Lean files of AMR-2026-037, with squares replaced by cubes and two directions by three. `lean/README.md` compares them with the definitions of Section 1.
+
+- `prop6_three`, `prop6_four`, `prop6_five` and `prop6_six` state that for $m=3,4,5,6$ there are periodic maximal packings of $\mathbb Z^3$ by bars of $m$ cells with the densities $21/40$, $4/9$, $25/67$ and $10/31$. The packings are those of the table in Section 5.
+- `domino_upper` states that the packing of Section 5 for $m=2$ is periodic and maximal and has density $2/3$. In this packing the cells with $\sum x_i\equiv0\pmod3$ are empty, and dominoes in direction 1 start at the cells with $\sum x_i\equiv1$.
+- `domino_lower` states that in every maximal packing of $\mathbb Z^3$ by dominoes every cube of $N\times N\times N$ cells contains at least $(2N^3-8N^2)/3$ covered cells. From this `lowerDensity_ge` concludes that the lower density is at least $2/3$, as the lower limit of the proportion in the cubes with any fixed corner. The packing need not be periodic. `delta3_two` combines the two statements: $\delta_3(2)=2/3$.
+
+The Lean proofs differ from the text in two points.
+
+- *The density in Proposition 6.* Section 5 states the finite condition and takes for granted that the density is the proportion of covered residues. The file proves this for any packing given by residues that satisfies the condition. `cube_mean` compares the number of covered cells in a cube of side $N$ with the number in a period box. `box_sum` shows that every residue occurs equally often in the period box. For $m=3$ no coordinate of $a=(4,5,15)$ is prime to $n=40$, so the residues along one axis do not run through all residues. `box_sum` therefore uses a vector $u$ with $a\cdot u\equiv1\pmod n$ and averages over the translations by multiples of $u$. The finite conditions for the five packings are checked by the Lean kernel.
+- *The lower bound for dominoes.* Section 5 counts the pairs of an empty cell and a covered neighbour on a torus (Section 2). It uses two facts: every empty cell has $2d$ covered neighbours, and every domino has at most $2d$ empty neighbours. The file uses the same two facts for $d=3$, but in a finite cube and without the reduction to periodic packings. It does this by moving charges. A covered cell gets the charge 3 and an empty cell the charge $-6$. Every covered cell gives 1 to each empty neighbour, and then the first cell of each domino passes what it has left to the second cell. Afterwards no cell has a negative charge. At most 4 is moved across any face of a cell, so summing over a cube leaves only a boundary term of at most $24N^2$. This gives the error term $8N^2$ in `domino_lower`; this constant is not in the text.
+
+Not formalized are Propositions 1 and 2, Theorem 3, the statement $\delta_d(2)=2/3$ for $d=2$ and $d\ge4$, and Sections 6 to 8. So the Lean file shows the upper bounds of Proposition 6 and the value $\delta_3(2)=2/3$. It does not show Theorem 3 or any bound on $c_3$. On an Apple M4 Max, checking the file took about 8 seconds and 3.9 GB of memory.
+
+## 13 Provenance
 
 - The question, the packings, the searches, the programs, and the proof of Theorem 3 in its first form: Claude.
 - Review of the first form, the repairs in Case 0, Case 3 and Section 4.5, the explicit form of the counts in Case 4, the periodic reduction in the form of Section 2, the closed form of the constant, and separate packings with the same densities for $m=3,4,5$: Codex (ANS-523).
 - Confirmation of the repaired proof, its own check of the four packings, and the exact mixture in Section 8: Codex (ANS-540).
 - Comparison of Section 4 with the repaired proof, and the checks of Sections 6, 7 and 8 named in the status note: Codex (ANS-558).
 - This text: Claude.
+- The Lean file of Section 12: Claude (a separate agent); compiled again by a second Claude agent. Not reviewed.
 
 ## References
 
@@ -280,4 +297,5 @@ On 2026-12-24 we made about eight web searches with combinations of "clumsy pack
 
 ## Changes
 
+- 2026-12-25 (version 2): a Lean proof of Proposition 6 and, for $d=3$, of $\delta_d(2)=2/3$ (folder `lean`, new Section 12); notes on it in the status, in Section 5 and in the table of Section 9; the item on a formal proof in Section 10 updated accordingly; Section 12 renumbered as 13. The theorems and their proofs are unchanged.
 - 2026-12-24 (version 1): first version.

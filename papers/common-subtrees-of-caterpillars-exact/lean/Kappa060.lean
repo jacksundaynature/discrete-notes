@@ -13,6 +13,12 @@ some set of `m` leaves.
 * `upper060`, `lower060` : the two bounds for `m ≥ 5` (Proposition 3 with Lemma 2).
 * `upper4_config` : the upper bound for `m = 4` (the remark at the end of Section 2).
 * `lemma2_upper`, `lemma2_lower` : Lemma 2, `s(σ) = 1 + j(σ)`.
+* `sval_eq`, `prop3` : Lemma 2 as an equation for `s(σ)` (an `sSup`), and Proposition 3 as
+  stated in the report (added in version 3).
+
+Added in version 3, at the end of the file: the results of AMR-2026-055 for `κ`, derived from
+`kappa_eq`: `kappa2_eq` (its Theorem 1), `kappa_upper_bound` (Theorem 2), `kappa_gt_N`
+(Theorem 3), `cor4a` and `cor4b` (Corollary 4).
 
 The first part of the file (up to `Forces`) is the formalization of AMR-2026-055 that this
 proof builds on: the quartet description `Agree`, `m`-configurations `Grouped` and Lemma 5
@@ -2591,3 +2597,248 @@ end Caterpillars
 #print axioms Caterpillars.lemma2_lower
 #print axioms Caterpillars.lemma5
 #print axioms Caterpillars.theorem3
+
+/-! ## Additions (version 3): Proposition 3 of AMR-2026-060, and the results of AMR-2026-055
+for `κ`, derived from the exact value -/
+
+
+open Finset
+
+namespace Caterpillars
+
+section Ext
+
+variable {K : ℕ}
+
+/-! ### Proposition 3 of AMR-2026-060 -/
+
+/-- `s(σ)`: the largest number of points with `K + 1` injective orders that satisfy `σ`. -/
+noncomputable def sval (σ : (Fin K → Bool) → Pat) : ℕ :=
+  sSup {n | ∃ (β : Type) (_ : Fintype β) (_ : DecidableEq β) (π : Fin (K + 1) → β → ℕ),
+    (∀ i, Function.Injective (π i)) ∧ Fintype.card β = n ∧ ∀ ε, SatOn π univ ε (σ ε)}
+
+/-- **Lemma 2 of AMR-2026-060, as an equation.** `s(σ) = 1 + j(σ)`. -/
+theorem sval_eq (σ : (Fin K → Bool) → Pat) : sval σ = 1 + jc σ := by
+  apply le_antisymm
+  · apply csSup_le
+    · obtain ⟨β, hF, hD, π, hπ, hc, hs⟩ := lemma2_lower σ
+      exact ⟨_, β, hF, hD, π, hπ, hc, hs⟩
+    · rintro n ⟨β, hF, hD, π, hπ, rfl, hs⟩
+      have := lemma2_upper hπ univ σ hs
+      rwa [card_univ] at this
+  · apply le_csSup
+    · refine ⟨1 + jc σ, ?_⟩
+      rintro n ⟨β, hF, hD, π, hπ, rfl, hs⟩
+      have := lemma2_upper hπ univ σ hs
+      rwa [card_univ] at this
+    · obtain ⟨β, hF, hD, π, hπ, hc, hs⟩ := lemma2_lower σ
+      exact ⟨β, hF, hD, π, hπ, hc, hs⟩
+
+lemma sum_pat {R : Type*} [AddCommMonoid R] (f : Pat → R) :
+    ∑ p, f p = f Pat.L + f Pat.M + f Pat.H := by
+  show ∑ p ∈ ({Pat.L, Pat.M, Pat.H} : Finset Pat), f p = _
+  rw [sum_insert (by decide), sum_insert (by decide), sum_singleton, add_assoc]
+
+/-- The weight of a letter: `w` at `M`, and `1` at `L` and `H`. -/
+def wt (w : ℕ) (p : Pat) : ℕ := if p = Pat.M then w else 1
+
+lemma prod_wt {ι : Type*} [Fintype ι] (w : ℕ) (σ : ι → Pat) :
+    ∏ e, wt w (σ e) = w ^ #(univ.filter fun e => σ e = Pat.M) := by
+  unfold wt
+  rw [prod_ite, prod_const, prod_const_one, mul_one]
+
+lemma card_M {ι : Type*} [Fintype ι] (σ : ι → Pat) :
+    #(univ.filter fun e => σ e = Pat.M) = Fintype.card ι - #(univ.filter fun e => σ e ≠ Pat.M) := by
+  have := card_filter_add_card_filter_not (s := (univ : Finset ι)) (fun e => σ e = Pat.M)
+  rw [card_univ] at this
+  simp only [ne_eq]
+  omega
+
+/-- The sum over all patterns: `Σ_σ w^(#M) = (w + 2)^N`. -/
+lemma sum_A {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ℕ) :
+    ∑ σ : ι → Pat, ∏ e, wt w (σ e) = (w + 2) ^ Fintype.card ι := by
+  rw [← Fintype.prod_sum (fun (_ : ι) p => wt w p)]
+  rw [prod_const, card_univ, sum_pat]
+  simp [wt]
+  ring
+
+/-- `Σ_σ w^(#M) · j(σ) = 2 N (w + 2)^(N-1)`. -/
+lemma sum_B {ι : Type*} [Fintype ι] [DecidableEq ι] (w : ℕ) :
+    ∑ σ : ι → Pat, (∏ e, wt w (σ e)) * #(univ.filter fun e => σ e ≠ Pat.M) =
+      Fintype.card ι * (2 * (w + 2) ^ (Fintype.card ι - 1)) := by
+  have h1 : ∀ σ : ι → Pat, (∏ e, wt w (σ e)) * #(univ.filter fun e => σ e ≠ Pat.M) =
+      ∑ e₀, ∏ e, (if e = e₀ then (if σ e = Pat.M then 0 else 1) else wt w (σ e)) := by
+    intro σ
+    rw [card_filter, mul_sum]
+    apply sum_congr rfl
+    intro e₀ _
+    rw [Fintype.prod_eq_mul_prod_compl e₀, Fintype.prod_eq_mul_prod_compl e₀ (fun e => _)]
+    simp only [if_true]
+    have : ∏ i ∈ {e₀}ᶜ, (if i = e₀ then (if σ i = Pat.M then 0 else 1) else wt w (σ i)) =
+        ∏ i ∈ {e₀}ᶜ, wt w (σ i) := by
+      apply prod_congr rfl
+      intro i hi
+      rw [if_neg (by simpa using hi)]
+    rw [this]
+    by_cases h : σ e₀ = Pat.M <;> simp [h, wt]
+  simp_rw [h1]
+  rw [sum_comm]
+  have h2 : ∀ e₀ : ι, ∑ σ : ι → Pat, ∏ e, (if e = e₀ then (if σ e = Pat.M then 0 else 1)
+      else wt w (σ e)) = 2 * (w + 2) ^ (Fintype.card ι - 1) := by
+    intro e₀
+    rw [← Fintype.prod_sum (fun e p => if e = e₀ then (if p = Pat.M then (0 : ℕ) else 1)
+      else wt w p)]
+    rw [Fintype.prod_eq_mul_prod_compl e₀]
+    simp only [if_true]
+    have : ∏ i ∈ {e₀}ᶜ, ∑ p : Pat, (if i = e₀ then (if p = Pat.M then (0 : ℕ) else 1)
+        else wt w p) = ∏ i ∈ ({e₀}ᶜ : Finset ι), (w + 2) := by
+      apply prod_congr rfl
+      intro i hi
+      simp only [if_neg (show i ≠ e₀ by simpa using hi)]
+      rw [sum_pat]
+      simp [wt]
+      ring
+    rw [this, prod_const, card_compl, card_singleton, sum_pat]
+    simp
+  simp_rw [h2]
+  rw [sum_const, card_univ, smul_eq_mul]
+
+/-- **Proposition 3 of AMR-2026-060.** For `k = K + 1 ≥ 2`, `m ≥ 5` and `q = m - 3`:
+`κ_k(m) - 1 = Σ_σ (q - 2)^(N - j(σ)) s(σ)`, the sum over all `3^N` patterns, `N = 2^K`. -/
+theorem prop3 (K m : ℕ) (hK : 1 ≤ K) (hm : 5 ≤ m) :
+    kappa K m - 1 = ∑ σ : (Fin K → Bool) → Pat, (m - 5) ^ (2 ^ K - jc σ) * sval σ := by
+  rw [kappa_eq K m hK (by omega), Nat.add_sub_cancel]
+  have hN : Fintype.card (Fin K → Bool) = 2 ^ K := by simp
+  have e1 : ∀ σ : (Fin K → Bool) → Pat, (m - 5) ^ (2 ^ K - jc σ) * sval σ =
+      (∏ ε, wt (m - 5) (σ ε)) + (∏ ε, wt (m - 5) (σ ε)) * #(univ.filter fun e => σ e ≠ Pat.M) := by
+    intro σ
+    rw [sval_eq, prod_wt, card_M, hN, jc]
+    ring
+  simp_rw [e1]
+  rw [sum_add_distrib, sum_A, sum_B, hN, show m - 5 + 2 = m - 3 by omega]
+  have hp : 1 ≤ 2 ^ K := Nat.one_le_two_pow
+  obtain ⟨t, ht⟩ : ∃ t, 2 ^ K = t + 1 := ⟨2 ^ K - 1, by omega⟩
+  rw [ht, Nat.add_sub_cancel, pow_succ, pow_succ]
+  have : 2 ^ K * 2 = 2 * (t + 1) := by rw [ht]; ring
+  rw [this]
+  ring
+
+/-! ### AMR-2026-055 from the exact value -/
+
+/-- **Theorem 1 of AMR-2026-055.** `κ_2(m) = m² - 2m - 2` for `m ≥ 4`. -/
+theorem kappa2_eq (m : ℕ) (hm : 4 ≤ m) : kappa 1 m = m ^ 2 - 2 * m - 2 := by
+  rw [kappa_eq 1 m le_rfl hm]
+  obtain ⟨t, rfl⟩ : ∃ t, m = t + 4 := ⟨m - 4, by omega⟩
+  simp only [show t + 4 - 3 = t + 1 by omega]
+  norm_num
+  ring_nf
+  omega
+
+/-- **Theorem 2 of AMR-2026-055.** `κ_k(m) ≤ 2^k (m-3)^(2^(k-1)) + 1` for `k = K + 1 ≥ 2`,
+`m ≥ 5`. -/
+theorem kappa_upper_bound (K m : ℕ) (hK : 1 ≤ K) (hm : 5 ≤ m) :
+    kappa K m ≤ 2 ^ (K + 1) * (m - 3) ^ (2 ^ K) + 1 := by
+  rw [kappa_eq K m hK (by omega)]
+  obtain ⟨t, ht⟩ : ∃ t, 2 ^ K = t + 1 := ⟨2 ^ K - 1, by have := @Nat.one_le_two_pow K; omega⟩
+  rw [ht, Nat.add_sub_cancel, pow_succ (m - 3) t]
+  have hq : 2 ≤ m - 3 := by omega
+  have h4 : 4 ≤ 2 ^ (K + 1) := by
+    calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ (K + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have key : m - 3 + 2 ^ (K + 1) ≤ 2 ^ (K + 1) * (m - 3) := by nlinarith
+  have := Nat.mul_le_mul_left ((m - 3) ^ t) key
+  nlinarith [this]
+
+lemma binom_aux (q : ℕ) : ∀ h : ℕ, q ^ h * (q + 4 * (h + 1)) ≤ (q + 4) ^ (h + 1)
+  | 0 => by simp
+  | h + 1 => by
+    have ih := binom_aux q h
+    have e : (q + 4) ^ (h + 2) = (q + 4) * (q + 4) ^ (h + 1) := by ring
+    rw [e]
+    have : q ^ (h + 1) * (q + 4 * (h + 1 + 1)) ≤ (q + 4) * (q ^ h * (q + 4 * (h + 1))) := by
+      have e2 : q ^ (h + 1) = q * q ^ h := by ring
+      rw [e2]
+      have : q * (q + 4 * (h + 1 + 1)) ≤ (q + 4) * (q + 4 * (h + 1)) := by nlinarith
+      calc q * q ^ h * (q + 4 * (h + 1 + 1)) = q ^ h * (q * (q + 4 * (h + 1 + 1))) := by ring
+        _ ≤ q ^ h * ((q + 4) * (q + 4 * (h + 1))) := Nat.mul_le_mul_left _ this
+        _ = (q + 4) * (q ^ h * (q + 4 * (h + 1))) := by ring
+    exact this.trans (Nat.mul_le_mul_left _ ih)
+
+/-- **Corollary 4(b) of AMR-2026-055.** `κ_k(m) ≤ ((m-3)(m+1))^(2^(k-2)) + 1` for
+`k = K + 1 ≥ 2`, `m ≥ 4`. -/
+theorem cor4b (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    kappa K m ≤ ((m - 3) * (m + 1)) ^ (2 ^ (K - 1)) + 1 := by
+  rw [kappa_eq K m hK (by omega)]
+  apply Nat.add_le_add_right
+  set q := m - 3 with hq
+  have hm1 : m + 1 = q + 4 := by omega
+  rw [hm1]
+  obtain ⟨h, hh⟩ : ∃ h, 2 ^ (K - 1) = h + 1 :=
+    ⟨2 ^ (K - 1) - 1, by have := @Nat.one_le_two_pow (K - 1); omega⟩
+  have hN : 2 ^ K = 2 * (h + 1) := by
+    rw [← hh, ← pow_succ']; congr 1; omega
+  have hK1 : 2 ^ (K + 1) = 4 * (h + 1) := by rw [pow_succ, hN]; ring
+  rw [hN, hK1, hh, show 2 * (h + 1) - 1 = (h + 1) + h by omega, pow_add, mul_assoc, mul_pow]
+  exact Nat.mul_le_mul_left _ (binom_aux q h)
+
+/-- **Corollary 4(a) of AMR-2026-055.** For `k = K + 1 ≥ 2` and `m ≥ 5`, with logarithms to
+base 2: `2^(k-1) log₂(m-3) < log₂ κ_k(m) ≤ 2^(k-1) log₂(m-3) + k + 1`. -/
+theorem cor4a (K m : ℕ) (hK : 1 ≤ K) (hm : 5 ≤ m) :
+    (2 : ℝ) ^ K * Real.logb 2 ((m : ℝ) - 3) < Real.logb 2 (kappa K m) ∧
+      Real.logb 2 (kappa K m) ≤ (2 : ℝ) ^ K * Real.logb 2 ((m : ℝ) - 3) + (K + 1) + 1 := by
+  have hq : ((m : ℝ) - 3) = ((m - 3 : ℕ) : ℝ) := by
+    rw [Nat.cast_sub (by omega)]; norm_num
+  have hlogpow : (2 : ℝ) ^ K * Real.logb 2 ((m : ℝ) - 3) =
+      Real.logb 2 ((((m - 3) ^ (2 ^ K) : ℕ)) : ℝ) := by
+    rw [hq, Nat.cast_pow, Real.logb_pow]; push_cast; ring
+  rw [hlogpow]
+  have hlow : (m - 3) ^ (2 ^ K) < kappa K m := by
+    rw [kappa_eq K m hK (by omega)]
+    obtain ⟨t, ht⟩ : ∃ t, 2 ^ K = t + 1 := ⟨2 ^ K - 1, by have := @Nat.one_le_two_pow K; omega⟩
+    rw [ht, Nat.add_sub_cancel, pow_succ]
+    have : (m - 3) ^ t * (m - 3) ≤ (m - 3) ^ t * (m - 3 + 2 ^ (K + 1)) :=
+      Nat.mul_le_mul_left _ (by omega)
+    omega
+  have hup : kappa K m ≤ 2 ^ (K + 2) * (m - 3) ^ (2 ^ K) := by
+    have h1 := kappa_upper_bound K m hK hm
+    have h2 : 1 ≤ (m - 3) ^ (2 ^ K) := Nat.one_le_pow _ _ (by omega)
+    have : 2 ^ (K + 2) = 2 ^ (K + 1) * 2 := by ring
+    rw [this]
+    have h3 : 1 ≤ 2 ^ (K + 1) * (m - 3) ^ (2 ^ K) :=
+      Nat.mul_pos (by positivity) (pow_pos (by omega : 0 < m - 3) _)
+    nlinarith
+  have hpos : (0 : ℝ) < (((m - 3) ^ (2 ^ K) : ℕ) : ℝ) := by
+    have : 0 < (m - 3) ^ (2 ^ K) := pow_pos (by omega : 0 < m - 3) _
+    exact_mod_cast this
+  have hb : (1 : ℝ) < 2 := by norm_num
+  constructor
+  · exact Real.logb_lt_logb hb hpos (by exact_mod_cast hlow)
+  · calc Real.logb 2 (kappa K m) ≤ Real.logb 2 (((2 ^ (K + 2) * (m - 3) ^ (2 ^ K) : ℕ)) : ℝ) :=
+          Real.logb_le_logb_of_le hb (by exact_mod_cast (lt_of_le_of_lt (Nat.zero_le _) hlow))
+            (by exact_mod_cast hup)
+      _ = (K + 2) * Real.logb 2 2 + Real.logb 2 (((m - 3) ^ (2 ^ K) : ℕ) : ℝ) := by
+          rw [Nat.cast_mul, Real.logb_mul (by positivity) hpos.ne', Nat.cast_pow, Real.logb_pow]
+          push_cast; ring
+      _ = _ := by rw [Real.logb_self_eq_one hb]; ring
+
+/-- **Theorem 3 of AMR-2026-055, for `κ`.** `κ_k(m) > N_(2^(k-1))` for `k = K + 1 ≥ 2`,
+`m ≥ 4`, where `N_2 = (m-3)(m+1)` and `N_(j+1) = (m-3) N_j + 2` (`Nr m r` is `N_(2+r)`). -/
+theorem kappa_gt_N (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) : Nr m (2 ^ K - 2) < kappa K m := by
+  obtain ⟨hF, -⟩ := kappa060 K m hK hm
+  obtain ⟨β, _, _, π, hπ, hc, hno⟩ := theorem3 K m hK hm
+  rw [kappa_eq K m hK hm]
+  by_contra h
+  obtain ⟨S, hS, hA⟩ := hF β π hπ (by rw [hc]; unfold Bnd; omega)
+  exact hno S hS hA
+
+end Ext
+
+end Caterpillars
+
+#print axioms Caterpillars.prop3
+#print axioms Caterpillars.sval_eq
+#print axioms Caterpillars.kappa2_eq
+#print axioms Caterpillars.kappa_upper_bound
+#print axioms Caterpillars.cor4a
+#print axioms Caterpillars.cor4b
+#print axioms Caterpillars.kappa_gt_N

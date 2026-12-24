@@ -6,7 +6,7 @@
 κ_k(m) = (m-3)^(2^(k-1) - 1) (m - 3 + 2^k) + 1     for all k ≥ 2 and m ≥ 4.
 ```
 
-Both bounds are proved, for m ≥ 5 and for m = 4. The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+Both bounds are proved, for m ≥ 5 and for m = 4. Version 3 of the file adds Proposition 3 of the report as stated there, and the results of AMR-2026-055 for κ, derived from the exact value (see the section "Added in version 3"). The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
 ## What is proved
 
@@ -21,6 +21,8 @@ The number of caterpillars is k = K + 1. `Bnd K m` is (m-3)^(2^K - 1) (m - 3 + 2
 | `Caterpillars.upper4_config` | Upper bound for m = 4: K + 1 orders on more than 2^(K+1) + 1 points have a 4-configuration (the remark at the end of Section 2 of the report). |
 | `Caterpillars.lemma2_upper` | Lemma 2, upper bound: if the orders on a set C satisfy the pattern σ, then \|C\| ≤ 1 + j(σ). |
 | `Caterpillars.lemma2_lower` | Lemma 2, lower bound: for every pattern σ there are orders on 1 + j(σ) points that satisfy σ. |
+| `Caterpillars.sval_eq` | Lemma 2 as an equation: `sval σ = 1 + jc σ`, where `sval σ` (s(σ) of the report) is the `sSup` of the numbers of points with K + 1 injective orders that satisfy σ. *Added in version 3.* |
+| `Caterpillars.prop3` | Proposition 3 as stated in the report: for K ≥ 1 and m ≥ 5, `kappa K m - 1 = ∑ σ, (m - 5) ^ (2 ^ K - jc σ) * sval σ`, the sum over all 3^N patterns (N = 2^K types; q − 2 = m − 5). *Added in version 3.* |
 
 The lower bound for m = 4 is Theorem 3 of AMR-2026-055 (`Caterpillars.theorem3`, contained in the file), whose example has N_(2^(k−1)) = 2^k + 1 points for m = 4 (`Nr4`).
 
@@ -35,6 +37,22 @@ All statements are about natural numbers. The subtractions are not truncated und
 - in the count of the construction, q^r (1 + j) + 2 r q^(r−1) (with q = m − 3), the term q^(r−1) is multiplied by 2r, so the value of r − 1 at r = 0 does not matter;
 - the number of middle blocks q − 2 is exact for q ≥ 2;
 - the label values m − 4 and m − 5 of the upper bound are used only for m ≥ 5.
+
+## Added in version 3: the results of AMR-2026-055 for κ
+
+The following theorems state the results of AMR-2026-055 for `kappa K m` (with k = K + 1). They are derived from `kappa_eq` by arithmetic; they do **not** formalize the proofs of AMR-2026-055 (Lemma 6 and Proposition 7, which use Greene's theorem, remain unformalized).
+
+| Theorem | Statement |
+|---|---|
+| `Caterpillars.kappa2_eq` | Theorem 1 of AMR-2026-055: `kappa 1 m = m ^ 2 - 2 * m - 2` for m ≥ 4. |
+| `Caterpillars.kappa_upper_bound` | Theorem 2: `kappa K m ≤ 2 ^ (K + 1) * (m - 3) ^ (2 ^ K) + 1` for K ≥ 1, m ≥ 5. |
+| `Caterpillars.kappa_gt_N` | Theorem 3: `Nr m (2 ^ K - 2) < kappa K m` for K ≥ 1, m ≥ 4, where `Nr m r` is N_(2+r) (N_2 = (m−3)(m+1), N_(j+1) = (m−3) N_j + 2). This one uses `theorem3` and the upper bound of `kappa060`. |
+| `Caterpillars.cor4a` | Corollary 4(a), with logarithms to base 2 (`Real.logb 2`) as in AMR-2026-055: 2^K log₂(m − 3) < log₂ κ ≤ 2^K log₂(m − 3) + (K + 1) + 1 for K ≥ 1, m ≥ 5 (2^(k−1) = 2^K and k + 1 = K + 2). |
+| `Caterpillars.cor4b` | Corollary 4(b): `kappa K m ≤ ((m - 3) * (m + 1)) ^ (2 ^ (K - 1)) + 1` for K ≥ 1, m ≥ 4. The inequality used is q^(h−1)(q + 4h) ≤ (q + 4)^h (`binom_aux`). |
+
+**Proposition 3.** With Lemma 2 (`sval_eq`) and the exact value (`kappa_eq`), Proposition 3 reduces to the identity Σ_σ w^(#M(σ)) (1 + j(σ)) = (w + 2)^N + 2N (w + 2)^(N−1) for w = q − 2. The proof expands the product Π_ε Σ_p over the types (`Fintype.prod_sum`) and does not count patterns by binomial coefficients (`sum_A`, `sum_B`). The proof of the report counts points of classes directly; that count is the one used for the upper bound (`upper060_config`), see below.
+
+**Natural numbers in the additions.** m − 5 ≥ 0 and m − 3 ≥ 2 for m ≥ 5; m − 3 ≥ 1 for m ≥ 4; 2^K − jc σ is the number of types with the letter M, since jc σ ≤ 2^K; K − 1 ≥ 0 and 2^(K−1) ≥ 1 for K ≥ 1; in `kappa K m - 1` the value of `kappa K m` is at least 1.
 
 ## Definitions
 
@@ -81,6 +99,6 @@ The file is a single module that only imports `Mathlib`. No Lake project is incl
 lean Kappa060.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 24 seconds and 7 GB of memory, most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 26 seconds and 6.9 GB of memory, most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.
