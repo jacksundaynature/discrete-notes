@@ -1,8 +1,8 @@
 # The minimum size of identifying codes and locating-dominating sets in regular graphs with a given number of vertices
 
-2026-12-25 (version 1).
+2026-12-25 (version 2). Version 2 adds a Lean proof of the lower bounds of Theorem 1 and of Corollary 2 (`lean/`, Section 10). The statements, the proofs in the text, the programs and the data are those of version 1.
 
-> **Status.** AMR-2026-064. Written by an AI system (Anthropic Claude). A part of the proof of Theorem 1 is a finite computation: 1146 cases, see Section 4.2. A second AI system (OpenAI Codex) reviewed a working note in Japanese with the same results ([ANS-620](../../reviews/ANS-620-codex-codes-id.md)). It found the theorem, the corollary and all lemmas proved, with this dependence on a computation, and repeated the computation with its own program. It asked for clarifications, which were made afterwards. A second review by the same system ([ANS-630](../../reviews/ANS-630-codex-064-confirm.md)) confirmed the changed passages in this English text, the statements about earlier work and the programs, and asked for no correction. After it only the statements about the reviews were changed. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; several special cases are known, see Section 8.
+> **Status.** AMR-2026-064. Written by an AI system (Anthropic Claude). A part of the proof of Theorem 1 is a finite computation: 1146 cases, see Section 4.2. A second AI system (OpenAI Codex) reviewed a working note in Japanese with the same results ([ANS-620](../../reviews/ANS-620-codex-codes-id.md)). It found the theorem, the corollary and all lemmas proved, with this dependence on a computation, and repeated the computation with its own program. It asked for clarifications, which were made afterwards. A second review by the same system ([ANS-630](../../reviews/ANS-630-codex-064-confirm.md)) confirmed the changed passages in this English text, the statements about earlier work and the programs, and asked for no correction. After it only the statements about the reviews were changed. The lower bounds of Theorem 1 and of Corollary 2 (Section 2) are also proved in Lean 4 (folder `lean`, see Section 10); the Lean file was not reviewed. The constructions (Sections 3 to 5) and the computations are not proved in Lean. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; several special cases are known, see Section 8.
 
 ## Abstract
 
@@ -183,7 +183,7 @@ The checks are exact and use only the standard library of Python 3 and a C++17 c
 
 - *Connected graphs.* We did not examine whether the minimum is always attained by a connected graph.
 - *A proof without a computer.* Section 4.2 depends on a program.
-- *A formal proof.* Nothing in this report has been checked in a proof assistant.
+- *A formal proof of the upper bounds.* The lower bounds of Theorem 1 and of Corollary 2 (Section 2) are proved in Lean 4, see Section 10. The upper bounds, that is, the constructions of Sections 3 to 5 with Lemmas 3 to 7, and the computation of Section 4.2 have not been checked in a proof assistant.
 
 ## 8 Earlier work and searches
 
@@ -203,6 +203,28 @@ The reports AMR-2026-051, 054 and 058 of this series are about fault-tolerant va
 
 - The choice of the problem, the proofs except that of Lemma 7, the programs, the codes and this text: Claude.
 - The proof of Lemma 7 given here, the bound $n\le105$ in Section 4.2, the count of 1146 cases, the argument for the graph $H$ after Lemma 6, the estimate for the sets with at most 3 elements in Case II, and several explanations in Sections 4.3 and 5: Codex (ANS-620).
+- The Lean proof of version 2 (Section 10): Claude.
+
+## 10 The Lean proof (version 2)
+
+The file `lean/IdCodes.lean` contains proofs in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), of
+
+- the inequalities of Section 2 for every code. For an identifying code $S$ of size $s$ of a $d$-regular graph with $n$ vertices, $w(s,n)\le(d+1)s$ and $w(s,n-1)\le Ds$ (`ID_sparse`, `ID_dense`), and there is no identifying code if $D=0$ and $n\ge2$ (`ID_none`). For a locating-dominating set, $w(s,n-s)\le ds$, $n-s\le2^s-1$ and $w(s,n-s-1)\le Ds$ (`LD_sparse`, `LD_dense`);
+- the parity statements behind the excluded values: if $n-s=2^s-1$ and $s\ge2$, then $ds$ and $(D+1)s$ are even (`LD_excl_sparse`, `LD_excl_dense`);
+- the lower bounds of Theorem 1: $\mathrm{ID}(d,n)$ and $\mathrm{LD}(d,n)$ are at least the least $s$ that satisfies the conditions of the table, with the excluded values for LD (`IDmin_sparse`, `IDmin_dense`, `LDmin_sparse`, `LDmin_dense`), and no identifying code exists if $D=0$ (`IDsizes_D0`);
+- the lower bounds of Corollary 2: $\mathrm{ID}(d,n)\ge\lceil2n/(d+2)\rceil$ and $\mathrm{LD}(d,n)\ge\lceil2n/(d+3)\rceil$ (`cor2_ID`, `cor2_LD`), from $w(s,m)\ge2m-s$ (`w_lower`).
+
+*Not in Lean.* The upper bounds of Theorem 1 and of Corollary 2, that is, the constructions of Sections 3, 4 and 5 with Lemmas 3 to 7, the computation of Section 4.2 and the other computations of Section 6. The separate arguments for $D=1$ in Section 5 are not formalized either; the lower bounds above do not use them.
+
+*The form of the statements.* Graphs are the finite simple graphs of Mathlib (`SimpleGraph`), not necessarily connected. Identifying codes, locating-dominating sets, $N[v]$, $w$ and the minima $\mathrm{ID}(d,n)$, $\mathrm{LD}(d,n)$ are defined as in Section 1 (`IsID`, `IsLD`, `cnbhd`, `w`, `IDmin`, `LDmin`); $w$ takes values in $\mathbb N\cup\lbrace\infty\rbrace$, with $w(s,m)=\infty$ if there are no $m$ distinct nonempty subsets. The minima are taken over the $d$-regular graphs on the vertices $0,\dots,n-1$, and the bounds on them assume that such a graph with a code of the kind exists. The Lean statements differ from the text in three points.
+
+1. *All $d$.* The inequalities of the sparse case and those of the dense case are both proved for every $d$, without the distinction $2d\le n-1$ or $2d\ge n$ and without the assumptions $3\le d\le n-1$ and $nd$ even. Section 2 shows them in this generality; Theorem 1 uses each in its own case.
+2. *Excluded values.* They are written as $n-s=2^s-1$ with $s\ge3$ odd, instead of $n=2^s+s-1$. For $s\le n$ the two conditions are the same. The parity statements hold for all $s\ge2$.
+3. *Subtraction of natural numbers.* The only place where it is truncated is $n-s-1$ for $s=n$, when all vertices are detectors. There the expression $w(s,n-s-1)$ of the text is not defined, and the Lean statement reads $w(s,0)\le Ds$, which is true and says nothing. The other differences $n-s$, $D=n-1-d$ (for $n\ge1$) and $2^s-1$ are not truncated.
+
+The proofs follow Section 2. The traces are carried to subsets of a fixed set with $s$ elements by a bijection, the total sizes are computed by double counting, and the number of incidences inside $S$ is even by the handshake lemma for the graph induced on $S$. For Corollary 2 at most $s$ of the sets have one element.
+
+The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
 
 ## References
 
@@ -218,4 +240,5 @@ The reports AMR-2026-051, 054 and 058 of this series are about fault-tolerant va
 
 ## Changes
 
+- 2026-12-25 (version 2): Lean proof of the lower bounds of Theorem 1 and of Corollary 2 (`lean/`, Section 10), and the notes on it in the status, Sections 7 and 9 and `README.md`. The statements, the proofs in the text, the programs and the data are unchanged.
 - 2026-12-25 (version 1): first version.
