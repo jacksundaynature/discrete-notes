@@ -1,0 +1,8 @@
+delta 45  eps 29/500  phi replaced by 6181/10000  theta 6181/9420
+(5.4): difference of the two sides >= 1.8262077
+P_eps <= 8.8089580, G(eps) <= 26.0503373, G(1/2) <= 13.4834874
+(5.12): s = 46,...,91, smallest difference 5.3411482
+(5.14): C_s = 0.3408862094, 1-theta-C_s = 0.0029566781, C_h = 0.4986179, theta = 0.6561571
+(5.15) holds for s >= s_0 = 6207; difference for s_0: 0.0001203181
+(5.13): s = 92,...,6207, 6327890 intervals for h, 564341851 windows, smallest difference 6.1929041 (s = 98, h0 = 0)
+all conditions hold

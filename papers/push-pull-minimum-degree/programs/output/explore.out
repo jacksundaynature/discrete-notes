@@ -1,0 +1,14 @@
+at most 1 children: beta 0.2500, alpha+beta 0.5000
+at most 2 children: beta 0.3410, alpha+beta 0.5660
+at most 3 children: beta 0.3738, alpha+beta 0.5840
+at most 4 children: beta 0.3876, alpha+beta 0.5902
+at most 5 children: beta 0.3938, alpha+beta 0.5925
+at most 6 children: beta 0.3967, alpha+beta 0.5935
+at most 7 children: beta 0.3980, alpha+beta 0.5939
+at most 8 children: beta 0.3987, alpha+beta 0.5940
+row with 1 leaves at every node: W/sum = 0.525255, leaf weights [0.1266]
+row with 2 leaves at every node: W/sum = 0.530882, leaf weights [0.0331, 0.1379]
+row with 3 leaves at every node: W/sum = 0.532419, leaf weights [0.0096, 0.0376, 0.1407]
+row with 4 leaves at every node: W/sum = 0.532869, leaf weights [0.0029, 0.011, 0.0388, 0.1415]
+row with 5 leaves at every node: W/sum = 0.533003, leaf weights [0.0009, 0.0033, 0.0115, 0.0391, 0.1417]
+row with 6 leaves at every node: W/sum = 0.533044, leaf weights [0.0003, 0.001, 0.0035, 0.0116, 0.0392, 0.1418]

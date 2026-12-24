@@ -1,0 +1,28 @@
+Theorem 1.1: graphs with at most 7 vertices 17
+chain d=3 n=58 F/n=0.8233; one block costs 7/2, bound d*w/2 = 7/2
+chain d=5 n=86 F/n=0.7483; one block costs 535/112, bound d*w/2 = 535/112
+chain d=7 n=114 F/n=0.7098; one block costs 332/55, bound d*w/2 = 332/55
+chain d=9 n=142 F/n=0.6826; one block costs 13347/1840, bound d*w/2 = 13347/1840
+Section 5: small steps per case, mean 2.1, max 7
+hubs with leaves 11 W/sum s = 0.48254
+hubs with leaves 21 W/sum s = 0.50299
+hubs with leaves 41 W/sum s = 0.51387
+all orders used are admissible                   tested     4581 failures 0
+Thm 1.1: sum<=n-5/3                              tested     4423 failures 0
+Lemma 2.1 for b, equal degrees                   tested    92473 failures 0
+(3.1): window<=w                                 tested     5112 failures 0
+Section 6: block reaches d w/2                   tested        4 failures 0
+Lemma 5.1 (i)                                    tested      450 failures 0
+Lemma 5.1 (ii)                                   tested    42684 failures 0
+Lemma 5.1 (iii)                                  tested      945 failures 0
+(5.1): small steps                               tested      450 failures 0
+Lemma 4.1: W<=0.618034 sum s                     tested    20003 failures 0
+(4.2), floating point                            tested    20000 failures 0
+control Thm 1.1 with n/2                         tested     4423 failures 4
+control Lemma 2.1 for b, right side +1           tested    92473 failures 24575
+control (3.1) with 0.9w                          tested     5112 failures 361
+control order B[0],B[1],... of the last block    tested        4 failures 4
+control Lemma 5.1 (i) with delta+3               tested      450 failures 200
+control Lemma 5.1 (ii), factor inverted          tested    42684 failures 22319
+control Lemma 4.1 with 1/2                       tested        3 failures 2
+control (4.2) with alpha=0.13                    tested    20000 failures 667
