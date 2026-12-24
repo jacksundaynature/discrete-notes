@@ -4857,6 +4857,567 @@ theorem T9 (a d : (Fin K → Bool) → ℕ) :
 
 end OneCat
 
+/-!
+# Unrooted binary trees are determined by their quartets (version 6)
+
+A tree `BT` is read as an unrooted binary tree by suppressing the root. Two rooted trees give
+the same unrooted tree if one arises from the other by exchanging children and by moving the
+root along edges (`UEq`).
+
+* `determ`: rooted binary trees on the same leaves with the same rooted triples are isomorphic.
+* `ueq_iff_qt`: two trees on the same leaves give the same unrooted tree if and only if they have
+  the same quartets.
+* `agree_iff_ueq`: `AgreeCT T S` (all quartets of `S` agree with the caterpillar) holds if and
+  only if the tree that `T` induces on `S` is, as an unrooted tree, the caterpillar on `S`.
+-/
+
+open Finset
+
+namespace OneCat
+
+open BT
+
+/-! ### Rooted trees and rooted triples -/
+
+/-- Isomorphism of rooted binary trees with the same leaf labels; the two children of a vertex
+are not ordered. -/
+inductive Iso : BT → BT → Prop
+  | leaf (a : ℕ) : Iso (leaf a) (leaf a)
+  | node {l r l' r' : BT} : Iso l l' → Iso r r' → Iso (node l r) (node l' r')
+  | swap {l r l' r' : BT} : Iso l r' → Iso r l' → Iso (node l r) (node l' r')
+
+lemma iso_leaves {X Y : BT} (h : Iso X Y) : X.leaves = Y.leaves := by
+  induction h with
+  | leaf a => rfl
+  | node _ _ ih1 ih2 => simp only [leaves_node, ih1, ih2]
+  | swap _ _ ih1 ih2 => simp only [leaves_node, ih1, ih2, union_comm]
+
+lemma iso_trip {X Y : BT} (h : Iso X Y) (a b c : ℕ) : X.trip a b c ↔ Y.trip a b c := by
+  induction h with
+  | leaf a => exact Iff.rfl
+  | node h1 h2 ih1 ih2 =>
+    rw [trip_node, trip_node, ih1, ih2, iso_leaves h1, iso_leaves h2]
+  | swap h1 h2 ih1 ih2 =>
+    rw [trip_swap, trip_node, trip_node, ih1, ih2, iso_leaves h1, iso_leaves h2]
+
+/-- The root splits of two trees with the same leaves and the same rooted triples agree. -/
+lemma split_eq {l r l' r' : BT} (hX : (node l r).WF) (hY : (node l' r').WF)
+    (hlv : (node l r).leaves = (node l' r').leaves)
+    (htr : ∀ a ∈ (node l r).leaves, ∀ b ∈ (node l r).leaves, ∀ c ∈ (node l r).leaves,
+      a ≠ b → a ≠ c → b ≠ c → ((node l r).trip a b c ↔ (node l' r').trip a b c))
+    {x : ℕ} (hx : x ∈ l.leaves) (hx' : x ∈ l'.leaves) :
+    l.leaves = l'.leaves ∧ r.leaves = r'.leaves := by
+  have dX := hX.2.2
+  have dY := hY.2.2
+  have inX : ∀ u, u ∈ l.leaves ∨ u ∈ r.leaves → u ∈ (node l r).leaves := fun u hu => by
+    rw [leaves_node, mem_union]; exact hu
+  have toY : ∀ u, u ∈ l.leaves ∨ u ∈ r.leaves → u ∈ l'.leaves ∨ u ∈ r'.leaves := fun u hu => by
+    have := inX u hu
+    rw [hlv, leaves_node, mem_union] at this
+    exact this
+  have toX : ∀ u, u ∈ l'.leaves ∨ u ∈ r'.leaves → u ∈ l.leaves ∨ u ∈ r.leaves := fun u hu => by
+    have : u ∈ (node l' r').leaves := by rw [leaves_node, mem_union]; exact hu
+    rw [← hlv, leaves_node, mem_union] at this
+    exact this
+  -- the leaves of `r` lie in `r'`
+  have rr : ∀ y ∈ r.leaves, y ∈ r'.leaves := by
+    intro y hy
+    rcases toY y (Or.inr hy) with hy' | hy'
+    · exfalso
+      obtain ⟨z, hz⟩ := leaves_nonempty r'
+      have hxy : x ≠ y := fun e => disjoint_left.mp dX hx (e ▸ hy)
+      have hxz : x ≠ z := fun e => disjoint_left.mp dY hx' (e ▸ hz)
+      have hyz : y ≠ z := fun e => disjoint_left.mp dY hy' (e ▸ hz)
+      have hzX := inX z (toX z (Or.inr hz))
+      have t := (htr x (inX x (Or.inl hx)) y (inX y (Or.inr hy)) z hzX hxy hxz hyz).mpr
+        (trip_LLR hx' hy' hz)
+      exact not_trip_LR hx hy dX t
+    · exact hy'
+  -- the leaves of `l` lie in `l'`
+  have ll : ∀ y ∈ l.leaves, y ∈ l'.leaves := by
+    intro y hy
+    by_cases hxy : x = y
+    · exact hxy ▸ hx'
+    rcases toY y (Or.inl hy) with hy' | hy'
+    · exact hy'
+    · exfalso
+      obtain ⟨z, hz⟩ := leaves_nonempty r
+      have hxz : x ≠ z := fun e => disjoint_left.mp dX hx (e ▸ hz)
+      have hyz : y ≠ z := fun e => disjoint_left.mp dX hy (e ▸ hz)
+      have t := (htr x (inX x (Or.inl hx)) y (inX y (Or.inl hy)) z (inX z (Or.inr hz))
+        hxy hxz hyz).mp (trip_LLR hx hy hz)
+      exact not_trip_LR hx' hy' dY t
+  refine ⟨Subset.antisymm ll fun u hu => ?_, Subset.antisymm rr fun u hu => ?_⟩
+  · rcases toX u (Or.inl hu) with h | h
+    · exact h
+    · exact absurd (rr u h) (disjoint_left.mp dY hu)
+  · rcases toX u (Or.inr hu) with h | h
+    · exact absurd (ll u h) (fun h' => disjoint_left.mp dY h' hu)
+    · exact h
+
+/-- Triples inside a part of the root split. -/
+lemma trip_part {l r l' r' X X' : BT} (hX : (node l r).WF) (hY : (node l' r').WF)
+    (hpart : X = l ∨ X = r) (hpart' : X' = l' ∨ X' = r') (he : X.leaves = X'.leaves)
+    (htr : ∀ a ∈ (node l r).leaves, ∀ b ∈ (node l r).leaves, ∀ c ∈ (node l r).leaves,
+      a ≠ b → a ≠ c → b ≠ c → ((node l r).trip a b c ↔ (node l' r').trip a b c)) :
+    ∀ a ∈ X.leaves, ∀ b ∈ X.leaves, ∀ c ∈ X.leaves, a ≠ b → a ≠ c → b ≠ c →
+      (X.trip a b c ↔ X'.trip a b c) := by
+  intro a ha b hb c hc h1 h2 h3
+  have sub : X.leaves ⊆ (node l r).leaves := by
+    rcases hpart with rfl | rfl
+    exacts [subset_union_left, subset_union_right]
+  have eX : (node l r).trip a b c ↔ X.trip a b c := by
+    rcases hpart with rfl | rfl
+    · exact trip_LLL ha hb hc hX.2.2
+    · exact trip_RRR ha hb hc hX.2.2
+  have eY : (node l' r').trip a b c ↔ X'.trip a b c := by
+    rw [he] at ha hb hc
+    rcases hpart' with rfl | rfl
+    · exact trip_LLL ha hb hc hY.2.2
+    · exact trip_RRR ha hb hc hY.2.2
+  rw [← eX, ← eY]
+  exact htr a (sub ha) b (sub hb) c (sub hc) h1 h2 h3
+
+/-- Rooted binary trees on the same leaves with the same rooted triples are isomorphic. -/
+theorem determ : ∀ X : BT, X.WF → ∀ Y : BT, Y.WF → X.leaves = Y.leaves →
+    (∀ a ∈ X.leaves, ∀ b ∈ X.leaves, ∀ c ∈ X.leaves, a ≠ b → a ≠ c → b ≠ c →
+      (X.trip a b c ↔ Y.trip a b c)) → Iso X Y
+  | leaf a, _, leaf b, _, hlv, _ => by
+    simp only [leaves_leaf, singleton_inj] at hlv
+    subst hlv
+    exact Iso.leaf a
+  | leaf a, _, node l' r', hY, hlv, _ => by
+    exfalso
+    obtain ⟨x, hx⟩ := leaves_nonempty l'
+    obtain ⟨y, hy⟩ := leaves_nonempty r'
+    have h1 : x ∈ (leaf a).leaves := by rw [hlv]; exact mem_union_left _ hx
+    have h2 : y ∈ (leaf a).leaves := by rw [hlv]; exact mem_union_right _ hy
+    simp only [leaves_leaf, mem_singleton] at h1 h2
+    subst h1
+    subst h2
+    exact disjoint_left.mp hY.2.2 hx hy
+  | node l r, hX, leaf b, _, hlv, _ => by
+    exfalso
+    obtain ⟨x, hx⟩ := leaves_nonempty l
+    obtain ⟨y, hy⟩ := leaves_nonempty r
+    have h1 : x ∈ (leaf b).leaves := by rw [← hlv]; exact mem_union_left _ hx
+    have h2 : y ∈ (leaf b).leaves := by rw [← hlv]; exact mem_union_right _ hy
+    simp only [leaves_leaf, mem_singleton] at h1 h2
+    subst h1
+    subst h2
+    exact disjoint_left.mp hX.2.2 hx hy
+  | node l r, hX, node l' r', hY, hlv, htr => by
+    obtain ⟨x, hx⟩ := leaves_nonempty l
+    have hxY : x ∈ (node l' r').leaves := by rw [← hlv]; exact mem_union_left _ hx
+    rw [leaves_node, mem_union] at hxY
+    rcases hxY with hx' | hx'
+    · obtain ⟨e1, e2⟩ := split_eq hX hY hlv htr hx hx'
+      exact Iso.node
+        (determ l hX.1 l' hY.1 e1 (trip_part hX hY (Or.inl rfl) (Or.inl rfl) e1 htr))
+        (determ r hX.2.1 r' hY.2.1 e2 (trip_part hX hY (Or.inr rfl) (Or.inr rfl) e2 htr))
+    · have hY' : (node r' l').WF := ⟨hY.2.1, hY.1, hY.2.2.symm⟩
+      have hlv' : (node l r).leaves = (node r' l').leaves := by
+        rw [hlv, leaves_node, leaves_node, union_comm]
+      have htr' : ∀ a ∈ (node l r).leaves, ∀ b ∈ (node l r).leaves, ∀ c ∈ (node l r).leaves,
+          a ≠ b → a ≠ c → b ≠ c → ((node l r).trip a b c ↔ (node r' l').trip a b c) :=
+        fun a ha b hb c hc h1 h2 h3 => (htr a ha b hb c hc h1 h2 h3).trans (trip_swap _ _ _ _ _)
+      obtain ⟨e1, e2⟩ := split_eq hX hY' hlv' htr' hx hx'
+      exact Iso.swap
+        (determ l hX.1 r' hY.2.1 e1 (trip_part hX hY' (Or.inl rfl) (Or.inl rfl) e1 htr'))
+        (determ r hX.2.1 l' hY.1 e2 (trip_part hX hY' (Or.inr rfl) (Or.inr rfl) e2 htr'))
+
+
+lemma iso_refl : ∀ X : BT, Iso X X
+  | leaf a => Iso.leaf a
+  | node l r => Iso.node (iso_refl l) (iso_refl r)
+
+lemma iso_wf {X Y : BT} (h : Iso X Y) : X.WF ↔ Y.WF := by
+  induction h with
+  | leaf a => exact Iff.rfl
+  | node h1 h2 ih1 ih2 =>
+    simp only [WF_node, ih1, ih2, iso_leaves h1, iso_leaves h2]
+  | swap h1 h2 ih1 ih2 =>
+    simp only [WF_node, ih1, ih2, iso_leaves h1, iso_leaves h2, disjoint_comm]
+    tauto
+
+/-! ### Unrooted trees -/
+
+/-- `UEq X Y`: `X` and `Y` give the same unrooted binary tree. It is generated by isomorphism of
+rooted trees (exchanging children) and by moving the root along an edge:
+`node (node X Y) Z` and `node X (node Y Z)` both have one inner vertex joining `X`, `Y` and `Z`
+after the root is suppressed. -/
+inductive UEq : BT → BT → Prop
+  | iso {X Y : BT} : Iso X Y → UEq X Y
+  | rot (X Y Z : BT) : UEq (node (node X Y) Z) (node X (node Y Z))
+  | symm {X Y : BT} : UEq X Y → UEq Y X
+  | trans {X Y Z : BT} : UEq X Y → UEq Y Z → UEq X Z
+
+lemma ueq_leaves {X Y : BT} (h : UEq X Y) : X.leaves = Y.leaves := by
+  induction h with
+  | iso h => exact iso_leaves h
+  | rot X Y Z => simp only [leaves_node, union_assoc]
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+lemma ueq_wf {X Y : BT} (h : UEq X Y) : X.WF ↔ Y.WF := by
+  induction h with
+  | iso h => exact iso_wf h
+  | rot X Y Z =>
+    simp only [WF_node, leaves_node, disjoint_union_left, disjoint_union_right]
+    tauto
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- The same unrooted tree has the same quartets. -/
+lemma ueq_qt {X Y : BT} (h : UEq X Y) (hX : X.WF) {a b c d : ℕ} (ha : a ∈ X.leaves)
+    (hb : b ∈ X.leaves) (hc : c ∈ X.leaves) (hd : d ∈ X.leaves) :
+    X.Qt a b c d ↔ Y.Qt a b c d := by
+  induction h with
+  | iso h => simp only [Qt, iso_trip h]
+  | rot X Y Z => exact Qt_rot hX ha hb hc hd
+  | symm h ih =>
+    have hY := (ueq_wf h).mpr hX
+    rw [← ueq_leaves h] at ha hb hc hd
+    exact (ih hY ha hb hc hd).symm
+  | trans h1 _ ih1 ih2 =>
+    have hY := (ueq_wf h1).mp hX
+    rw [ih1 hX ha hb hc hd]
+    rw [ueq_leaves h1] at ha hb hc hd
+    exact ih2 hY ha hb hc hd
+
+/-- Moving the root to the edge at a leaf `c`. -/
+lemma reroot : ∀ (T A : BT) (c : ℕ), c ∈ T.leaves → ∃ B, UEq (node T A) (node (leaf c) B)
+  | leaf x, A, c, hc => by
+    rw [leaves_leaf, mem_singleton] at hc
+    subst hc
+    exact ⟨A, UEq.iso (iso_refl _)⟩
+  | node l r, A, c, hc => by
+    rw [leaves_node, mem_union] at hc
+    rcases hc with hc | hc
+    · obtain ⟨B, hB⟩ := reroot l (node r A) c hc
+      exact ⟨B, UEq.trans (UEq.rot l r A) hB⟩
+    · obtain ⟨B, hB⟩ := reroot r (node l A) c hc
+      exact ⟨B, UEq.trans (UEq.iso (Iso.node (Iso.swap (iso_refl l) (iso_refl r)) (iso_refl A)))
+        (UEq.trans (UEq.rot r l A) hB)⟩
+
+lemma reroot_top (X : BT) (c : ℕ) (hc : c ∈ X.leaves) (hX : ∀ a, X ≠ leaf a) :
+    ∃ B, UEq X (node (leaf c) B) := by
+  cases X with
+  | leaf a => exact absurd rfl (hX a)
+  | node l r =>
+    rw [leaves_node, mem_union] at hc
+    rcases hc with hc | hc
+    · exact reroot l r c hc
+    · obtain ⟨B, hB⟩ := reroot r l c hc
+      exact ⟨B, UEq.trans (UEq.iso (Iso.swap (iso_refl l) (iso_refl r))) hB⟩
+
+/-- With the root at the leaf `c`, the quartets `ab|dc` are the rooted triples `ab|d`. -/
+lemma qt_at_leaf {c : ℕ} {B : BT} (hW : (node (leaf c) B).WF) {a b d : ℕ} (ha : a ∈ B.leaves)
+    (hb : b ∈ B.leaves) (hd : d ∈ B.leaves) :
+    (node (leaf c) B).Qt a b d c ↔ B.trip a b d := by
+  have hcl : c ∈ (leaf c).leaves := mem_singleton_self c
+  have hd' := hW.2.2
+  unfold Qt
+  rw [trip_RRR ha hb hd hd']
+  have t1 : (node (leaf c) B).trip a b c := trip_RRL ha hb hcl
+  have t2 : ¬ (node (leaf c) B).trip d c a := not_trip_RL hd hcl hd'
+  tauto
+
+lemma card_ge_three {S : Finset ℕ} {a b c : ℕ} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : 3 ≤ S.card := by
+  have h : ({a, b, c} : Finset ℕ) ⊆ S := by
+    intro x hx
+    simp only [mem_insert, mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl <;> assumption
+  have := card_le_card h
+  rwa [card_insert_of_notMem (by simp [hab, hac]), card_insert_of_notMem (by simp [hbc]),
+    card_singleton] at this
+
+/-- **Unrooted binary trees are determined by their quartets.** -/
+theorem qt_determ (X : BT) (hX : X.WF) (Y : BT) (hY : Y.WF) (hlv : X.leaves = Y.leaves)
+    (hq : ∀ a ∈ X.leaves, ∀ b ∈ X.leaves, ∀ c ∈ X.leaves, ∀ d ∈ X.leaves,
+      a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (X.Qt a b c d ↔ Y.Qt a b c d)) :
+    UEq X Y := by
+  by_cases h2 : X.leaves.card ≤ 2
+  · refine UEq.iso (determ X hX Y hY hlv fun a ha b hb c hc h1 h2' h3 => ?_)
+    have := card_ge_three ha hb hc h1 h2' h3
+    omega
+  have notleaf : ∀ T : BT, T.leaves.card > 2 → ∀ a, T ≠ leaf a := by
+    intro T hT a e
+    subst e
+    simp at hT
+  obtain ⟨c, hc⟩ := leaves_nonempty X
+  obtain ⟨B, hB⟩ := reroot_top X c hc (notleaf X (by omega))
+  obtain ⟨B', hB'⟩ := reroot_top Y c (hlv ▸ hc) (notleaf Y (by rw [← hlv]; omega))
+  have hW := (ueq_wf hB).mp hX
+  have hW' := (ueq_wf hB').mp hY
+  have lW := ueq_leaves hB
+  have lW' := ueq_leaves hB'
+  have cB : c ∉ B.leaves := disjoint_left.mp hW.2.2 (mem_singleton_self c)
+  have cB' : c ∉ B'.leaves := disjoint_left.mp hW'.2.2 (mem_singleton_self c)
+  have eB : B.leaves = X.leaves.erase c := by
+    rw [lW, leaves_node, leaves_leaf, ← insert_eq, erase_insert cB]
+  have eB' : B'.leaves = X.leaves.erase c := by
+    rw [hlv, lW', leaves_node, leaves_leaf, ← insert_eq, erase_insert cB']
+  have inX : ∀ x ∈ B.leaves, x ∈ X.leaves := fun x hx => by
+    rw [eB] at hx; exact mem_of_mem_erase hx
+  have neC : ∀ x ∈ B.leaves, x ≠ c := fun x hx e => cB (e ▸ hx)
+  have inW : ∀ x ∈ X.leaves, x ∈ (node (leaf c) B).leaves := fun x hx => lW ▸ hx
+  have inW' : ∀ x ∈ X.leaves, x ∈ (node (leaf c) B').leaves := fun x hx => by
+    rw [← lW', ← hlv]; exact hx
+  have hiso : Iso B B' := by
+    refine determ B hW.2.1 B' hW'.2.1 (eB.trans eB'.symm) fun a ha b hb d hd h1 h2 h3 => ?_
+    have ha' := inX a ha
+    have hb' := inX b hb
+    have hd' := inX d hd
+    have hcX := hc
+    rw [← qt_at_leaf hW ha hb hd, ← qt_at_leaf hW' (eB' ▸ eB ▸ ha) (eB' ▸ eB ▸ hb)
+      (eB' ▸ eB ▸ hd), ← ueq_qt hB hX ha' hb' hd' hcX,
+      ← ueq_qt hB' hY (hlv ▸ ha') (hlv ▸ hb') (hlv ▸ hd') (hlv ▸ hcX)]
+    exact hq a ha' b hb' d hd' c hcX h1 h2 (neC a ha) h3 (neC b hb) (neC d hd)
+  exact UEq.trans hB (UEq.trans (UEq.iso (Iso.node (Iso.leaf c) hiso)) (UEq.symm hB'))
+
+/-- The quartets determine the unrooted tree, and conversely. -/
+theorem ueq_iff_qt {X Y : BT} (hX : X.WF) (hY : Y.WF) (hlv : X.leaves = Y.leaves) :
+    UEq X Y ↔ ∀ a ∈ X.leaves, ∀ b ∈ X.leaves, ∀ c ∈ X.leaves, ∀ d ∈ X.leaves,
+      a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (X.Qt a b c d ↔ Y.Qt a b c d) :=
+  ⟨fun h _ ha _ hb _ hc _ hd _ _ _ _ _ _ => ueq_qt h hX ha hb hc hd, qt_determ X hX Y hY hlv⟩
+
+/-! ### The caterpillar on a set of leaves -/
+
+/-- The rooted caterpillar `(…((s₁, s₂), s₃)…, s_k)` on the elements `s₁ < ⋯ < s_k` of `S`,
+built by splitting off the largest element; `n` bounds the recursion. -/
+def catF : ℕ → Finset ℕ → BT
+  | 0, S => leaf (S.sup id)
+  | n + 1, S => if S.card ≤ 1 then leaf (S.sup id) else
+      node (catF n (S.erase (S.sup id))) (leaf (S.sup id))
+
+/-- The caterpillar on `S` whose leaves come in the order of `ℕ` (read as an unrooted tree, it
+has the quartets `ab|ce` for all `a < b < c < e`, see `catS_qt`). -/
+def catS (S : Finset ℕ) : BT := catF S.card S
+
+lemma sup_spec {S : Finset ℕ} (hne : S.Nonempty) : S.sup id ∈ S ∧ ∀ x ∈ S, x ≤ S.sup id := by
+  obtain ⟨x, hx, hmax⟩ := S.exists_max_image id hne
+  have e : S.sup id = x := le_antisymm (Finset.sup_le fun y hy => hmax y hy) (le_sup (f := id) hx)
+  rw [e]
+  exact ⟨hx, hmax⟩
+
+lemma catF_props : ∀ n (S : Finset ℕ), S.Nonempty → S.card ≤ n + 1 →
+    (catF n S).WF ∧ (catF n S).leaves = S ∧
+      ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → ((catF n S).trip a b c ↔ a < c ∧ b < c) := by
+  intro n
+  induction n with
+  | zero =>
+    intro S hne hc
+    obtain ⟨hm, -⟩ := sup_spec hne
+    have h1 : ∀ a ∈ S, ∀ b ∈ S, a = b := fun a ha b hb => card_le_one.mp (by omega) a ha b hb
+    refine ⟨trivial, ?_, fun a ha b hb _ _ hab => absurd (h1 a ha b hb) hab⟩
+    ext x
+    simp only [catF, leaves_leaf, mem_singleton]
+    exact ⟨fun e => e ▸ hm, fun hx => h1 x hx _ hm⟩
+  | succ n ih =>
+    intro S hne hc
+    obtain ⟨hm, hle⟩ := sup_spec hne
+    set m := S.sup id with hmdef
+    by_cases h1 : S.card ≤ 1
+    · have h1' : ∀ a ∈ S, ∀ b ∈ S, a = b := fun a ha b hb => card_le_one.mp h1 a ha b hb
+      have e : catF (n + 1) S = leaf m := by simp only [catF, if_pos h1, hmdef]
+      rw [e]
+      refine ⟨trivial, ?_, fun a ha b hb _ _ hab => absurd (h1' a ha b hb) hab⟩
+      ext x
+      simp only [leaves_leaf, mem_singleton]
+      exact ⟨fun e => e ▸ hm, fun hx => h1' x hx _ hm⟩
+    · have e : catF (n + 1) S = node (catF n (S.erase m)) (leaf m) := by
+        simp only [catF, if_neg h1, hmdef]
+      rw [e]
+      have hc' : (S.erase m).card = S.card - 1 := card_erase_of_mem hm
+      have hne' : (S.erase m).Nonempty := by
+        rw [← card_pos]; omega
+      obtain ⟨w, lv, tr⟩ := ih (S.erase m) hne' (by omega)
+      have mS : m ∉ (catF n (S.erase m)).leaves := by rw [lv]; simp
+      refine ⟨⟨w, trivial, disjoint_singleton_right.mpr mS⟩, ?_, ?_⟩
+      · rw [leaves_node, lv, leaves_leaf]
+        ext x
+        simp only [mem_union, mem_erase, mem_singleton]
+        constructor
+        · rintro (⟨-, hx⟩ | rfl)
+          · exact hx
+          · exact hm
+        · intro hx
+          by_cases hxm : x = m
+          · exact Or.inr hxm
+          · exact Or.inl ⟨hxm, hx⟩
+      · intro a ha b hb c hc hab
+        have mem' : ∀ x, x ∈ (catF n (S.erase m)).leaves ↔ x ≠ m ∧ x ∈ S := fun x => by
+          rw [lv, mem_erase]
+        rw [trip_node, mem' a, mem' b, mem' c]
+        simp only [trip_leaf, leaves_leaf, mem_singleton, false_or]
+        have la := hle a ha
+        have lb := hle b hb
+        have lc := hle c hc
+        by_cases ham : a = m
+        · subst ham
+          have nt : ¬ (catF n (S.erase (S.sup id))).trip (S.sup id) b c := fun t =>
+            ((mem' _).mp (trip_mem t).1).1 rfl
+          constructor
+          · rintro (t | ⟨h, -⟩ | ⟨-, h, -⟩)
+            · exact absurd t nt
+            · exact absurd rfl h.1
+            · exact absurd h.symm hab
+          · rintro ⟨h, -⟩; omega
+        by_cases hbm : b = m
+        · subst hbm
+          have nt : ¬ (catF n (S.erase (S.sup id))).trip a (S.sup id) c := fun t =>
+            ((mem' _).mp (trip_mem t).2.1).1 rfl
+          constructor
+          · rintro (t | ⟨-, h, -⟩ | ⟨h, -, -⟩)
+            · exact absurd t nt
+            · exact absurd rfl h.1
+            · exact absurd h ham
+          · rintro ⟨-, h⟩; omega
+        by_cases hcm : c = m
+        · subst hcm
+          have nt : ¬ (catF n (S.erase (S.sup id))).trip a b (S.sup id) := fun t =>
+            ((mem' _).mp (trip_mem t).2.2).1 rfl
+          constructor
+          · intro _; omega
+          · intro _; exact Or.inr (Or.inl ⟨⟨ham, ha⟩, ⟨hbm, hb⟩, rfl⟩)
+        · rw [tr a (mem_erase.mpr ⟨ham, ha⟩) b (mem_erase.mpr ⟨hbm, hb⟩) c
+            (mem_erase.mpr ⟨hcm, hc⟩) hab]
+          constructor
+          · rintro (t | ⟨-, -, h⟩ | ⟨h, -⟩)
+            · exact t
+            · exact absurd h hcm
+            · exact absurd h ham
+          · exact Or.inl
+
+lemma catS_props {S : Finset ℕ} (hne : S.Nonempty) :
+    (catS S).WF ∧ (catS S).leaves = S ∧
+      ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → ((catS S).trip a b c ↔ a < c ∧ b < c) :=
+  catF_props S.card S hne (by omega)
+
+/-- The quartets of the caterpillar. -/
+lemma catS_qt {S : Finset ℕ} (hne : S.Nonempty) {a b c d : ℕ} (ha : a ∈ S) (hb : b ∈ S)
+    (hc : c ∈ S) (hd : d ∈ S) (hab : a ≠ b) (hcd : c ≠ d) :
+    (catS S).Qt a b c d ↔ Qc a b c d := by
+  obtain ⟨-, -, tr⟩ := catS_props hne
+  unfold Qt Qc
+  rw [tr a ha b hb c hc hab, tr a ha b hb d hd hab, tr c hc d hd a ha hcd, tr c hc d hd b hb hcd]
+  tauto
+
+/-! ### Agreement sets -/
+
+/-- The tree induced on a nonempty set of leaves, with its defining equation. -/
+lemma prune_spec {X : BT} (hX : X.WF) {S : Finset ℕ} (hS : S ⊆ X.leaves) (hne : S.Nonempty) :
+    ∃ P : BT, X.prune S = some P ∧ P.WF ∧ P.leaves = S ∧
+      ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, (P.Qt a b c d ↔ X.Qt a b c d) := by
+  cases hP : X.prune S with
+  | none =>
+    obtain ⟨x, hx⟩ := hne
+    exact absurd hx (prune_none S X hP x (hS hx))
+  | some P =>
+    obtain ⟨w, lv, tr⟩ := prune_some S X P hX hP
+    have lv' : P.leaves = S := by
+      rw [lv]; ext x; simp only [mem_filter]
+      exact ⟨fun h => h.2, fun h => ⟨hS h, h⟩⟩
+    refine ⟨P, rfl, w, lv', fun a ha b hb c hc d hd => ?_⟩
+    rw [← lv'] at ha hb hc hd
+    unfold Qt
+    rw [tr _ ha _ hb _ hc, tr _ ha _ hb _ hd, tr _ hc _ hd _ ha, tr _ hc _ hd _ hb]
+
+/-- **Agreement sets as in Section 1 of the note.** `S` is an agreement set of `T` and the
+caterpillar (on the leaves of `T`, in the order of `ℕ`) if and only if the two trees induce the
+same unrooted tree on `S`. The quartet form `AgreeCT T S` used in the proofs is equivalent. -/
+theorem agree_iff_induced {T : BT} (hT : T.WF) {S : Finset ℕ} (hS : S ⊆ T.leaves)
+    (hne : S.Nonempty) :
+    AgreeCT T S ↔ ∃ P Q : BT, T.prune S = some P ∧ (catS T.leaves).prune S = some Q ∧
+      UEq P Q := by
+  obtain ⟨cw, cl, -⟩ := catS_props (leaves_nonempty T)
+  obtain ⟨P, hP, Pw, Pl, Pq⟩ := prune_spec hT hS hne
+  obtain ⟨Q, hQ, Qw, Ql, Qq⟩ := prune_spec cw (by rw [cl]; exact hS) hne
+  have cq : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, a ≠ b → c ≠ d →
+      (Q.Qt a b c d ↔ Qc a b c d) := fun a ha b hb c hc d hd hab hcd => by
+    rw [Qq a ha b hb c hc d hd]
+    exact catS_qt (leaves_nonempty T) (hS ha) (hS hb) (hS hc) (hS hd) hab hcd
+  constructor
+  · intro h
+    refine ⟨P, Q, hP, hQ, qt_determ P Pw Q Qw (Pl.trans Ql.symm) ?_⟩
+    intro a ha b hb c hc d hd h1 h2 h3 h4 h5 h6
+    rw [Pl] at ha hb hc hd
+    rw [Pq a ha b hb c hc d hd, cq a ha b hb c hc d hd h1 h6]
+    exact (h a ha b hb c hc d hd h1 h2 h3 h4 h5 h6).symm
+  · rintro ⟨P', Q', hP', hQ', hu⟩
+    rw [hP] at hP'
+    rw [hQ] at hQ'
+    obtain rfl := Option.some.inj hP'
+    obtain rfl := Option.some.inj hQ'
+    intro a ha b hb c hc d hd h1 h2 h3 h4 h5 h6
+    rw [← cq a ha b hb c hc d hd h1 h6, ← Pq a ha b hb c hc d hd]
+    rw [← Pl] at ha hb hc hd
+    exact (ueq_qt hu Pw ha hb hc hd).symm
+
+/-! ### Several caterpillars -/
+
+/-- The caterpillar of the order `f` agrees with the caterpillar of the order of `ℕ` on `S`
+(the condition in `AgreeAll`) if and only if they are the same unrooted tree on `S`: renaming
+the leaves of the caterpillar on `S` by `f` gives the caterpillar on `f(S)`. -/
+lemma cat_agree_iff {S : Finset ℕ} (hne : S.Nonempty) {f : ℕ → ℕ} (hf : Set.InjOn f S) :
+    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →
+      (Qc a b c d ↔ QcF f a b c d)) ↔ UEq ((catS S).map f) (catS (S.image f)) := by
+  obtain ⟨cw, cl, -⟩ := catS_props hne
+  have hne' : (S.image f).Nonempty := hne.image f
+  obtain ⟨cw', cl', -⟩ := catS_props hne'
+  have hf' : Set.InjOn f (catS S).leaves := by rw [cl]; exact hf
+  have lv : ((catS S).map f).leaves = (catS (S.image f)).leaves := by rw [leaves_map, cl, cl']
+  have ne : ∀ {x y}, x ∈ S → y ∈ S → x ≠ y → f x ≠ f y := fun hx hy hxy e => hxy (hf hx hy e)
+  have key : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, a ≠ b → c ≠ d →
+      (((catS S).map f).Qt (f a) (f b) (f c) (f d) ↔ Qc a b c d) ∧
+      ((catS (S.image f)).Qt (f a) (f b) (f c) (f d) ↔ QcF f a b c d) := by
+    intro a ha b hb c hc d hd hab hcd
+    refine ⟨?_, ?_⟩
+    · have m : ∀ x ∈ S, x ∈ (catS S).leaves := fun x hx => by rw [cl]; exact hx
+      rw [Qt_map hf' (m a ha) (m b hb) (m c hc) (m d hd)]
+      exact catS_qt hne ha hb hc hd hab hcd
+    · exact catS_qt hne' (mem_image_of_mem f ha) (mem_image_of_mem f hb) (mem_image_of_mem f hc)
+        (mem_image_of_mem f hd) (ne ha hb hab) (ne hc hd hcd)
+  rw [ueq_iff_qt (WF_map cw hf') cw' lv]
+  constructor
+  · intro h x hx y hy z hz w hw h1 h2 h3 h4 h5 h6
+    rw [leaves_map, cl] at hx hy hz hw
+    obtain ⟨a, ha, rfl⟩ := mem_image.mp hx
+    obtain ⟨b, hb, rfl⟩ := mem_image.mp hy
+    obtain ⟨c, hc, rfl⟩ := mem_image.mp hz
+    obtain ⟨d, hd, rfl⟩ := mem_image.mp hw
+    have k := key a ha b hb c hc d hd (fun e => h1 (e ▸ rfl)) (fun e => h6 (e ▸ rfl))
+    rw [k.1, k.2]
+    exact h a ha b hb c hc d hd (fun e => h1 (e ▸ rfl)) (fun e => h2 (e ▸ rfl))
+      (fun e => h3 (e ▸ rfl)) (fun e => h4 (e ▸ rfl)) (fun e => h5 (e ▸ rfl))
+      (fun e => h6 (e ▸ rfl))
+  · intro h a ha b hb c hc d hd h1 h2 h3 h4 h5 h6
+    have k := key a ha b hb c hc d hd h1 h6
+    have m : ∀ x ∈ S, f x ∈ ((catS S).map f).leaves := fun x hx => by
+      rw [leaves_map, cl]; exact mem_image_of_mem f hx
+    rw [← k.1, ← k.2]
+    exact h _ (m a ha) _ (m b hb) _ (m c hc) _ (m d hd) (ne ha hb h1) (ne ha hc h2)
+      (ne ha hd h3) (ne hb hc h4) (ne hb hd h5) (ne hc hd h6)
+
+/-- **Common agreement sets of a tree and several caterpillars, as in Section 5 of the note.**
+`AgreeAll T σ S` holds if and only if `T` and the caterpillar of the order of `ℕ` induce the
+same unrooted tree on `S`, and for each `i` the caterpillar of the order `σ i` on `S` is the
+same unrooted tree as the caterpillar of the order of `ℕ` on `S` (compared after renaming the
+leaves by `σ i`). -/
+theorem agreeAll_iff_induced {K : ℕ} {T : BT} (hT : T.WF) {σ : Fin K → ℕ → ℕ}
+    (hσ : ∀ i, Set.InjOn (σ i) T.leaves) {S : Finset ℕ} (hS : S ⊆ T.leaves)
+    (hne : S.Nonempty) :
+    AgreeAll T σ S ↔ (∃ P Q : BT, T.prune S = some P ∧ (catS T.leaves).prune S = some Q ∧
+      UEq P Q) ∧ ∀ i, UEq ((catS S).map (σ i)) (catS (S.image (σ i))) := by
+  unfold AgreeAll
+  rw [agree_iff_induced hT hS hne]
+  refine and_congr Iff.rfl (forall_congr' fun i => ?_)
+  exact cat_agree_iff hne ((hσ i).mono (coe_subset.mpr hS))
+
+end OneCat
+
 /-! ### Checks -/
 
 example : OneCat.pell 1 = 1 ∧ OneCat.pell 2 = 2 ∧ OneCat.pell 3 = 5 ∧ OneCat.pell 4 = 12 ∧
@@ -4888,3 +5449,8 @@ example : OneCat.pell 1 = 1 ∧ OneCat.pell 2 = 2 ∧ OneCat.pell 3 = 5 ∧ OneC
 #print axioms OneCat.T9_lower
 #print axioms OneCat.mirsky
 #print axioms OneCat.rigid
+#print axioms OneCat.determ
+#print axioms OneCat.qt_determ
+#print axioms OneCat.ueq_iff_qt
+#print axioms OneCat.agree_iff_induced
+#print axioms OneCat.agreeAll_iff_induced

@@ -8,7 +8,7 @@ U(r) = p_(r+1)  for r ≥ 1,     equivalently     P(m) = p_(m-1) + 1  for m ≥ 
 
 where p_0, p_1, p_2, … = 0, 1, 2, 5, 12, 29, 70, … are the Pell numbers. The file proves P(m) = p_(m−1) + 1 for all m ≥ 3, which includes the range m ≥ 4 of the note.
 
-Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below. Version 3 adds Corollary 2 (the guaranteed size g(n)), see the section "Corollary 2" below. Version 4 adds Theorem 3 (`thm3`), proved from Theorem 10 as in Remark 3. Version 5 adds Section 5 of the note (several caterpillars and one binary tree): Theorem 7, Corollary 8 and Theorem 9, see the section "Several caterpillars" below.
+Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below. Version 3 adds Corollary 2 (the guaranteed size g(n)), see the section "Corollary 2" below. Version 4 adds Theorem 3 (`thm3`), proved from Theorem 10 as in Remark 3. Version 5 adds Section 5 of the note (several caterpillars and one binary tree): Theorem 7, Corollary 8 and Theorem 9, see the section "Several caterpillars" below. Version 6 adds the proof that an unrooted binary tree is determined by its quartets (`qt_determ`), and with it that the quartet form of agreement used in all the proofs is the definition of agreement sets in the note, for one caterpillar (`agree_iff_induced`) and for several (`agreeAll_iff_induced`); see the section "Quartets and induced trees" below.
 
 Both bounds are proved. The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
@@ -36,17 +36,21 @@ Both bounds are proved. The file has no `sorry`. The theorems use only the axiom
 | `OneCat.T7_upper`, `OneCat.T7_lower` | The two bounds of Theorem 7: without a common agreement set of m leaves there are at most p_(m−1)^q leaves; and there are a tree and K + 1 caterpillars with p_(m−3)^q leaves whose common agreement sets have at most m − 1 leaves. *Version 5.* |
 | `OneCat.gk_range` | Corollary 8, first part: if m ≥ 4 and p_(m−1)^q < n ≤ p_m^q, then m ≤ `gk K n` ≤ m + 2. *Version 5.* |
 | `OneCat.gk_log` | Corollary 8, second part: for n > p_3^q = 5^q, log n / (q log(1+√2)) + 1 ≤ g_k(n) < log n / (q log(1+√2)) + 5, so for fixed k, g_k(n) = log n / (2^(k−2) log(1+√2)) + O(1). *Version 5.* |
+| `OneCat.qt_determ`, `OneCat.ueq_iff_qt` | Two trees with distinct leaves on the same set of leaves give the same unrooted binary tree (`UEq`) if and only if they have the same quartets on any four distinct leaves. *Version 6.* |
+| `OneCat.determ` | Two rooted binary trees on the same leaves with the same rooted triples of distinct leaves are isomorphic (`Iso`, exchanging children). *Version 6.* |
+| `OneCat.agree_iff_induced` | For S a nonempty set of leaves of `T`: `AgreeCT T S` holds if and only if `T` and the caterpillar on the leaves of `T` (`catS`) induce the same unrooted tree on S: `T.prune S = some P`, `(catS T.leaves).prune S = some Q` and `UEq P Q`. This is the definition of an agreement set in Section 1 of the note. *Version 6.* |
+| `OneCat.agreeAll_iff_induced` | The same for several caterpillars: `AgreeAll T σ S` holds if and only if `T` and the first caterpillar induce the same unrooted tree on S, and each caterpillar i is the same unrooted tree on S as the first one. *Version 6.* |
 | `OneCat.T9` | Theorem 9: if for each type ε the chains of <_ε that are increasing chains of a rooted tree R have at most a_ε steps and the decreasing ones at most d_ε steps, then R has at most ∏_ε D(a_ε, d_ε) leaves; and for all a_ε, d_ε this number is attained (`T9_upper`, `T9_lower`). *Version 5.* |
 
 The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pell numbers.
 
 ## How the objects are read
 
-**Trees.** `BT` is the inductive type of finite rooted binary trees with natural numbers at the leaves (`leaf n` and `node l r`). `T.WF` says that the two subtrees at every node have disjoint sets of leaves, so the leaves are distinct. "Arbitrary binary tree" in the theorems means such a tree, read as an unrooted binary tree by suppressing the root: every unrooted binary tree with at least two leaves is obtained in this way, by putting a root on any edge. All statements depend on the tree only through its quartets, and the quartets do not change when the root is moved (`Qt_rot`). The leaves are natural numbers, and the caterpillar is the one whose leaves come in the order of the natural numbers. This covers an arbitrary caterpillar: list its leaves along the caterpillar (in either direction, with the two leaves of each end cherry in either order) and rename the i-th leaf to i, in both trees at once. The renaming changes neither tree up to the names of the leaves, and it turns the caterpillar into the one of the natural order.
+**Trees.** `BT` is the inductive type of finite rooted binary trees with natural numbers at the leaves (`leaf n` and `node l r`). `T.WF` says that the two subtrees at every node have disjoint sets of leaves, so the leaves are distinct. "Arbitrary binary tree" in the theorems means such a tree, read as an unrooted binary tree by suppressing the root: every unrooted binary tree with at least two leaves is obtained in this way, by putting a root on any edge. All statements depend on the tree only through its quartets, and the quartets do not change when the root is moved (`Qt_rot`). Two trees give the same unrooted tree if one arises from the other by exchanging children and by moving the root along edges; this is `UEq` (version 6). The leaves are natural numbers, and the caterpillar is the one whose leaves come in the order of the natural numbers. This covers an arbitrary caterpillar: list its leaves along the caterpillar (in either direction, with the two leaves of each end cherry in either order) and rename the i-th leaf to i, in both trees at once. The renaming changes neither tree up to the names of the leaves, and it turns the caterpillar into the one of the natural order.
 
 **Quartets.** `T.trip y z w` is the rooted triple yz\|w (some node has y, z on one side and w on the other). `T.Qt a b c d` is the quartet ab\|cd of the unrooted tree: yz\|w holds for both (y, z, w) = (a, b, c), (a, b, d), or for both (c, d, a), (c, d, b). For the caterpillar of the natural order the quartet is `Qc a b c d`: a, b are both smaller or both larger than c, d.
 
-**Agreement.** `AgreeCT T S` says that every quartet of four distinct leaves of S is the same in `T` and in the caterpillar. This is used in place of the equality of the two restricted trees. It rests on the standard fact that a binary tree is determined by its quartets, so two restrictions to S are the same tree exactly when they have the same quartets. `AgS T S` is the sorted form (ab\|cd for a < b < c < d in S), equivalent by `agree_iff`.
+**Agreement.** `AgreeCT T S` says that every quartet of four distinct leaves of S is the same in `T` and in the caterpillar. This is used in place of the equality of the two restricted trees. That the two are the same is proved in version 6 (`agree_iff_induced`, see the section "Quartets and induced trees"); versions 1 to 5 took it from the standard fact that a binary tree is determined by its quartets, which is now proved (`qt_determ`). `AgS T S` is the sorted form (ab\|cd for a < b < c < d in S), equivalent by `agree_iff`.
 
 **P(m).** `Pnum m` is defined with "at least n leaves". The set of such n is closed upwards, so this is the same as the least n from which on every tree has the property. The form with exactly n leaves is `exact_iff`.
 
@@ -102,6 +106,25 @@ The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pe
 
 **Natural numbers in Section 5.** m − 1 ≥ 3 and m − 3 ≥ 1 for m ≥ 4, and m − 4 + 1 = m − 3. In `flp` the letter y < N is reversed to N − 1 − y, which is not truncated. The letters of a leaf z are z / N and z % N.
 
+## Quartets and induced trees (version 6)
+
+**Unrooted trees.** In the note two trees on the same leaves are the same unrooted tree if there is an isomorphism of the unrooted trees that keeps the name of every leaf. A `BT` is read as an unrooted tree by suppressing its root, which sits on an edge. `UEq X Y` is the equivalence relation generated by two kinds of steps:
+
+- `Iso`: an isomorphism of rooted trees that keeps the leaf names, that is, exchanging the two children of any vertices. It acts anywhere in the tree, inside subtrees as well.
+- `rot`: moving the root to a neighbouring edge, `node (node X Y) Z` ~ `node X (node Y Z)`. After the root is suppressed both trees have one inner vertex joining X, Y and Z, so they are the same unrooted tree. This step is used only at the root of the whole tree, never inside a subtree; inside subtrees only `Iso` is used.
+
+Moving the root along any path of edges is a sequence of such steps: `rot` moves it down into the left child of the root, and an `Iso` step at the root (exchanging the two children) first, if it is to go into the right child (`reroot`). So `UEq` contains all re-rootings and leaf-preserving isomorphisms, and each step keeps the unrooted tree with its leaf names. Conversely, two trees that are the same unrooted tree with the same leaf names have the same quartets, because a quartet ab\|cd is a property of the unrooted tree (the path from a to b does not meet the path from c to d). By `qt_determ` they are then related by `UEq`. So `UEq` is exactly "the same unrooted tree, with the names of the leaves kept". Equivalent trees have the same leaves, the same property `WF` and the same quartets (`ueq_leaves`, `ueq_wf`, `ueq_qt`).
+
+**Both directions** (`ueq_iff_qt`). For trees `X`, `Y` with distinct leaves and the same set of leaves, `UEq X Y` holds if and only if `X.Qt a b c d ↔ Y.Qt a b c d` for all distinct leaves a, b, c, d. The direction from `UEq` to the quartets is `ueq_qt`; the direction from the quartets to `UEq` is `qt_determ`.
+
+**Determination by quartets** (`qt_determ`). For trees with at most two leaves `determ` applies directly, since there are no three distinct leaves. Otherwise take a leaf c. Moving the root along edges brings both trees to the form `node (leaf c) B` (`reroot`, `reroot_top`). In this form the quartet ab\|dc is the rooted triple ab\|d of B (`qt_at_leaf`). So B and B′ have the same leaves and the same rooted triples, and they are isomorphic by `determ`. `determ` is proved by induction: the root splits of the two trees agree, because a leaf x of one side and a leaf y of the other side of one tree that were on the same side of the other tree would give a rooted triple in one tree that does not hold in the other (`split_eq`). The same proof is used in the Lean file for the report on universal binary trees (AMR-2026-045).
+
+**Agreement sets** (`agree_iff_induced`). The statement is the definition of Section 1 as it stands: S is an agreement set if `T` and the caterpillar induce the same unrooted tree on S, written `∃ P Q, T.prune S = some P ∧ (catS T.leaves).prune S = some Q ∧ UEq P Q`; the theorem says that this is equivalent to `AgreeCT T S`. `catS S` is the rooted caterpillar (…((s_1, s_2), s_3)…, s_k) on the elements s_1 < ⋯ < s_k of S (`catF`, built by splitting off the largest element). Its rooted triples are xy\|z exactly for x, y < z (`catS_props`), so its quartets are `Qc` (`catS_qt`): it is the caterpillar of the natural order. The tree induced on S is `prune S` (the smallest subtree containing S, with the vertices with one child suppressed), as in Section 1 of the note. Its quartets are those of the tree (`prune_spec`). So both sides of `agree_iff_induced` compare the same quartets, and `qt_determ` turns equality of quartets into equality of unrooted trees.
+
+**Several caterpillars** (`agreeAll_iff_induced`). Caterpillar i is the caterpillar of the order `σ i`. On S it is compared with the first caterpillar after renaming the leaves by `σ i`: `(catS S).map (σ i)` and `catS (S.image (σ i))` are the same unrooted tree. The renaming is injective on S, so it changes neither tree except for the names of the leaves (`Qt_map`, `cat_agree_iff`).
+
+**What this changes.** The main theorems keep their statements with `AgreeCT`, `AgS` and `AgreeAll`. By these equivalences they are the statements of the note about agreement sets. The description (1) of agreement sets by the path from c_1 to c_s is still not formalized; no proof uses it.
+
 ## Versions and how to check
 
 - Lean `v4.33.1` (`leanprover/lean4:v4.33.1`).
@@ -117,6 +140,6 @@ The file is a single module that only imports Mathlib. No Lake project is includ
 lean OneCat.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 11 seconds and 3.4 GB of memory (version 5), most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 13 seconds and 3.5 GB of memory (version 6), most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.
