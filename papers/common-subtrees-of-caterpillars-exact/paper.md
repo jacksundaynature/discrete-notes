@@ -1,8 +1,8 @@
 # The number of leaves that force a common subtree of caterpillars
 
-2026-12-25 (version 3). Version 3 extends the Lean proof: Proposition 3 as stated here and Lemma 2 as an equation are now in the Lean file, so that Theorem 1, Lemma 2 and Proposition 3 are all proved there (`lean/`, Section 8). Version 2 added the Lean proof of Theorem 1 for all $k\ge2$ and $m\ge4$. The statements and the proofs in the text are those of version 1. The changes of versions 2 and 3 have not been reviewed.
+2026-12-25 (version 4). Version 4 extends the Lean proof: the two consequences of the formula that are stated after Theorem 1, for $m\to\infty$ and for $k\to\infty$, are now in the Lean file, the first one with an explicit constant (`lean/`, Section 8). Version 3 added Proposition 3 as stated here and Lemma 2 as an equation, so that Theorem 1, Lemma 2 and Proposition 3 are all proved there. Version 2 added the Lean proof of Theorem 1 for all $k\ge2$ and $m\ge4$. The statements and the proofs in the text are those of version 1. The changes of versions 2 to 4 have not been reviewed.
 
-> **Status.** AMR-2026-060. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a draft with the same statements and proofs and found all of them proved (report [ANS-599](../../reviews/ANS-599-codex-kappa-k.md)). It also checked small cases with its own programs; no proof uses them. Theorem 1, both bounds and also for $m=4$, Lemma 2 and Proposition 3 are also proved in Lean 4 (folder `lean`, see Section 8); the Lean file was not reviewed. The case $m=4$ (Snir and Yuster, 2026) and the upper bound $`(m-1)^{2^{k-1}}+1`$ (Humphries, 2008) were known before; for $k=2$, according to a review report, bounds that differ by 1 are in the thesis of Kleinman (2012), see Section 6. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched. What is said here about the theses of Humphries and of Kleinman is taken from the review reports; we have not read these theses ourselves.
+> **Status.** AMR-2026-060. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a draft with the same statements and proofs and found all of them proved (report [ANS-599](../../reviews/ANS-599-codex-kappa-k.md)). It also checked small cases with its own programs; no proof uses them. Theorem 1, both bounds and also for $m=4$, Lemma 2, Proposition 3 and the two consequences stated after Theorem 1 are also proved in Lean 4 (folder `lean`, see Section 8); the Lean file was not reviewed. The case $m=4$ (Snir and Yuster, 2026) and the upper bound $`(m-1)^{2^{k-1}}+1`$ (Humphries, 2008) were known before; for $k=2$, according to a review report, bounds that differ by 1 are in the thesis of Kleinman (2012), see Section 6. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched. What is said here about the theses of Humphries and of Kleinman is taken from the review reports; we have not read these theses ourselves.
 
 ## Abstract
 
@@ -24,7 +24,7 @@ For $m\ge4$ an *$m$-configuration* of type $\varepsilon$ is a set of $m$ points 
 
 **Theorem 1 (proof; for $m=4$ literature; also in Lean).** $`\kappa_k(m)=(m-3)^{2^{k-1}-1}(m-3+2^k)+1`$ for all $k\ge2$ and $m\ge4$.
 
-For example $\kappa_3(5)=81$, $\kappa_3(6)=298$ and $\kappa_4(5)=2305$. With $q=m-3$ the number $\kappa_k(m)-1=q^K+2Kq^{K-1}$ consists of the first two terms of the expansion of $(q+2)^K=(m-1)^K$, which is the bound for monotone subsets from the theorem of Erdős and Szekeres. The bound $\kappa_k(m)\le(m-1)^K+1$ is due to Humphries [4, Corollary 7.2.10] (*literature*, see Section 6). For fixed $k$ and $m\to\infty$ we get $\kappa_k(m)=m^K-Km^{K-1}+O_k(m^{K-2})$, and the ratio $\kappa_k(m)/(m-3)^K$ is $1+2^k/(m-3)+(m-3)^{-K}$, so it is unbounded for fixed $m$ and $k\to\infty$. These were the first two questions in [1, Section 6].
+For example $\kappa_3(5)=81$, $\kappa_3(6)=298$ and $\kappa_4(5)=2305$. With $q=m-3$ the number $\kappa_k(m)-1=q^K+2Kq^{K-1}$ consists of the first two terms of the expansion of $(q+2)^K=(m-1)^K$, which is the bound for monotone subsets from the theorem of Erdős and Szekeres. The bound $\kappa_k(m)\le(m-1)^K+1$ is due to Humphries [4, Corollary 7.2.10] (*literature*, see Section 6). For fixed $k$ and $m\to\infty$ we get $\kappa_k(m)=m^K-Km^{K-1}+O_k(m^{K-2})$, and the ratio $\kappa_k(m)/(m-3)^K$ is $1+2^k/(m-3)+(m-3)^{-K}$, so it is unbounded for fixed $m$ and $k\to\infty$ (both statements also in Lean). These were the first two questions in [1, Section 6].
 
 **Patterns.** The proof reduces the problem to a smaller one. A *pattern* is a map $\sigma:E\to\lbrace L,H,M\rbrace$. We say that $k$ linear orders of a finite set *satisfy* $\sigma$ if for every $\varepsilon\in E$
 
@@ -116,7 +116,7 @@ A second AI system (OpenAI Codex) reviewed Draft 2 of this note (report [ANS-599
 
 After the report we changed the status, one sentence of the abstract, one sentence after Theorem 1 and the source for $m=4$, the remark at the end of Section 2, one sentence in the proof of the lower bound in Section 3 (why $x_i$ and $x_{i+1}$ are in the same block, as the report suggests), a paragraph in Section 4, Section 6, this section and the references. The statements and proofs are otherwise unchanged. These changes have not been reviewed.
 
-## 8. The Lean proof (versions 2 and 3)
+## 8. The Lean proof (versions 2 to 4)
 
 The file `lean/Kappa060.lean` contains proofs in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), of
 
@@ -125,9 +125,17 @@ The file `lean/Kappa060.lean` contains proofs in Lean 4 with Mathlib, without `s
 * Proposition 3 as stated, for all $k\ge2$ and $m\ge5$, with the sum over all $3^K$ patterns (`prop3`; new in version 3);
 * the bound $\kappa_k(4)\le2^k+2$ of the remark at the end of Section 2 (`upper4_config`);
 * Lemma 5 and Theorem 3 of [1], which are used here (`lemma5`, `theorem3`);
-* Theorems 1 to 3 and Corollary 4 of [1] for $\kappa_k(m)$, derived from Theorem 1 (new in version 3), see Section 9 of [1].
+* Theorems 1 to 3 and Corollary 4 of [1] for $\kappa_k(m)$, derived from Theorem 1 (new in version 3), see Section 9 of [1];
+* the consequences stated after Theorem 1 (new in version 4). With $N=2^{k-1}$, for all $k\ge2$ and $m\ge4$,
 
-The consequences of the formula that are mentioned after Theorem 1, with $m\to\infty$ or $k\to\infty$, are not in the file, and neither are the computations.
+```math
+\Big|\kappa_k(m)-\big(m^N-N\,m^{N-1}\big)\Big|\le 11\,N^2m^{N-2},\qquad \frac{\kappa_k(m)}{(m-3)^N}=1+\frac{2^k}{m-3}+\frac1{(m-3)^N},
+```
+
+  and for fixed $m\ge4$ this ratio tends to infinity as $k\to\infty$ (`kappa_expansion`, `ratio_eq`, `ratio_unbounded`);
+* the limit of $\log\log\kappa_k(m)-k$ for fixed $m\ge5$, which is stated in [1] after its Corollary 4 (`loglog_limit`; new in version 4).
+
+The text has $O_k(m^{K-2})$ with $K=N$ and no explicit constant; the constant $11N^2$ is that of the Lean proof, and we did not try to make it small. Not in the file are the comparison with the bounds of the literature in Section 6 and the computations.
 
 *The form of the statements.* Caterpillars are given by their orders, and "agree on $S$" means that all quartets of points of $S$ are the same. That this is the equality of the restricted trees is the standard fact that a binary tree is determined by its quartets; it is not proved in Lean. The number of caterpillars is written $k=K+1$ in the file, so $K$ is $k-1$ there and not $2^{k-1}$. There $q-2$ is $m-5$.
 
@@ -147,6 +155,7 @@ The Lean proof was written by Claude and compiled twice by Claude. It was not re
 
 ## Changes
 
+- Version 4 (2026-12-25): the Lean file now also contains the two consequences stated after Theorem 1, the first one with an explicit constant, and the limit stated in [1] after its Corollary 4 (`lean/`, Section 8); the notes on it in the status and after Theorem 1. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 3 (2026-12-25): the Lean file now also contains Proposition 3, Lemma 2 as an equation, and the results of [1] for $\kappa_k(m)$ derived from Theorem 1 (`lean/`, Section 8); the notes on it in the status and in the heading of Proposition 3. In Section 6 the two review reports on AMR-2026-062, which were not yet published at the time of version 2, are linked. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 2 (2026-12-25): Lean proof of Theorem 1 and Lemma 2 (`lean/`, Section 8), and the notes on it in the status, the labels and the headings of Theorem 1 and Lemma 2. The bounds of Kleinman (2012) for $k=2$, from review reports, in the status and in Section 6, with reference 7. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-24): first public version.

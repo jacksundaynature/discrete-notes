@@ -29,7 +29,7 @@ Theorem 2 is proved for all k ≥ 1, while the report states it for k ≥ 2. All
 
 The upper bound of Theorem 1 (Section 3, which uses Greene's theorem) is not formalized. So Corollary 4(b) itself, κ_k(m) ≤ ((m − 3)(m + 1))^(2^(k−2)) + 1, is proved only up to this input: `forces_pow` gives it from `Forces 1 m ((m-3)*(m+1))`, which is the upper bound of Theorem 1. Corollary 4(a) is not formalized in this file.
 
-*Added in version 4 of the report:* the Lean file of AMR-2026-060 ([README](../../common-subtrees-of-caterpillars-exact/lean/README.md)) proves the exact value of κ_k(m) in another way and derives from it Theorems 1, 2 and 3 and Corollary 4. Section 9 of the report has the details.
+*Added in versions 4 and 5 of the report:* the Lean file of AMR-2026-060 ([README](../../common-subtrees-of-caterpillars-exact/lean/README.md)) proves the exact value of κ_k(m) in another way and derives from it Theorems 1, 2 and 3, Corollary 4 and the limit of log log κ_k(m) − k. Section 9 of the report has the details.
 
 ## Definitions
 

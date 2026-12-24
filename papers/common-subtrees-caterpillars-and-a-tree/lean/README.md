@@ -8,7 +8,7 @@ U(r) = p_(r+1)  for r ≥ 1,     equivalently     P(m) = p_(m-1) + 1  for m ≥ 
 
 where p_0, p_1, p_2, … = 0, 1, 2, 5, 12, 29, 70, … are the Pell numbers. The file proves P(m) = p_(m−1) + 1 for all m ≥ 3, which includes the range m ≥ 4 of the note.
 
-Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below.
+Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below. Version 3 adds Corollary 2 (the guaranteed size g(n)), see the section "Corollary 2" below. Version 4 adds Theorem 3 (`thm3`), proved from Theorem 10 as in Remark 3. Version 5 adds Section 5 of the note (several caterpillars and one binary tree): Theorem 7, Corollary 8 and Theorem 9, see the section "Several caterpillars" below.
 
 Both bounds are proved. The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
@@ -29,6 +29,14 @@ Both bounds are proved. The file has no `sorry`. The theorems use only the axiom
 | `OneCat.Fnum_all` | Theorem 10 for all r, a, d, with the reduction to a′ = min(a, r), d′ = min(d, r), r′ = min(r, a′ + d′) (`Fnum_reduce`). *Version 2.* |
 | `OneCat.T10_upper`, `OneCat.T10_lower` | The two bounds of Theorem 10. *Version 2.* |
 | `OneCat.gcomb_bound` | Agreement sets of arbitrary blocks attached to a path, the generalization of `comb_bound`. *Version 2.* |
+| `OneCat.gnum_eq` | Corollary 2, first part: for m ≥ 3, `gnum n = m` whenever `pell (m - 1) < n ≤ pell m`. *Version 3.* |
+| `OneCat.gnum_log` | Corollary 2, second part: for n ≥ 3, log n / log(1+√2) + 1 ≤ g(n) < log n / log(1+√2) + 3, so g(n) = log n / log(1+√2) + O(1). *Version 3.* |
+| `OneCat.thm3` | Theorem 3: `Dnum a d = D a d`, where `Dnum a d` is the `sSup` of the numbers of leaves of trees `R : BT` with `R.WF`, `IncB R a` and `DecB R d`. The upper bound (`thm3_upper`) is Remark 3: by `within` (statement (5)) such a tree has only agreement sets with at most a + d + 1 leaves, and Theorem 10 with r = a + d gives D(a, d); the direct proof of Section 2 is not formalized. The lower bound is the tree R(a, d) (`Rt_props`). *Version 4.* |
+| `OneCat.T7` | Theorem 7: for m ≥ 4, `pell (m - 3) ^ (2 ^ K) + 1 ≤ PKnum K m ≤ pell (m - 1) ^ (2 ^ K) + 1`. Here K + 1 caterpillars and one binary tree are compared, so k = K + 2 and q = 2^(k−2) = 2^K. `PKnum K m` is the `sInf` of the numbers n such that every tree `T : BT` with `T.WF` and at least n leaves, and every K + 1 caterpillars on its leaves, have a set S of m leaves with `AgreeAll T σ S`. *Version 5.* |
+| `OneCat.T7_upper`, `OneCat.T7_lower` | The two bounds of Theorem 7: without a common agreement set of m leaves there are at most p_(m−1)^q leaves; and there are a tree and K + 1 caterpillars with p_(m−3)^q leaves whose common agreement sets have at most m − 1 leaves. *Version 5.* |
+| `OneCat.gk_range` | Corollary 8, first part: if m ≥ 4 and p_(m−1)^q < n ≤ p_m^q, then m ≤ `gk K n` ≤ m + 2. *Version 5.* |
+| `OneCat.gk_log` | Corollary 8, second part: for n > p_3^q = 5^q, log n / (q log(1+√2)) + 1 ≤ g_k(n) < log n / (q log(1+√2)) + 5, so for fixed k, g_k(n) = log n / (2^(k−2) log(1+√2)) + O(1). *Version 5.* |
+| `OneCat.T9` | Theorem 9: if for each type ε the chains of <_ε that are increasing chains of a rooted tree R have at most a_ε steps and the decreasing ones at most d_ε steps, then R has at most ∏_ε D(a_ε, d_ε) leaves; and for all a_ε, d_ε this number is attained (`T9_upper`, `T9_lower`). *Version 5.* |
 
 The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pell numbers.
 
@@ -58,7 +66,7 @@ The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pe
 
 **Induction.** `upper_bound` is a strong induction on r: r = 1 is trivial (any three leaves form an agreement set), r = 2 is Lemma 4, and r ≥ 3 is Proposition 6. A tree with at most five leaves satisfies the bound directly, since p_(r+1) ≥ 12 for r ≥ 3.
 
-**Lower bound.** The trees R(a, d) of Theorem 3 are built from Delannoy numbers (`Rt`, `Rt_props`), with the bounds on increasing and decreasing chains (`blockInc`, `blockDec`); the upper bound of Theorem 3 is not used and not formalized. The comb of R(r − l, l), l = 0, …, r, has p_(r+1) leaves, and an agreement set has at most r + 1 leaves (`within`, `comb_bound`).
+**Lower bound.** The trees R(a, d) of Theorem 3 are built from Delannoy numbers (`Rt`, `Rt_props`), with the bounds on increasing and decreasing chains (`blockInc`, `blockDec`); the upper bound of Theorem 3 is not used for Theorem 1; it is proved in version 4 from Theorem 10 (`thm3`). The comb of R(r − l, l), l = 0, …, r, has p_(r+1) leaves, and an agreement set has at most r + 1 leaves (`within`, `comb_bound`).
 
 ## Theorem 10 (version 2)
 
@@ -71,6 +79,28 @@ The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pe
 **Other values** (`Fnum_reduce`). Every increasing or decreasing chain is an agreement set (`agS_of_incCh`, `agS_of_decCh`), and every agreement set has at most a(R) + d(R) + 1 leaves (`within`). So the conditions for (r; a, d) and for (r′; a′, d′) define the same trees.
 
 **Natural numbers in Theorem 10.** r − a ≥ 0 and r − d ≥ 0 by the hypotheses; r − j ≥ 0 for the indices j ≤ r of the blocks; a + d − r ≥ 0 for r ≤ a + d; d + 1 − (r − a) = a + d − r + 1.
+
+## Corollary 2 (version 3)
+
+`gnum n` is the `sSup` of the numbers m such that every tree `T : BT` with `T.WF` and exactly n leaves has a set S of m leaves with `AgreeCT T S` (`Gset`). This is g(n) of the note: the largest m such that a caterpillar and a binary tree on the same n leaves always have a common subtree with m leaves, in the reading of the section "How the objects are read".
+
+`gnum_eq` follows from `exact_iff` for m and m + 1, since the set is closed downwards (`Gset_down`). The note states it for m ≥ 4; it holds for m ≥ 3. For the logarithmic form the note uses the closed formula of the Pell numbers; the Lean proof uses only φ^i ≤ p_(i+2) and p_(i+1) ≤ φ^i with φ = 1 + √2 (`pell_lo`, `pell_hi`, by induction from φ² = 2φ + 1), and gives the explicit bounds of `gnum_log`. Every n ≥ 3 lies in a range p_(m−1) < n ≤ p_m with m ≥ 3 (`exists_range`).
+
+## Several caterpillars (version 5)
+
+**Caterpillars and types.** There are K + 1 caterpillars, so k = K + 2 trees in all and q = 2^(k−2) = 2^K types. The first caterpillar is the one of the natural order, as in Theorem 1. The others are given by maps `σ i : ℕ → ℕ` (`i : Fin K`) that are injective on the leaves: caterpillar i is the caterpillar whose leaves come in the order of the values `σ i x`. Its quartets are `QcF (σ i) a b c d = Qc (σ i a) (σ i b) (σ i c) (σ i d)`. Arbitrary caterpillars are covered by the renaming of the section "How the objects are read" for the first caterpillar, and by taking `σ i x` to be the position of x in caterpillar i. `AgreeAll T σ S` says that `AgreeCT T S` holds and that each caterpillar i has the same quartets as the first one on four distinct leaves of S; so all k trees have the same quartets on S. A type is `ε : Fin K → Bool`. The coordinate ε_1 = 1 of the note is not written: `ltE σ ε x y` (x <_ε y) says x < y and, for each i, `σ i x < σ i y` if `ε i` and `σ i y < σ i x` otherwise. `ChainE σ ε C` says that any x < y in C have x <_ε y.
+
+**Upper bounds** (`T7_upper`, `T9_upper`). As in the note. `mirsky` is the product bound in a general form: if every two leaves x < y are comparable in one of the strict orders indexed by a finite type, and the chains of each order e have at most b_e elements, then there are at most ∏_e b_e leaves. The proof maps x to the vector of the numbers of elements of the longest chains ending at x; this vector is injective. On a chain of <_ε every caterpillar has the same quartets as the first one (`qc_chain`). For Theorem 7 the tree induced on a chain then has only agreement sets with at most m − 1 leaves, and Theorem 1 (`upper_bound`) bounds the chain by p_(m−1). For Theorem 9 the tree induced on a chain satisfies a(R) ≤ a_ε and d(R) ≤ d_ε, and Theorem 3 (`thm3_upper`) bounds the chain by D(a_ε, d_ε).
+
+**Lower bounds** (`T7_lower`, `T9_lower`). The words of the note are encoded as numbers: one step of the construction (`prodT`, `prodS`) replaces each leaf x of a tree T by a copy of a block B with the leaves x·N + y, y < N, and extends each order lexicographically, with the new letter compared in the direction of a new type e (`flp`). The construction is iterated over the list of all types (`bT`, `bS`); the letters are numbered by the types, and the order of the letters does not matter. The rooted triples of the substituted tree are those of T for leaves from three different blocks and those of B for leaves from one block (`trip_bind_top`, `trip_bind_same`). Two leaves in one block have the type e, and two leaves in different blocks have the type of their blocks (`ltE_same`, `ltE_top`). So a chain of the type e lies in one block, and a chain of another type has its leaves in different blocks. Both pass to a chain of B or of T, with the same agreement or chain property (`Transfer`, for `AgS`, `IncCh`, `DecCh`). This gives the bounds on chains of each type (`b_bound`). For Theorem 7 the block is the tree of Theorem 1 with r′ = m − 4 (`lower_bound`, renamed by `ren`), so chains of each type on which the tree agrees with the first caterpillar have at most m − 3 leaves; for m = 4 the block has one leaf. For Theorem 9 the block for the type ε is R(a_ε, d_ε).
+
+**Theorem 7, the common agreement sets.** The note uses that a caterpillar determines its order up to reversal and up to exchanging the first two and the last two leaves. The Lean proof shows the needed consequence directly (`rigid`): for five leaves u < x < y < z < v of a common agreement set, the five quartets force the value of y under each σ i to lie between those of x and z (`betw`). So each σ i is increasing or decreasing on the set without its smallest and largest leaf (`inner`), and this set is a chain of one type. It has at most m − 3 leaves, and the common agreement set at most m − 1 (`card_le_inner`).
+
+**P_k(m) and g_k(n).** `PKnum K m` is defined with "at least n leaves", like `Pnum`. `gk K n` is the `sSup` of the numbers m such that every tree with exactly n leaves and every K + 1 caterpillars on its leaves have a common agreement set of m leaves (`GKset`). In `gk_range` the number m is the L of the note, and the hypothesis n > p_3^q of `gk_log` is the condition L ≥ 4. For the upper bound of `gk_range` the tree of `T7_lower` for m + 3 is restricted to n of its leaves (`restrict_exists`). The logarithmic bounds use `pell_lo` and `pell_hi` as for Corollary 2.
+
+**Theorem 9, statement.** The chains in the hypotheses are sets C of leaves with `ChainE σ ε C` and `IncCh R C` (or `DecCh R C`), and "at most a_ε steps" is C.card ≤ a_ε + 1. R is a rooted tree, as in Theorem 10.
+
+**Natural numbers in Section 5.** m − 1 ≥ 3 and m − 3 ≥ 1 for m ≥ 4, and m − 4 + 1 = m − 3. In `flp` the letter y < N is reversed to N − 1 − y, which is not truncated. The letters of a leaf z are z / N and z % N.
 
 ## Versions and how to check
 
@@ -87,6 +117,6 @@ The file is a single module that only imports Mathlib. No Lake project is includ
 lean OneCat.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 11 seconds and 3.4 GB of memory (version 2), most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 11 seconds and 3.4 GB of memory (version 5), most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.

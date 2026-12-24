@@ -6,7 +6,7 @@
 κ_k(m) = (m-3)^(2^(k-1) - 1) (m - 3 + 2^k) + 1     for all k ≥ 2 and m ≥ 4.
 ```
 
-Both bounds are proved, for m ≥ 5 and for m = 4. Version 3 of the file adds Proposition 3 of the report as stated there, and the results of AMR-2026-055 for κ, derived from the exact value (see the section "Added in version 3"). The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+Both bounds are proved, for m ≥ 5 and for m = 4. Version 3 of the file adds Proposition 3 of the report as stated there, and the results of AMR-2026-055 for κ, derived from the exact value (see the section "Added in version 3"). Version 4 adds the asymptotic consequences stated after Theorem 1 of AMR-2026-060 and after Corollary 4 of AMR-2026-055 (see "Added in version 4"). The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
 ## What is proved
 
@@ -54,6 +54,17 @@ The following theorems state the results of AMR-2026-055 for `kappa K m` (with k
 
 **Natural numbers in the additions.** m − 5 ≥ 0 and m − 3 ≥ 2 for m ≥ 5; m − 3 ≥ 1 for m ≥ 4; 2^K − jc σ is the number of types with the letter M, since jc σ ≤ 2^K; K − 1 ≥ 0 and 2^(K−1) ≥ 1 for K ≥ 1; in `kappa K m - 1` the value of `kappa K m` is at least 1.
 
+## Added in version 4: asymptotic consequences
+
+| Theorem | Statement |
+|---|---|
+| `Caterpillars.ratio_eq` | AMR-2026-060, after Theorem 1: for K ≥ 1 and m ≥ 4, κ / (m − 3)^(2^K) = 1 + 2^(K+1)/(m − 3) + 1/(m − 3)^(2^K) (in ℝ; with k = K + 1 this is 1 + 2^k/(m − 3) + (m − 3)^(−2^(k−1))). |
+| `Caterpillars.ratio_unbounded` | For fixed m ≥ 4, this ratio tends to infinity as K → ∞ (`Tendsto … atTop atTop`). |
+| `Caterpillars.kappa_expansion` | κ_k(m) = m^N − N m^(N−1) + O_k(m^(N−2)) with N = 2^(k−1), with an explicit constant: \|κ − (m^N − N m^(N−1))\| ≤ 11 N² m^(N−2) for K ≥ 1, m ≥ 4. The proof uses 0 ≤ (x−3)^N − x^N + 3N x^(N−1) ≤ (9/2) N (N−1) x^(N−2) and 0 ≤ x^M − (x−3)^M ≤ 3M x^(M−1) for x ≥ 3 (`E_bound`, `H_bound`, by induction). |
+| `Caterpillars.loglog_limit` | AMR-2026-055, after Corollary 4: for fixed m ≥ 5, log₂ log₂ κ_k(m) − k → −1 + log₂ log₂(m − 3) as k → ∞ (`Real.logb 2`; k = K + 1). The proof squeezes log₂ κ / 2^K between log₂(m − 3) and log₂(m − 3) + (K + 2)/2^K by `cor4a`. |
+
+These are derived from `kappa_eq` (and `cor4a`); the statements are those of the reports, with the O-term made explicit.
+
 ## Definitions
 
 | Report | Lean |
@@ -99,6 +110,6 @@ The file is a single module that only imports `Mathlib`. No Lake project is incl
 lean Kappa060.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 26 seconds and 6.9 GB of memory, most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 27 seconds and 6.9 GB of memory, most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.

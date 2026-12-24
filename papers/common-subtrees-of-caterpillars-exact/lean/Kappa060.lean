@@ -19,6 +19,9 @@ some set of `m` leaves.
 Added in version 3, at the end of the file: the results of AMR-2026-055 for `κ`, derived from
 `kappa_eq`: `kappa2_eq` (its Theorem 1), `kappa_upper_bound` (Theorem 2), `kappa_gt_N`
 (Theorem 3), `cor4a` and `cor4b` (Corollary 4).
+* `ratio_eq`, `ratio_unbounded`, `kappa_expansion` : the consequences of Theorem 1 stated after it
+  in AMR-2026-060; `loglog_limit` : the limit stated after Corollary 4 of AMR-2026-055 (added in
+  version 4).
 
 The first part of the file (up to `Forces`) is the formalization of AMR-2026-055 that this
 proof builds on: the quartet description `Agree`, `m`-configurations `Grouped` and Lemma 5
@@ -2842,3 +2845,210 @@ end Caterpillars
 #print axioms Caterpillars.cor4a
 #print axioms Caterpillars.cor4b
 #print axioms Caterpillars.kappa_gt_N
+
+
+/-! ## Additions (version 4): asymptotic consequences of the exact value of `κ_k(m)`
+
+* AMR-2026-060, after Theorem 1: `κ_k(m) / (m-3)^K = 1 + 2^k/(m-3) + (m-3)^(-K)` with `K = 2^(k-1)`,
+  which is unbounded for fixed `m` as `k → ∞`, and `κ_k(m) = m^K - K m^(K-1) + O_k(m^(K-2))`
+  with an explicit constant.
+* AMR-2026-055, after Corollary 4: `log₂ log₂ κ_k(m) - k → -1 + log₂ log₂ (m - 3)` as `k → ∞`,
+  for every fixed `m ≥ 5`.
+
+As in the file, `kappa K m` is `κ_(K+1)(m)`, so `2^(k-1) = 2^K` and `2^k = 2^(K+1)`.
+-/
+
+open Filter Topology
+
+namespace Caterpillars
+
+section Asym
+
+lemma kappa_real (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    ∃ t, 2 ^ K = t + 1 ∧ (kappa K m : ℝ) =
+      ((m : ℝ) - 3) ^ t * (((m : ℝ) - 3) + 2 ^ (K + 1)) + 1 := by
+  obtain ⟨t, ht⟩ : ∃ t, 2 ^ K = t + 1 := ⟨2 ^ K - 1, by have := @Nat.one_le_two_pow K; omega⟩
+  refine ⟨t, ht, ?_⟩
+  rw [kappa_eq K m hK hm, ht, Nat.add_sub_cancel]
+  have : ((m - 3 : ℕ) : ℝ) = (m : ℝ) - 3 := by rw [Nat.cast_sub (by omega)]; norm_num
+  push_cast [this]
+  ring
+
+/-- **AMR-2026-060, after Theorem 1.** `κ_k(m) / (m-3)^K = 1 + 2^k/(m-3) + 1/(m-3)^K`. -/
+theorem ratio_eq (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    (kappa K m : ℝ) / ((m : ℝ) - 3) ^ (2 ^ K) =
+      1 + 2 ^ (K + 1) / ((m : ℝ) - 3) + 1 / ((m : ℝ) - 3) ^ (2 ^ K) := by
+  obtain ⟨t, ht, e⟩ := kappa_real K m hK hm
+  have hq : (0 : ℝ) < (m : ℝ) - 3 := by
+    have : (4 : ℝ) ≤ m := by exact_mod_cast hm
+    linarith
+  rw [e, ht]
+  field_simp
+  ring
+
+/-- **AMR-2026-060, after Theorem 1.** For fixed `m ≥ 4`, `κ_k(m) / (m-3)^(2^(k-1))` is unbounded
+as `k → ∞`. -/
+theorem ratio_unbounded (m : ℕ) (hm : 4 ≤ m) :
+    Tendsto (fun K => (kappa K m : ℝ) / ((m : ℝ) - 3) ^ (2 ^ K)) atTop atTop := by
+  have hq : (0 : ℝ) < (m : ℝ) - 3 := by
+    have : (4 : ℝ) ≤ m := by exact_mod_cast hm
+    linarith
+  have h1 : Tendsto (fun K : ℕ => (2 : ℝ) ^ (K + 1) / ((m : ℝ) - 3)) atTop atTop :=
+    ((tendsto_pow_atTop_atTop_of_one_lt one_lt_two).comp (tendsto_add_atTop_nat 1)).atTop_div_const
+      hq
+  refine tendsto_atTop_mono' atTop ?_ h1
+  filter_upwards [eventually_ge_atTop 1] with K hK
+  rw [ratio_eq K m hK hm]
+  have : 0 ≤ 1 / ((m : ℝ) - 3) ^ (2 ^ K) := by positivity
+  linarith
+
+lemma E_bound {x : ℝ} (hx : 3 ≤ x) : ∀ n : ℕ,
+    0 ≤ (x - 3) ^ (n + 2) - x ^ (n + 2) + 3 * ((n : ℝ) + 2) * x ^ (n + 1) ∧
+    (x - 3) ^ (n + 2) - x ^ (n + 2) + 3 * ((n : ℝ) + 2) * x ^ (n + 1) ≤
+      9 / 2 * ((n : ℝ) + 2) * ((n : ℝ) + 1) * x ^ n
+  | 0 => by
+    have : (x - 3) ^ (0 + 2) - x ^ (0 + 2) + 3 * (((0 : ℕ) : ℝ) + 2) * x ^ (0 + 1) = 9 := by
+      push_cast; ring
+    rw [this]; norm_num
+  | n + 1 => by
+    obtain ⟨h0, h1⟩ := E_bound hx n
+    set E := (x - 3) ^ (n + 2) - x ^ (n + 2) + 3 * ((n : ℝ) + 2) * x ^ (n + 1) with hE
+    have hid : (x - 3) ^ (n + 1 + 2) - x ^ (n + 1 + 2) + 3 * (((n + 1 : ℕ) : ℝ) + 2) *
+        x ^ (n + 1 + 1) = (x - 3) * E + 9 * ((n : ℝ) + 2) * x ^ (n + 1) := by
+      rw [hE]; push_cast; ring
+    rw [hid]
+    have hxn : 0 ≤ x ^ n := by positivity
+    have hx3 : 0 ≤ x - 3 := by linarith
+    constructor
+    · have : 0 ≤ (x - 3) * E := mul_nonneg hx3 h0
+      have : 0 ≤ 9 * ((n : ℝ) + 2) * x ^ (n + 1) := by positivity
+      linarith
+    · have a1 : (x - 3) * E ≤ x * E := by nlinarith
+      have a2 : x * E ≤ x * (9 / 2 * ((n : ℝ) + 2) * ((n : ℝ) + 1) * x ^ n) :=
+        mul_le_mul_of_nonneg_left h1 (by linarith)
+      have e2 : x * (9 / 2 * ((n : ℝ) + 2) * ((n : ℝ) + 1) * x ^ n) =
+          9 / 2 * ((n : ℝ) + 2) * ((n : ℝ) + 1) * x ^ (n + 1) := by ring
+      push_cast
+      have e3 : 9 / 2 * ((n : ℝ) + 1 + 2) * ((n : ℝ) + 1 + 1) * x ^ (n + 1) =
+          9 / 2 * ((n : ℝ) + 2) * ((n : ℝ) + 1) * x ^ (n + 1) + 9 * ((n : ℝ) + 2) * x ^ (n + 1) := by
+        ring
+      rw [e3]
+      linarith
+
+lemma H_bound {x : ℝ} (hx : 3 ≤ x) : ∀ n : ℕ,
+    0 ≤ x ^ (n + 1) - (x - 3) ^ (n + 1) ∧
+    x ^ (n + 1) - (x - 3) ^ (n + 1) ≤ 3 * ((n : ℝ) + 1) * x ^ n
+  | 0 => by norm_num
+  | n + 1 => by
+    obtain ⟨h0, h1⟩ := H_bound hx n
+    have hq : 0 ≤ x - 3 := by linarith
+    have hqx : (x - 3) ^ (n + 1) ≤ x ^ (n + 1) := pow_le_pow_left₀ hq (by linarith) _
+    have hid : x ^ (n + 1 + 1) - (x - 3) ^ (n + 1 + 1) =
+        x * (x ^ (n + 1) - (x - 3) ^ (n + 1)) + 3 * (x - 3) ^ (n + 1) := by ring
+    rw [hid]
+    constructor
+    · have : 0 ≤ x * (x ^ (n + 1) - (x - 3) ^ (n + 1)) := mul_nonneg (by linarith) h0
+      have : 0 ≤ (x - 3) ^ (n + 1) := by positivity
+      linarith
+    · have a1 : x * (x ^ (n + 1) - (x - 3) ^ (n + 1)) ≤ x * (3 * ((n : ℝ) + 1) * x ^ n) :=
+        mul_le_mul_of_nonneg_left h1 (by linarith)
+      have e : x * (3 * ((n : ℝ) + 1) * x ^ n) = 3 * ((n : ℝ) + 1) * x ^ (n + 1) := by ring
+      push_cast
+      nlinarith
+
+/-- **AMR-2026-060, after Theorem 1.** `κ_k(m) = m^K - K m^(K-1) + O_k(m^(K-2))` with
+`K = 2^(k-1)`: explicitly `|κ_k(m) - (m^K - K m^(K-1))| ≤ 11 K² m^(K-2)` for `m ≥ 4`. -/
+theorem kappa_expansion (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    |(kappa K m : ℝ) - ((m : ℝ) ^ (2 ^ K) - (2 ^ K : ℕ) * (m : ℝ) ^ (2 ^ K - 1))| ≤
+      11 * ((2 ^ K : ℕ) : ℝ) ^ 2 * (m : ℝ) ^ (2 ^ K - 2) := by
+  obtain ⟨t, ht, e⟩ := kappa_real K m hK hm
+  have h2 : 2 ≤ 2 ^ K := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ K := Nat.pow_le_pow_right (by norm_num) hK
+  obtain ⟨n, hn⟩ : ∃ n, 2 ^ K = n + 2 := ⟨2 ^ K - 2, by omega⟩
+  have htn : t = n + 1 := by omega
+  have hKK : (2 : ℝ) ^ (K + 1) = 2 * ((n : ℝ) + 2) := by
+    rw [pow_succ]
+    have : ((2 ^ K : ℕ) : ℝ) = (n : ℝ) + 2 := by rw [hn]; push_cast; ring
+    push_cast at this
+    rw [this]; ring
+  rw [e, hn, htn, hKK, show n + 2 - 1 = n + 1 by omega, show n + 2 - 2 = n by omega]
+  set x : ℝ := (m : ℝ) with hx
+  have hx3 : 3 ≤ x := by
+    have : (4 : ℝ) ≤ m := by exact_mod_cast hm
+    linarith
+  obtain ⟨e0, e1⟩ := E_bound hx3 n
+  obtain ⟨g0, g1⟩ := H_bound hx3 n
+  have hxn : 1 ≤ x ^ n := one_le_pow₀ (by linarith)
+  push_cast
+  have key : (x - 3) ^ (n + 1) * ((x - 3) + 2 * ((n : ℝ) + 2)) + 1 -
+      (x ^ (n + 2) - ((n : ℝ) + 2) * x ^ (n + 1)) =
+      1 + ((x - 3) ^ (n + 2) - x ^ (n + 2) + 3 * ((n : ℝ) + 2) * x ^ (n + 1)) -
+        2 * ((n : ℝ) + 2) * (x ^ (n + 1) - (x - 3) ^ (n + 1)) := by ring
+  rw [key, abs_le]
+  have hn0 : (0 : ℝ) ≤ n := by positivity
+  constructor
+  · nlinarith
+  · nlinarith
+
+/-- **AMR-2026-055, after Corollary 4.** For every fixed `m ≥ 5`,
+`log₂ log₂ κ_k(m) - k → -1 + log₂ log₂ (m - 3)` as `k → ∞` (here `k = K + 1`). -/
+theorem loglog_limit (m : ℕ) (hm : 5 ≤ m) :
+    Tendsto (fun K : ℕ => Real.logb 2 (Real.logb 2 (kappa K m)) - ((K : ℝ) + 1)) atTop
+      (𝓝 (-1 + Real.logb 2 (Real.logb 2 ((m : ℝ) - 3)))) := by
+  set ℓ := Real.logb 2 ((m : ℝ) - 3) with hℓ
+  have hm2 : (2 : ℝ) ≤ (m : ℝ) - 3 := by
+    have : (5 : ℝ) ≤ m := by exact_mod_cast hm
+    linarith
+  have hℓ1 : 1 ≤ ℓ := by
+    rw [hℓ, show (1 : ℝ) = Real.logb 2 2 by rw [Real.logb_self_eq_one (by norm_num)]]
+    exact Real.logb_le_logb_of_le (by norm_num) (by norm_num) hm2
+  have hℓ0 : 0 < ℓ := by linarith
+  -- `u K = log₂ κ / 2^K` tends to `ℓ`
+  set u : ℕ → ℝ := fun K => Real.logb 2 (kappa K m) / 2 ^ K with hu
+  have hsmall : Tendsto (fun K : ℕ => ((K : ℝ) + 2) / 2 ^ K) atTop (𝓝 0) := by
+    have a := tendsto_pow_const_div_const_pow_of_one_lt 1 (r := 2) one_lt_two
+    have b : Tendsto (fun K : ℕ => (2 : ℝ) / 2 ^ K) atTop (𝓝 0) := by
+      have := (tendsto_pow_atTop_atTop_of_one_lt (one_lt_two : (1 : ℝ) < 2))
+      have := this.inv_tendsto_atTop.const_mul 2
+      simp only [mul_zero] at this
+      exact this.congr fun K => by simp [div_eq_mul_inv]
+    have := a.add b
+    simp only [pow_one, add_zero] at this
+    refine this.congr fun K => ?_
+    rw [add_div]
+  have hlo : ∀ᶠ K in atTop, ℓ ≤ u K := by
+    filter_upwards [eventually_ge_atTop 1] with K hK
+    have := (cor4a K m hK hm).1
+    rw [hu]; simp only
+    rw [le_div_iff₀ (by positivity)]; linarith
+  have hhi : ∀ᶠ K in atTop, u K ≤ ℓ + ((K : ℝ) + 2) / 2 ^ K := by
+    filter_upwards [eventually_ge_atTop 1] with K hK
+    have := (cor4a K m hK hm).2
+    rw [hu]; simp only
+    rw [div_le_iff₀ (by positivity), add_mul, div_mul_cancel₀ _ (by positivity)]
+    linarith
+  have hut : Tendsto u atTop (𝓝 ℓ) := by
+    have h2 : Tendsto (fun K : ℕ => ℓ + ((K : ℝ) + 2) / 2 ^ K) atTop (𝓝 ℓ) := by
+      simpa using hsmall.const_add ℓ
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds h2 hlo hhi
+  have hlog : Tendsto (fun K => Real.logb 2 (u K) - 1) atTop (𝓝 (Real.logb 2 ℓ - 1)) :=
+    ((Real.continuousAt_logb hℓ0.ne').tendsto.comp hut).sub_const 1
+  rw [show -1 + Real.logb 2 ℓ = Real.logb 2 ℓ - 1 by ring]
+  refine hlog.congr' ?_
+  filter_upwards [eventually_ge_atTop 1, hlo] with K hK hl
+  have hupos : 0 < u K := lt_of_lt_of_le hℓ0 hl
+  have hL : Real.logb 2 (kappa K m) = u K * 2 ^ K := by
+    rw [hu]; simp only; rw [div_mul_cancel₀ _ (by positivity)]
+  rw [hL, Real.logb_mul hupos.ne' (by positivity), Real.logb_pow,
+    Real.logb_self_eq_one (by norm_num)]
+  ring
+
+end Asym
+
+end Caterpillars
+
+#print axioms Caterpillars.ratio_eq
+#print axioms Caterpillars.ratio_unbounded
+#print axioms Caterpillars.kappa_expansion
+#print axioms Caterpillars.loglog_limit
