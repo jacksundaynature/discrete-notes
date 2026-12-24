@@ -6,7 +6,7 @@
 
 ## What is proved
 
-The density d(a,b) is a lower density and is not defined in the file. Both theorems are stated as bounds for the number X of covered cells in every square of N × N cells. These bounds give the values of the report in the limit N → ∞.
+The density d(a,b) is a lower density and is not defined in the file. Both theorems are stated as bounds for the number X of covered cells in every square of N × N cells. These bounds give the values of the report in the limit N → ∞. All bounds are inequalities between integers (`ℤ`); in particular N² − 3N is the integer difference, not a truncated subtraction of natural numbers.
 
 | Theorem | Statement |
 |---|---|

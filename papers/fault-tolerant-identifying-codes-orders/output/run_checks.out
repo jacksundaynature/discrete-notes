@@ -1,0 +1,26 @@
+identities hold for {'RED': 2597, 'DET': 857, 'ERR': 817} least slack seen {('RED', 5): 20, ('DET', 5): 66, ('ERR', 5): 57, ('RED', 4): 7, ('RED', 6): 30, ('RED', 3): 6, ('DET', 6): 81, ('ERR', 6): 81, ('DET', 3): 20, ('ERR', 3): 6, ('DET', 4): 32, ('ERR', 4): 34}
+n 4 labelled graphs 1 least sizes {}
+n 6 labelled graphs 7 least sizes {'RED': 6}
+n 8 labelled graphs 553 least sizes {'RED': 6, 'DET': 7, 'ERR': 7}
+n, Table 2, formula: [(6, 6, 4), (8, 6, 6), (10, 6, 6), (12, 8, 8), (14, 8, 8), (16, 10, 10), (18, 11, 11), (20, 12, 12)] differences at [6]
+DET d 3 graphs 36 valid with s = formula True | block 50 equality True | all n from 10 to 58 True glued and checked True (no suitable edge, so the next graph of the class is used: [10] ) | extra n [] | control: a set with one detector less is a code False
+ERR d 3 graphs 12 valid with s = formula True | block 12 equality True | all n from 8 to 18 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [] | control: a set with one detector less is a code False
+RED d 3 graphs 17 valid with s = formula True | block 14 equality True | all n from 8 to 20 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [] | control: a set with one detector less is a code False
+DET d 4 graphs 65 valid with s = formula True | block 31 equality True | all n from 11 to 41 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [] | control: a set with one detector less is a code False
+ERR d 4 graphs 50 valid with s = formula True | block 23 equality True | all n from 13 to 35 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [10, 11] | control: a set with one detector less is a code False
+RED d 4 graphs 22 valid with s = formula True | block 18 equality True | all n from 11 to 28 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [] | control: a set with one detector less is a code False
+DET d 5 graphs 39 valid with s = formula True | block 74 equality True | all n from 20 to 92 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [] | control: a set with one detector less is a code False
+ERR d 5 graphs 29 valid with s = formula True | block 28 equality True | all n from 16 to 42 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [12] | control: a set with one detector less is a code False
+RED d 5 graphs 19 valid with s = formula True | block 22 equality True | all n from 14 to 34 True glued and checked True (no suitable edge, so the next graph of the class is used: [] ) | extra n [] | control: a set with one detector less is a code False
+problems 0
+RED d 3 n from 114 to 127 built and checked 7 missed [] | slacks met: min 0 max 10 number 7
+DET d 3 n from 192 to 241 built and checked 25 missed [] | slacks met: min 0 max 26 number 25
+ERR d 3 n from 186 to 221 built and checked 18 missed [] | slacks met: min 0 max 12 number 3
+RED d 4 n from 176 to 193 built and checked 18 missed [] | slacks met: min 0 max 8 number 9
+DET d 4 n from 282 to 343 built and checked 62 missed [] | slacks met: min 0 max 32 number 31
+ERR d 4 n from 274 to 319 built and checked 46 missed [] | slacks met: min 0 max 26 number 23
+RED d 5 n from 250 to 271 built and checked 11 missed [] | slacks met: min 0 max 12 number 11
+DET d 5 n from 390 to 463 built and checked 37 missed [] | slacks met: min 0 max 38 number 37
+ERR d 5 n from 380 to 435 built and checked 28 missed [] | slacks met: min 0 max 26 number 14
+missed in total 0
+ALL CHECKS PASSED

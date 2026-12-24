@@ -55,4 +55,4 @@ Together they take a little more than two minutes on an Apple M4 Max. The first 
 | `programs/test_pair.py` | tests and controls for `check_pair.py`; the constants C of Section 6 | `22dc7ebf422fce9023ed01970476cdd767dfe8e3fa6818f86197ab59dac9b5dd` |
 | `programs/check_packings.py` | the packings S and V, the comparison in Section 2, the steps of Section 3 on examples | `80be58b64bb3486e916a9312824a955d2bcfbb9b5927020f2f55e04d9e4ea0e4` |
 | `lean/BarPackings.lean` | the Lean proof of Theorems 1 and 2 | `22c8cdbe85f626b3af35797a519588490c26f1c735ad2610801b6c87deb86bd6` |
-| `lean/README.md` | what is proved in Lean, and how to check it | `78129f161f8f10dd45bc66b6da022cacac4a61222a5652f95b9983a1fad3d445` |
+| `lean/README.md` | what is proved in Lean, and how to check it | `3ac9da8a80126345a10bdfd3e666149f6431fadf5ab2e3c6aa0b55889600a8b7` |
