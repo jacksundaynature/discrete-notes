@@ -2,6 +2,8 @@
 
 *The size of a smallest universal binary tree and the number of ordered factorizations* ([paper.md](paper.md)). Let u(n) be the least number of leaves of a rooted binary tree that contains every rooted binary tree with n leaves. The note connects a known inequality for u(n) with the partial sums F(n) of the numbers of ordered factorizations (A173382), shows that u(n) = F(n) exactly for n ≤ 10 and n = 12, and gives the values of u(n) for 12 ≤ n ≤ 20. Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
+**Changes in version 2.** Version 1 missed an earlier record, doi:10.5281/zenodo.24567082 (2026-11-26), which treats a more general form of the construction in Proposition 9. Version 2 cites it and adds Proposition 10: the construction of the record has the same number of leaves for n ≤ 32 and fewer for n = 33 (154 instead of 155). The theorems are unchanged. The changes have not been reviewed.
+
 ## Evidence for each claim
 
 | Claim in `paper.md` | Label | Evidence | Checked again by |
@@ -20,11 +22,13 @@
 | Theorem 7, upper bounds | computation; also from Proposition 9 | `data/trees_18_20.txt`, `check_trees.py` | ANS-551 for n = 18 and 20, with the same program; n = 19 **not reviewed** |
 | Proposition 9, u(n) ≤ v(n) | proof; the construction is known | Section 5, by hand | **not reviewed** |
 | Proposition 9, u(n) = v(n) for n ≤ 20 | computation | `recursion.py`, Theorems 3 and 7 | **not reviewed** |
+| Proposition 10, u(n) ≤ f(n) (version 2) | proof; the construction is that of doi:10.5281/zenodo.24567082 | Section 5, by hand | **not reviewed** |
+| Proposition 10, comparison of f(n) and v(n) for n ≤ 200 (version 2) | computation | `fv.py` | **not reviewed** |
 | Section 5, form of the smallest trees | computation | `exact_univ2.cpp`, `shapes.py` | **not reviewed** |
 | Proposition 4, Corollary 6 | proof | Section 6, by hand | ANS-542; Corollary 6 also ANS-551 |
 | Corollary 5 | proof; the number uses Proposition 8 | Section 6, by hand; `constant.py` | ANS-542 and ANS-551, the number with a separate program |
 
-Reports, both by OpenAI Codex: [ANS-542](../../reviews/ANS-542-codex-univ.md) is about a draft, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md) about the changes made after it and about Theorem 7 for n = 18 and 20. The parts marked "not reviewed" were added after ANS-551. Section 8 of the paper lists what the reviewer computed and what was changed when.
+Reports, both by OpenAI Codex: [ANS-542](../../reviews/ANS-542-codex-univ.md) is about a draft, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md) about the changes made after it and about Theorem 7 for n = 18 and 20. The parts marked "not reviewed" were added after ANS-551, those of version 2 after the first publication. Section 8 of the paper lists what the reviewer computed and what was changed when.
 
 ## Reproduce
 
@@ -39,6 +43,8 @@ python3 programs/check_trees.py control   # control; must agree with data/check_
 python3 programs/constant.py              # must agree with data/constant.txt
 python3 programs/recursion.py             # must agree with data/recursion.txt
 python3 programs/shapes.py                # must agree with data/shapes.txt
+python3 programs/fv.py                    # must agree with data/fv.txt
+python3 programs/fv.py control            # control; must agree with data/fv_control.txt (32 of 32 fail)
 ```
 
 The search needs a C++17 compiler. The arguments are n, a memory limit in GB, at which the program stops without a conclusion, and the values u(1), u(2), … up to at least u(⌊n/2⌋).

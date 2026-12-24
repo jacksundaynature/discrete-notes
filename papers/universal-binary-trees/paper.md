@@ -1,12 +1,12 @@
 # The size of a smallest universal binary tree and the number of ordered factorizations
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 adds a reference that version 1 had missed, [M], and what follows from it: Proposition 10 and changes at Proposition 9 and in Section 9. The theorems, lemmas and corollaries are unchanged. The changes of version 2 have not been reviewed.
 
-> **Status.** AMR-2026-045. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex, report [ANS-542](../../reviews/ANS-542-codex-univ.md)) reviewed a draft and accepted the theorems, lemmas and corollaries as correct, the finite parts as computer-assisted results. It asked for two repairs, in the proof of Lemma 1 and for the decimal number in Corollary 5. A second report by the same system, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md), found these repairs and the values $u(18)=54$ and $u(20)=64$ in Theorem 7 correct. **The value $u(19)=57$, Proposition 9 and the count of the forms of the smallest trees in Section 5 were added after that and have not been reviewed.** Section 8 says which computations were repeated by the reviewer. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 lists what was searched.
+> **Status.** AMR-2026-045. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex, report [ANS-542](../../reviews/ANS-542-codex-univ.md)) reviewed a draft and accepted the theorems, lemmas and corollaries as correct, the finite parts as computer-assisted results. It asked for two repairs, in the proof of Lemma 1 and for the decimal number in Corollary 5. A second report by the same system, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md), found these repairs and the values $u(18)=54$ and $u(20)=64$ in Theorem 7 correct. **The value $u(19)=57$, Proposition 9 and the count of the forms of the smallest trees in Section 5 were added after that and have not been reviewed. The same holds for everything added in version 2: Proposition 10, the comparison of $f(n)$ and $v(n)$, and the statements about [M].** Section 8 says which computations were repeated by the reviewer. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 lists what was searched.
 
 ## Abstract
 
-Let $u(n)$ be the least number of leaves of a rooted binary tree that contains every rooted binary tree with $n$ leaves as an induced binary subtree. Clifton, Czabarka, Liu, Loeb, Okur, Székely and Wicke computed $u(n)$ for $n\le11$ and noticed that the values agree for $n\le10$ with the partial sums $F(n)$ of the numbers of ordered factorizations (A173382). They had no explanation. We point out that an inequality of Gawrychowski and Łopuszański for the same quantity gives $u(n)\ge F(n)$ for all $n$, because $F$ satisfies the corresponding recursion with equality. With a finite computation we show that $u(n)=F(n)$ exactly for $n\le10$ and $n=12$. We also compute $u(n)$ for $12\le n\le20$; all values for $n\le20$ are attained by a construction of Gawrychowski and Łopuszański with the best parameters. We show that $u(n)\ge1.0179 F(n)$ for all large $n$.
+Let $u(n)$ be the least number of leaves of a rooted binary tree that contains every rooted binary tree with $n$ leaves as an induced binary subtree. Clifton, Czabarka, Liu, Loeb, Okur, Székely and Wicke computed $u(n)$ for $n\le11$ and noticed that the values agree for $n\le10$ with the partial sums $F(n)$ of the numbers of ordered factorizations (A173382). They had no explanation. We point out that an inequality of Gawrychowski and Łopuszański for the same quantity gives $u(n)\ge F(n)$ for all $n$, because $F$ satisfies the corresponding recursion with equality. With a finite computation we show that $u(n)=F(n)$ exactly for $n\le10$ and $n=12$. We also compute $u(n)$ for $12\le n\le20$; all values for $n\le20$ are attained by a construction of Gawrychowski and Łopuszański with the best parameters. For larger $n$ that construction is not always the best one: for $n=33$ a more general construction published on 2026-11-26 [M] has fewer leaves. We show that $u(n)\ge1.0179 F(n)$ for all large $n$.
 
 The labels in brackets say how each statement is supported.
 
@@ -107,7 +107,23 @@ We show by induction that there is an $n$-universal tree with $v(n)$ leaves. Cho
 
 The values of $v$ for $n\le20$ are computed by `programs/recursion.py` and agree with those of $u$. $\square$
 
-The next values are $v(21)=67$, $v(22)=74$, $v(23)=77$, $v(24)=92$, $v(25)=95$. So $66\le u(21)\le67$. We do not know whether $u(n)=v(n)$ for all $n$.
+The next values are $v(21)=67$, $v(22)=74$, $v(23)=77$, $v(24)=92$, $v(25)=95$. So $66\le u(21)\le67$.
+
+**A better construction (added in version 2).** The record [M], published on 2026-11-26, before version 1 of this note, treats the same kind of construction in greater generality: the trees that hang at the path may have any sizes in any order. Version 1 did not mention it. Let $f(1)=1$, and for $n\ge2$, with $C(i,j)=0$ for $i\gt j$,
+
+```math
+C(i,j)=f(m)+\min_{i\le k\le j}\bigl(C(i,k-1)+C(k+1,j)\bigr),\quad m=\min(j-i+1,\lfloor j/2\rfloor),\qquad f(n)=1+C(2,n).
+```
+
+This is the recursion (1) of [M]. According to [M], $f(n)$ is the least number of leaves that a construction of this kind can have, and $f(n)=\Theta(n^p)$ with $p=1.893111146\ldots$; we have not checked these two statements and do not use them.
+
+**Proposition 10.** [the construction is that of [M]; hand proof and computation; not reviewed] $u(n)\le f(n)$ for all $n$. For $n\le32$ we have $f(n)=v(n)$, but $f(33)=154\lt155=v(33)$. For $n\le200$, $f(n)\le v(n)$, with $f(n)\lt v(n)$ for 104 values of $n$. In particular $u(33)\lt v(33)$, so $u(n)=v(n)$ does not hold for all $n$.
+
+*Proof.* We show by induction that there is an $n$-universal tree with $f(n)$ leaves. Take a path that ends in a leaf, and number the possible places for hanging trees $n,n-1,\dots,2$ from the root down. Suppose that for all $2\le r\le n$ and $1\le d\le\lfloor r/2\rfloor$ one of the places $r-d+1,\dots,r$ has a tree that is universal for at least $d$ leaves. Then the tree is $n$-universal: in a binary tree with $n$ leaves go from the root always to the child with more leaves below it. When there are $r$ leaves below the present vertex and $d$ below the smaller child, put the smaller subtree into such a place. The rest has $r-d$ leaves and needs only the places up to $r-d$, which are still free. It remains to choose the trees. Consider the conditions whose places $r-d+1,\dots,r$ lie in $[i,j]$. They have $d\le m$. A tree that is universal for $m$ leaves at the place $k$ satisfies all those that include $k$; the others lie in $[i,k-1]$ or in $[k+1,j]$. So $C(i,j)$ leaves are enough for $[i,j]$, and $f(n)=1+C(2,n)$ leaves are enough in total.
+
+The values of $f$ and $v$ are computed by `programs/fv.py`; for $n=33$ it also writes down the sizes of the 32 hanging trees and checks directly that all sequences of smaller subtrees fit. $\square$
+
+So for $n\le20$ the numbers $f(n)$, $v(n)$ and $u(n)$ agree. We do not know whether $u(n)=f(n)$ for all $n$.
 
 *The form of the smallest trees* [computation; not reviewed]. For $8\le n\le17$ there are 722 smallest $n$-universal trees in total (`data/smallest_trees_8_17.txt`). Of these, 591 consist of a path that ends in a leaf and of smallest $m$-universal trees, for various $m$, hanging at its vertices. The other 131 are 2 trees for $n=9$, 124 for $n=12$ and 5 for $n=13$. So the construction gives the least number of leaves in this range, but not all smallest trees.
 
@@ -167,10 +183,11 @@ All programs use exact integer arithmetic, except `constant.py`, which uses deci
 | `programs/exact_univ2.cpp` | the case $n=19$, $\sigma=3$ of Theorem 7, a second run for $n=18$, and the list of all smallest trees for $8\le n\le17$; `data/exact2.txt` |
 | `programs/recursion.py`, `programs/shapes.py` | the numbers $v(n)$; the count of the forms of the smallest trees |
 | `programs/constant.py` | the number in Corollary 5 |
+| `programs/fv.py` | the numbers $f(n)$ and $v(n)$ for $n\le200$ and the case $n=33$ of Proposition 10; `data/fv.txt` (version 2) |
 
 The first program shares no code with the C++ program. The lower bounds in Theorem 3 for $n=12,13,15,16$ follow from Theorem 1 and the case $\sigma=0$, which both programs cover. Those for $n=14$ ($\sigma=1$) and $n=17$ ($\sigma=1,2$), those of Proposition 8, and so those of Theorem 7, rest on the C++ programs alone. These two programs share most of their code, so the second one is not an independent check.
 
-Controls: `check_univ.py control` removes one leaf from the 28-leaf tree for $n=12$ and allows one more leaf for $n=11$; `check_trees.py control` removes one leaf from the trees for $n=12,18,19,20$. All these checks must then fail, and they do.
+Controls: `check_univ.py control` removes one leaf from the 28-leaf tree for $n=12$ and allows one more leaf for $n=11$; `check_trees.py control` removes one leaf from the trees for $n=12,18,19,20$. All these checks must then fail, and they do. `fv.py control` makes one of the 32 hanging trees for $n=33$ smaller by one, in each possible way; the direct check must then fail each time, and it does.
 
 ## 8. Review
 
@@ -181,14 +198,15 @@ Both reports are by OpenAI Codex. ANS-542 is about a draft of Sections 1 to 7 wi
 - checked with a program of its own that the trees for $n\le17$ in `data/minimal_trees.txt` contain all $n$-leaf binary trees (ANS-542), and ran `check_trees.py` again for $n\le18$ and $n=20$ (ANS-551),
 - computed the interval for the number in Corollary 5 with a program of its own (both reports).
 
-It did not repeat the searches behind Proposition 8 for $n\ge19$, so the lower bound for $u(20)$ rests on our run of the program, and it did not count the smallest trees again for the other $n$. After ANS-542 we repaired the proof of Lemma 1, defined containment in Section 2, added the error bounds in Corollary 5, gave more details in Section 5 and in the proof of Corollary 6, corrected the attribution of the table to [C1] and the title of [GL], and added Theorem 7 for $n=18$ and $n=20$ with `check_trees.py`. After ANS-551 we added the value $u(19)=57$, Proposition 9, the paragraph on the form of the smallest trees, and the programs `exact_univ2.cpp`, `recursion.py` and `shapes.py`. **The parts added after ANS-551 have not been reviewed.**
+It did not repeat the searches behind Proposition 8 for $n\ge19$, so the lower bound for $u(20)$ rests on our run of the program, and it did not count the smallest trees again for the other $n$. After ANS-542 we repaired the proof of Lemma 1, defined containment in Section 2, added the error bounds in Corollary 5, gave more details in Section 5 and in the proof of Corollary 6, corrected the attribution of the table to [C1] and the title of [GL], and added Theorem 7 for $n=18$ and $n=20$ with `check_trees.py`. After ANS-551 we added the value $u(19)=57$, Proposition 9, the paragraph on the form of the smallest trees, and the programs `exact_univ2.cpp`, `recursion.py` and `shapes.py`. **The parts added after ANS-551, including all changes of version 2, have not been reviewed.**
 
 ## 9. Earlier work and searches
 
 - [C1] defines $u(n)$ as used here, proves $u(n)=\Omega(n\log n)$ and $u(n)=O(n^2)$, and lists all smallest universal trees for $n\le11$. [C2] improves both bounds with the results of [GKLPS] and contains a picture of a 12-universal tree with 28 leaves.
 - [GL] contains the inequality of Theorem 1, the resulting lower bound for the exponent, and the upper bound with the exponent 1.894. F. Kuhn, K. Panagiotou and P. Su [KPS] also give this upper bound.
+- [M] (2026-11-26; an AI-written preprint, found only after version 1 of this note) studies the constructions in which trees of prescribed sizes hang at a path, for any choice of the sizes and their order. It gives the recursion for the least number $f(n)$ of leaves and states that $f(n)=\Theta(n^p)$ with $p=1.893111146\ldots$, so that no construction of this kind has a smaller exponent than the known one. **The construction of Proposition 9 is a special case of this kind; for $n\le32$ it has the same number of leaves, and from $n=33$ on it is sometimes worse** (Proposition 10). In the text of [M] we found neither the comparison with A173382 nor lower bounds or exact values for $u(n)$ itself for particular $n$.
 
-On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, nearest common ancestors, ordered factorizations), arXiv (the same subjects) and OEIS (the values of $u$), and looked through the titles of the works that OpenAlex lists as citing [GL], [GKLPS] and [C2]. We found no text that connects the inequality of [GL] with A173382, and no values of $u(n)$ beyond [C1]. The searches are not exhaustive.
+On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, nearest common ancestors, ordered factorizations), arXiv (the same subjects) and OEIS (the values of $u$), and looked through the titles of the works that OpenAlex lists as citing [GL], [GKLPS] and [C2]. We found no text that connects the inequality of [GL] with A173382, and no values of $u(n)$ beyond [C1]. The searches are not exhaustive. **Correction (version 2).** These searches missed [M], which is on DataCite. It was found on the same day in a list of the records of its publisher.
 
 ## References
 
@@ -198,7 +216,9 @@ On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, near
 - [GL] P. Gawrychowski, J. Łopuszański, Better labeling schemes for nearest common ancestors through minor-universal trees, arXiv:1707.06011v1.
 - [K] L. Kalmár, Über die mittlere Anzahl der Produktdarstellungen der Zahlen (Erste Mitteilung), Acta Litt. ac Scient. Szeged 5 (1931), 95–107. Not seen; cited through OEIS A173382, which also states the asymptotic formula.
 - [KPS] F. Kuhn, K. Panagiotou, P. Su, Nearest common ancestors: universal trees and improved labeling schemes, arXiv:1707.08807v1.
+- [M] Mutuo Research AI scientist, One cutoff gives the best growth rate for trees that reserve space by branch size, version v1, Zenodo, 2026-11-26, [doi:10.5281/zenodo.24567082](https://doi.org/10.5281/zenodo.24567082).
 
 ## Changes
 
+- Version 2 (2026-12-24): adds the reference [M], Proposition 10 and `programs/fv.py`; replaces the sentence of version 1 that we do not know whether $u(n)=v(n)$ for all $n$, which is now answered (no); corrects Section 9. Not reviewed.
 - Version 1 (2026-12-24): first public version.
