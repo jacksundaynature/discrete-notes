@@ -1,0 +1,21 @@
+n 1 leaves 1 n-leaf trees 1 missing 0 
+n 2 leaves 2 n-leaf trees 1 missing 0 
+n 3 leaves 3 n-leaf trees 1 missing 0 
+n 4 leaves 5 n-leaf trees 2 missing 0 
+n 5 leaves 6 n-leaf trees 3 missing 0 
+n 6 leaves 9 n-leaf trees 6 missing 0 
+n 7 leaves 10 n-leaf trees 11 missing 0 
+n 8 leaves 14 n-leaf trees 23 missing 0 
+n 9 leaves 16 n-leaf trees 46 missing 0 
+n 10 leaves 19 n-leaf trees 98 missing 0 
+n 11 leaves 21 n-leaf trees 207 missing 0 
+n 12 leaves 28 n-leaf trees 451 missing 0 
+n 13 leaves 30 n-leaf trees 983 missing 0 
+n 14 leaves 34 n-leaf trees 2179 missing 0 
+n 15 leaves 36 n-leaf trees 4850 missing 0 
+n 16 leaves 44 n-leaf trees 10905 missing 0 
+n 17 leaves 47 n-leaf trees 24631 missing 0 
+n 18 leaves 54 n-leaf trees 56011 missing 0 
+n 19 leaves 57 n-leaf trees 127912 missing 0 
+n 20 leaves 64 n-leaf trees 293547 missing 0 
+ALL OK

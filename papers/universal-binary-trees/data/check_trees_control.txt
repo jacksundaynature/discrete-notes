@@ -1,0 +1,5 @@
+n 12 leaves 27 n-leaf trees 451 missing 28 FAIL
+n 18 leaves 53 n-leaf trees 56011 missing 558 FAIL
+n 19 leaves 56 n-leaf trees 127912 missing 649 FAIL
+n 20 leaves 63 n-leaf trees 293547 missing 1298 FAIL
+4 FAILURES

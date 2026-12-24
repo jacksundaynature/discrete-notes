@@ -1,0 +1,39 @@
+n 1 leaves 1 F 1 n-leaf trees 1 missing 0
+n 2 leaves 2 F 2 n-leaf trees 1 missing 0
+n 3 leaves 3 F 3 n-leaf trees 1 missing 0
+n 4 leaves 5 F 5 n-leaf trees 2 missing 0
+n 5 leaves 6 F 6 n-leaf trees 3 missing 0
+n 6 leaves 9 F 9 n-leaf trees 6 missing 0
+n 7 leaves 10 F 10 n-leaf trees 11 missing 0
+n 8 leaves 14 F 14 n-leaf trees 23 missing 0
+n 9 leaves 16 F 16 n-leaf trees 46 missing 0
+n 10 leaves 19 F 19 n-leaf trees 98 missing 0
+n 11 leaves 21 F 20 n-leaf trees 207 missing 0
+FAIL universal (12, 28)
+n 12 leaves 28 F 28 n-leaf trees 451 missing 28
+n 13 leaves 30 F 29 n-leaf trees 983 missing 0
+n 14 leaves 34 F 32 n-leaf trees 2179 missing 0
+n 3 1+sum u(n//s) = 3 F 3 trees 1 tested 1
+n 4 1+sum u(n//s) = 5 F 5 trees 2 tested 3
+n 5 1+sum u(n//s) = 6 F 6 trees 1 tested 5
+n 6 1+sum u(n//s) = 9 F 9 trees 6 tested 17
+n 7 1+sum u(n//s) = 10 F 10 trees 1 tested 17
+n 8 1+sum u(n//s) = 14 F 14 trees 8 tested 46
+n 9 1+sum u(n//s) = 16 F 16 trees 8 tested 279
+n 10 1+sum u(n//s) = 19 F 19 trees 2 tested 270
+FAIL tight tree (11, 1)
+n 11 1+sum u(n//s) = 20 F 20 trees 1 tested 24
+n 13 1+sum u(n//s) = 29 F 29 trees 0 tested 236
+n 14 1+sum u(n//s) = 32 F 32 trees 0 tested 36
+n 15 1+sum u(n//s) = 35 F 35 trees 0 tested 630
+n 16 1+sum u(n//s) = 43 F 43 trees 0 tested 1083
+n 17 1+sum u(n//s) = 44 F 44 trees 0 tested 42
+n 18 1+sum u(n//s) = 52 F 52 trees 0 tested 437
+n 19 1+sum u(n//s) = 53 F 53 trees 0 tested 69
+n 20 1+sum u(n//s) = 61 F 61 trees 0 tested 58
+n 21 1+sum u(n//s) = 64 F 64 trees 0 tested 1675
+n 22 1+sum u(n//s) = 68 F 67 trees 0 tested 858
+n 23 1+sum u(n//s) = 69 F 68 trees 0 tested 90
+n 24 1+sum u(n//s) = 88 F 88 trees 0 tested 1599
+n 25 1+sum u(n//s) = 90 F 90 trees 0 tested 3019
+2 FAILURES

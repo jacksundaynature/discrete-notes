@@ -1,0 +1,11 @@
+n 8 leaves 14 smallest trees 8 of the form 8 others 0
+n 9 leaves 16 smallest trees 8 of the form 6 others 2
+n 10 leaves 19 smallest trees 2 of the form 2 others 0
+n 11 leaves 21 smallest trees 1 of the form 1 others 0
+n 12 leaves 28 smallest trees 535 of the form 411 others 124
+n 13 leaves 30 smallest trees 51 of the form 46 others 5
+n 14 leaves 34 smallest trees 4 of the form 4 others 0
+n 15 leaves 36 smallest trees 1 of the form 1 others 0
+n 16 leaves 44 smallest trees 64 of the form 64 others 0
+n 17 leaves 47 smallest trees 48 of the form 48 others 0
+total 722 of the form 591 others 131
