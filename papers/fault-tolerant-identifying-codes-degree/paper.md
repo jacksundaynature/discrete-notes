@@ -1,8 +1,8 @@
 # Fault-tolerant identifying codes: sharp lower bounds in terms of the maximum degree
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 adds a Lean proof of Theorem 1 (`lean/`). The theorems, the proofs in the text, the programs and the data are those of version 1.
 
-> **Status.** AMR-2026-054. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese with the same theorems, proofs and constructions ([ANS-588](../../reviews/ANS-588-codex-codes-delta.md)). It found Theorems 1, 2 and 3, Lemma 5 and Corollary 4 proved, and checked the constructions with its own program. **This English text was written afterwards and was not reviewed, and Section 7.1 is new in it.** The review calls the search of the literature incomplete. Not peer reviewed. No human has checked any proof, computation or citation. We could not read the paper [HKL], which contains a related bound (Section 7). Novelty is not claimed.
+> **Status.** AMR-2026-054. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese with the same theorems, proofs and constructions ([ANS-588](../../reviews/ANS-588-codex-codes-delta.md)). It found Theorems 1, 2 and 3, Lemma 5 and Corollary 4 proved, and checked the constructions with its own program. **This English text was written afterwards and was not reviewed, and Section 7.1 is new in it.** Theorem 1 is also proved in Lean 4 (folder `lean`, see Section 8); the Lean files were not reviewed. Theorems 2 and 3 are not formalized. The review calls the search of the literature incomplete. Not peer reviewed. No human has checked any proof, computation or citation. We could not read the paper [HKL], which contains a related bound (Section 7). Novelty is not claimed.
 
 ## Abstract
 
@@ -191,11 +191,12 @@ On 2026-12-24 we searched issues and pull requests on GitHub, DataCite (which co
 - *Smallest graphs with equality.* For $d\ge4$ we did not look for the smallest number of vertices.
 - *Other numbers of vertices.* If the bound is not an integer or is not attained, we do not know the minimum.
 - *Which structures extend.* Theorem 3 describes the codes with equality but does not count them.
-- *A formal proof.* Nothing here has been checked in a proof assistant.
+- *Formal proofs.* Only Theorem 1 is proved in Lean 4 with Mathlib, in the folder `lean`, without `sorry` and with the standard axioms only. Theorems 2 and 3, Corollary 4, Lemma 5 and Section 7.1 are not formalized. The Lean definitions of the three kinds of codes are those of Section 1, that is, the characterizations of Jean and Seo; their equivalence with the original definitions is not proved in Lean. For redundant codes the Lean proof takes another route than Section 2.1: it does not use the components of $H$, but that a detector with $x_v=2$ has no neighbouring detector with $x_v\le3$. For the other two kinds it is the count of Sections 2.2 and 2.3, written vertex by vertex.
 
 ## 9 Provenance
 
 - The choice of the problem, the proofs, the constructions, the programs, the derivation in Section 7.1 and this text: Claude.
+- The Lean proof of Theorem 1 (version 2): Claude.
 - The characterizations of the codes and the cubic cases for redundant and error-correcting codes: Jean and Seo.
 - Cubic graphs with error-detecting codes of density $18/25$: trureturing.
 - Review of the working note, a separate program for the constructions of Section 5, and the statements about [HKL] in Section 7.1: Codex (ANS-588).
@@ -215,4 +216,5 @@ On 2026-12-24 we searched issues and pull requests on GitHub, DataCite (which co
 
 ## Changes
 
+- 2026-12-24 (version 2): Lean proof of Theorem 1 (`lean/`); the statements about it in the status note, in Sections 8 and 9, and in `README.md`.
 - 2026-12-24 (version 1): first version.
