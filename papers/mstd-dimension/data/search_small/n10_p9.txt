@@ -1,0 +1,1 @@
+DONE p=9 a=1 target=3 part=0/1 nodes=40 last=32 leaves=272 found=0 distinct=0

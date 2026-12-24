@@ -1,12 +1,12 @@
 # Colonization times: the star is the slowest tree, the slowest graph of diameter two, and the slowest large graph
 
-2026-12-24 (version 2). Version 1 was not published separately; it had the title "Colonization times on trees and on graphs of diameter two: the star is the slowest". (Section 7, and Theorem 6.4 to Corollary 6.6, are new.)
+2026-12-24 (version 3). Section 8 is new: statement (II) for complete graphs with pendant leaves at which at most one core vertex has more than $m-1$ leaves. The old Sections 8 to 11 are now Sections 9 to 12. Version 2 of the same day added Section 7, and Theorem 6.4 to Corollary 6.6. Version 1 was not published separately; it had the title "Colonization times on trees and on graphs of diameter two: the star is the slowest".
 
-> **Status.** AMR-2026-024. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed its parts in six reports. The first report ([ANS-407](../../reviews/ANS-407-codex-colonization.md)) checked an earlier note, found its proofs for trees correct, and contributed Theorem 4.1, the uniqueness argument in Section 5 for diameter at most two, and the constant 2 in Theorem 6.1. The second report ([ANS-420](../../reviews/ANS-420-codex-colon.md)) found the proofs in Sections 2 to 5 correct, including the bridge decomposition and Theorem 1.1. The changes made after it are listed in Section 11; the third report ([ANS-430](../../reviews/ANS-430-codex-colon-L.md)) found them correct, and also Theorem 6.4 and Corollary 6.5. The fourth and the fifth report ([ANS-443](../../reviews/ANS-443-codex-colon-Lprime.md), [ANS-446](../../reviews/ANS-446-codex-colon-Lsecond.md)) found the proof of Theorem 7.1 correct, first for $n>1{,}500{,}000$ and then for $n>300{,}000$; the fifth filled a small gap in Section 7.8. These reports were about notes from which the new parts were written. The sixth report ([ANS-452](../../reviews/ANS-452-codex-colon-v2-confirm.md)) confirmed the version 2 text, including Corollary 6.6, the simplified condition (7.6), and the interval programs. The sum bound for trees (the outer inequality of Proposition 3.4) and Theorem 4.1 are also proved in Lean 4. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 lists what was searched.
+> **Status.** AMR-2026-024. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed its parts in eight reports. The first report ([ANS-407](../../reviews/ANS-407-codex-colonization.md)) checked an earlier note, found its proofs for trees correct, and contributed Theorem 4.1, the uniqueness argument in Section 5 for diameter at most two, and the constant 2 in Theorem 6.1. The second report ([ANS-420](../../reviews/ANS-420-codex-colon.md)) found the proofs in Sections 2 to 5 correct, including the bridge decomposition and Theorem 1.1. The changes made after it are listed in Section 12; the third report ([ANS-430](../../reviews/ANS-430-codex-colon-L.md)) found them correct, and also Theorem 6.4 and Corollary 6.5. The fourth and the fifth report ([ANS-443](../../reviews/ANS-443-codex-colon-Lprime.md), [ANS-446](../../reviews/ANS-446-codex-colon-Lsecond.md)) found the proof of Theorem 7.1 correct, first for $n>1{,}500{,}000$ and then for $n>300{,}000$; the fifth filled a small gap in Section 7.8. These reports were about notes from which the new parts were written. The sixth report ([ANS-452](../../reviews/ANS-452-codex-colon-v2-confirm.md)) confirmed the version 2 text, including Corollary 6.6, the simplified condition (7.6), and the interval programs. The seventh report ([ANS-464](../../reviews/ANS-464-codex-colon-conjII.md)) reviewed a note with the results of Section 8. It found them proved after repairs, which it supplied, among them a rigorous certificate for the finite computation; the repairs are in the text. The eighth report ([ANS-489](../../reviews/ANS-489-codex-colon-024v3.md)) checked four points of the text of version 3 and found them correct: Sections 8.1 to 8.3 with the repairs; Section 8.4 with Corollary 8.4 and Theorem 1.3; the control of the rounding errors in the second program, `pendant_product_second.py`; and the statement of the cases that stay open. The other changes of version 3 were not part of this check. After it only one comment in that program and the statements about the review were changed. The sum bound for trees (the outer inequality of Proposition 3.4) and Theorem 4.1 are also proved in Lean 4. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 11 lists what was searched.
 
 ## Abstract
 
-One vertex of a connected graph with $n$ vertices is occupied. In each step a uniformly random vertex is chosen; if it is occupied, it occupies a uniformly random neighbour. The colonization time is the expected number of steps until all vertices are occupied. Kopfová and Tkadlec observed that among undirected graphs the star was the slowest they found, and left the identification of the slowest graph open. We prove that the star is the unique slowest graph among all trees, among all graphs of diameter at most two, and in a common generalization of the two classes: all graphs whose pieces, after cutting at bridges, have diameter at most two. The bound holds for every starting vertex. In the continuous-time version of the process it holds for the distribution of the completion time, not only for its mean. For the mean, we also prove that the star is the unique slowest graph among all connected graphs with more than 300,000 vertices, for every starting vertex; the proof uses a few numerical inequalities that were checked in interval arithmetic. For all connected graphs we state a combinatorial conjecture that would give the bound for every number of vertices. By computation it holds for all graphs with at most eight vertices (at most seven in exact arithmetic), and we prove a part of it for complete graphs with pendant leaves. The range from 9 to 300,000 vertices remains open.
+One vertex of a connected graph with $n$ vertices is occupied. In each step a uniformly random vertex is chosen; if it is occupied, it occupies a uniformly random neighbour. The colonization time is the expected number of steps until all vertices are occupied. Kopfová and Tkadlec observed that among undirected graphs the star was the slowest they found, and left the identification of the slowest graph open. We prove that the star is the unique slowest graph among all trees, among all graphs of diameter at most two, and in a common generalization of the two classes: all graphs whose pieces, after cutting at bridges, have diameter at most two. The bound holds for every starting vertex. In the continuous-time version of the process it holds for the distribution of the completion time, not only for its mean. For the mean, we also prove that the star is the unique slowest graph among all connected graphs with more than 300,000 vertices, for every starting vertex; the proof uses a few numerical inequalities that were checked in interval arithmetic. For all connected graphs we state a combinatorial conjecture that would give the bound for every number of vertices. By computation it holds for all graphs with at most eight vertices (at most seven in exact arithmetic), and we prove it for complete graphs $K_m$ with pendant leaves in which at most one vertex of $K_m$ has more than $m-1$ leaves, and for all graphs that are composed of such pieces and pieces of diameter at most two by bridges. For these graphs the bound again holds for the distribution of the completion time in continuous time. The case of two or more vertices with at least $m$ leaves is open in general. For the mean on general graphs, the range from 9 to 300,000 vertices remains open.
 
 ## 1. The model and the results
 
@@ -33,6 +33,10 @@ In particular the star is the unique slowest tree and the unique slowest graph o
 **Theorem 1.2.** *Let $G$ be a connected graph with $n>300{,}000$ vertices that is not a star. Then $T(G,v)<n(n-1)H_{n-1}$ for every vertex $v$.*
 
 This is proved in Section 7 (as Theorem 7.1). Unlike Theorem 1.1 it concerns only the mean.
+
+**Theorem 1.3.** *Let $G$ be a connected graph with $n\ge2$ vertices in which every piece has diameter at most two or is a complete graph $K_m$, $m\ge3$, with pendant leaves, where at most one vertex of $K_m$ has more than $m-1$ leaves. Then the stochastic bound of Theorem 1.1(1) and the inequality $T(G,v)\le n(n-1)H_{n-1}$ hold for $G$ and every vertex $v$.*
+
+This is part of Corollary 8.4. The proof uses a finite computation with rigorous rounding. We do not discuss equality here.
 
 ## 2. Occupation orders
 
@@ -191,7 +195,7 @@ For $n>300{,}000$ the bound $T(G,v)\le n(n-1)H_{n-1}$ holds without an error ter
 
 **Conjecture 6.2.** *(II) holds for every connected graph.*
 
-By Lemma 2.2 this would give Theorem 1.1(1) and the inequality of Theorem 1.1(2) for all connected graphs. Theorem 7.1 proves the inequality for the mean when $n>300{,}000$, but not the conjecture. By Proposition 3.2 it is enough to prove it for graphs in which every bridge has a leaf as an endpoint, that is, for graphs without bridges to which pendant leaves are attached.
+By Lemma 2.2 this would give Theorem 1.1(1) and the inequality of Theorem 1.1(2) for all connected graphs. Theorem 7.1 proves the inequality for the mean when $n>300{,}000$, but not the conjecture. Section 8 proves the conjecture for a family of graphs of diameter three. By Proposition 3.2 it is enough to prove it for graphs in which every bridge has a leaf as an endpoint, that is, for graphs without bridges to which pendant leaves are attached.
 
 **Proposition 6.3.** *Suppose that (II) fails for some graph, order and set $J$, and choose these with $j=|J|$ as small as possible among all graphs and orders. Let $k$ be the first stage in $J$. Then $A_k<j/N$, at least two unoccupied vertices have a neighbour in $S_k$, $j\ge3$, and the graph has diameter at least three.*
 
@@ -225,7 +229,7 @@ M=m-1,\qquad D=M+c_1,\qquad d_2=M+c_2,\qquad C'=c_2+\dots+c_m,\qquad N=n-1=D+C'.
 
 **Corollary 6.5.** *If $c_2\le m-1$, then (I) holds, for every $c_1$. In particular $T(G,v)\le n(n-1)H_{n-1}$ for every vertex $v$.*
 
-So at most one core vertex may have more than $m-1$ leaves, and this one may have any number. For fixed $m$ and $c_2$, condition (6.1) also holds for all large $c_1$. The proof of the corollary uses a finite computation in rational arithmetic. Nothing is claimed about (II).
+So at most one core vertex may have more than $m-1$ leaves, and this one may have any number. For fixed $m$ and $c_2$, condition (6.1) also holds for all large $c_1$. The proof of the corollary uses a finite computation in rational arithmetic. This part gives nothing about (II). Section 8 proves (II) for the graphs of Corollary 6.5, by a different argument, and so contains Corollaries 6.5 and 6.6; Theorem 6.4 is not contained in it.
 
 *Proof of Theorem 6.4.* If $c_2=0$, the diameter is at most two, and Corollary 4.2 and Lemma 2.2 apply. Let $c_2\ge1$. We may assume that the order starts in the core: if it starts with a leaf and then its neighbour, we exchange these two vertices; the first rate is $1$ in both orders, and all later occupied sets are the same.
 
@@ -290,7 +294,7 @@ For these 143 graphs the largest value of $\sum1/A_k$ over all admissible orders
 
 *Proof.* Induction on $n$, as in Section 5. If every bridge of $G$ has a leaf as an endpoint, then $G$ is one of its pieces by Lemma 3.3(a), and (I) holds by Corollary 4.2 with Lemma 2.2, or by Corollary 6.5. Otherwise take a bridge without a leaf. The pieces of $G_1^+$ and $G_2^+$ are pieces of $G$ or single edges, as in Lemma 3.3(b), so (I) holds for both by induction. Proposition 3.2 gives (I) for $G$. $\square$
 
-**What is missing in this family.** The case in which two or more core vertices have more than $m-1$ leaves and (6.1) fails is open. The constants in (6.3) are not optimal: in the 380 graphs that we computed, the largest value of $\sum1/A_k$ minus $DH_D$ was at most $0.45$ times the sum of the last two terms.
+**What is missing in this family.** The case in which two or more core vertices have more than $m-1$ leaves and (6.1) fails is open for (I), apart from the graphs covered by condition (8.1) in Section 8. The constants in (6.3) are not optimal: in the 380 graphs that we computed, the largest value of $\sum1/A_k$ minus $DH_D$ was at most $0.45$ times the sum of the last two terms.
 
 ### Two shortcuts that fail
 
@@ -300,7 +304,7 @@ Adding an edge can increase $T$: for the cycle with four vertices $T=12$, and wi
 
 **Theorem 7.1.** *Let $G$ be a connected graph with $n>300{,}000$ vertices that is not a star. Then $T(G,v)<n(n-1)H_{n-1}$ for every vertex $v$.*
 
-So for these $n$ the star is the unique slowest graph, for every starting vertex. This is a statement about the mean. It does not give (I) or (II), and it does not give the stochastic order of Theorem 1.1(1). For $n\le8$ the same statement is a computation (Section 8). The range $9\le n\le300{,}000$ is open. The number $300{,}000$ comes from the method: with the division into cases used below, the conditions first hold near $N=263{,}000$, and we did not find a way to bring this proof near the range of the computations.
+So for these $n$ the star is the unique slowest graph, for every starting vertex. This is a statement about the mean. It does not give (I) or (II), and it does not give the stochastic order of Theorem 1.1(1). For $n\le8$ the same statement is a computation (Section 9). The range $9\le n\le300{,}000$ is open. The number $300{,}000$ comes from the method: with the division into cases used below, the conditions first hold near $N=263{,}000$, and we did not find a way to bring this proof near the range of the computations.
 
 **Plan.** Let $h$ be a vertex of largest degree $D$. If $D$ is close to $N$, we wait until $h$ is occupied and compare the time after that with a star with $D$ leaves; the comparison gains about $\ln N$ for each vertex that is not a neighbour of $h$, and this pays for the time to reach $h$ and for these vertices. If $D\le0.6N$, a union bound over shortest paths is enough.
 
@@ -535,7 +539,209 @@ It is enough to check (7.5) to (7.9) at $N=N_0$. On the side that should be larg
 
 Here $\psi$ is computed by uniformization, as a series with positive terms; the omitted terms are bounded by a geometric series. A second program, `large_n_certificate.py`, was written independently by Codex. It uses the closed formulas of Section 7.8 and also certifies the constants $1.91$ and $1.83$ of Section 7.5; for (7.6) it checks a stronger condition, with $3+\ln D$ in place of $1$ on the right side. As controls, the first program was run with $N_0=250{,}000$ (and $x_0=12.35$) and with four groups in place of three in Section 7.8, where (7.10) fails, and with $K$, $K_2$ and the constant $4$ in (7.9) multiplied by $1.3$, where (7.5), (7.7), (7.8) for $m=2$, and (7.9) fail. This completes the proof of Theorem 7.1. $\square$
 
-## 8. Computations
+## 8. The product bound for complete graphs with pendant leaves
+
+We return to the graphs of the second part of Section 6 and prove (II) for all of them that satisfy $c_2\le m-1$. This contains Corollary 6.5, and it also gives the stochastic order of the completion time. The notation is that of Theorem 6.4: $K_m$ with $c_1\ge\dots\ge c_m\ge0$ pendant leaves, $m\ge3$, and
+
+```math
+M=m-1,\qquad D=M+c_1,\qquad d_2=M+c_2,\qquad C'=c_2+\dots+c_m,\qquad N=D+C',\qquad\kappa=D/d_2\ge1.
+```
+
+**Proposition 8.1.** *For any numbers of leaves, every admissible order and every set $J$ of $j\le M$ stages,*
+
+```math
+\prod_{k\in J}A_k\ge\frac{j!}{D^j}\ge\frac{j!}{N^j}.
+```
+
+**Theorem 8.2.** *Let $c_2\ge1$ and $\displaystyle\lambda=\prod_{p=1}^{M}\min\Bigl(1,\frac{p(m-p)}{d_2}\Bigr)$. If*
+
+```math
+\ln\lambda+c_2\Bigl(1+\ln\frac{M-1}{d_2}\Bigr)\ge\frac12\ln\Bigl(1+\frac{c_2}{d_2}\Bigr), \tag{8.1}
+```
+
+*then (II) holds for this graph.*
+
+Condition (8.1) depends only on $m$ and $c_2$. There is no condition on $c_1$, nor on $c_3,\dots,c_m$ except that they are at most $c_2$.
+
+**Corollary 8.3.** *If $c_2\le m-1$, then (II) holds, for every $c_1$.*
+
+For $m\ge11$ the proof is by hand. For $m\le10$ there are 18 pairs $(m,c_2)$ with $1\le c_2\le m-1$ for which (8.1) fails; they are settled by a finite computation with rigorous rounding (Section 8.4).
+
+**Corollary 8.4.** *Let $G$ be a connected graph with $n\ge2$ vertices in which every piece has diameter at most two or is a complete graph $K_m$, $m\ge3$, with pendant leaves and $c_2\le m-1$. Then (II) and (I) hold for $G$. For every vertex $v$, $\tau(G,v)\le_{\rm st}\max(E_1,\dots,E_N)$ with independent exponential variables $E_i$ of mean $N$, and $T(G,v)\le n(n-1)H_{n-1}$.*
+
+As in Theorem 1.1, the stochastic order is a statement about the continuous-time process; for the number of discrete steps we get only the bound for the mean. The pieces include their pendant leaves, as in Section 1.
+
+*Proof of Corollary 8.4 from Corollary 8.3.* We show (II) by induction on $n$, as in Section 5. If every bridge of $G$ has a leaf as an endpoint, then $G$ is one of its pieces by Lemma 3.3(a), and (II) holds by Corollary 4.2 or Corollary 8.3. Otherwise take a bridge without a leaf. The graphs $G_1^+$ and $G_2^+$ have fewer vertices, and their pieces are pieces of $G$ or single edges, as in Lemma 3.3(b). So (II) holds for both, and Proposition 3.2 gives (II) for $G$. The other claims follow from Lemma 2.2, by averaging over the orders. $\square$
+
+### 8.1 The rates
+
+As in the proof of Theorem 6.4 we may assume that the order starts in the core. At a given stage let $p$ be the number of occupied core vertices and $b=m-p$. For $1\le p\le M$ we have $pb\ge M$, and for $2\le p\le M$ we have $(p-1)b\ge M-1$.
+
+*Proof of Proposition 8.1.* If $b\ge1$, then $A_k\ge pb/D\ge M/D$. If $b=0$ and $i$ leaves are not yet occupied, then $A_k\ge i/D$. Let $J$ contain $a$ stages with $b=0$. Their numbers $i$ are distinct positive integers, so
+
+```math
+\prod_{k\in J}(D\,A_k)\ge a!\,M^{j-a}\ge a!\,(a+1)\cdots j=j!,
+```
+
+because $j\le M$. $\square$
+
+Let $h$ be a core vertex with $c_1$ leaves, and let it be the $p_0$-th core vertex in the order. Let $r$ be the number of unoccupied leaves at $h$, and $R$ the number of unoccupied leaves at the occupied core vertices other than $h$. The final phase consists of the stages with $b=0$; let $r_0$ and $R_0$ be the values of $r$ and $R$ when it begins. Put $V=D\,A$ and $\theta=\kappa(M-1)$. All core vertices other than $h$ have degree at most $d_2$, so
+
+```math
+V\ge\kappa(pb+R)\ \text{ if $h$ is not occupied},\qquad V\ge b+r+\kappa\bigl((p-1)b+R\bigr)\ \text{ if it is.} \tag{8.2}
+```
+
+This gives the following bounds.
+
+1. *A leaf at $h$ is born, and $b\ge1$:* $V\ge pb+r\ge M+r$, where $r$ runs through $c_1,\dots,r_0+1$.
+2. *A core vertex is born, and $h$ is not occupied:* $V\ge\kappa pb\ge\kappa M$.
+3. *A core vertex is born, and $h$ is occupied:* $V\ge r_0+b+\kappa(p-1)b\ge r_0+M$. If $p\ge2$, also $V\ge\theta$.
+4. *Another leaf is born, and $b\ge1$:* $V\ge\kappa(M+1)$ if $h$ is not occupied. If $h$ is occupied, then $p\ge2$ and $V\ge r_0+\kappa(M-1)+\kappa R\ge r_0+\kappa M$.
+5. *Final phase:* $V\ge r+\kappa R$. As in the proof of Theorem 6.4, exchanging a leaf at $h$ with another leaf born immediately after it does not increase the bound between them. So the bounds in this phase, sorted by size, are at least those of the set $\lbrace r_0+\kappa R:1\le R\le R_0\rbrace\cup\lbrace1,\dots,r_0\rbrace$, sorted by size.
+
+### 8.2 Proof of Theorem 8.2
+
+**Slots.** We compare the $N$ values $V$ with a list that consists of the *slots* $1,\dots,D$ and $C'$ *extra values*.
+
+The leaves at $h$ fill the slots $1,\dots,r_0$ and $M+r_0+1,\dots,D$, by 5 and 1. There remain the $M$ slots $r_0+1,\dots,r_0+M$, and there are $M$ stages at which a core vertex is born. Let $t=\min(R_0,M)$ if $p_0\ge2$, and $t=\min(R_0,M-1)$ if $p_0=1$. For $R=1,\dots,t$ put the final-phase bound $r_0+\kappa R\ge r_0+R$ into the slot $r_0+R$. This displaces $t$ of the core stages, which become extra values; the others go into the remaining slots. If $p_0=1$, the stage with $p=1$ goes into the slot $r_0+M$, which is free since $t\le M-1$.
+
+Every extra value is at least $\theta$. For displaced core stages this is 2, or 3 with $p\ge2$. For the final-phase leaves with $R>t$ we have $R\ge M$. The rest are the leaves in 4. The number of extra values is $t+(R_0-t)+(C'-R_0)=C'$.
+
+**Losses.** A core stage of type 3 has $V\ge r_0+M$, so it is at least as large as its slot. For a core stage of type 2 in the slot $s$ we use the value
+
+```math
+w_s=\min\bigl(s,\ \kappa p(m-p)\bigr).
+```
+
+Since $s\le D$, we have $w_s/s\ge\min(1,p(m-p)/d_2)$. If $w_s<s$, then $s>w_s=\kappa p(m-p)\ge\kappa M>\theta$. So a slot that is really reduced has a value larger than $\theta$ both before and after the reduction, and the values up to $\theta$ in the list do not change.
+
+**Products.** Let $Q_j$ be the product of the $j$ smallest numbers in the list $1,\dots,D$ and $C'$ times $\theta$, without the reductions, and put $\rho_j=Q_jN^j/(j!\,D^j)$. With the reductions the product of the $j$ smallest numbers is at least $\lambda Q_j$ for every $j$, and it is $Q_j$ as long as these numbers are at most $\theta$.
+
+- As long as only slots below $\theta$ are used, $Q_j=j!$ and $\rho_j=(N/D)^j\ge1$.
+- While the numbers $\theta$ are used, $\rho_j/\rho_{j-1}=\theta N/(jD)$ decreases with $j$. So $\ln\rho_j$ is concave there, and its minimum is at one of the ends.
+- After that, $\rho_j/\rho_{j-1}=(j-C')N/(jD)\le1$, since this is equivalent to $j\le N$. So the minimum there is $\rho_N$.
+
+The factor $\lambda$ is needed only in the last part. Hence, if $\lambda\rho_N\ge1$, then $\prod_{k\in J}V_k\ge j!\,(D/N)^j$ for every set $J$ of $j$ stages, and this is (II).
+
+**The condition.** The numbers $k!\,e^k/k^{k+1/2}$ decrease with $k$, because $\ln(1+x)>2x/(2+x)$ for $x>0$. So $N!/D!\le N^{N+1/2}D^{-D-1/2}e^{-C'}$, and
+
+```math
+\rho_N=\frac{D!\,\theta^{C'}N^N}{N!\,D^N}\ge\Bigl(\frac{M-1}{d_2}\Bigr)^{C'}e^{C'}\Bigl(\frac DN\Bigr)^{1/2}.
+```
+
+Put $a=1+\ln\frac{M-1}{d_2}$ and $F(x)=\ln\lambda+ax-\frac12\ln(1+x/d_2)$. Since $D\ge d_2$, we have $N/D\le1+C'/d_2$ and $\ln(\lambda\rho_N)\ge F(C')$. Condition (8.1) says $F(c_2)\ge0$. As $\ln\lambda\le0$, it implies
+
+```math
+a\ge\frac{\ln(1+c_2/d_2)}{2c_2}\ge\frac1{2(d_2+c_2)},
+```
+
+so $F'(x)=a-\frac1{2(d_2+x)}\ge0$ for $x\ge c_2$. Since $C'\ge c_2$, we get $F(C')\ge0$. $\square$
+
+### 8.3 Proof of Corollary 8.3 for $m\ge11$
+
+If $c_2=0$, the diameter is at most two, and Corollary 4.2 applies. Let $1\le c\le M$ with $c=c_2$, and $M\ge10$. Since $3(M-2)\ge2M\ge M+c$, only $p\in\lbrace1,2,M-1,M\rbrace$ can give a factor smaller than one in $\lambda$. Also $2(M-1)/(M+c)\ge(M-1)/M$. So $\ln\lambda\ge-2\ln(1+\frac cM)-2\ln\frac M{M-1}$, and the left side of (8.1) minus the right side is at least
+
+```math
+G(c)=-2\ln\Bigl(1+\frac cM\Bigr)-2\ln\frac M{M-1}+c\Bigl(1+\ln\frac{M-1}{M+c}\Bigr)-\frac12\ln\frac{M+2c}{M+c}.
+```
+
+This function is concave, because
+
+```math
+G''(c)=\frac{2-(2M+c)}{(M+c)^2}+\frac2{(M+2c)^2}-\frac1{2(M+c)^2}\le\frac{4-2M-c}{(M+c)^2}<0 .
+```
+
+So it is enough to look at $c=1$ and $c=M$. Both values increase with $M$: in $G(1)=1+3\ln\frac{M-1}{M+1}-\frac12\ln\frac{M+2}{M+1}$ this is clear, and in
+
+```math
+G(M)=-2\ln2-2\ln\frac M{M-1}+M\Bigl(1-\ln2+\ln\bigl(1-\tfrac1M\bigr)\Bigr)-\frac12\ln\frac32
+```
+
+the derivative of $M\ln(1-1/M)$ is $\frac1{M-1}-\ln(1+\frac1{M-1})>0$. For $M=10$ we use $\ln(1+x)<x$ and $\ln2<\frac23+\frac1{36}=\frac{25}{36}$:
+
+```math
+G(1)>1-\frac23-\frac1{22}=\frac{19}{66},\qquad
+G(10)=10-12\ln2-12\ln\frac{10}9-\frac12\ln\frac32>10-\frac{25}3-\frac43-\frac14=\frac1{12}.
+```
+
+So (8.1) holds for all $1\le c_2\le M$ if $M\ge10$. $\square$
+
+### 8.4 Proof of Corollary 8.3 for $m\le10$
+
+For $2\le M\le9$ and $1\le c_2\le M$, condition (8.1) fails exactly for the following 18 pairs, and Theorem 8.2 settles the others.
+
+| $M$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| $c_2$ | 1, 2 | 1, 2, 3 | 1, 2, 3, 4 | 3, 4, 5 | 5, 6 | 6, 7 | 8 | 9 |
+
+For these pairs we use a finer list, which keeps more of the bounds in Section 8.1.
+
+**What is compared.** In this section a list of numbers *bounds* the values $V$ if, for every $j$, the product of the $j$ smallest values $V$ is at least the product of the $j$ smallest numbers in the list. This is all that (II) needs. It does not mean that the sorted values are at least the sorted numbers one by one, and for the finer list this can fail.
+
+**Lemma 8.5.** *Let $0<u\le L\le K$ and $0<X\le LK/u$. If two members $L,K$ of a list are replaced by $u,X$, then for every $j$ the product of the $j$ smallest members does not increase.*
+
+*Proof.* The product of the $j$ smallest members is the minimum over the choices of none, one or both members of the pair, together with the smallest other members. If one is taken, $\min(L,K)\ge u\ge\min(u,X)$. If both are taken, $LK\ge uX$. $\square$
+
+**Pairs.** Let $1\le R\le t$, $R\le M-1$, and suppose that the core stage with $b=R$ comes after $h$ and is displaced. With $u=r_0+R$ the bounds for the final-phase leaf and for this core stage ($p-1=M-R$) are
+
+```math
+L=u+(\kappa-1)R,\qquad K=u+\kappa(M-R)R,\qquad u\le L\le K .
+```
+
+By Lemma 8.5 we may put $u$ into its slot and take as extra value the number $X_R=\min_u LK/u$, where the minimum is over the real numbers $u\ge R+x_0D$, and $x_0\le r_0/D$ is given.
+
+**The cases.** Let $x_0\le r_0/D\le x_1$. The table gives lower bounds for the extra values divided by $D$. The slots are $1,\dots,D$, except for $p_0=m$, where $r_0=c_1$, the slots are $1,\dots,c_1$ only, and all core stages are extra values.
+
+| Case | Stage | Lower bound for $V/D$ |
+|---|---|---|
+| $p_0=1$, $t=\min(R_0,M-1)$ | pairs, $1\le R\le t$, with $x_0=0$ | $X_R/D$ |
+| | final phase, $t<R\le R_0$ | $R/d_2$ |
+| | other leaves with $b\ge1$ | $M/d_2$ |
+| $2\le p_0\le M$, $t=\min(R_0,M)$ | the $k=\min(t,p_0-1)$ core stages before $h$ with the smallest $pb$ | $pb/d_2$ |
+| | pairs, $1\le R\le t-k$ | $X_R/D$ |
+| | final phase, $t<R\le R_0$ | $x_0+R/d_2$ |
+| | other leaves with $b\ge1$ | $\min\bigl(\frac{M+1}{d_2},\,x_0+\frac M{d_2}\bigr)$ |
+| $p_0=m$, $R_0\ge1$ | core stages | $pb/d_2$ |
+| | final phase, $1\le R\le R_0$ | $1-\frac MD+\frac R{d_2}$ |
+| | other leaves with $b\ge1$ | $(M+1)/d_2$ |
+| $p_0=m$, $R_0=0$ | core stages | $pb/d_2$ |
+| | leaf at a core vertex with $r$ unoccupied leaves | $(M+r)/d_2$ |
+
+In the last case $h$ is not occupied when the leaf is born, and (8.2) gives $V\ge\kappa(M+r)$. For $2\le p_0\le M$ the interval $[0,1]$ is divided into eight equal intervals $[x_0,x_1]$. There the core stages before $h$ that are not displaced are put into the slots after $r_0+t$, in the order of increasing $b$. The numbers $b$ are distinct, so the slot of such a stage is at most $r_0+b'$ with $b'=\min(M,b+t)$. Hence its loss factor is at least
+
+```math
+\min\Bigl(1,\ \frac{pb/d_2}{\min(1,\,x_1+b'/D)}\Bigr). \tag{8.3}
+```
+
+**All degrees at once.** Fix one case, that is, $C'$, $p_0$, $R_0$, and the interval or the numbers of leaves. The bounds in the table do not decrease when $D$ grows. This is clear except for $X_R/D$. With $v=u/D$, $\alpha=\frac R{d_2}-\frac RD$, $\beta=\frac{(M-R)R}{d_2}$ and $\ell=x_0+\frac RD$,
+
+```math
+\frac{X_R}D=\min_{v\ge\ell}\frac{(v+\alpha)(v+\beta)}v .
+```
+
+If the minimum is at an interior point, it is $(\sqrt\alpha+\sqrt\beta)^2$, and $\alpha$ increases with $D$. If it is at $v=\ell$, it is $(x_0+\frac R{d_2})(1+\frac\beta\ell)$, and $\ell$ decreases. The loss factors (8.3) do not decrease either. So the bounds computed for one degree $D_0$ can be used for all $D\ge D_0$.
+
+Let $y_1\le\dots\le y_{E}$ be the bounds for the extra values divided by $D$, computed for $D_0$. Suppose that the $j$ smallest numbers of the list for $D$ are $i$ slots and $e$ extra values, and put $w=i/N$ and $\eta=\frac{e+1}{2N}$. By the inequality of the arithmetic and the geometric mean, and by $\ln(N/D)\ge C'/N$,
+
+```math
+\ln\frac{(i+e)!\,D^i}{i!\,N^{i+e}}=\sum_{q=1}^e\ln\frac{i+q}N-i\ln\frac ND\le e\ln(w+\eta)-wC'. \tag{8.4}
+```
+
+So it is enough that $\ln(y_1\cdots y_e)$, plus the logarithms of all loss factors if a reduced slot can be among the $i$ slots, is at least the right side of (8.4). For given $e$ the number $w$ lies in an interval that is determined by $D_0$: all slots smaller than the largest chosen extra value are chosen, and no slot larger than the smallest extra value that is not chosen. Also $\eta$ decreases when $D$ grows. The right side of (8.4) is concave in $w$, and its maximum is at $w=e/C'-\eta$ or at an end of the interval. If this test succeeds for $D_0$, (II) holds in this case for all $D\ge D_0$. For the smaller degrees, starting with $D=d_2$, the products for the list are computed directly. Where the list is not good enough, the graphs that belong to it are examined directly: the smallest products over all admissible orders are computed in rational arithmetic.
+
+**The computation.** The directory `programs/pendant_product_certificate/` contains a certificate written by Codex. In `certify.py` the bounds are rational numbers, square roots are bounded from below by integer square roots, bounds and loss factors are rounded down to multiples of $10^{-12}$, and logarithms are enclosed with outward rounding. For the 18 pairs there are 545,480 cases. All are proved except for 14 graphs, and the test for all larger degrees succeeds from some $D_0\le53$ on. The smallest margin that was accepted is larger than $4.98\cdot10^{-5}$ (for $M=c_2=9$). The 14 graphs have the numbers of leaves
+
+- $M=2$: $(1,1,0)$, $(2,2,0)$, $(3,2,0)$, $(4,2,0)$, $(6,2,0)$, $(2,2,1)$, $(2,2,2)$;
+- $M=3$: $(2,2,0,0)$, $(3,3,0,0)$, $(4,3,0,0)$, $(5,3,0,0)$, $(7,3,0,0)$, $(3,3,1,0)$;
+- $M=4$: $(4,4,0,0,0)$.
+
+For them `independent_exact.py` proves (II) in rational arithmetic, from the adjacency matrix and for all starting vertices; the smallest value of $\frac{N^j}{j!}\prod_{k\in J}A_k$ is $\frac54$. The program `conditions.py` certifies the table of the 18 pairs. A second program, `pendant_product_second.py`, was written by Claude. It decides with exact rational numbers and with double-precision products whose rounding error is bounded by counting the operations, without library logarithms. It accepts the same 545,480 cases, with the same 14 exceptions. $\square$
+
+### 8.5 What remains open in this family
+
+For $c_2\ge m$ we have proved (II) only when (8.1) holds, and for the graphs covered by the computations of Section 9. Condition (8.1) goes somewhat beyond $m-1$: for $M=20$, $50$, $100$ and $1000$ it holds for all $c_2$ up to $27$, $78$, $164$ and $1711$, and fails for the next number (`conditions.py`). **The case $c_2\ge m$, in which at least two core vertices have $m$ or more leaves, is open in general, both for (II) and for (I).** Statement (I) is also known where (6.1) holds, and the bound for the mean for $n>300{,}000$. We found no violation of (II) by computation: it holds for all 304 graphs of this family with $m=3,4,5,6,7$ and at most $14,9,7,6,5$ leaves (rational arithmetic, `pendant_product_dp.py`), of which 80 have $c_2\ge m$.
+
+## 9. Computations
 
 The programs that run over all graphs enumerate them up to isomorphism, or enumerate pairs of a graph and an admissible order.
 
@@ -558,16 +764,23 @@ The programs that run over all graphs enumerate them up to isomorphism, or enume
 | Lemma 7.5, the factors of (α), (β) and (A) on whole shortest paths, five values of $s$ | all connected graphs, $3\le n\le6$; 1870 cases | double precision |
 | (7.1), five values of $s$ | the same; 4035 cases | double precision |
 | (7.5) to (7.11) at $N=300{,}000$ | (part of the proof) | interval arithmetic |
+| the finer list of Section 8.4, 18 pairs $(m,c_2)$ | 545480 cases, each for all $c_1$ (part of the proof) | rational, with outward rounding of logarithms |
+| the same (second program) | the same cases | rational, and double precision with a bound for the rounding error |
+| (II) for the 14 exceptional graphs of Corollary 8.3 | all starts and orders (part of the proof) | rational |
+| (8.1): the table of 18 pairs, and the ranges in Section 8.5 | (part of the proof) | outward rounding |
+| Proposition 8.1, and (II), for $K_m$ with leaves | 304 graphs, $3\le m\le7$, with at most 14, 9, 7, 6, 5 leaves | rational |
 
-The programs are in the directory `programs/`, their outputs in `programs/output/`: `trees_exact.py` (first row), `exact_graphs.py` (second row), `graphs.cpp`, `orderS.cpp`, `edgedel.cpp` (third row), `bridge.py` (the rows on Lemma 3.1(2) and on $M(G,r)$, and the class $\mathcal D$ below), `pendant_complete.py` (the next three rows), `large_n_lemmas.py` (Section 7 except the last row), `large_n_conditions.py` and `large_n_certificate.py` (last row). The two failing shortcuts of Section 6 are in `mono.py` and `treebound.cpp`. The program of the reviewer is not included.
+The programs are in the directory `programs/`, their outputs in `programs/output/`: `trees_exact.py` (first row), `exact_graphs.py` (second row), `graphs.cpp`, `orderS.cpp`, `edgedel.cpp` (third row), `bridge.py` (the rows on Lemma 3.1(2) and on $M(G,r)$, and the class $\mathcal D$ below), `pendant_complete.py` (the next three rows), `large_n_lemmas.py` (Section 7 except the row on (7.5) to (7.11)), `large_n_conditions.py` and `large_n_certificate.py` (that row), and for Section 8 `certify.py`, `independent_exact.py` and `conditions.py` in `pendant_product_certificate/`, `pendant_product_second.py` and `pendant_product_dp.py`. The two failing shortcuts of Section 6 are in `mono.py` and `treebound.cpp`. The program of the reviewer is not included.
 
 There were no violations. As a control, `exact_graphs.py` was run on a deliberately slowed process (all degrees increased by one, $n\le5$), and it reported violations. Without the last two terms, (6.3) fails for 350 of the 380 graphs. For the lemmas of Section 7 the right sides were multiplied by $0.99$ and by $0.8$. This gave violations in each of these rows, except for the step $\sum_i(d_Z(x_i)+1)\le3m$ in Lemma 7.3, where the largest ratio was $0.7333$. The factor (β) was also tried at vertices $h$ with $d(x_1)>D$, which Lemma 7.5 excludes; there it fails in 88 of 685 cases. The constant $K$ itself, and Sections 7.4 to 7.8 as a whole, cannot be tested on graphs of this size.
+
+For Section 8 there are these controls. With the right side of Proposition 8.1 multiplied by $1.01$, `pendant_product_dp.py` reports violations. For $j>M$ the bound $j!/D^j$, with $D$ in place of $N$, fails in many cases, so the difference between $N$ and $D$ is needed. If the extra values are multiplied by $0.9$, `pendant_product_second.py` no longer accepts the pair $M=c_2=2$.
 
 The class $\mathcal D$ contains 6 of 6, 18 of 21, 71 of 112 and 409 of 853 connected graphs with 4, 5, 6 and 7 vertices.
 
 Since (II) was checked for all graphs with at most seven vertices in rational arithmetic, the inequalities of Theorem 1.1 also hold, with this computation as part of the proof, for graphs whose pieces have diameter at most two or at most seven vertices.
 
-## 9. Formal proof
+## 10. Formal proof
 
 The file `lean/TreeColon.lean` proves in Lean 4 with Mathlib:
 
@@ -580,28 +793,32 @@ The file `lean/DiamTwo.lean` proves Theorem 4.1:
 
 All three use only the axioms `propext`, `Classical.choice` and `Quot.sound`. The passage from orders to the random process, the uniqueness of the star, and all other results are not formalized.
 
-## 10. Earlier work and searches
+## 11. Earlier work and searches
 
 - [KT] introduces colonization times. It proves $T(G,v)\le4n^{5/2}+o(n^{5/2})$ for undirected graphs, computes the star, and says: "Identifying the exact slowest undirected graphs is an interesting problem left for future work." We found no statement about trees in it. We read the arXiv version with its supplement and searched the text of the journal version; the supplement of the journal version was not available to us.
 - [FPRU] proves the bound $12N\log_2N$ (there $N$ is the number of vertices) for the synchronous push protocol on every graph, with probability at least $1-1/N$, and notes that the star shows that the order is best possible.
 - [ES], and the thesis [S, Theorem 3.9], give the leading constant for the synchronous protocol. We read the statement in the thesis, not the journal article. The thesis also compares the sequential and the parallel protocol, up to constant factors [S, Theorem 3.5].
 - [ACMW] studies the asynchronous push&pull protocol, which is faster; its upper bounds do not apply here.
 
-On 2026-12-24 we searched the web, the repositories on GitHub, the catalogue of DataCite, and the works listed by OpenAlex as citing [KT] (four; titles of all, abstracts of two). The reviewer made separate searches. We did not find Theorem 1.1 or its special cases for trees or diameter two. One more web search, for a result on large graphs, did not find Theorem 1.2 either. The searches were not exhaustive.
+On 2026-12-24 we searched the web, the repositories on GitHub, the catalogue of DataCite, and the works listed by OpenAlex as citing [KT] (four; titles of all, abstracts of two). The reviewer made separate searches. We did not find Theorem 1.1 or its special cases for trees or diameter two. One more web search, for a result on large graphs, did not find Theorem 1.2 either. For Theorem 1.3 and Section 8 no separate search was made. The searches were not exhaustive.
 
-## 11. Provenance
+## 12. Provenance
 
-- Claude: the formulation by orders, statements (I) and (II), the results for trees, the bridge decomposition, Proposition 6.3 except the case $j=2$, Theorem 6.4, Corollaries 6.5 and 6.6, Section 7 except for the points below, the programs except `large_n_certificate.py`, the Lean proofs, and this text.
+- Claude: the formulation by orders, statements (I) and (II), the results for trees, the bridge decomposition, Proposition 6.3 except the case $j=2$, Theorem 6.4, Corollaries 6.5 and 6.6, Sections 7 and 8 except for the points below, the programs except `large_n_certificate.py` and those in `pendant_product_certificate/`, the Lean proofs, and this text.
 - Codex, report ANS-407: the review of the note on trees; Theorem 4.1 and Corollary 4.2; the uniqueness argument for diameter at most two; the case $j\le2$; the constant 2 in Theorem 6.1; the references [ES] and [S]; and the correction that the exact value for the star is in [KT].
 - Codex, report ANS-420: the review of the text of 2026-12-24. It did not run Lean again. Report ANS-430: the review of the changes made after ANS-420, including the proof of Proposition 6.3; no change was needed.
 - Codex, report ANS-430: also the review of Theorem 6.4 and Corollary 6.5 in a note. It found them correct, including the cancellation in case (ii), and computed the 380 and the 143 graphs again with its own program.
 - Codex, report ANS-443: the review of a note with the proof of Theorem 7.1 for $n>1{,}500{,}000$. It found the proof correct and supplied an interval certificate for the numerical conditions at that size.
 - Codex, report ANS-446: the review of the note with Lemma 7.6 and the threshold $300{,}000$. It found the theorem correct after one completion, which is now in the text: in Section 7.8 the means of a group are first filled up to the sum $N$. The closed formulas for $\psi$ and $\Pr(S>x)$ and the program `large_n_certificate.py` are from this report.
 - Codex, report ANS-452: confirmation of the version 2 text, including Corollary 6.6, the padding step in Section 7.8, the simplified condition (7.6), and successful reruns of both interval programs. No mathematical edits were needed.
+- Codex, report ANS-464: the review of a note with Section 8. It found Proposition 8.1 correct, and Theorem 8.2 and Corollary 8.3 proved after repairs, which are in the text: the definition of the reduced values $w_s$ and the reason why losses occur only in the last part (Section 8.2); Lemma 8.5, in place of a false statement in the note about the order of the actual values of a pair; the meaning of "bounds" at the beginning of Section 8.4; the details for all larger degrees; and the rational estimates of $G(1)$ and $G(10)$. The note had only a double-precision computation, which is not a proof. The programs in `pendant_product_certificate/`, which replace it, are from this report.
+- Codex, report ANS-489: the check of four points of the text of version 3 (Sections 8.1 to 8.3; Section 8.4, Corollary 8.4 and Theorem 1.3; the rounding control in `pendant_product_second.py`; the open cases). No mathematical change was needed; one comment in the program was too broad and has the wording of the report.
 
 Changes in version 1 after ANS-420: the two clarifications it asked for in Section 1 (the leaves of the pieces; continuous time in Theorem 1.1(1)); the base of the logarithm in [FPRU]; the proof of Proposition 6.3, which was in the note checked in ANS-407 and was only quoted before; and a correction by the author in Section 6, where the text had said that the reduction to spanning trees fails for "some graphs" with six vertices, while it is one graph with one starting vertex.
 
 Version 2 adds Theorem 1.2, the part of Section 6 on complete graphs with pendant leaves, and Section 7, and renumbers the old Sections 7 to 10. The statements and proofs of version 1 are unchanged. Compared with the reviewed notes, Section 7 has a simpler condition (7.6), and `large_n_conditions.py` uses interval arithmetic; Corollary 6.6 is new.
+
+Version 3 adds Theorem 1.3 and Section 8, with its programs, and renumbers the old Sections 8 to 11. The other statements and proofs are unchanged; in Section 6 the remarks about (II) and about the open cases were adapted.
 
 ## References
 

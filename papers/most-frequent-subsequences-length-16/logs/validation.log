@@ -1,0 +1,11 @@
+ARITHMETIC 300 interval endpoint controls PASS
+DIRECT_DP 35280 cases: seven classes, 16 shifts, m=0..4, patterns length=0..5 PASS
+CENSUS primitive=1144 one_cycle=1137 two_cycle=7; failure closure=32, cyclic classes=8, reversal/complement classes=11 PASS
+REJECTED zero domination combination ('polytope domination', 0, 0, 0)
+REJECTED missing edge uncovered edge
+REJECTED duplicate edge duplicate or unexpected edge
+REJECTED negative coefficient bad coefficient
+REJECTED shifted root CW root bracket
+REJECTED wrong start endpoint ('forbidden extension', '0')
+REJECTED damaged mode direction ('undecided deficit', 52)
+INDEPENDENT_DAMAGED_CONTROLS 7 rejected; unmodified certificate accepted

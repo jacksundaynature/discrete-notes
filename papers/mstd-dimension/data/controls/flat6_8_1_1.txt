@@ -1,0 +1,10 @@
+matchings=896 orbits=7 orbit-sum=896 group=384
+orbit 3 D=3 nodes=19
+orbit 4 D=3 nodes=20
+FOUND D=1 p=8 : (1) (16380) (13650) (2731) (13652) (2729) (5460) (10921) (8191)
+FOUND D=1 p=8 : (1) (16380) (12012) (4369) (12014) (4367) (15289) (1092) (13105)
+FOUND D=1 p=8 : (1) (16380) (2729) (13652) (2731) (13650) (10921) (5460) (8190)
+FOUND D=1 p=8 : (1) (16380) (4367) (12014) (4369) (12012) (1092) (15289) (3276)
+orbit 5 D=3 nodes=18
+orbit 6 D=3 nodes=18
+DONE p=8 a=1 target=1 nc=1 part=0/1 starts=4 run=4 degenerate=3 same=0 nodes=75 last=32 leaves=356 found=4 distinct=4

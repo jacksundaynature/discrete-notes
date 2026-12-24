@@ -1,0 +1,19 @@
+{"M": 2, "c2": 1, "cases": 35, "minimum_integer_margin": 7251601962671236, "margin_scale": 1000000000000000000, "maxD": 10, "todo": [[1, 1, 0]]}
+{"M": 2, "c2": 2, "cases": 93, "minimum_integer_margin": 659421524766596, "margin_scale": 1000000000000000000, "maxD": 14, "todo": [[2, 2, 0], [2, 2, 1], [2, 2, 2], [3, 2, 0], [4, 2, 0], [6, 2, 0]]}
+{"M": 3, "c2": 1, "cases": 118, "minimum_integer_margin": 7969188429438144, "margin_scale": 1000000000000000000, "maxD": 8, "todo": []}
+{"M": 3, "c2": 2, "cases": 346, "minimum_integer_margin": 16030824919799560, "margin_scale": 1000000000000000000, "maxD": 12, "todo": [[2, 2, 0, 0]]}
+{"M": 3, "c2": 3, "cases": 717, "minimum_integer_margin": 2138063588105046, "margin_scale": 1000000000000000000, "maxD": 22, "todo": [[3, 3, 0, 0], [3, 3, 1, 0], [4, 3, 0, 0], [5, 3, 0, 0], [7, 3, 0, 0]]}
+{"M": 4, "c2": 1, "cases": 302, "minimum_integer_margin": 73410932216686826, "margin_scale": 1000000000000000000, "maxD": 9, "todo": []}
+{"M": 4, "c2": 2, "cases": 951, "minimum_integer_margin": 16020718087347293, "margin_scale": 1000000000000000000, "maxD": 9, "todo": []}
+{"M": 4, "c2": 3, "cases": 1984, "minimum_integer_margin": 24678817806514504, "margin_scale": 1000000000000000000, "maxD": 14, "todo": []}
+{"M": 4, "c2": 4, "cases": 3363, "minimum_integer_margin": 2106241749840132, "margin_scale": 1000000000000000000, "maxD": 27, "todo": [[4, 4, 0, 0, 0]]}
+{"M": 5, "c2": 3, "cases": 4006, "minimum_integer_margin": 36194134618888698, "margin_scale": 1000000000000000000, "maxD": 10, "todo": []}
+{"M": 5, "c2": 4, "cases": 6938, "minimum_integer_margin": 7353069099561007, "margin_scale": 1000000000000000000, "maxD": 15, "todo": []}
+{"M": 5, "c2": 5, "cases": 10689, "minimum_integer_margin": 208938897234869, "margin_scale": 1000000000000000000, "maxD": 26, "todo": []}
+{"M": 6, "c2": 5, "cases": 19167, "minimum_integer_margin": 23172451928220440, "margin_scale": 1000000000000000000, "maxD": 15, "todo": []}
+{"M": 6, "c2": 6, "cases": 27463, "minimum_integer_margin": 674304152504833, "margin_scale": 1000000000000000000, "maxD": 25, "todo": []}
+{"M": 7, "c2": 6, "cases": 44880, "minimum_integer_margin": 13301079087431191, "margin_scale": 1000000000000000000, "maxD": 15, "todo": []}
+{"M": 7, "c2": 7, "cases": 61228, "minimum_integer_margin": 609278333874605, "margin_scale": 1000000000000000000, "maxD": 33, "todo": []}
+{"M": 8, "c2": 8, "cases": 124197, "minimum_integer_margin": 68046633138276, "margin_scale": 1000000000000000000, "maxD": 42, "todo": []}
+{"M": 9, "c2": 9, "cases": 239003, "minimum_integer_margin": 49848990957673, "margin_scale": 1000000000000000000, "maxD": 53, "todo": []}
+CERTIFIED CASES 545480 EXACT EXCEPTIONS 14 LOG BOUNDS CacheInfo(hits=73636902, misses=26549, maxsize=None, currsize=26549)

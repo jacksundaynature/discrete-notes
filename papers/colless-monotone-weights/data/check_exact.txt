@@ -1,0 +1,22 @@
+n=5: 3 shapes, GFB cost vector (1, 0, 1), all cost vectors [(0, 0, 3), (1, 0, 1), (1, 2, 3)]
+n=6: 6 shapes, GFB cost vector (0, 0, 0, 2), all cost vectors [(0, 0, 0, 2), (0, 0, 3, 4), (1, 0, 1, 4), (1, 2, 0, 2), (1, 2, 3, 4), (2, 0, 0, 0)]
+n=7: 11 shapes, GFB cost vector (1, 0, 0, 0, 1), all cost vectors [(0, 0, 0, 2, 5), (0, 0, 3, 0, 3), (0, 0, 3, 4, 5), (1, 0, 0, 0, 1), (1, 0, 1, 0, 3), (1, 0, 1, 4, 5), (1, 2, 0, 2, 5), (1, 2, 3, 0, 3), (1, 2, 3, 4, 5), (2, 0, 0, 0, 5), (2, 2, 0, 0, 1)]
+n=5: conditions tested on at most 20000 integer weights (GFB optimal for 10958) and on their absolute values
+n=6: conditions tested on at most 20000 integer weights (GFB optimal for 5597) and on their absolute values
+n=7: conditions tested on at most 20000 integer weights (GFB optimal for 7332) and on their absolute values
+Theorem 1: 3<=n<=200, all weights that are 1 up to s and 0 above (they generate the nonincreasing nonnegative weights)
+(b) for n=6,12,24,48,96: 1660 pseudorandom weights with 0<=w(n)<=w(j)
+n | inequalities from trees | needed | their splits
+5 | 2 | 1 | [(4, 1)]
+6 | 4 | 1 | [(4, 1)]
+7 | 6 | 2 | [(4, 1), (6, 1)]
+8 | 9 | 2 | [(4, 1), (6, 1)]
+9 | 12 | 2 | [(4, 1), (8, 1)]
+10 | 16 | 3 | [(4, 1), (8, 1), (8, 2)]
+11 | 20 | 4 | [(4, 1), (8, 1), (8, 2), (8, 3)]
+12 | 25 | 4 | [(4, 1), (8, 1), (8, 2), (8, 3)]
+13 | 30 | 6 | [(4, 1), (8, 1), (8, 2), (8, 3), (7, 6), (12, 1)]
+14 | 36 | 7 | [(4, 1), (8, 1), (8, 2), (8, 3), (7, 6), (12, 1), (12, 2)]
+15 | 42 | 9 | [(4, 1), (8, 1), (8, 2), (8, 3), (7, 6), (12, 1), (12, 2), (12, 3), (14, 1)]
+16 | 49 | 9 | [(4, 1), (8, 1), (8, 2), (8, 3), (7, 6), (12, 1), (12, 2), (12, 3), (14, 1)]
+ALL OK

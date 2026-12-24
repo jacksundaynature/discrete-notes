@@ -1,0 +1,105 @@
+0000010011011111 ['0000111', '0001111'] theta 0.9999995 G01<=0.999941 G10<=0.998868 product<=0.998809
+  k= 0 0000010011011111 holds, case 2, both cycles, word fixed by a symmetry; largest ratio 0.9999407
+  k= 1 0000100110111110 holds, case 1, dominant 0000111; largest ratio 0.9988089
+  k= 2 0001001101111100 holds, case 1, dominant 0001111; largest ratio 0.9996459
+  k= 3 0010011011111000 holds, case 1, dominant 0000111; largest ratio 0.9988089
+  k= 4 0100110111110000 holds, case 1, dominant 0001111; largest ratio 0.9998299
+  k= 5 1001101111100000 holds, case 1, dominant 0000111; largest ratio 0.9997426
+  k= 6 0011011111000001 holds, case 1, dominant 0000111; largest ratio 0.9997277
+  k= 7 0110111110000010 holds, case 1, dominant 0000111; largest ratio 0.9999061
+  k= 9 1011111000001001 holds, case 1, dominant 0001111; largest ratio 0.9999061
+  k=10 0111110000010011 holds, case 1, dominant 0001111; largest ratio 0.9997277
+  k=11 1111100000100110 holds, case 1, dominant 0001111; largest ratio 0.9997426
+  k=12 1111000001001101 holds, case 1, dominant 0000111; largest ratio 0.9998299
+  k=13 1110000010011011 holds, case 1, dominant 0001111; largest ratio 0.9988089
+  k=14 1100000100110111 holds, case 1, dominant 0000111; largest ratio 0.9996459
+  k=15 1000001001101111 holds, case 1, dominant 0001111; largest ratio 0.9988089
+0000010011111011 ['0000111', '0001111'] theta 0.9999985 G01<=1.075533 G10<=0.902941 product<=0.971142
+  k= 0 0000010011111011 holds, case 1, dominant 0001111; largest ratio 0.9795447
+  k= 1 0000100111110110 holds, case 1, dominant 0000111; largest ratio 0.9772812
+  k= 2 0001001111101100 holds, case 1, dominant 0001111; largest ratio 0.9724034
+  k= 3 0010011111011000 holds, case 1, dominant 0000111; largest ratio 0.9748246
+  k= 4 0100111110110000 holds, case 1, dominant 0001111; largest ratio 0.9711423
+  k= 5 1001111101100000 holds, case 1, dominant 0000111; largest ratio 0.9786824
+  k= 6 0011111011000001 holds, case 1, dominant 0000111; largest ratio 0.9797269
+  k= 7 0111110110000010 holds, case 1, dominant 0000111; largest ratio 0.9993153
+  k= 8 1111101100000100 holds, case 1, dominant 0000111; largest ratio 0.9795447
+  k= 9 1111011000001001 holds, case 1, dominant 0001111; largest ratio 0.9772812
+  k=10 1110110000010011 holds, case 1, dominant 0000111; largest ratio 0.9724034
+  k=11 1101100000100111 holds, case 1, dominant 0001111; largest ratio 0.9748246
+  k=12 1011000001001111 holds, case 1, dominant 0000111; largest ratio 0.9711423
+  k=13 0110000010011111 holds, case 1, dominant 0001111; largest ratio 0.9786824
+  k=14 1100000100111110 holds, case 1, dominant 0001111; largest ratio 0.9797269
+  k=15 1000001001111101 holds, case 1, dominant 0001111; largest ratio 0.9993153
+0000010101111101 ['0000111', '0001111'] theta 0.9999995 G01<=1.059317 G10<=0.930019 product<=0.985185
+  k= 1 0000101011111010 holds, case 1, dominant 0000111; largest ratio 0.9878448
+  k= 2 0001010111110100 holds, case 1, dominant 0001111; largest ratio 0.9942958
+  k= 3 0010101111101000 holds, case 1, dominant 0000111; largest ratio 0.9885956
+  k= 4 0101011111010000 holds, case 1, dominant 0001111; largest ratio 0.9851847
+  k= 5 1010111110100000 holds, case 1, dominant 0000111; largest ratio 0.9937912
+  k= 6 0101111101000001 holds, case 1, dominant 0000111; largest ratio 0.9923287
+  k= 8 0111110100000101 holds, case 1, dominant 0001111; largest ratio 0.9923287
+  k= 9 1111101000001010 holds, case 1, dominant 0001111; largest ratio 0.9937912
+  k=10 1111010000010101 holds, case 1, dominant 0000111; largest ratio 0.9851847
+  k=11 1110100000101011 holds, case 1, dominant 0001111; largest ratio 0.9885956
+  k=12 1101000001010111 holds, case 1, dominant 0000111; largest ratio 0.9942958
+  k=13 1010000010101111 holds, case 1, dominant 0001111; largest ratio 0.9878448
+0000101101101101 ['0001011', '0001101'] theta 0.9999995 G01<=1.102024 G10<=0.903638 product<=0.995831
+  k= 1 0001011011011010 holds, case 1, dominant 0001011; largest ratio 0.9999694
+  k= 3 0101101101101000 holds, case 1, dominant 0001101; largest ratio 0.9999694
+  k= 5 0110110110100001 holds, case 1, dominant 0001101; largest ratio 0.9960286
+  k= 6 1101101101000010 holds, case 1, dominant 0001101; largest ratio 0.9984400
+  k= 7 1011011010000101 holds, case 1, dominant 0001011; largest ratio 0.9983127
+  k= 8 0110110100001011 holds, case 1, dominant 0001011; largest ratio 0.9998114
+  k= 9 1101101000010110 holds, case 1, dominant 0001011; largest ratio 0.9985817
+  k=10 1011010000101101 holds, case 3, both cycles, word fixed by a symmetry; excess start [1.829e-13,1.829e-13], end [1.829e-13,1.829e-13]
+  k=11 0110100001011011 holds, case 1, dominant 0001101; largest ratio 0.9985817
+  k=12 1101000010110110 holds, case 1, dominant 0001101; largest ratio 0.9998114
+  k=13 1010000101101101 holds, case 1, dominant 0001101; largest ratio 0.9983127
+  k=14 0100001011011011 holds, case 1, dominant 0001011; largest ratio 0.9984400
+  k=15 1000010110110110 holds, case 1, dominant 0001011; largest ratio 0.9960286
+0001001010110111 ['0001011', '0010111'] theta 0.9999995 G01<=1.002143 G10<=0.986075 product<=0.988189
+  k= 0 0001001010110111 holds, case 2, both cycles, word fixed by a symmetry; largest ratio 0.9992830
+  k= 1 0010010101101110 holds, case 1, dominant 0001011; largest ratio 0.9907393
+  k= 2 0100101011011100 holds, case 3, dominant 0010111; excess start [5.381e-17,5.381e-17], end [1.645e-15,1.645e-15]
+  k= 3 1001010110111000 holds, case 1, dominant 0001011; largest ratio 0.9955426
+  k= 4 0010101101110001 holds, case 1, dominant 0001011; largest ratio 0.9908991
+  k= 5 0101011011100010 holds, case 1, dominant 0001011; largest ratio 0.9919122
+  k= 6 1010110111000100 holds, case 1, dominant 0001011; largest ratio 0.9909063
+  k= 7 0101101110001001 holds, case 1, dominant 0010111; largest ratio 0.9920038
+  k= 8 1011011100010010 holds, case 3, both cycles, word fixed by a symmetry; excess start [4.432e-19,4.432e-19], end [4.432e-19,4.432e-19]
+  k= 9 0110111000100101 holds, case 1, dominant 0001011; largest ratio 0.9920038
+  k=10 1101110001001010 holds, case 1, dominant 0010111; largest ratio 0.9909063
+  k=11 1011100010010101 holds, case 1, dominant 0010111; largest ratio 0.9919122
+  k=12 0111000100101011 holds, case 1, dominant 0010111; largest ratio 0.9908991
+  k=13 1110001001010110 holds, case 1, dominant 0010111; largest ratio 0.9955426
+  k=14 1100010010101101 holds, case 3, dominant 0001011; excess start [1.645e-15,1.645e-15], end [5.381e-17,5.381e-17]
+  k=15 1000100101011011 holds, case 1, dominant 0010111; largest ratio 0.9907393
+0001001011011101 ['0001011', '0010111'] theta 0.9999995 G01<=1.092292 G10<=0.894978 product<=0.977577
+  k= 0 0001001011011101 holds, case 1, dominant 0010111; largest ratio 0.9836826
+  k= 1 0010010110111010 holds, case 1, dominant 0001011; largest ratio 0.9922100
+  k= 2 0100101101110100 holds, case 1, dominant 0010111; largest ratio 0.9779468
+  k= 3 1001011011101000 holds, case 1, dominant 0001011; largest ratio 0.9969871
+  k= 4 0010110111010001 holds, case 1, dominant 0001011; largest ratio 0.9835661
+  k= 5 0101101110100010 holds, case 1, dominant 0010111; largest ratio 0.9941858
+  k= 6 1011011101000100 holds, case 1, dominant 0001011; largest ratio 0.9840831
+  k= 7 0110111010001001 holds, case 3, both cycles, word fixed by a symmetry; excess start [1.365e-31,1.365e-31], end [1.365e-31,1.365e-31]
+  k= 8 1101110100010010 holds, case 1, dominant 0010111; largest ratio 0.9840831
+  k= 9 1011101000100101 holds, case 1, dominant 0001011; largest ratio 0.9941858
+  k=10 0111010001001011 holds, case 1, dominant 0010111; largest ratio 0.9835661
+  k=11 1110100010010110 holds, case 1, dominant 0010111; largest ratio 0.9969871
+  k=12 1101000100101101 holds, case 1, dominant 0001011; largest ratio 0.9779468
+  k=13 1010001001011011 holds, case 1, dominant 0010111; largest ratio 0.9922100
+  k=14 0100010010110111 holds, case 1, dominant 0001011; largest ratio 0.9836826
+  k=15 1000100101101110 holds, case 3, both cycles, word fixed by a symmetry; excess start [5.135e-29,5.135e-29], end [5.135e-29,5.135e-29]
+0001100011011011 ['00101100101101', '00101101001101'] theta 0.9999995 G01<=1.124233 G10<=0.887889 product<=0.998194
+  k= 0 0001100011011011 holds, case 1, dominant 00101100101101; largest ratio 0.9983784
+  k= 8 1101101100011000 holds, case 1, dominant 00101101001101; largest ratio 0.9983784
+  k= 9 1011011000110001 holds, case 1, dominant 00101101001101; largest ratio 0.9998651
+  k=10 0110110001100011 holds, case 1, dominant 00101101001101; largest ratio 0.9996165
+  k=11 1101100011000110 holds, case 1, dominant 00101100101101; largest ratio 0.9982919
+  k=13 0110001100011011 holds, case 1, dominant 00101101001101; largest ratio 0.9982919
+  k=14 1100011000110110 holds, case 1, dominant 00101100101101; largest ratio 0.9996165
+  k=15 1000110001101101 holds, case 1, dominant 00101100101101; largest ratio 0.9998651
+112 shifts: {'holds (2)': 2, 'holds (1)': 88, 'fails': 16, 'holds (3)': 6}
+fails: ['1101111100000100', '0000010101111101', '1011111010000010', '0100000101011111', '1000001010111110', '0000101101101101', '0010110110110100', '1011011011010000', '0011000110110110', '0110001101101100', '1100011011011000', '1000110110110001', '0001101101100011', '0011011011000110', '0110110110001100', '1011000110001101']

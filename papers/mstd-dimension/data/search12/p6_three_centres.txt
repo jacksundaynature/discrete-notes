@@ -1,0 +1,16 @@
+matchings=12053 orbits=17 orbit-sum=12053 group=34560
+orbit 3 stab=120 starts=687 run=32163 nodes=70695
+orbit 4 stab=96 starts=1178 run=95241 nodes=141754
+orbit 5 stab=96 starts=1641 run=155350 nodes=220876
+orbit 6 stab=24 starts=3025 run=301245 nodes=572699
+orbit 7 stab=24 starts=4038 run=556848 nodes=832185
+orbit 8 stab=96 starts=4302 run=576662 nodes=871590
+orbit 9 stab=24 starts=4979 run=680052 nodes=989754
+orbit 10 stab=64 starts=5237 run=719795 nodes=1030734
+orbit 11 stab=24 starts=5761 run=761578 nodes=1117289
+orbit 12 stab=64 starts=5972 run=776746 nodes=1132457
+orbit 13 stab=36 starts=6150 run=783830 nodes=1223505
+orbit 14 stab=16 starts=6475 run=798832 nodes=1241189
+orbit 15 stab=64 starts=6530 run=798906 nodes=1241263
+orbit 16 stab=2304 starts=6533 run=798906 nodes=1241263
+DONE p=6 a=6 target=3 nc=3 part=0/1 starts=6533 run=798906 degenerate=6801480 same=149989 nodes=1241263 last=266634 leaves=4287542 found=0 distinct=0

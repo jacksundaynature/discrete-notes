@@ -1,0 +1,8 @@
+symmetric I u (v-I): n=28 D=15 k=13 sum-diff=0 alpha=0 b=78 overlap=0 GGG=0 GGF=0 (3a+2b)/k^2=0.923 slack k^2-a-(3a+2b)=13
+I u (I1+u) u (I2-u): n=28 D=15 k=13 sum-diff=-234 alpha=40 b=11 overlap=0 GGG=0 GGF=67 (3a+2b)/k^2=0.840 slack k^2-a-(3a+2b)=-13
+I u (I+u) u (I-u): n=42 D=15 k=27 sum-diff=-390 alpha=77 b=26 overlap=5 GGG=44 GGF=127 (3a+2b)/k^2=0.388 slack k^2-a-(3a+2b)=369
+midpoint triangles: n=39 D=14 k=25 sum-diff=-330 alpha=86 b=32 overlap=0 GGG=0 GGF=151 (3a+2b)/k^2=0.515 slack k^2-a-(3a+2b)=217
+glued d=4: n=23 D=5 k=18 sum-diff=1 alpha=17 b=17 overlap=0 GGG=0 GGF=24 (3a+2b)/k^2=0.262 slack k^2-a-(3a+2b)=222
+glued d=8: n=47 D=9 k=38 sum-diff=1 alpha=32 b=92 overlap=0 GGG=0 GGF=51 (3a+2b)/k^2=0.194 slack k^2-a-(3a+2b)=1132
+glued d=12: n=71 D=13 k=58 sum-diff=1 alpha=108 b=149 overlap=0 GGG=0 GGF=181 (3a+2b)/k^2=0.185 slack k^2-a-(3a+2b)=2634
+400 structured random sets: all assertions passed; max of (3a+2b)/k^2, GGG/k^2, overlap/k: [0.889, 0.025, 0.25]

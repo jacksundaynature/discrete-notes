@@ -1,0 +1,17 @@
+classes: Counter({10: 44, 9: 9})
+flat6_6_4_2.txt  classes with this p:  2, with enough centres:  2, found:  2
+flat6_7_2_1.txt  classes with this p:  2, with enough centres:  2, found:  2
+flat6_7_3_1.txt  classes with this p:  6, with enough centres:  6, found:  6
+flat6_7_3_2.txt  classes with this p:  6, with enough centres:  6, found:  6
+flat6_8_1_1.txt  classes with this p:  7, with enough centres:  2, found:  2
+flat6_8_2_1.txt  classes with this p: 14, with enough centres: 14, found: 14
+flat6_8_2_2.txt  classes with this p: 14, with enough centres: 10, found: 10
+flat7_6_4_2.txt  classes with this p:  2, with enough centres:  2, found:  2
+flat7_6_4_3.txt  classes with this p:  2, with enough centres:  1, found:  1
+flat7_7_3_2.txt  classes with this p:  6, with enough centres:  6, found:  6
+flat7_7_3_3.txt  classes with this p:  6, with enough centres:  5, found:  5
+flat7_8_2_2.txt  classes with this p: 14, with enough centres: 10, found: 10
+settings: 12
+planar_flat5.txt (sums, differences, further centres): recorded configurations {(52, 51, 0): 3840, (48, 47, 1): 1920}
+planar_flat6.txt (sums, differences, further centres): recorded configurations {(48, 47, 1): 2}
+fifteen_points_flat6.txt (sums, differences, further centres): recorded configurations {(96, 95, 1): 48, (94, 93, 1): 16}

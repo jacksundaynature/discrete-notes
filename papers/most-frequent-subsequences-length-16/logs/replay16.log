@@ -1,0 +1,3 @@
+p=16: certificates accepted 1137, classes in total 1144, classes without certificate ['0000010011011111', '0000010011111011', '0000010101111101', '0000101101101101', '0001001010110111', '0001001011011101', '0001100011011011']
+control coefficients set to 0 -> rejected ('coordinate', 0, 1)
+control x shifted by 0.1% -> rejected root bracket

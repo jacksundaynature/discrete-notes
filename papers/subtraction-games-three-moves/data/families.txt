@@ -1,0 +1,22 @@
+3,8 r=0   (Q, intervals, tests) = (4, 144, 200)
+3,8 r=1   (Q, intervals, tests) = (3, 62, 98)
+3,8 r=2   (Q, intervals, tests) = (2, 25, 51)
+3,8 r=4   (Q, intervals, tests) = (3, 44, 70)
+3,8 r=5   (Q, intervals, tests) = (3, 46, 72)
+3,8 r=6   (Q, intervals, tests) = (3, 141, 197)
+3,8 r=7   (Q, intervals, tests) = (3, 69, 105)
+3,8 r=9   (Q, intervals, tests) = (2, 32, 60)
+3,8 r=10  (Q, intervals, tests) = (2, 35, 61)
+2,5 r=0   (Q, intervals, tests) = (3, 45, 66)
+2,5 r=4   (Q, intervals, tests) = (3, 45, 66)
+3,7 r=2   (Q, intervals, tests) = (3, 34, 75)
+2,9 r=0   (Q, intervals, tests) = (5, 219, 286)
+tests for {3,8}: 914
+control, one letter changed: 656 rejected by the endpoint test: 656
+{3,8,c}, 9 <= c <= 3000: values 2992 different 0
+{3,8,c}, c = 1..8: {1: (0, 11), 2: (0, 5), 3: (0, 11), 4: (0, 12), 5: (0, 11), 6: (0, 11), 7: (11, 5), 8: (0, 11)}
+(2, 5) r = 0 q = 2 to 200: values 199 different 0
+(2, 5) r = 4 q = 1 to 200: values 200 different 0
+(3, 7) r = 2 q = 1 to 200: values 200 different 0
+(2, 9) r = 0 q = 4 to 200: values 197 different 0
+{2,9,33}: (163, 7)  {2,5,7}: (0, 22)

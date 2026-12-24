@@ -1,0 +1,16 @@
+matchings=12053 orbits=17 orbit-sum=12053 group=34560
+orbit 3 stab=120 starts so far=299 nodes=2347
+orbit 4 stab=96 starts so far=592 nodes=5635
+orbit 5 stab=96 starts so far=868 nodes=7160
+orbit 6 stab=24 starts so far=1628 nodes=137448
+orbit 7 stab=24 starts so far=2337 nodes=144590
+orbit 8 stab=96 starts so far=2482 nodes=146821
+orbit 9 stab=24 starts so far=2912 nodes=149992
+orbit 10 stab=64 starts so far=3090 nodes=151862
+orbit 11 stab=24 starts so far=3389 nodes=154332
+orbit 12 stab=64 starts so far=3523 nodes=155756
+orbit 13 stab=36 starts so far=3620 nodes=156742
+orbit 14 stab=16 starts so far=3820 nodes=159049
+orbit 15 stab=64 starts so far=3842 nodes=159469
+orbit 16 stab=2304 starts so far=3842 nodes=159469
+DONE p=6 a=6 target=3 nc=2 part=0/40 starts=3842 run=67 degenerate=1984 same=740 nodes=159469 last=67765 leaves=957469 found=0 distinct=0

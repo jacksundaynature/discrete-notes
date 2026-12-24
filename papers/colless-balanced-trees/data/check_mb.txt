@@ -1,0 +1,4 @@
+3<=n<=200: GFB optimal for all nondecreasing w>=0: [3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 127, 128, 129]
+3<=n<=200: MB optimal for all nonincreasing w>=0: [3, 4, 8, 16, 32, 64, 128]
+ALL OK 1418375
+{'(P)': 561924, '(Q)': 457218, 'identity odd,even': 91488, '(Z) odd,even': 2236, 'identity even,odd': 89408, '(P) even,odd, a=b+1': 2016, 'identity even,even': 94624, '(Z) even,even': 1118, 'identity odd,odd': 92576, '(Z) even,odd': 2234, '(P) odd,even, a<s': 22880, 'Theorem 1, weight 1 from s on': 198, 'Proposition 4(a)': 1, 'Proposition 4(b)': 1, 'Theorem 2': 300, 'Theorem 2, only the MB tree': 150, 'min(d,2), n=9': 1, '(a-b)^2/n, n<=300': 1, '(a-b)^2/n^2, n=6': 1}

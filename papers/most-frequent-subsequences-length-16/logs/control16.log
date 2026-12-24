@@ -1,0 +1,13 @@
+control unchanged (should be accepted) -> accepted
+control t shifted by 2^-460 -> rejected root bracket
+control one combination reduced by 1% -> rejected domination
+control one edge deleted -> rejected missing edge
+control scale g 1% larger -> rejected domination
+control start word replaced by the empty word -> rejected ('exit', '1')
+control cyclic shift k replaced by k+1 -> rejected ('exit', '1110')
+control second eigenvector replaced by the third unit vector -> rejected ('sign undecided', 51)
+control b unchanged (should be accepted) -> accepted
+control b one combination reduced by 1% -> rejected domination
+control b words for the lower bounds emptied -> rejected ('undecided', 1, [0.2324086316171563, 0.013633886026215514])
+control b two certificates removed -> rejected ('not strict', 0, [0.9999999999991293, 1.0011331033931283, 1
+transfer formula with shifted ends = direct counting in 248 cases

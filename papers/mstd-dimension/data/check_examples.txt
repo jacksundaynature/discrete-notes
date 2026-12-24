@@ -1,0 +1,12 @@
+dimension 2: size, sums, differences, dimension: (11, 48, 47, 2)
+dimension 3: size, sums, differences, dimension: (15, 96, 95, 3)
+dimension 4: size, sums, differences, dimension: (21, 182, 181, 4)
+glued, t=1 j=0: (21, 182, 181, 4)
+glued, t=2 j=0: (37, 566, 565, 7)
+glued, t=3 j=0: (53, 1166, 1165, 10)
+glued, t=0 j=2: (17, 102, 101, 3)
+glued, t=0 j=3: (23, 176, 175, 4)
+glued, t=1 j=1: (27, 288, 287, 5)
+glued, t=1 j=2: (33, 414, 413, 6)
+glued, t=2 j=1: (43, 744, 743, 8)
+control, one pair moved: (21, 188, 193, 4) - not an MSTD set, as expected

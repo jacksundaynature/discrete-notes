@@ -1,0 +1,6 @@
+FAIL (Q) 3 4 2
+FAIL Proposition 4(a) [3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65]
+3<=n<=80: GFB optimal for all nondecreasing w>=0: [3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65]
+3<=n<=80: MB optimal for all nonincreasing w>=0: [3, 4, 8, 16, 32, 64]
+FAIL Theorem 1 with the weight 1/n first n 6
+control: {'(Q)': 14, 'Proposition 4(a)': 1, 'Theorem 1 with the weight 1/n': 1}

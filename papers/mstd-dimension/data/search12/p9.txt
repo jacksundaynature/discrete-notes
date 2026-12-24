@@ -1,0 +1,2 @@
+FRONTIER depth=1 group=2304 states=87 dup=243 nodes=1
+DONE p=9 a=3 target=3 part=0/1 nodes=579505 last=264798 leaves=561679 found=0 distinct=0

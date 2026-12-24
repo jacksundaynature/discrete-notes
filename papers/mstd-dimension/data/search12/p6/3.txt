@@ -1,0 +1,2 @@
+matchings=12053 orbits=17 orbit-sum=12053 group=34560
+DONE p=6 a=6 target=3 nc=2 part=3/40 starts=3842 run=61 degenerate=1989 same=740 nodes=131254 last=55528 leaves=1011896 found=0 distinct=0

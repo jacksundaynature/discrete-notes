@@ -1,0 +1,10 @@
+classes 21027  bases 585
+positive preperiod 9788
+Z1              compared   1070  different 0
+M pure or not   compared  19957  different 0
+M period        compared  10593  different 0
+L               compared     27  different 0
+Z3              compared   1070  different 0
+Z2              compared    459  different 0
+P               compared     10  different 0
+classes covered by none of these formulas: 9191  of these with gcd(a,b,c) = 1: 8184 for 519 bases

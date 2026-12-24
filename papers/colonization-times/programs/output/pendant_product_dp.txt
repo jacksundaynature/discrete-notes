@@ -1,0 +1,5 @@
+m 3 leaves<= 14 shapes 146 | (a) viol 0 (right side x1.01: 291 ) | j>M with D instead of N fails 1199 | (b) viol 0 | c2>=1, j>M: smallest ratio 1.2136 ((13, 1, 0), 3)
+m 4 leaves<= 9 shapes 70 | (a) viol 0 (right side x1.01: 203 ) | j>M with D instead of N fails 346 | (b) viol 0 | c2>=1, j>M: smallest ratio 1.4163 ((8, 1, 0, 0), 4)
+m 5 leaves<= 7 shapes 41 | (a) viol 0 (right side x1.01: 139 ) | j>M with D instead of N fails 83 | (b) viol 0 | c2>=1, j>M: smallest ratio 1.6105 ((6, 1, 0, 0, 0), 5)
+m 6 leaves<= 6 shapes 29 | (a) viol 0 (right side x1.01: 101 ) | j>M with D instead of N fails 6 | (b) viol 0 | c2>=1, j>M: smallest ratio 1.9684 ((5, 1, 0, 0, 0, 0), 6)
+m 7 leaves<= 5 shapes 18 | (a) viol 0 (right side x1.01: 56 ) | j>M with D instead of N fails 0 | (b) viol 0 | c2>=1, j>M: smallest ratio 5.6372 ((4, 1, 0, 0, 0, 0, 0), 7)

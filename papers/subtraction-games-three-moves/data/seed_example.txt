@@ -1,0 +1,4 @@
+certificate (Q, intervals, tests): (3, 42, 92)
+control: words with one letter changed 34  rejected 34
+marker 0000000 occurs once on the circle for q = 1, 2, 3, and not inside a repeated block
+simulation, q = 1..40: agree 40 of 40

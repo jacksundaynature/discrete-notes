@@ -1,0 +1,36 @@
+matchings=12053 orbits=39 orbit-sum=12053 group=5760
+orbit 5 stab=120 starts so far=188 nodes=57818
+orbit 6 stab=24 starts so far=932 nodes=67250
+orbit 7 stab=48 starts so far=1262 nodes=73428
+orbit 8 stab=24 starts so far=1914 nodes=74886
+orbit 9 stab=48 starts so far=2308 nodes=80301
+orbit 10 stab=24 starts so far=2896 nodes=90802
+orbit 11 stab=24 starts so far=3587 nodes=92285
+orbit 12 stab=24 starts so far=4177 nodes=95928
+orbit 13 stab=24 starts so far=4668 nodes=180391
+orbit 14 stab=6 starts so far=6309 nodes=194748
+orbit 15 stab=12 starts so far=7160 nodes=202980
+orbit 16 stab=8 starts so far=8509 nodes=204110
+orbit 17 stab=48 starts so far=8713 nodes=208603
+orbit 18 stab=24 starts so far=9057 nodes=211511
+orbit 19 stab=24 starts so far=9409 nodes=214096
+orbit 20 stab=12 starts so far=9960 nodes=221065
+orbit 21 stab=8 starts so far=10795 nodes=222672
+orbit 22 stab=16 starts so far=11256 nodes=226480
+orbit 23 stab=32 starts so far=11510 nodes=226700
+orbit 24 stab=12 starts so far=12032 nodes=232804
+orbit 25 stab=32 starts so far=12311 nodes=233026
+orbit 26 stab=24 starts so far=12541 nodes=234790
+orbit 27 stab=12 starts so far=12857 nodes=239150
+orbit 28 stab=8 starts so far=13435 nodes=240524
+orbit 29 stab=64 starts so far=13550 nodes=240614
+orbit 30 stab=8 starts so far=13933 nodes=245162
+orbit 31 stab=32 starts so far=14038 nodes=247434
+orbit 32 stab=32 starts so far=14154 nodes=247530
+orbit 33 stab=12 starts so far=14286 nodes=250633
+orbit 34 stab=8 starts so far=14469 nodes=255048
+orbit 35 stab=8 starts so far=14602 nodes=255610
+orbit 36 stab=16 starts so far=14651 nodes=256047
+orbit 37 stab=64 starts so far=14654 nodes=256049
+orbit 38 stab=384 starts so far=14654 nodes=256049
+DONE p=7 a=5 target=3 nc=2 part=0/1 starts=14654 run=10148 degenerate=14664 same=2732 nodes=256049 last=130571 leaves=735022 found=0 distinct=0

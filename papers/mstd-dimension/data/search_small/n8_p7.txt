@@ -1,0 +1,1 @@
+DONE p=7 a=1 target=3 part=0/1 nodes=1 last=1 leaves=7 found=0 distinct=0

@@ -1,0 +1,28 @@
+matchings=974 orbits=23 orbit-sum=974 group=96
+orbit 5 D=3 nodes=36
+orbit 6 D=3 nodes=47
+orbit 7 D=3 nodes=29
+orbit 8 D=3 nodes=39
+orbit 9 D=3 nodes=47
+orbit 10 D=3 nodes=44
+orbit 11 D=3 nodes=38
+FOUND D=1 p=7 : (1) (16380) (6551) (9830) (13104) (3277) (0) (6553) (13103)
+FOUND D=1 p=7 : (1) (16380) (6551) (9830) (3277) (13104) (0) (6553) (13103)
+FOUND D=1 p=7 : (1) (16380) (11700) (4681) (9360) (7021) (0) (11702) (7020)
+FOUND D=1 p=7 : (1) (16380) (11700) (4681) (7021) (9360) (0) (11702) (7020)
+orbit 12 D=3 nodes=56
+orbit 13 D=3 nodes=36
+orbit 14 D=3 nodes=51
+FOUND D=1 p=7 : (1) (16380) (14040) (2341) (7021) (9360) (0) (14042) (14041)
+FOUND D=1 p=7 : (1) (16380) (14040) (2341) (9360) (7021) (0) (14042) (14041)
+orbit 15 D=3 nodes=36
+orbit 16 D=3 nodes=41
+orbit 17 D=3 nodes=35
+orbit 18 D=3 nodes=53
+orbit 19 D=3 nodes=54
+orbit 20 D=3 nodes=56
+orbit 21 D=3 nodes=37
+FOUND D=1 p=7 : (1) (16380) (4097) (12284) (4094) (12287) (0) (12285) (12288)
+FOUND D=1 p=7 : (1) (16380) (4094) (12287) (4097) (12284) (0) (12288) (12285)
+orbit 22 D=3 nodes=49
+DONE p=7 a=2 target=1 nc=1 part=0/1 starts=18 run=18 degenerate=5 same=0 nodes=784 last=462 leaves=5487 found=11 distinct=8
