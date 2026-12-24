@@ -1,0 +1,13 @@
+case, number of points / number of points with difference <= 0
+theta = 2: 4.1 b=P 121/0; 4.1 representative 235/235; C2 7634/0; C3 5008/0; C4 2376/0; C5 235/0; C6 114/0; G 242/0; G2 114/0; S 247/138; U,U 7/0; X(i) 3018/0; X(ii) 7260/0; X(iii) 4866/5
+theta = 1: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; G1 120/0; S 247/133; X(i) 2779/0; X(ii) 7381/0; X(iii) 5094/0
+theta = 9/10: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; G1 120/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5094/0
+theta = 1/2: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; G1 120/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5094/0
+theta = 0: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5214/0
+theta = -1: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5214/0
+theta = -7: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5214/0
+theta = -100: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5214/0
+theta = -100000: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; S 247/127; X(i) 2779/0; X(ii) 7381/0; X(iii) 5214/0
+control, theta = 3/2 (outside the range of the proof; must fail):
+theta = 3/2: 4.1 b=P 120/0; 4.1 representative 242/242; C2 7818/0; C3 5134/0; C4 2547/0; S 247/133 WRONG 6, first (4, 1); X(i) 2779/0; X(ii) 7381/0; X(iii) 5214/161 WRONG 161, first (5, 1)
+ALL OK
