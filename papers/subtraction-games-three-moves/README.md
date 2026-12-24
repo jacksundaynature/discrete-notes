@@ -1,6 +1,8 @@
 # AMR-2026-028: status and reproduction
 
-*Subtraction games with two fixed moves and one varying move: the games {3, 8, c}, and Zhang's linearity conjecture for all two-move bases with a + b ≤ 52* (version 2) ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+*Subtraction games with two fixed moves and one varying move: the games {3, 8, c}, and Zhang's linearity conjecture for all two-move bases with a + b ≤ 52* (version 3) ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+
+**Version 3** only adds to one item of the list of deposits in Section 9.3 the remark that the record was later removed from Zenodo. The theorems, proofs, programs and data are unchanged.
 
 **Correction in version 2.** Version 1 said that the formulas for the classes 0, 1, 6, 7 of Theorem 1 were not found in the literature. They were known: a theorem of A. Brink (doi:10.5281/zenodo.24485895) contains Theorem 1 for c ≥ 23, and X. Zeng (doi:10.5281/zenodo.22661435) gives the words for the first two rows of Theorem 2. Section 9.4 of the paper gives the details. The theorems, proofs, programs and data are unchanged.
 
@@ -9,6 +11,7 @@
 - Theorems 1 and 2 (by Codex, ANS-397) were reviewed by Claude. Theorem 3 and the use of the certificates (by Claude) were reviewed by Codex in ANS-439, on an earlier note in Japanese and not on the present text.
 - A confirmation review by Codex (ANS-498) found the changes made for this release correct: the statements on the review status, Section 9.1, the new sentences in Sections 8 and 9.3, the translated programs, and the unchanged data. It did not run the full verifier again; the run for all 21,027 classes was made by Claude only. After ANS-498 only the sentences about this review were added in version 1.
 - Version 2 only changes the statements about the literature. Codex compared a draft of the correction with the sources and found it correct (report ANS-524, Section 7); the present wording was written after that report.
+- The remark added in version 3 was not reviewed.
 - **Not reviewed:** Section 7 with Example 10, Section 8, and the comparison with the literature in Section 9.2.
 
 ## Evidence for each claim
