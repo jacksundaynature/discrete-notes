@@ -1,0 +1,45 @@
+pairs (a, b) with D=1, h<72: 131
+130<h<=190, D<20, a<40, E1 and E2 with T<=1 | E1 | T=1 | True | 222
+130<h<=190, D<20, a<40, sample | E1 | T=1 | True | 4
+130<h<=190, D<20, a<40, sample | E1 | T>=2 | True | 60
+130<h<=190, D<20, a<40, sample | one | T=0 | True | 2
+130<h<=190, D<20, a<40, sample | std | T=0 | True | 8
+130<h<=190, D<20, a<40, sample | std | T=1 | True | 75
+130<h<=190, D<20, a<40, sample | std | T>=2 | True | 741
+130<h<=190, D<20, a<40, sample | zero | T>=2 | True | 10
+44<h<=130, E1 and E2 with T<=1, sample, c larger by 3h | E1 | T=1 | True | 199
+44<h<=130, E1 and E2 with T<=1, sample, c larger by 3h | E2 | T=0 | True | 56
+44<h<=130, E1 and E2 with T<=1, sample, c larger by 3h | E2 | T=1 | True | 445
+44<h<=130, c = 0 mod h, sample | zero | T>=2 | True | 300
+Proposition 3, v(b+j) = g0(j) | True | 3420
+Table 1 of [M], D=1, h<72, all residues | True | 5905
+Table 1 of [M], classes of Theorem 1 | True | 123100
+control: formulas of E1 and E2 exchanged | False | 924
+control: formulas of E1 and E2 exchanged, a = 2D | True | 84
+control: general formula in the exceptional case | False | 1008
+control: l+1 | False | 4261
+h<72, D=1 | Proposition 2 | True | 786
+h<72, D=1 | Proposition 3 | True | 8268
+h<72, D=1 | Theorem 1 | True | 2887
+h<72, D>1 | Proposition 2 | True | 2934
+h<=44, all classes with gcd(a,D)=1 | E1 | T=1 | True | 26
+h<=44, all classes with gcd(a,D)=1 | E1 | T>=2 | True | 97
+h<=44, all classes with gcd(a,D)=1 | E2 | T=0 | True | 28
+h<=44, all classes with gcd(a,D)=1 | E2 | T=1 | True | 64
+h<=44, all classes with gcd(a,D)=1 | one | T=0 | True | 65
+h<=44, all classes with gcd(a,D)=1 | std | T=0 | True | 66
+h<=44, all classes with gcd(a,D)=1 | std | T=1 | True | 316
+h<=44, all classes with gcd(a,D)=1 | std | T>=2 | True | 943
+h<=44, all classes with gcd(a,D)=1 | zero | T>=2 | True | 65
+h<=44, all classes with gcd(a,D)>1 | E1 | T=1 | True | 24
+h<=44, all classes with gcd(a,D)>1 | E1 | T>=2 | True | 37
+h<=44, all classes with gcd(a,D)>1 | E2 | T=0 | True | 9
+h<=44, all classes with gcd(a,D)>1 | E2 | T=1 | True | 24
+h<=44, all classes with gcd(a,D)>1 | one | T=0 | True | 17
+h<=44, all classes with gcd(a,D)>1 | std | T=0 | True | 20
+h<=44, all classes with gcd(a,D)>1 | std | T=1 | True | 147
+h<=44, all classes with gcd(a,D)>1 | std | T>=2 | True | 174
+h<=44, all classes with gcd(a,D)>1 | zero | T>=2 | True | 17
+open residues as listed in Section 1 | False | True | 36232
+open residues as listed in Section 1 | True | True | 26488
+games: 19136  differences: 0 []

@@ -1,0 +1,5 @@
+3 7 70: ('Theorem 1 E2', 1, 81, 73) | direct: 3 7 70 81 73
+2 5 49: ('Theorem 1 E1', 1, 57, 51) | direct: 2 5 49 57 51
+10 21 187: ('Theorem 1 E2', 0, 0, 197) | direct: 10 21 187 0 197
+4 11 135: no theorem of the paper applies | direct: 4 11 135 726 139
+5 24 300: no theorem of the paper applies | direct: 5 24 300 3559 305

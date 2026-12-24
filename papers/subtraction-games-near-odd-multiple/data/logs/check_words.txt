@@ -1,0 +1,40 @@
+(H) at t=0, E1: exactly the second inequality at unit 0 fails | True | 303
+(H) at t=0, c = 0 mod h: exactly unit 0 fails | True | 100
+(H) | True | 8640
+(R) from X_T to X_T, E1 | True | 303
+(R) from X_T to X_T, E2 | True | 147
+(R) from X_T to X_T, one | True | 100
+(R) from X_T to X_T, std | True | 1853
+(R) from X_T to X_T, zero | True | 100
+(R) from X_t to X_(t+1), E1 | True | 1092
+(R) from X_t to X_(t+1), E2 | True | 112
+(R) from X_t to X_(t+1), std | True | 5187
+(R) from X_t to X_(t+1), zero | True | 614
+Lemma 2, random rows | True | 1060
+Lemma 3: a positive exponent before T | True | 6893
+Lemma 3: all equal to -rho at T | True | 2150
+Lemma 3: lower bound | True | 9043
+Lemma 3: one exponent delta-rho at T-1 | True | 2150
+Lemma 4 | True | 2150
+Section 8: one run of 3 (E2) | True | 147
+Section 8: the gaps smaller than N are consecutive | True | 2356
+control: (R) from X_t to X_(t+2) | False | 4743
+control: anchor moved by 1 | False | 2503
+control: first word without the exchange, E1 | False | 303
+control: first word without the exchange, zero | False | 100
+control: negative exponents -rho-1 | False | 2397
+control: propagation from a wrong phase | False | 7005
+first word, E1 | True | 303
+first word, E2 | True | 147
+first word, one | True | 100
+first word, std | True | 1853
+first word, zero | True | 100
+identities (F) | True | 21271
+last difference of X_(T-1) and X_T | True | 2049
+length below (t+2)h | True | 9508
+phase | True | 9508
+propagation from the far left | True | 7005
+rows, N=2, s=-1, 2D>a (excluded in Lemma 2) | False | 60
+classes, coprime | 1748
+classes, gcd > 1 | 755
+failures: {}
