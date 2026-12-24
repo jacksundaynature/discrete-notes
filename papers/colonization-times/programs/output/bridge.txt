@@ -1,0 +1,6 @@
+binomial cases 245025 viol 0 equalities 495
+control (b up to c+2): viol 22
+n 4 classes 6 diam<=2: 5 class D: 6 | bridge ineq cases 4 viol 0 tight 4 control(-2) viol 4
+n 5 classes 21 diam<=2: 15 class D: 18 | bridge ineq cases 20 viol 0 tight 18 control(-2) viol 18
+n 6 classes 112 diam<=2: 60 class D: 71 | bridge ineq cases 114 viol 0 tight 101 control(-2) viol 106
+n 7 classes 853 diam<=2: 374 class D: 409 | bridge ineq cases 0 viol 0 tight 0 control(-2) viol 0

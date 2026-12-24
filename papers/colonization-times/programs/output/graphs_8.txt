@@ -1,0 +1,1 @@
+n=8 connected classes=11117 viol=0 eq=8 eq_nonstar=0 second/star=0.963507 graph: 01 02 03 04 05 06 07 12

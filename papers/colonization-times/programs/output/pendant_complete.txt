@@ -1,0 +1,9 @@
+(0) shapes with at most 8 vertices 35 disagreements 0
+(1) shapes 380 violations 0; control without the last two terms: 350; largest used fraction 559/1245 = 0.4490
+(2) M=2 c_2=1: (6.1) fails for c_1 = 1..8; shapes 16 violations 0; control 16
+(2) M=2 c_2=2: (6.1) fails for c_1 = 2..28; shapes 81 violations 0; control 81
+(2) M=3 c_2=1: (6.1) fails for c_1 = none; shapes 0 violations 0; control 0
+(2) M=3 c_2=2: (6.1) fails for c_1 = 2..2; shapes 6 violations 0; control 6
+(2) M=3 c_2=3: (6.1) fails for c_1 = 3..6; shapes 40 violations 0; control 40
+(3) failures []
+(4) cases 476 violations 0 largest ratio 0.8473

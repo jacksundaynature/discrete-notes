@@ -1,0 +1,3 @@
+n=3 classes=2 E(S)viol=5 order(S)viol=5 product viol=9 edge-del fail=- eqE=3 eqOrder=3 order>=bound nonstar=3
+n=4 classes=6 E(S)viol=27 order(S)viol=27 product viol=30 edge-del fail=- eqE=0 eqOrder=0 order>=bound nonstar=8
+n=5 classes=21 E(S)viol=64 order(S)viol=103 product viol=113 edge-del fail=- eqE=0 eqOrder=0 order>=bound nonstar=37

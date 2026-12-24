@@ -1,0 +1,11 @@
+n <= 7; violations with the right side times 1, 0.99, 0.8
+L1   checked  338283  violations [0, 2394, 6773]  largest ratio 1.0000
+L2a  checked   18364  violations [0, 6379, 10615]  largest ratio 1.0000
+L2b  checked   18364  violations [0, 0, 0]  largest ratio 0.7333
+L2c  checked   18364  violations [0, 153, 1264]  largest ratio 1.0000
+L3   checked  654014  violations [0, 4782, 159902]  largest ratio 1.0000
+L4B  checked  465844  violations [0, 153, 5380]  largest ratio 1.0000
+L6   checked   52882  violations [0, 4903, 17732]  largest ratio 1.0000
+T    checked    1870  violations [0, 19, 47]  largest ratio 1.0000
+TX   checked     685  violations [88, 88, 96]  largest ratio 52.4587
+HF   checked    4035  violations [0, 2056, 2807]  largest ratio 1.0000

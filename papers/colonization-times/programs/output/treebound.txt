@@ -1,0 +1,2 @@
+n=6 classes=112 best-tree viol=1 worst=1.008511 | best-BFS-tree viol=1 worst=1.008511  graphs: 01 02 03 05 12 13 14 23 24 34 / 01 02 03 05 12 13 14 23 24 34
+n=7 classes=853 best-tree viol=2 worst=1.022904 | best-BFS-tree viol=3 worst=1.022904  graphs: 01 02 03 04 06 12 13 14 15 23 24 25 34 35 45 / 01 02 03 04 06 12 13 14 15 23 24 25 34 35 45

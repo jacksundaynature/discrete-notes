@@ -1,0 +1,1 @@
+n=8 classes=11117 nontree=11094 edge-deletion fail(fixed start)=0 fail(max start)=0 product viol=0  g1: g2:

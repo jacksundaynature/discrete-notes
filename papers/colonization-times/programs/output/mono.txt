@@ -1,0 +1,4 @@
+n 3 (G,e,start) 3 T increases 0 max-start T increases 0 biggest None
+n 4 (G,e,start) 44 T increases 10 max-start T increases 2 biggest (1.0595238095238095, [(0, 1), (0, 2), (1, 3), (2, 3)], (0, 3), 0, '12', '89/7')
+n 5 (G,e,start) 400 T increases 71 max-start T increases 11 biggest (1.1628503648693949, [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4)], (0, 4), 1, '12927/490', '90193/2940')
+n 6 (G,e,start) 4374 T increases 850 max-start T increases 160 biggest (1.1888653981677237, [(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (4, 5)], (0, 4), 1, '1419/35', '241/5')

@@ -1,0 +1,5 @@
+n=3 classes=2 E(S)viol=0 order(S)viol=0 product viol=0 edge-del fail=0 eqE=3 eqOrder=3 order>=bound nonstar=0
+n=4 classes=6 E(S)viol=0 order(S)viol=0 product viol=0 edge-del fail=0 eqE=4 eqOrder=4 order>=bound nonstar=0
+n=5 classes=21 E(S)viol=0 order(S)viol=0 product viol=0 edge-del fail=0 eqE=5 eqOrder=5 order>=bound nonstar=0
+n=6 classes=112 E(S)viol=0 order(S)viol=0 product viol=0 edge-del fail=0 eqE=6 eqOrder=6 order>=bound nonstar=0
+n=7 classes=853 E(S)viol=0 order(S)viol=0 product viol=0 edge-del fail=- eqE=7 eqOrder=7 order>=bound nonstar=0

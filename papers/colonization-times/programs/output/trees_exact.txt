@@ -1,0 +1,9 @@
+2 trees 1 (expected 1 ) viol 0 eq 2 eq_nonstar 0 star*n 2 second/star 0.0
+3 trees 1 (expected 1 ) viol 0 eq 3 eq_nonstar 0 star*n 9 second/star 0.0
+4 trees 2 (expected 2 ) viol 0 eq 4 eq_nonstar 0 star*n 22 second/star 0.9090909090909091
+5 trees 3 (expected 3 ) viol 0 eq 5 eq_nonstar 0 star*n 125/3 second/star 0.9
+6 trees 6 (expected 6 ) viol 0 eq 6 eq_nonstar 0 star*n 137/2 second/star 0.9051094890510949
+7 trees 11 (expected 11 ) viol 0 eq 7 eq_nonstar 0 star*n 1029/10 second/star 0.9126984126984127
+8 trees 23 (expected 23 ) viol 0 eq 8 eq_nonstar 0 star*n 726/5 second/star 0.9201101928374655
+9 trees 47 (expected 47 ) viol 0 eq 9 eq_nonstar 0 star*n 6849/35 second/star 0.9267411300919842
+10 trees 106 (expected 106 ) viol 0 eq 10 eq_nonstar 0 star*n 7129/28 second/star 0.9325291064665451
