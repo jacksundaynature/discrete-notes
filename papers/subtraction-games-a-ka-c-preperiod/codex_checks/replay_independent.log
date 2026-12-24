@@ -1,0 +1,8 @@
+REDUCIBLE candidate period 4 2 137 10 5
+REDUCIBLE candidate period 4 2 143 10 5
+REDUCIBLE candidate period 4 3 202 15 5
+REDUCIBLE candidate period 4 3 203 15 5
+REDUCIBLE candidate period 4 3 212 15 5
+REDUCIBLE candidate period 4 4 274 20 10
+REDUCIBLE candidate period 4 4 286 20 10
+cases=9126 terms=391448759 max_N=238549 max_c=9600 onset_mismatch=0 reducible_candidate_period=445 reducible_cases=416 surviving_reducible=0

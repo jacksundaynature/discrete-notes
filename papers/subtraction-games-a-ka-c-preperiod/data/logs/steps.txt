@@ -1,0 +1,2 @@
+cases 53300 failures 0 []
+control: cases that fail with T-1, for each W {2: 3120, 3: 1520, 4: 988, 5: 720, 6: 560, 7: 176, 8: 144, 9: 120, 10: 100}

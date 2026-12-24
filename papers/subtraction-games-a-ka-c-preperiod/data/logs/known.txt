@@ -1,0 +1,2 @@
+Zhang: k = 4..30, values 756 differences 0 control (c moved by 1) 756
+Eriksson: pairs (k,M) 2776 differences 0 | direct computation 112 differences 0

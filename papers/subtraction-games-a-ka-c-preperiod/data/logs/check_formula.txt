@@ -1,0 +1,6 @@
+direct computation: k = 4  a <= 10  total 275 {'O': 42, '0': 106, 'S': 127} differences 0 control 235
+direct computation: k = 6  a <= 7  total 471 {'O': 87, '0': 167, 'S': 217} differences 0 control 396
+direct computation: k = 8  a <= 5  total 606 {'O': 124, '0': 204, 'S': 278} differences 0 control 501
+direct computation: k = 10  a <= 3  total 672 {'O': 145, '0': 219, 'S': 308} differences 0 control 546
+direct computation: k = 12  a <= 3  total 750 {'O': 172, '0': 234, 'S': 344} differences 0 control 600
+survivor and E against the state machine: k = 4..20, residues 29415 differences 0

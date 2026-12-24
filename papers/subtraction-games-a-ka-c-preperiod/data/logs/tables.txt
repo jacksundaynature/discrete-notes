@@ -1,0 +1,5 @@
+(1) k 4 rows 24 used 24 residues so far 4090 differences 0 control 4090
+(1) k 6 rows 50 used 50 residues so far 9804 differences 0 control 9804
+(1) k 8 rows 84 used 84 residues so far 17143 differences 0 control 17143
+(1) k 10 rows 126 used 126 residues so far 26103 differences 0 control 26103
+(2) ranges 2524 residues 58110 violations 0  control (one value changed), not noticed 0
