@@ -1,6 +1,6 @@
-# Lean proof of Theorem 1 (a), Lemma 5 and Theorem 2
+# Lean proof of Theorem 1 (a), Lemma 5 and Theorems 2 and 3
 
-`FaultTolerantCodes.lean` is a Lean 4 proof of three results of the report (`../paper.md`). Theorem 1 (a): in a graph with n vertices and maximum degree at most d, every redundant, error-detecting or error-correcting identifying code has at least F(d,n) vertices. Lemma 5: the gluing. Theorem 2: the minimum size of a code over all cubic graphs with n vertices, in its main rows. The file also contains the bounds s ≥ pn/q of [B, Theorem 1] that Theorem 1 (a) refines. It has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+`FaultTolerantCodes.lean` is a Lean 4 proof of three results of the report (`../paper.md`). Theorem 1 (a): in a graph with n vertices and maximum degree at most d, every redundant, error-detecting or error-correcting identifying code has at least F(d,n) vertices. Lemma 5: the gluing. Theorem 2: the minimum size of a code over all cubic graphs with n vertices, in its main rows. Theorem 3: the same for d = 4 and d = 5. The file also contains the bounds s ≥ pn/q of [B, Theorem 1] that Theorem 1 (a) refines. It has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
 ## What is proved
 
@@ -17,7 +17,7 @@ The slack δ = qs − pn is an integer difference (`ℤ`). n is *exceptional* if
 
 A natural number s₀ with `q s₀ − p n` exceptional satisfies 0 ≤ q s₀ − p n < q, so s₀ = ⌈pn/q⌉. Together with the bounds of [B], this is the statement s ≥ F(d,n). The hypothesis d ≥ 3 of Theorem 1 is not needed, except that `err_F` assumes d ≥ 1. (For d = 0, n = 0 and s₀ = 1, the empty code would contradict it.)
 
-Theorem 2 is described in its own section below. Theorem 1 (b), Theorem 3 (d = 4, 5) and the column "Small n" of Theorem 2 are not formalized, except that no cubic graph with 4 vertices has a code.
+Theorems 2 and 3 are described in their own sections below. Theorem 1 (b) is not formalized. Of the column "Small n" of Theorem 2, the file proves the statements for n = 4 and n = 6 (see below), but not the value 7 for DET:IC and n = 8.
 
 ## Definitions
 
@@ -56,6 +56,29 @@ Here `vRED n = ⌈4n/7⌉`, plus 1 if n ≡ 8 or 12 (mod 14); `vDET n = ⌈18n/2
 - The constructions use 39 graphs of `data/graphs.json` with d = 3, with detectors 0, …, s − 1 as in the data. For RED:IC they have n = 8, …, 20; for DET:IC n = 10, …, 60; for ERR:IC n = 8, …, 18. The graphs with slack 0 that are glued on are those with 14 (RED:IC), 50 (DET:IC) and 12 (ERR:IC) vertices. As in Section 4, the graph for DET:IC with n = 10 is used only for n = 10.
 - For each graph, the file checks the following with `decide +kernel` (no `native_decide`): the adjacency lists are symmetric and loopless, the graph is cubic, the set is a code of the given size, the chosen edge xy has x ∉ S and y ∈ S (and |N_S[x]| ≥ 3 for DET:IC), and a spanning tree of G − xy given by parents and depths is valid. The adjacency lists and the spanning trees were computed from the data. The file does not compare the adjacency lists with the edge lists of `data/graphs.json`, but the theorem does not depend on which graphs are used.
 
+## Theorem 3
+
+`FTCodes.amr058_theorem3` states `MinIs κ d n F(d,n)` for every case in the table of Theorem 3. For d = 5 only even n are covered.
+
+| d | RED:IC | DET:IC | ERR:IC |
+|---|---|---|---|
+| 4 | n ≥ 11, `vR4` | n ≥ 11, `vD4` | n ≥ 13 and n = 10, 11, `vE4` |
+| 5 | n ≥ 14, `vR5` | n ≥ 20, `vD5` | n ≥ 16 and n = 12, `vE5` |
+
+The functions `vR4`, …, `vE5` are F(d,n): s₀ = ⌈pn/q⌉, plus 1 if q s₀ − p n is one of the exceptional values of Section 1. The lower bounds come from Theorem 1 (a). The constructions use the same gluing induction as for Theorem 2, with the graphs of slack 0 from the table of Section 4 (18, 31, 23 vertices for d = 4; 22, 74, 28 for d = 5). The base graphs are the first N values of n, together with the additional values n = 10, 11 (d = 4) and n = 12 (d = 5) for ERR:IC; 137 graphs of `data/graphs.json` in all. Each of them has an edge as in Lemma 5 that is not a bridge.
+
+For these larger graphs the code is checked differently. `Jl` computes the sets N_S[u] as finite sets of natural numbers directly from the adjacency lists. `code_of_lists` proves that it suffices to check the condition on these sets. The check is split into chunks of vertices (`forall_lt_of_chunks`), one declaration per chunk, so that no single kernel check needs much memory. Regularity, the edge for Lemma 5 and the spanning tree are checked with `decide +kernel` as for Theorem 2.
+
+## The column "Small n" of Theorem 2
+
+`FTCodes.amr058_theorem2_small` proves three statements about cubic graphs:
+
+- for RED:IC and n = 6, the minimum is 6 (`MinIs kRED 3 6 6`);
+- no cubic graph with 4 or 6 vertices has a DET:IC or an ERR:IC;
+- no cubic graph with 4 vertices has a RED:IC.
+
+A graph with 4 vertices that is cubic is K₄, so all sets N_S[v] coincide (`no_code_four`). For 6 vertices, `small_six` checks all graphs on `Fin 6`, which it encodes by the 15 bits of their edges (`ofMask`). It checks the property `Q6 m` for all m < 2¹⁵ with `decide +kernel`, in 128 chunks: if `ofMask m` is cubic, it has no DET:IC and no ERR:IC, and every RED:IC has 6 elements. `adj_maskR` shows that every graph on `Fin 6` is of the form `ofMask m`, and `code_equiv` shows that codes are preserved by isomorphisms. A graph with 6 vertices on any type is then transported to `Fin 6`. The example for RED:IC is K₃,₃ with the whole vertex set (`K33`). The statement "no code for n ≤ 6" is read as n = 4, 6: no graph with 1, 2, 3 or 5 vertices is cubic, and on the empty vertex set the empty set satisfies all conditions vacuously.
+
 ## Versions and how to check
 
 - Lean `v4.33.1` (`leanprover/lean4:v4.33.1`).
@@ -67,6 +90,6 @@ The file is a single module that only imports `Mathlib`. No Lake project is incl
 lean FaultTolerantCodes.lean
 ```
 
-It should print no errors, only two warnings about unused variable names, and the output of `#print axioms`. On an Apple M4 Max this took about 78 seconds and 7 GB of memory. Most of the time goes into the checks of the 39 graphs, and most of the memory into loading Mathlib. The option `Elab.async false` at the start of the file keeps the memory at this level.
+It should print no errors, only two warnings about unused variable names, and the output of `#print axioms`. On an Apple M4 Max this took about 6 minutes and 7.2 GB of memory. Most of the time goes into the checks of the 176 graphs and of the graphs with 6 vertices, and most of the memory into loading Mathlib. The option `Elab.async false` at the start of the file keeps the memory at this level.
 
 `SHA256SUMS` lists the checksums of the files in this folder.
