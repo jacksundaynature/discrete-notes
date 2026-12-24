@@ -1,0 +1,106 @@
+# Lean proof of Lemma 5, Theorems 2 and 3, and the lower bound of Theorem 1
+
+`Caterpillars.lean` is a Lean 4 proof of the following results of the report (`../paper.md`):
+
+- Lemma 5;
+- the upper bound of Theorem 2;
+- Proposition 8, which is the lower bound of Theorem 1;
+- the lower bound of Theorem 3.
+
+It has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+
+## What is proved
+
+| Theorem | Statement |
+|---|---|
+| `Caterpillars.lemma5` | Lemma 5: for m ≥ 4 and a set `S` of m points, `Agree π S` holds if and only if `S` is an m-configuration (`∃ G, Grouped π m S G`). The two directions are `agree_of_grouped` and `grouped_of_agree`. |
+| `Caterpillars.kappa_upper` | Theorem 2: let k = K + 1 caterpillars be given by injective position functions `π i` on a finite set of more than `2^(K+1) (m-3)^(2^K)` points, with m ≥ 5. Then there is a set `S` of m points on which they agree (`Agree π S`). `kappa_upper_config` states the same with an m-configuration as the conclusion. |
+| `Caterpillars.prop8` | Proposition 8: for t ≥ 3, the two caterpillars of Section 4 live on the t² − 4 cells of the t × t grid without its corners and agree on no set of t + 1 cells. So κ_2(m) > (m − 1)² − 4 for m ≥ 4, the lower bound of Theorem 1. |
+| `Caterpillars.theorem3` | Theorem 3: for k = K + 1 ≥ 2 and m ≥ 4 there are k caterpillars on `Nr m (2^K - 2)` points that agree on no set of m points. `Nr m r` is N_(2+r) of the report: N_2 = (m − 3)(m + 1), N_(j+1) = (m − 3) N_j + 2. |
+
+How the bounds are stated:
+
+- "κ_k(m) ≤ B + 1" means that every k caterpillars on more than B points agree on some m points.
+- "κ_k(m) > N" means that there are k caterpillars on N points that agree on no m points.
+
+Theorem 2 is proved for all k ≥ 1, while the report states it for k ≥ 2. All bounds are statements about natural numbers. The subtractions m − 3, t² − 4 and 2^K − 2 are not truncated under the hypotheses.
+
+The upper bound of Theorem 1 (Section 3, which uses Greene's theorem) and Corollary 4 are not formalized.
+
+## Definitions
+
+| Report (Sections 1, 2 and 4) | Lean |
+|---|---|
+| caterpillars given by linear orders π_1, …, π_k of the same n points | `π : Fin (K + 1) → α → ℕ`, each `π i` injective, `α` a finite type with n elements |
+| reference order π_k | `π 0` |
+| quartet x_p x_q \| x_r x_s for p < q < r < s | `Q (π i) a b c d`: a and b are both before or both after c and d |
+| the caterpillars agree on S | `Agree π S`: every quartet of four distinct points of S is the same in all caterpillars |
+| type ε ∈ {1, −1}^(k−1) and x <_ε y | `ε : Fin K → Bool` and `lt' π ε x y` |
+| m-configuration with groups K_1, …, K_(m−2) | `Grouped π m S G`: \|S\| = m, the values of `G` on S lie in 1, …, m − 2, no three points share a value, two points share a value only if it is 1 or m − 2, and each `π i` is increasing or decreasing in `G` on S |
+| the grid of Section 4 without the corners | `Pt t`, the cells `(a, b)` of `gridF t` |
+| π_2 (by a + b) and π_1 (by a − b), with the exchanges | `pg t 0` and `pg t 1`, with the tie-breaks `tb0` and `tb1` |
+| the blocks B_1, …, B_(m−1) of the proof of Theorem 3 | `Blk m α = Bool ⊕ (Fin (m - 3) × α)` with block numbers `bn` and the new orders `piB m π ε` |
+
+`Agree` uses quartets in place of the equality of the restricted trees. This rests on the standard fact that a binary tree is determined by its quartets, so two restrictions to S are equal exactly when they have the same quartets.
+
+In `Grouped` the groups are the sets of points with the same value of `G`. Since \|S\| = m and there are m − 2 values, the groups have the sizes 2, 1, …, 1, 2. A configuration in the report is ordered by π_k. Here each order is only required to be monotone in `G`, which is the same after reversing `G` if necessary.
+
+In Section 4, two cells of the same line are exchanged when both are present. `tb0` and `tb1` write this condition as explicit inequalities. The lemmas `tb0_spec` and `tb1_spec` show that, for every cell of the grid, these are the same as the literal rule "both cells are in the grid".
+
+Examples at the end of the file, checked by `decide`, test the definitions:
+
+- two caterpillars on four points with different quartets do not agree;
+- reversal and the exchanges inside the two cherries do not change a caterpillar;
+- `Nr` gives κ_3(5) ≥ 55 and κ_3(4) ≥ 10, as in the report.
+
+## The proofs
+
+**Lemma 5.** The report proves it through the description of a caterpillar by its order, up to reversal and the exchanges in the two cherries. Here the proof is direct.
+
+- `agree_of_grouped`: if an order is increasing or decreasing in the groups, its quartets are those of the groups (`quartet_iff`).
+- `grouped_of_agree`: the groups are taken from the ranks in the reference order. The ranks 0, 1 form the first group, the ranks m − 2, m − 1 the last one, and every other rank is a group of one point.
+  - For each other order, take two pairs a, b and a′, b′, each with a in an earlier group than b. Both pairs have the same direction.
+  - If a′ = a, use the quartet {a, x} | {b, b′} with x in the first group.
+  - If b′ = b, use the quartet {a, a′} | {b, y} with y in the last group.
+  - In general, combine two such steps.
+
+**Theorem 2** follows Section 5.
+
+- The value A_ε(x) is represented by the predicate `Lv π ε j x`: there are u ≠ u′ and a chain u, u′ <_ε c_3 <_ε … <_ε c_(j+3) = x.
+- The class value is the number of j < m − 4 with `Lv π ε j x` (`cv`). This identifies the values m − 2 and m − 1 of the report and leaves m − 3 values.
+- A chain with `Lv π ε (m-5) x` and two points y ≠ y′ above x gives an m-configuration (`config`, property 3 of the report).
+- In a class of s points, the pairs of each type number at most s − 1 (`pred_count`, `succ_count`).
+- The pairs of all 2^(k−1) types together are the s(s − 1)/2 pairs ordered by the reference order (`type_sum`, `halves`). So s ≤ 2^k.
+
+**Proposition 8** follows Section 4, with one change in the case analysis. First, Lemma 5 turns agreement into a configuration, and the configuration is reversed if necessary so that it is increasing in π_2. In the increasing type the row a increases from group to group, and in the decreasing type the column b does (`inc_a`, `dec_b`).
+
+The report uses the symmetry a ↦ t + 1 − a (or b ↦ t + 1 − b) to assume that the first group lies in one row (or column). Here the proof (`core`) splits into two cases instead:
+
+1. The second group has a point with value at most 2. Then the first group consists of two points with value 1, and the local facts `inc_row` and `dec_col` about the rows (or columns) 1, 2 give a contradiction.
+2. Otherwise, by induction, the last group consists of two points with value t. This is impossible for t = 3. For t ≥ 4 it contradicts the same local facts for the rows (or columns) t − 1, t.
+
+**Theorem 3** follows Section 5.
+
+- `block_step` is one step of the construction: blocks B_1 and B_(m−1) are single points and m − 3 blocks are copies.
+- Pairs in different blocks have the new type ε (`lt'_diff`), and pairs in the same copy keep their old type (`lt'_copy`).
+- Suppose there is an m-configuration. If its type is not ε, all its points lie in one block. That block must be a copy, and the configuration then gives one in the old example. If its type is ε, the block numbers increase from group to group, and the count of the report gives a contradiction (`core_blocks`).
+- The induction (`induct`) starts from Proposition 8 with π_1 and π_k as in the report. The types that do not occur at the start are those with ε_i = −1 for some i ≥ 2. There are 2^(k−1) − 2 of them (`card_M0`), and each step uses one.
+
+## Versions and how to check
+
+- Lean `v4.33.1` (`leanprover/lean4:v4.33.1`).
+- Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474` (tag `v4.33.1`).
+
+The file is a single module that only imports `Mathlib`. No Lake project is included. To check it:
+
+1. Build Mathlib at the commit above, for example with `lake exe cache get` in a Mathlib checkout.
+2. Set `LEAN_PATH` to the directories with the compiled `.olean` files of Mathlib and its dependencies: `.lake/build/lib/lean` of Mathlib and of each package in `.lake/packages`.
+3. Run:
+
+```
+lean Caterpillars.lean
+```
+
+It should print no errors, only warnings (unused simp arguments, deprecated names) and the output of `#print axioms`. On an Apple M4 Max this took about 22 seconds and 7 GB of memory, most of it for loading Mathlib.
+
+`SHA256SUMS` lists the checksums of the files in this folder.

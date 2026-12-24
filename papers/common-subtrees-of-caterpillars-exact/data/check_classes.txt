@@ -1,0 +1,7 @@
+pairs of orders tried: 533417 (s <= 6)
+types that are not M: 0, largest s: count  1: 1
+types that are not M: 1, largest s: count  2: 8
+types that are not M: 2, largest s: count  3: 24
+types that are not M: 3, largest s: count  4: 32
+types that are not M: 4, largest s: count  5: 16
+assignments with another value than 1+j: 0

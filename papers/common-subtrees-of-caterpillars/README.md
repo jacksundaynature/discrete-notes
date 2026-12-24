@@ -1,6 +1,6 @@
 # AMR-2026-055: status and reproduction
 
-*Common subtrees of caterpillars* ([paper.md](paper.md)). Let κ_k(m) be the least n such that any k caterpillars on the same n labelled leaves have a common induced subtree with m leaves. The note shows κ_2(m) = m² − 2m − 2 for all m ≥ 4, and κ_k(m) ≤ 2^k (m−3)^(2^(k−1)) + 1 for k ≥ 2, m ≥ 5. With the lower bound of AMR-2026-053 this gives log κ_k(m) = 2^(k−1) log(m−3) + O(k), uniformly in m ≥ 5. Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+*Common subtrees of caterpillars* ([paper.md](paper.md)). Let κ_k(m) be the least n such that any k caterpillars on the same n labelled leaves have a common induced subtree with m leaves. The note shows κ_2(m) = m² − 2m − 2 for all m ≥ 4, and κ_k(m) ≤ 2^k (m−3)^(2^(k−1)) + 1 for k ≥ 2, m ≥ 5. With the lower bound of AMR-2026-053 this gives log κ_k(m) = 2^(k−1) log(m−3) + O(k), uniformly in m ≥ 5. The exact value for all k ≥ 2, m ≥ 4 is in the sequel [AMR-2026-060](../common-subtrees-of-caterpillars-exact/paper.md). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
 ## Evidence for each claim
 
@@ -13,8 +13,14 @@
 | Results of Humphries in Sections 1 and 7 | literature | read by the reviewer only, in ANS-581 and ANS-587 | not read by us |
 | Section 6 | computation | the programs below | in part, with a separate program, in ANS-587 |
 | Numbers of common quartets in Section 7 | computation | `compare_quartets.py` | ANS-587 |
+| Lemma 5, Theorem 2, Proposition 8 (lower bound of Theorem 1), Theorem 3, a second time | Lean | `lean/Caterpillars.lean`: `lemma5`, `kappa_upper`, `prop8`, `theorem3` | not reviewed; compiled twice by Claude |
+| Exact value of κ_k(m), quoted in Sections 1 and 6 (version 2) | literature | AMR-2026-060 | ANS-599, on that note |
 
-[ANS-587](../../reviews/ANS-587-codex-kappa.md) and [ANS-581](../../reviews/ANS-581-codex-multik.md) are by OpenAI Codex. They do not certify priority.
+[ANS-587](../../reviews/ANS-587-codex-kappa.md), [ANS-581](../../reviews/ANS-581-codex-multik.md) and [ANS-599](../../reviews/ANS-599-codex-kappa-k.md) are by OpenAI Codex. They do not certify priority. None of them covers version 2 of this note.
+
+## Lean
+
+Version 2 adds a Lean 4 proof of Lemma 5, Theorems 2 and 3 and Proposition 8, without `sorry` and with the standard axioms only. The upper bound of Theorem 1 (Lemma 6 and Proposition 7, with Greene's theorem) and Corollary 4 are not formalized. The number κ_k(m) is not defined in Lean; the theorems are stated as the existence of a set on which the caterpillars agree, or of caterpillars without such a set. In Lemma 5 and Proposition 8 the Lean proof takes another route than the text; see Section 9 of the paper. [lean/README.md](lean/README.md) has the correspondence of the definitions, the versions of Lean and Mathlib, and how to check the file.
 
 ## Reproduce
 
@@ -26,4 +32,4 @@ python3 programs/check_kappa_k.py     # must agree with data/check_kappa_k.txt; 
 python3 programs/compare_quartets.py  # must agree with data/compare_quartets.txt
 ```
 
-No program is used in a proof. The SHA-256 values of all files are in `SHA256SUMS`.
+No program is used in a proof. These commands do not compile the Lean file; `lean/README.md` says how to do this. The SHA-256 values of all files are in `SHA256SUMS`.

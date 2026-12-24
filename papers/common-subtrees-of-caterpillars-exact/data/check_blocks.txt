@@ -1,0 +1,12 @@
+k m | points, (m-3)^(K-1) (m-3+2^k) | largest configuration (must be m-1)
+2 5 | 12 | 4
+2 6 | 21 | 5
+2 7 | 32 | 6
+2 8 | 45 | 7
+3 5 | 80 | 4
+3 6 | 297 | 5
+3 7 | 768 | 6
+4 5 | 2304 | 4
+CONTROL all centres below, k m 2 5 : largest configuration 5
+CONTROL all centres below, k m 3 5 : largest configuration 5
+sums over the assignments agree with the closed forms, K = 2,4,8,16, m < 30

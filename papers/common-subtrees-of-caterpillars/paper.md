@@ -1,8 +1,8 @@
 # Common subtrees of caterpillars
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 adds a Lean proof of Lemma 5, Theorems 2 and 3 and Proposition 8 (`lean/`, Section 9), refers to [AMR-2026-060](../common-subtrees-of-caterpillars-exact/paper.md), which determines $\kappa_k(m)$ for all $k\ge2$, $m\ge4$ and answers questions 1 and 2 of Section 6, and compares the upper bounds with the one of Humphries for all $k$. The statements and the proofs in the text are those of version 1. The changes of version 2 have not been reviewed.
 
-> **Status.** AMR-2026-055. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a draft with the same statements and proofs and found all of them proved (report [ANS-587](../../reviews/ANS-587-codex-kappa.md)). It also checked small cases with its own program; no proof uses them. The lower bound for two caterpillars and an upper bound close to it were known before (Humphries, 2008). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 7 lists what was searched. What is said there about the thesis of Humphries is taken from the review reports; we have not read the thesis ourselves.
+> **Status.** AMR-2026-055. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a draft with the same statements and proofs and found all of them proved (report [ANS-587](../../reviews/ANS-587-codex-kappa.md)). It also checked small cases with its own program; no proof uses them. Lemma 5, Theorems 2 and 3 and Proposition 8, which is the lower bound of Theorem 1, are also proved in Lean 4 (folder `lean`, see Section 9); the Lean file was not reviewed. The upper bound of Theorem 1 and Corollary 4 are not formalized. The lower bound for two caterpillars and an upper bound close to it were known before (Humphries, 2008). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 7 lists what was searched. What is said there about the thesis of Humphries is taken from the review reports; we have not read the thesis ourselves.
 
 ## Abstract
 
@@ -12,19 +12,19 @@ Let $\kappa_k(m)$ be the least $n$ such that any $k$ caterpillars on the same $n
 (m-3)^{2^{k-1}}\lt\kappa_k(m)\le 2^k(m-3)^{2^{k-1}}+1,
 ```
 
-where the lower bound is known from [1]. So $\log\kappa_k(m)=2^{k-1}\log(m-3)+O(k)$, uniformly in $m\ge5$. We also give a slightly better lower bound, which for $m=4$ is the known bound $\kappa_k(4)\ge2^k+2$.
+where the lower bound is known from [1]. So $\log\kappa_k(m)=2^{k-1}\log(m-3)+O(k)$, uniformly in $m\ge5$. We also give a slightly better lower bound, which for $m=4$ is the known bound $\kappa_k(4)\ge2^k+2$. *Added in version 2:* the exact value for all $k\ge2$ and $m\ge4$ is in [5].
 
-**Labels.** *Proof*: a complete handwritten argument is given here. *Computation*: a finite check by the enclosed programs. *Literature*: quoted from the cited source.
+**Labels.** *Proof*: a complete handwritten argument is given here. *Computation*: a finite check by the enclosed programs. *Literature*: quoted from the cited source. *Lean*: also proved in the file `lean/Caterpillars.lean`, see Section 9.
 
 ## 1. Results
 
 All logarithms are to base 2. A caterpillar with order $x_1,\dots,x_n$ is the unrooted binary tree in which $x_px_q|x_rx_s$ holds for $p\lt q\lt r\lt s$.
 
-**Theorem 1 (proof).** $\kappa_2(m)=m^2-2m-2$ for all $m\ge4$.
+**Theorem 1 (proof; the lower bound also in Lean).** $\kappa_2(m)=m^2-2m-2$ for all $m\ge4$.
 
-**Theorem 2 (proof).** $`\kappa_k(m)\le2^k(m-3)^{2^{k-1}}+1`$ for $k\ge2$ and $m\ge5$.
+**Theorem 2 (proof; also in Lean).** $`\kappa_k(m)\le2^k(m-3)^{2^{k-1}}+1`$ for $k\ge2$ and $m\ge5$.
 
-**Theorem 3 (proof).** For $k\ge2$ and $m\ge4$ let $N_2=(m-3)(m+1)$ and $N_{j+1}=(m-3)N_j+2$. Then $`\kappa_k(m)\gt N_{2^{k-1}}`$. For $m=4$ this is $\kappa_k(4)\ge2^k+2$, and for $m=5$ it is $`\kappa_k(5)\ge14\cdot2^{2^{k-1}-2}-1`$.
+**Theorem 3 (proof; also in Lean).** For $k\ge2$ and $m\ge4$ let $N_2=(m-3)(m+1)$ and $N_{j+1}=(m-3)N_j+2$. Then $`\kappa_k(m)\gt N_{2^{k-1}}`$. For $m=4$ this is $\kappa_k(4)\ge2^k+2$, and for $m=5$ it is $`\kappa_k(5)\ge14\cdot2^{2^{k-1}-2}-1`$.
 
 **Corollary 4 (proof).** (a) $`2^{k-1}\log(m-3)\lt\log\kappa_k(m)\le2^{k-1}\log(m-3)+k+1`$ for $k\ge2$, $m\ge5$.
 
@@ -32,7 +32,9 @@ All logarithms are to base 2. A caterpillar with order $x_1,\dots,x_n$ is the un
 
 Bound (b) is better than Theorem 2 when $m$ is large compared with $k$, and Theorem 2 when $k$ is large. For example $55\le\kappa_3(5)\le129$ (Theorem 2) and $198\le\kappa_3(6)\le442$ (from (b)).
 
-For comparison (*literature*, see Section 7): $`\kappa_k(m)\le(m-1)^{2^{k-1}}+1`$, $\kappa_2(m)\gt m^2-2m-3$, $\kappa_2(m)\le m^2-m-7$ for $m\ge5$ and $\kappa_2(5)=13$ are due to Humphries [2]. So for two caterpillars the new part is the exact upper bound for $m\ge6$. Let $M_k(m)$ be the corresponding number for arbitrary binary trees. Then $M_k(m)\ge\kappa_k(m)$. In [1] it is shown that $\log\log M_k(m)=k+O_m(\log k)$ for fixed $m\ge5$, and it is asked how large $\log\log M_k(m)-k$ is. By (a), $\log\log\kappa_k(m)-k$ converges to $-1+\log\log(m-3)$ as $k\to\infty$, for every fixed $m\ge5$.
+*Added in version 2:* [5] shows $`\kappa_k(m)=(m-3)^{2^{k-1}-1}(m-3+2^k)+1`$ for all $k\ge2$, $m\ge4$. For $m\ge5$ this implies the bounds of Theorems 1 to 3 and Corollary 4; for example $\kappa_3(5)=81$ and $\kappa_3(6)=298$. (It uses Lemma 5 above, and for $m=4$ the lower bound is that of Theorem 3.)
+
+For comparison (*literature*, see Section 7): $`\kappa_k(m)\le(m-1)^{2^{k-1}}+1`$, $\kappa_2(m)\gt m^2-2m-3$, $\kappa_2(m)\le m^2-m-7$ for $m\ge5$ and $\kappa_2(5)=13$ are due to Humphries [2]. So for two caterpillars the new part is the exact upper bound for $m\ge6$. *Added in version 2:* the first of these bounds holds for all $k\ge2$, $m\ge4$. Bound (b) is smaller for all these $k$ and $m$, because $(m-3)(m+1)=(m-1)^2-4$. The bound of Theorem 2 is smaller if and only if $`2^k\lt\big((m-1)/(m-3)\big)^{2^{k-1}}`$; this is the case for every fixed $m\ge5$ if $k$ is large, for $m=5$ from $k=3$ on, but not for fixed $k$ and large $m$. Let $M_k(m)$ be the corresponding number for arbitrary binary trees. Then $M_k(m)\ge\kappa_k(m)$. In [1] it is shown that $\log\log M_k(m)=k+O_m(\log k)$ for fixed $m\ge5$, and it is asked how large $\log\log M_k(m)-k$ is. By (a), $\log\log\kappa_k(m)-k$ converges to $-1+\log\log(m-3)$ as $k\to\infty$, for every fixed $m\ge5$.
 
 ## 2. Configurations
 
@@ -40,7 +42,7 @@ Let $k$ caterpillars be given by linear orders $\pi_1,\dots,\pi_k$ of the same $
 
 For $m\ge4$ an *$m$-configuration* of type $\varepsilon$ is a set of $m$ points divided into groups $K_1,\dots,K_{m-2}$, where $K_1$ and $K_{m-2}$ have two points and the others one, such that $x\lt_\varepsilon y$ whenever $x\in K_i$, $y\in K_j$, $i\lt j$. Nothing is required of the pairs inside $K_1$ and $K_{m-2}$.
 
-**Lemma 5 (proof).** The $k$ caterpillars agree on a set $S$ of $m\ge4$ points if and only if $S$ is an $m$-configuration.
+**Lemma 5 (proof; also in Lean).** The $k$ caterpillars agree on a set $S$ of $m\ge4$ points if and only if $S$ is an $m$-configuration.
 
 *Proof.* Two orders of $S$ give the same caterpillar if and only if they are equal up to reversal and exchanges of the first two and of the last two elements. (For $m\ge5$ the two cherries and the path between them determine the order up to these changes; for $m=4$ the tree is $ab|ce$, and it says that $a,b$ are both before or both after $c,e$.) So the caterpillars agree on $S$ if and only if there are groups as above such that in each $\pi_i$ the groups appear in the order $K_1,\dots,K_{m-2}$ or in the reverse order. Number the groups by their order in $\pi_k$. ∎
 
@@ -84,7 +86,7 @@ Let $t\ge3$ and let $G$ be the set of pairs $(a,b)\in\lbrace1,\dots,t\rbrace^2$ 
 
 Let $(a,b)\ne(a',b')$ and $\Delta a=a'-a$, $\Delta b=b'-b$. If $|\Delta a|\gt|\Delta b|$, the pair is increasing, and if $|\Delta a|\lt|\Delta b|$, it is decreasing. If $|\Delta a|=|\Delta b|$, the elements are tied in one of the two orders, and the pair is increasing, unless $`\lbrace a,a'\rbrace`$ is $\lbrace1,2\rbrace$ or $\lbrace t-1,t\rbrace$; then it is decreasing. In an increasing pair the later element of $\pi_2$ has the larger $a$, and in a decreasing pair it has the larger $b$. (For a decreasing pair with $|\Delta a|=|\Delta b|$: if $\Delta a=\Delta b$, the larger $b$ has the larger $a+b$; if $\Delta a=-\Delta b$, the elements are tied in $\pi_2$ and exchanged, so the one with the smaller $a$ is later.)
 
-**Proposition 8 (proof).** $\pi_1,\pi_2$ have no $(t+1)$-configuration.
+**Proposition 8 (proof; also in Lean).** $\pi_1,\pi_2$ have no $(t+1)$-configuration.
 
 *Proof.* *Increasing type.* Let $K_1,\dots,K_{t-1}$ be the groups. The values of $a$ increase strictly from group to group. There are $t-1$ groups and $t$ values, so at most one of $K_1$, $K_{t-1}$ has two different values of $a$. The definition is symmetric under $a\mapsto t+1-a$, which exchanges the two orders up to reversal and keeps the types of pairs. So we may assume that $K_1=\lbrace(\alpha,b),(\alpha,b')\rbrace$ with $b\ne b'$.
 
@@ -122,8 +124,8 @@ For $m=4$ we get $`N_{2^{k-1}}=5+2(2^{k-1}-2)=2^k+1`$, and for $m=5$, as $N_{j+1
 
 ## 6. What remains open here, and computation
 
-1. The factor between Theorems 2 and 3. For fixed $m\ge5$, is $`\kappa_k(m)/(m-3)^{2^{k-1}}`$ bounded as $k\to\infty$?
-2. For fixed $k\ge3$ and $m\to\infty$, the second term. With $K=2^{k-1}$, the difference $m^K-\kappa_k(m)$ is between $(K+o(1))m^{K-1}$ and $(3K-4+o(1))m^{K-1}$, by Corollary 4(b) and Theorem 3. For $k=2$ the two coefficients are equal.
+1. The factor between Theorems 2 and 3. For fixed $m\ge5$, is $`\kappa_k(m)/(m-3)^{2^{k-1}}`$ bounded as $k\to\infty$? *Answered in version 2:* no; the quotient is $`1+2^k/(m-3)+(m-3)^{-2^{k-1}}`$ [5].
+2. For fixed $k\ge3$ and $m\to\infty$, the second term. With $K=2^{k-1}$, the difference $m^K-\kappa_k(m)$ is between $(K+o(1))m^{K-1}$ and $(3K-4+o(1))m^{K-1}$, by Corollary 4(b) and Theorem 3. For $k=2$ the two coefficients are equal. *Answered in version 2:* $m^K-\kappa_k(m)=(K+o(1))m^{K-1}$ [5].
 3. Whether $\log\log M_k(m)-k$ is bounded for arbitrary binary trees and fixed $m\ge5$ [1].
 
 *Computation.* `programs/check_kappa.py` and `programs/check_kappa_k.py` (Python 3, integers only) check small cases, and `programs/compare_quartets.py` compares two examples (Section 7); the outputs are in `data/`. They are not part of any proof.
@@ -142,7 +144,7 @@ The reviewer did not run these programs, but checked all permutations of 5 and 6
 
 *The thesis of Humphries [2] (2008), Chapter 7.* We have not read it; automatic retrieval was refused to us. The following is taken from two review reports by OpenAI Codex, [ANS-581](../../reviews/ANS-581-codex-multik.md) (on [1]) and [ANS-587](../../reviews/ANS-587-codex-kappa.md) (on this note). The reviewer read extracted text of the thesis.
 
-* *Any $k$.* Corollary 7.2.10: $\kappa_k(m)\le g^{k-1}(m)$ with $g(x)=x^2-2x+2$, which is $`(m-1)^{2^{k-1}}+1`$.
+* *Any $k$.* Corollary 7.2.10: $\kappa_k(m)\le g^{k-1}(m)$ with $g(x)=x^2-2x+2$, which is $`(m-1)^{2^{k-1}}+1`$. (*Version 2:* the later report [ANS-599](../../reviews/ANS-599-codex-kappa-k.md), on [5], confirms this for $k\ge2$, $m\ge4$ and found no exact value for $k\ge3$, $m\ge5$ in the chapter. See Section 1 for the comparison.)
 * *Two caterpillars, lower bound.* Theorem 7.3.5: $\kappa_2(m)\gt m^2-2m-3$. This is the lower bound of Theorem 1.
 * *Two caterpillars, upper bounds.* Theorem 7.3.6: $\kappa_2(5)=13$. Lemma 7.3.7: $\kappa_2(m)\le m^2-m-7$ for $m\ge5$. Table 7.1 leaves the intervals $[22,23]$, $[33,35]$, $[46,49]$ for $m=6,7,8$, and $[m^2-2m-2,\ m^2-2m+2]$ for $m\ge9$. By Theorem 1 the lower end is the value in each case.
 * *The value for general $m$.* The reviewer found neither the equality of Theorem 1 nor a matching upper bound in the thesis. Section 7.3 of the thesis informally expects a value below $m^2-2m+1$, but does not conjecture this equality.
@@ -164,13 +166,34 @@ A second AI system (OpenAI Codex) reviewed Draft 1 of this note (report [ANS-587
 
 After the report we changed the status, one sentence of the abstract, the comparison in Section 1, a remark in part (iii) of the proof of Lemma 6 ("this needs $t\ge4$", as the report suggests), the description of the programs in Section 6, Section 7 and this section, and added `programs/compare_quartets.py`. The statements and proofs are otherwise unchanged. These changes have not been reviewed.
 
+Version 2 (see the list of changes at the end) has not been reviewed. The results quoted from [5] were found proved in a separate report on that note, [ANS-599](../../reviews/ANS-599-codex-kappa-k.md).
+
+## 9. The Lean proof (version 2)
+
+The file `lean/Caterpillars.lean` contains proofs in Lean 4 with Mathlib, without `sorry` and with the standard axioms only, of
+
+* Lemma 5 (`lemma5`),
+* Theorem 2 (`kappa_upper`),
+* Proposition 8, the lower bound of Theorem 1 (`prop8`),
+* Theorem 3 (`theorem3`).
+
+Lemma 6, Proposition 7 and with them the upper bound of Theorem 1 (which uses Greene's theorem), and Corollary 4 are not formalized.
+
+*The form of the statements.* The number $\kappa_k(m)$ is not defined in Lean. Upper bounds say that any $k$ caterpillars on more than a given number of points agree on some $m$ points, and lower bounds that there are $k$ caterpillars on a given number of points that agree on no $m$ points. Caterpillars are given by their orders, and "agree on $S$" means that all quartets of points of $S$ are the same. That this is the equality of the restricted trees is the standard fact that a binary tree is determined by its quartets; it is not proved in Lean.
+
+*Differences from the text.* Lemma 5 is proved directly with quartets, and the proof of Proposition 8 uses another case distinction instead of the symmetry. The proofs of Theorems 2 and 3 follow Section 5.
+
+The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
+
 ## References
 
 1. [*Common subtrees of many trees: the dependence on the number of trees*](../common-subtrees-number-of-trees/paper.md), AMR-2026-053 (2026).
 2. P. J. Humphries, *Combinatorial aspects of leaf-labelled trees*, PhD thesis, University of Canterbury (2008), doi:10.26021/1326.
 3. C. Greene, *An extension of Schensted's theorem*, Adv. Math. 14 (1974), 254–265.
 4. V. Jandhyala, *Common quartets of several phylogenetic trees: h(3) = 14 and exponential bounds for h(k)*, doi:10.5281/zenodo.24406672 (2026).
+5. [*The number of leaves that force a common subtree of caterpillars*](../common-subtrees-of-caterpillars-exact/paper.md), AMR-2026-060 (2026).
 
 ## Changes
 
+- Version 2 (2026-12-24): Lean proof of Lemma 5, Theorems 2 and 3 and Proposition 8 (`lean/`, Section 9). References to AMR-2026-060 in the status, the abstract and Sections 1 and 6, with the answers to questions 1 and 2. Comparison of the upper bounds with Corollary 7.2.10 of [2] in Sections 1 and 7. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-24): first public version.

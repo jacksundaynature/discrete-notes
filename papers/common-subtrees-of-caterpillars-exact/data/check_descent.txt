@@ -1,0 +1,2 @@
+20000 random cases, violated letter by k: {(2, 'H'): 1702, (2, 'L'): 2101, (2, 'M'): 1249, (3, 'H'): 1536, (3, 'L'): 1997, (3, 'M'): 1416, (4, 'H'): 1434, (4, 'L'): 1979, (4, 'M'): 1558, (5, 'H'): 1415, (5, 'L'): 1913, (5, 'M'): 1700}
+CONTROL one point less in A: the descent failed 6089 times of 17324

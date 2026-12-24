@@ -1,8 +1,8 @@
 # Common subtrees of many trees: the dependence on the number of trees
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 only adds a Lean proof of Theorem 1 (`lean/`) and the statements about it. The theorems, the proofs in the text, the programs and the data are those of version 1.
 
-> **Status.** AMR-2026-053. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a draft with the present Sections 2 to 4 and found all theorems, lemmas, the proposition and the corollary proved (report [ANS-581](../../reviews/ANS-581-codex-multik.md)). It did not repeat the computations; no proof uses them. For two caterpillars a stronger lower bound than Theorem 1 was already known (Humphries, 2008). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 8 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from the report; we have not read that chapter ourselves.
+> **Status.** AMR-2026-053. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a draft with the present Sections 2 to 4 and found all theorems, lemmas, the proposition and the corollary proved (report [ANS-581](../../reviews/ANS-581-codex-multik.md)). It did not repeat the computations; no proof uses them. Theorem 1 is also proved in Lean 4 (folder `lean`, see the end of Section 2), by another route than in Section 2; the Lean files were added after the review and were not reviewed. Theorem 2 and Corollary 3 are not formalized. For two caterpillars a stronger lower bound than Theorem 1 was already known (Humphries, 2008). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 8 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from the report; we have not read that chapter ourselves.
 
 ## Abstract
 
@@ -53,6 +53,8 @@ A caterpillar with order $x_1,\dots,x_n$ is the tree in which $x_px_q|x_rx_s$ ho
 *Proof.* The elements are the words $(w_\varepsilon)$ over $\lbrace1,\dots,q\rbrace$ whose positions are the sign vectors $`\varepsilon\in\lbrace1,-1\rbrace^{k-1}`$, in some fixed order of the positions. Let $\pi_k$ be the lexicographic order. For $1\le i\lt k$ let $\pi_i$ be the lexicographic order in which the order of the letters is reversed at all positions $\varepsilon$ with $\varepsilon_i=-1$. If two words first differ at position $\varepsilon$, they have the same order in $\pi_i$ and in $\pi_k$ if and only if $\varepsilon_i=1$. So in a set with the stated property all pairs first differ at the same position. Then the words have different letters at this position, and there are at most $q$ of them. ∎
 
 Theorem 1 follows with $q=m-3\ge2$: agreement on $m$ leaves would give $m-2=q+1$ elements with the property in Lemma 5.
+
+**A formal proof of Theorem 1 (version 2).** The file `lean/Caterpillars.lean` proves Theorem 1 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. It also covers $m=4$, where the theorem is trivial. The caterpillars are given there by their orders, and agreement on a set $Y$ means that every quartet of four leaves of $Y$ is the same in all of them. That a binary tree is determined by its quartets is a standard fact; it is not proved in Lean. The Lean proof does not use Lemmas 4 and 5. It proves the larger lower bound of [AMR-2026-055](../common-subtrees-of-caterpillars/paper.md), Theorem 3, and then restricts the caterpillars to $`(m-3)^{2^{k-1}}`$ of the leaves. Theorem 2 and Corollary 3 are not formalized.
 
 ## 3. Splitting
 
@@ -134,7 +136,7 @@ A second AI system (OpenAI Codex) reviewed Draft 2 of this note (report [ANS-581
 * *Not repeated:* the computations of Section 6. The reviewer did not run our programs, and its own program stopped before its first test.
 * *Open point of the report:* priority. The comparison with the named sources does not show that there is no earlier result.
 
-After the report we changed the status, the remark after Theorem 1, the sentence on [2] in Section 1, the reference in the heading of Lemma 4, item 1 of Section 5, the place of the output files in Section 6, this section, Section 8 and the references. The statements and proofs are unchanged. These changes have not been reviewed.
+After the report we changed the status, the remark after Theorem 1, the sentence on [2] in Section 1, the reference in the heading of Lemma 4, item 1 of Section 5, the place of the output files in Section 6, this section, Section 8 and the references. The statements and proofs are unchanged. These changes have not been reviewed. The Lean files and the statements about them were added in version 2, and have not been reviewed either.
 
 ## 8. Earlier work and searches
 
@@ -163,4 +165,5 @@ After the report we changed the status, the remark after Theorem 1, the sentence
 
 ## Changes
 
+- Version 2 (2026-12-24): only adds a Lean proof of Theorem 1 (`lean/`) and the statements about it in the status, at the end of Section 2, in Section 7 and in `README.md`.
 - Version 1 (2026-12-24): first public version.
