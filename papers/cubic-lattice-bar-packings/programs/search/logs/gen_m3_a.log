@@ -1,0 +1,17 @@
+m 3 k 7 n 40 rho 1.57500 density 21/40 HNF diag 5 8 1 P 0 Q 5 S 0 bars 2:1,6,0 1:4,2,0 1:2,1,0 1:0,0,0 0:0,5,0 0:2,7,0 2:3,0,0 t 7
+end m 3 k 7 tries 7794 (d2*d3>1: 2180) next n>=41 (rho<1.5366) bestE 4
+end m 3 k 8 tries 6991 (d2*d3>1: 2817) next n>=45 (rho<1.6000) bestE 1
+m 3 k 9 n 51 rho 1.58824 density 27/51 HNF diag 17 3 1 P 5 Q 1 S 15 bars 0:7,2,0 2:8,0,0 2:11,0,0 0:3,0,0 0:5,1,0 1:12,2,0 0:10,1,0 1:15,1,0 0:0,1,0 t 8
+end m 3 k 9 tries 6027 (d2*d3>1: 2814) next n>=52 (rho<1.5577) bestE 2
+m 3 k 10 n 56 rho 1.60714 density 30/56 HNF diag 8 1 7 P 2 Q 0 S 5 bars 0:6,0,2 1:6,0,5 1:2,0,0 2:3,0,6 2:5,0,4 0:4,0,1 0:7,0,6 1:4,0,3 0:0,0,4 2:3,0,1 t 1
+end m 3 k 10 tries 5313 (d2*d3>1: 2428) next n>=57 (rho<1.5789) bestE 2
+end m 3 k 11 tries 4981 (d2*d3>1: 2951) next n>=62 (rho<1.5968) bestE 1
+end m 3 k 12 tries 4565 (d2*d3>1: 1692) next n>=67 (rho<1.6119) bestE 2
+end m 3 k 13 tries 4205 (d2*d3>1: 2049) next n>=73 (rho<1.6027) bestE 2
+m 3 k 14 n 80 rho 1.57500 density 42/80 HNF diag 8 10 1 P 7 Q 5 S 0 bars 0:4,9,0 1:5,4,0 2:2,8,0 0:6,3,0 0:5,1,0 1:7,6,0 2:6,7,0 0:2,2,0 1:1,4,0 1:3,6,0 2:1,1,0 0:0,0,0 2:0,4,0 2:4,5,0 t 10
+end m 3 k 14 tries 3829 (d2*d3>1: 1830) next n>=81 (rho<1.5556) bestE 5
+end m 3 k 15 tries 3632 (d2*d3>1: 1974) next n>=84 (rho<1.6071) bestE 2
+end m 3 k 16 tries 3420 (d2*d3>1: 1623) next n>=89 (rho<1.6180) bestE 2
+end m 3 k 18 tries 2933 (d2*d3>1: 1350) next n>=101 (rho<1.6040) bestE 2
+m 3 k 20 n 112 rho 1.60714 density 60/112 HNF diag 28 4 1 P 0 Q 3 S 14 bars 2:25,2,0 1:15,1,0 0:1,3,0 2:0,0,0 2:20,3,0 0:24,3,0 2:18,0,0 2:10,0,0 0:18,1,0 2:8,2,0 1:21,2,0 0:6,3,0 1:17,2,0 2:2,2,0 1:12,2,0 1:5,0,0 1:13,0,0 1:23,0,0 0:9,1,0 0:27,1,0 t 9
+end m 3 k 20 tries 2633 (d2*d3>1: 1377) next n>=113 (rho<1.5929) bestE 6

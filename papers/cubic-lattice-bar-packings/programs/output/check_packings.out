@@ -1,0 +1,4 @@
+bars3d_m3.txt torus [10, 8, 8] bars 112 free windows 0 density 21/40 < plane 24/41 True | control (one bar deleted): free windows 8
+bars3d_m4.txt torus [15, 45, 45] bars 3375 free windows 0 density 4/9 < plane 8/17 True | control (one bar deleted): free windows 18
+bars3d_m5.txt torus [67, 67, 67] bars 22445 free windows 0 density 25/67 < plane 5/13 True | control (one bar deleted): free windows 24
+bars3d_m6.txt torus [93, 93, 31] bars 14415 free windows 0 density 10/31 < plane 12/37 True | control (one bar deleted): free windows 35

@@ -1,0 +1,11 @@
+end m 3 k 8 tries 5713 (d2*d3>1: 2559) next n>=46 (rho<1.5652) bestE 1
+end m 3 k 9 tries 5043 (d2*d3>1: 2405) next n>=52 (rho<1.5577) bestE 2
+end m 3 k 10 tries 4437 (d2*d3>1: 1541) next n>=58 (rho<1.5517) bestE 2
+end m 3 k 11 tries 4137 (d2*d3>1: 2089) next n>=63 (rho<1.5714) bestE 2
+end m 3 k 12 tries 3770 (d2*d3>1: 1586) next n>=69 (rho<1.5652) bestE 4
+end m 3 k 13 tries 3448 (d2*d3>1: 1875) next n>=75 (rho<1.5600) bestE 3
+end m 3 k 15 tries 3004 (d2*d3>1: 1584) next n>=86 (rho<1.5698) bestE 4
+end m 3 k 16 tries 2820 (d2*d3>1: 1475) next n>=92 (rho<1.5652) bestE 5
+end m 3 k 17 tries 2622 (d2*d3>1: 1414) next n>=98 (rho<1.5612) bestE 5
+end m 3 k 18 tries 2488 (d2*d3>1: 1101) next n>=103 (rho<1.5728) bestE 3
+end m 3 k 20 tries 2173 (d2*d3>1: 1144) next n>=115 (rho<1.5652) bestE 7
