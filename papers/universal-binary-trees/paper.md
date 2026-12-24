@@ -1,8 +1,8 @@
 # The size of a smallest universal binary tree and the number of ordered factorizations
 
-2026-12-24 (version 2). Version 2 adds a reference that version 1 had missed, [M], and what follows from it: Proposition 10 and changes at Proposition 9 and in Section 9. The theorems, lemmas and corollaries are unchanged. The changes of version 2 have not been reviewed.
+2026-12-25 (version 3). Version 3 adds a proof of Theorem 1 and Lemma 2 in the proof assistant Lean (Section 10 and the folder `lean`). The text of the theorems and proofs is unchanged. Version 2 (2026-12-24) added a reference that version 1 had missed, [M], and what follows from it: Proposition 10 and changes at Proposition 9 and in Section 9. The theorems, lemmas and corollaries are unchanged. The changes of version 2 have not been reviewed.
 
-> **Status.** AMR-2026-045. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex, report [ANS-542](../../reviews/ANS-542-codex-univ.md)) reviewed a draft and accepted the theorems, lemmas and corollaries as correct, the finite parts as computer-assisted results. It asked for two repairs, in the proof of Lemma 1 and for the decimal number in Corollary 5. A second report by the same system, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md), found these repairs and the values $u(18)=54$ and $u(20)=64$ in Theorem 7 correct. **The value $u(19)=57$, Proposition 9 and the count of the forms of the smallest trees in Section 5 were added after that and have not been reviewed. The same holds for everything added in version 2: Proposition 10, the comparison of $f(n)$ and $v(n)$, and the statements about [M].** Section 8 says which computations were repeated by the reviewer. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 lists what was searched.
+> **Status.** AMR-2026-045. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex, report [ANS-542](../../reviews/ANS-542-codex-univ.md)) reviewed a draft and accepted the theorems, lemmas and corollaries as correct, the finite parts as computer-assisted results. It asked for two repairs, in the proof of Lemma 1 and for the decimal number in Corollary 5. A second report by the same system, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md), found these repairs and the values $u(18)=54$ and $u(20)=64$ in Theorem 7 correct. **The value $u(19)=57$, Proposition 9 and the count of the forms of the smallest trees in Section 5 were added after that and have not been reviewed. The same holds for everything added in version 2: Proposition 10, the comparison of $f(n)$ and $v(n)$, and the statements about [M].** Section 8 says which computations were repeated by the reviewer. **Theorem 1 and Lemma 2 have also been proved in Lean (version 3, Section 10); the Lean proof was not reviewed.** **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 lists what was searched.
 
 ## Abstract
 
@@ -208,6 +208,30 @@ It did not repeat the searches behind Proposition 8 for $n\ge19$, so the lower b
 
 On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, nearest common ancestors, ordered factorizations), arXiv (the same subjects) and OEIS (the values of $u$), and looked through the titles of the works that OpenAlex lists as citing [GL], [GKLPS] and [C2]. We found no text that connects the inequality of [GL] with A173382, and no values of $u(n)$ beyond [C1]. The searches are not exhaustive. **Correction (version 2).** These searches missed [M], which is on DataCite. It was found on the same day in a list of the records of its publisher.
 
+## 10. The Lean proof (version 3)
+
+The file `lean/UBT.lean` contains proofs in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), of
+
+- Lemma 2: if $T$ is $n$-universal and $0\le h\le n-1$, then $N_h(T)\ge u(\lfloor n/(h+1)\rfloor)$ (`lemma2_u`);
+- Theorem 1: $u(n)\ge1+\sum_{s=2}^{n}u(\lfloor n/s\rfloor)$ for $n\ge1$ (`u_rec`), and $u(n)\ge F(n)$ for all $n$ (`F_le_u`);
+- the recursion (1) and $F(n)=\sum_{m=1}^{n}H(m)$ (`F_eq`, `F_eq_sum_H`), hence $u(n)\ge\sum_{m\le n}H(m)$ (`sum_H_le_u`);
+- the existence of $n$-universal trees: the complete binary tree of depth $n-1$ is $n$-universal (`univ_full`), so the least number in the definition of $u(n)$ exists.
+
+*Not in Lean.* Lemma 1 (Section 2, the number $b(n)$ of [GL]), Lemma 3, Theorems 2, 3 and 7, Propositions 4, 8, 9 and 10, Corollaries 5 and 6, and all computations of Sections 4 to 7. Theorem 1 and Lemma 2 do not use them.
+
+*The definitions.* Trees are rooted binary trees whose leaves carry distinct natural numbers; the root of the Lean tree is the root of the tree in Section 1. An unlabelled tree with $n$ leaves can be labelled in this way, and the definitions below do not depend on the labels. The definition of Section 1 is written as it stands (`Induced`): $S$ is an induced binary subtree of $T$ if, after renaming its leaves by an injective map $f$ into the leaves of $T$, it is isomorphic, as a rooted tree with unordered children, to the tree obtained from the smallest subtree of $T$ containing the leaves $f(x)$ by suppressing the vertices with one child (`prune`, `Iso`). The proofs use an equivalent form (`Emb`): an injective map of the leaves that keeps the rooted triples $xy|z$ of distinct leaves. The equivalence (`induced_iff`) rests on the fact that two rooted binary trees on the same leaves with the same rooted triples are isomorphic, which is also proved (`determ`). So $n$-universality and $u(n)$ in Lean are those of Section 1 (`univ_iff`, `u_eq_induced`). $F$ is defined by the recursion (1), and $H$ by $H(1)=1$ and $H(m)=\sum_{d\mid m,\,d<m}H(d)$ for $m\ge2$, the recursion obtained by splitting off the last factor; that this recursion counts the ordered factorizations is not proved in Lean, and Theorem 1 does not depend on it.
+
+*The proofs* follow Section 3, with four differences. (The README in `lean` describes the first three under "Remarks on the proofs" and the fourth with `univ_full`.)
+
+1. *The tree on the vertices of height $h$.* Instead of suppressing the vertices with one child in $T_h$, the Lean proof represents each vertex of height $h$ by the leftmost leaf below it and takes the tree that $T$ induces on these leaves. For $h\ge1$ it has $N_h(T)$ leaves, and it is shown to be $\lfloor n/(h+1)\rfloor$-universal. For $h=0$ Lemma 2 says $u(n)\le|T|$, which is the definition of $u(n)$.
+2. *The extension of $R^*$ to $n$ leaves.* Instead of splitting leaves, a caterpillar with the missing number of new leaves is attached at the root.
+3. *The choice of $\psi(x)$.* Instead of a vertex on a longest descending path from $\varphi(x)$, the Lean proof takes the smallest rooted subtree $V_x$ of $T$ containing the images of the $h+1$ leaves of the caterpillar for $x$, and any vertex of height $h$ in $V_x$. $V_x$ has height at least $h$ because these images induce a caterpillar with $h+1$ leaves; the subtrees $V_x$ for different $x$ are disjoint; and the rooted triple of three leaves in three disjoint rooted subtrees does not depend on which leaves are taken. This replaces the argument with last common ancestors.
+4. *The existence of the minimum.* The text takes for granted that $n$-universal trees exist, so that $u(n)$ is defined. Lean proves it with the complete binary tree of depth $n-1$.
+
+All quantities are natural numbers, and $\lfloor n/s\rfloor$ is their division. The only subtraction in a statement is $n-1$ in `univ_full`, under $n\ge1$, so it is not truncated.
+
+The Lean proof was written by Claude and compiled twice, once by its author and once separately. It was not reviewed. The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
+
 ## References
 
 - [C1] A. Clifton, É. Czabarka, K. Liu, S. Loeb, U. Okur, L. Székely, K. Wicke, Universal rooted phylogenetic tree shapes and universal tanglegrams, arXiv:2308.06580v1.
@@ -220,5 +244,6 @@ On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, near
 
 ## Changes
 
+- Version 3 (2026-12-25): adds Section 10 and the folder `lean`, a Lean proof of Theorem 1 and Lemma 2, of the recursion (1) and $F(n)=\sum_{m\le n}H(m)$, and of the agreement of the definition of Section 1 with the form used in the proof. The theorems and proofs are unchanged. The Lean proof was not reviewed.
 - Version 2 (2026-12-24): adds the reference [M], Proposition 10 and `programs/fv.py`; replaces the sentence of version 1 that we do not know whether $u(n)=v(n)$ for all $n$, which is now answered (no); corrects Section 9. Not reviewed.
 - Version 1 (2026-12-24): first public version.

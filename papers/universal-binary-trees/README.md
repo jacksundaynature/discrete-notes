@@ -2,6 +2,8 @@
 
 *The size of a smallest universal binary tree and the number of ordered factorizations* ([paper.md](paper.md)). Let u(n) be the least number of leaves of a rooted binary tree that contains every rooted binary tree with n leaves. The note connects a known inequality for u(n) with the partial sums F(n) of the numbers of ordered factorizations (A173382), shows that u(n) = F(n) exactly for n ≤ 10 and n = 12, and gives the values of u(n) for 12 ≤ n ≤ 20. Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
+**Changes in version 3.** Version 3 adds a proof of Theorem 1 and Lemma 2 in the proof assistant Lean (folder `lean`, Section 10 of the paper). The text of the theorems and proofs is unchanged. The Lean proof has not been reviewed.
+
 **Changes in version 2.** Version 1 missed an earlier record, doi:10.5281/zenodo.24567082 (2026-11-26), which treats a more general form of the construction in Proposition 9. Version 2 cites it and adds Proposition 10: the construction of the record has the same number of leaves for n ≤ 32 and fewer for n = 33 (154 instead of 155). The theorems are unchanged. The changes have not been reviewed.
 
 ## Evidence for each claim
@@ -9,6 +11,7 @@
 | Claim in `paper.md` | Label | Evidence | Checked again by |
 |---|---|---|---|
 | Theorem 1 | known inequality, with proof | Gawrychowski and Łopuszański, arXiv:1707.06011, Lemma 4; Section 3, by hand | ANS-542 |
+| Theorem 1 and Lemma 2, with the recursion (1) and F(n) = ∑_{m≤n} H(m) (version 3) | Lean proof | `lean/UBT.lean`; Section 10 | **not reviewed**; compiled twice |
 | Lemma 1 | proof | Section 2, by hand | ANS-542, which asked for the first step of the proof; ANS-551 |
 | Lemmas 2 and 3 | proof | Sections 3 and 5, by hand | ANS-542 |
 | Theorem 2 | proof with a finite computation | Section 4; `check_univ.py`, and separately `exact_univ.cpp` | ANS-542, which ran `check_univ.py` again |
@@ -30,9 +33,13 @@
 
 Reports, both by OpenAI Codex: [ANS-542](../../reviews/ANS-542-codex-univ.md) is about a draft, [ANS-551](../../reviews/ANS-551-codex-045-confirm.md) about the changes made after it and about Theorem 7 for n = 18 and 20. The parts marked "not reviewed" were added after ANS-551, those of version 2 after the first publication. Section 8 of the paper lists what the reviewer computed and what was changed when.
 
+## Lean
+
+The folder `lean` contains `UBT.lean`, a Lean 4 proof with Mathlib of Lemma 2 and Theorem 1 (both parts), of the recursion (1) and F(n) = ∑_{m≤n} H(m), and of the existence of n-universal trees. The definition of induced binary subtrees in Section 1 is written as it stands, and its agreement with the form used in the proof (an injective map of the leaves that keeps the rooted triples) is proved. The file has no `sorry` and uses only the standard axioms. Lemma 1, Theorems 2, 3 and 7, the propositions and corollaries of Sections 5 and 6, and all computations are not in Lean. `lean/README.md` gives the correspondence of the definitions, the differences from the proof in Section 3, and the versions of Lean and Mathlib; `lean/SHA256SUMS` has the SHA-256 values of the two files.
+
 ## Reproduce
 
-Run from this folder. Python 3, standard library only; each command takes less than a minute.
+Run from this folder. These commands do not compile the Lean file; see `lean/README.md` for that. Python 3, standard library only; each command takes less than a minute.
 
 ```
 python3 programs/check_univ.py            # must agree with data/check_univ.txt
@@ -73,4 +80,4 @@ It shares most of its code with `exact_univ.cpp`, so it is not an independent ch
 
 ## Files
 
-`data/minimal_trees.txt` contains for each n ≤ 17 one smallest n-universal tree, and `data/trees_18_20.txt` those for n = 18, 19 and 20: n, the number of leaves, and the tree, where a dot is a leaf and a pair of brackets an inner vertex with its two subtrees. `data/smallest_trees_8_17.txt` contains all smallest n-universal trees for 8 ≤ n ≤ 17, with n in front. The SHA-256 values of all files are in `SHA256SUMS`.
+`data/minimal_trees.txt` contains for each n ≤ 17 one smallest n-universal tree, and `data/trees_18_20.txt` those for n = 18, 19 and 20: n, the number of leaves, and the tree, where a dot is a leaf and a pair of brackets an inner vertex with its two subtrees. `data/smallest_trees_8_17.txt` contains all smallest n-universal trees for 8 ≤ n ≤ 17, with n in front. `lean/UBT.lean` and `lean/README.md` are the Lean proof and its description (version 3). The SHA-256 values of all files are in `SHA256SUMS`.
