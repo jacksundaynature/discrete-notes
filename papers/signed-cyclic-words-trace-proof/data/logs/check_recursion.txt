@@ -1,0 +1,10 @@
+Lemma 4.1 0 [True, True] control [True, True]
+Lemma 4.1 1 [True, True] control [True, False]
+Lemma 4.1 2 [True, True] control [False, False]
+Lemma 4.1 3 [True, True] control [False, False]
+Lemma 4.1 4 [True, True] control [False, False]
+U_p P_n^+ = p^n P_n^- 0 True control False
+U_p P_n^+ = p^n P_n^- 1 True control False
+U_p P_n^+ = p^n P_n^- 2 True control False
+U_p P_n^+ = p^n P_n^- 3 True control False
+U_p P_n^+ = p^n P_n^- 4 True control False

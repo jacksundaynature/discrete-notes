@@ -127,7 +127,7 @@ Therefore $`\alpha_i(x)g_{ij}(h)\le s`$ for all finite $`x,h`$, and $`A_iG_{ij}\
 So $`A_j=A_iG_{ij}(1+\delta)`$ with $`\delta>0`$. The same argument at the other end gives $`B_i=G_{ij}B_j(1+\delta')`$ with $`\delta'>0`$. Hence
 
 ```math
-A_iG_{ij}<A_j,\qquad G_{ij}B_j<B_i,\qquad\frac{C_i}{C_j}=\frac{1+\delta'}{1+\delta}.
+A_iG_{ij}<{}A_j,\qquad G_{ij}B_j<{}B_i,\qquad\frac{C_i}{C_j}=\frac{1+\delta'}{1+\delta}.
 ```
 
 The other two inequalities, $`A_jG_{ji}<A_i`$ and $`G_{ji}B_i<B_j`$, are equivalent to $`G_{ij}G_{ji}(1+\delta)<1`$ and $`G_{ij}G_{ji}(1+\delta')<1`$. The programs verify both. The values of $`\delta`$ and $`\delta'`$ in the table are enclosures by Codex's program, rounded down here in the last digit shown; Claude's program agrees with them. They take all $`r`$ into account: $`r<30`$ by computation, and larger $`r`$ by a bound with $`y_i`$.

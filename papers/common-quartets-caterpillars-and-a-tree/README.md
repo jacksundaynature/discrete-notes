@@ -1,6 +1,6 @@
 # AMR-2026-068: status and reproduction
 
-*Common quartets of caterpillars and one binary tree* ([paper.md](paper.md)). Let P_k(m) be the least n such that any k − 1 caterpillars and any unrooted binary tree on the same n labelled leaves have a common induced subtree with m leaves. The note shows P_k(4) ≤ 5·2^(k−2) + 1 for all k ≥ 2, so that 2^k + 2 ≤ P_k(4) ≤ (5/4)·2^k + 1; it improves the lower bound of AMR-2026-062 for general m; and it shows P_4(4) = 19 with the help of a computer. Theorem 1 is also proved in Lean (version 2). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+*Common quartets of caterpillars and one binary tree* ([paper.md](paper.md)). Let P_k(m) be the least n such that any k − 1 caterpillars and any unrooted binary tree on the same n labelled leaves have a common induced subtree with m leaves. The note shows P_k(4) ≤ 5·2^(k−2) + 1 for all k ≥ 2, so that 2^k + 2 ≤ P_k(4) ≤ (5/4)·2^k + 1; it improves the lower bound of AMR-2026-062 for general m; and it shows P_4(4) = 19 with the help of a computer. Theorem 1, the lower bound 2^k + 2 ≤ P_k(4) and Theorem 2 are also proved in Lean (versions 2 and 3). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
 **The value P_4(4) = 19 is computer-assisted.** Its upper bound rests on 52 formulas that a SAT solver found unsatisfiable. The proofs written by the solver were verified by a checker that we wrote ourselves (`programs/lratcheck.cpp`). The checker is not formally verified, and neither is the program that writes the formulas.
 
@@ -10,7 +10,9 @@
 |---|---|---|---|
 | Theorem 1, Lemma 4 | proof | Section 2, by hand | ANS-646 |
 | Theorem 1, a second time (version 2) | Lean | `lean/P4.lean`: `OneCat.P4.P4_upper`, `OneCat.P4.lemma4` | not reviewed; compiled twice by Claude |
+| The lower bound 2^k + 2 ≤ P_k(4) after Theorem 1 (version 3) | Lean | `lean/P4.lean`: `OneCat.P4.P4_lower`, `OneCat.P4.P4_bounds` | not reviewed; compiled twice by Claude |
 | Theorem 2 | proof | Section 4, by hand | ANS-646 |
+| Theorem 2, a second time (version 3) | Lean | `lean/P4.lean`: `OneCat.P4.T2_lower`, `OneCat.T2.claim` | not reviewed; compiled twice by Claude |
 | Theorem 3, lower bound | computation, a finite check of one configuration | `data/config18.txt`, `check_found.py` | ANS-646, with a separate program |
 | Theorem 3, upper bound: reduction to formulas | proof | Section 3, by hand | ANS-646, for a form with 23 formulas; ANS-648, for the 52 formulas |
 | Theorem 3, upper bound: the 52 formulas are unsatisfiable | computer-assisted | `verify_cases.sh`, `data/lrat.txt` | ANS-648: the checker was read and found sound, 8 of the 52 verifications were repeated, 3 of them also with a second checker |
@@ -23,11 +25,11 @@
 
 ## Lean
 
-Version 2 adds a Lean 4 proof of Theorem 1, P_k(4) ≤ 5·2^(k−2) + 1 for all k ≥ 2, without `sorry` and with the standard axioms only (`lean/P4.lean`, `OneCat.P4.P4_upper`). The first part of the file is the Lean file of AMR-2026-062, unchanged.
+Version 2 added a Lean 4 proof of Theorem 1, P_k(4) ≤ 5·2^(k−2) + 1 for all k ≥ 2, and version 3 adds Lean proofs of the lower bound stated after it, 2^k + 2 ≤ P_k(4), and of Theorem 2, P_k(m) ≥ x_q + 1, all without `sorry` and with the standard axioms only (`lean/P4.lean`, `OneCat.P4.P4_bounds`, `OneCat.P4.T2_lower`). The first part of the file is the Lean file of AMR-2026-062, unchanged; for the lower bound the file also contains a part of the Lean file of AMR-2026-060, copied without change but with the declarations that are not needed left out.
 - P_k(m) is the number `PKnumT` defined there. Its definition uses common agreement sets as defined in the text, the equality of the induced unrooted trees.
 - There are k − 1 caterpillars. The first one has the order of the natural numbers, and the others are given by injective maps; by renaming the leaves this covers the general case.
 
-The proof follows Section 2 of the paper, see Section 9 there. The lower bound 2^k + 2, Theorems 2 and 3 and the computations are not in Lean. The Lean proof was not reviewed. [lean/README.md](lean/README.md) has the correspondence of the definitions, the versions of Lean and Mathlib, and how to check the file. The commands below do not compile the Lean file.
+The proof of the upper bound follows Section 2 of the paper and that of Theorem 2 follows Section 4, see Section 9 there. Theorem 3, the closed form after Theorem 2 and the computations are not in Lean. The Lean proof was not reviewed. [lean/README.md](lean/README.md) has the correspondence of the definitions, the versions of Lean and Mathlib, and how to check the file. The commands below do not compile the Lean file.
 
 ## Reproduce
 

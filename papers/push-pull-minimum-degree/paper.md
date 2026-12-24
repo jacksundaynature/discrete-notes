@@ -145,7 +145,7 @@ For (1.2), the $`q\le\frac n{d+1}`$ windows have together at most $`\frac{dw_d}2
 **Lemma 4.1.** *Let $`T\ge1`$, let $`s_0,\dots,s_T>0`$, and for $`1\le j\le T`$ let $`a(j)`$ be an integer with $`0\le a(j)<j`$. For $`1\le i\le T`$ put*
 
 ```math
-B_i=\sum_{j:\ a(j)<i\le j}\Bigl(\frac1{s_{a(j)}}+\frac1{s_j}\Bigr).
+B_i=\sum_{j:\ a(j)<{}i\le j}\Bigl(\frac1{s_{a(j)}}+\frac1{s_j}\Bigr).
 ```
 
 *Then $`\displaystyle\sum_{i=1}^T\frac1{B_i}\le\varphi\sum_{j=0}^Ts_j`$ with $`\varphi=\frac{\sqrt5-1}2`$.*
@@ -191,7 +191,7 @@ Let $`0<\varepsilon\le\frac12`$. Call $`k\in\lbrace1,\dots,n-1\rbrace`$ *small* 
 * (iii) *For $`1\le j\le T`$ let $`w_j=v_{t_j+1}`$, let $`u_j`$ be an earlier neighbour of $`w_j`$, and let $`a(j)`$ be the index with $`u_j\in I_{a(j)}`$. Then $`a(j)<j`$, $`w_j\in I_j`$, and for $`1\le i\le T`$&#8203;*
 
 ```math
-A_{t_i}\ge\sum_{j:\ a(j)<i\le j}\Bigl(\frac1{d(u_j)}+\frac1{d(w_j)}\Bigr).
+A_{t_i}\ge\sum_{j:\ a(j)<{}i\le j}\Bigl(\frac1{d(u_j)}+\frac1{d(w_j)}\Bigr).
 ```
 
 *Proof.* (i) The two cuts at the ends of $`I_i`$ have $`A_{t_i}+A_{t_{i+1}}<2\varepsilon\le1`$; this is also true for the ends $`0`$ and $`n`$, where $`A=0`$. If $`s_i\le\delta`$, the sum would be at least $`c_{s_i}\ge1`$.

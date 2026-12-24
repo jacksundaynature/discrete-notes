@@ -1,0 +1,14 @@
+identities (4) and symmetries True True True True True
+V P_n^- = p^-n P_n^+ 0 True control False
+V P_n^- = p^-n P_n^+ 1 True control False
+V P_n^- = p^-n P_n^+ 2 True control False
+V P_n^- = p^-n P_n^+ 3 True control False
+V P_n^- = p^-n P_n^+ 4 True control False
+U_p V z^0 True True
+U_p V z^1 True True
+U_p V z^2 True True
+U_p V z^3 True True
+(3) y=oo  [0]
+(3) y=oo control [667/3675, 29/35, 0, 0]
+(3) y=0  [0]
+(3) y=0 control [-977097/1404928, 2001/12544, 87/112, 0]

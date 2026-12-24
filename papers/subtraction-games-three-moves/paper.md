@@ -24,7 +24,7 @@ g(n)=\mathop{\mathrm{mex}}\nolimits\lbrace g(n-s):s\in S,\ s\le n\rbrace\qquad(n
 where $`\mathop{\mathrm{mex}}\nolimits`$ is the least non-negative integer that is not in the set. A number $`t\ge1`$ is an *eventual period* if $`g(n+t)=g(n)`$ for all $`n\ge L`$, for some $`L`$. We write $`p`$ for the least eventual period and $`\ell`$ for the least $`L`$ that is possible with $`t=p`$. The least period divides every eventual period, so $`\ell`$ is also the least $`L`$ that is possible with any $`t`$. For $`S=\lbrace a,b,c\rbrace`$ with fixed $`a<b`$ we write $`g_c`$, $`\ell(c)`$, $`p(c)`$, and always
 
 ```math
-h=a+b,\qquad c=hq+r,\qquad 0\le r<h .
+h=a+b,\qquad c=hq+r,\qquad 0\le r<{}h .
 ```
 
 **Conjecture (Zhang [Z, Conjecture 1.3]).** *For a fixed finite $`S`$ there are $`N`$ and a modulus $`m`$ such that on each residue class modulo $`m`$ the preperiod and the period of $`S\cup\lbrace c\rbrace`$ are affine functions of $`c`$ for $`c\ge N`$.*
@@ -94,7 +94,7 @@ Words are written over the letters $`0,1,2,3`$; $`V^\infty`$ is the infinite rep
 *Let $`E`$ be the finite set of all pairs $`(A,K)`$ obtained from the endpoints by adding $`0`$, $`a`$, $`b`$ and $`c`$, that is, $`(0,0),(0,a),(0,b),(h,r)`$. Put*
 
 ```math
-Q=\max\Bigl(q_1,\ \max_{\substack{(A,K),(A',K')\in E\\ A<A'}}\Bigl\lceil\frac{K-K'+h}{A'-A}\Bigr\rceil\Bigr).
+Q=\max\Bigl(q_1,\ \max_{\substack{(A,K),(A',K')\in E\\ A<{}A'}}\Bigl\lceil\frac{K-K'+h}{A'-A}\Bigr\rceil\Bigr).
 ```
 
 *Cut the word at $`q=Q`$ at all points of $`E`$. If the recurrence holds at the first $`\min(h,\text{width})`$ positions of each of the resulting intervals, then it holds in all of $`U_qV_qV_q`$ for every $`q\ge Q`$.*

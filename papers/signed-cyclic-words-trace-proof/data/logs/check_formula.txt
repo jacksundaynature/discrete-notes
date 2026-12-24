@@ -1,0 +1,5 @@
+length 2 J <= 8 start words 10 largest m 0 final words 2 equal 2 control equal 0
+length 3 J <= 7 start words 120 largest m 0 final words 6 equal 6 control equal 0
+length 4 J <= 6 start words 740 largest m 1 final words 14 equal 14 control equal 0
+length 5 J <= 5 start words 2800 largest m 1 final words 30 equal 30 control equal 0
+length 6 J <= 4 start words 6620 largest m 2 final words 62 equal 62 control equal 0

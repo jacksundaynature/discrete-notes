@@ -1,0 +1,5 @@
+length 2 excess <= 4 {('|sigma|<l', True): 10, ('|sigma|>=l', True): 90}
+length 3 excess <= 3 {('|sigma|<l', True): 96, ('|sigma|>=l', True): 416}
+length 4 excess <= 2 {('|sigma|<l', True): 426, ('|sigma|>=l', True): 870}
+length 5 excess <= 1 {('|sigma|<l', True): 580, ('|sigma|>=l', True): 444}
+length 6 excess <= 1 {('|sigma|<l', True): 2584, ('|sigma|>=l', True): 1512}

@@ -6071,5 +6071,2077 @@ end P4
 
 end OneCat
 
+
+/-!
+# AMR-2026-068, Theorem 1, the lower bound: `2^k + 2 ≤ P_k(4)` (added in version 2 of this file)
+
+The lower bound comes from `k` caterpillars on `2^k + 1` leaves that agree on no four leaves
+(the case `m = 4` of the lower bound for `κ_k(m)`). The namespace `Caterpillars` below is a part
+of the Lean file of AMR-2026-060 (its version 6), copied without change, with the module
+comment at the beginning and all declarations after `theorem3` left out, and also the
+declarations that `theorem3` does not use: `lt'_trans`, `Lv`, `Lv_up`, `Lv_down`,
+`filter_range_down`, `cv`, `cv_le`, `Lv_iff`, `chain`, `config`, `lemma5`, `tb0_spec`,
+`tb1_spec` (each with its comment). There, caterpillars are injective position functions
+`π i : β → ℕ` on a finite type `β`, and `Agree π S` says that every quartet of four distinct
+points of `S` is the same in all of them.
+
+`P4_lower` turns these caterpillars into one tree and `K + 1` caterpillars as in `PKnumT`: the
+leaf `x` gets the label `π 0 x`, so that the order of `ℕ` is the first caterpillar; the
+caterpillars `π 1, …, π K` become the maps `σ`; and the tree is the caterpillar of the last
+order `π (K + 1)`, as a binary tree.
+-/
+
+open Finset
+
+set_option linter.unusedSectionVars false
+
+namespace Caterpillars
+
+open Classical
+
+/-- The quartet `ab|cd` in the caterpillar whose order is given by the position function `f`:
+the two leaves `a, b` are both before or both after the two leaves `c, d`. -/
+def Q {α β : Type*} [LT β] (f : α → β) (a b c d : α) : Prop :=
+  (f a < f c ∧ f a < f d ∧ f b < f c ∧ f b < f d) ∨ (f c < f a ∧ f c < f b ∧ f d < f a ∧ f d < f b)
+
+/-- The caterpillars with position functions `π i` agree on `S`: every quartet of distinct
+leaves of `S` is the same in all of them. -/
+def Agree {α : Type*} {k : ℕ} (π : Fin k → α → ℕ) (S : Finset α) : Prop :=
+  ∀ i j : Fin k, ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,
+    a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (Q (π i) a b c d ↔ Q (π j) a b c d)
+
+/-! ### Quartets of an order that is monotone in a grouping -/
+
+section QL
+
+variable {α : Type*} (S : Finset α) (g : α → ℤ)
+
+/-- No three elements of `S` have the same value of `g`. -/
+def T1 : Prop := ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x ≠ y → y ≠ z → x ≠ z → g x = g y → g y = g z → False
+
+/-- Two elements with the same value of `g` form the lowest or the highest group. -/
+def T2 : Prop := ∀ x ∈ S, ∀ y ∈ S, x ≠ y → g x = g y →
+  ∀ w ∈ S, ∀ w' ∈ S, g w < g x → g x < g w' → False
+
+lemma tie_contra (h1 : T1 S g) (h2 : T2 S g) {x y p q : α} (hx : x ∈ S) (hy : y ∈ S)
+    (hp : p ∈ S) (hq : q ∈ S) (hxy : x ≠ y) (hpx : p ≠ x) (hpy : p ≠ y) (hqx : q ≠ x)
+    (hqy : q ≠ y) (he : g x = g y) (hpl : g p ≤ g x) (hql : g y ≤ g q) : False := by
+  rcases lt_or_eq_of_le hpl with hp' | hp'
+  · rcases lt_or_eq_of_le hql with hq' | hq'
+    · exact h2 x hx y hy hxy he p hp q hq hp' (by rw [he]; exact hq')
+    · exact h1 x hx y hy q hq hxy (Ne.symm hqy) (Ne.symm hqx) he hq'
+  · exact h1 p hp x hx y hy hpx hxy hpy hp' he
+
+lemma half (f : α → ℕ) (hmono : ∀ a ∈ S, ∀ b ∈ S, g a < g b → f a < f b)
+    (h1 : T1 S g) (h2 : T2 S g) {a b c d : α} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (h : f a < f c ∧ f a < f d ∧ f b < f c ∧ f b < f d) :
+    g a < g c ∧ g a < g d ∧ g b < g c ∧ g b < g d := by
+  have l1 : g a ≤ g c := le_of_not_gt fun h' => lt_asymm h.1 (hmono c hc a ha h')
+  have l2 : g a ≤ g d := le_of_not_gt fun h' => lt_asymm h.2.1 (hmono d hd a ha h')
+  have l3 : g b ≤ g c := le_of_not_gt fun h' => lt_asymm h.2.2.1 (hmono c hc b hb h')
+  have l4 : g b ≤ g d := le_of_not_gt fun h' => lt_asymm h.2.2.2 (hmono d hd b hb h')
+  refine ⟨lt_of_le_of_ne l1 fun e => ?_, lt_of_le_of_ne l2 fun e => ?_,
+    lt_of_le_of_ne l3 fun e => ?_, lt_of_le_of_ne l4 fun e => ?_⟩
+  · exact tie_contra S g h1 h2 ha hc hb hd hac hab.symm hbc had.symm hcd.symm e (by omega)
+      (by omega)
+  · exact tie_contra S g h1 h2 ha hd hb hc had hab.symm hbd hac.symm hcd e (by omega) (by omega)
+  · exact tie_contra S g h1 h2 hb hc ha hd hbc hab hac hbd.symm hcd.symm e (by omega) (by omega)
+  · exact tie_contra S g h1 h2 hb hd ha hc hbd hab had hbc.symm hcd e (by omega) (by omega)
+
+/-- If an order is monotone in the grouping `g`, its quartets on `S` are those of `g`. -/
+lemma quartet_iff (f : α → ℕ) (hmono : ∀ a ∈ S, ∀ b ∈ S, g a < g b → f a < f b)
+    (h1 : T1 S g) (h2 : T2 S g) {a b c d : α} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
+    Q f a b c d ↔ Q g a b c d := by
+  constructor
+  · rintro (h | h)
+    · exact Or.inl (half S g f hmono h1 h2 ha hb hc hd hab hac had hbc hbd hcd h)
+    · exact Or.inr (half S g f hmono h1 h2 hc hd ha hb hcd hac.symm hbc.symm had.symm hbd.symm
+        hab h)
+  · rintro (h | h)
+    · exact Or.inl ⟨hmono _ ha _ hc h.1, hmono _ ha _ hd h.2.1, hmono _ hb _ hc h.2.2.1,
+        hmono _ hb _ hd h.2.2.2⟩
+    · exact Or.inr ⟨hmono _ hc _ ha h.1, hmono _ hc _ hb h.2.1, hmono _ hd _ ha h.2.2.1,
+        hmono _ hd _ hb h.2.2.2⟩
+
+lemma T1_neg (h : T1 S g) : T1 S (fun x => -g x) := by
+  intro x hx y hy z hz h1 h2 h3 e1 e2
+  exact h x hx y hy z hz h1 h2 h3 (by simpa using e1) (by simpa using e2)
+
+lemma T2_neg (h : T2 S g) : T2 S (fun x => -g x) := by
+  intro x hx y hy hxy e w hw w' hw' h1 h2
+  exact h x hx y hy hxy (by simpa using e) w' hw' w hw (by simp at h2; linarith)
+    (by simp at h1; linarith)
+
+lemma Q_neg (a b c d : α) : Q (fun x => -g x) a b c d ↔ Q g a b c d := by
+  unfold Q
+  simp only [neg_lt_neg_iff]
+  tauto
+
+end QL
+
+/-! ### Types of pairs and chains -/
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {K : ℕ} (π : Fin (K + 1) → α → ℕ)
+
+/-- `x <_ε y`: `x` is before `y` in the reference order `π 0`, and for each `i` before or after
+it in `π (i+1)` according to `ε i`. -/
+def lt' (ε : Fin K → Bool) (x y : α) : Prop :=
+  π 0 x < π 0 y ∧ ∀ i : Fin K, if ε i then π i.succ x < π i.succ y else π i.succ y < π i.succ x
+
+variable {π}
+
+lemma lt'_ne {ε : Fin K → Bool} {x y : α} (h : lt' π ε x y) : x ≠ y := by
+  rintro rfl; exact lt_irrefl _ h.1
+
+variable (π)
+
+variable {π}
+
+variable (π)
+
+variable {π}
+
+/-! ### From a chain to a set on which the caterpillars agree -/
+
+/-- `S` is an `m`-configuration with groups given by the values of `G`: the values lie in
+`1, …, m-2`, no three points of `S` share a value, two points share a value only if it is `1`
+or `m-2`, and each order `π l` is increasing or decreasing in `G` on `S`. (With `|S| = m` the
+groups therefore have sizes `2, 1, …, 1, 2`.) -/
+def Grouped {K : ℕ} (π : Fin (K + 1) → α → ℕ) (m : ℕ) (S : Finset α) (G : α → ℤ) : Prop :=
+  S.card = m ∧ (∀ a ∈ S, 1 ≤ G a ∧ G a ≤ (m : ℤ) - 2) ∧
+    (∀ a ∈ S, ∀ b ∈ S, a ≠ b → G a = G b → G a = 1 ∨ G a = (m : ℤ) - 2) ∧ T1 S G ∧
+    ∀ l, (∀ a ∈ S, ∀ b ∈ S, G a < G b → π l a < π l b) ∨
+      (∀ a ∈ S, ∀ b ∈ S, G a < G b → π l b < π l a)
+
+/-- The caterpillars agree on an `m`-configuration (the easy half of Lemma 5). -/
+lemma agree_of_grouped {m : ℕ} {S : Finset α} {G : α → ℤ} (h : Grouped π m S G) :
+    Agree π S := by
+  obtain ⟨_, hrange, htie, hT1, hmono⟩ := h
+  have hT2 : T2 S G := by
+    intro a ha b hb hab e w hw w' hw' h1 h2
+    have := hrange w hw
+    have := hrange w' hw'
+    rcases htie a ha b hb hab e with h | h <;> omega
+  have key : ∀ l : Fin (K + 1), ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,
+      a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (Q (π l) a b c d ↔ Q G a b c d) := by
+    intro l a ha b hb c hc d hd hab hac had hbc hbd hcd
+    rcases hmono l with hm | hm
+    · exact quartet_iff S G (π l) hm hT1 hT2 ha hb hc hd hab hac had hbc hbd hcd
+    · rw [← Q_neg G]
+      exact quartet_iff S (fun z => -G z) (π l)
+        (fun a ha b hb h' => hm b hb a ha (by simp at h'; linarith)) (T1_neg S G hT1)
+        (T2_neg S G hT2) ha hb hc hd hab hac had hbc hbd hcd
+  intro i j a ha b hb c hc d hd hab hac had hbc hbd hcd
+  rw [key i a ha b hb c hc d hd hab hac had hbc hbd hcd,
+    key j a ha b hb c hc d hd hab hac had hbc hbd hcd]
+
+/-! ### The other direction of Lemma 5 -/
+
+/-- The rank of `a` in the order `f` restricted to `S`. -/
+noncomputable def rk (S : Finset α) (f : α → ℕ) (a : α) : ℕ := #(S.filter (fun b => f b < f a))
+
+lemma rk_lt {S : Finset α} {f : α → ℕ} {a b : α} (ha : a ∈ S) (hab : f a < f b) :
+    rk S f a < rk S f b := by
+  unfold rk
+  refine card_lt_card ((ssubset_iff_of_subset fun z hz => ?_).mpr ⟨a, ?_, ?_⟩)
+  · simp only [mem_filter] at hz ⊢; exact ⟨hz.1, hz.2.trans hab⟩
+  · simp only [mem_filter]; exact ⟨ha, hab⟩
+  · simp
+
+lemma rk_lt_card {S : Finset α} {f : α → ℕ} {a : α} (ha : a ∈ S) : rk S f a < S.card := by
+  unfold rk
+  refine card_lt_card ((ssubset_iff_of_subset (filter_subset _ _)).mpr ⟨a, ha, ?_⟩)
+  simp
+
+lemma rk_inj {S : Finset α} {f : α → ℕ} (hf : Function.Injective f) {a b : α} (ha : a ∈ S)
+    (hb : b ∈ S) (h : rk S f a = rk S f b) : a = b := by
+  by_contra hne
+  rcases lt_trichotomy (f a) (f b) with h1 | h1 | h1
+  · have := rk_lt ha h1; omega
+  · exact hne (hf h1)
+  · have := rk_lt hb h1; omega
+
+lemma rk_surj {S : Finset α} {f : α → ℕ} (hf : Function.Injective f) {v : ℕ} (hv : v < S.card) :
+    ∃ a ∈ S, rk S f a = v := by
+  have himg : S.image (rk S f) = range S.card := by
+    refine eq_of_subset_of_card_le (fun z hz => ?_) ?_
+    · obtain ⟨a, ha, rfl⟩ := mem_image.mp hz
+      exact mem_range.mpr (rk_lt_card ha)
+    · rw [card_range, card_image_of_injOn fun a ha b hb h => rk_inj hf ha hb h]
+  have : v ∈ S.image (rk S f) := by rw [himg]; exact mem_range.mpr hv
+  obtain ⟨a, ha, h⟩ := mem_image.mp this
+  exact ⟨a, ha, h⟩
+
+/-- The groups of an `m`-configuration by rank: ranks `0, 1` and `m-2, m-1` are paired. -/
+def cl (m r : ℕ) : ℤ := if r ≤ 1 then 1 else if m - 2 ≤ r then (m : ℤ) - 2 else r
+
+lemma cross {S : Finset α} {G : α → ℤ} {f h : α → ℕ}
+    (hf : ∀ a ∈ S, ∀ b ∈ S, G a < G b → f a < f b)
+    (hQ : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,
+      a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (Q f a b c d ↔ Q h a b c d))
+    {w x y z : α} (hw : w ∈ S) (hx : x ∈ S) (hy : y ∈ S) (hz : z ∈ S) (hwx : w ≠ x)
+    (hyz : y ≠ z) (h1 : G w < G y) (h2 : G w < G z) (h3 : G x < G y) (h4 : G x < G z) :
+    (h w < h y ↔ h w < h z) ∧ (h w < h y ↔ h x < h y) := by
+  have hwy : w ≠ y := fun e => by rw [e] at h1; exact lt_irrefl _ h1
+  have hwz : w ≠ z := fun e => by rw [e] at h2; exact lt_irrefl _ h2
+  have hxy : x ≠ y := fun e => by rw [e] at h3; exact lt_irrefl _ h3
+  have hxz : x ≠ z := fun e => by rw [e] at h4; exact lt_irrefl _ h4
+  have hq : Q f w x y z := Or.inl ⟨hf _ hw _ hy h1, hf _ hw _ hz h2, hf _ hx _ hy h3,
+    hf _ hx _ hz h4⟩
+  rcases (hQ w hw x hx y hy z hz hwx hwy hwz hxy hxz hyz).mp hq with h' | h'
+  · refine ⟨⟨fun _ => h'.2.1, fun _ => h'.1⟩, ⟨fun _ => h'.2.2.1, fun _ => h'.1⟩⟩
+  · refine ⟨⟨fun e => ?_, fun e => ?_⟩, ⟨fun e => ?_, fun e => ?_⟩⟩ <;> omega
+
+/-- **Lemma 5, the other direction.** If `m ≥ 4` caterpillars agree on a set `S` of `m` points,
+then `S` is an `m`-configuration. -/
+theorem grouped_of_agree {m : ℕ} (hm : 4 ≤ m) (hπ : ∀ i, Function.Injective (π i))
+    {S : Finset α} (hS : S.card = m) (hA : Agree π S) : ∃ G : α → ℤ, Grouped π m S G := by
+  set f := π 0
+  set G : α → ℤ := fun a => cl m (rk S f a) with hG
+  have hrkm : ∀ a ∈ S, rk S f a < m := fun a ha => hS ▸ rk_lt_card ha
+  have hGf : ∀ a ∈ S, ∀ b ∈ S, G a < G b → f a < f b := by
+    intro a ha b hb h
+    rcases lt_trichotomy (f a) (f b) with h1 | h1 | h1
+    · exact h1
+    · rw [hπ 0 h1] at h; exact absurd h (lt_irrefl _)
+    · have := rk_lt hb h1
+      simp only [hG, cl] at h
+      split_ifs at h <;> omega
+  obtain ⟨p, hp, hp0⟩ := rk_surj (S := S) (f := f) (hπ 0) (v := 0) (by omega)
+  obtain ⟨p', hp', hp1⟩ := rk_surj (S := S) (f := f) (hπ 0) (v := 1) (by omega)
+  obtain ⟨q, hq, hq0⟩ := rk_surj (S := S) (f := f) (hπ 0) (v := m - 2) (by omega)
+  obtain ⟨q', hq', hq1⟩ := rk_surj (S := S) (f := f) (hπ 0) (v := m - 1) (by omega)
+  have hGp : G p = 1 := by simp only [hG, cl, hp0]; norm_num
+  have hGp' : G p' = 1 := by simp only [hG, cl, hp1]; norm_num
+  have hGq : G q = m - 2 := by simp only [hG, cl, hq0]; split_ifs <;> omega
+  have hGq' : G q' = m - 2 := by simp only [hG, cl, hq1]; split_ifs <;> omega
+  have hpp : p ≠ p' := fun e => by rw [e] at hp0; omega
+  have hqq : q ≠ q' := fun e => by rw [e] at hq0; omega
+  have hrange : ∀ a ∈ S, 1 ≤ G a ∧ G a ≤ (m : ℤ) - 2 := by
+    intro a ha; have := hrkm a ha; simp only [hG, cl]; split_ifs <;> omega
+  refine ⟨G, hS, hrange, ?_, ?_, ?_⟩
+  · intro a ha b hb hab e
+    have hne : rk S f a ≠ rk S f b := fun h => hab (rk_inj (hπ 0) ha hb h)
+    have := hrkm a ha; have := hrkm b hb
+    simp only [hG, cl] at e ⊢
+    split_ifs at e ⊢ <;> omega
+  · intro a ha b hb c hc hab hbc hac e1 e2
+    have n1 : rk S f a ≠ rk S f b := fun h => hab (rk_inj (hπ 0) ha hb h)
+    have n2 : rk S f b ≠ rk S f c := fun h => hbc (rk_inj (hπ 0) hb hc h)
+    have n3 : rk S f a ≠ rk S f c := fun h => hac (rk_inj (hπ 0) ha hc h)
+    have := hrkm a ha; have := hrkm b hb; have := hrkm c hc
+    simp only [hG, cl] at e1 e2
+    split_ifs at e1 e2 <;> omega
+  · intro l
+    set h := π l
+    have hQ : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,
+        a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (Q f a b c d ↔ Q h a b c d) :=
+      fun a ha b hb c hc d hd => hA 0 l a ha b hb c hc d hd
+    -- a pair `(a, b)` and `(a, b')` have the same sign
+    have linkR : ∀ a ∈ S, ∀ b ∈ S, ∀ b' ∈ S, G a < G b → G a < G b' →
+        (h a < h b ↔ h a < h b') := by
+      intro a ha b hb b' hb' h1 h2
+      by_cases hbb : b = b'
+      · rw [hbb]
+      have hra := hrange a ha
+      obtain ⟨x, hx, hxa, hGx⟩ : ∃ x ∈ S, x ≠ a ∧ G x = 1 := by
+        by_cases hpa : p = a
+        · exact ⟨p', hp', fun e => hpp (hpa.trans e.symm), hGp'⟩
+        · exact ⟨p, hp, hpa, hGp⟩
+      exact (cross hGf hQ ha hx hb hb' (Ne.symm hxa) hbb h1 h2 (by omega) (by omega)).1
+    have linkL : ∀ a ∈ S, ∀ a' ∈ S, ∀ b ∈ S, G a < G b → G a' < G b →
+        (h a < h b ↔ h a' < h b) := by
+      intro a ha a' ha' b hb h1 h2
+      by_cases haa : a = a'
+      · rw [haa]
+      have hrb := hrange b hb
+      obtain ⟨y, hy, hyb, hGy⟩ : ∃ y ∈ S, y ≠ b ∧ G y = m - 2 := by
+        by_cases hqb : q = b
+        · exact ⟨q', hq', fun e => hqq (hqb.trans e.symm), hGq'⟩
+        · exact ⟨q, hq, hqb, hGq⟩
+      exact (cross hGf hQ ha ha' hb hy haa (Ne.symm hyb) h1 (by omega) h2 (by omega)).2
+    have sgn : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, G a < G b → G c < G d →
+        (h a < h b ↔ h c < h d) := by
+      intro a ha b hb c hc d hd h1 h2
+      by_cases h3 : G a < G d
+      · exact (linkR a ha b hb d hd h1 h3).trans (linkL a ha c hc d hd h3 h2)
+      · exact (linkL a ha c hc b hb h1 (by omega)).trans (linkR c hc b hb d hd (by omega) h2)
+    by_cases hex : ∃ a ∈ S, ∃ b ∈ S, G a < G b ∧ h a < h b
+    · obtain ⟨a0, ha0, b0, hb0, h0, hh0⟩ := hex
+      exact Or.inl fun a ha b hb hab => (sgn a0 ha0 b0 hb0 a ha b hb h0 hab).mp hh0
+    · refine Or.inr fun a ha b hb hab => ?_
+      have hne : a ≠ b := fun e => by rw [e] at hab; exact lt_irrefl _ hab
+      have h1 : ¬ h a < h b := fun h' => hex ⟨a, ha, b, hb, hab, h'⟩
+      have h2 : h a ≠ h b := fun e => hne (hπ l e)
+      omega
+
+/-! ### Facts about configurations -/
+
+lemma grouped_flip {m : ℕ} {S : Finset α} {G : α → ℤ} (h : Grouped π m S G) :
+    Grouped π m S (fun x => (m : ℤ) - 1 - G x) := by
+  obtain ⟨hc, hr, ht, h3, hm⟩ := h
+  refine ⟨hc, fun a ha => ?_, fun a ha b hb hab e => ?_,
+    fun a ha b hb c hc' hab hbc hac e1 e2 => ?_, fun l => ?_⟩
+  · have := hr a ha; dsimp only; constructor <;> omega
+  · dsimp only at e ⊢
+    rcases ht a ha b hb hab (by omega) with h | h
+    · right; omega
+    · left; omega
+  · dsimp only at e1 e2
+    exact h3 a ha b hb c hc' hab hbc hac (by omega) (by omega)
+  · rcases hm l with h | h
+    · right; intro a ha b hb hab; dsimp only at hab; exact h b hb a ha (by omega)
+    · left; intro a ha b hb hab; dsimp only at hab; exact h b hb a ha (by omega)
+
+/-- In an `m`-configuration the first and the last group have two points, and every value
+in between is taken. -/
+lemma fibers {m : ℕ} (hm4 : 4 ≤ m) {S : Finset α} {G : α → ℤ} (h : Grouped π m S G) :
+    (∃ u ∈ S, ∃ u' ∈ S, u ≠ u' ∧ G u = 1 ∧ G u' = 1) ∧
+    (∃ w ∈ S, ∃ w' ∈ S, w ≠ w' ∧ G w = (m : ℤ) - 2 ∧ G w' = (m : ℤ) - 2) ∧
+    ∀ v : ℤ, 1 < v → v < (m : ℤ) - 2 → ∃ x ∈ S, G x = v := by
+  obtain ⟨hc, hr, ht, h3, -⟩ := h
+  set S1 := S.filter (fun x => G x = 1) with hS1
+  set S2 := S.filter (fun x => G x = (m : ℤ) - 2) with hS2
+  set S3 := S.filter (fun x => 1 < G x ∧ G x < (m : ℤ) - 2) with hS3
+  have hle : ∀ T ⊆ S, (∀ x ∈ T, ∀ y ∈ T, G x = G y) → T.card ≤ 2 := by
+    intro T hT hall
+    by_contra hlt
+    obtain ⟨a, ha, b, hb, c, hc', hab, hac, hbc⟩ := (two_lt_card (s := T)).mp (by omega)
+    exact h3 a (hT ha) b (hT hb) c (hT hc') hab hbc hac (hall a ha b hb) (hall b hb c hc')
+  have h1 : S1.card ≤ 2 := hle _ (filter_subset _ _) fun x hx y hy => by
+    rw [(mem_filter.mp hx).2, (mem_filter.mp hy).2]
+  have h2 : S2.card ≤ 2 := hle _ (filter_subset _ _) fun x hx y hy => by
+    rw [(mem_filter.mp hx).2, (mem_filter.mp hy).2]
+  have hinj : Set.InjOn G S3 := by
+    intro x hx y hy e
+    by_contra hne
+    have hx' := mem_filter.mp hx
+    rcases ht x hx'.1 y (mem_filter.mp hy).1 hne e with h | h <;> omega
+  have hmaps : ∀ T : Finset ℤ, (∀ x ∈ S3, G x ∈ T) → S3.card ≤ T.card := fun T hT =>
+    card_le_card_of_injOn G (fun x hx => hT x hx) hinj
+  have h3' : S3.card ≤ m - 4 := by
+    have := hmaps (Ioo 1 ((m : ℤ) - 2)) fun x hx => by
+      have := (mem_filter.mp hx).2; exact mem_Ioo.mpr this
+    rw [Int.card_Ioo] at this; omega
+  have hcov : S.card ≤ S1.card + S2.card + S3.card := by
+    have hsub : S ⊆ S1 ∪ S2 ∪ S3 := by
+      intro x hx
+      have := hr x hx
+      simp only [hS1, hS2, hS3, mem_union, mem_filter]
+      by_cases e1 : G x = 1
+      · exact Or.inl (Or.inl ⟨hx, e1⟩)
+      by_cases e2 : G x = (m : ℤ) - 2
+      · exact Or.inl (Or.inr ⟨hx, e2⟩)
+      exact Or.inr ⟨hx, by omega, by omega⟩
+    calc S.card ≤ (S1 ∪ S2 ∪ S3).card := card_le_card hsub
+      _ ≤ (S1 ∪ S2).card + S3.card := card_union_le _ _
+      _ ≤ S1.card + S2.card + S3.card := by
+        have := card_union_le S1 S2; omega
+  refine ⟨?_, ?_, ?_⟩
+  · obtain ⟨u, u', hne, he⟩ := card_eq_two.mp (show S1.card = 2 by omega)
+    have hu : u ∈ S1 := by rw [he]; simp
+    have hu' : u' ∈ S1 := by rw [he]; simp
+    exact ⟨u, (mem_filter.mp hu).1, u', (mem_filter.mp hu').1, hne, (mem_filter.mp hu).2,
+      (mem_filter.mp hu').2⟩
+  · obtain ⟨w, w', hne, he⟩ := card_eq_two.mp (show S2.card = 2 by omega)
+    have hw : w ∈ S2 := by rw [he]; simp
+    have hw' : w' ∈ S2 := by rw [he]; simp
+    exact ⟨w, (mem_filter.mp hw).1, w', (mem_filter.mp hw').1, hne, (mem_filter.mp hw).2,
+      (mem_filter.mp hw').2⟩
+  · intro v hv1 hv2
+    by_contra hno
+    push_neg at hno
+    have := hmaps ((Ioo 1 ((m : ℤ) - 2)).erase v) fun x hx => by
+      have hx' := mem_filter.mp hx
+      exact mem_erase.mpr ⟨hno x hx'.1, mem_Ioo.mpr hx'.2⟩
+    rw [card_erase_of_mem (mem_Ioo.mpr ⟨hv1, hv2⟩), Int.card_Ioo] at this
+    omega
+
+/-- The counting core of Proposition 8: a quantity `φ` that increases from group to group,
+with values in `1, …, t`, and the three local obstructions of the proof. -/
+lemma core {t : ℕ} (ht : 3 ≤ t) {S : Finset α} {G : α → ℤ} (h : Grouped π (t + 1) S G)
+    (φ : α → ℕ) (hmono : ∀ x ∈ S, ∀ y ∈ S, G x < G y → φ x < φ y)
+    (hφ : ∀ x ∈ S, 1 ≤ φ x ∧ φ x ≤ t)
+    (hstart : ∀ u ∈ S, ∀ u' ∈ S, ∀ x ∈ S, u ≠ u' → G u = 1 → G u' = 1 → G x = 2 →
+      φ u = 1 → φ u' = 1 → φ x = 2 → False)
+    (hend3 : t = 3 → ∀ w ∈ S, ∀ w' ∈ S, w ≠ w' → φ w = t → φ w' = t → False)
+    (hend : ∀ y ∈ S, ∀ w ∈ S, ∀ w' ∈ S, w ≠ w' → G y < G w → G y < G w' →
+      φ y = t - 1 → φ w = t → φ w' = t → False) : False := by
+  obtain ⟨⟨u, hu, u', hu', huu, hGu, hGu'⟩, ⟨w, hw, w', hw', hww, hGw, hGw'⟩, hmid⟩ :=
+    fibers (by omega) h
+  push_cast at hGw hGw'
+  by_cases hs : ∃ x ∈ S, G x = 2 ∧ φ x ≤ 2
+  · obtain ⟨x, hx, hGx, hφx⟩ := hs
+    have a1 := hmono u hu x hx (by omega)
+    have a2 := hmono u' hu' x hx (by omega)
+    have := hφ u hu; have := hφ u' hu'
+    exact hstart u hu u' hu' x hx huu hGu hGu' hGx (by omega) (by omega) (by omega)
+  push_neg at hs
+  have claim : ∀ v : ℕ, ∀ x ∈ S, G x = (v : ℤ) + 2 → v + 3 ≤ t → v + 3 ≤ φ x := by
+    intro v
+    induction v with
+    | zero => intro x hx hGx _; have := hs x hx (by simpa using hGx); omega
+    | succ v ih =>
+      intro x hx hGx hv
+      obtain ⟨y, hy, hGy⟩ := hmid ((v : ℤ) + 2) (by omega) (by push_cast; omega)
+      have := ih y hy hGy (by omega)
+      have := hmono y hy x hx (by push_cast at hGx; omega)
+      omega
+  have ew := claim (t - 3) w hw (by push_cast [show 3 ≤ t from ht]; omega) (by omega)
+  have ew' := claim (t - 3) w' hw' (by push_cast [show 3 ≤ t from ht]; omega) (by omega)
+  have := hφ w hw; have := hφ w' hw'
+  rcases Nat.lt_or_ge t 4 with h3 | h4
+  · exact hend3 (by omega) w hw w' hw' hww (by omega) (by omega)
+  · obtain ⟨y, hy, hGy⟩ := hmid ((t : ℤ) - 2) (by omega) (by push_cast; omega)
+    have ey := claim (t - 4) y hy (by push_cast [show 4 ≤ t from h4]; omega) (by omega)
+    have := hmono y hy w hw (by omega)
+    exact hend y hy w hw w' hw' hww (by omega) (by omega) (by omega) (by omega) (by omega)
+
+/-! ### Proposition 8: the grid -/
+
+/-- The cell `(a, b)` belongs to the `t × t` grid without its four corners. -/
+def inG (t a b : ℕ) : Prop :=
+  1 ≤ a ∧ a ≤ t ∧ 1 ≤ b ∧ b ≤ t ∧ ¬((a = 1 ∨ a = t) ∧ (b = 1 ∨ b = t))
+
+instance (t a b : ℕ) : Decidable (inG t a b) := by unfold inG; infer_instance
+
+/-- The grid without its corners, `t^2 - 4` cells. -/
+def gridF (t : ℕ) : Finset (ℕ × ℕ) :=
+  (Icc 1 t ×ˢ Icc 1 t) \ {(1, 1), (1, t), (t, 1), (t, t)}
+
+lemma mem_gridF {t : ℕ} {p : ℕ × ℕ} : p ∈ gridF t ↔ inG t p.1 p.2 := by
+  rcases p with ⟨a, b⟩
+  simp only [gridF, inG, mem_sdiff, mem_product, mem_Icc, mem_insert, mem_singleton,
+    Prod.mk.injEq]
+  constructor
+  · rintro ⟨⟨⟨h1, h2⟩, h3, h4⟩, h5⟩
+    refine ⟨h1, h2, h3, h4, ?_⟩
+    rintro ⟨h6 | h6, h7 | h7⟩ <;> simp_all
+  · rintro ⟨h1, h2, h3, h4, h5⟩
+    refine ⟨⟨⟨h1, h2⟩, h3, h4⟩, ?_⟩
+    rintro (⟨h6, h7⟩ | ⟨h6, h7⟩ | ⟨h6, h7⟩ | ⟨h6, h7⟩) <;> simp_all
+
+lemma card_gridF {t : ℕ} (ht : 2 ≤ t) : (gridF t).card = t ^ 2 - 4 := by
+  unfold gridF
+  rw [card_sdiff_of_subset]
+  · rw [card_product, Nat.card_Icc, card_insert_of_notMem, card_insert_of_notMem,
+      card_insert_of_notMem, card_singleton]
+    · have e : t + 1 - 1 = t := by omega
+      rw [e, sq]
+    · simp only [mem_singleton, Prod.mk.injEq]; omega
+    · simp only [mem_insert, mem_singleton, Prod.mk.injEq]; omega
+    · simp only [mem_insert, mem_singleton, Prod.mk.injEq]; omega
+  · intro p hp
+    simp only [mem_insert, mem_singleton] at hp
+    simp only [mem_product, mem_Icc]
+    rcases hp with rfl | rfl | rfl | rfl <;> simp <;> omega
+
+/-- Ties on a line of slope `-1` (constant `a + b`) are ordered by `a`, except that the cells
+with `a = 1, 2` and those with `a = t-1, t` are exchanged when both are present. For a cell
+`(a, b)` of the grid the other cell of the line is present exactly under the conditions below:
+`(2, b-1)` for `a = 1` always, `(1, b+1)` for `a = 2` iff `b ≤ t-2`, `(t, b-1)` for `a = t-1`
+iff `b ≥ 3`, and `(t-1, b+1)` for `a = t` always. -/
+def tb0 (t a b : ℕ) : ℕ :=
+  if a = 1 then 2 else if a = 2 ∧ b + 2 ≤ t then 1 else
+  if a = t - 1 ∧ 3 ≤ b then t else if a = t then t - 1 else a
+
+/-- The same for the lines of slope `1` (constant `a - b`): the partner `(2, b+1)` of `(1, b)`
+and `(t-1, b-1)` of `(t, b)` are always present, `(1, b-1)` of `(2, b)` iff `b ≥ 3`, and
+`(t, b+1)` of `(t-1, b)` iff `b ≤ t-2`. -/
+def tb1 (t a b : ℕ) : ℕ :=
+  if a = 1 then 2 else if a = 2 ∧ 3 ≤ b then 1 else
+  if a = t - 1 ∧ b + 2 ≤ t then t else if a = t then t - 1 else a
+
+/-- The position in `π_2` (by `a + b`). -/
+def P0 (t a b : ℕ) : ℕ := (a + b) * (t + 1) + tb0 t a b
+
+/-- The position in `π_1` (by `a - b`). -/
+def P1 (t a b : ℕ) : ℕ := (a + t - b) * (t + 1) + tb1 t a b
+
+lemma lex_lt {C s s' r r' : ℕ} (hr : r < C) (hr' : r' < C) :
+    s * C + r < s' * C + r' ↔ s < s' ∨ s = s' ∧ r < r' := by
+  constructor
+  · intro h
+    rcases lt_trichotomy s s' with h1 | h1 | h1
+    · exact Or.inl h1
+    · subst h1; right; exact ⟨rfl, by omega⟩
+    · exfalso
+      have := Nat.mul_le_mul_right C (Nat.succ_le_of_lt h1)
+      rw [Nat.succ_mul] at this
+      omega
+  · rintro (h1 | ⟨rfl, h1⟩)
+    · have := Nat.mul_le_mul_right C (Nat.succ_le_of_lt h1)
+      rw [Nat.succ_mul] at this
+      omega
+    · omega
+
+lemma lex_eq {C s s' r r' : ℕ} (hr : r < C) (hr' : r' < C) (h : s * C + r = s' * C + r') :
+    s = s' ∧ r = r' := by
+  rcases lt_trichotomy s s' with h1 | h1 | h1
+  · have := (lex_lt hr hr').mpr (Or.inl h1); omega
+  · subst h1; exact ⟨rfl, by omega⟩
+  · have := (lex_lt hr' hr).mpr (Or.inl h1); omega
+
+lemma tb0_lt {t a b : ℕ} (ht : 3 ≤ t) (h : inG t a b) : tb0 t a b < t + 1 := by
+  unfold tb0; unfold inG at h; split_ifs <;> omega
+
+lemma tb1_lt {t a b : ℕ} (ht : 3 ≤ t) (h : inG t a b) : tb1 t a b < t + 1 := by
+  unfold tb1; unfold inG at h; split_ifs <;> omega
+
+lemma P0_lt {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b') :
+    P0 t a b < P0 t a' b' ↔ a + b < a' + b' ∨ a + b = a' + b' ∧ tb0 t a b < tb0 t a' b' :=
+  lex_lt (tb0_lt ht h) (tb0_lt ht h')
+
+lemma P1_lt {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b') :
+    P1 t a b < P1 t a' b' ↔
+      a + t - b < a' + t - b' ∨ a + t - b = a' + t - b' ∧ tb1 t a b < tb1 t a' b' :=
+  lex_lt (tb1_lt ht h) (tb1_lt ht h')
+
+lemma P0_inj {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (e : P0 t a b = P0 t a' b') : a = a' ∧ b = b' := by
+  obtain ⟨e1, e2⟩ := lex_eq (tb0_lt ht h) (tb0_lt ht h') e
+  unfold tb0 at e2; unfold inG at h h'
+  split_ifs at e2 <;> omega
+
+lemma P1_inj {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (e : P1 t a b = P1 t a' b') : a = a' ∧ b = b' := by
+  obtain ⟨e1, e2⟩ := lex_eq (tb1_lt ht h) (tb1_lt ht h') e
+  unfold tb1 at e2; unfold inG at h h'
+  split_ifs at e2 <;> omega
+
+lemma tb0_adj {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (ha : a' = a + 1) (hb : b = b' + 1) : tb0 t a' b' < tb0 t a b ↔ (a = 1 ∨ a = t - 1) := by
+  subst ha hb; unfold tb0; unfold inG at h h'
+  split_ifs <;> constructor <;> intro <;> omega
+
+lemma tb1_adj {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (ha : a' = a + 1) (hb : b' = b + 1) : tb1 t a' b' < tb1 t a b ↔ (a = 1 ∨ a = t - 1) := by
+  subst ha hb; unfold tb1; unfold inG at h h'
+  split_ifs <;> constructor <;> intro <;> omega
+
+/-- In an increasing pair the later point has the larger `a`. -/
+lemma inc_a {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (hne : ¬(a = a' ∧ b = b')) (h0 : P0 t a b < P0 t a' b') (h1 : P1 t a b < P1 t a' b') :
+    a < a' := by
+  rw [P0_lt ht h h'] at h0; rw [P1_lt ht h h'] at h1
+  unfold inG at h h'
+  omega
+
+/-- In a decreasing pair the later point (in `π_2`) has the larger `b`. -/
+lemma dec_b {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (hne : ¬(a = a' ∧ b = b')) (h0 : P0 t a b < P0 t a' b') (h1 : P1 t a' b' < P1 t a b) :
+    b < b' := by
+  rw [P0_lt ht h h'] at h0; rw [P1_lt ht h' h] at h1
+  unfold inG at h h'
+  omega
+
+/-- An increasing pair in the rows `1, 2` or `t-1, t` lies in one column. -/
+lemma inc_row {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (ha : a' = a + 1) (ha1 : a = 1 ∨ a = t - 1)
+    (h0 : P0 t a b < P0 t a' b') (h1 : P1 t a b < P1 t a' b') : b = b' := by
+  rw [P0_lt ht h h'] at h0; rw [P1_lt ht h h'] at h1
+  have hh := h; have hh' := h'
+  unfold inG at hh hh'
+  rcases (by omega : b' = b ∨ b' = b + 1 ∨ b = b' + 1) with e | e | e
+  · exact e.symm
+  · have := (tb1_adj ht h h' ha e).mpr ha1; omega
+  · have := (tb0_adj ht h h' ha e).mpr ha1; omega
+
+/-- A decreasing pair in two neighbouring columns `b, b+1`: the rows are equal, or they are
+`1, 2` or `t-1, t`. -/
+lemma dec_col {t a b a' b' : ℕ} (ht : 3 ≤ t) (h : inG t a b) (h' : inG t a' b')
+    (hb : b' = b + 1) (h0 : P0 t a b < P0 t a' b') (h1 : P1 t a' b' < P1 t a b) :
+    a = a' ∨ (a + a' = 3 ∧ a ≤ 2 ∧ a' ≤ 2) ∨ (a + a' = 2 * t - 1 ∧ t - 1 ≤ a ∧ t - 1 ≤ a') := by
+  rw [P0_lt ht h h'] at h0; rw [P1_lt ht h' h] at h1
+  have hh := h; have hh' := h'
+  unfold inG at hh hh'
+  rcases (by omega : a' = a ∨ a' = a + 1 ∨ a = a' + 1) with e | e | e
+  · exact Or.inl e.symm
+  · have := (tb1_adj ht h h' e hb).mp (by omega); omega
+  · have := (tb0_adj ht h' h e (by omega)).mp (by omega); omega
+
+/-- The points of the grid. -/
+abbrev Pt (t : ℕ) := ↥(gridF t)
+
+lemma pt_inG {t : ℕ} (p : Pt t) : inG t p.1.1 p.1.2 := mem_gridF.mp p.2
+
+lemma pt_ext {t : ℕ} {p q : Pt t} (h1 : p.1.1 = q.1.1) (h2 : p.1.2 = q.1.2) : p = q :=
+  Subtype.ext (Prod.ext h1 h2)
+
+/-- The two caterpillars of Section 4: `π 0` orders by `a + b`, `π 1` by `a - b`. -/
+def pg (t : ℕ) : Fin 2 → Pt t → ℕ :=
+  fun i p => if i = 0 then P0 t p.1.1 p.1.2 else P1 t p.1.1 p.1.2
+
+lemma pg0 {t : ℕ} (p : Pt t) : pg t 0 p = P0 t p.1.1 p.1.2 := by simp [pg]
+
+lemma pg1 {t : ℕ} (p : Pt t) : pg t 1 p = P1 t p.1.1 p.1.2 := by simp [pg]
+
+lemma pg_inj {t : ℕ} (ht : 3 ≤ t) (i : Fin 2) : Function.Injective (pg t i) := by
+  intro p q e
+  have hp := pt_inG p; have hq := pt_inG q
+  by_cases hi : i = 0
+  · subst hi; rw [pg0, pg0] at e
+    obtain ⟨e1, e2⟩ := P0_inj ht hp hq e; exact pt_ext e1 e2
+  · have hi1 : i = 1 := by omega
+    subst hi1; rw [pg1, pg1] at e
+    obtain ⟨e1, e2⟩ := P1_inj ht hp hq e; exact pt_ext e1 e2
+
+/-- **Proposition 8 of AMR-2026-055 (Theorem 1, lower bound).** For `t ≥ 3` the two
+caterpillars on the `t^2 - 4` cells of the `t × t` grid without its corners agree on no set of
+`t + 1` cells. So `κ_2(m) > (m-1)^2 - 4` for `m ≥ 4`. -/
+theorem prop8 (t : ℕ) (ht : 3 ≤ t) :
+    Fintype.card (Pt t) = t ^ 2 - 4 ∧ (∀ i, Function.Injective (pg t i)) ∧
+    ∀ S : Finset (Pt t), S.card = t + 1 → ¬ Agree (pg t) S := by
+  refine ⟨by rw [Fintype.card_coe, card_gridF (by omega)], pg_inj ht, ?_⟩
+  intro S hS hA
+  obtain ⟨G0, hG0⟩ := grouped_of_agree (m := t + 1) (by omega) (pg_inj ht) hS hA
+  -- make `π 0` increasing
+  obtain ⟨G, hG, hinc0⟩ : ∃ G, Grouped (pg t) (t + 1) S G ∧
+      ∀ a ∈ S, ∀ b ∈ S, G a < G b → pg t 0 a < pg t 0 b := by
+    rcases hG0.2.2.2.2 0 with h | h
+    · exact ⟨G0, hG0, h⟩
+    · refine ⟨_, grouped_flip hG0, fun a ha b hb hab => h b hb a ha ?_⟩
+      omega
+  have hne : ∀ x y : Pt t, x ≠ y → ¬(x.1.1 = y.1.1 ∧ x.1.2 = y.1.2) :=
+    fun x y hxy e => hxy (pt_ext e.1 e.2)
+  rcases hG.2.2.2.2 1 with hinc1 | hdec1
+  · -- increasing type: `a` increases from group to group
+    have hmono : ∀ x ∈ S, ∀ y ∈ S, G x < G y → x.1.1 < y.1.1 := by
+      intro x hx y hy h
+      have hxy : x ≠ y := fun e => by rw [e] at h; exact lt_irrefl _ h
+      have h0 := hinc0 x hx y hy h; have h1 := hinc1 x hx y hy h
+      rw [pg0, pg0] at h0; rw [pg1, pg1] at h1
+      exact inc_a ht (pt_inG x) (pt_inG y) (hne x y hxy) h0 h1
+    refine core ht hG (fun x => x.1.1) hmono (fun x _ => ⟨(pt_inG x).1, (pt_inG x).2.1⟩)
+      ?_ ?_ ?_
+    · intro u hu u' hu' x hx huu hGu hGu' hGx e1 e2 e3
+      have r : ∀ v ∈ S, G v = 1 → v.1.1 = 1 → v.1.2 = x.1.2 := by
+        intro v hv hGv ev
+        have h0 := hinc0 v hv x hx (by omega); have h1 := hinc1 v hv x hx (by omega)
+        rw [pg0, pg0] at h0; rw [pg1, pg1] at h1
+        exact inc_row ht (pt_inG v) (pt_inG x) (by omega) (Or.inl ev) h0 h1
+      exact huu (pt_ext (by omega)
+        ((r u hu hGu e1).trans (r u' hu' hGu' e2).symm))
+    · intro h3 w _ w' _ hww e1 e2
+      have := pt_inG w; have := pt_inG w'
+      unfold inG at *
+      exact hww (pt_ext (by omega) (by omega))
+    · intro y hy w hw w' hw' hww hyw hyw' ey ew ew'
+      have r : ∀ v ∈ S, G y < G v → v.1.1 = t → v.1.2 = y.1.2 := by
+        intro v hv hGv ev
+        have h0 := hinc0 y hy v hv hGv; have h1 := hinc1 y hy v hv hGv
+        rw [pg0, pg0] at h0; rw [pg1, pg1] at h1
+        exact (inc_row ht (pt_inG y) (pt_inG v) (by omega) (Or.inr ey) h0 h1).symm
+      exact hww (pt_ext (by omega) ((r w hw hyw ew).trans (r w' hw' hyw' ew').symm))
+  · -- decreasing type: `b` increases from group to group
+    have hmono : ∀ x ∈ S, ∀ y ∈ S, G x < G y → x.1.2 < y.1.2 := by
+      intro x hx y hy h
+      have hxy : x ≠ y := fun e => by rw [e] at h; exact lt_irrefl _ h
+      have h0 := hinc0 x hx y hy h; have h1 := hdec1 x hx y hy h
+      rw [pg0, pg0] at h0; rw [pg1, pg1] at h1
+      exact dec_b ht (pt_inG x) (pt_inG y) (hne x y hxy) h0 h1
+    refine core ht hG (fun x => x.1.2) hmono
+      (fun x _ => ⟨(pt_inG x).2.2.1, (pt_inG x).2.2.2.1⟩) ?_ ?_ ?_
+    · intro u hu u' hu' x hx huu hGu hGu' hGx e1 e2 e3
+      have r : ∀ v ∈ S, G v = 1 → v.1.2 = 1 →
+          v.1.1 = x.1.1 ∨ (v.1.1 + x.1.1 = 3 ∧ v.1.1 ≤ 2 ∧ x.1.1 ≤ 2) ∨
+            (v.1.1 + x.1.1 = 2 * t - 1 ∧ t - 1 ≤ v.1.1 ∧ t - 1 ≤ x.1.1) := by
+        intro v hv hGv ev
+        have h0 := hinc0 v hv x hx (by omega); have h1 := hdec1 v hv x hx (by omega)
+        rw [pg0, pg0] at h0; rw [pg1, pg1] at h1
+        exact dec_col ht (pt_inG v) (pt_inG x) (by omega) h0 h1
+      have r1 := r u hu hGu e1; have r2 := r u' hu' hGu' e2
+      have i1 := pt_inG u; have i2 := pt_inG u'; have i3 := pt_inG x
+      unfold inG at i1 i2 i3
+      exact huu (pt_ext (by omega) (by omega))
+    · intro h3 w _ w' _ hww e1 e2
+      have := pt_inG w; have := pt_inG w'
+      unfold inG at *
+      exact hww (pt_ext (by omega) (by omega))
+    · intro y hy w hw w' hw' hww hyw hyw' ey ew ew'
+      have r : ∀ v ∈ S, G y < G v → v.1.2 = t →
+          y.1.1 = v.1.1 ∨ (y.1.1 + v.1.1 = 3 ∧ y.1.1 ≤ 2 ∧ v.1.1 ≤ 2) ∨
+            (y.1.1 + v.1.1 = 2 * t - 1 ∧ t - 1 ≤ y.1.1 ∧ t - 1 ≤ v.1.1) := by
+        intro v hv hGv ev
+        have h0 := hinc0 y hy v hv hGv; have h1 := hdec1 y hy v hv hGv
+        rw [pg0, pg0] at h0; rw [pg1, pg1] at h1
+        exact dec_col ht (pt_inG y) (pt_inG v) (by omega) h0 h1
+      have r1 := r w hw hyw ew; have r2 := r w' hw' hyw' ew'
+      have i1 := pt_inG w; have i2 := pt_inG w'; have i3 := pt_inG y
+      unfold inG at i1 i2 i3
+      exact hww (pt_ext (by omega) (by omega))
+
+/-! ### Theorem 3: adding a type by blocks -/
+
+/-- The counting core of the proof of Theorem 3: block numbers `1, …, m-1` that increase from
+group to group, where the blocks `1` and `m-1` have one point each. -/
+lemma core_blocks {m : ℕ} (hm : 4 ≤ m) {S : Finset α} {G : α → ℤ} (h : Grouped π m S G)
+    (β : α → ℕ) (hmono : ∀ x ∈ S, ∀ y ∈ S, G x < G y → β x < β y)
+    (hβ : ∀ x ∈ S, 1 ≤ β x ∧ β x ≤ m - 1)
+    (h1 : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → β x = 1 → β y = 1 → False)
+    (h2 : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → β x = m - 1 → β y = m - 1 → False) : False := by
+  obtain ⟨⟨u, hu, u', hu', huu, hGu, hGu'⟩, ⟨w, hw, w', hw', hww, hGw, hGw'⟩, hmid⟩ :=
+    fibers hm h
+  have hu2 : 2 ≤ β u ∨ 2 ≤ β u' := by
+    have := hβ u hu; have := hβ u' hu'
+    by_contra hc
+    exact h1 u hu u' hu' huu (by omega) (by omega)
+  have claim : ∀ v : ℕ, ∀ x ∈ S, G x = (v : ℤ) + 2 → v + 4 ≤ m → v + 3 ≤ β x := by
+    intro v
+    induction v with
+    | zero =>
+      intro x hx hGx _
+      have := hmono u hu x hx (by simp at hGx; omega)
+      have := hmono u' hu' x hx (by simp at hGx; omega)
+      omega
+    | succ v ih =>
+      intro x hx hGx hv
+      obtain ⟨y, hy, hGy⟩ := hmid ((v : ℤ) + 2) (by omega) (by push_cast at hGx ⊢; omega)
+      have := ih y hy hGy (by omega)
+      have := hmono y hy x hx (by push_cast at hGx; omega)
+      omega
+  have e1 := claim (m - 4) w hw (by push_cast [hm]; omega) (by omega)
+  have e2 := claim (m - 4) w' hw' (by push_cast [hm]; omega) (by omega)
+  have := hβ w hw; have := hβ w' hw'
+  exact h2 w hw w' hw' hww (by omega) (by omega)
+
+/-- The points of the new example: two single points (`inl false`, `inl true`) and `m - 3`
+copies of the old points. -/
+abbrev Blk (m : ℕ) (α : Type*) := Bool ⊕ (Fin (m - 3) × α)
+
+/-- The block number: `1` and `m - 1` for the single points, `j + 2` for the copy `j`. -/
+def bn (m : ℕ) : Blk m α → ℕ
+  | Sum.inl false => 1
+  | Sum.inl true => m - 1
+  | Sum.inr p => p.1.val + 2
+
+/-- The position inside a block. -/
+def inn (π : Fin (K + 1) → α → ℕ) (l : Fin (K + 1)) : Blk m α → ℕ
+  | Sum.inl _ => 0
+  | Sum.inr p => π l p.2
+
+/-- The new order `l` has the blocks in the order `1, …, m-1` for `l = 0` and for
+`l = i + 1` with `ε i`, and in the reverse order otherwise. -/
+def dir (ε : Fin K → Bool) (l : Fin (K + 1)) : Bool := Fin.cases true ε l
+
+lemma dir_zero (ε : Fin K → Bool) : dir ε 0 = true := by simp [dir]
+
+lemma dir_succ (ε : Fin K → Bool) (i : Fin K) : dir ε i.succ = ε i := by simp [dir]
+
+/-- The position of the block of `z` in the new order `l`. -/
+def bpos (m : ℕ) (ε : Fin K → Bool) (l : Fin (K + 1)) (z : Blk m α) : ℕ :=
+  if dir ε l then bn m z else m - bn m z
+
+/-- A bound for all old positions. -/
+def Mb (π : Fin (K + 1) → α → ℕ) : ℕ := 1 + ∑ l, ∑ x, π l x
+
+/-- The new orders. -/
+def piB (m : ℕ) (π : Fin (K + 1) → α → ℕ) (ε : Fin K → Bool) : Fin (K + 1) → Blk m α → ℕ :=
+  fun l z => bpos m ε l z * Mb π + inn π l z
+
+lemma card_Blk (m : ℕ) : Fintype.card (Blk m α) = 2 + (m - 3) * Fintype.card α := by
+  simp [Fintype.card_sum, Fintype.card_prod]
+
+lemma inn_lt (π : Fin (K + 1) → α → ℕ) (l : Fin (K + 1)) (z : Blk m α) : inn π l z < Mb π := by
+  rcases z with b | ⟨j, x⟩
+  · simp [inn, Mb]
+  · simp only [inn, Mb]
+    have h1 : π l x ≤ ∑ x', π l x' :=
+      single_le_sum (f := fun x' => π l x') (fun _ _ => Nat.zero_le _) (mem_univ x)
+    have h2 : ∑ x', π l x' ≤ ∑ l', ∑ x', π l' x' :=
+      single_le_sum (f := fun l' => ∑ x', π l' x') (fun _ _ => Nat.zero_le _) (mem_univ l)
+    omega
+
+lemma bn_range {m : ℕ} (hm : 4 ≤ m) (z : Blk m α) : 1 ≤ bn m z ∧ bn m z ≤ m - 1 := by
+  rcases z with (_ | _) | ⟨j, x⟩
+  · simp [bn]; omega
+  · simp [bn]; omega
+  · have := j.isLt; simp only [bn]; omega
+
+lemma bn_one {m : ℕ} (hm : 4 ≤ m) {z : Blk m α} (h : bn m z = 1) : z = Sum.inl false := by
+  rcases z with (_ | _) | ⟨j, x⟩
+  · rfl
+  · simp [bn] at h; omega
+  · simp [bn] at h
+
+lemma bn_top {m : ℕ} (hm : 4 ≤ m) {z : Blk m α} (h : bn m z = m - 1) : z = Sum.inl true := by
+  rcases z with (_ | _) | ⟨j, x⟩
+  · simp [bn] at h; omega
+  · rfl
+  · have := j.isLt; simp [bn] at h; omega
+
+lemma bn_eq {m : ℕ} (hm : 4 ≤ m) {z z' : Blk m α} (h : bn m z = bn m z') :
+    z = z' ∨ ∃ j x x', z = Sum.inr (j, x) ∧ z' = Sum.inr (j, x') := by
+  rcases z with b | ⟨j, x⟩ <;> rcases z' with b' | ⟨j', x'⟩
+  · left; cases b <;> cases b' <;> simp [bn] at h ⊢ <;> omega
+  · have := j'.isLt; cases b <;> simp [bn] at h <;> omega
+  · have := j.isLt; cases b' <;> simp [bn] at h <;> omega
+  · simp only [bn] at h
+    have hj : j = j' := Fin.ext (by omega)
+    subst hj
+    exact Or.inr ⟨j, x, x', rfl, rfl⟩
+
+lemma piB_lt_same (π : Fin (K + 1) → α → ℕ) (ε : Fin K → Bool) (l : Fin (K + 1))
+    (j : Fin (m - 3)) (x y : α) :
+    piB m π ε l (Sum.inr (j, x)) < piB m π ε l (Sum.inr (j, y)) ↔ π l x < π l y := by
+  show bpos m ε l (Sum.inr (j, x)) * Mb π + π l x < bpos m ε l (Sum.inr (j, y)) * Mb π + π l y ↔ _
+  have : bpos m ε l (Sum.inr (j, x) : Blk m α) = bpos m ε l (Sum.inr (j, y) : Blk m α) := by
+    simp [bpos, bn]
+  rw [this]
+  exact Nat.add_lt_add_iff_left
+
+lemma piB_lt_diff {m : ℕ} (hm : 4 ≤ m) (π : Fin (K + 1) → α → ℕ) (ε : Fin K → Bool)
+    (l : Fin (K + 1)) {z z' : Blk m α} (h : bn m z ≠ bn m z') :
+    piB m π ε l z < piB m π ε l z' ↔ (if dir ε l then bn m z < bn m z' else bn m z' < bn m z) := by
+  unfold piB
+  rw [lex_lt (inn_lt π l z) (inn_lt π l z')]
+  have r := bn_range hm z; have r' := bn_range hm z'
+  unfold bpos
+  split_ifs <;> constructor <;> intro <;> omega
+
+lemma piB_inj {m : ℕ} (hm : 4 ≤ m) (π : Fin (K + 1) → α → ℕ) (hπ : ∀ i, Function.Injective (π i))
+    (ε : Fin K → Bool) (l : Fin (K + 1)) : Function.Injective (piB m π ε l) := by
+  intro z z' e
+  obtain ⟨e1, e2⟩ := lex_eq (inn_lt π l z) (inn_lt π l z') e
+  have hb : bn m z = bn m z' := by
+    have := bn_range hm z; have := bn_range hm z'
+    unfold bpos at e1; split_ifs at e1 <;> omega
+  rcases bn_eq hm hb with h | ⟨j, x, x', rfl, rfl⟩
+  · exact h
+  · simp only [inn] at e2
+    rw [hπ l e2]
+
+lemma lt'_copy (π : Fin (K + 1) → α → ℕ) (ε δ : Fin K → Bool) (j : Fin (m - 3)) (x y : α) :
+    lt' (piB m π ε) δ (Sum.inr (j, x)) (Sum.inr (j, y)) ↔ lt' π δ x y := by
+  unfold lt'
+  simp only [piB_lt_same]
+
+lemma lt'_diff {m : ℕ} (hm : 4 ≤ m) {π : Fin (K + 1) → α → ℕ} {ε δ : Fin K → Bool}
+    {z z' : Blk m α} (h : lt' (piB m π ε) δ z z') (hne : bn m z ≠ bn m z') :
+    δ = ε ∧ bn m z < bn m z' := by
+  obtain ⟨h0, hi⟩ := h
+  rw [piB_lt_diff hm π ε 0 hne, dir_zero] at h0
+  simp only [if_true] at h0
+  refine ⟨funext fun i => ?_, h0⟩
+  have hi' := hi i
+  by_cases hδi : δ i = true
+  · rw [if_pos hδi, piB_lt_diff hm π ε _ hne, dir_succ] at hi'
+    cases hε : ε i
+    · rw [hε] at hi'; simp at hi'; omega
+    · rw [hδi]
+  · rw [if_neg hδi, piB_lt_diff hm π ε _ (Ne.symm hne), dir_succ] at hi'
+    cases hε : ε i
+    · simp at hδi; rw [hδi]
+    · rw [hε] at hi'; simp at hi'; omega
+
+/-- **The step of Theorem 3.** If the old caterpillars have no `m`-configuration and no pair of
+type `ε`, the new ones have no `m`-configuration, and every other type that did not occur still
+does not occur. They have `(m-3) n + 2` points (`card_Blk`). -/
+theorem block_step {m : ℕ} (hm : 4 ≤ m) (π : Fin (K + 1) → α → ℕ)
+    (hπ : ∀ i, Function.Injective (π i)) (hno : ∀ S G, ¬ Grouped π m S G) (ε : Fin K → Bool)
+    (hε : ∀ x y, ¬ lt' π ε x y) :
+    (∀ i, Function.Injective (piB m π ε i)) ∧ (∀ S G, ¬ Grouped (piB m π ε) m S G) ∧
+    (∀ δ, (∀ x y, ¬ lt' π δ x y) → δ ≠ ε → ∀ z z', ¬ lt' (piB m π ε) δ z z') := by
+  refine ⟨piB_inj hm π hπ ε, ?_, ?_⟩
+  swap
+  · intro δ hδ hne z z' hl
+    by_cases hb : bn m z = bn m z'
+    · rcases bn_eq hm hb with h | ⟨j, x, x', rfl, rfl⟩
+      · exact lt'_ne hl h
+      · exact hδ x x' ((lt'_copy π ε δ j x x').mp hl)
+    · exact hne (lt'_diff hm hl hb).1
+  intro S' G0 hG0
+  obtain ⟨G, hG, hinc0⟩ : ∃ G, Grouped (piB m π ε) m S' G ∧
+      ∀ a ∈ S', ∀ b ∈ S', G a < G b → piB m π ε 0 a < piB m π ε 0 b := by
+    rcases hG0.2.2.2.2 0 with h | h
+    · exact ⟨G0, hG0, h⟩
+    · refine ⟨_, grouped_flip hG0, fun a ha b hb hab => h b hb a ha ?_⟩
+      omega
+  obtain ⟨δ, hδ⟩ : ∃ δ : Fin K → Bool, ∀ i, δ i = true ↔
+      ∀ a ∈ S', ∀ b ∈ S', G a < G b → piB m π ε i.succ a < piB m π ε i.succ b :=
+    ⟨fun i => decide _, fun i => decide_eq_true_iff⟩
+  have hlt : ∀ x ∈ S', ∀ y ∈ S', G x < G y → lt' (piB m π ε) δ x y := by
+    intro x hx y hy h
+    refine ⟨hinc0 x hx y hy h, fun i => ?_⟩
+    by_cases hi : δ i = true
+    · rw [if_pos hi]; exact (hδ i).mp hi x hx y hy h
+    · rw [if_neg hi]
+      rcases hG.2.2.2.2 i.succ with h' | h'
+      · exact absurd ((hδ i).mpr h') hi
+      · exact h' x hx y hy h
+  by_cases hδε : δ = ε
+  · subst hδε
+    refine core_blocks hm hG (bn m) ?_ (fun x _ => bn_range hm x) ?_ ?_
+    · intro x hx y hy h
+      have hl := hlt x hx y hy h
+      by_cases hb : bn m x = bn m y
+      · exfalso
+        rcases bn_eq hm hb with e | ⟨j, a, a', rfl, rfl⟩
+        · rw [e] at h; exact lt_irrefl _ h
+        · exact hε a a' ((lt'_copy π _ _ j a a').mp hl)
+      · exact (lt'_diff hm hl hb).2
+    · intro x _ y _ hxy e1 e2; exact hxy ((bn_one hm e1).trans (bn_one hm e2).symm)
+    · intro x _ y _ hxy e1 e2; exact hxy ((bn_top hm e1).trans (bn_top hm e2).symm)
+  · obtain ⟨⟨u, hu, u', hu', huu, hGu, hGu'⟩, ⟨w, hw, w', hw', -, hGw, -⟩, -⟩ := fibers hm hG
+    have same : ∀ x ∈ S', ∀ y ∈ S', G x < G y → bn m x = bn m y := by
+      intro x hx y hy h
+      by_contra hne
+      exact hδε (lt'_diff hm (hlt x hx y hy h) hne).1
+    have hrg := hG.2.1
+    have all : ∀ x ∈ S', bn m x = bn m u := by
+      intro x hx
+      have := hrg x hx
+      rcases lt_or_eq_of_le this.1 with h | h
+      · exact (same u hu x hx (by omega)).symm
+      · rw [same x hx w hw (by omega), ← same u hu w hw (by omega)]
+    rcases u with b | ⟨j, a0⟩
+    · have e := all u' hu'
+      cases b
+      · exact huu (bn_one hm (by simpa [bn] using e)).symm
+      · exact huu (bn_top hm (by simpa [bn] using e)).symm
+    · set S := univ.filter (fun x => (Sum.inr (j, x) : Blk m α) ∈ S') with hS
+      have memS : ∀ z ∈ S', ∃ x, z = Sum.inr (j, x) := by
+        intro z hz
+        rcases bn_eq hm (all z hz) with e | ⟨j', x, x', e1, e2⟩
+        · exact ⟨a0, e⟩
+        · simp only [Sum.inr.injEq, Prod.mk.injEq] at e2
+          rw [e2.1]; exact ⟨x, e1⟩
+      have hcardS : S.card = m := by
+        rw [← hG.1]
+        let emb : α ↪ Blk m α := ⟨fun x => Sum.inr (j, x), fun x y h => by simpa using h⟩
+        have hmap : S.map emb = S' := by
+          ext z
+          simp only [mem_map, hS, mem_filter, mem_univ, true_and]
+          constructor
+          · rintro ⟨x, hx, rfl⟩; exact hx
+          · intro hz; obtain ⟨x, rfl⟩ := memS z hz; exact ⟨x, hz, rfl⟩
+        rw [← hmap, card_map]
+      have hne' : ∀ {x y : α}, x ≠ y → (Sum.inr (j, x) : Blk m α) ≠ Sum.inr (j, y) := by
+        intro x y h e; simp at e; exact h e
+      have mS : ∀ {x}, x ∈ S → (Sum.inr (j, x) : Blk m α) ∈ S' := fun hx => (mem_filter.mp hx).2
+      refine hno S (fun x => G (Sum.inr (j, x))) ⟨hcardS, fun x hx => hrg _ (mS hx), ?_, ?_, ?_⟩
+      · intro x hx y hy hxy e
+        exact hG.2.2.1 _ (mS hx) _ (mS hy) (hne' hxy) e
+      · intro x hx y hy z hz hxy hyz hxz e1 e2
+        exact hG.2.2.2.1 _ (mS hx) _ (mS hy) _ (mS hz) (hne' hxy) (hne' hyz) (hne' hxz) e1 e2
+      · intro l
+        rcases hG.2.2.2.2 l with h | h
+        · exact Or.inl fun x hx y hy hxy =>
+            (piB_lt_same π _ l j x y).mp (h _ (mS hx) _ (mS hy) hxy)
+        · exact Or.inr fun x hx y hy hxy =>
+            (piB_lt_same π _ l j y x).mp (h _ (mS hx) _ (mS hy) hxy)
+
+/-! ### Theorem 3: the start and the induction -/
+
+/-- The start of Theorem 3: the two orders of Section 4 as `π 0` (by `a + b`) and `π 1`
+(by `a - b`), and `π l = π 0` for `l ≥ 2`. -/
+def pb (t K : ℕ) : Fin (K + 1) → Pt t → ℕ := fun l => if l.val = 1 then pg t 1 else pg t 0
+
+lemma pb_inj {t : ℕ} (ht : 3 ≤ t) (K : ℕ) (l : Fin (K + 1)) : Function.Injective (pb t K l) := by
+  unfold pb; split_ifs
+  · exact pg_inj ht 1
+  · exact pg_inj ht 0
+
+lemma pb_nogroup {t K : ℕ} (ht : 3 ≤ t) (hK : 1 ≤ K) :
+    ∀ S G, ¬ Grouped (pb t K) (t + 1) S G := by
+  intro S G h
+  have h2 : Grouped (pg t) (t + 1) S G := by
+    obtain ⟨hc, hr, hti, h3, hm⟩ := h
+    refine ⟨hc, hr, hti, h3, fun l => ?_⟩
+    by_cases hl : l = 0
+    · subst hl
+      have e : pb t K 0 = pg t 0 := by unfold pb; rw [if_neg (by simp)]
+      rw [← e]; exact hm 0
+    · have hl1 : l = 1 := Fin.ext (by
+        have h1 := l.isLt; have h2 : l.val ≠ 0 := fun h => hl (Fin.ext h); show l.val = 1; omega)
+      subst hl1
+      have e : pb t K ⟨1, by omega⟩ = pg t 1 := by unfold pb; rw [if_pos rfl]
+      rw [← e]; exact hm _
+  exact (prop8 t ht).2.2 S h2.1 (agree_of_grouped h2)
+
+lemma pb_missing {t K : ℕ} (ε : Fin K → Bool) (hε : ¬ ∀ i : Fin K, 1 ≤ i.val → ε i = true) :
+    ∀ x y, ¬ lt' (pb t K) ε x y := by
+  intro x y h
+  push_neg at hε
+  obtain ⟨i, hi, hεi⟩ := hε
+  have h0 := h.1; have h1 := h.2 i
+  rw [if_neg hεi] at h1
+  have e1 : pb t K i.succ = pg t 0 := by unfold pb; rw [if_neg]; rw [Fin.val_succ]; omega
+  have e0 : pb t K 0 = pg t 0 := by unfold pb; rw [if_neg (by simp)]
+  rw [e1] at h1; rw [e0] at h0; omega
+
+lemma card_M0 {K : ℕ} (hK : 1 ≤ K) :
+    (univ.filter (fun ε : Fin K → Bool => ¬ ∀ i : Fin K, 1 ≤ i.val → ε i = true)).card
+      = 2 ^ K - 2 := by
+  have h := card_filter_add_card_filter_not (s := (univ : Finset (Fin K → Bool)))
+    (fun ε => ∀ i : Fin K, 1 ≤ i.val → ε i = true)
+  have hu : (univ : Finset (Fin K → Bool)).card = 2 ^ K := by simp [Fintype.card_fun]
+  have hC : (univ.filter (fun ε : Fin K → Bool => ∀ i : Fin K, 1 ≤ i.val → ε i = true)).card
+      = 2 := by
+    let e : Bool → (Fin K → Bool) := fun b i => if i.val = 0 then b else true
+    rw [card_eq_two]
+    refine ⟨e true, e false, ?_, ?_⟩
+    · intro h; have := congrFun h ⟨0, by omega⟩; simp [e] at this
+    · ext ε
+      simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton]
+      constructor
+      · intro hε
+        have key : ∀ b, ε ⟨0, by omega⟩ = b → ε = e b := by
+          intro b hb
+          funext i
+          by_cases hi : i.val = 0
+          · have : i = ⟨0, by omega⟩ := Fin.ext hi
+            rw [this]; simp [e, hb]
+          · simp only [e, if_neg hi]; exact hε i (by omega)
+        cases h0 : ε ⟨0, by omega⟩
+        · exact Or.inr (key false h0)
+        · exact Or.inl (key true h0)
+      · rintro (rfl | rfl) <;> intro i hi <;> simp [e] <;> omega
+  omega
+
+/-- `N_{2+r}` of Theorem 3: `N_2 = (m-3)(m+1)` and `N_{j+1} = (m-3) N_j + 2`. -/
+def Nr (m : ℕ) : ℕ → ℕ
+  | 0 => (m - 3) * (m + 1)
+  | r + 1 => (m - 3) * Nr m r + 2
+
+lemma induct (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) : ∀ r, r ≤ 2 ^ K - 2 →
+    ∃ (β : Type) (_ : Fintype β) (_ : DecidableEq β) (π : Fin (K + 1) → β → ℕ)
+      (M : Finset (Fin K → Bool)), (∀ i, Function.Injective (π i)) ∧
+      Fintype.card β = Nr m r ∧ (∀ S G, ¬ Grouped π m S G) ∧ M.card + r = 2 ^ K - 2 ∧
+      ∀ ε ∈ M, ∀ x y, ¬ lt' π ε x y := by
+  obtain ⟨t, rfl⟩ : ∃ t, m = t + 1 := ⟨m - 1, by omega⟩
+  intro r
+  induction r with
+  | zero =>
+    intro _
+    refine ⟨Pt t, inferInstance, inferInstance, pb t K,
+      univ.filter (fun ε : Fin K → Bool => ¬ ∀ i : Fin K, 1 ≤ i.val → ε i = true),
+      pb_inj (by omega) K, ?_, pb_nogroup (by omega) hK, ?_, ?_⟩
+    · rw [(prop8 t (by omega)).1]
+      simp only [Nr]
+      obtain ⟨n, rfl⟩ : ∃ n, t = n + 3 := ⟨t - 3, by omega⟩
+      rw [show n + 3 + 1 - 3 = n + 1 by omega, show n + 3 + 1 + 1 = n + 5 by omega]
+      have : (n + 3) ^ 2 = (n + 1) * (n + 5) + 4 := by ring
+      omega
+    · rw [card_M0 hK]; omega
+    · intro ε hε; exact pb_missing ε (mem_filter.mp hε).2
+  | succ r ih =>
+    intro hr
+    obtain ⟨β, _, _, π, M, hπ, hcard, hno, hM, hmiss⟩ := ih (by omega)
+    obtain ⟨ε, hεM⟩ : M.Nonempty := card_pos.mp (by omega)
+    obtain ⟨hπ', hno', hmiss'⟩ := block_step (m := t + 1) (by omega) π hπ hno ε (hmiss ε hεM)
+    refine ⟨Blk (t + 1) β, inferInstance, inferInstance, piB (t + 1) π ε, M.erase ε, hπ', ?_,
+      hno', ?_, ?_⟩
+    · rw [card_Blk, hcard]; simp only [Nr]; ring
+    · rw [card_erase_of_mem hεM]; omega
+    · intro δ hδ
+      exact hmiss' δ (hmiss δ (mem_erase.mp hδ).2) (mem_erase.mp hδ).1
+
+/-- **Theorem 3 of AMR-2026-055 (lower bound for `κ_k(m)`).** For `k = K + 1 ≥ 2` and `m ≥ 4`
+there are `k` caterpillars on `N_{2^(k-1)}` leaves that agree on no set of `m` leaves, where
+`N_2 = (m-3)(m+1)` and `N_{j+1} = (m-3) N_j + 2`; so `κ_k(m) > N_{2^(k-1)}`. -/
+theorem theorem3 (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    ∃ (β : Type) (_ : Fintype β) (_ : DecidableEq β) (π : Fin (K + 1) → β → ℕ),
+      (∀ i, Function.Injective (π i)) ∧ Fintype.card β = Nr m (2 ^ K - 2) ∧
+      ∀ S : Finset β, S.card = m → ¬ Agree π S := by
+  obtain ⟨β, _, _, π, M, hπ, hcard, hno, -, -⟩ := induct K m hK hm (2 ^ K - 2) le_rfl
+  refine ⟨β, inferInstance, inferInstance, π, hπ, hcard, fun S hS hA => ?_⟩
+  obtain ⟨G, hG⟩ := grouped_of_agree hm hπ hS hA
+  exact hno S G hG
+
+
+end Caterpillars
+
+namespace Caterpillars
+
+lemma Nr4 : ∀ r, Nr 4 r = 5 + 2 * r
+  | 0 => rfl
+  | r + 1 => by simp only [Nr, Nr4 r]; omega
+
+/-- The lower bound for `m = 4`: `k = K + 2` caterpillars on `2^k + 1` leaves that agree on no
+four leaves. -/
+theorem lower4 (K : ℕ) :
+    ∃ (β : Type) (_ : Fintype β) (_ : DecidableEq β) (π : Fin (K + 2) → β → ℕ),
+      (∀ i, Function.Injective (π i)) ∧ Fintype.card β = 2 ^ (K + 2) + 1 ∧
+      ∀ S : Finset β, S.card = 4 → ¬ Agree π S := by
+  obtain ⟨β, i1, i2, π, hπ, hcard, hno⟩ := theorem3 (K + 1) 4 (by omega) le_rfl
+  refine ⟨β, i1, i2, π, hπ, ?_, hno⟩
+  rw [hcard, Nr4]
+  have : 2 ≤ 2 ^ (K + 1) := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ (K + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+  rw [pow_succ 2 (K + 1)]
+  omega
+
+end Caterpillars
+
+namespace OneCat
+
+namespace P4
+
+open Caterpillars in
+/-- **The lower bound of Theorem 1 of AMR-2026-068.** `2^k + 2 ≤ P_k(4)` for all `k ≥ 2` (here
+`k = K + 2`), with common agreement sets as defined in the note (`PKnumT`). -/
+theorem P4_lower (K : ℕ) : 2 ^ (K + 2) + 2 ≤ PKnumT K 4 := by
+  rw [PKnumT_eq_PKnum]
+  refine le_csInf ⟨_, mem_PKset4 K⟩ (fun n hn => ?_)
+  by_contra hlt
+  obtain ⟨β, _, _, π, hπ, hcard, hno⟩ := lower4 K
+  have hpos : 0 < Fintype.card β := by rw [hcard]; exact Nat.succ_pos _
+  have hne : Nonempty β := Fintype.card_pos_iff.mp hpos
+  set g := Function.invFun (π 0) with hgdef
+  have hg : ∀ x, g (π 0 x) = x := Function.leftInverse_invFun (hπ 0)
+  set g' := Function.invFun (π (Fin.last (K + 1))) with hg'def
+  have hg' : ∀ x, g' (π (Fin.last (K + 1)) x) = x :=
+    Function.leftInverse_invFun (hπ (Fin.last (K + 1)))
+  set L' : Finset ℕ := univ.image (π (Fin.last (K + 1))) with hL'
+  set h : ℕ → ℕ := fun y => π 0 (g' y) with hh
+  have hL'ne : L'.Nonempty := univ_nonempty.image _
+  obtain ⟨cw, cl, -⟩ := catS_props hL'ne
+  have hinj : Set.InjOn h (catS L').leaves := by
+    intro y hy y' hy' e
+    rw [cl, coe_image] at hy hy'
+    obtain ⟨x, -, rfl⟩ := hy
+    obtain ⟨x', -, rfl⟩ := hy'
+    simp only [hh, hg'] at e
+    rw [hπ 0 e]
+  set T := (catS L').map h with hT
+  have hTl : T.leaves = univ.image (π 0) := by
+    rw [hT, leaves_map, cl, hL', image_image]
+    congr 1
+    funext x
+    simp [hh, hg']
+  have hTw : T.WF := WF_map cw hinj
+  have hTc : T.leaves.card = 2 ^ (K + 2) + 1 := by
+    rw [hTl, card_image_of_injective _ (hπ 0), card_univ, hcard]
+  set σ : Fin K → ℕ → ℕ := fun j y => π j.succ.castSucc (g y) with hσdef
+  have hσ : ∀ j, Set.InjOn (σ j) T.leaves := by
+    intro j y hy y' hy' e
+    rw [hTl, coe_image] at hy hy'
+    obtain ⟨x, -, rfl⟩ := hy
+    obtain ⟨x', -, rfl⟩ := hy'
+    simp only [hσdef, hg] at e
+    rw [hπ _ e]
+  obtain ⟨S, hS, hS4, hA⟩ := hn T hTw (by omega) σ hσ
+  set S' : Finset β := univ.filter (fun x => π 0 x ∈ S) with hS'
+  have hSS : S'.image (π 0) = S := by
+    ext y
+    simp only [hS', mem_image, mem_filter, mem_univ, true_and]
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact hx
+    · intro hy
+      have : y ∈ univ.image (π 0) := hTl ▸ hS hy
+      obtain ⟨x, -, rfl⟩ := mem_image.mp this
+      exact ⟨x, hy, rfl⟩
+  have hS'4 : S'.card = 4 := by
+    rw [← hS4, ← hSS, card_image_of_injective _ (hπ 0)]
+  refine hno S' hS'4 (fun i j a ha b hb c hc d hd hab hac had hbc hbd hcd => ?_)
+  have mS : ∀ {x}, x ∈ S' → π 0 x ∈ S := fun hx => (mem_filter.mp hx).2
+  have ne : ∀ {x y}, x ≠ y → π 0 x ≠ π 0 y := fun hxy e => hxy (hπ 0 e)
+  have mL : ∀ x, π (Fin.last (K + 1)) x ∈ (catS L').leaves := fun x => by
+    rw [cl]; exact mem_image_of_mem _ (mem_univ x)
+  have key : ∀ l, Q (π l) a b c d ↔ Q (π 0) a b c d := by
+    intro l
+    have h0 : Q (π 0) a b c d ↔ Qc (π 0 a) (π 0 b) (π 0 c) (π 0 d) := Iff.rfl
+    induction l using Fin.lastCases with
+    | last =>
+      have e1 := hA.1 _ (mS ha) _ (mS hb) _ (mS hc) _ (mS hd) (ne hab) (ne hac) (ne had)
+        (ne hbc) (ne hbd) (ne hcd)
+      have e2 := Qt_map hinj (mL a) (mL b) (mL c) (mL d)
+      have e3 := catS_qt hL'ne (cl ▸ mL a) (cl ▸ mL b) (cl ▸ mL c) (cl ▸ mL d)
+        (fun e => hab (hπ _ e)) (fun e => hcd (hπ _ e))
+      simp only [hh, hg'] at e2
+      rw [h0, e1, hT, e2, e3]
+      exact Iff.rfl
+    | cast j =>
+      induction j using Fin.cases with
+      | zero => exact Iff.rfl
+      | succ j =>
+        have e1 := hA.2 j _ (mS ha) _ (mS hb) _ (mS hc) _ (mS hd) (ne hab) (ne hac) (ne had)
+          (ne hbc) (ne hbd) (ne hcd)
+        simp only [QcF, hσdef, hg] at e1
+        rw [h0, e1]
+        exact Iff.rfl
+  exact (key i).trans (key j).symm
+
+end P4
+
+end OneCat
+
+
+namespace OneCat
+
+namespace P4
+
+/-- **Theorem 1 of AMR-2026-068, both bounds.** `2^k + 2 ≤ P_k(4) ≤ 5 · 2^(k-2) + 1` for all
+`k ≥ 2` (here `k = K + 2`), with common agreement sets as defined in the note (`PKnumT`). -/
+theorem P4_bounds (K : ℕ) : 2 ^ (K + 2) + 2 ≤ PKnumT K 4 ∧ PKnumT K 4 ≤ 5 * 2 ^ K + 1 :=
+  ⟨P4_lower K, P4_upper K⟩
+
+end P4
+
+end OneCat
+
+
+/-!
+# AMR-2026-068, Theorem 2: `P_k(m) ≥ x_q + 1` (added in version 3 of this file)
+
+Here `q = 2^(k-2) = 2^K`, `x_1 = p_{m-1}` and `x_{j+1} = p_{m-3} x_j + 2` (`T2.xs`). The proof
+follows Section 4 of the note.
+
+* `T0` and `B1` are the trees of [1, Theorem 1] for `r = m - 4` and `r = m - 2`, with the leaves
+  `0, …, p_{r+1} - 1` (`base_tree`).
+* One level (`wT`): the rooted tree `((z, T0), z')` in which each leaf `c` of `T0` is replaced
+  by a copy of the tree `B` of the inner levels. The leaves are numbers: `z = 0`, the leaf `y`
+  of the copy at `c` is `1 + (c * N + y)`, and `z' = n0 * N + 1`, so that the order of `ℕ` is
+  the lexicographic order with `z` as the coordinate `-1` and `z'` as the coordinate `n0`.
+* The orders (`wS`): the coordinate in the direction of the type `e` of the level, the inner
+  letter by the inner orders. A type is `e : Fin K → Bool`; the first caterpillar, the order of
+  `ℕ`, has the direction "increasing" at every level, so the types are the vectors with first
+  component `1` of the note.
+* `gT`, `gS`, `gN`: the levels for a list of types, the innermost one being `B1` with the orders
+  given by its type `b` (each order is the order of `ℕ` or its reversal).
+* `g_props`: the tree is a binary tree with the leaves `0, …, x_j - 1`, the orders are injective,
+  and two leaves `x < y` are ordered as in one of the types (`ltE`).
+* `step`: one level of the induction in the claim, with the parts (1), (2), (3) and the count
+  of the note; `claim`: the claim; `P4.T2_lower`: the theorem.
+-/
+
+namespace OneCat
+
+namespace T2
+
+open BT
+
+variable {K : ℕ}
+
+/-- One level: the leaf `0`, the copies `1 + (c * N + y)` of `B` at the leaves `c` of `T0`, and
+the leaf `n0 * N + 1`, as the rooted tree `((0, T0[B]), n0 * N + 1)`. -/
+def wT (T0 : BT) (n0 : ℕ) (B : BT) (N : ℕ) : BT :=
+  node (node (leaf 0) ((prodT T0 B N).map (· + 1))) (leaf (n0 * N + 1))
+
+/-- The orders of one level: lexicographic, the outer letter (the coordinate, with `0` as `-1`
+and `n0 * N + 1` as `n0`) in the direction `e i`, the inner one by `σ i`. -/
+def wS (n0 : ℕ) (σ : Fin K → ℕ → ℕ) (e : Fin K → Bool) (N : ℕ) : Fin K → ℕ → ℕ :=
+  fun i z => if z = 0 then (if e i then 0 else n0 * N + 1)
+    else if n0 * N + 1 ≤ z then (if e i then n0 * N + 1 else 0)
+    else 1 + (flp (e i) n0 ((z - 1) / N) * N + σ i ((z - 1) % N))
+
+/-- The number of leaves `x_j`. -/
+def gN (n0 x1 : ℕ) : List (Fin K → Bool) → ℕ
+  | [] => x1
+  | _ :: l => n0 * gN n0 x1 l + 2
+
+/-- The tree `B_j`, with the outer levels given by the list. -/
+def gT (T0 B1 : BT) (n0 x1 : ℕ) : List (Fin K → Bool) → BT
+  | [] => B1
+  | _ :: l => wT T0 n0 (gT T0 B1 n0 x1 l) (gN n0 x1 l)
+
+/-- The orders: the innermost level has the type `b`, the outer ones those of the list. -/
+def gS (n0 x1 : ℕ) (b : Fin K → Bool) : List (Fin K → Bool) → Fin K → ℕ → ℕ
+  | [] => fun i y => flp (b i) x1 y
+  | e :: l => wS n0 (gS n0 x1 b l) e (gN n0 x1 l)
+
+section W
+
+variable {T0 B : BT} {n0 N : ℕ}
+
+lemma wT_props (hT0 : T0.WF) (hT0l : T0.leaves = range n0) (hB : B.WF)
+    (hBl : B.leaves = range N) (hN : 0 < N) :
+    (wT T0 n0 B N).WF ∧ (wT T0 n0 B N).leaves = range (n0 * N + 2) := by
+  have hP := prodT_WF hT0 hB hBl hN
+  have hPl := prodT_leaves hT0l hBl hN
+  have hinj : Set.InjOn (· + 1) (prodT T0 B N).leaves := fun u _ v _ h => by simpa using h
+  have hml : ((prodT T0 B N).map (· + 1)).leaves = (range (n0 * N)).image (· + 1) := by
+    rw [leaves_map, hPl]
+  refine ⟨?_, ?_⟩
+  · simp only [wT, WF_node, WF_leaf, true_and, leaves_node, leaves_leaf, hml]
+    refine ⟨⟨WF_map hP hinj, ?_⟩, ?_⟩
+    · rw [disjoint_singleton_left, mem_image]
+      rintro ⟨y, -, h⟩; omega
+    · rw [disjoint_singleton_right, mem_union, mem_singleton, mem_image]
+      rintro (h | ⟨y, hy, h⟩)
+      · omega
+      · rw [mem_range] at hy; omega
+  · ext z
+    simp only [wT, leaves_node, leaves_leaf, hml, mem_union, mem_singleton, mem_image, mem_range]
+    constructor
+    · rintro ((rfl | ⟨y, hy, rfl⟩) | rfl) <;> omega
+    · intro hz
+      by_cases h0 : z = 0
+      · exact Or.inl (Or.inl h0)
+      · by_cases h1 : z = n0 * N + 1
+        · exact Or.inr h1
+        · exact Or.inl (Or.inr ⟨z - 1, by omega, by omega⟩)
+
+/-- The values of the orders on the copies. -/
+lemma wS_blk {σ : Fin K → ℕ → ℕ} {e : Fin K → Bool} (i : Fin K) {z : ℕ} (h0 : z ≠ 0)
+    (h1 : z < n0 * N + 1) :
+    wS n0 σ e N i z = 1 + (flp (e i) n0 ((z - 1) / N) * N + σ i ((z - 1) % N)) := by
+  simp only [wS, h0, if_false, show ¬ n0 * N + 1 ≤ z by omega]
+
+lemma wS_zero {σ : Fin K → ℕ → ℕ} {e : Fin K → Bool} (i : Fin K) :
+    wS n0 σ e N i 0 = if e i then 0 else n0 * N + 1 := by
+  simp [wS]
+
+lemma wS_top {σ : Fin K → ℕ → ℕ} {e : Fin K → Bool} (i : Fin K) :
+    wS n0 σ e N i (n0 * N + 1) = if e i then n0 * N + 1 else 0 := by
+  simp [wS]
+
+/-- A block value is below `n0 * N`. -/
+lemma blk_bound {c r : ℕ} (hc : c < n0) (hr : r < N) : c * N + r < n0 * N := by
+  have : (c + 1) * N ≤ n0 * N := Nat.mul_le_mul_right _ hc
+  rw [add_mul, one_mul] at this; omega
+
+lemma coord_lt {z : ℕ} (hN : 0 < N) (h0 : z ≠ 0) (h1 : z < n0 * N + 1) : (z - 1) / N < n0 :=
+  (Nat.div_lt_iff_lt_mul hN).mpr (by omega)
+
+lemma wS_blk_range {σ : Fin K → ℕ → ℕ} {e : Fin K → Bool} (hN : 0 < N)
+    (hσ : ∀ i, ∀ y < N, σ i y < N) (i : Fin K) {z : ℕ} (h0 : z ≠ 0) (h1 : z < n0 * N + 1) :
+    1 ≤ wS n0 σ e N i z ∧ wS n0 σ e N i z ≤ n0 * N := by
+  rw [wS_blk i h0 h1]
+  have := blk_bound (flp_lt (e i) (coord_lt hN h0 h1)) (hσ i _ (Nat.mod_lt (z - 1) hN))
+  omega
+
+lemma wS_props {σ : Fin K → ℕ → ℕ} (e : Fin K → Bool) (hN : 0 < N)
+    (hσ : ∀ i, ∀ y < N, σ i y < N) (hinj : ∀ i, Set.InjOn (σ i) (range N)) :
+    (∀ i, ∀ z < n0 * N + 2, wS n0 σ e N i z < n0 * N + 2) ∧
+      ∀ i, Set.InjOn (wS n0 σ e N i) (range (n0 * N + 2)) := by
+  refine ⟨fun i z hz => ?_, fun i z hz z' hz' h => ?_⟩
+  · by_cases h0 : z = 0
+    · subst h0; rw [wS_zero]; split_ifs <;> omega
+    · by_cases h1 : z = n0 * N + 1
+      · subst h1; rw [wS_top]; split_ifs <;> omega
+      · have := wS_blk_range (n0 := n0) (e := e) hN hσ i h0 (by omega); omega
+  · rw [coe_range, Set.mem_Iio] at hz hz'
+    have key : ∀ {u v : ℕ}, u < n0 * N + 2 → v < n0 * N + 2 → u ≠ 0 → u ≠ n0 * N + 1 →
+        wS n0 σ e N i u = wS n0 σ e N i v → v ≠ 0 ∧ v ≠ n0 * N + 1 := by
+      intro u v hu hv hu0 hu1 h
+      have := wS_blk_range (n0 := n0) (e := e) hN hσ i hu0 (by omega)
+      refine ⟨fun hv0 => ?_, fun hv1 => ?_⟩
+      · subst hv0; rw [wS_zero] at h; split_ifs at h <;> omega
+      · subst hv1; rw [wS_top] at h; split_ifs at h <;> omega
+    by_cases h0 : z = 0
+    · subst h0
+      by_cases h0' : z' = 0
+      · exact h0'.symm
+      · by_cases h1' : z' = n0 * N + 1
+        · subst h1'; rw [wS_zero, wS_top] at h; split_ifs at h <;> omega
+        · exact absurd rfl (key hz' hz h0' h1' h.symm).1
+    · by_cases h1 : z = n0 * N + 1
+      · subst h1
+        by_cases h0' : z' = 0
+        · subst h0'; rw [wS_zero, wS_top] at h; split_ifs at h <;> omega
+        · by_cases h1' : z' = n0 * N + 1
+          · exact h1'.symm
+          · exact absurd rfl (key hz' hz h0' h1' h.symm).2
+      · obtain ⟨h0', h1'⟩ := key hz hz' h0 h1 h
+        rw [wS_blk i h0 (by omega), wS_blk i h0' (by omega)] at h
+        have hc := coord_lt (n0 := n0) hN h0 (show z < n0 * N + 1 by omega)
+        have hc' := coord_lt (n0 := n0) hN h0' (show z' < n0 * N + 1 by omega)
+        have hr := hσ i _ (Nat.mod_lt (z - 1) hN)
+        have hr' := hσ i _ (Nat.mod_lt (z' - 1) hN)
+        have h2 : flp (e i) n0 ((z - 1) / N) * N + σ i ((z - 1) % N) =
+            flp (e i) n0 ((z' - 1) / N) * N + σ i ((z' - 1) % N) := by omega
+        have e1 := congrArg (· / N) h2
+        have e2 := congrArg (· % N) h2
+        simp only [blk_div hr, blk_div hr'] at e1
+        simp only [blk_mod hr, blk_mod hr'] at e2
+        have ec : (z - 1) / N = (z' - 1) / N := by
+          have a := flp_lt_iff (e i) hc hc'
+          have b := flp_lt_iff (e i) hc' hc
+          rw [e1] at a b
+          simp only [lt_irrefl, false_iff] at a b
+          split_ifs at a b <;> omega
+        have er : (z - 1) % N = (z' - 1) % N :=
+          hinj i (by rw [coe_range, Set.mem_Iio]; exact Nat.mod_lt _ hN)
+            (by rw [coe_range, Set.mem_Iio]; exact Nat.mod_lt _ hN) e2
+        have := Nat.div_add_mod' (z - 1) N
+        have := Nat.div_add_mod' (z' - 1) N
+        rw [ec, er] at *
+        omega
+
+/-- The types of the pairs: those of the inner level, and the new type `e`. -/
+lemma wS_typ {σ : Fin K → ℕ → ℕ} (e : Fin K → Bool) {U : List (Fin K → Bool)} (hN : 0 < N)
+    (hσ : ∀ i, ∀ y < N, σ i y < N)
+    (htyp : ∀ x < N, ∀ y < N, x < y → ∃ ε ∈ U, ltE σ ε x y) :
+    ∀ x < n0 * N + 2, ∀ y < n0 * N + 2, x < y → ∃ ε ∈ e :: U, ltE (wS n0 σ e N) ε x y := by
+  intro x hx y hy hxy
+  by_cases hx0 : x = 0
+  · subst hx0
+    refine ⟨e, List.mem_cons_self, hxy, fun i => ?_⟩
+    rw [wS_zero]
+    by_cases hy1 : y = n0 * N + 1
+    · subst hy1; rw [wS_top]; split_ifs <;> omega
+    · have := wS_blk_range (e := e) hN hσ i (by omega) (show y < n0 * N + 1 by omega)
+      split_ifs <;> omega
+  · have hxr := fun i => wS_blk_range (e := e) hN hσ (n0 := n0) i hx0 (show x < n0 * N + 1 by omega)
+    by_cases hy1 : y = n0 * N + 1
+    · subst hy1
+      refine ⟨e, List.mem_cons_self, hxy, fun i => ?_⟩
+      rw [wS_top]; have := hxr i; split_ifs <;> omega
+    · have hc := coord_lt (n0 := n0) hN hx0 (show x < n0 * N + 1 by omega)
+      have hc' := coord_lt (n0 := n0) hN (show y ≠ 0 by omega) (show y < n0 * N + 1 by omega)
+      have hlt := (lt_iff_blk hN (x - 1) (y - 1)).mp (by omega)
+      rcases hlt with hlt | ⟨heq, hlt⟩
+      · refine ⟨e, List.mem_cons_self, hxy, fun i => ?_⟩
+        rw [wS_blk i hx0 (by omega), wS_blk i (by omega) (by omega)]
+        have hr := hσ i _ (Nat.mod_lt (x - 1) hN)
+        have hr' := hσ i _ (Nat.mod_lt (y - 1) hN)
+        have a := flp_lt_iff (e i) hc hc'
+        have b := flp_lt_iff (e i) hc' hc
+        split_ifs at a b ⊢ with he
+        · have := (blk_lt hr hr').mpr (Or.inl (a.mpr hlt)); omega
+        · have := (blk_lt hr' hr).mpr (Or.inl (b.mpr hlt)); omega
+      · obtain ⟨ε, hε, -, hl⟩ := htyp _ (Nat.mod_lt _ hN) _ (Nat.mod_lt _ hN) hlt
+        refine ⟨ε, List.mem_cons_of_mem _ hε, hxy, fun i => ?_⟩
+        rw [wS_blk i hx0 (by omega), wS_blk i (by omega) (by omega), heq]
+        have hr := hσ i _ (Nat.mod_lt (x - 1) hN)
+        have hr' := hσ i _ (Nat.mod_lt (y - 1) hN)
+        have := hl i
+        split_ifs at this ⊢
+        · have := (blk_lt (a := flp (e i) n0 ((y - 1) / N)) (b := flp (e i) n0 ((y - 1) / N)) hr hr').mpr (Or.inr ⟨rfl, this⟩); omega
+        · have := (blk_lt (a := flp (e i) n0 ((y - 1) / N)) (b := flp (e i) n0 ((y - 1) / N)) hr' hr).mpr (Or.inr ⟨rfl, this⟩); omega
+
+end W
+
+/-- The construction over a list of levels: the tree, its leaves, the orders and the types. -/
+theorem g_props {T0 B1 : BT} {n0 x1 : ℕ} (hT0 : T0.WF) (hT0l : T0.leaves = range n0)
+    (hB1 : B1.WF) (hB1l : B1.leaves = range x1) (hx1 : 0 < x1) (b : Fin K → Bool) :
+    ∀ l : List (Fin K → Bool),
+      (gT T0 B1 n0 x1 l).WF ∧ (gT T0 B1 n0 x1 l).leaves = range (gN n0 x1 l) ∧
+      0 < gN n0 x1 l ∧ (∀ i, ∀ y < gN n0 x1 l, gS n0 x1 b l i y < gN n0 x1 l) ∧
+      (∀ i, Set.InjOn (gS n0 x1 b l i) (range (gN n0 x1 l))) ∧
+      ∀ x < gN n0 x1 l, ∀ y < gN n0 x1 l, x < y → ∃ ε ∈ l ++ [b], ltE (gS n0 x1 b l) ε x y
+  | [] => by
+    refine ⟨hB1, hB1l, hx1, fun i y hy => flp_lt _ hy, fun i u hu v hv h => ?_,
+      fun x hx y hy hxy => ⟨b, by simp, hxy, fun i => ?_⟩⟩
+    · rw [coe_range, Set.mem_Iio] at hu hv
+      simp only [gS, gN] at h hu hv
+      have a := flp_lt_iff (b i) hu hv
+      have c := flp_lt_iff (b i) hv hu
+      rw [h] at a c
+      simp only [lt_irrefl, false_iff] at a c
+      split_ifs at a c <;> omega
+    · simp only [gS, gN] at hx hy ⊢
+      have a := flp_lt_iff (b i) hx hy
+      have c := flp_lt_iff (b i) hy hx
+      split_ifs at a c ⊢
+      · exact a.mpr hxy
+      · exact c.mpr hxy
+  | e :: l => by
+    obtain ⟨hw, hl, hp, hσ, hinj, htyp⟩ := g_props hT0 hT0l hB1 hB1l hx1 b l
+    obtain ⟨hw', hl'⟩ := wT_props hT0 hT0l hw hl hp
+    obtain ⟨hσ', hinj'⟩ := wS_props (n0 := n0) e hp hσ hinj
+    refine ⟨hw', hl', by simp only [gN]; omega, hσ', hinj', ?_⟩
+    have := wS_typ (n0 := n0) e hp hσ htyp
+    simpa only [gS, gN, List.cons_append] using this
+
+/-- The trees of [1, Theorem 1] with the leaves `0, …, p_{r+1} - 1`. -/
+lemma base_tree (r : ℕ) : ∃ T : BT, T.WF ∧ T.leaves = range (pell (r + 1)) ∧
+    ∀ S ⊆ T.leaves, AgS T S → S.card ≤ r + 1 := by
+  obtain ⟨T, w, c, s⟩ := lower_bound r
+  refine ⟨T.map (ren T 0), WF_map w (ren_strictMonoOn T 0).injOn, ?_,
+    small_map (ren_strictMonoOn T 0) s⟩
+  rw [ren_leaves, c, zero_add, range_eq_Ico]
+
+/-- `x_j` of Theorem 2: `x_1 = p_{m-1}`, `x_{j+1} = p_{m-3} x_j + 2` (and `x_0 = 0`). -/
+def xs (m : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | 1 => pell (m - 1)
+  | j + 2 => pell (m - 3) * xs m (j + 1) + 2
+
+lemma gN_eq (m : ℕ) : ∀ l : List (Fin K → Bool),
+    gN (pell (m - 3)) (pell (m - 1)) l = xs m (l.length + 1)
+  | [] => rfl
+  | _ :: l => by simp only [gN, gN_eq m l, List.length_cons, xs]
+
+end T2
+
+end OneCat
+
+namespace OneCat
+
+namespace T2
+
+open BT
+
+variable {K : ℕ}
+
+/-! ### The tree of one level as copies -/
+
+lemma map_map' (f g : ℕ → ℕ) : ∀ T : BT, (T.map f).map g = T.map (fun y => g (f y))
+  | leaf _ => rfl
+  | node l r => by simp only [BT.map, map_map' f g l, map_map' f g r]
+
+lemma map_bind' (f : ℕ → BT) (g : ℕ → ℕ) :
+    ∀ T : BT, (T.bind f).map g = T.bind (fun c => (f c).map g)
+  | leaf _ => rfl
+  | node l r => by simp only [BT.bind, BT.map, map_bind' f g l, map_bind' f g r]
+
+/-- The copy of `B` at the coordinate `c`. -/
+def cp (B : BT) (N c : ℕ) : BT := B.map (fun y => c * N + y + 1)
+
+lemma sub_bind (f : ℕ → BT) {c : ℕ} : ∀ {T : BT}, c ∈ T.leaves → Sub (f c) (T.bind f)
+  | leaf a, h => by
+    rw [leaves_leaf, mem_singleton] at h
+    subst h; exact Sub.refl _
+  | node l r, h => by
+    rw [leaves_node, mem_union] at h
+    show Sub (f c) (node (l.bind f) (r.bind f))
+    rcases h with h | h
+    · exact Sub.left _ (sub_bind f h)
+    · exact Sub.right _ (sub_bind f h)
+
+/-- The coordinate, shifted by one: `0` for the leaf `0`, `c + 1` on the copy at `c`, and
+`n0 + 1` for the last leaf. -/
+def cd (n0 N z : ℕ) : ℕ := if z = 0 then 0 else if n0 * N + 1 ≤ z then n0 + 1 else (z - 1) / N + 1
+
+section C
+
+variable {T0 B : BT} {n0 N : ℕ} {σ : Fin K → ℕ → ℕ} {e : Fin K → Bool}
+
+lemma wT_eq : wT T0 n0 B N = node (node (leaf 0) (T0.bind (cp B N))) (leaf (n0 * N + 1)) := by
+  simp only [wT, prodT, map_bind', map_map']
+  rfl
+
+lemma mem_cp (hBl : B.leaves = range N) (hN : 0 < N) (c a : ℕ) :
+    a ∈ (cp B N c).leaves ↔ a ≠ 0 ∧ (a - 1) / N = c := by
+  rw [cp, leaves_map, mem_image]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    rw [hBl, mem_range] at hy
+    refine ⟨by omega, ?_⟩
+    rw [show c * N + y + 1 - 1 = c * N + y by omega]
+    exact blk_div hy
+  · rintro ⟨h0, h⟩
+    refine ⟨(a - 1) % N, by rw [hBl, mem_range]; exact Nat.mod_lt _ hN, ?_⟩
+    have := Nat.div_add_mod' (a - 1) N
+    rw [h] at this
+    omega
+
+lemma sub_cp {c : ℕ} (hc : c ∈ T0.leaves) : Sub (cp B N c) (wT T0 n0 B N) := by
+  rw [wT_eq]; exact Sub.left _ (Sub.right _ (sub_bind _ hc))
+
+lemma trip_wT {a b c : ℕ} (ha0 : a ≠ 0) (hat : a ≠ n0 * N + 1) (hc0 : c ≠ 0)
+    (hct : c ≠ n0 * N + 1) :
+    (wT T0 n0 B N).trip a b c ↔ (T0.bind (cp B N)).trip a b c := by
+  rw [wT_eq]
+  simp [trip_node, ha0, hat, hc0, hct]
+
+lemma cd_blk {z : ℕ} (h0 : z ≠ 0) (ht : z < n0 * N + 1) : cd n0 N z = (z - 1) / N + 1 := by
+  simp only [cd, h0, if_false, show ¬ n0 * N + 1 ≤ z by omega]
+
+lemma cd_zero : cd n0 N 0 = 0 := by simp [cd]
+
+lemma cd_top : cd n0 N (n0 * N + 1) = n0 + 1 := by simp [cd]
+
+lemma cd_le (hN : 0 < N) {x : ℕ} (hx : x < n0 * N + 2) : cd n0 N x ≤ n0 + 1 := by
+  unfold cd
+  split_ifs with h1 h2
+  · omega
+  · omega
+  · have := coord_lt (n0 := n0) hN h1 (show x < n0 * N + 1 by omega); omega
+
+/-- The natural order is lexicographic. -/
+lemma lt_of_cd (hN : 0 < N) {x y : ℕ} (hx : x < n0 * N + 2) (hy : y < n0 * N + 2)
+    (h : cd n0 N x < cd n0 N y) : x < y := by
+  by_cases hx0 : x = 0
+  · subst hx0
+    by_contra hc
+    have : y = 0 := by omega
+    subst this; exact lt_irrefl _ h
+  by_cases hxt : n0 * N + 1 ≤ x
+  · have := cd_le (n0 := n0) hN hy
+    rw [show cd n0 N x = n0 + 1 by simp [cd, hx0, hxt]] at h; omega
+  by_cases hy0 : y = 0
+  · subst hy0; rw [cd_zero] at h; omega
+  by_cases hyt : n0 * N + 1 ≤ y
+  · omega
+  rw [cd_blk hx0 (by omega), cd_blk hy0 (by omega)] at h
+  by_contra hc
+  have := Nat.div_le_div_right (c := N) (show y - 1 ≤ x - 1 by omega)
+  omega
+
+/-- Leaves with different coordinates have the new type `e`. -/
+lemma wS_cross (hN : 0 < N) (hσ : ∀ i, ∀ y < N, σ i y < N) {x y : ℕ} (hx : x < n0 * N + 2)
+    (hy : y < n0 * N + 2) (h : cd n0 N x < cd n0 N y) : ltE (wS n0 σ e N) e x y := by
+  have hxy := lt_of_cd hN hx hy h
+  refine ⟨hxy, fun i => ?_⟩
+  have hyle := cd_le (n0 := n0) hN hy
+  by_cases hx0 : x = 0
+  · subst hx0
+    rw [wS_zero]
+    by_cases hy1 : y = n0 * N + 1
+    · subst hy1; rw [wS_top]; split_ifs <;> omega
+    · have := wS_blk_range (n0 := n0) (e := e) hN hσ i (by omega) (show y < n0 * N + 1 by omega)
+      split_ifs <;> omega
+  · have hxt : x < n0 * N + 1 := by
+      by_contra hc
+      have : x = n0 * N + 1 := by omega
+      subst this; rw [cd_top] at h; omega
+    have hxr := wS_blk_range (e := e) hN hσ (n0 := n0) i hx0 hxt
+    by_cases hy1 : y = n0 * N + 1
+    · subst hy1
+      rw [wS_top]; split_ifs <;> omega
+    · have hy0 : y ≠ 0 := by omega
+      have hyt : y < n0 * N + 1 := by omega
+      rw [cd_blk hx0 hxt, cd_blk hy0 hyt] at h
+      have hc := coord_lt (n0 := n0) hN hx0 hxt
+      have hc' := coord_lt (n0 := n0) hN hy0 hyt
+      rw [wS_blk i hx0 hxt, wS_blk i hy0 hyt]
+      have hr := hσ i _ (Nat.mod_lt (x - 1) hN)
+      have hr' := hσ i _ (Nat.mod_lt (y - 1) hN)
+      have a := flp_lt_iff (e i) hc hc'
+      have b := flp_lt_iff (e i) hc' hc
+      have hlt : (x - 1) / N < (y - 1) / N := by omega
+      split_ifs at a b ⊢ with he
+      · have := (blk_lt hr hr').mpr (Or.inl (a.mpr hlt)); omega
+      · have := (blk_lt hr' hr).mpr (Or.inl (b.mpr hlt)); omega
+
+/-- On one copy the orders are those of the copy. -/
+lemma wS_same {x y : ℕ} (hx0 : x ≠ 0) (hxt : x < n0 * N + 1) (hy0 : y ≠ 0)
+    (hyt : y < n0 * N + 1) (hc : (x - 1) / N = (y - 1) / N) (i : Fin K) :
+    wS n0 σ e N i x < wS n0 σ e N i y ↔ σ i ((x - 1) % N) < σ i ((y - 1) % N) := by
+  rw [wS_blk i hx0 hxt, wS_blk i hy0 hyt, hc]; omega
+
+lemma Qc_mono {g : ℕ → ℕ} {s : Set ℕ} (hg : StrictMonoOn g s) {a b c d : ℕ} (ha : a ∈ s)
+    (hb : b ∈ s) (hc : c ∈ s) (hd : d ∈ s) :
+    Qc (g a) (g b) (g c) (g d) ↔ Qc a b c d := by
+  unfold Qc
+  rw [hg.lt_iff_lt ha hc, hg.lt_iff_lt ha hd, hg.lt_iff_lt hb hc, hg.lt_iff_lt hb hd,
+    hg.lt_iff_lt hc ha, hg.lt_iff_lt hc hb, hg.lt_iff_lt hd ha, hg.lt_iff_lt hd hb]
+
+end C
+
+/-! ### One step of the claim -/
+
+theorem step {T0 B : BT} {n0 N m : ℕ} {σ : Fin K → ℕ → ℕ} {e : Fin K → Bool} (hm : 4 ≤ m)
+    (hT0 : T0.WF) (hT0l : T0.leaves = range n0)
+    (hT0s : ∀ S ⊆ T0.leaves, AgS T0 S → S.card ≤ m - 3)
+    (hB : B.WF) (hBl : B.leaves = range N) (hN : 0 < N)
+    (hσ : ∀ i, ∀ y < N, σ i y < N) {U : List (Fin K → Bool)}
+    (htyp : ∀ x < N, ∀ y < N, x < y → ∃ ε ∈ U, ltE σ ε x y) (he : e ∉ U)
+    (ih : ∀ Y ⊆ B.leaves, AgreeAll B σ Y → Y.card ≤ m - 1) :
+    ∀ Y ⊆ (wT T0 n0 B N).leaves, AgreeAll (wT T0 n0 B N) (wS n0 σ e N) Y →
+      Y.card ≤ m - 1 := by
+  intro Y hY hA
+  rcases Y.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨hW, hWl⟩ := wT_props hT0 hT0l hB hBl hN
+  have hYr : ∀ y ∈ Y, y < n0 * N + 2 := fun y hy => by
+    have := hY hy; rwa [hWl, mem_range] at this
+  have mcp := mem_cp hBl hN
+  have htop : ∀ x a, a ∈ (cp B N x).leaves → (fun z => (z - 1) / N) a = x :=
+    fun x a h => ((mcp x a).mp h).2
+  by_cases hone : ∃ c, ∀ y ∈ Y, y ≠ 0 ∧ y < n0 * N + 1 ∧ (y - 1) / N = c
+  · -- all leaves in one copy: the induction hypothesis
+    obtain ⟨c, hc⟩ := hone
+    obtain ⟨y0, hy0⟩ := hne
+    have hcn : c < n0 := (hc y0 hy0).2.2 ▸ coord_lt hN (hc y0 hy0).1 (hc y0 hy0).2.1
+    have hc0 : c ∈ T0.leaves := by rw [hT0l, mem_range]; exact hcn
+    set g : ℕ → ℕ := fun r => c * N + r + 1 with hg
+    set h : ℕ → ℕ := fun z => (z - 1) % N with hh
+    have hgh : ∀ y ∈ Y, g (h y) = y := fun y hy => by
+      obtain ⟨h0, -, h1⟩ := hc y hy
+      have := Nat.div_add_mod' (y - 1) N
+      rw [h1] at this
+      simp only [hg, hh]; omega
+    have hgm : StrictMono g := fun a b hab => by simp only [hg]; omega
+    set Y' := Y.image h with hY'
+    have hYY : Y'.image g = Y := by
+      ext y
+      simp only [hY', mem_image]
+      constructor
+      · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩; rw [hgh x hx]; exact hx
+      · intro hy; exact ⟨h y, ⟨y, hy, rfl⟩, hgh y hy⟩
+    have hcard : Y.card = Y'.card := by
+      have := card_image_of_injective Y' hgm.injective
+      rwa [hYY] at this
+    have hY'N : ∀ a ∈ Y', a < N := fun a ha => by
+      obtain ⟨y, -, rfl⟩ := mem_image.mp ha; exact Nat.mod_lt _ hN
+    have hgY : ∀ a ∈ Y', g a ∈ Y := fun a ha => hYY ▸ mem_image_of_mem g ha
+    have hgcp : ∀ a, a < N → g a ∈ (cp B N c).leaves := fun a ha => by
+      rw [cp, leaves_map, hBl]; exact mem_image_of_mem _ (mem_range.mpr ha)
+    have hsub : Sub (cp B N c) (wT T0 n0 B N) := sub_cp hc0
+    have hinjg : Set.InjOn g B.leaves := hgm.injective.injOn
+    have ctrip : ∀ a ∈ Y', ∀ b ∈ Y', ∀ d ∈ Y',
+        (wT T0 n0 B N).trip (g a) (g b) (g d) ↔ B.trip a b d := by
+      intro a ha b hb d hd
+      rw [hsub.trip_iff hW (hgcp a (hY'N a ha)) (hgcp b (hY'N b hb)) (hgcp d (hY'N d hd))]
+      have mB : ∀ x ∈ Y', x ∈ B.leaves := fun x hx => by rw [hBl, mem_range]; exact hY'N x hx
+      exact trip_map hinjg (mB a ha) (mB b hb) (mB d hd)
+    have hwS : ∀ i, ∀ a ∈ Y', wS n0 σ e N i (g a) = 1 + (flp (e i) n0 c * N + σ i a) := by
+      intro i a ha
+      have ha' := hY'N a ha
+      have hb := blk_bound (n0 := n0) hcn ha'
+      rw [wS_blk i (by simp only [hg]; omega) (by simp only [hg]; omega)]
+      have e1 : g a - 1 = c * N + a := by simp only [hg]; omega
+      rw [e1, blk_div ha', blk_mod ha']
+    have hY'B : Y' ⊆ B.leaves := fun a ha => by rw [hBl, mem_range]; exact hY'N a ha
+    have := ih Y' hY'B ⟨fun a ha b hb x hx w hw hab hax haw hbx hbw hxw => ?_,
+      fun i a ha b hb x hx w hw hab hax haw hbx hbw hxw => ?_⟩
+    · omega
+    · have q := hA.1 _ (hgY a ha) _ (hgY b hb) _ (hgY x hx) _ (hgY w hw)
+        (hgm.injective.ne hab) (hgm.injective.ne hax) (hgm.injective.ne haw)
+        (hgm.injective.ne hbx) (hgm.injective.ne hbw) (hgm.injective.ne hxw)
+      rw [Qc_mono (hgm.strictMonoOn Set.univ) trivial trivial trivial trivial] at q
+      rw [q]
+      unfold Qt
+      rw [ctrip a ha b hb x hx, ctrip a ha b hb w hw, ctrip x hx w hw a ha, ctrip x hx w hw b hb]
+    · have q := hA.2 i _ (hgY a ha) _ (hgY b hb) _ (hgY x hx) _ (hgY w hw)
+        (hgm.injective.ne hab) (hgm.injective.ne hax) (hgm.injective.ne haw)
+        (hgm.injective.ne hbx) (hgm.injective.ne hbw) (hgm.injective.ne hxw)
+      rw [Qc_mono (hgm.strictMonoOn Set.univ) trivial trivial trivial trivial] at q
+      rw [q]
+      unfold QcF
+      rw [hwS i a ha, hwS i b hb, hwS i x hx, hwS i w hw]
+      have hk : StrictMono (fun v => 1 + (flp (e i) n0 c * N + v)) := fun u v huv => by dsimp only; omega
+      exact Qc_mono (hk.strictMonoOn Set.univ) trivial trivial trivial trivial
+  · push Not at hone
+    have hout : ∀ c, c < n0 → ∃ w ∈ Y, cd n0 N w ≠ c + 1 := by
+      intro c hc
+      obtain ⟨w, hw, hw'⟩ := hone c
+      refine ⟨w, hw, fun hcd => ?_⟩
+      unfold cd at hcd
+      split_ifs at hcd with h1 h2
+      all_goals first | omega | exact hw' (by assumption) (by omega) (by omega)
+    -- pairs in one copy have the types of the copy
+    have hsame : ∀ y1 ∈ Y, ∀ y2 ∈ Y, y1 ≠ 0 → y1 < n0 * N + 1 → y2 ≠ 0 → y2 < n0 * N + 1 →
+        (y1 - 1) / N = (y2 - 1) / N → y1 < y2 → ∃ ε ∈ U, ltE (wS n0 σ e N) ε y1 y2 := by
+      intro y1 h1 y2 h2 a1 b1 a2 b2 hc hlt
+      have hm1 := Nat.div_add_mod' (y1 - 1) N
+      have hm2 := Nat.div_add_mod' (y2 - 1) N
+      have hr : (y1 - 1) % N < (y2 - 1) % N := by rw [hc] at hm1; omega
+      obtain ⟨ε, hε, -, hl⟩ := htyp _ (Nat.mod_lt _ hN) _ (Nat.mod_lt _ hN) hr
+      refine ⟨ε, hε, hlt, fun i => ?_⟩
+      have := hl i
+      rw [wS_same a1 b1 a2 b2 hc i, wS_same a2 b2 a1 b1 hc.symm i]
+      exact this
+    -- (2) no three leaves of `Y` in one copy
+    have no3 : ∀ y1 ∈ Y, ∀ y2 ∈ Y, ∀ y3 ∈ Y, y1 ≠ 0 → y1 < n0 * N + 1 → y2 ≠ 0 →
+        y2 < n0 * N + 1 → y3 ≠ 0 → y3 < n0 * N + 1 → (y1 - 1) / N = (y2 - 1) / N →
+        (y2 - 1) / N = (y3 - 1) / N → y1 < y2 → y2 < y3 → False := by
+      intro y1 h1 y2 h2 y3 h3 a1 b1 a2 b2 a3 b3 c12 c23 l12 l23
+      have hcn := coord_lt hN a1 b1
+      obtain ⟨w, hw, hcw⟩ := hout _ hcn
+      have e1 := cd_blk (n0 := n0) (N := N) a1 b1
+      have e2 := cd_blk (n0 := n0) (N := N) a2 b2
+      have e3 := cd_blk (n0 := n0) (N := N) a3 b3
+      rcases Nat.lt_or_gt_of_ne hcw with hlt | hgt
+      · have w1 := wS_cross (e := e) hN hσ (hYr w hw) (hYr y1 h1) (by omega)
+        have w2 := wS_cross (e := e) hN hσ (hYr w hw) (hYr y2 h2) (by omega)
+        have w3 := wS_cross (e := e) hN hσ (hYr w hw) (hYr y3 h3) (by omega)
+        have lw1 := w1.1
+        have lw2 := w2.1
+        have lw3 := w3.1
+        obtain ⟨ε, hε, hl⟩ := hsame y1 h1 y2 h2 a1 b1 a2 b2 c12 l12
+        have hl' : ltE (wS n0 σ e N) e y1 y2 := by
+          refine ⟨l12, fun i => ?_⟩
+          have q := (hA.2 i w hw y1 h1 y2 h2 y3 h3 (by omega) (by omega) (by omega) (by omega)
+            (by omega) (by omega)).mp (Or.inl ⟨by omega, by omega, by omega, by omega⟩)
+          have t1 := w1.2 i
+          have t2 := w2.2 i
+          have t3 := w3.2 i
+          unfold QcF Qc at q
+          by_cases hei : e i = true
+          · rw [if_pos hei] at t1 t2 t3 ⊢; rcases q with q | q <;> omega
+          · rw [if_neg hei] at t1 t2 t3 ⊢; rcases q with q | q <;> omega
+        apply he
+        rw [ltE_unique hl' hl]; exact hε
+      · have w1 := wS_cross (e := e) hN hσ (hYr y1 h1) (hYr w hw) (by omega)
+        have w2 := wS_cross (e := e) hN hσ (hYr y2 h2) (hYr w hw) (by omega)
+        have w3 := wS_cross (e := e) hN hσ (hYr y3 h3) (hYr w hw) (by omega)
+        have lw1 := w1.1
+        have lw2 := w2.1
+        have lw3 := w3.1
+        obtain ⟨ε, hε, hl⟩ := hsame y2 h2 y3 h3 a2 b2 a3 b3 c23 l23
+        have hl' : ltE (wS n0 σ e N) e y2 y3 := by
+          refine ⟨l23, fun i => ?_⟩
+          have q := (hA.2 i y1 h1 y2 h2 y3 h3 w hw (by omega) (by omega) (by omega) (by omega)
+            (by omega) (by omega)).mp (Or.inl ⟨by omega, by omega, by omega, by omega⟩)
+          have t1 := w1.2 i
+          have t2 := w2.2 i
+          have t3 := w3.2 i
+          unfold QcF Qc at q
+          by_cases hei : e i = true
+          · rw [if_pos hei] at t1 t2 t3 ⊢; rcases q with q | q <;> omega
+          · rw [if_neg hei] at t1 t2 t3 ⊢; rcases q with q | q <;> omega
+        apply he
+        rw [ltE_unique hl' hl]; exact hε
+    -- (1) a coordinate with two leaves is the smallest or the largest one
+    have ext : ∀ y ∈ Y, ∀ y' ∈ Y, y ≠ 0 → y < n0 * N + 1 → y' ≠ 0 → y' < n0 * N + 1 →
+        (y - 1) / N = (y' - 1) / N → y ≠ y' → ∀ u ∈ Y, ∀ v ∈ Y,
+        cd n0 N u < (y - 1) / N + 1 → (y - 1) / N + 1 < cd n0 N v → False := by
+      intro y hy y' hy' a b a' b' hc hne' u hu v hv hlu hlv
+      have hcn := coord_lt hN a b
+      have hc0 : (y - 1) / N ∈ T0.leaves := by rw [hT0l, mem_range]; exact hcn
+      have hsub : Sub (cp B N ((y - 1) / N)) (wT T0 n0 B N) := sub_cp hc0
+      have yin := (mcp ((y - 1) / N) y).mpr ⟨a, rfl⟩
+      have y'in := (mcp ((y - 1) / N) y').mpr ⟨a', hc.symm⟩
+      have out : ∀ z ∈ Y, cd n0 N z ≠ (y - 1) / N + 1 → z ∉ (cp B N ((y - 1) / N)).leaves := by
+        intro z hz hcz hzin
+        obtain ⟨hz0, hzc⟩ := (mcp _ z).mp hzin
+        have hzt : z < n0 * N + 1 := by
+          by_contra hcon
+          have hzeq : z = n0 * N + 1 := by have := hYr z hz; omega
+          rw [hzeq, show n0 * N + 1 - 1 = n0 * N by omega, Nat.mul_div_cancel _ hN] at hzc
+          omega
+        exact hcz (by rw [cd_blk hz0 hzt, hzc])
+      have q : (wT T0 n0 B N).Qt y y' u v :=
+        Or.inl ⟨hsub.trip_out hW yin y'in (hY hu) (out u hu (by omega)),
+          hsub.trip_out hW yin y'in (hY hv) (out v hv (by omega))⟩
+      have ey := cd_blk (n0 := n0) (N := N) a b
+      have ey' := cd_blk (n0 := n0) (N := N) a' b'
+      have lu := lt_of_cd hN (hYr u hu) (hYr y hy) (by omega)
+      have lu' := lt_of_cd hN (hYr u hu) (hYr y' hy') (by omega)
+      have lv := lt_of_cd hN (hYr y hy) (hYr v hv) (by omega)
+      have lv' := lt_of_cd hN (hYr y' hy') (hYr v hv) (by omega)
+      have := (hA.1 y hy y' hy' u hu v hv hne' (by omega) (by omega) (by omega) (by omega)
+        (by omega)).mpr q
+      unfold Qc at this
+      omega
+    -- the leaves in the copies, and their coordinates
+    set Yb := Y.filter (fun z => z ≠ 0 ∧ z < n0 * N + 1) with hYb
+    have mYb : ∀ z, z ∈ Yb ↔ z ∈ Y ∧ z ≠ 0 ∧ z < n0 * N + 1 := fun z => by
+      rw [hYb, mem_filter]
+    set S := Yb.image (fun z => (z - 1) / N) with hS
+    -- (3) the coordinates in `T0` form an agreement set of `T0`
+    have tr : ∀ a ∈ Yb, ∀ b ∈ Yb, ∀ d ∈ Yb, (a - 1) / N ≠ (b - 1) / N →
+        (a - 1) / N ≠ (d - 1) / N → (b - 1) / N ≠ (d - 1) / N →
+        ((wT T0 n0 B N).trip a b d ↔ T0.trip ((a - 1) / N) ((b - 1) / N) ((d - 1) / N)) := by
+      intro a ha b hb d hd hab had hbd
+      obtain ⟨-, a0, at'⟩ := (mYb a).mp ha
+      obtain ⟨-, b0, bt⟩ := (mYb b).mp hb
+      obtain ⟨-, d0, dt⟩ := (mYb d).mp hd
+      rw [trip_wT a0 (by omega) d0 (by omega)]
+      exact trip_bind_top htop ((mcp _ a).mpr ⟨a0, rfl⟩) ((mcp _ b).mpr ⟨b0, rfl⟩)
+        ((mcp _ d).mpr ⟨d0, rfl⟩) hab had hbd T0
+    have hSc : S.card ≤ m - 3 := by
+      apply hT0s S
+      · intro c hc
+        obtain ⟨z, hz, rfl⟩ := mem_image.mp hc
+        obtain ⟨-, hz0, hzt⟩ := (mYb z).mp hz
+        rw [hT0l, mem_range]; exact coord_lt hN hz0 hzt
+      · intro c1 h1 c2 h2 c3 h3 c4 h4 l12 l23 l34
+        obtain ⟨y1, hy1, rfl⟩ := mem_image.mp h1
+        obtain ⟨y2, hy2, rfl⟩ := mem_image.mp h2
+        obtain ⟨y3, hy3, rfl⟩ := mem_image.mp h3
+        obtain ⟨y4, hy4, rfl⟩ := mem_image.mp h4
+        obtain ⟨m1, a1, b1⟩ := (mYb y1).mp hy1
+        obtain ⟨m2, a2, b2⟩ := (mYb y2).mp hy2
+        obtain ⟨m3, a3, b3⟩ := (mYb y3).mp hy3
+        obtain ⟨m4, a4, b4⟩ := (mYb y4).mp hy4
+        have e1 := cd_blk (n0 := n0) (N := N) a1 b1
+        have e2 := cd_blk (n0 := n0) (N := N) a2 b2
+        have e3 := cd_blk (n0 := n0) (N := N) a3 b3
+        have e4 := cd_blk (n0 := n0) (N := N) a4 b4
+        have k12 := lt_of_cd hN (hYr y1 m1) (hYr y2 m2) (by omega)
+        have k23 := lt_of_cd hN (hYr y2 m2) (hYr y3 m3) (by omega)
+        have k34 := lt_of_cd hN (hYr y3 m3) (hYr y4 m4) (by omega)
+        have q := (hA.1 y1 m1 y2 m2 y3 m3 y4 m4 (by omega) (by omega) (by omega) (by omega)
+          (by omega) (by omega)).mp (Or.inl ⟨by omega, by omega, by omega, by omega⟩)
+        unfold Qt at q ⊢
+        rw [tr y1 hy1 y2 hy2 y3 hy3 (by omega) (by omega) (by omega),
+          tr y1 hy1 y2 hy2 y4 hy4 (by omega) (by omega) (by omega),
+          tr y3 hy3 y4 hy4 y1 hy1 (by omega) (by omega) (by omega),
+          tr y3 hy3 y4 hy4 y2 hy2 (by omega) (by omega) (by omega)] at q
+        exact q
+    -- the fibres have at most two leaves
+    set F : ℕ → Finset ℕ := fun c => Yb.filter (fun z => (z - 1) / N = c) with hF
+    have mF : ∀ c z, z ∈ F c ↔ (z ∈ Y ∧ z ≠ 0 ∧ z < n0 * N + 1) ∧ (z - 1) / N = c :=
+      fun c z => by rw [hF, mem_filter, mYb]
+    have hfib : ∀ c, (F c).card ≤ 2 := by
+      intro c
+      by_contra hc
+      push Not at hc
+      obtain ⟨a, ha, b, hb, d, hd, hab, had, hbd⟩ := two_lt_card.mp hc
+      have key : ∀ x ∈ F c, ∀ y ∈ F c, ∀ z ∈ F c, x < y → y < z → False := by
+        intro x hx y hy z hz hxy hyz
+        obtain ⟨⟨mx, x0, xt⟩, cx⟩ := (mF c x).mp hx
+        obtain ⟨⟨my, y0, yt⟩, cy⟩ := (mF c y).mp hy
+        obtain ⟨⟨mz, z0, zt⟩, cz⟩ := (mF c z).mp hz
+        exact no3 x mx y my z mz x0 xt y0 yt z0 zt (cx.trans cy.symm) (cy.trans cz.symm) hxy hyz
+      rcases Nat.lt_or_gt_of_ne hab with h1 | h1 <;> rcases Nat.lt_or_gt_of_ne had with h2 | h2 <;>
+        rcases Nat.lt_or_gt_of_ne hbd with h3 | h3 <;>
+        first
+        | omega
+        | exact key a ha b hb d hd (by omega) (by omega)
+        | exact key a ha d hd b hb (by omega) (by omega)
+        | exact key b hb a ha d hd (by omega) (by omega)
+        | exact key b hb d hd a ha (by omega) (by omega)
+        | exact key d hd a ha b hb (by omega) (by omega)
+        | exact key d hd b hb a ha (by omega) (by omega)
+    have hYbS : Yb.card = ∑ c ∈ S, (F c).card := card_eq_sum_card_image _ Yb
+    set D := S.filter (fun c => 2 ≤ (F c).card) with hD
+    have hsum : ∑ c ∈ S, (F c).card ≤ S.card + D.card := by
+      calc ∑ c ∈ S, (F c).card ≤ ∑ c ∈ S, (1 + if 2 ≤ (F c).card then 1 else 0) := by
+            apply sum_le_sum
+            intro c _
+            have := hfib c
+            split_ifs <;> omega
+        _ = S.card + D.card := by
+            rw [sum_add_distrib, hD, card_filter, sum_const, smul_eq_mul, mul_one]
+    -- the fibres with two leaves are at the ends
+    have wit : ∀ c ∈ D, ∃ y ∈ Y, cd n0 N y = c + 1 ∧ c < n0 := by
+      intro c hc
+      rw [hD, mem_filter] at hc
+      obtain ⟨z, hz, rfl⟩ := mem_image.mp hc.1
+      obtain ⟨mz, z0, zt⟩ := (mYb z).mp hz
+      exact ⟨z, mz, cd_blk z0 zt, coord_lt hN z0 zt⟩
+    have hDext : ∀ c ∈ D, (∀ u ∈ Y, c + 1 ≤ cd n0 N u) ∨ (∀ v ∈ Y, cd n0 N v ≤ c + 1) := by
+      intro c hc
+      rw [hD, mem_filter] at hc
+      obtain ⟨y, hy, y', hy', hne'⟩ := one_lt_card.mp (by omega : 1 < (F c).card)
+      obtain ⟨⟨my, y0, yt⟩, cy⟩ := (mF c y).mp hy
+      obtain ⟨⟨my', y0', yt'⟩, cy'⟩ := (mF c y').mp hy'
+      by_contra hcon
+      push Not at hcon
+      obtain ⟨⟨u, hu, hlu⟩, ⟨v, hv, hlv⟩⟩ := hcon
+      exact ext y my y' my' y0 yt y0' yt' (cy.trans cy'.symm) hne' u hu v hv (by omega)
+        (by omega)
+    set Dlo := D.filter (fun c => ∀ u ∈ Y, c + 1 ≤ cd n0 N u) with hDlo
+    set Dhi := D.filter (fun c => ∀ v ∈ Y, cd n0 N v ≤ c + 1) with hDhi
+    have hDsub : D ⊆ Dlo ∪ Dhi := fun c hc => by
+      rcases hDext c hc with h | h
+      · exact mem_union_left _ (by rw [hDlo, mem_filter]; exact ⟨hc, h⟩)
+      · exact mem_union_right _ (by rw [hDhi, mem_filter]; exact ⟨hc, h⟩)
+    have hDcard : D.card ≤ Dlo.card + Dhi.card := (card_le_card hDsub).trans (card_union_le _ _)
+    have hlo : Dlo.card ≤ 1 := card_le_one.mpr (fun c hc c' hc' => by
+      rw [hDlo, mem_filter] at hc hc'
+      obtain ⟨y, hy, ey, -⟩ := wit c hc.1
+      obtain ⟨y', hy', ey', -⟩ := wit c' hc'.1
+      have := hc.2 y' hy'
+      have := hc'.2 y hy
+      omega)
+    have hhi : Dhi.card ≤ 1 := card_le_one.mpr (fun c hc c' hc' => by
+      rw [hDhi, mem_filter] at hc hc'
+      obtain ⟨y, hy, ey, -⟩ := wit c hc.1
+      obtain ⟨y', hy', ey', -⟩ := wit c' hc'.1
+      have := hc.2 y' hy'
+      have := hc'.2 y hy
+      omega)
+    have hlo0 : 0 ∈ Y → Dlo.card = 0 := fun h0 => card_eq_zero.mpr (eq_empty_of_forall_notMem
+      (fun c hc => by
+        rw [hDlo, mem_filter] at hc
+        have := hc.2 0 h0
+        rw [cd_zero] at this
+        omega))
+    have hhi0 : n0 * N + 1 ∈ Y → Dhi.card = 0 := fun ht => card_eq_zero.mpr
+      (eq_empty_of_forall_notMem (fun c hc => by
+        rw [hDhi, mem_filter] at hc
+        obtain ⟨-, -, -, hcn⟩ := wit c hc.1
+        have := hc.2 _ ht
+        rw [cd_top] at this
+        omega))
+    -- the leaves outside the copies
+    have hrest : (Y.filter (fun z => ¬ (z ≠ 0 ∧ z < n0 * N + 1))).card ≤
+        (if 0 ∈ Y then 1 else 0) + (if n0 * N + 1 ∈ Y then 1 else 0) := by
+      have hs : Y.filter (fun z => ¬ (z ≠ 0 ∧ z < n0 * N + 1)) ⊆
+          Y.filter (fun z => z = 0) ∪ Y.filter (fun z => z = n0 * N + 1) := by
+        intro z hz
+        rw [mem_filter] at hz
+        have := hYr z hz.1
+        rw [mem_union, mem_filter, mem_filter]
+        by_cases h0 : z = 0
+        · exact Or.inl ⟨hz.1, h0⟩
+        · exact Or.inr ⟨hz.1, by omega⟩
+      refine (card_le_card hs).trans ((card_union_le _ _).trans ?_)
+      rw [filter_eq', filter_eq']
+      split_ifs <;> simp
+    have htot := card_filter_add_card_filter_not (s := Y) (fun z => z ≠ 0 ∧ z < n0 * N + 1)
+    have h1 : Dlo.card + (if 0 ∈ Y then 1 else 0) ≤ 1 := by
+      split_ifs with h
+      · have := hlo0 h; omega
+      · omega
+    have h2 : Dhi.card + (if n0 * N + 1 ∈ Y then 1 else 0) ≤ 1 := by
+      split_ifs with h
+      · have := hhi0 h; omega
+      · omega
+    rw [← hYb] at htot
+    omega
+
+end T2
+
+end OneCat
+
+namespace OneCat
+
+namespace T2
+
+open BT
+
+variable {K : ℕ}
+
+/-- **The claim of Section 4.** For distinct types (the list `l` for the outer levels and `b`
+for the innermost one), every common agreement set of `B_j` and the orders has at most `m - 1`
+leaves. -/
+theorem claim {m : ℕ} (hm : 4 ≤ m) {T0 B1 : BT} {n0 x1 : ℕ} (hT0 : T0.WF)
+    (hT0l : T0.leaves = range n0) (hT0s : ∀ S ⊆ T0.leaves, AgS T0 S → S.card ≤ m - 3)
+    (hB1 : B1.WF) (hB1l : B1.leaves = range x1) (hx1 : 0 < x1)
+    (hB1s : ∀ S ⊆ B1.leaves, AgS B1 S → S.card ≤ m - 1) (b : Fin K → Bool) :
+    ∀ l : List (Fin K → Bool), (l ++ [b]).Nodup → ∀ Y ⊆ (gT T0 B1 n0 x1 l).leaves,
+      AgreeAll (gT T0 B1 n0 x1 l) (gS n0 x1 b l) Y → Y.card ≤ m - 1
+  | [], _, Y, hY, hA => hB1s Y hY (agS_of_agree hA.1)
+  | e :: l, hnd, Y, hY, hA => by
+    obtain ⟨hw, hl, hp, hσ, -, htyp⟩ := g_props hT0 hT0l hB1 hB1l hx1 b l
+    have hnd' : (l ++ [b]).Nodup := (List.nodup_cons.mp hnd).2
+    have he : e ∉ l ++ [b] := (List.nodup_cons.mp hnd).1
+    exact step hm hT0 hT0l hT0s hw hl hp hσ htyp he
+      (claim hm hT0 hT0l hT0s hB1 hB1l hx1 hB1s b l hnd') Y hY hA
+
+end T2
+
+namespace P4
+
+/-- **Theorem 2 of AMR-2026-068.** For `m ≥ 4`, `P_k(m) ≥ x_q + 1`, where `q = 2^(k-2)`,
+`x_1 = p_{m-1}` and `x_{j+1} = p_{m-3} x_j + 2` (here `k = K + 2`, so `q = 2^K`), with common
+agreement sets as defined in the note (`PKnumT`). -/
+theorem T2_lower (K m : ℕ) (hm : 4 ≤ m) : T2.xs m (2 ^ K) + 1 ≤ PKnumT K m := by
+  obtain ⟨T0, w0, l0, s0⟩ := T2.base_tree (m - 4)
+  obtain ⟨B1, w1, l1, s1⟩ := T2.base_tree (m - 2)
+  rw [show m - 4 + 1 = m - 3 by omega] at l0 s0
+  rw [show m - 2 + 1 = m - 1 by omega] at l1 s1
+  have hx1 : 0 < pell (m - 1) := by have := pell_ge_self (m - 1); omega
+  set L := (univ : Finset (Fin K → Bool)).toList with hL
+  have hlen0 : L.length = 2 ^ K := card_types
+  have hLne : L ≠ [] := by
+    intro h
+    rw [h, List.length_nil] at hlen0
+    exact absurd hlen0.symm (pow_pos (by norm_num) K).ne'
+  have hLe : L.dropLast ++ [L.getLast hLne] = L := List.dropLast_append_getLast hLne
+  have hnd : (L.dropLast ++ [L.getLast hLne]).Nodup := by rw [hLe]; exact nodup_toList _
+  have hlen : L.dropLast.length + 1 = 2 ^ K := by
+    have := congrArg List.length hLe
+    rw [List.length_append, List.length_singleton] at this
+    omega
+  obtain ⟨hw, hl, -, -, hinj, -⟩ := T2.g_props w0 l0 w1 l1 hx1 (L.getLast hLne) L.dropLast
+  have hcl := T2.claim hm w0 l0 s0 w1 l1 hx1 s1 (L.getLast hLne) L.dropLast hnd
+  have hcard : (T2.gT T0 B1 (pell (m - 3)) (pell (m - 1)) L.dropLast).leaves.card =
+      T2.xs m (2 ^ K) := by
+    rw [hl, card_range, T2.gN_eq, hlen]
+  rw [PKnumT_eq_PKnum]
+  refine le_csInf ⟨_, mem_PKset (K := K) hm⟩ (fun n hn => ?_)
+  by_contra hlt
+  obtain ⟨S, hS, hSc, hA⟩ := hn _ hw (by omega) _ (fun i => by rw [hl]; exact hinj i)
+  have := hcl S hS hA
+  omega
+
+end P4
+
+end OneCat
+
+/-- Values of Theorem 2 quoted in the note: `x_q + 1 = 27, 148, 843` for `q = 2` and
+`m = 5, 6, 7`. -/
+example : OneCat.T2.xs 5 2 + 1 = 27 ∧ OneCat.T2.xs 6 2 + 1 = 148 ∧ OneCat.T2.xs 7 2 + 1 = 843 := by
+  decide
+
 #print axioms OneCat.P4.lemma4
 #print axioms OneCat.P4.P4_upper
+#print axioms Caterpillars.theorem3
+#print axioms OneCat.P4.P4_lower
+#print axioms OneCat.P4.P4_bounds
+
+#print axioms OneCat.P4.T2_lower

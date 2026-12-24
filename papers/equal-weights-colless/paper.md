@@ -309,7 +309,7 @@ f(n)\le f(a+1)+\frac{a+1-2^p}{n-2}<1+f(a)+\frac{a-1-2^p}{n-2}=f(a)+f(b)+h(a,b).
 **C6** ($`\theta=2`$, $`a=A+P`$, $`b=P+1`$, $`P<A<2P`$). By $`U(n,\log_22P)`$ and the induction hypothesis for $`A+1`$,
 
 ```math
-f(n)\le f(A+1)+h(A+1,2P)\le f(A)+1+\frac{2P-A-1}{n-2}<f(A)+h(A,P)+1+\frac{A-1}{n-2}=f(a)+f(b)+h(a,b).
+f(n)\le f(A+1)+h(A+1,2P)\le f(A)+1+\frac{2P-A-1}{n-2}<{}f(A)+h(A,P)+1+\frac{A-1}{n-2}=f(a)+f(b)+h(a,b).
 ```
 
 **C2** ($`b=B+P`$ with the same $`P`$; then $`A\ge B`$). By $`U(n,\log_22P)`$ and the induction hypothesis for $`A+B`$, $`f(n)\le f(A)+f(B)+h(A,B)+h(A+B,2P)`$. So $`F(a,b)\ge E_2`$ with
@@ -516,7 +516,7 @@ It remains to replace (G) and (G2) and to treat type U.
 **(G′)** *Let $`a=P+r`$ with $`P=2^p`$ and $`1\le r<P`$. Then*
 
 ```math
-f(a+1)-f(a)<h(P,1)-\frac2{a+P+1-\theta}.
+f(a+1)-f(a)<{}h(P,1)-\frac2{a+P+1-\theta}.
 ```
 
 *Proof.* By induction on $`a`$. Let $`r=1`$, so $`f(a)=h(P,1)`$. If $`P=2`$, then $`f(4)=0`$ and the claim is $`\frac2{6-\theta}<\frac2{3-\theta}`$. If $`P\ge4`$, then $`f(P+2)\le h(P,2)<h(P,1)`$ by (S), and
@@ -597,7 +597,7 @@ f(2P+2)\le h(2P,2)=\frac{2(P-1)}{2P+2-\theta}<\frac{2(P-1)}{P+1-\theta}=2f(P+1).
 *C5* ($`b=P+1`$, $`a=P+r`$, $`2\le r<P`$). By $`U(n,p)`$ and (G′), where $`a+P+1=n`$,
 
 ```math
-f(n)\le f(a+1)+\frac{r+1}{n-\theta}<f(a)+h(P,1)+\frac{r-1}{n-\theta}=f(a)+f(b)+h(a,b).
+f(n)\le f(a+1)+\frac{r+1}{n-\theta}<{}f(a)+h(P,1)+\frac{r-1}{n-\theta}=f(a)+f(b)+h(a,b).
 ```
 
 *C6* ($`a=A+P`$, $`b=P+1`$, $`P<A<2P`$; then $`P\ge4`$). By $`U(n,\log_22P)`$ and the induction hypothesis for $`A+1`$, $`f(n)\le f(A)+h(A,1)+h(A+1,2P)`$. So

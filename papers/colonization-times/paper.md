@@ -174,7 +174,7 @@ The bound in [KT] is $`4n^{5/2}+o(n^{5/2})`$. The order $`n^2\log n`$ is not new
 *Proof (the constant 2 is due to Codex).* Attach to every directed edge $`(x,y)`$ an independent exponential variable of mean $`d(x)`$. The first-passage times with these variables have the law of the occupation times. Fix $`y\ne v`$ and a shortest path $`v=x_0,\dots,x_L=y`$. The occupation time of $`y`$ is at most $`S_y=\sum_{i<L}d(x_i)Z_i`$ with independent $`Z_i`$ of mean one. A vertex outside the path has at most three neighbours on it. So
 
 ```math
-\sum_{i<L}d(x_i)\le3(n-L-1)+2(L-1)+1\le3N. \tag{1}
+\sum_{i<{}L}d(x_i)\le3(n-L-1)+2(L-1)+1\le3N. \tag{1}
 ```
 
 For independent $`Z_1,Z_2`$ and a convex increasing function $`\phi`$, the mean of $`\phi(a_1Z_1+a_2Z_2)`$ is, for fixed $`a_1+a_2`$, a convex symmetric function of $`a_1-a_2`$. All coefficients are at most $`N`$. Moving pairs of coefficients apart until one of them is $`0`$ or $`N`$, we get $`\mathbb E\phi(S_y)\le\mathbb E\phi(Z)`$, where $`Z`$ is a sum of three independent exponential variables of mean $`N`$. With $`\phi(z)=(z-t+N)_+`$ and $`t\ge N`$,
@@ -385,7 +385,7 @@ We use (α) if $`u_1\le(N+1)/2`$. Then $`D-u_1\ge(N-2m-1)/2`$, and the factor is
 *The case $`j\ge3`$.* For $`3\le i<j`$ all neighbours of $`x_i`$ are in $`Z`$. So $`u_i<m`$, and $`\sum_{3\le i<j}u_i\le3m`$, by counting closed neighbourhoods in $`Z`$ as before. Let $`Q`$ be a sum of independent exponential variables of means $`u_3,\dots,u_{j-1}`$. Since $`-\ln(1-t)/t`$ increases on $`(0,1)`$,
 
 ```math
-\mathbb E\,e^{Q/D}=\prod_{3\le i<j}\Bigl(1-\frac{u_i}D\Bigr)^{-1}\le\Bigl(1-\frac mD\Bigr)^{-3}=:\rho .
+\mathbb E\,e^{Q/D}=\prod_{3\le i<{}j}\Bigl(1-\frac{u_i}D\Bigr)^{-1}\le\Bigl(1-\frac mD\Bigr)^{-3}=:\rho .
 ```
 
 - (A) Follow the path. To the estimate above we add an independent exponential variable of mean $`u_2`$, and $`Q`$. If $`u_2<D`$, the factor is at most $`K_2\cdot\frac D{D-u_2}\cdot\rho`$.
@@ -468,7 +468,7 @@ By (7.2), (7.4) and Lemma 7.3 it is enough that $`3m+\beta(h)+mK<m(H_D+1)`$. Let
 - If $`\beta(h)=1+m`$, this reads $`K+3+\frac1m<H_D`$. It follows from
 
 ```math
-K+3.5<H_D. \tag{7.7}
+K+3.5<{}H_D. \tag{7.7}
 ```
 
 - Otherwise $`a\ge2`$ and $`\beta(h)=1+H_{a-1}+m/a\le1+H_D+m/2`$. Then it follows from

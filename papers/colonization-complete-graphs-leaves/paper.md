@@ -65,11 +65,11 @@ Let $`n_i`$ be the number of leaves at core $`i`$ that are not yet occupied at t
 **Proposition 2.2.** *$`\sum_k\varphi(A_k)\le B`$, where*
 
 ```math
-B=\sum_{e<m}\varphi(u_e+X_e)+\sum_{i<m}\ \sum_{r=n_i+1}^{c_i}\varphi\Bigl(\frac r{d_i}+U_i\Bigr)+B_{\rm fin},\qquad B_{\rm fin}=\sum_{i\le m}\ \sum_{r=1}^{n_i}\varphi\Bigl(\frac r{d_i}+Z_i\Bigr),
+B=\sum_{e<{}m}\varphi(u_e+X_e)+\sum_{i<{}m}\ \sum_{r=n_i+1}^{c_i}\varphi\Bigl(\frac r{d_i}+U_i\Bigr)+B_{\rm fin},\qquad B_{\rm fin}=\sum_{i\le m}\ \sum_{r=1}^{n_i}\varphi\Bigl(\frac r{d_i}+Z_i\Bigr),
 ```
 
 ```math
-U_i=\min_{i\le e<m}\Bigl(u_e+\sum_{q\le e,\,q\ne i}\frac{n_q}{d_q}\Bigr),
+U_i=\min_{i\le e<{}m}\Bigl(u_e+\sum_{q\le e,\,q\ne i}\frac{n_q}{d_q}\Bigr),
 ```
 
 *and $`Z_i`$ is the sum of $`n_q/d_q`$ over the cores $`q`$ that come after $`i`$ when the cores are arranged by increasing degree. The arrangement of cores of equal degree is free.*
@@ -154,7 +154,7 @@ For a core $`q<m`$ with $`n_q=0`$ that makes claims, let $`\mathrm{net}_q`$ be $
 *Proof.* If $`q`$ is free, its costs are zero and nothing is claimed from it. Let $`q`$ not be free, and write $`a,d,\mu`$ for $`a_q,d_q,\mu_q`$. For $`s>0`$ put $`\Phi_0(s)=\int_0^s\ln^+(xd/t)\,dt`$. So $`\Phi_0(s)=s(1+\ln(xd/s))`$ for $`s\le xd`$, and $`\Phi_0(s)=xd`$ for $`s\ge xd`$. Since $`\varphi`$ is convex, the leaves cost at most $`xd-\Phi_0(a+\frac12)`$. If $`a<xd`$ and $`\ell=\ln(xd/a)`$, then $`\Phi_0(a+\frac12)-\Phi_0(a)\ge\max(0,\frac12\ell-\kappa(a))`$, because $`\ln`$ is concave. So
 
 ```math
-xc_q-(\text{cost of the leaves})\ge a+a\ell+\max\bigl(0,\tfrac12\ell-\kappa(a)\bigr)-xM\qquad(a<xd).
+xc_q-(\text{cost of the leaves})\ge a+a\ell+\max\bigl(0,\tfrac12\ell-\kappa(a)\bigr)-xM\qquad(a<{}xd).
 ```
 
 The core cost is at most $`\ell`$. Each amount claimed from $`q`$ is at most $`x(1-1/\mu)^+\le\ln^+\mu`$. If $`\mu\le1`$, nothing is claimed from $`q`$.
@@ -200,7 +200,7 @@ The difference is at least $`(1-x)-\frac12\ln2-0.1116\ge0.4735-x`$.
 If we replace $`n_i`$ by $`0`$ for all $`i<m`$ in the other two sums of $`B`$, their terms do not decrease, and there are more of them. So we may bound these sums with $`n_i=0`$ for $`i<m`$. Since $`j-y=x\sum_{q<m}c_q`$ and the claims cancel, it is enough to show, with all cores $`q<m`$ making claims,
 
 ```math
-\sum_{q<m}\mathrm{net}_q\ge R(y,j).
+\sum_{q<{}m}\mathrm{net}_q\ge R(y,j).
 ```
 
 Let $`Z`$ be the sum of $`xc_q`$ over the free cores $`q<m`$, and $`y'=y+Z`$. Let $`\mathcal K`$ be the set of the cores $`q<m`$ that are not free, and $`k=|\mathcal K|`$. By Lemma 4.3(1) and (3.1) it is enough to show
@@ -409,7 +409,7 @@ Here $`(1+n)M\ge2M>D\ge u`$, so $`r_n=0`$. Put $`k=c-n\ge0`$ and $`q=M+n`$, so $
 *Proof.* Put $`p=yz`$ and $`\Gamma(p)=\Phi(up/y)+P(p/y)`$. Then $`\Lambda(n)`$ is the supremum of the increase of $`\Gamma`$ over intervals of length $`\frac{ny}u`$ in $`[\frac12,\infty)`$. For $`p<y`$,
 
 ```math
-\Gamma'(p)=\frac uy\ln\frac yp-H'(p)+[p+M-1<y]\,\frac{(M-1)x}y,\qquad H'(p)=\sum_{r\le M-1,\ p+r-\frac12<y}\frac1{p+r-\frac12},
+\Gamma'(p)=\frac uy\ln\frac yp-H'(p)+[p+M-1<{}y]\,\frac{(M-1)x}y,\qquad H'(p)=\sum_{r\le M-1,\ p+r-\frac12<{}y}\frac1{p+r-\frac12},
 ```
 
 and $`\Gamma`$ is constant for $`p\ge y`$.

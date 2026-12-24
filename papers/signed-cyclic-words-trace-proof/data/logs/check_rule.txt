@@ -1,0 +1,8 @@
+m 1 b 0 entries 1 True signs True bijection True statistic True control False
+m 1 b 1 entries 3 True signs True bijection True statistic True control False
+m 1 b 2 entries 6 True signs True bijection True statistic True control False
+m 1 b 3 entries 10 True signs True bijection True statistic True control False
+m 1 b 4 entries 15 True signs True bijection True statistic True control False
+m 2 b 0 entries 5 True signs True bijection True statistic True control False
+m 2 b 1 entries 25 True signs True bijection True statistic True control False
+m 2 b 2 entries 75 True signs True bijection True statistic True control False

@@ -6,6 +6,7 @@ The files in the old form are those of commit 2cba872.  All changes:
   $...$                  ->  $`...`$                         (formulas in the running text)
   \\operatorname{name}    ->  \\mathop{\\mathrm{name}}\\nolimits   (GitHub does not allow the first command; the two are displayed alike)
   $...$* and $...$](     ->  $`...`$&#8203;* and $`...`$&#8203;](   (a space of width zero; without it GitHub shows the source)
+  <x                     ->  <{}x                            (in ```math blocks, before a letter; GitHub reads <x as an HTML tag and drops the rest of the formula)
 Some formulas had the form $`...`$ before.  formulas.json lists them (by their numbers in the paper, from 0), and the
 SHA-256 value of each paper.md before and after the change.  The number of lines is the same.
 
@@ -22,6 +23,7 @@ OLD = re.compile(r'\$`([^`]+)`\$|' + CODE + r'|(?<!\\)\$([^$`]+)\$')
 OP, MATHOP = re.compile(r'\\operatorname\{([A-Za-z]+)\}'), re.compile(r'\\mathop\{\\mathrm\{([A-Za-z]+)\}\}\\nolimits')
 
 
+LT, LTB = re.compile(r'<(?=[A-Za-z])'), re.compile(r'<\{\}(?=[A-Za-z])')
 END = re.compile(r'(\$`[^`]+`\$)(?=\*(?!\*)|\]\()')        # a formula at the end of *...* or of the text of a link
 
 
@@ -41,7 +43,7 @@ def forward(text):
     out, kept, n = [], [], 0
     for kind, l in lines(text):
         if kind == 'm':
-            l = OP.sub(r'\\mathop{\\mathrm{\1}}\\nolimits', l)
+            l = LT.sub('<{}', OP.sub(r'\\mathop{\\mathrm{\1}}\\nolimits', l))
         if kind == 't':
             def sub(m):
                 nonlocal n
@@ -61,7 +63,7 @@ def backward(text, kept):
     out, n = [], 0
     for kind, l in lines(text):
         if kind == 'm':
-            l = MATHOP.sub(r'\\operatorname{\1}', l)
+            l = LTB.sub('<', MATHOP.sub(r'\\operatorname{\1}', l))
         if kind == 't':
             def sub(m):
                 nonlocal n

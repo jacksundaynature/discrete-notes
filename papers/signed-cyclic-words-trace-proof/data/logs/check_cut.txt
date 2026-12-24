@@ -1,0 +1,5 @@
+(ii) n = 0 size <= 17 states 18 True control u=1 True
+(ii) n = 1 size <= 14 states 135 True control u=1 True
+(ii) n = 2 size <= 10 states 297 True control u=1 False
+(ii) n = 3 size <= 5 states 97 True control u=1 False
+(i) (condition, in the span): {('condition fails', False): 9, ('condition fails', True): 15, ('condition holds', True): 15}

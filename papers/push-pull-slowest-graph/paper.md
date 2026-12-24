@@ -221,7 +221,7 @@ These are true statements. When $`v`$ is informed, $`i`$ boundary edges disappea
 **Potential.** For numbers $`f(\cdot)`$ on states, symmetric numbers $`g(\cdot,\cdot)`$ on pairs of states and numbers $`\chi(\cdot)`$ on classes, with $`f(\mathrm s,0,d)=0`$ and $`\chi(\mathrm g(b))=\chi(\mathrm g(4))`$ for $`b\ge4`$, let
 
 ```math
-\Phi_k=\sum_{x\in V}f(\text{state of }x)+\sum_{\substack{xy\in E\\ \{x,y\}\not\subseteq S_k}}g(\text{state of }x,\text{state of }y)+\chi(c_k)\quad(k<n),\qquad\Phi_n=0,\tag{6.1}
+\Phi_k=\sum_{x\in V}f(\text{state of }x)+\sum_{\substack{xy\in E\\ \{x,y\}\not\subseteq S_k}}g(\text{state of }x,\text{state of }y)+\chi(c_k)\quad(k<{}n),\qquad\Phi_n=0,\tag{6.1}
 ```
 
 where the states are those for $`S_k`$. It is enough to show $`\Phi_k-\Phi_{k+1}\ge1/A(S_k)`$ for $`k<n`$ and $`\Phi_1\le n-\frac53`$.

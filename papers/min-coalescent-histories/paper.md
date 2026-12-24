@@ -154,7 +154,7 @@ C(m+r,k)=\sum_iW_r(k,i)\,C(m,i)\qquad(m\ge0,\ r,k\ge1).\tag{6}
 Put $`X_k=\sum_{i\ge t}W_r(k,i)C(m,i)`$ and $`Y_k=\sum_{j<t}W_r(k,j)C(m,j)`$. For $`k<k'`$
 
 ```math
-X_{k'}Y_k-X_kY_{k'}=\sum_{i\ge t,\ j<t}C(m,i)\,C(m,j)\bigl(W_r(k',i)W_r(k,j)-W_r(k,i)W_r(k',j)\bigr)\ \ge\ 0 .
+X_{k'}Y_k-X_kY_{k'}=\sum_{i\ge t,\ j<{}t}C(m,i)\,C(m,j)\bigl(W_r(k',i)W_r(k,j)-W_r(k,i)W_r(k',j)\bigr)\ \ge\ 0 .
 ```
 
 So $`P_k(x_r\ge t)=X_k/(X_k+Y_k)`$ is nondecreasing in $`k`$. Hence we may take $`k=t`$.
@@ -415,7 +415,7 @@ In our computation the strict inequality $`G(n-1)G(n+1)>G(n)^2`$ holds for $`1\l
 *Proof.* Write $`P_i=B_P(i)`$, etc. With sums over $`2\le i\le a+1`$, the Binet–Cauchy identity gives
 
 ```math
-\sum P_iQ_i\sum R_iS_i-\sum P_iR_i\sum Q_iS_i=\sum_{i<j}(P_iS_j-P_jS_i)(Q_iR_j-Q_jR_i),
+\sum P_iQ_i\sum R_iS_i-\sum P_iR_i\sum Q_iS_i=\sum_{i<{}j}(P_iS_j-P_jS_i)(Q_iR_j-Q_jR_i),
 ```
 
 and in every term both factors are $`\le0`$. $`\square`$

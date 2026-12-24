@@ -1,0 +1,7 @@
+Lemma 7.2, bijection and exponent True 18
+Lemma 7.3, insertion and exponent True 18
+Motzkin paths True 35
+control: first letters not counted False 6
+control: level steps with weight 1 False 24
+ranks of Section 8 True 35
+sum over A_{b,m} True 18

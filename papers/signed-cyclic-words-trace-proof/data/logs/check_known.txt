@@ -1,0 +1,8 @@
+(V) D H_n [True, True, True, True, True, True, True, True] control [False, False, False, False, False, False, False, False]
+(V) P_n True True
+(O) True
+(H) True control B H_n = H_n [True, True, False, False, False]
+(R) True
+(I) True
+(M) True control: equal for N = [0, 1]
+(X) True True True control u=2 False

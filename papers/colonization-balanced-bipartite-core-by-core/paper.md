@@ -38,7 +38,7 @@ Let $`G`$ be $`K_{s,s}`$ with pendant leaves. The $`2s`$ vertices of $`K_{s,s}`$
 Fix a core-by-core order. Number the cores $`1,\dots,m`$, $`m=2s`$, in the order in which they are occupied. Core $`k`$ has $`l_k`$ leaves and degree $`d_k=s+l_k`$. Let $`c_k`$ and $`g_k`$ be the numbers of cores after $`k`$ on the *opposite* side and on the *same* side as $`k`$, and let $`q_k`$ be the number of cores before $`k`$ on the opposite side. So $`c_k+q_k=s`$. Let $`\rho_k`$ be the rate when the cores $`1,\dots,k`$ and all their leaves are occupied. A full star contributes only through empty cores, so
 
 ```math
-\rho_k=c_k\sum_{\substack{i\le k\\ \text{same side as }k}}\frac1{d_i}+g_k\sum_{\substack{i<k\\ \text{opposite side}}}\frac1{d_i}. \tag{2.1}
+\rho_k=c_k\sum_{\substack{i\le k\\ \text{same side as }k}}\frac1{d_i}+g_k\sum_{\substack{i<{}k\\ \text{opposite side}}}\frac1{d_i}. \tag{2.1}
 ```
 
 Put $`\kappa_k=d_k\rho_k`$. While the leaves at $`k`$ are being occupied, the rates are $`(r+\kappa_k)/d_k`$ with $`r=l_k,\dots,1`$ empty leaves. The next core is occupied at the rate $`\rho_k`$, which is the same expression for $`r=0`$. For the last core $`\rho_m=0`$, and there is no such stage. These are all $`N=\sum_kl_k+2s-1`$ stages.
@@ -58,7 +58,7 @@ C\le j\ln j-\ln j!, \tag{2.3}
 then (1.1) holds for all sets $`\mathcal J`$ of $`j`$ stages, because $`\sum_{k\in\mathcal J}\ln(x/A_k)\le C`$ and $`x^j\,j!/j^j=j!/N^j`$. So it is enough to prove (2.3). We have
 
 ```math
-C=\sum_{k<m}\mathrm{cost}_k+L_m,\qquad \mathrm{cost}_k=\sum_{r=0}^{l_k}\ln^+\frac{y_k}{r+\kappa_k},\qquad L_m=\sum_{r=1}^{l_m}\ln^+\frac{y_m}r .
+C=\sum_{k<{}m}\mathrm{cost}_k+L_m,\qquad \mathrm{cost}_k=\sum_{r=0}^{l_k}\ln^+\frac{y_k}{r+\kappa_k},\qquad L_m=\sum_{r=1}^{l_m}\ln^+\frac{y_m}r .
 ```
 
 **The functions $`G`$, $`P`$, $`E`$.** For $`y>0`$ and an integer $`i\ge0`$ let
@@ -98,7 +98,7 @@ Let $`\lambda=\max(1,w)`$, and let $`z`$ be the last core on the side that does 
 There are no other payments. Let $`R_k`$ be the sum that $`k`$ receives and $`p_k`$ the sum that $`k`$ pays, and let $`\mathrm{net}_k=\mathrm{cost}_k+p_k-R_k`$. The core $`z`$ receives nothing, and $`m`$ neither pays nor receives. The payments cancel, so
 
 ```math
-C=\sum_{k<m}\mathrm{net}_k+L_m. \tag{3.1}
+C=\sum_{k<{}m}\mathrm{net}_k+L_m. \tag{3.1}
 ```
 
 *What $`i`$ pays.* The cores $`k`$ that receive from $`i`$ are after $`i`$, on the opposite side, and not the last one there. Their numbers $`g_k`$ are different elements of $`\lbrace1,\dots,c_i-1\rbrace`$. So

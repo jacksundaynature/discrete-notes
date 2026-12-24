@@ -1,0 +1,10 @@
+c = 1 n = 0 size <= 19 states 20 True control False
+c = 1 n = 1 size <= 17 states 189 True control False
+c = 1 n = 2 size <= 14 states 695 True control False
+c = 1 n = 3 size <= 10 states 792 True control False
+c = 1 n = 4 size <= 5 states 118 True control False
+c = -1 n = 0 size <= 19 states 20 True control False
+c = -1 n = 1 size <= 17 states 189 True control False
+c = -1 n = 2 size <= 14 states 695 True control False
+c = -1 n = 3 size <= 10 states 792 True control False
+c = -1 n = 4 size <= 5 states 118 True control False

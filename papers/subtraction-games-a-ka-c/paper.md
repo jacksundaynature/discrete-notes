@@ -13,7 +13,7 @@ We consider the subtraction games with the moves $`a`$, $`b=ka`$ and $`c`$, wher
 For a finite set $`S`$ of positive integers let $`g(n)=\mathop{\mathrm{mex}}\nolimits\lbrace g(n-s):s\in S,\ s\le n\rbrace`$ be the Grundy sequence. We write $`p`$ for its least eventual period and $`\ell`$ for its least preperiod. Throughout, $`S=\lbrace a,b,c\rbrace`$ with $`b=ka`$, $`c>b`$, and
 
 ```math
-k=2m,\qquad K=k+1,\qquad c=Kaq+ja+s\quad(0\le j\le k,\ 0\le s<a).
+k=2m,\qquad K=k+1,\qquad c=Kaq+ja+s\quad(0\le j\le k,\ 0\le s<{}a).
 ```
 
 **Theorem 1.** *Let $`m\ge2`$ and $`a\ge1`$. Let $`N=a/\gcd(a,s)`$, with $`N=1`$ for $`s=0`$, let $`T=N(N+m)`$, and let*

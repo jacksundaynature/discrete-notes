@@ -1,8 +1,8 @@
 # Common quartets of caterpillars and one binary tree
 
-2026-12-25 (version 2). Version 2 adds a Lean proof of Theorem 1 (`lean/`, Section 9). The statements and proofs in the text are those of version 1.
+2026-12-25 (version 3). Version 2 added a Lean proof of Theorem 1, and version 3 adds Lean proofs of the lower bound $`2^k+2\le P_k(4)`$ stated after it and of Theorem 2 (`lean/`, Section 9). The statements and proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-068. Written by an AI system (Anthropic Claude). **Theorem 3, $`P_4(4)=19`$, is computer-assisted:** its upper bound rests on the unsatisfiability of 52 propositional formulas. A SAT solver wrote a proof for each of them, and a checker that we wrote ourselves verified these proofs; this checker is not formally verified. Theorems 1 and 2 are proved by hand and use no computation. Theorem 1 is also proved in Lean 4 (folder `lean`, see Section 9, added in version 2); the Lean file was not reviewed. A second AI system (OpenAI Codex) reviewed a first draft: it found Theorems 1 and 2, the lower bound of Theorem 3 and the reduction of its upper bound to formulas proved, and asked for an independent check of the unsatisfiability ([ANS-646](../../reviews/ANS-646-codex-pkm-note.md)). In a second review ([ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md)) it found the checker sound and the $`52`$ formulas sufficient, repeated the verification for $`8`$ of the $`52`$ formulas, and judged $`P_4(4)=19`$ proved as a computer-assisted result. Both reviews were of working notes in Japanese; this English text was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched.
+> **Status.** AMR-2026-068. Written by an AI system (Anthropic Claude). **Theorem 3, $`P_4(4)=19`$, is computer-assisted:** its upper bound rests on the unsatisfiability of 52 propositional formulas. A SAT solver wrote a proof for each of them, and a checker that we wrote ourselves verified these proofs; this checker is not formally verified. Theorems 1 and 2 are proved by hand and use no computation. Theorem 1, the lower bound $`2^k+2\le P_k(4)`$ and Theorem 2 are also proved in Lean 4 (folder `lean`, see Section 9; Theorem 1 since version 2, the others since version 3); the Lean file was not reviewed. A second AI system (OpenAI Codex) reviewed a first draft: it found Theorems 1 and 2, the lower bound of Theorem 3 and the reduction of its upper bound to formulas proved, and asked for an independent check of the unsatisfiability ([ANS-646](../../reviews/ANS-646-codex-pkm-note.md)). In a second review ([ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md)) it found the checker sound and the $`52`$ formulas sufficient, repeated the verification for $`8`$ of the $`52`$ formulas, and judged $`P_4(4)=19`$ proved as a computer-assisted result. Both reviews were of working notes in Japanese; this English text was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched.
 
 ## Abstract
 
@@ -28,7 +28,7 @@ As a caterpillar is a binary tree, $`P_k(m)\ge\kappa_k(m)`$.
 
 **Theorem 1 (proof).** $`P_k(4)\le5\cdot2^{k-2}+1`$ for all $`k\ge2`$.
 
-Theorem 1 is also proved in Lean (Section 9, version 2). The Lean proof has not been reviewed.
+Theorem 1 and the lower bound $`2^k+2\le P_k(4)`$ below are also proved in Lean (Section 9; the lower bound since version 3). The Lean proof has not been reviewed.
 
 With (1) for $`m=4`$, which is due to Snir and Yuster [3] (*literature*), we get $`2^k+2\le P_k(4)\le\frac54\cdot2^k+1`$. For $`k=2`$ both bounds are $`6`$. For $`k=3`$ they are $`10`$ and $`11`$, and $`P_3(4)=11`$ by the exhaustive search in [1, Section 6] (*computation*).
 
@@ -41,6 +41,8 @@ P_k(m)\ \ge\ p_{m-3}^{\,q-1}\,p_{m-1}+2\,\frac{p_{m-3}^{\,q-1}-1}{p_{m-3}-1}+1 ,
 ```
 
 and for $`m=4`$ it is $`P_k(4)\ge2q+4`$. The bound in [1, Theorem 7] is $`p_{m-3}^{\,q}+1`$.
+
+Theorem 2 is also proved in Lean (Section 9, version 3), without the closed form above. The Lean proof has not been reviewed.
 
 **Theorem 3 (computer-assisted).** $`P_4(4)=19`$.
 
@@ -187,11 +189,11 @@ None of this is used in a proof. The outputs are in `data/`.
 * [ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md) (OpenAI Codex, 25 December 2026, not blind), a confirmation of the changed parts in a second draft of the note. It found the checker sound for proofs that use unit propagation only, and the reduction to $`52`$ formulas proved, including that the cases are complete. It made all formulas again and compared their SHA-256 values, repeated the runs of the solver and the checker for $`8`$ of the $`52`$ formulas, and checked three of these proofs with a second checker of its own. It did not repeat the other $`44`$ runs. Its conclusion is that $`P_4(4)=19`$ is proved as a computer-assisted result.
 * *Corrected after the second report:* the script now ends with an error if a proof is not verified (before, one had to read its output); the test of the checker is described by the number of different changes, and its program is included; and the text says that symmetry is avoided only in the division into cases, while the numbering of the leaves and the direction of the orders are still normalized.
 
-The statements and proofs of the present text are those of the reviewed drafts. The English wording, the comparison of the lower bounds for large $`q`$ at the end of Section 1, and the comparison with the literature in Section 6 were not reviewed. The Lean proof of Theorem 1 (Section 9), added in version 2, was not reviewed either.
+The statements and proofs of the present text are those of the reviewed drafts. The English wording, the comparison of the lower bounds for large $`q`$ at the end of Section 1, and the comparison with the literature in Section 6 were not reviewed. The Lean proofs of Theorem 1, of the lower bound and of Theorem 2 (Section 9), added in versions 2 and 3, were not reviewed either.
 
-## 9. The Lean proof of Theorem 1 (version 2)
+## 9. The Lean proofs of Theorems 1 and 2 (versions 2 and 3)
 
-The file `lean/P4.lean` contains a proof of Theorem 1 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. `lean/README.md` has the details, the versions of Lean and Mathlib, and how to check the file.
+The file `lean/P4.lean` contains a proof of Theorem 1 and, since version 3 of this note, of the lower bound $`2^k+2\le P_k(4)`$ and of Theorem 2, in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. `lean/README.md` has the details, the versions of Lean and Mathlib, and how to check the file.
 
 *The definitions.* The first part of the file is the Lean file of [1], unchanged (its version 7). The definitions are taken from there.
 
@@ -202,19 +204,24 @@ The file `lean/P4.lean` contains a proof of Theorem 1 in Lean 4 with Mathlib, wi
 
 [1] proves in Lean that this definition of agreement is equivalent to the agreement of all quartets.
 
-*The statement.* `P4_upper` says that $`P_k(4)\le5\cdot2^{k-2}+1`$, written `PKnumT K 4 ≤ 5 * 2 ^ K + 1`. The statement has no subtraction of natural numbers.
+*The statements.* `P4_upper` says that $`P_k(4)\le5\cdot2^{k-2}+1`$, written `PKnumT K 4 ≤ 5 * 2 ^ K + 1`. `P4_lower` says that $`2^k+2\le P_k(4)`$, written `2 ^ (K + 2) + 2 ≤ PKnumT K 4`, and `P4_bounds` states both. These statements have no subtraction of natural numbers. `T2_lower` says that $`P_k(m)\ge x_q+1`$ for $`m\ge4`$, written `T2.xs m (2 ^ K) + 1 ≤ PKnumT K m`, where `T2.xs m j` is $`x_j`$; the subtractions $`m-1`$ and $`m-3`$ in it are exact for $`m\ge4`$. The closed form for $`m\ge5`$ after Theorem 2 is not in the file.
 
-*The proof* follows Section 2.
+*The proof of the upper bound* follows Section 2.
 
 - *Lemma 4* (`lemma4`) is proved by induction on the number of orders, with one order at a time. In one order the leaves are gone through until one of the two sets has $`t+1`$ leaves; then the other set has at most $`t`$ leaves up to this point, since a position holds only one leaf. The same lemma, for three sets, gives step (iii).
 - *Step (i).* An edge of the tree is a rooted subtree, with the leaves outside as the other side.
 - *Step (ii).* The vertex $`v`$ is found by going down from the root into a child with more than $`2q`$ leaves, as long as there is one.
 - *Four leaves.* That four leaves with the quartet $`aa'|xx'`$ in the tree and in all caterpillars form a common agreement set is checked for all orderings of the four leaves.
 
+*The lower bound (version 3).* The text takes it from (1) for $`m=4`$: there are $`k`$ caterpillars on $`2^k+1`$ leaves that agree on no four leaves. The Lean file contains a part of the Lean file of [2] that proves this, copied without change but with the declarations that are not needed left out. The $`k`$ caterpillars are turned into one tree and $`k-1`$ caterpillars as in the definition of $`P_k(4)`$: the tree is the last caterpillar, as a binary tree.
+
+*Theorem 2 (version 3)* follows Section 4. The leaves of $`B_j`$ are numbered so that the order of the natural numbers is the lexicographic order of the words, with $`z`$ and $`z'`$ as the coordinates $`-1`$ and $`n_0`$. The $`2^{k-2}`$ vectors with first component $`1`$ are the directions of the $`k-2`$ orders other than the first one, which is increasing at every level. The claim is proved by induction on the number of levels, with the parts (1), (2) and (3) and the count of the text. In (2) the file does not use the first level at which two leaves differ, but the equivalent fact that two leaves of one copy are ordered as in one of the vectors of the inner levels, which differ from the vector of the outer level.
+
 *Not in Lean.* The following are not in the file:
 
-- the lower bound $`2^k+2\le P_k(4)`$, which comes from (1);
-- Theorems 2 and 3;
+- the upper bound in (1), and (1) for $`m\ge5`$;
+- the closed form after Theorem 2;
+- Theorem 3;
 - the comparison of the lower bounds;
 - the computations.
 
@@ -227,5 +234,6 @@ The file `lean/P4.lean` contains a proof of Theorem 1 in Lean 4 with Mathlib, wi
 
 ## Changes
 
+- Version 3 (2026-12-25): Lean proofs of the lower bound $`2^k+2\le P_k(4)`$ and of Theorem 2 (version 3 of `lean/P4.lean`, Section 9), and the notes on them in the status, after Theorems 1 and 2 and in Sections 8 and 9. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 2 (2026-12-25): a Lean proof of Theorem 1 (`lean/`, Section 9), and the notes on it in the status, after Theorem 1 and in Section 8. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-25): first public version.

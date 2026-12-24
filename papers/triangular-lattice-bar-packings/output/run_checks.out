@@ -1,0 +1,130 @@
+packing k 2 n 6 density 2/3 valid True
+packing k 3 n 27 density 5/9 valid True
+packing k 4 n 45 density 4/9 valid True
+packing k 5 n 67 density 25/67 valid True
+packing k 6 n 93 density 10/31 valid True
+packing k 2 n 5 density 4/5 valid True
+packing k 3 n 10 density 3/5 valid True
+packing k 4 n 17 density 8/17 valid True
+packing k 5 n 26 density 5/13 valid True
+packing k 6 n 37 density 12/37 valid True
+packings: invalid 0, controls detected 140 of 140
+lemma 5: cases 828 wrong 0, reversed bit detected 828
+segments: cases 1860 wrong 0, discrete bit out of range 64 of 560
+sides: packings 14 wrong 0
+windows_21.txt: packings 7 wrong 0, Lambda [8, 8, 8]
+windows_57.txt: packings 7 wrong 0, Lambda [187, 187, 187]
+cells k 3: packings 2 wrong 0
+cells k 4: packings 3 wrong 0
+cells k 5: packings 2 wrong 0
+controls: removed bars detected 41 of 41
+windows 21 patterns 90 S 30: minimum weight >= 12 proved, states 1051
+cover of weight 12 < 13
+windows 57 patterns 192 S 510: minimum weight >= 210 proved, states 188844
+cover of weight 210 < 211
+direction 1 has sum 100001, not 100000
+side k 2: no configuration of deficiency <= 1
+side k 2: least deficiency 2
+k 2 cells 5 windows 2 masks 5
+incumbent 2 nodes 3
+k=2 status=EXACT minimum=2
+side k 3: no configuration of deficiency <= 4
+side k 3: least deficiency 5
+k 3 cells 12 windows 5 masks 24
+incumbent 5 nodes 4
+k=3 status=EXACT minimum=5
+side k 4: no configuration of deficiency <= 7
+side k 4: least deficiency 8
+k 4 cells 22 windows 9 masks 56
+incumbent 9 nodes 5
+incumbent 8 nodes 28
+k=4 status=EXACT minimum=8
+side k 5: no configuration of deficiency <= 11
+side k 5: least deficiency 12
+k 5 cells 35 windows 14 masks 101
+incumbent 13 nodes 5
+incumbent 12 nodes 32
+k=5 status=EXACT minimum=12
+side k 6: no configuration of deficiency <= 15
+side k 6: least deficiency 16
+k 6 cells 51 windows 20 masks 159
+incumbent 18 nodes 6
+incumbent 16 nodes 122
+k=6 status=EXACT minimum=16
+side k 7: no configuration of deficiency <= 19
+side k 7: least deficiency 20
+k 7 cells 70 windows 27 masks 230
+incumbent 23 nodes 6
+incumbent 20 nodes 201
+k=7 status=EXACT minimum=20
+side k 8: no configuration of deficiency <= 24
+side k 8: least deficiency 25
+k 8 cells 92 windows 35 masks 314
+incumbent 28 nodes 6
+incumbent 25 nodes 222
+k=8 status=EXACT minimum=25
+side k 9: no configuration of deficiency <= 29
+side k 9: least deficiency 30
+k 9 cells 117 windows 44 masks 411
+incumbent 34 nodes 7
+incumbent 30 nodes 680
+k=9 status=EXACT minimum=30
+k 3 cells 61 S 100000: minimum weight >= 17769 proved, t(3) >= 53307/100000, largest layer 622894
+k 3: configuration of weight 17769 < 17770
+second program, k 3: EXACT_MIN 17769
+k 4 cells 61 S 100000: minimum weight >= 10184 proved, t(4) >= 1273/3125, largest layer 2733683
+k 4: configuration of weight 10184 < 10185
+second program, k 4: EXACT_MIN 10184
+k 5 cells 61 S 100000: minimum weight >= 6440 proved, t(5) >= 161/500, largest layer 2781727
+k 5: configuration of weight 6440 < 6441
+second program, k 5: EXACT_MIN 6440
+----
+ok   packings: invalid 0, controls detected 140 of 140
+ok   lemma 5: cases 828 wrong 0, reversed bit detected 828
+ok   segments: cases 1860 wrong 0, discrete bit out of range 64 of 560
+ok   sides: packings 14 wrong 0
+ok   windows_21.txt: packings 7 wrong 0, Lambda [8, 8, 8]
+ok   windows_57.txt: packings 7 wrong 0, Lambda [187, 187, 187]
+ok   cells k 3: packings 2 wrong 0
+ok   cells k 4: packings 3 wrong 0
+ok   cells k 5: packings 2 wrong 0
+ok   controls: removed bars detected 41 of 41
+ok   windows 21 patterns 90 S 30: minimum weight >= 12 proved
+ok   cover of weight 12 < 13
+ok   windows 57 patterns 192 S 510: minimum weight >= 210 proved
+ok   cover of weight 210 < 211
+ok   direction 1 has sum 100001, not 100000
+ok   side k 2: no configuration of deficiency <= 1
+ok   side k 2: least deficiency 2
+ok   k=2 status=EXACT minimum=2
+ok   side k 3: no configuration of deficiency <= 4
+ok   side k 3: least deficiency 5
+ok   k=3 status=EXACT minimum=5
+ok   side k 4: no configuration of deficiency <= 7
+ok   side k 4: least deficiency 8
+ok   k=4 status=EXACT minimum=8
+ok   side k 5: no configuration of deficiency <= 11
+ok   side k 5: least deficiency 12
+ok   k=5 status=EXACT minimum=12
+ok   side k 6: no configuration of deficiency <= 15
+ok   side k 6: least deficiency 16
+ok   k=6 status=EXACT minimum=16
+ok   side k 7: no configuration of deficiency <= 19
+ok   side k 7: least deficiency 20
+ok   k=7 status=EXACT minimum=20
+ok   side k 8: no configuration of deficiency <= 24
+ok   side k 8: least deficiency 25
+ok   k=8 status=EXACT minimum=25
+ok   side k 9: no configuration of deficiency <= 29
+ok   side k 9: least deficiency 30
+ok   k=9 status=EXACT minimum=30
+ok   k 3 cells 61 S 100000: minimum weight >= 17769 proved
+ok   k 3: configuration of weight 17769 < 17770
+ok   second program, k 3: EXACT_MIN 17769
+ok   k 4 cells 61 S 100000: minimum weight >= 10184 proved
+ok   k 4: configuration of weight 10184 < 10185
+ok   second program, k 4: EXACT_MIN 10184
+ok   k 5 cells 61 S 100000: minimum weight >= 6440 proved
+ok   k 5: configuration of weight 6440 < 6441
+ok   second program, k 5: EXACT_MIN 6440
+ALL CHECKS PASSED
