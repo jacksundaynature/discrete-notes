@@ -1,0 +1,6 @@
+('Lemma 10.4', True) 11
+('Lemma 10.5', True) 10
+('Theorem 10.3', True) 8
+('control Lemma 10.4', False) 9
+('control Lemma 10.5', False) 10
+('control Theorem 10.3', False) 6

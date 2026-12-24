@@ -1,0 +1,83 @@
+l 2 J <= 10 enum
+  ('(T1) m=0', True) 2
+  ('control T, all m', False) 2
+l 3 J <= 8 enum
+  ('(T1) m=0', True) 6
+  ('control T, all m', False) 6
+l 4 J <= 8 enum
+  ('(T1) m=0', True) 14
+  ('(T1) m=1', True) 12
+  ('control B, m=1', False) 12
+  ('control T, all m', False) 14
+l 5 J <= 5 enum
+  ('(T1) m=0', True) 30
+  ('(T1) m=1', True) 20
+  ('control B, m=1', False) 20
+  ('control T, all m', False) 30
+l 6 J <= 4 enum
+  ('(T1) m=0', True) 62
+  ('(T1) m=1', True) 60
+  ('(T1) m=2', True) 30
+  ('control B, m=1', False) 60
+  ('control B, m=2', False) 30
+  ('control T, all m', False) 62
+l 7 J <= 3 enum
+  ('(T1) m=0', True) 126
+  ('(T1) m=1', True) 112
+  ('(T1) m=2', True) 42
+  ('control B, m=1', False) 112
+  ('control B, m=2', False) 42
+  ('control T, all m', False) 126
+l 8 J <= 2 enum
+  ('(T1) m=0', True) 254
+  ('(T1) m=1', True) 252
+  ('(T1) m=2', True) 180
+  ('(T1) m=3', True) 24
+  ('control B, m=1', False) 228
+  ('control B, m=1', True) 24
+  ('control B, m=2', False) 40
+  ('control B, m=2', True) 140
+  ('control B, m=3', True) 24
+  ('control T, all m', False) 254
+l 4 J <= 30 den
+  ('(T2) m=0: no term of degree >= B-3', True) 4
+  ('(T2) m=1: no term of degree >= B-3', True) 3
+  ('control (T2) m=0: without the last factor', False) 4
+  ('control (T2) m=1: without the last factor', False) 1
+  ('control (T2) m=1: without the last factor', True) 2
+l 5 J <= 30 den
+  ('(T2) m=0: no term of degree >= B-3', True) 6
+  ('(T2) m=1: no term of degree >= B-3', True) 4
+  ('control (T2) m=0: without the last factor', False) 6
+  ('control (T2) m=1: without the last factor', False) 2
+  ('control (T2) m=1: without the last factor', True) 2
+l 6 J <= 34 den
+  ('(T2) m=0: no term of degree >= B-3', True) 12
+  ('(T2) m=1: no term of degree >= B-3', True) 11
+  ('(T2) m=2: no term of degree >= B-3', True) 5
+  ('control (T2) m=0: without the last factor', False) 12
+  ('control (T2) m=1: without the last factor', False) 9
+  ('control (T2) m=1: without the last factor', True) 2
+  ('control (T2) m=2: without the last factor', False) 1
+  ('control (T2) m=2: without the last factor', True) 4
+l 7 J <= 34 den
+  ('(T2) m=0: no term of degree >= B-3', True) 18
+  ('(T2) m=1: no term of degree >= B-3', True) 16
+  ('(T2) m=2: no term of degree >= B-3', True) 6
+  ('control (T2) m=0: without the last factor', False) 18
+  ('control (T2) m=1: without the last factor', False) 14
+  ('control (T2) m=1: without the last factor', True) 2
+  ('control (T2) m=2: without the last factor', False) 2
+  ('control (T2) m=2: without the last factor', True) 4
+l 8 J <= 40 den
+  ('(T2) m=0: no term of degree >= B-3', True) 34
+  ('(T2) m=1: no term of degree >= B-3', True) 33
+  ('(T2) m=2: no term of degree >= B-3', True) 26
+  ('(T2) m=3: no term of degree >= B-3', True) 7
+  ('control (T2) m=0: without the last factor', False) 34
+  ('control (T2) m=1: without the last factor', False) 31
+  ('control (T2) m=1: without the last factor', True) 2
+  ('control (T2) m=2: without the last factor', False) 18
+  ('control (T2) m=2: without the last factor', True) 8
+  ('control (T2) m=3: without the last factor', False) 1
+  ('control (T2) m=3: without the last factor', True) 6

@@ -1,0 +1,32 @@
+l 4 J <= 8
+  ('(K1)', True) 102
+  ('(K2) length 3', True) 216
+  ('(K2) length 5', True) 3125
+  ('(K2) length 7', True) 2187
+  ('(K3) m=0', True) 14
+  ('(K3) m=1', True) 12
+l 5 J <= 5
+  ('(K1)', True) 102
+  ('(K3) m=0', True) 30
+  ('(K3) m=1', True) 20
+l 6 J <= 4
+  ('(K1)', True) 102
+  ('(K3) m=0', True) 62
+  ('(K3) m=1', True) 60
+  ('(K3) m=2', True) 30
+  ('control m=2', False) 30
+l 7 J <= 3
+  ('(K1)', True) 102
+  ('(K3) m=0', True) 126
+  ('(K3) m=1', True) 112
+  ('(K3) m=2', True) 42
+  ('control m=2', False) 42
+l 8 J <= 2
+  ('(K1)', True) 102
+  ('(K3) m=0', True) 254
+  ('(K3) m=1', True) 252
+  ('(K3) m=2', True) 180
+  ('(K3) m=3', True) 24
+  ('control m=2', False) 168
+  ('control m=2', True) 12
+  ('control m=3', False) 24

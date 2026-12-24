@@ -1,0 +1,6 @@
+--- +++, J+=J-=0..8, by lost pairs: {0: [1, 9, 36, 100, 225, 441, 784, 1296, 2025], 1: [0, 12, 60, 180, 420, 840, 1512, 2520, 3960], 2: [0, 1, 8, 27, 65, 133, 243, 408, 645]}
+all: [1, 22, 104, 307, 710, 1414, 2539, 4224, 6630]
+  ('(P1)', True) 55
+  ('(P3) degree < B-1 in p and in q', True) 23
+  ('control (P3): without the last factor', False) 20
+  ('control (P3): without the last factor', True) 3
