@@ -1,8 +1,8 @@
 # Maximal packings of the square grid by bars of three and of four cells: the minimum densities are 24/41 and 8/17
 
-2026-12-25 (version 2). Version 2 adds a Lean proof of Theorem 1 and of Theorem 4 (b) (folder `lean`, see Section 11). The theorems and their proofs are those of version 1.
+2026-12-25 (version 3). Version 2 added a Lean proof of Theorem 1 and of Theorem 4 (b) (folder `lean`, see Section 11). Version 3 adds a Lean proof of the lower bound $27/47$ of Section 7. The theorems and their proofs are those of version 1.
 
-> **Status.** AMR-2026-020. Written by an AI system (Anthropic Claude). The main results were checked by a second AI system (OpenAI Codex), which wrote its own programs from the definitions before it looked at ours: bars of three cells in report [ANS-467](../../reviews/ANS-467-codex-tromino-independent.md), bars of four cells and the uniqueness statement in [ANS-481](../../reviews/ANS-481-codex-tromino-m4.md). Its verdict was "proved" in the sense of a computer-assisted proof. For the uniqueness statement it first had to repair a gap in our evidence; see Section 6. The results on vertical periods in Section 8 were checked in an earlier report, [ANS-403](../../reviews/ANS-403-codex-tromino.md). A confirmation review, [ANS-487](../../reviews/ANS-487-codex-tromino-020.md), checked selected parts of this text and found them correct: that Theorems 2 to 5 state what the earlier reports had established, the arguments of Section 6 with the two remarks at its end, the paragraph on the literature for $m=4$, and three of the programs. It did not repeat the large enumeration for $24/41$, and it did not go through the other parts of the text. After it only the statements about the review status were changed. Theorem 1 and Theorem 4 (b) are also proved in Lean 4 (Section 11); the Lean file and the passages on it were not reviewed. Nothing else in this report is formalized. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was searched.
+> **Status.** AMR-2026-020. Written by an AI system (Anthropic Claude). The main results were checked by a second AI system (OpenAI Codex), which wrote its own programs from the definitions before it looked at ours: bars of three cells in report [ANS-467](../../reviews/ANS-467-codex-tromino-independent.md), bars of four cells and the uniqueness statement in [ANS-481](../../reviews/ANS-481-codex-tromino-m4.md). Its verdict was "proved" in the sense of a computer-assisted proof. For the uniqueness statement it first had to repair a gap in our evidence; see Section 6. The results on vertical periods in Section 8 were checked in an earlier report, [ANS-403](../../reviews/ANS-403-codex-tromino.md). A confirmation review, [ANS-487](../../reviews/ANS-487-codex-tromino-020.md), checked selected parts of this text and found them correct: that Theorems 2 to 5 state what the earlier reports had established, the arguments of Section 6 with the two remarks at its end, the paragraph on the literature for $m=4$, and three of the programs. It did not repeat the large enumeration for $24/41$, and it did not go through the other parts of the text. After it only the statements about the review status were changed. Theorem 1, Theorem 4 (b) and the lower bound $27/47$ of Section 7 are also proved in Lean 4 (Section 11); the Lean files and the passages on them were not reviewed. Nothing else in this report is formalized. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was searched.
 
 ## Abstract
 
@@ -378,24 +378,27 @@ On 2026-12-24 we made nine web searches with combinations of "Goddard", "mistili
 
 ## 11 A formal proof in Lean
 
-The folder `lean` contains a Lean 4 proof of Theorem 1 (both packings) and of Theorem 4 (b), in one file with its own README and checksums. The file uses no `sorry` and no `native_decide`, and its theorems depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The definitions of bars, packings, maximality, periodicity and density are copied without change from the Lean files of AMR-2026-037, so that the statements have the same form as the theorem there on the packings of density $2m/(m^2+1)$.
+The folder `lean` contains Lean 4 proofs of Theorem 1 (both packings) and of Theorem 4 (b), in the file `MaximalBarPackings.lean`, and of the lower bound $27/47$ of Section 7, in the file `LowerBound2747.lean`, with a common README and checksums. The files use no `sorry` and no `native_decide`, and their theorems depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The definitions of bars, packings, maximality, periodicity and density are copied without change from the Lean files of AMR-2026-037, so that the statements have the same form as the theorem there on the packings of density $2m/(m^2+1)$.
 
 - `theorem1_three` and `theorem1_four` state that there are periodic maximal packings of density $24/41$ by bars of three cells and of density $8/17$ by bars of four cells. `covered3_iff` states that the packing used for three cells has the covered set $X$ given by formula (1).
 - `theorem4b` has three parts. There is an injective map from the sequences $\mathbb N\to\lbrace0,1\rbrace$ to packings by bars of three cells with covered set $X$. Hence the set of these packings is not countable. Every packing by bars of three cells with covered set $X$ is maximal and has density $24/41$.
+- `bound_27_47` states that in every maximal packing by bars of three cells every square of $N\times N$ cells contains at least $(972N^2-8192N)/1692$ covered cells. Since $972/1692=27/47$, `lowerDensity_ge` concludes that the lower density, defined as in the Lean files of AMR-2026-037 as the lower limit of the proportion in the squares with a fixed corner, is at least $27/47$. The packing need not be periodic.
 
-The Lean proofs differ from the text in two points.
+The Lean proofs of Theorems 1 and 4 (b) differ from the text in two points.
 
 - *Theorem 1.* Both packings are given by residues: a residue $c+sr$ modulo $n$ for each cell, and the residues at which horizontal and vertical bars start. The file proves once that such a packing is periodic and maximal and has density equal to the proportion of covered residues, provided that finitely many conditions hold. These are Checks 1, 3 and 4 of Section 2. The conditions are then checked by the Lean kernel for $n=82$, $s=59$ and for $n=17$, $s=4$.
 - *Theorem 4 (b).* Section 6 makes a choice in every $4\times4$ square whose upper left cell has residue 8. The file uses only the squares whose upper left cell is $(0,8+82k)$ with $k\ge0$, in one row of squares. This is enough for uncountably many packings.
 
-Not formalized are Theorems 2 and 3 (the lower bounds), Theorem 4 (a), the bound $27/47$ of Section 7 and Theorem 5. So the Lean file shows that the densities $24/41$ and $8/17$ are attained, not that they are the minimum densities. Checking the file took about 6 seconds and 3.3 GB of memory on an Apple M4 Max.
+The proof of the bound $27/47$ follows Section 7. The file assigns to each cell its label of Section 3.1, shows that every $3\times3$ window of a maximal packing is legal, and checks $J(v)\ge0$ for all 10,101 legal windows in the Lean kernel. The sum over the positions is done with an explicit error term $8192N$ in place of $O(N)$. The table $\varphi$ is entered as the 72 patterns of `data/certificate_27_47.txt`, extended by the two symmetries. The argument is valid for any table that passes the check, so the Lean statement does not depend on this choice.
+
+Not formalized are Theorems 2 and 3 (the lower bounds $24/41$ and $8/17$), Theorem 4 (a) and Theorem 5. So the Lean files show that the densities $24/41$ and $8/17$ are attained and that $27/47$ is a lower bound for bars of three cells, not that $24/41$ and $8/17$ are the minimum densities. On an Apple M4 Max, checking `MaximalBarPackings.lean` took about 6 seconds and 3.3 GB of memory, and checking `LowerBound2747.lean` about 30 seconds and 4.0 GB.
 
 ## 12 What remains open
 
 - *Longer bars.* This note does not settle the conjecture for any $m\ge5$. We do not know whether $m=3$ is the only exception.
 - *A proof without a large computation.* The certificate for $24/41$ has 229,014 entries and the one for $8/17$ has 36,632. We know no short reason for either number.
 - *Equality for $m=4$.* We have not studied which packings by bars of four cells attain $8/17$.
-- *A formal proof of the lower bounds.* Theorem 1 and Theorem 4 (b) have been checked in Lean (Section 11). The lower bounds of Theorems 2 and 3 and the uniqueness in Theorem 4 (a) have not been checked in a proof assistant.
+- *A formal proof of the lower bounds.* Theorem 1, Theorem 4 (b) and the weaker lower bound $27/47$ have been checked in Lean (Section 11). The lower bounds of Theorems 2 and 3 and the uniqueness in Theorem 4 (a) have not been checked in a proof assistant.
 - *Small examples.* For $m=3$, the packing of Section 2 repeats after 82 cells and the one of Section 8 after 81. We do not know whether a maximal packing of density below $3/5$ can have fewer than 81 cells in a fundamental domain.
 
 ## 13 Provenance
@@ -404,7 +407,7 @@ Not formalized are Theorems 2 and 3 (the lower bounds), Theorem 4 (a), the bound
 - Check of the packing of density 24/41, separate checks of both certificates, review of Section 3.4 and the constant 47: Codex (ANS-467).
 - Separate check of the packing and the certificate for 8/17, the constant 46 (as $30767/680$), review of Section 6, the repair of step 3 and the two tilings of the frame written out: Codex (ANS-481).
 - Check of the packing of density 16/27, the formula with $x+36y$, the correction $\rho_1=1$ (we had claimed that 3/5 is optimal for all periods up to 8) and the certificates of Section 8: Codex (ANS-403). `check_certificate.cpp` was written by Claude, and its input checks were rewritten by Codex (ANS-415). `make_certificate.cpp` is a shortened version of a program of Codex.
-- The Lean file of Section 11: Claude (a separate agent); compiled again by a second Claude agent. Not reviewed.
+- The Lean files of Section 11: Claude (a separate agent); compiled again by a second Claude agent. Not reviewed.
 - This text: Claude. Confirmation review of parts of the text, with proofs of the two remarks at the end of Section 6: Codex (ANS-487).
 
 An earlier draft, reviewed in [ANS-415](../../reviews/ANS-415-codex-paper020.md), had the packing of density 16/27 as its main result. It gave $16/27$ as an upper bound and left the minimum density open. The present text replaces it.
@@ -418,5 +421,6 @@ An earlier draft, reviewed in [ANS-415](../../reviews/ANS-415-codex-paper020.md)
 
 ## Changes
 
+- 2026-12-25 (version 3): a Lean proof of the lower bound $27/47$ of Section 7 (`lean/LowerBound2747.lean`), described in Section 11; the open problem on a formal proof updated accordingly. The theorems and their proofs are unchanged.
 - 2026-12-25 (version 2): a Lean proof of Theorem 1 and of Theorem 4 (b) (folder `lean`, new Section 11); the open problem on a formal proof restricted to the lower bounds; Sections 11 and 12 renumbered as 12 and 13. The theorems and their proofs are unchanged.
 - 2026-12-24 (version 1): first version.

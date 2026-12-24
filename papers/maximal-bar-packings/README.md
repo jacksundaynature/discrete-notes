@@ -18,16 +18,19 @@
 | Theorem 4 (b), a second time | Lean | `lean/MaximalBarPackings.lean`: `theorem4b` | not reviewed; compiled again by a second Claude agent |
 | The remarks on packings that are not periodic (end of Section 6) | proof | Section 6 | ANS-487 |
 | The bound 27/47 | computer-assisted proof | Section 7, `check_small.py` | two programs of the reviewer (ANS-467) |
+| The bound 27/47, a second time | Lean | `lean/LowerBound2747.lean`: `bound_27_47`, `lowerDensity_ge`, `density_ge` | not reviewed; compiled again by a second Claude agent |
 | Theorem 5: vertical periods 1 to 9 | proof for the upper bounds and for period 1; exact computation for the other lower bounds | Section 8, `check_certificate.cpp` | a separate checker of the reviewer (ANS-403) |
 | The lower bounds 6/11 and 16/37 | literature | stated by Goddard; not used here | nobody |
 
-The text of `paper.md` was written after ANS-403, ANS-467 and ANS-481. A confirmation review, ANS-487, checked selected parts of it (listed at the beginning of the paper) and found them correct. After that review only the statements about the review status were changed. Version 2 adds the Lean file and the passages on it, which were not reviewed.
+The text of `paper.md` was written after ANS-403, ANS-467 and ANS-481. A confirmation review, ANS-487, checked selected parts of it (listed at the beginning of the paper) and found them correct. After that review only the statements about the review status were changed. Version 2 adds the Lean file for Theorem 1 and Theorem 4 (b), and version 3 the Lean file for the bound 27/47; these files and the passages on them were not reviewed.
 
 ## Lean
 
 Theorem 1 (both packings) and Theorem 4 (b) were confirmed in Lean 4 (Section 11 of the paper). The definitions are copied from the Lean files of AMR-2026-037. The Lean proofs differ from the paper in two points. Theorem 1 is reduced to a general statement about packings given by residues modulo n, whose finite conditions (Checks 1, 3 and 4 of Section 2) are checked by the kernel. For Theorem 4 (b) the file uses only the 4 × 4 squares with upper left cell (0, 8 + 82k), one row of squares, instead of all squares whose upper left cell has residue 8; this is enough for uncountably many packings.
 
-Not formalized are Theorems 2 and 3 (the lower bounds), Theorem 4 (a), the bound 27/47 and Theorem 5. See [lean/README.md](lean/README.md). Checking the file took about 6 seconds and 3.3 GB of memory on an Apple M4 Max; it needs Lean v4.33.1 and Mathlib v4.33.1.
+The lower bound 27/47 of Section 7 was also confirmed in Lean 4, for every maximal packing by bars of three cells, periodic or not, as a bound for the lower density. The proof follows Section 7: every 3 × 3 window of a maximal packing is legal, J(v) ≥ 0 is checked by the kernel for all 10,101 legal windows, and the sum over the positions is done with the explicit error term 8192N. The table φ is that of `data/certificate_27_47.txt`, extended by the two symmetries; the Lean statement does not depend on this choice.
+
+Not formalized are Theorems 2 and 3 (the lower bounds 24/41 and 8/17), Theorem 4 (a) and Theorem 5. See [lean/README.md](lean/README.md). On an Apple M4 Max, checking `MaximalBarPackings.lean` took about 6 seconds and 3.3 GB of memory, and checking `LowerBound2747.lean` about 30 seconds and 4.0 GB; both need Lean v4.33.1 and Mathlib v4.33.1.
 
 ## Reproduce
 
@@ -71,7 +74,7 @@ c++ -O2 -std=c++17 -o ../build/make_certificate make_certificate.cpp
 
 Requirements: Python 3 (standard library) and a C++17 compiler.
 
-The folder `lean/` contains the Lean proof of Theorem 1 and Theorem 4 (b), with its own README and checksums; how to check it is described there.
+The folder `lean/` contains the Lean proofs of Theorem 1, Theorem 4 (b) and the bound 27/47, with their own README and checksums; how to check them is described there.
 
 ## Files
 
@@ -103,5 +106,6 @@ The folder `lean/` contains the Lean proof of Theorem 1 and Theorem 4 (b), with 
 | `programs/check_certificate.cpp` | checks a certificate of Section 8 | `4d34b85e1cded1c4018d762984db84f9ed144733068f26e2ec188b073c1170e8` |
 | `programs/make_certificate.cpp` | computes a certificate of Section 8; its output need not be trusted | `08c6c12ce4e1b5ac809f67cdd7c6d3b4344ed2c67285e6f9ec86d7611daca8b9` |
 | `lean/MaximalBarPackings.lean` | Lean proof of Theorem 1 and Theorem 4 (b) | `3a47294d0efb2172d430d5750496eee0aeed2c924cf20bfbbd3ddb040a437453` |
-| `lean/README.md` | what the Lean file proves and how to check it | `17b0c5e1399721e13b8aad2eb5f87334b8a556d82499c6e6cf73cda53a19da54` |
-| `lean/SHA256SUMS` | checksums of the two files above | `afe8f39c5d370d47ecc54d746550910a7859f59847ad879b7b3a158c18f2d2c7` |
+| `lean/LowerBound2747.lean` | Lean proof of the bound 27/47 of Section 7 | `c9d596b8075d1522cf1c38dfd702abc08e8f11d1035bb946914b5fe9ce08b5b6` |
+| `lean/README.md` | what the Lean files prove and how to check them | `91b932475032f71f5fa8d29684556aed7893239b9c5ffae693ce6d5bbdf294af` |
+| `lean/SHA256SUMS` | checksums of the three files above | `6cb3e8ffff6d282d5610efefcda0852f94e4064bac2712d065f13415f2eb5596` |
