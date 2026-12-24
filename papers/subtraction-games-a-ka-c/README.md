@@ -75,7 +75,7 @@ c++ -O2 -std=c++17 -o direct_check direct_check.cpp && ./direct_check   # Theore
 | `data/proof_k8small.jsonl`, `data/proof_k10small.jsonl` | 270 and 616 certificates for small $a$ |
 | `data/logs/` | saved outputs; `table_k*.txt` are the tables of $\ell$ and $p$ |
 | `codex_checks/` | two programs of the reviewer (ANS-503) with their outputs, unchanged |
-| `lean/` | the Lean files for Theorem 1, and for a part of AMR-2026-041; `lean/README.md` says what is proved and how to build |
+| `lean/` | the Lean files for Theorem 1, and for Theorem 1 and a part of Theorem 2 of AMR-2026-041; `lean/README.md` says what is proved and how to build |
 | `SHA256SUMS` | check sums of all other files |
 
 The programs that searched for the regions are not included. They are not needed to check the certificates.

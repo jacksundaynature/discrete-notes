@@ -1,6 +1,6 @@
 # AMR-2026-041: status and reproduction
 
-*Subtraction games {a, ka, c} with even k: an explicit preperiod, and the bound k − 1 for its slope* (version 2) ([paper.md](paper.md)). A supplement to AMR-2026-035. Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+*Subtraction games {a, ka, c} with even k: an explicit preperiod, and the bound k − 1 for its slope* (version 3) ([paper.md](paper.md)). A supplement to AMR-2026-035. Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
 ## Review status
 
@@ -11,7 +11,8 @@
   - Section 8: the entry on Zhang's formula for $a=1$, the descriptions of three more checks (Section 4, Lemma 6, the example of Theorem 2), the paragraph on the checks by the reviewer, and small changes in the wording;
   - the programs were written again in one folder, in English. The reviewer ran the earlier versions. All numbers in the paper that both versions compute are the same. The comparison with Zhang's formula is new.
 - After ANS-530 only this reference (Section 8, and the comment in `programs/known.py`) and the statements about the review were changed in version 1.
-- Version 2 adds the statements about the Lean files, which are in the folder of AMR-2026-035 ([`lean/README.md`](../subtraction-games-a-ka-c/lean/README.md)). **ANS-535** ([report](../../reviews/ANS-535-codex-lean041.md), Codex) compared the Lean definitions, `lemma4`, `surv_iff` and `theorem2_first` with the paper and found the scope given below correct. Codex could not compile the files, and lists this as a gap. Claude compiled them: a separate instance of Claude built the reviewed files from scratch, and the instance that wrote them built the published ones, which have other module names and comments. The texts added in version 2 were not reviewed.
+- Version 2 added the statements about the Lean files, which are in the folder of AMR-2026-035 ([`lean/README.md`](../subtraction-games-a-ka-c/lean/README.md)). **ANS-535** ([report](../../reviews/ANS-535-codex-lean041.md), Codex) compared the Lean definitions, `lemma4`, `surv_iff` and `theorem2_first` with the paper and found the scope given in version 2 correct. Codex could not compile the files, and lists this as a gap. Claude compiled them: a separate instance of Claude built the reviewed files from scratch, and the instance that wrote them built the published ones, which have other module names and comments. The texts added in version 2 were not reviewed.
+- Version 3 adds the Lean files for Theorem 1 (`Subtr041/` in the folder of AMR-2026-035). **ANS-543** ([report](../../reviews/ANS-543-codex-lean041-thm1.md), Codex) compared `theorem1_041`, `lastTurn_le` and their definitions with the paper and found that they agree, with no hidden hypothesis. It also compared the formula of Theorem 1 and the least period with directly computed values for 1,620 games under condition (1), with a separately written program, and found no difference. Codex did not run Lean, and lists this as a gap. Claude compiled the files: a separate instance of Claude built the reviewed files from scratch, and the instance that wrote them built the published ones, which have another namespace and other comments. The texts added in version 3 were not reviewed.
 
 ## Evidence for each claim
 
@@ -19,16 +20,17 @@
 |---|---|---|---|
 | Lemma 4 | proof by hand | Section 2 | ANS-522, ANS-524 |
 | Theorem 2, bounds for $E$ and $\ell$ | proof by hand; uses Sections 5 and 6 of AMR-2026-035 | Section 4 | ANS-522, ANS-524 |
-| Theorem 2, first part, under condition (1) | Lean | `Subtr035.theorem2_first`: hits only in turns up to $k-1$, lives at most $m$, $\ell\le(k+2)c$, and the period from the class that survives. $E$ is not defined in Lean; $E\le k-1$ follows from the first two | ANS-535 (the statements; the files were not compiled by the reviewer) |
+| Theorem 2, first part, under condition (1) | Lean | `Subtr035.theorem2_first`: hits only in turns up to $k-1$, lives at most $m$, $\ell\le(k+2)c$, and the period from the class that survives. $E$ is defined in `Subtr041/Preperiod`; see the row on Theorem 1 | ANS-535 (the statements; the files were not compiled by the reviewer) |
 | Lemma 4, reformulated; the table of AMR-2026-035 for the class that survives | Lean | `Subtr035.lemma4`, with `state_w`, `alive_iff`, `loss_succ` for the loss; `Subtr035.surv_iff` | ANS-535 (as above) |
 | Theorem 2, the example with $E=k-1$ | proof by hand | end of Section 6 | ANS-524 |
 | Lemmas 5 and 6 | proof by hand; uses the states of AMR-2026-035 | Section 5 | ANS-524, also with its own program for $m\le24$ |
 | Theorem 1 | proof by hand | Section 6 | ANS-524, also with its own program for 9,126 games |
+| Theorem 1, a second time; $E\le k-1$ | Lean | `Subtr041.theorem1_041`, `Subtr041.lastTurn_le` | ANS-543 (the statements; the files were not compiled by the reviewer) |
 | Corollary 3 | proof by hand | Section 7 | ANS-524 |
 | Numerical checks in Section 8 | computation, not used in any proof | `data/logs/`, `codex_checks/` | ANS-524 (some of them, with the earlier programs); ANS-530 (all of `run_all.sh`) |
 | Literature in Section 8 | limited search | – | ANS-524 and ANS-530 compared entries with the sources; the search itself was not repeated |
 
-Not in Lean: Theorem 1 (the explicit preperiod), Lemmas 5 and 6, Corollary 3, the bound $E\le k-3$ for odd $j$, and the example with $E=k-1$. The theorem `theoremF` in the Lean files is not a formalization of this report.
+Not in Lean: Corollary 3, Lemma 5 (1) for $\gamma\ge2$, the bound $E\le k-3$ for odd $j$, and the family with $E=k-1$ and its formula $\ell=(k-1)c-m$. The other parts of Lemmas 5 and 6 are there only in the form that Theorem 1 needs. The theorem `theoremF` in the Lean files is not a formalization of this report.
 
 ## Reproduce
 
