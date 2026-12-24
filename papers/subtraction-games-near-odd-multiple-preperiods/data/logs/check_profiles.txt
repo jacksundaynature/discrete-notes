@@ -1,0 +1,20 @@
+('A early', "(14): x equal, A_K, A'_K") | True | 695
+('A late', "(13): x=A, x'=A' and the values") | True | 276
+('A', 'Lemma 1 on its whole range') | True | 1048
+('A', 'Lemma 2: levels up to M+2, -1<=i') | True | 378
+('A', 'T=0, l=0: no place differs') | True | 77
+('A', 'all equal after K*') | True | 1048
+('A', 'control: E one step later') | False | 1048
+('A', 'packets of Section 1 = (6)') | True | 1048
+('A', 'the set E') | True | 1048
+('B', "(12): x equal, A_K, A'_K") | True | 740
+('B', 'Lemma 1 on its whole range') | True | 1048
+('B', 'T=0, l=0: no place differs') | True | 308
+('B', 'all equal after K*') | True | 1048
+('B', 'control: the same with the period J+N-1') | False | 1048
+('B', 'one run of x<A in each period') | True | 1048
+('B', 'packets of Section 1 = (6)') | True | 1048
+('H', 'Lemma 1 on its whole range') | True | 599
+('H', 'Lemma 2: levels up to M+2, -1<=i') | True | 161
+('H', 'packets of Section 1 = (6)') | True | 599
+{1,4,23}: units with an empty block Z: [10, 21, 32, 43, 54, 65, 76, 87] ...

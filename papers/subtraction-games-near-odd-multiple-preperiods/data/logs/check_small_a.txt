@@ -1,0 +1,13 @@
+(15) | True | 3564
+(16) | True | 3564
+(17) | True | 3564
+Lemma 3: all values are standard | True | 4284
+Lemma 3: no option of B* is in B* | True | 4284
+Lemma 4: there is an overlap by c (information) | False | 170
+Lemma 4: there is an overlap by c (information) | True | 250
+Lemma 4: units of the overlaps by a: J, by c: 2J or none | True | 420
+Lemma 5: the places that are not standard | True | 420
+control: (16) without the term y for I=0 | False | 648
+control: Lemma 5 without the last interval | False | 420
+no option by b of B* is in B* | True | 504
+the blocks of Part II, Lemma 4 | True | 4788

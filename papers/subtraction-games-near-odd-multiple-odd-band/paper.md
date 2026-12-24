@@ -1,8 +1,8 @@
 # Subtraction games {a, b, c} with b near an odd multiple of a, II: the odd band
 
-2026-12-24 (version 1)
+2026-12-24 (version 2)
 
-> **Status.** AMR-2026-048. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). Report ANS-576 is about this text. It found Theorems 1, 2 and 3 proved under their stated hypotheses, and found one error of scope in an explanation in Section 1 (on the bound $C$), which has been corrected here. **It has limits**: the reviewer read our proofs before deriving every step, so the review was not blind; it did not run our full set of programs again, but compared parts of the results with programs of its own; and it did not check the literature. Reports ANS-564, ANS-567 and ANS-570 were about earlier notes (not published here) with the results of Sections 2 to 9; the gaps that they found are repaired in this text. The changes made after ANS-576, listed in `README.md`, **have not been reviewed**. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 13 says what was read and searched.
+> **Status.** AMR-2026-048. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). Report ANS-576 is about this text. It found Theorems 1, 2 and 3 proved under their stated hypotheses, and found one error of scope in an explanation in Section 1 (on the bound $C$), which has been corrected here. **It has limits**: the reviewer read our proofs before deriving every step, so the review was not blind; it did not run our full set of programs again, but compared parts of the results with programs of its own; and it did not check the literature. Reports ANS-564, ANS-567 and ANS-570 were about earlier notes (not published here) with the results of Sections 2 to 9; the gaps that they found are repaired in this text. The changes made after ANS-576, listed in `README.md`, **have not been reviewed**. Version 2 only adds a sentence in Section 1, a sentence at the end of Section 14 and a reference to the sequel AMR-2026-056; this was not reviewed. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 13 says what was read and searched.
 
 ## Abstract
 
@@ -71,7 +71,7 @@ So $\max(N,T)+2\le2N$. For $N=1$ we have $T=0$ and $x_K=A_K=KD$ for all $K$ (Sec
 
 **What has been reviewed.** Report ANS-576 is about this text and gives a verdict on each of the following points: Section 10 with Lemma 11 and Theorem 2; Lemmas 3 and 4 with the values $2$ and $3$; Lemma 7 in all three cases; the repairs of the gaps found in the earlier notes, with Lemma 8 and Section 8.5; Section 11 with Theorem 3; and Theorem 1. All were found proved or correct, except for the explanation on $C$ mentioned above. The report does not discuss the proofs of Lemmas 1, 2, 6, 9 and 12 one by one. Lemmas 1, 2, 6 and 9 were in the earlier notes, which were reviewed in ANS-564, ANS-567 and ANS-570; for Lemma 12 the report confirms the statement (23).
 
-**What remains open for large $c$.** For $\sigma=+1$, Part I and Theorem 1 leave the residues with $r\bmod2a$ in $(0,D)$. For $\sigma=-1$ they leave those with $r\bmod2a$ in $(2a-D,2a)$ and those with $r\gt h-D$. The last ones include the residues that (2) excludes, and there the table is false in general: for $\lbrace3,7,189\rbrace$, with $N=2$, $D=2$, $I=1$, $y=0$, we have $p=2$, and the table would give $196$. The preperiod is open in the rows (A) and (B) if $0\lt y\lt D$. (For $y=D$ it is given in Part I. For $y=0$ and $\gcd(a,b,c)=1$ the game is purely periodic by [M, Table 1].)
+**What remains open for large $c$.** For $\sigma=+1$, Part I and Theorem 1 leave the residues with $r\bmod2a$ in $(0,D)$. For $\sigma=-1$ they leave those with $r\bmod2a$ in $(2a-D,2a)$ and those with $r\gt h-D$. The last ones include the residues that (2) excludes, and there the table is false in general: for $\lbrace3,7,189\rbrace$, with $N=2$, $D=2$, $I=1$, $y=0$, we have $p=2$, and the table would give $196$. The preperiod is open in the rows (A) and (B) if $0\lt y\lt D$. (For $y=D$ it is given in Part I. For $y=0$ and $\gcd(a,b,c)=1$ the game is purely periodic by [M, Table 1].) The preperiod in the rows (A) and (B), and in the row (H) for $\sigma=-1$, $D\lt a\lt2D$, is given in the sequel [III], for $c\ge2Nh$.
 
 ## 2 A recurrence without $a$
 
@@ -856,6 +856,8 @@ On 2026-12-24 we searched DataCite (last time at 20:35 JST, four queries), the a
 - A closed formula for $T$. By Section 11 it is a question on the largest of the numbers (26), a maximum over first passages along a rotation.
 - A bound for the number $T$ of Lemma 6 in the cases (A) and (B).
 
+The sequel [III] treats the second, the third and the last of these points, for $c\ge2Nh$. For the fourth it gives a procedure that finds $T$, not a closed formula.
+
 ## 15 Provenance, programs and data
 
 The statements, proofs and programs are by Claude. The reviewer (Codex) contributed the following in the reports on the earlier notes, which is used here: that the proof gives only a bound $C$ that may depend on $a$, and the two families in Section 1; the handover from finitely many turns to all $K$ in Section 6 (the exact recurrence in the case (H), the induction for Claims 1 and 2 together in the case (B), the lower bound for all earlier places, the fixed window in the case (A)); the comparison of zero runs in 8.2 for $\sigma=+1$; the argument with profiles in Section 7 and 8.5; and the description of the bits after an O-packet has been removed in Section 9. The programs are written for this paper, except that `direct.c` is the one of Part I, and `check_packets.py` and parts of the others are taken over from the notes. `README.md` lists the evidence for each claim, the review status and the commands.
@@ -863,6 +865,7 @@ The statements, proofs and programs are by Claude. The reviewer (Codex) contribu
 ## References
 
 - [I] AMR-2026-046, Subtraction games {a, b, c} with b near an odd multiple of a: explicit preperiods for large c (2026).
+- [III] AMR-2026-056, Subtraction games {a, b, c} with b near an odd multiple of a, III: preperiods in the odd band (2026).
 - [AIM] Notes of the group of M. D. Ward, repository `ZacharyHenderson111/AIM2024` on GitHub, commit `0083e70bc0145e1aaef2cd77fa72fef20557fa6f`.
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820 (2026).
 - [M] H. Manabe, Purely periodic three-move subtraction games, arXiv:2609.05358 (2026).

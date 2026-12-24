@@ -1,0 +1,30 @@
+A | T=2N-3 occurs for each N | True | 1
+A | T=2N-3 | 1945
+B | T=2N-3 occurs for each N | True | 1
+B | T=2N-3 | 1945
+Farey sequence: open interval | one value of (row,T,m) | True | 288
+Farey sequence: point | one value of (row,T,m) | True | 315
+H | T=2N-3 occurs for each N | True | 1
+H | T=2N-3 | 1866
+Lemma 6 | True | 200200
+m<=Q and n<=lambda | True | 694612
+('A', "the maximum is at the letter y'+1 (H), 1 (A),(B)") | True | 38306
+('A', '(22)') | True | 38306
+('A', 'T = t1 + maximum over the letters') | True | 38306
+('A', 'T<=2N-3') | True | 38306
+('A', 'Theorem 3') | True | 38306
+('A', 'type O') | True | 38306
+('B', "the maximum is at the letter y'+1 (H), 1 (A),(B)") | True | 38306
+('B', '(22)') | True | 38306
+('B', 'T = t1 + maximum over the letters') | True | 38306
+('B', 'T<=2N-3') | True | 38306
+('B', 'Theorem 3') | True | 38306
+('B', 'type J') | True | 38306
+('H', "the maximum is at the letter y'+1 (H), 1 (A),(B)") | True | 12075
+('H', '(22)') | True | 12488
+('H', 'T = t1 + maximum over the letters') | True | 12488
+('H', 'T<=2N-3') | True | 12488
+('H', 'Theorem 3') | True | 12488
+('control: Theorem 3 plus 1',) | False | 89100
+('control: counts rounded up', 'T=t1') | True | 413
+('control: counts rounded up', 'T>t1') | False | 88687

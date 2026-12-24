@@ -1,0 +1,55 @@
+(3): l=max(f,c+h+D-a+y) | True | 2058
+control: f without the exceptions of Theorem 2 | exception N=2 | False | 176
+control: f without the exceptions of Theorem 2 | exception N=3 | False | 288
+control: f without the exceptions of Theorem 2 | no exception | True | 16654
+control: l+1 | False | 49875
+grid | A early | sigma=+1 | l | True | 4094
+grid | A early | sigma=+1 | p | True | 4094
+grid | A early | sigma=-1, a<2D | l | True | 4385
+grid | A early | sigma=-1, a<2D | p | True | 4385
+grid | A early | sigma=-1, a>=2D | l | True | 3117
+grid | A early | sigma=-1, a>=2D | p | True | 3117
+grid | A late | sigma=+1 | l | True | 1092
+grid | A late | sigma=+1 | p | True | 1092
+grid | A late | sigma=-1, a<2D | l | True | 1462
+grid | A late | sigma=-1, a<2D | p | True | 1462
+grid | A late | sigma=-1, a>=2D | l | True | 819
+grid | A late | sigma=-1, a>=2D | p | True | 819
+grid | B | sigma=+1 | l | True | 5186
+grid | B | sigma=+1 | p | True | 5186
+grid | B | sigma=-1, a<2D | l | True | 4459
+grid | B | sigma=-1, a<2D | p | True | 4459
+grid | B | sigma=-1, a>=2D | l | True | 3936
+grid | B | sigma=-1, a>=2D | p | True | 3936
+grid | H | sigma=+1 | l | True | 3374
+grid | H | sigma=+1 | p | True | 3374
+grid | H | sigma=-1, a<2D | l | True | 3750
+grid | H | sigma=-1, a<2D | p | True | 3750
+grid | H | sigma=-1, a>=2D | l | True | 2556
+grid | H | sigma=-1, a>=2D | p | True | 2556
+random | A early | sigma=+1 | l | True | 3346
+random | A early | sigma=+1 | p | True | 3346
+random | A early | sigma=-1, a<2D | l | True | 1617
+random | A early | sigma=-1, a<2D | p | True | 1617
+random | A early | sigma=-1, a>=2D | l | True | 1225
+random | A early | sigma=-1, a>=2D | p | True | 1225
+random | A late | sigma=+1 | l | True | 471
+random | A late | sigma=+1 | p | True | 471
+random | A late | sigma=-1, a<2D | l | True | 299
+random | A late | sigma=-1, a<2D | p | True | 299
+random | A late | sigma=-1, a>=2D | l | True | 197
+random | A late | sigma=-1, a>=2D | p | True | 197
+random | B | sigma=+1 | l | True | 1212
+random | B | sigma=+1 | p | True | 1212
+random | B | sigma=-1, a<2D | l | True | 471
+random | B | sigma=-1, a<2D | p | True | 471
+random | B | sigma=-1, a>=2D | l | True | 477
+random | B | sigma=-1, a>=2D | p | True | 477
+random | H | sigma=+1 | l | True | 1139
+random | H | sigma=+1 | p | True | 1139
+random | H | sigma=-1, a<2D | l | True | 675
+random | H | sigma=-1, a<2D | p | True | 675
+random | H | sigma=-1, a>=2D | l | True | 516
+random | H | sigma=-1, a>=2D | p | True | 516
+{1,2N,c}, Grundy values: larger by 1 | True | 30
+{1,2N,c}, outcomes: e(b+c+2)-b-1 | True | 30

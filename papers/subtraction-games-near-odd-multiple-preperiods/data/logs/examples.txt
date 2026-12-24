@@ -1,0 +1,15 @@
+7 40 290: N=3 sigma=+1 D=5 I=0 y=1 M=6 row (H): p=47, T=2, l=608 | direct l,p: 608 47
+7 40 291: N=3 sigma=+1 D=5 I=0 y=2 M=6 row (A): p=298, T=2, l=609 | direct l,p: 609 298
+7 40 292: N=3 sigma=+1 D=5 I=0 y=3 M=6 row (A): p=299, T=1, l=306 | direct l,p: 306 299
+7 40 293: N=3 sigma=+1 D=5 I=0 y=4 M=6 row (A): p=300, T=1, l=307 | direct l,p: 307 300
+7 40 294: N=3 sigma=+1 D=5 I=0 y=5 M=6 row (A): p=301, T=0, l=308 | direct l,p: 308 301
+7 40 304: N=3 sigma=+1 D=5 I=1 y=1 M=6 row (B): p=344, T=3, l=1023 | direct l,p: 1023 344
+7 40 307: N=3 sigma=+1 D=5 I=1 y=4 M=6 row (A): p=314, T=3, l=907 | direct l,p: 907 314
+7 40 308: N=3 sigma=+1 D=5 I=1 y=5 M=6 row (A): p=315, T=0, l=0 | direct l,p: 0 315
+7 40 318: N=3 sigma=+1 D=5 I=2 y=1 M=6 row (B): p=358, T=1, l=336 | direct l,p: 336 358
+7 40 319: N=3 sigma=+1 D=5 I=2 y=2 M=6 row (B): p=359, T=1, l=336 | direct l,p: 336 359
+7 40 320: N=3 sigma=+1 D=5 I=2 y=3 M=6 row (B): p=360, T=2, l=710 | direct l,p: 710 360
+4 17 107: N=3 sigma=-1 D=3 I=0 y=2 M=5 row (A): p=111, T=1, l=129 | direct l,p: 129 111
+4 9 54: N=2 sigma=-1 D=3 I=0 y=2 M=4 row (A): p=58, T=1, l=55 | direct l,p: 55 58
+1 8 74: N=4 sigma=+1 D=1 I=0 y=1 M=8 row (A): p=75, T=0, l=160 | direct l,p: 160 75
+1 4 23: N=2 sigma=+1 D=1 I=1 y=0 M=4 row (B): p=27, T=0, l=0 | direct l,p: 0 27
