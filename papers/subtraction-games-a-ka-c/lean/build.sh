@@ -11,7 +11,8 @@ cd "$1" || exit 1
 for m in Subtr035/States Subtr035/RowCases Subtr035/Lemma5 Subtr035/Lemma6O Subtr035/Lemma6SPlus Subtr035/Lemma6SMinus \
   Subtr035/Lemma7Rows Subtr035/Lemmas6And7 Subtr035/RowWords Subtr035/RowWordsAll Subtr035/Columns Subtr035/Turns Subtr035/Bands \
   Subtr035/SignCounts Subtr035/BalancedWords Subtr035/Stability Subtr035/Relations Subtr035/Theorem1 Subtr035/Theorem2Of041 \
-  Subtr041/Rows Subtr041/Anchor Subtr041/LastHit Subtr041/Visits Subtr041/Places Subtr041/Preperiod; do
+  Subtr041/Rows Subtr041/Anchor Subtr041/LastHit Subtr041/Visits Subtr041/Places Subtr041/Preperiod \
+  Subtr041/Linear Subtr041/OddBound Subtr041/Families; do
   echo "== $m"
   lake env sh -c 'LEAN_PATH="$LEAN_PATH:$2" lean -R "$1" -o "$2/$3.olean" "$1/$3.lean"' sh "$here" "$out" "$m" || { echo "FAILED $m"; exit 1; }
 done
