@@ -1,0 +1,15 @@
+('CB(ii) outcome preperiod affine in c', True) 924
+('Grundy preperiod affine in c (computed only)', True) 6392
+('TA(2) exact period, A', True) 7704
+('TA(2) exact period, B', True) 6657
+('TA(2) exact period, H', True) 4815
+('control: outcome preperiod constant', False) 249
+('control: outcome preperiod constant', True) 675
+('control: p=a+b on fixed rows', False) 1641
+('control: p=a+b on fixed rows', True) 17535
+('gcd clause (not proved for type H), A', True) 7704
+('gcd clause (not proved for type H), B', True) 6657
+('gcd clause (not proved for type H), H', True) 4815
+fixed rows: p<a+b 1641
+fixed rows: p=a+b 3174
+exceptions:

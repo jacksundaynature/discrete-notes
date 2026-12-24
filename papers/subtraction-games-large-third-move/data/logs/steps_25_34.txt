@@ -1,0 +1,30 @@
+L2.4 rows do not depend on c True 4170
+L3.1a K_0 has no adjacent kinks True 4170
+L3.1b no three adjacent kinks True 157094
+L3.2a exactly one of v,v+a in Y_{t+1} True 504586
+L3.2b sign read from Y_t if no overlap True 436698
+L3.3 an overlap comes from an overlap with equal signs True 66747
+L3.4a adjacent kinks have the signs +,- True 949
+L3.4b D<=b-2a True 67541
+L3.4b both neighbours switched on in lap t True 67541
+L3.4b sign + True 67541
+L4.2 every class has a kink (last lap) True 3126
+L4.3 target rule True 422757
+P3.5 K_{t+1} = images of the kinks without a neighbour, one to one True 157094
+T4.4 surviving overlaps => all signs + True 442
+TA predicted sum, edge with overlaps, A True 442
+TA predicted sum, edge, A True 131
+TA predicted sum, edge, B True 122
+TA predicted sum, edge, H True 52
+TA predicted sum, inner, A True 1061
+TA predicted sum, inner, B True 1392
+TA predicted sum, inner, H True 308
+control: D<b-2a False 52614
+control: D<b-2a True 14927
+control: always a+c, edge False 135
+control: always a+c, edge True 612
+control: always a+c, inner False 1582
+control: always a+c, inner True 1179
+control: every overlap has the sign + False 155
+control: every overlap has the sign + True 67733
+exceptions:

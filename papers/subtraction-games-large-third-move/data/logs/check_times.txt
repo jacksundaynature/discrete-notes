@@ -1,0 +1,13 @@
+('P2.2(i) single switching', True) 9800
+('P2.2(ii) settled from tc+th', True) 10500
+('P2.2(iii) maximal independent', True) 9800
+('P2.2(iv) inertia: Y minus F stays', True) 9800
+('control: settled from tc+(t-1)h', False) 2023
+('control: settled from tc+(t-1)h', True) 7777
+('control: timing with a and b exchanged e=+1', False) 3913
+('control: timing with a and b exchanged e=-1', False) 2675
+('timing e=+1', True) 4582
+('timing e=-1', True) 3254
+control: settled from tc+(t-1)h [(5, 21, 0, 1), (5, 21, 0, 2), (6, 42, 43, 1), (6, 42, 43, 2)]
+control: timing with a and b exchanged e=+1 [(5, 21, 0, 2), (5, 21, 0, 3), (5, 21, 0, 4), (5, 21, 0, 5)]
+control: timing with a and b exchanged e=-1 [(12, 18, 7, 2), (12, 18, 7, 3), (12, 18, 7, 4), (12, 18, 7, 5)]

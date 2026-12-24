@@ -1,0 +1,24 @@
+6.2 gcd statement holds exactly if q is the predicted number True 1003
+6.3 no kinks: p=2, a,b,c odd True 277
+6.4 (a)-(e) for the true N, N+, q True 1003
+6.6 Y_1=Y_0: p=a+b True 600
+6.6 r=a or r=b: Y_1=Y_0 True 326
+Theorem C: delta < least prime factor of a+b, gcd statement True 2796
+control: p=a+b if delta >= least prime factor False 155
+control: p=a+b if delta >= least prime factor True 507
+predicted q, mixed True 522
+predicted q, uniform True 481
+proved by Proposition 6.6 117
+proved by Proposition 6.6 mixed 21
+proved by Proposition 6.6 uniform 96
+proved by Theorem 6.5 471
+proved by Theorem 6.5 mixed 295
+proved by Theorem 6.5 uniform 176
+proved by Theorem C 341
+proved by Theorem C mixed 137
+proved by Theorem C uniform 204
+proved by left 74
+proved by left mixed 69
+proved by left uniform 5
+rows of type (H) with kinks: q=p True 1003
+exceptions: {}

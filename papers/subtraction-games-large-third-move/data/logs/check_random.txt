@@ -1,0 +1,7 @@
+('gcd clause', True) 4000
+edge a+c 647
+edge b+c 118
+edge divides a+b 124
+inner a+c 1198
+inner b+c 1310
+inner divides a+b 603
