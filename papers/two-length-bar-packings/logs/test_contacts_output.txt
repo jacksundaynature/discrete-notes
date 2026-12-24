@@ -1,0 +1,17 @@
+1960 random maximal packings, 2<=a,b<=8: all assertions hold; bad chains and bars with two bad sides (vertical, horizontal): [1187, 448, 1210, 519] ; packings without bad chains: 1196
+(3, 4) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.50 with bad chains, G, V = (2, 1, 8) ; totals [46, 13, 1267, 109] ; repeated gaps 3
+(4, 3) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 2.38 with bad chains, G, V = (7, 6, 8) ; totals [1733, 879, 67, 4] ; repeated gaps 0
+(4, 4) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.67 with bad chains, G, V = (2, 1, 6) ; totals [338, 62, 258, 22] ; repeated gaps 0
+(4, 5) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.80 with bad chains, G, V = (2, 1, 5) ; totals [66, 13, 477, 39] ; repeated gaps 0
+(5, 4) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.88 with bad chains, G, V = (3, 2, 8) ; totals [702, 294, 83, 6] ; repeated gaps 0
+(5, 5) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.45 with bad chains, G, V = (3, 1, 11) ; totals [156, 19, 161, 2] ; repeated gaps 0
+(4, 6) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.17 with bad chains, G, V = (1, 0, 6) ; totals [11, 0, 908, 65] ; repeated gaps 0
+(6, 4) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.78 with bad chains, G, V = (3, 2, 9) ; totals [525, 64, 38, 3] ; repeated gaps 0
+(4, 7) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.00 with bad chains, G, V = (0, 0, 19) ; totals [0, 0, 1350, 63] ; repeated gaps 0
+(7, 4) 4500 packings from the search: all assertions hold; largest (bad chains+2G)/V 0.50 with bad chains, G, V = (5, 3, 22) ; totals [548, 159, 8, 0] ; repeated gaps 0
+(4, 29) lower bound of Theorem 15: 2161/7852 = 0.27522, conjecture 0.28205
+(4, 1000) lower bound of Theorem 15: 1112216/4435889 = 0.25073, conjecture 0.25094
+(5, 61) lower bound of Theorem 15: 3364/15799 = 0.21292, conjecture 0.21569
+(6, 91) lower bound of Theorem 15: 15418/87733 = 0.17574, conjecture 0.17733
+(10, 1000) lower bound of Theorem 15: 253700/2514437 = 0.10090, conjecture 0.10099
+control: one bar removed from the packing S for (4,5), noticed in 42 of 42 cases

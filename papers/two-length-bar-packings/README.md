@@ -17,6 +17,8 @@
 | Theorem 4: (3,4) and (4,5), with error terms | computer-assisted proof | Section 6 and Proposition 9; `test_pair.py` for the constants | ANS-533; ANS-577 for the present wording, with its own computation of the constants |
 | Proposition 11: all inequalities for the seven certificates of Section 13 | computation (exact, integers, exhaustive) | `check_fixed_b.cpp`; saved output in `logs/check_fixed_b_output.txt` | source audited and all 284 numbers of conditions derived separately in ANS-609, which could not run the C++ program; the full run was reproduced by a second run of the same program with identical output, and once more in ANS-626; `test_fixed_b.py` evaluates 15 of the 284 runs with separate code |
 | Theorem 10: shorter length 4 to 8 and ratio above 5, in finite ranges | computer-assisted proof | Section 13 and Proposition 11 | ANS-609, for the working note; ANS-626, for Section 13 |
+| Proposition 12, Theorem 13, Lemma 14: contacts between bars; the conjectured bound for packings without bad chains | proof | Section 14, checkable by hand; `test_contacts.py` for examples on tori | ANS-624, for the working note; ANS-640, for Section 14 |
+| Theorem 15: a weaker lower bound for all a, b ≥ 4 | proof | Section 14, checkable by hand; `test_contacts.py` for the values | ANS-624, for the working note; ANS-640, for Section 14 |
 | Conjecture 5 | conjecture | Section 7 gives numerical evidence for some pairs | – |
 | Section 7: linear programs and search | floating-point computation and search, no proof | runs whose programs are not included | not reviewed |
 | d(3,3) = 24/41 and d(a,a) = 2a/(a²+1) for a ≥ 4 | computer-assisted proofs | [AMR-2026-020](../maximal-bar-packings/paper.md), [AMR-2026-037](../goddard-bar-packings/paper.md) | see there |
@@ -25,11 +27,13 @@ ANS-533 ([report](../../reviews/ANS-533-codex-tromino-ab.md)), ANS-547 ([report]
 
 ANS-577 found one gap in the tests: `check_packings.py` tested the packing V with one bar removed for b from 2 to 12, but V itself only up to b = 9. After the review the missing test was put back with the code given in the report. The only other changes are one row of the table in Section 8, the statements about the review status, the provenance and the hashes. These changes have not been reviewed. ANS-577 was not a full audit of the text, and it did not cover Section 7, the literature searches or the citations.
 
-Version 2 adds a Lean proof of Theorems 1 and 2, which none of the four reports covers. The density d(a,b) is not defined in Lean; the theorems are stated as inequalities for the number of covered cells in every square of N × N cells. In two places the Lean proof takes another route than Sections 2 and 3; see Section 12 of the paper and [lean/README.md](lean/README.md). Theorems 3, 4 and 10 and Conjecture 5 are not formalized.
+Version 2 adds a Lean proof of Theorems 1 and 2, which none of the four reports covers. The density d(a,b) is not defined in Lean; the theorems are stated as inequalities for the number of covered cells in every square of N × N cells. In two places the Lean proof takes another route than Sections 2 and 3; see Section 12 of the paper and [lean/README.md](lean/README.md). Theorems 3, 4, 10, 13 and 15 and Conjecture 5 are not formalized.
 
 Version 3 adds Theorem 10. ANS-609 ([report](../../reviews/ANS-609-codex-bars-ratio6.md)) is about the working note in Japanese on which Section 13 is based, and about its program and certificates. It found the argument from the certificates to the plane proved, and the program correct and complete for the stated intervals, by an audit of the source. The referee could not compile the C++ program in its environment. The full C++ run was reproduced independently by a second run (the coordinating instance of Claude, same program), with output identical to the saved log. The certificates are published unchanged. In `check_fixed_b.cpp` and `test_fixed_b.py` only comments and message texts were translated, and the names of the files changed. After this the full run was made once more, and all its numbers are those of the reviewed log.
 
 ANS-609 found a gap in the description of the controls: the note said that one entry of F can be changed by a large amount without a failure, but did not name the entry. `controls_fixed_b.py` now contains such a control with two named entries, and it also records whether a rejection comes from an error in the input or from a negative value. A confirmation review of version 3, ANS-626 ([report](../../reviews/ANS-626-codex-050v3-confirm.md)), found Section 13, the translated programs and the new controls correct, and its full run of the C++ program gave the saved output. It compared the additions to Section 7 with our records of the runs, but did not repeat them. It asked for one correction in the wording, on when the checker reports an error in the input. The sentence in Section 13 and the comment in `controls_fixed_b.py` were changed as proposed. This change and the statements about ANS-626 were not reviewed.
+
+Version 4 adds Section 14, with two theorems proved by hand. ANS-624 ([report](../../reviews/ANS-624-codex-bars-ratio7.md)) is about the working note in Japanese on which this section is based. It found both theorems and all steps proved, and wrote out the argument for the border of a square, which the note had left out. The text follows this argument. The report found two defects in the test programs of the note, which are not published: some failures were only printed, and the programs tested a fractional assignment of the gaps and not the one in the proof. `test_contacts.py` was written after the report; in it every statement is an assertion, and it uses the assignment of the proof. A confirmation review of version 4, ANS-640 ([report](../../reviews/ANS-640-codex-050v4-sec14.md)), found Section 14 and `test_contacts.py` correct, and its run of the program gave the saved output. It asked for one correction in the wording, on the arithmetic in `test_contacts.py`; it was made as proposed. After the review a paragraph in Section 7 on further numerical evidence was removed. These changes and the statements about this review were not reviewed.
 
 ## Reproduce
 
@@ -57,6 +61,14 @@ python3 controls_fixed_b.py
 
 The first command is the finite part of the proof. It needs a C++17 compiler with 128-bit integers under the name `c++`, uses one processor core and took 164 seconds on an Apple M4 Max. It ends with exit status 0 only if all seven certificates pass. The other two are tests and controls and took 17 seconds and 376 seconds. Their outputs should be the files in `logs`.
 
+For the statements in Section 14, which do not depend on it:
+
+```
+python3 test_contacts.py
+```
+
+It took 11 seconds, and its output should be `logs/test_contacts_output.txt`.
+
 ## Files
 
 | File | Contents | SHA-256 |
@@ -81,6 +93,8 @@ The first command is the finite part of the proof. It needs a C++17 compiler wit
 | `programs/run_fixed_b.sh` | compiles `check_fixed_b.cpp` and checks the seven certificates | `c0cf7b35e5eed87ebc7749466a2cb25cd18bcb4c869f6253b658a8283435bc35` |
 | `programs/test_fixed_b.py` | tests of `check_fixed_b.cpp` and the certificates of Section 13; uses `check_ratio.py` | `9dedabea42de0a44fb6a75add0d3aadeee5ba581f7e48cce18c19e0db52ee711` |
 | `programs/controls_fixed_b.py` | controls for `check_fixed_b.cpp` | `b4f5a29dd99d176dec406446c742e696ea7ba67b99101f14e57e9c77b8828217` |
+| `programs/test_contacts.py` | tests of the statements in Section 14 | `d1268bc8113606e94a6648ed0bb81f848b70ed1ef4aac8f7ced92318cecf7c48` |
+| `logs/test_contacts_output.txt` | output of `test_contacts.py` | `6a7de9debf585b74cb4675fcb87bee5cba21d828c73af1a7d0b8b95a66ecba58` |
 | `logs/check_fixed_b_output.txt` | output of `run_fixed_b.sh` | `90f9bc330cb92d2ac90a8b49f646b3d2ee693b08c5eac888e7b708bb1f83a8ea` |
 | `logs/test_fixed_b_output.txt` | output of `test_fixed_b.py` | `3444ae370bd3d63b37bee59da0f790f57ef75f66b47b2935f5a1bc36a6841b9f` |
 | `logs/controls_fixed_b_output.txt` | output of `controls_fixed_b.py` | `772317fd4dc2b98774f63e2d83a58c8937a2995c2e47446573de59c651f99114` |

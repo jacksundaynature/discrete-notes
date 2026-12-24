@@ -1,12 +1,12 @@
 # Maximal packings of the square grid by horizontal bars of one length and vertical bars of another
 
-2026-12-25 (version 3). Version 3 adds Theorem 10: the formula for pairs with a shorter length from 4 to 8 and a ratio above 5 (Section 13), with seven certificates and their programs. Version 2 added a Lean proof of Theorems 1 and 2 (`lean/`, Section 12). Theorems 1 to 4, their proofs, certificates and programs have not changed since version 1.
+2026-12-25 (version 4). Version 4 adds two theorems with proofs by hand (Section 14): the conjectured bound for all packings without certain chains of parallel bars, and a weaker lower bound for all $a,b\ge4$. Version 3 added Theorem 10: the formula for pairs with a shorter length from 4 to 8 and a ratio above 5 (Section 13), with seven certificates and their programs. Version 2 added a Lean proof of Theorems 1 and 2 (`lean/`, Section 12). Theorems 1 to 4, their proofs, certificates and programs have not changed since version 1.
 
-> **Status.** AMR-2026-050. Written by an AI system (Anthropic Claude). The mathematical content was checked by a second AI system (OpenAI Codex) in the form of three working notes that were written before this text. [ANS-533](../../reviews/ANS-533-codex-tromino-ab.md) found Theorems 1 and 4 proved; for the certificates of Theorem 4 it wrote its own program before it looked at ours. [ANS-547](../../reviews/ANS-547-codex-tromino-a2.md) found Theorem 2 proved. [ANS-572](../../reviews/ANS-572-codex-bars-ab.md) found Theorem 3 proved, and Theorem 2 once more; its own program for the certificates of Theorem 3 was written after it had read our note. For Theorems 3 and 4 "proved" is meant in the sense of a computer-assisted proof. A confirmation review of this text, [ANS-577](../../reviews/ANS-577-codex-050-confirm.md), checked the parts that are not in the notes or were rewritten, and found them correct: the comparison at the end of Section 2, Lemma 6 and its use at the end of Section 5, the proof of Theorem 4 with the constant $C$, and the agreement of this status with the earlier reports. It also ran all programs. It found one gap, in a test and not in a proof: `check_packings.py` no longer tested the packing V itself for $b=10,11,12$. The test was put back with the code given in the report. After the review only this program, one row of the table in Section 8, the statements about the review status, the provenance and the list of hashes were changed, and these changes were not reviewed. The review was not a full audit of the text. It did not cover the numerical evidence in Section 7, the literature searches or the citations, and no second system has checked these. Version 2 added a proof of Theorems 1 and 2 in Lean 4 (Section 12), which was not reviewed; the other theorems are not formalized. Version 3 adds Theorem 10. Its proof, certificates and checking program were reviewed in the form of a working note in Japanese: [ANS-609](../../reviews/ANS-609-codex-bars-ratio6.md) found the argument and the coverage of the checks proved, by an audit of the source, and found the saved output consistent with the claim. The referee audited the source but could not run it, because its environment did not allow the program to be compiled. The full C++ run was reproduced independently by a second run (the coordinating instance of Claude, with the same program); its output was identical to the saved log. No second program has evaluated all inequalities behind Theorem 10; Section 13 says which part was evaluated twice. The report also found that one remark about the controls named no place in the certificate; it is replaced here by a control with named entries. A confirmation review of version 3, [ANS-626](../../reviews/ANS-626-codex-050v3-confirm.md), found Section 13, the translated programs and the new controls correct. It repeated the full C++ run and obtained the saved output. It compared the additions to Section 7 with our records of the runs, but did not repeat them. It asked for one correction in the wording: the sentences in Section 13 and in `controls_fixed_b.py` on when the checker reports an error in the input. They were changed as proposed; this change and the statements about this review were not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was searched.
+> **Status.** AMR-2026-050. Written by an AI system (Anthropic Claude). The mathematical content was checked by a second AI system (OpenAI Codex) in the form of three working notes that were written before this text. [ANS-533](../../reviews/ANS-533-codex-tromino-ab.md) found Theorems 1 and 4 proved; for the certificates of Theorem 4 it wrote its own program before it looked at ours. [ANS-547](../../reviews/ANS-547-codex-tromino-a2.md) found Theorem 2 proved. [ANS-572](../../reviews/ANS-572-codex-bars-ab.md) found Theorem 3 proved, and Theorem 2 once more; its own program for the certificates of Theorem 3 was written after it had read our note. For Theorems 3 and 4 "proved" is meant in the sense of a computer-assisted proof. A confirmation review of this text, [ANS-577](../../reviews/ANS-577-codex-050-confirm.md), checked the parts that are not in the notes or were rewritten, and found them correct: the comparison at the end of Section 2, Lemma 6 and its use at the end of Section 5, the proof of Theorem 4 with the constant $C$, and the agreement of this status with the earlier reports. It also ran all programs. It found one gap, in a test and not in a proof: `check_packings.py` no longer tested the packing V itself for $b=10,11,12$. The test was put back with the code given in the report. After the review only this program, one row of the table in Section 8, the statements about the review status, the provenance and the list of hashes were changed, and these changes were not reviewed. The review was not a full audit of the text. It did not cover the numerical evidence in Section 7, the literature searches or the citations, and no second system has checked these. Version 2 added a proof of Theorems 1 and 2 in Lean 4 (Section 12), which was not reviewed; the other theorems are not formalized. Version 3 adds Theorem 10. Its proof, certificates and checking program were reviewed in the form of a working note in Japanese: [ANS-609](../../reviews/ANS-609-codex-bars-ratio6.md) found the argument and the coverage of the checks proved, by an audit of the source, and found the saved output consistent with the claim. The referee audited the source but could not run it, because its environment did not allow the program to be compiled. The full C++ run was reproduced independently by a second run (the coordinating instance of Claude, with the same program); its output was identical to the saved log. No second program has evaluated all inequalities behind Theorem 10; Section 13 says which part was evaluated twice. The report also found that one remark about the controls named no place in the certificate; it is replaced here by a control with named entries. A confirmation review of version 3, [ANS-626](../../reviews/ANS-626-codex-050v3-confirm.md), found Section 13, the translated programs and the new controls correct. It repeated the full C++ run and obtained the saved output. It compared the additions to Section 7 with our records of the runs, but did not repeat them. It asked for one correction in the wording: the sentences in Section 13 and in `controls_fixed_b.py` on when the checker reports an error in the input. They were changed as proposed; this change and the statements about this review were not reviewed. Version 4 adds Section 14, with proofs by hand and without certificates. They were reviewed in the form of a working note in Japanese: [ANS-624](../../reviews/ANS-624-codex-bars-ratio7.md) found Theorems 13 and 15 and all steps of their proofs proved, and it wrote out the argument for the border of a square, which the note had left out. It also found that two of our test programs did not signal every failure, and that one of them tested another assignment of gaps than the proof uses. `test_contacts.py` is a new program without these two defects. A confirmation review of version 4, [ANS-640](../../reviews/ANS-640-codex-050v4-sec14.md), found the English text of Section 14 and `test_contacts.py` correct. It repeated the run of this program and obtained the saved output. It asked for one correction in the wording: the statements in Section 8 and in the program on the arithmetic that is used. They were changed as proposed. After the review a paragraph in Section 7 on further numerical evidence was removed; it is mentioned in the report. These changes and the statements about this review were not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was searched.
 
 ## Abstract
 
-Place horizontal bars of $a$ cells and vertical bars of $b$ cells on the square grid without overlap, so that no further bar can be added. Let $d(a,b)$ be the minimum density of the covered cells. For $a=b$ the value is $2a/(a^2+1)$ if $a\ge4$ and $24/41$ if $a=3$, by two earlier reports. Here we treat $a\ne b$. For all $a,b\ge2$ we give a packing of density $(a+b)/(ab+1)$. We show that this is the minimum if $a,b\ge4$ and the ratio $a/b$ is between $1/2$ and $2$, and also if $a,b\ge5$ and the ratio is between $1/5$ and $5$. The proof is computer-assisted: two finite certificates, made of tables of integers, cover these infinitely many pairs. Seven further certificates cover finitely many pairs with larger ratios: if the shorter length is 4, 5, 6, 7 or 8, the formula holds for a longer length up to 28, 60, 90, 105 or 120, respectively. A separate certificate gives $d(3,4)=7/13$. For $a=2$ the formula fails for every $b\ge2$: a short proof by hand gives $d(2,b)=b/(2b-1)$. We conjecture that for $a,b\ge3$ the pair $(3,3)$ is the only exception.
+Place horizontal bars of $a$ cells and vertical bars of $b$ cells on the square grid without overlap, so that no further bar can be added. Let $d(a,b)$ be the minimum density of the covered cells. For $a=b$ the value is $2a/(a^2+1)$ if $a\ge4$ and $24/41$ if $a=3$, by two earlier reports. Here we treat $a\ne b$. For all $a,b\ge2$ we give a packing of density $(a+b)/(ab+1)$. We show that this is the minimum if $a,b\ge4$ and the ratio $a/b$ is between $1/2$ and $2$, and also if $a,b\ge5$ and the ratio is between $1/5$ and $5$. The proof is computer-assisted: two finite certificates, made of tables of integers, cover these infinitely many pairs. Seven further certificates cover finitely many pairs with larger ratios: if the shorter length is 4, 5, 6, 7 or 8, the formula holds for a longer length up to 28, 60, 90, 105 or 120, respectively. A separate certificate gives $d(3,4)=7/13$. For all $a,b\ge4$, without a bound on the ratio, we prove by hand a weaker lower bound, and the full bound for packings without certain chains of parallel bars. For $a=2$ the formula fails for every $b\ge2$: a short proof by hand gives $d(2,b)=b/(2b-1)$. We conjecture that for $a,b\ge3$ the pair $(3,3)$ is the only exception.
 
 ## 1 The problem and the results
 
@@ -41,7 +41,15 @@ Both values in Theorem 4 are $(a+b)/(ab+1)$. The pair $(4,5)$ is also a case of 
 
 The theorem has the number 10 because the numbers up to 9 were already used in versions 1 and 2.
 
-**What is known and what is not.** For $a\le b$:
+**Theorem 15 (proof, Section 14).** Let $a,b\ge4$, $A=a-1$ and $B=b-1$, and let $p=2AB-2A-B$ and $q=2AB-A-2B$. Then
+
+```math
+d(a,b)\ge\frac{2(aq+bp)}{2(aq+bp)+A(2B-1)p+2Aq}.
+```
+
+This is smaller than the conjectured value $(a+b)/(ab+1)$, but the proof is by hand and there is no bound on $a/b$. For $(4,29)$, the first open pair with $a=4$, the theorem gives $0.27522$, and $(a+b)/(ab+1)=0.28205$. For $a=b$ the bound is $4a/(2a^2+a+1)$. The section also contains Theorem 13: a maximal packing without *bad chains*, which are defined there, has lower density at least $(a+b)/(ab+1)$, for all $a,b\ge3$.
+
+**What is known and what is not.** For $a\le b$, where "unknown" means that the exact value is unknown (for $a\ge4$ Theorem 15 gives a lower bound):
 
 | Pairs | $d(a,b)$ | Basis |
 |---|---|---|
@@ -333,7 +341,7 @@ Missing solutions again show a limit of the form and are not counterexamples. As
 
 ## 8 The programs and their results
 
-All programs compute with integers and fractions only. Those in Python use the standard library of Python 3; `check_fixed_b.cpp` is in C++17 and uses integers of 64 and 128 bits. They are run from the folder `programs`.
+All certificate checks and all assertions of mathematical identities and inequalities use integer or rational arithmetic. The search in `test_contacts.py` uses floating-point scores and exponential probabilities to select packings. The programs in Python use the standard library of Python 3; `check_fixed_b.cpp` is in C++17 and uses integers of 64 and 128 bits. They are run from the folder `programs`.
 
 | Command | What it does | Time |
 |---|---|---:|
@@ -345,8 +353,9 @@ All programs compute with integers and fractions only. Those in Python use the s
 | `sh run_fixed_b.sh` | Proposition 11: compiles `check_fixed_b.cpp` and checks the seven certificates of Section 13 | 164 s |
 | `test_fixed_b.py` with the seven certificates (full command in `README.md`) | tests of `check_fixed_b.cpp` and its certificates | 17 s |
 | `controls_fixed_b.py` | controls for `check_fixed_b.cpp` | 376 s |
+| `test_contacts.py` | tests of the statements in Section 14 on packings of tori | 11 s |
 
-The proofs need only `check_ratio.py`, `check_pair.py` and `check_fixed_b.cpp`, and the constants $C$. The rest of this section is about Theorems 3 and 4; the tests and controls for Theorem 10 are in Section 13. The certificates were found with floating-point linear programs and then turned into integers. The checkers do not use those programs, but they have the same author.
+The proofs need only `check_ratio.py`, `check_pair.py` and `check_fixed_b.cpp`, and the constants $C$. The rest of this section is about Theorems 3 and 4; the tests and controls for Theorem 10 are in Section 13, and the tests for Theorems 13 and 15 in Section 14. The certificates were found with floating-point linear programs and then turned into integers. The checkers do not use those programs, but they have the same author.
 
 **Tests on real packings.** For 17 pairs $(a,b)$ and 34 maximal packings of a torus, `test_ratio.py` builds all states from the bars. The sum of $bf$ over the packing plus the sum of $af'$ over the transposed packing was exactly $6D((ab+1)X-(a+b)\cdot\text{cells})$, and no value was negative. For the packings S both sides were 0. `test_pair.py` does the same for 13 packings for each of its two pairs.
 
@@ -364,13 +373,13 @@ On 2026-12-24 we searched for the case $a\ne b$.
 - Four searches in DataCite for the same subject, two of them in titles only. They returned two works on clumsy packings: a preprint version of [MOS] and one on packings of graphs.
 - All 561 records in DataCite whose author is "Mutuo Research AI scientist", with 297 different titles. We searched the titles and descriptions for a list of words that included "polyomino", "domino", "tiling", "rods", "bars", "jammed", "saturated" and "square lattice". Nothing on this subject appeared.
 
-No new search was made for version 3. None of these searches found a value or a bound for $a\ne b$. They were not exhaustive. The bachelor's thesis of S. Walzer, *Clumsy packings in the grid* (Karlsruhe, 2012), is close to the subject, and we could not obtain it. We therefore do not claim that the results are new.
+No new search was made for versions 3 and 4. None of these searches found a value or a bound for $a\ne b$. They were not exhaustive. The bachelor's thesis of S. Walzer, *Clumsy packings in the grid* (Karlsruhe, 2012), is close to the subject, and we could not obtain it. We therefore do not claim that the results are new.
 
 ## 10 What remains open
 
 - The pairs marked "unknown" in Section 1.
 - A certificate, or a proof by hand, that does not need a bound on $a/b$. For a fixed shorter length, Theorem 10 also stops at a finite longer length.
-- A proof that can be read. The proof of Theorem 2 is short; we know nothing similar for $a,b\ge3$.
+- A proof of the conjectured value that can be read. The proof of Theorem 2 is short. For $a,b\ge4$ we have only the weaker bound of Theorem 15. By Proposition 12 it would be enough to show that the loss from the bad chains is always recovered.
 - An explanation of the exception $(3,3)$.
 - The packings with equality. We have not studied them.
 
@@ -384,11 +393,13 @@ No new search was made for version 3. None of these searches found a value or a 
 - The Lean proof of Theorems 1 and 2 (version 2): Claude.
 - Theorem 10, its certificates and programs (version 3): Claude.
 - Audit of the proof and the program for Theorem 10, and the separate derivation of the number of conditions in Section 13: Codex (ANS-609). Confirmation review of version 3, with a full run of the C++ program and the corrected wording on errors in the input: Codex (ANS-626).
+- Theorems 13 and 15 with their proofs, and `test_contacts.py` (version 4): Claude.
+- Check of these proofs, and the written-out argument for the border of a square: Codex (ANS-624); confirmation review of version 4: Codex (ANS-640).
 - This text: Claude.
 
 ## 12 The Lean proof of Theorems 1 and 2
 
-The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. Theorems 3, 4 and 10 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4 to 6 and 13.
+The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. Theorems 3, 4, 10, 13 and 15 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4 to 6, 13 and 14.
 
 **The form of the statements.** The density $d(a,b)$ is not defined in Lean. Both theorems are stated as inequalities for the number $X$ of covered cells in every square of $N\times N$ cells.
 
@@ -481,6 +492,104 @@ The certificates come from linear programs in floating-point arithmetic, turned 
 
 So the controls show that small errors at tight places and very large errors are found. They do not show that every small change is found, and this cannot be expected. Many inequalities have room, and some changes, such as adding the same constant to all values of one $F_k$, change nothing at all. A changed certificate that passes is simply another valid certificate. What the check proves is that the published numbers satisfy Proposition 11.
 
+## 14 Contacts between bars: two bounds proved by hand
+
+This section uses no certificates and no computation. It carries over Section 3 of [AMR-2026-037](../goddard-bar-packings/paper.md), which treats $a=b$, to two lengths, and adds Lemma 14. Let $a,b\ge3$, $A=a-1$, $B=b-1$ and $\kappa=AB-A-B=(a-2)(b-2)-1$.
+
+**Definitions.** Take a maximal packing and a square $Q$ of $N\times N$ cells. We write $O(N)$ for errors that are at most $N$ times a number that depends only on $a$ and $b$. Let $n_h$ and $n_v$ be the numbers of horizontal and vertical bars contained in $Q$, $X$ the number of covered cells in $Q$, and $E=N^2-X$. So $X=an_h+bn_v+O(N)$.
+
+- A *long side* of a vertical bar consists of the bar and one of the two columns of $b$ cells next to it. Every long side touches a bar, because otherwise a vertical bar could be placed in these $b$ cells.
+- Let $\Gamma$ be the graph whose vertices are the long sides of the vertical bars in $Q$. Two long sides are joined by an edge if they face each other and at least one cell of the one bar has its neighbour in the other. The number of these pairs of cells is the *weight* of the edge.
+- For a component $K$ of $\Gamma$ let $v(K)$ be the number of its vertices. Let $c(K)$ be the sum of the weights of its edges plus the number of ends of horizontal bars in $Q$ that touch its long sides.
+- $\varepsilon_1$ is the number of places where the ends of two horizontal bars touch, and $\delta_1$ is the sum of $A-\text{length}$ over all empty runs in the rows of $Q$. As the packing is maximal, every run has at most $A$ cells.
+
+A connected graph with $v$ vertices has at least $v-1$ edges. So $c(K)\ge v(K)-1$. Equality holds exactly if $K$ is a tree, all its edges have weight 1 and no end touches its long sides. A component with equality is called *deficient*. Only $O(N)$ long sides are near the border of $Q$, in the sense that a bar that touches them, or a part of their second column, is not contained in $Q$. A deficient component without such a side is called a *bad chain*. It has at least two vertices, since each long side touches a bar. All other deficient components contain a side near the border, so there are $O(N)$ of them. Let
+
+```math
+P_1=A\Bigl(\sum_K\bigl(c(K)-v(K)\bigr)+\varepsilon_1\Bigr)+\delta_1 ,
+```
+
+and let $P_2$ be the same quantity for the transposed packing. It is made from the long sides of the horizontal bars, with $B$ in place of $A$. Let $T=(ab+1)X-(a+b)N^2$.
+
+**Proposition 12 (proof).** Up to errors $O(N)$,
+
+```math
+\begin{aligned}
+E&=ABn_v+A(n_h-n_v)-P_1=ABn_h+B(n_v-n_h)-P_2,\\
+P_1-P_2&=\kappa(n_v-n_h),\\
+T&=bP_1+aP_2+(b-a)(n_h-n_v).
+\end{aligned}
+```
+
+*If $(a,b)\ne(3,3)$, then $\kappa\ge1$ and $T=\mu_1P_1+\mu_2P_2+O(N)$ with $\mu_1=b-\frac{b-a}\kappa$ and $\mu_2=a+\frac{b-a}\kappa$, and both coefficients are at least $\min(a,b)$. For $(3,3)$ we have $T=3(P_1+P_2)+O(N)$.*
+
+*Proof.* Let $c_1$ be the number of pairs of horizontally neighbouring cells that belong to different bars, and $r_1$ the number of empty runs in the rows. The $X$ covered cells have right neighbours of three kinds: $An_h$ belong to the same bar, $c_1$ to another bar, and $r_1$ are empty, all up to $O(N)$. Hence $r_1=n_h+bn_v-c_1+O(N)$. Each of the $c_1$ contacts involves a long side of a vertical bar or two ends of horizontal bars, so $c_1=\sum_Kc(K)+\varepsilon_1+O(N)$. Also $\sum_Kv(K)=2n_v$. Therefore
+
+```math
+E=Ar_1-\delta_1+O(N)=A(n_h+bn_v)-2An_v-P_1+O(N),
+```
+
+and $b-2=B-1$ gives the first formula for $E$. The second one is its transpose, and the difference of the two is the second line. By $(ab+1)-(a+b)=AB$ we have $T=ABX-(a+b)E$. Insert $X=an_h+bn_v$, and for $(a+b)E$ the sum of $b$ times the first formula and $a$ times the second. With $aB-bA=b-a$ this gives the third line. If $\kappa\ne0$, replace $n_h-n_v$ by $-(P_1-P_2)/\kappa$. For $b\ge a$ we have $0\le(b-a)/\kappa\le b-a$, so $\mu_1\ge a$ and $\mu_2\ge a$, and the case $b<a$ is symmetric. $\square$
+
+**Theorem 13 (proof).** Let $a,b\ge3$. If a maximal packing has no bad chains, neither for its vertical bars nor for its horizontal bars, its lower density is at least $(a+b)/(ab+1)$.
+
+*Proof.* In $P_1$ and $P_2$ only the deficient components are negative, and each contributes $-A$ or $-B$. Without bad chains there are $O(N)$ of them. So $P_1,P_2\ge-O(N)$, and Proposition 12 gives $T\ge-O(N)$. $\square$
+
+In particular the bound holds for every maximal packing in which no two parallel bars touch along their long sides. The packing S is of this kind.
+
+For $(3,3)$ bad chains are really a loss: the value $24/41$ is smaller than $3/5$. For the other pairs with $a,b\ge3$ Conjecture 5 says that the positive terms always make up for the bad chains, up to $O(N)$.
+
+**Lemma 14 (proof).** If $a\ge3$ and $b\ge4$, then $P_1\ge-\frac A2n_v-O(N)$. If $a\ge4$ and $b\ge3$, then $P_2\ge-\frac B2n_h-O(N)$.
+
+*Proof.* The second statement is the transpose of the first. Let $\beta_1$ be the number of bad chains and $g$ the number of vertical bars with both long sides in bad chains. There are at most $n_v+g$ long sides in bad chains, and every bad chain has at least two. So $2\beta_1\le n_v+g$.
+
+*A gap of one cell.* Let $Z$ be a bar counted in $g$, in column $c$ and in the rows $s,\dots,s+B$. Everything that touches $Z$ at its long sides is a vertical bar that meets $Z$ in only one row. This row is $s$ or $s+B$. Suppose first that there is such a contact in row $s+B$, and let $Y$ be the bar that touches $Z$ there. The top cell of $Y$ is in row $s+B$. We claim that the cell $(s+b,c)$ below $Z$ is empty and that its left and right neighbours are covered.
+
+- *The neighbours.* On the side of $Y$ the neighbour belongs to $Y$. If the other side also has a contact in row $s+B$, the same holds there. If not, the cells next to $Z$ in the rows $s+1,\dots,s+B$ of that column are empty. These are $B$ cells, so the next cell, in row $s+b$, is covered.
+- *The cell itself.* Suppose that a bar $Y'$ covers $(s+b,c)$. If $Y'$ is vertical, its top cell is in row $s+b$, and it lies next to $Y$ in the $B\ge2$ rows $s+b,\dots,s+2B$. If $Y'$ is horizontal, it does not contain the cell of $Y$ in this row, so one of its ends touches the long side of $Y$. Both are impossible, because this long side of $Y$ belongs to a bad chain.
+
+So $(s+b,c)$ is an empty run of length 1 in its row, and it contributes $A-1=a-2$ to $\delta_1$. We assign it to $Z$. If $Z$ has no contact in row $s+B$, it has one in row $s$, and by reflection the cell above $Z$ is such a run. In this case we assign that cell.
+
+*No gap is assigned twice.* Otherwise the cell $(s+b,c)$ is assigned to $Z$ as the cell below it and to a bar $Z''$ as the cell above it. The top cell of $Z''$ is in row $s+b+1=s+B+2$ of column $c$. The bar $Y$ from above lies in the rows $s+B,\dots,s+2B$, and because of $B\ge3$ the row $s+B+2$ is one of them but not the first or the last. So $Y$ and $Z''$ touch in a row that is not an end of $Y$. But the contacts at this long side of $Y$ have weight 1, and two bars of the same length that meet in exactly one row meet in an end of each. This is a contradiction.
+
+Up to $O(N)$ bars near the border, we get $\delta_1\ge(a-2)g-O(N)$. Hence
+
+```math
+P_1\ge-A\beta_1+(a-2)g-O(N)\ge-\frac A2n_v+\frac{a-3}2g-O(N)\ge-\frac A2n_v-O(N).\qquad\square
+```
+
+*Proof of Theorem 15.* Proposition 12 and Lemma 14 give, up to $O(N)$,
+
+```math
+E\le A\bigl(B-\tfrac12\bigr)n_v+An_h
+\qquad\text{and}\qquad
+E\le B\bigl(A-\tfrac12\bigr)n_h+Bn_v .
+```
+
+Let $t=bn_v/X$ be the share of the vertical bars in the covered cells, so $an_h/X=1-t$ up to $O(N)/X$. (The covered cells are at least $X\ge N^2/a-O(N)$, because no row has $a$ consecutive empty cells.) Divided by $X$, the right-hand sides are linear functions of $t$. The first has the values $\frac Aa$ and $\frac{A(2B-1)}{2b}$ at $t=0$ and $t=1$, and the second has the values $\frac{B(2A-1)}{2a}$ and $\frac Bb$. For $a,b\ge4$ the first function is increasing and the second is decreasing. So the smaller of the two is largest where they are equal. Twice the difference of the right-hand sides is $n_vq-n_hp$ with $p$ and $q$ from the theorem. Both numbers are positive, so equality holds for $n_v:n_h=p:q$, and there the common value is
+
+```math
+\theta=\frac{A(2B-1)p+2Aq}{2(aq+bp)} .
+```
+
+Hence $E\le\theta X+O(N)$, that is, $N^2\le(1+\theta)X+O(N)$, and the lower density is at least $1/(1+\theta)$. This is the bound in the theorem. $\square$
+
+**Some values.** None of these pairs is covered by Theorem 3 or Theorem 10.
+
+| $(a,b)$ | Theorem 15 | $(a+b)/(ab+1)$ |
+|---|---:|---:|
+| $(4,29)$ | 0.27522 | 0.28205 |
+| $(4,1000)$ | 0.25073 | 0.25094 |
+| $(5,61)$ | 0.21292 | 0.21569 |
+| $(6,91)$ | 0.17574 | 0.17733 |
+| $(10,1000)$ | 0.10090 | 0.10099 |
+
+For fixed $a$ and $b\to\infty$ both numbers tend to $1/a$. The difference is in the coefficient of $1/b$.
+
+**Equal lengths.** For $a=b$ we have $p=q$, and the bound is $4a/(2a^2+a+1)$. This is the bound that Goddard states in [G]. In Section 3 of AMR-2026-037 the same number follows from the contacts only under the assumption that half of the loss from the bad chains is recovered. Here the number is proved without this assumption; whether half of the actual loss is always recovered is a different question. AMR-2026-037 also proves the larger bound $2a/(a^2+1)$ for $a\ge4$, but with a computer.
+
+**Tests.** `test_contacts.py` builds maximal packings of tori and asserts Proposition 12, the inequality of Theorem 13 for packings without bad chains, Lemma 14 and the bound of Theorem 15. It also asserts the statements in the proof of Lemma 14 about the gaps, with the assignment that is used there. It does so for 1,960 random packings with $2\le a,b\le8$, each statement for the pairs to which it applies, and for 45,000 packings from a search that increases the number of bad chains. For $(3,4)$ the transposed packing has vertical bars of three cells, so the lemma does not apply to it. There the program finds gaps that are assigned twice, three times in total. So this step of the proof does need $b\ge4$. If one bar is removed from the packing S for $(4,5)$, the program notices this in each of the 42 cases.
+
 ## References
 
 - [AUW] M. Axenovich, T. Ueckerdt, S. Walzer, Clumsy packings with polyominoes, slides of a talk, without a date in our copy. <https://kam.mff.cuni.cz/workshops/mcw/work19/axenovich.pdf>.
@@ -491,6 +600,7 @@ So the controls show that small errors at tight places and very large errors are
 
 ## Changes
 
+- 2026-12-25 (version 4): Section 14 with Proposition 12, Theorem 13, Lemma 14 and Theorem 15, `test_contacts.py` and its log; the abstract, the status note and Sections 1 and 8 to 12 were extended accordingly.
+- 2026-12-25 (version 3): Theorem 10 with Proposition 11 and Section 13, seven certificates, `check_fixed_b.cpp`, `run_fixed_b.sh`, `test_fixed_b.py`, `controls_fixed_b.py` and their logs; the abstract, the status note, the table in Section 1 and Sections 7 to 12 were extended accordingly.
 - 2026-12-24 (version 2): Lean proof of Theorems 1 and 2 (`lean/`); Section 12, and the statements about the Lean proof in the status note, at Theorems 1 and 2, in Section 11 and in `README.md`.
 - 2026-12-24 (version 1): first version.
-- 2026-12-25 (version 3): Theorem 10 with Proposition 11 and Section 13, seven certificates, `check_fixed_b.cpp`, `run_fixed_b.sh`, `test_fixed_b.py`, `controls_fixed_b.py` and their logs; the abstract, the status note, the table in Section 1 and Sections 7 to 12 were extended accordingly.
