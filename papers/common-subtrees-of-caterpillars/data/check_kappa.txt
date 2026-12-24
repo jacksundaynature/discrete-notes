@@ -1,0 +1,18 @@
+cfg agrees with the quartet definition: 300 random permutations, n<=8
+smallest cfg over all permutations, n=5,6: {5: 3, 6: 4}
+t 4 n 13 shapes 3 cfg-t: count {1: 902, 2: 3598}
+t 5 n 22 shapes 3 cfg-t: count {1: 26, 2: 1174}
+t 6 n 33 shapes 3 cfg-t: count {2: 360}
+t 7 n 46 shapes 3 cfg-t: count {2: 120}
+grid t 3 n 5 cfg with the swaps 3 without 3
+grid t 4 n 12 cfg with the swaps 4 without 6
+grid t 5 n 21 cfg with the swaps 5 without 7
+grid t 6 n 32 cfg with the swaps 6 without 8
+grid t 7 n 45 cfg with the swaps 7 without 9
+grid t 8 n 60 cfg with the swaps 8 without 10
+grid t 9 n 77 cfg with the swaps 9 without 11
+grid t 10 n 96 cfg with the swaps 10 without 12
+grid t 11 n 117 cfg with the swaps 11 without 13
+grid t 12 n 140 cfg with the swaps 12 without 14
+grid t 13 n 165 cfg with the swaps 13 without 15
+grid t 14 n 192 cfg with the swaps 14 without 16
