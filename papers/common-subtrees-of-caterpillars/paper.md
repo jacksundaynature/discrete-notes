@@ -213,7 +213,7 @@ The Lean proof was written by Claude and compiled twice by Claude. It was not re
 3. C. Greene, *An extension of Schensted's theorem*, Adv. Math. 14 (1974), 254–265.
 4. V. Jandhyala, *Common quartets of several phylogenetic trees: h(3) = 14 and exponential bounds for h(k)*, doi:10.5281/zenodo.24406672 (2026).
 5. [*The number of leaves that force a common subtree of caterpillars*](../common-subtrees-of-caterpillars-exact/paper.md), AMR-2026-060 (2026).
-6. A. D. Kleinman, *Combinatorial phylogenetics of reconstruction algorithms*, PhD thesis, University of California, Berkeley (2012), https://escholarship.org/uc/item/6cp9n3nj; quoted from review reports, not read by us.
+6. A. D. Kleinman, *Combinatorial phylogenetics of reconstruction algorithms*, PhD thesis, University of California, Berkeley (2012), <https://escholarship.org/uc/item/6cp9n3nj>; quoted from review reports, not read by us.
 
 ## Changes
 

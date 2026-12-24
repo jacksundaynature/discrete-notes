@@ -21,7 +21,8 @@ Definitions:
 * the caterpillars agree on `S` : `Agree π S`, every quartet of distinct leaves of `S` is the
   same in all of them. That this is the equality of the restricted trees (as unrooted trees) is
   proved at the end of the file (`agree_iff_ueq`, with `qt_determ`: an unrooted binary tree is
-  determined by its quartets).
+  determined by its quartets). `AgreeT π S` is this equality written out, and
+  `amr053_theorem1T` is Theorem 1 stated with it (added at the very end).
 * type `ε` and the order `x <_ε y` : `lt' π ε x y`, with `ε : Fin K → Bool`.
 * `m`-configuration : `Grouped π m S G`, with the groups given by the values of `G`.
 -/
@@ -2424,3 +2425,48 @@ end Caterpillars
 #print axioms Trees.qt_determ
 #print axioms Trees.ueq_iff_qt
 #print axioms Caterpillars.agree_iff_ueq
+
+/-! ## Theorem 1 with the definition of the report (added)
+
+`AgreeT π S` is the definition of agreement in the report: all caterpillars induce the same
+unrooted tree on `S`, as in `agree_iff_ueq`. `amr053_theorem1T` is Theorem 1 with it. -/
+
+namespace Caterpillars
+
+open Trees BT
+
+/-- **Agreement as defined in the report.** For every two caterpillars `i` and `j`, caterpillar
+`i` on `S`, with its leaves renamed from `π i x` to `π j x`, and caterpillar `j` on `S` are the
+same unrooted tree (`UEq`). For empty `S` there is nothing to compare. -/
+def AgreeT {α : Type*} {k : ℕ} (π : Fin k → α → ℕ) (S : Finset α) : Prop :=
+  ∀ hS : S.Nonempty, ∀ i j : Fin k,
+    haveI : Nonempty α := ⟨hS.choose⟩
+    UEq ((catS (S.image (π i))).map (π j ∘ Function.invFunOn (π i) S)) (catS (S.image (π j)))
+
+theorem agreeT_iff {α : Type*} {k : ℕ} (π : Fin k → α → ℕ) {S : Finset α}
+    (hπ : ∀ i, Set.InjOn (π i) S) : AgreeT π S ↔ Agree π S := by
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · constructor
+    · intro _ i j a ha
+      simp at ha
+    · intro _ hS
+      exact absurd hS Finset.not_nonempty_empty
+  · haveI : Nonempty α := ⟨hne.choose⟩
+    rw [agree_iff_ueq π hπ hne]
+    exact ⟨fun h => h hne, fun h _ => h⟩
+
+/-- **Theorem 1 of AMR-2026-053, with the definition of the report.** For `k = K + 1 ≥ 2` and
+`m ≥ 4` there are `k` caterpillars on `(m-3)^(2^(k-1))` leaves that induce the same unrooted
+tree on no set of `m` leaves. -/
+theorem amr053_theorem1T (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    ∃ (β : Type) (_ : Fintype β) (_ : DecidableEq β) (π : Fin (K + 1) → β → ℕ),
+      (∀ i, Function.Injective (π i)) ∧ Fintype.card β = (m - 3) ^ (2 ^ K) ∧
+      ∀ S : Finset β, S.card = m → ¬ AgreeT π S := by
+  obtain ⟨β, i1, i2, π, hπ, hcard, hno⟩ := amr053_theorem1 K m hK hm
+  exact ⟨β, i1, i2, π, hπ, hcard, fun S hS hA =>
+    hno S hS ((agreeT_iff π (fun i => (hπ i).injOn)).1 hA)⟩
+
+end Caterpillars
+
+#print axioms Caterpillars.agreeT_iff
+#print axioms Caterpillars.amr053_theorem1T

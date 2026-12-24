@@ -4867,8 +4867,8 @@ root along edges (`UEq`).
 * `determ`: rooted binary trees on the same leaves with the same rooted triples are isomorphic.
 * `ueq_iff_qt`: two trees on the same leaves give the same unrooted tree if and only if they have
   the same quartets.
-* `agree_iff_ueq`: `AgreeCT T S` (all quartets of `S` agree with the caterpillar) holds if and
-  only if the tree that `T` induces on `S` is, as an unrooted tree, the caterpillar on `S`.
+* `agree_iff_induced`: `AgreeCT T S` (all quartets of `S` agree with the caterpillar) holds if
+  and only if the tree that `T` induces on `S` is, as an unrooted tree, the caterpillar on `S`.
 -/
 
 open Finset
@@ -5418,6 +5418,247 @@ theorem agreeAll_iff_induced {K : ℕ} {T : BT} (hT : T.WF) {σ : Fin K → ℕ 
 
 end OneCat
 
+
+/-!
+# The statements with the definitions of the note (version 7)
+
+`AgreeT T S` is the definition of an agreement set in Section 1 of the note: `T` and the
+caterpillar on the leaves of `T` induce the same unrooted tree on `S`. `AgreeAllT T σ S` is the
+definition of a common agreement set in Section 5. The numbers `P(m)`, `g(n)`, `F(r; a, d)`,
+`P_k(m)` and `g_k(n)` are defined again with them (`PnumT`, `gnumT`, `FnumT`, `PKnumT`, `gkT`),
+shown equal to the numbers defined with the quartet form, and Theorem 1, Corollary 2,
+Theorem 10, Theorem 7 and Corollary 8 are stated for them. Theorem 3 and Theorem 9 are about
+chains and do not involve agreement.
+-/
+
+open Finset
+
+namespace OneCat
+
+open BT
+
+lemma prune_emptyset : ∀ X : BT, X.prune ∅ = none
+  | leaf a => by simp [BT.prune]
+  | node l r => by simp [BT.prune, prune_emptyset l, prune_emptyset r]
+
+/-- **Agreement sets as defined in the note.** The trees that `T` and the caterpillar on the
+leaves of `T` (in the order of `ℕ`) induce on `S` are the same unrooted tree. (For empty `S`
+there are no induced trees and nothing to compare.) -/
+def AgreeT (T : BT) (S : Finset ℕ) : Prop :=
+  ∀ P Q : BT, T.prune S = some P → (catS T.leaves).prune S = some Q → UEq P Q
+
+/-- **Common agreement sets as defined in the note.** `S` is an agreement set of `T` and the
+caterpillar of the order of `ℕ`, and for each `i` the caterpillar of the order `σ i` on `S` is
+the same unrooted tree as the caterpillar of the order of `ℕ` on `S` (compared after renaming
+the leaves by `σ i`). For empty `S` there is nothing to compare. -/
+def AgreeAllT {K : ℕ} (T : BT) (σ : Fin K → ℕ → ℕ) (S : Finset ℕ) : Prop :=
+  AgreeT T S ∧ (S.Nonempty → ∀ i, UEq ((catS S).map (σ i)) (catS (S.image (σ i))))
+
+theorem agreeT_iff {T : BT} (hT : T.WF) {S : Finset ℕ} (hS : S ⊆ T.leaves) :
+    AgreeT T S ↔ AgreeCT T S := by
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · constructor
+    · intro _ a ha
+      simp at ha
+    · intro _ P Q hP
+      rw [prune_emptyset] at hP
+      cases hP
+  · rw [agree_iff_induced hT hS hne]
+    obtain ⟨cw, cl, -⟩ := catS_props (leaves_nonempty T)
+    obtain ⟨P, hP, -⟩ := prune_spec hT hS hne
+    obtain ⟨Q, hQ, -⟩ := prune_spec cw (by rw [cl]; exact hS) hne
+    constructor
+    · intro h
+      exact ⟨P, Q, hP, hQ, h P Q hP hQ⟩
+    · rintro ⟨P', Q', hP', hQ', hu⟩ P'' Q'' hP'' hQ''
+      rw [hP'] at hP''
+      rw [hQ'] at hQ''
+      obtain rfl := Option.some.inj hP''
+      obtain rfl := Option.some.inj hQ''
+      exact hu
+
+theorem agreeAllT_iff {K : ℕ} {T : BT} (hT : T.WF) {σ : Fin K → ℕ → ℕ}
+    (hσ : ∀ i, Set.InjOn (σ i) T.leaves) {S : Finset ℕ} (hS : S ⊆ T.leaves) :
+    AgreeAllT T σ S ↔ AgreeAll T σ S := by
+  unfold AgreeAllT AgreeAll
+  rw [agreeT_iff hT hS]
+  refine and_congr Iff.rfl ?_
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · constructor
+    · intro _ i a ha
+      simp at ha
+    · intro _ h
+      exact absurd h Finset.not_nonempty_empty
+  · have c := fun i => cat_agree_iff hne ((hσ i).mono (coe_subset.mpr hS))
+    exact ⟨fun h i => (c i).2 (h hne i), fun h _ i => (c i).1 (h i)⟩
+
+/-! ### Theorem 1 -/
+
+/-- The set of `n` such that every tree with at least `n` leaves has an agreement set of `m`
+leaves with the caterpillar (agreement as in the note). -/
+def PsetT (m : ℕ) : Set ℕ :=
+  {n | ∀ T : BT, T.WF → n ≤ T.leaves.card → ∃ S ⊆ T.leaves, S.card = m ∧ AgreeT T S}
+
+/-- `P(m)` with agreement as in the note. -/
+noncomputable def PnumT (m : ℕ) : ℕ := sInf (PsetT m)
+
+theorem PsetT_eq (m : ℕ) : PsetT m = Pset m := by
+  ext n
+  constructor
+  · intro h T hT hn
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn
+    exact ⟨S, hS, hc, (agreeT_iff hT hS).1 hA⟩
+  · intro h T hT hn
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn
+    exact ⟨S, hS, hc, (agreeT_iff hT hS).2 hA⟩
+
+theorem PnumT_eq_Pnum (m : ℕ) : PnumT m = Pnum m := by
+  unfold PnumT Pnum
+  rw [PsetT_eq]
+
+/-- **Theorem 1, with the definitions of the note.** `P(m) = p_{m-1} + 1` for `m ≥ 3`. -/
+theorem PnumT_eq (m : ℕ) (hm : 3 ≤ m) : PnumT m = pell (m - 1) + 1 := by
+  rw [PnumT_eq_Pnum]
+  exact Pnum_eq m hm
+
+/-! ### Corollary 2 -/
+
+/-- The set of `m` such that every tree with exactly `n` leaves has an agreement set of `m`
+leaves with the caterpillar (agreement as in the note). -/
+def GsetT (n : ℕ) : Set ℕ :=
+  {m | ∀ T : BT, T.WF → T.leaves.card = n → ∃ S ⊆ T.leaves, S.card = m ∧ AgreeT T S}
+
+/-- `g(n)` with agreement as in the note. -/
+noncomputable def gnumT (n : ℕ) : ℕ := sSup (GsetT n)
+
+theorem GsetT_eq (n : ℕ) : GsetT n = Gset n := by
+  ext m
+  constructor
+  · intro h T hT hn
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn
+    exact ⟨S, hS, hc, (agreeT_iff hT hS).1 hA⟩
+  · intro h T hT hn
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn
+    exact ⟨S, hS, hc, (agreeT_iff hT hS).2 hA⟩
+
+theorem gnumT_eq_gnum (n : ℕ) : gnumT n = gnum n := by
+  unfold gnumT gnum
+  rw [GsetT_eq]
+
+/-- **Corollary 2, first part, with the definitions of the note.** For `m ≥ 3`: `g(n) = m` if
+`p_{m-1} < n ≤ p_m`. -/
+theorem gnumT_eq {m n : ℕ} (hm : 3 ≤ m) (h1 : pell (m - 1) < n) (h2 : n ≤ pell m) :
+    gnumT n = m := by
+  rw [gnumT_eq_gnum]
+  exact gnum_eq hm h1 h2
+
+/-- **Corollary 2, second part, with the definitions of the note.** -/
+theorem gnumT_log {n : ℕ} (hn : 3 ≤ n) :
+    Real.log n / Real.log phi + 1 ≤ gnumT n ∧ (gnumT n : ℝ) < Real.log n / Real.log phi + 3 := by
+  rw [gnumT_eq_gnum]
+  exact gnum_log hn
+
+/-! ### Theorem 10 -/
+
+/-- `F(r; a, d)` with agreement as in the note. -/
+noncomputable def FnumT (r a d : ℕ) : ℕ :=
+  sSup {n | ∃ R : BT, R.WF ∧ IncB R a ∧ DecB R d ∧
+    (∀ S ⊆ R.leaves, AgreeT R S → S.card ≤ r + 1) ∧ R.leaves.card = n}
+
+theorem FnumT_eq_Fnum (r a d : ℕ) : FnumT r a d = Fnum r a d := by
+  unfold FnumT Fnum
+  congr 1
+  ext n
+  simp only [Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨R, hR, h1, h2, h3, h4⟩
+    exact ⟨R, hR, h1, h2, fun S hS hA => h3 S hS ((agreeT_iff hR hS).2 hA), h4⟩
+  · rintro ⟨R, hR, h1, h2, h3, h4⟩
+    exact ⟨R, hR, h1, h2, fun S hS hA => h3 S hS ((agreeT_iff hR hS).1 hA), h4⟩
+
+/-- **Theorem 10, with the definitions of the note.** -/
+theorem FnumT_eq (r a d : ℕ) (hal : a ≤ r) (hdl : d ≤ r) (hrad : r ≤ a + d) :
+    FnumT r a d = ∑ j ∈ Icc (r - a) d, D (r - j) j := by
+  rw [FnumT_eq_Fnum]
+  exact Fnum_eq r a d hal hdl hrad
+
+/-- **Theorem 10 for all `r, a, d`, with the definitions of the note.** -/
+theorem FnumT_all (r a d : ℕ) :
+    FnumT r a d = ∑ j ∈ Icc (min r (min a r + min d r) - min a r) (min d r),
+      D (min r (min a r + min d r) - j) j := by
+  rw [FnumT_eq_Fnum]
+  exact Fnum_all r a d
+
+/-! ### Theorem 7 and Corollary 8 -/
+
+/-- The numbers `n` such that any tree and `K + 1` caterpillars on at least `n` leaves have a
+common agreement set of `m` leaves (as in the note). -/
+def PKsetT (K m : ℕ) : Set ℕ :=
+  {n | ∀ T : BT, T.WF → n ≤ T.leaves.card → ∀ σ : Fin K → ℕ → ℕ,
+    (∀ i, Set.InjOn (σ i) T.leaves) → ∃ S ⊆ T.leaves, S.card = m ∧ AgreeAllT T σ S}
+
+/-- `P_k(m)` for `k = K + 2`, with common agreement sets as in the note. -/
+noncomputable def PKnumT (K m : ℕ) : ℕ := sInf (PKsetT K m)
+
+/-- The sizes `m` of common agreement sets (as in the note) that exist for all trees and
+`K + 1` caterpillars on `n` leaves. -/
+def GKsetT (K n : ℕ) : Set ℕ :=
+  {m | ∀ T : BT, T.WF → T.leaves.card = n → ∀ σ : Fin K → ℕ → ℕ,
+    (∀ i, Set.InjOn (σ i) T.leaves) → ∃ S ⊆ T.leaves, S.card = m ∧ AgreeAllT T σ S}
+
+/-- `g_k(n)` for `k = K + 2`, with common agreement sets as in the note. -/
+noncomputable def gkT (K n : ℕ) : ℕ := sSup (GKsetT K n)
+
+theorem PKsetT_eq (K m : ℕ) : PKsetT K m = PKset K m := by
+  ext n
+  constructor
+  · intro h T hT hn σ hσ
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn σ hσ
+    exact ⟨S, hS, hc, (agreeAllT_iff hT hσ hS).1 hA⟩
+  · intro h T hT hn σ hσ
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn σ hσ
+    exact ⟨S, hS, hc, (agreeAllT_iff hT hσ hS).2 hA⟩
+
+theorem GKsetT_eq (K n : ℕ) : GKsetT K n = GKset K n := by
+  ext m
+  constructor
+  · intro h T hT hn σ hσ
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn σ hσ
+    exact ⟨S, hS, hc, (agreeAllT_iff hT hσ hS).1 hA⟩
+  · intro h T hT hn σ hσ
+    obtain ⟨S, hS, hc, hA⟩ := h T hT hn σ hσ
+    exact ⟨S, hS, hc, (agreeAllT_iff hT hσ hS).2 hA⟩
+
+theorem PKnumT_eq_PKnum (K m : ℕ) : PKnumT K m = PKnum K m := by
+  unfold PKnumT PKnum
+  rw [PKsetT_eq]
+
+theorem gkT_eq_gk (K n : ℕ) : gkT K n = gk K n := by
+  unfold gkT gk
+  rw [GKsetT_eq]
+
+/-- **Theorem 7, with the definitions of the note.** For `m ≥ 4`:
+`p_{m-3}^q + 1 ≤ P_k(m) ≤ p_{m-1}^q + 1`, `q = 2^(k-2)`. -/
+theorem T7T (K m : ℕ) (hm : 4 ≤ m) :
+    pell (m - 3) ^ (2 ^ K) + 1 ≤ PKnumT K m ∧ PKnumT K m ≤ pell (m - 1) ^ (2 ^ K) + 1 := by
+  rw [PKnumT_eq_PKnum]
+  exact T7 K m hm
+
+/-- **Corollary 8, first part, with the definitions of the note.** -/
+theorem gkT_range {K m n : ℕ} (hm : 4 ≤ m) (h1 : pell (m - 1) ^ (2 ^ K) < n)
+    (h2 : n ≤ pell m ^ (2 ^ K)) : m ≤ gkT K n ∧ gkT K n ≤ m + 2 := by
+  rw [gkT_eq_gk]
+  exact gk_range hm h1 h2
+
+/-- **Corollary 8, second part, with the definitions of the note.** -/
+theorem gkT_log {K n : ℕ} (hn : pell 3 ^ (2 ^ K) < n) :
+    Real.log n / ((2 : ℝ) ^ K * Real.log phi) + 1 ≤ gkT K n ∧
+      (gkT K n : ℝ) < Real.log n / ((2 : ℝ) ^ K * Real.log phi) + 5 := by
+  rw [gkT_eq_gk]
+  exact gk_log hn
+
+end OneCat
+
 /-! ### Checks -/
 
 example : OneCat.pell 1 = 1 ∧ OneCat.pell 2 = 2 ∧ OneCat.pell 3 = 5 ∧ OneCat.pell 4 = 12 ∧
@@ -5454,3 +5695,13 @@ example : OneCat.pell 1 = 1 ∧ OneCat.pell 2 = 2 ∧ OneCat.pell 3 = 5 ∧ OneC
 #print axioms OneCat.ueq_iff_qt
 #print axioms OneCat.agree_iff_induced
 #print axioms OneCat.agreeAll_iff_induced
+#print axioms OneCat.agreeT_iff
+#print axioms OneCat.agreeAllT_iff
+#print axioms OneCat.PnumT_eq
+#print axioms OneCat.gnumT_eq
+#print axioms OneCat.gnumT_log
+#print axioms OneCat.FnumT_eq
+#print axioms OneCat.FnumT_all
+#print axioms OneCat.T7T
+#print axioms OneCat.gkT_range
+#print axioms OneCat.gkT_log

@@ -6,7 +6,7 @@
 κ_k(m) = (m-3)^(2^(k-1) - 1) (m - 3 + 2^k) + 1     for all k ≥ 2 and m ≥ 4.
 ```
 
-Both bounds are proved, for m ≥ 5 and for m = 4. Version 3 of the file adds Proposition 3 of the report as stated there, and the results of AMR-2026-055 for κ, derived from the exact value (see the section "Added in version 3"). Version 4 adds the asymptotic consequences stated after Theorem 1 of AMR-2026-060 and after Corollary 4 of AMR-2026-055 (see "Added in version 4"). Version 5 proves that the quartet form of agreement used in all statements is the equality of the restricted trees, so that the statements are those of the report (see "Added in version 5"). The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+Both bounds are proved, for m ≥ 5 and for m = 4. Version 3 of the file adds Proposition 3 of the report as stated there, and the results of AMR-2026-055 for κ, derived from the exact value (see the section "Added in version 3"). Version 4 adds the asymptotic consequences stated after Theorem 1 of AMR-2026-060 and after Corollary 4 of AMR-2026-055 (see "Added in version 4"). Version 5 proves that the quartet form of agreement used in all statements is the equality of the restricted trees, so that the statements are those of the report (see "Added in version 5"). Version 6 states Theorem 1 also with κ_k(m) defined directly by the definition of agreement in the report (see "Added in version 6"). The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
 ## What is proved
 
@@ -80,6 +80,16 @@ In the report, k caterpillars *agree* on a set S if they induce the same tree on
 
 **The proof of `qt_determ`.** The root of both trees is moved next to a leaf c (`reroot`). Then the quartets ab\|dc are the rooted triples ab\|d of the rest (`qt_at_leaf`), and two rooted binary trees with the same rooted triples are isomorphic (`determ`, by induction: the root splits of the two trees agree, `split_eq`).
 
+## Added in version 6: Theorem 1 with the definition of the report
+
+| Theorem | Statement |
+|---|---|
+| `Caterpillars.agreeT_iff` | For position functions `π i` that are injective on S: `AgreeT π S ↔ Agree π S`. |
+| `Caterpillars.kappaT_eq_kappa` | `kappaT K m = kappa K m` for all K, m. |
+| `Caterpillars.kappaT_eq` | Theorem 1 with the definition of the report: for K ≥ 1 and m ≥ 4, `kappaT K m = (m - 3) ^ (2 ^ K - 1) * (m - 3 + 2 ^ (K + 1)) + 1`. |
+
+`AgreeT π S` is the definition of agreement in the report, written out: for all i and j, caterpillar i on S, with its leaves renamed from `π i x` to `π j x`, and caterpillar j on S are the same unrooted tree (`UEq`), as on the right-hand side of `agree_iff_ueq`. For empty S it holds trivially. (The renaming uses `invFunOn`, which needs an element of the type; it is taken from S.) `kappaT K m` is defined as `kappa K m`, with `AgreeT` in place of `Agree`. Since the two numbers are equal, every statement about `kappa` in the file, for example Proposition 3 and the results of AMR-2026-055, holds for `kappaT` as well; they are not restated.
+
 ## Definitions
 
 | Report | Lean |
@@ -94,7 +104,7 @@ In the report, k caterpillars *agree* on a set S if they induce the same tree on
 | the orders on C satisfy σ | `∀ ε, SatOn π C ε (σ ε)` |
 | j(σ) | `jc σ` |
 | the labels A_ε(x) of Section 3 | `Lv π ε j x` (there are u ≠ u′ and a chain u, u′ <_ε c_3 <_ε … <_ε c_(j+3) = x) and the class value `cv π m ε x`, the number of j < m − 4 with `Lv π ε j x` |
-| κ_k(m) | `kappa K m` (an `sInf`, see above) |
+| κ_k(m) | `kappa K m` (an `sInf`, see above); `kappaT K m` with agreement as in the report, equal to it (version 6) |
 
 `Agree` uses quartets in place of the equality of the restricted trees. Version 5 proves that the two are the same (`agree_iff_ueq`, see "Added in version 5"); versions 1 to 4 took this from the standard fact that a binary tree is determined by its quartets, which is now proved (`Trees.qt_determ`). Lemma 5 of AMR-2026-055 (`lemma5`: for m ≥ 4, agreement on m points is the same as an m-configuration) is proved in the file from this definition.
 
@@ -125,6 +135,6 @@ The file is a single module that only imports `Mathlib`. No Lake project is incl
 lean Kappa060.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 31 seconds and 7.0 GB of memory (version 5), most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 30 seconds and 7.0 GB of memory (version 6), most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.

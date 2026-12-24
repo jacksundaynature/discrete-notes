@@ -8,7 +8,7 @@ U(r) = p_(r+1)  for r ≥ 1,     equivalently     P(m) = p_(m-1) + 1  for m ≥ 
 
 where p_0, p_1, p_2, … = 0, 1, 2, 5, 12, 29, 70, … are the Pell numbers. The file proves P(m) = p_(m−1) + 1 for all m ≥ 3, which includes the range m ≥ 4 of the note.
 
-Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below. Version 3 adds Corollary 2 (the guaranteed size g(n)), see the section "Corollary 2" below. Version 4 adds Theorem 3 (`thm3`), proved from Theorem 10 as in Remark 3. Version 5 adds Section 5 of the note (several caterpillars and one binary tree): Theorem 7, Corollary 8 and Theorem 9, see the section "Several caterpillars" below. Version 6 adds the proof that an unrooted binary tree is determined by its quartets (`qt_determ`), and with it that the quartet form of agreement used in all the proofs is the definition of agreement sets in the note, for one caterpillar (`agree_iff_induced`) and for several (`agreeAll_iff_induced`); see the section "Quartets and induced trees" below.
+Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below. Version 3 adds Corollary 2 (the guaranteed size g(n)), see the section "Corollary 2" below. Version 4 adds Theorem 3 (`thm3`), proved from Theorem 10 as in Remark 3. Version 5 adds Section 5 of the note (several caterpillars and one binary tree): Theorem 7, Corollary 8 and Theorem 9, see the section "Several caterpillars" below. Version 6 adds the proof that an unrooted binary tree is determined by its quartets (`qt_determ`), and with it that the quartet form of agreement used in all the proofs is the definition of agreement sets in the note, for one caterpillar (`agree_iff_induced`) and for several (`agreeAll_iff_induced`); see the section "Quartets and induced trees" below. Version 7 states Theorem 1, Corollary 2, Theorem 10, Theorem 7 and Corollary 8 also with the numbers defined directly by the definitions of agreement sets in the note; see the section "Statements with the definitions of the note" below.
 
 Both bounds are proved. The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
@@ -40,6 +40,7 @@ Both bounds are proved. The file has no `sorry`. The theorems use only the axiom
 | `OneCat.determ` | Two rooted binary trees on the same leaves with the same rooted triples of distinct leaves are isomorphic (`Iso`, exchanging children). *Version 6.* |
 | `OneCat.agree_iff_induced` | For S a nonempty set of leaves of `T`: `AgreeCT T S` holds if and only if `T` and the caterpillar on the leaves of `T` (`catS`) induce the same unrooted tree on S: `T.prune S = some P`, `(catS T.leaves).prune S = some Q` and `UEq P Q`. This is the definition of an agreement set in Section 1 of the note. *Version 6.* |
 | `OneCat.agreeAll_iff_induced` | The same for several caterpillars: `AgreeAll T σ S` holds if and only if `T` and the first caterpillar induce the same unrooted tree on S, and each caterpillar i is the same unrooted tree on S as the first one. *Version 6.* |
+| `OneCat.PnumT_eq`, `OneCat.gnumT_eq`, `OneCat.gnumT_log`, `OneCat.FnumT_eq`, `OneCat.FnumT_all`, `OneCat.T7T`, `OneCat.gkT_range`, `OneCat.gkT_log` | Theorem 1, Corollary 2, Theorem 10, Theorem 7 and Corollary 8 for the numbers defined with agreement sets as in the note (`AgreeT`, `AgreeAllT`); see the section "Statements with the definitions of the note". *Version 7.* |
 | `OneCat.T9` | Theorem 9: if for each type ε the chains of <_ε that are increasing chains of a rooted tree R have at most a_ε steps and the decreasing ones at most d_ε steps, then R has at most ∏_ε D(a_ε, d_ε) leaves; and for all a_ε, d_ε this number is attained (`T9_upper`, `T9_lower`). *Version 5.* |
 
 The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pell numbers.
@@ -123,7 +124,33 @@ Moving the root along any path of edges is a sequence of such steps: `rot` moves
 
 **Several caterpillars** (`agreeAll_iff_induced`). Caterpillar i is the caterpillar of the order `σ i`. On S it is compared with the first caterpillar after renaming the leaves by `σ i`: `(catS S).map (σ i)` and `catS (S.image (σ i))` are the same unrooted tree. The renaming is injective on S, so it changes neither tree except for the names of the leaves (`Qt_map`, `cat_agree_iff`).
 
-**What this changes.** The main theorems keep their statements with `AgreeCT`, `AgS` and `AgreeAll`. By these equivalences they are the statements of the note about agreement sets. The description (1) of agreement sets by the path from c_1 to c_s is still not formalized; no proof uses it.
+**What this changes.** The main theorems keep their statements with `AgreeCT`, `AgS` and `AgreeAll`. By these equivalences they are the statements of the note about agreement sets; version 7 also states them with the definitions of the note (next section). The description (1) of agreement sets by the path from c_1 to c_s is still not formalized; no proof uses it.
+
+## Statements with the definitions of the note (version 7)
+
+`AgreeT T S` is the definition of an agreement set in Section 1 of the note, written out: for all P and Q, if `T.prune S = some P` and `(catS T.leaves).prune S = some Q`, then `UEq P Q`; that is, `T` and the caterpillar induce the same unrooted tree on S. `AgreeAllT T σ S` is the definition of a common agreement set in Section 5: `AgreeT T S`, and for nonempty S and each i, `UEq ((catS S).map (σ i)) (catS (S.image (σ i)))`, as on the right-hand side of `agreeAll_iff_induced`. For empty S both hold trivially (there are no induced trees; `prune_emptyset`). For S a set of leaves of `T`, `agreeT_iff` gives `AgreeT T S ↔ AgreeCT T S`, and `agreeAllT_iff` gives `AgreeAllT T σ S ↔ AgreeAll T σ S` when the `σ i` are injective on the leaves of `T`. This includes empty S, so the sets below are equal for all parameters.
+
+The numbers are defined again with these definitions in place of `AgreeCT` and `AgreeAll`, and shown equal to the old ones:
+
+| New number | Defined as | Equal to |
+|---|---|---|
+| `PnumT m` (P(m)) | `sInf (PsetT m)` | `Pnum m` (`PnumT_eq_Pnum`, from `PsetT_eq`) |
+| `gnumT n` (g(n)) | `sSup (GsetT n)` | `gnum n` (`gnumT_eq_gnum`, from `GsetT_eq`) |
+| `FnumT r a d` (F(r; a, d)) | `sSup` as for `Fnum` | `Fnum r a d` (`FnumT_eq_Fnum`) |
+| `PKnumT K m` (P_k(m), k = K + 2) | `sInf (PKsetT K m)` | `PKnum K m` (`PKnumT_eq_PKnum`, from `PKsetT_eq`) |
+| `gkT K n` (g_k(n), k = K + 2) | `sSup (GKsetT K n)` | `gk K n` (`gkT_eq_gk`, from `GKsetT_eq`) |
+
+The main statements for the new numbers, with the same hypotheses as before:
+
+| Theorem | Statement |
+|---|---|
+| `OneCat.PnumT_eq` | Theorem 1: `PnumT m = pell (m - 1) + 1` for m ≥ 3. |
+| `OneCat.gnumT_eq`, `OneCat.gnumT_log` | Corollary 2, as `gnum_eq` and `gnum_log`. |
+| `OneCat.FnumT_eq`, `OneCat.FnumT_all` | Theorem 10, as `Fnum_eq` and `Fnum_all`. |
+| `OneCat.T7T` | Theorem 7, as `T7`. |
+| `OneCat.gkT_range`, `OneCat.gkT_log` | Corollary 8, as `gk_range` and `gk_log`. |
+
+Theorem 3 (`thm3`) and Theorem 9 (`T9`) are about chains and do not involve agreement, so they are not restated. `exact_iff`, `U_le`, `U_ge` and the separate bounds (`T7_upper`, `T7_lower`, `T10_upper`, `T10_lower`) keep the quartet form; by `agreeT_iff` and `agreeAllT_iff` they hold with the new definitions as well.
 
 ## Versions and how to check
 
@@ -140,6 +167,6 @@ The file is a single module that only imports Mathlib. No Lake project is includ
 lean OneCat.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 13 seconds and 3.5 GB of memory (version 6), most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 13 seconds and 3.5 GB of memory (version 7), most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.

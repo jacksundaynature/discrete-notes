@@ -25,6 +25,9 @@ Added in version 3, at the end of the file: the results of AMR-2026-055 for `κ`
 * `agree_iff_ueq` : `Agree π S` holds if and only if the caterpillars induce the same unrooted
   tree on `S`, with `qt_determ` (an unrooted binary tree is determined by its quartets); added in
   version 5, at the end of the file.
+* `kappaT_eq` : Theorem 1 with `κ_k(m)` defined with agreement as in the report (`AgreeT`, the
+  equality of the induced unrooted trees); `kappaT_eq_kappa`, `agreeT_iff`; added in version 6,
+  at the end of the file.
 
 The first part of the file (up to `Forces`) is the formalization of AMR-2026-055 that this
 proof builds on: the quartet description `Agree`, `m`-configurations `Grouped` and Lemma 5
@@ -3903,3 +3906,66 @@ end Caterpillars
 #print axioms Trees.qt_determ
 #print axioms Trees.ueq_iff_qt
 #print axioms Caterpillars.agree_iff_ueq
+
+/-! ## Theorem 1 with the definition of the report (added in version 6)
+
+`AgreeT π S` is the definition of agreement in the report: all caterpillars induce the same
+unrooted tree on `S`, as in `agree_iff_ueq`. `kappaT` is `κ_k(m)` defined with it, and
+`kappaT_eq` is Theorem 1 for this number. Since `kappaT = kappa` (`kappaT_eq_kappa`), all
+statements about `kappa` in this file hold for `kappaT` as well. -/
+
+namespace Caterpillars
+
+open Trees BT
+
+/-- **Agreement as defined in the report.** For every two caterpillars `i` and `j`, caterpillar
+`i` on `S`, with its leaves renamed from `π i x` to `π j x`, and caterpillar `j` on `S` are the
+same unrooted tree (`UEq`). For empty `S` there is nothing to compare. -/
+def AgreeT {α : Type*} {k : ℕ} (π : Fin k → α → ℕ) (S : Finset α) : Prop :=
+  ∀ hS : S.Nonempty, ∀ i j : Fin k,
+    haveI : Nonempty α := ⟨hS.choose⟩
+    UEq ((catS (S.image (π i))).map (π j ∘ Function.invFunOn (π i) S)) (catS (S.image (π j)))
+
+theorem agreeT_iff {α : Type*} {k : ℕ} (π : Fin k → α → ℕ) {S : Finset α}
+    (hπ : ∀ i, Set.InjOn (π i) S) : AgreeT π S ↔ Agree π S := by
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · constructor
+    · intro _ i j a ha
+      simp at ha
+    · intro _ hS
+      exact absurd hS Finset.not_nonempty_empty
+  · haveI : Nonempty α := ⟨hne.choose⟩
+    rw [agree_iff_ueq π hπ hne]
+    exact ⟨fun h => h hne, fun h _ => h⟩
+
+/-- `κ_k(m)` for `k = K + 1`, with agreement as defined in the report (`AgreeT`). -/
+noncomputable def kappaT (K m : ℕ) : ℕ :=
+  sInf {n | ∀ (β : Type) [Fintype β] [DecidableEq β] (π : Fin (K + 1) → β → ℕ),
+    (∀ i, Function.Injective (π i)) → Fintype.card β = n → ∃ S : Finset β, S.card = m ∧ AgreeT π S}
+
+theorem kappaT_eq_kappa (K m : ℕ) : kappaT K m = kappa K m := by
+  unfold kappaT kappa
+  congr 1
+  ext n
+  simp only [Set.mem_setOf_eq]
+  constructor
+  · intro h β _ _ π hπ hn
+    obtain ⟨S, hS, hA⟩ := h β π hπ hn
+    exact ⟨S, hS, (agreeT_iff π (fun i => (hπ i).injOn)).1 hA⟩
+  · intro h β _ _ π hπ hn
+    obtain ⟨S, hS, hA⟩ := h β π hπ hn
+    exact ⟨S, hS, (agreeT_iff π (fun i => (hπ i).injOn)).2 hA⟩
+
+/-- **Theorem 1 of AMR-2026-060, with the definition of the report.** For `k = K + 1 ≥ 2` and
+`m ≥ 4`, `κ_k(m) = (m-3)^(2^(k-1) - 1) (m - 3 + 2^k) + 1`, where `κ_k(m)` is defined with
+agreement as the equality of the induced unrooted trees. -/
+theorem kappaT_eq (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    kappaT K m = (m - 3) ^ (2 ^ K - 1) * (m - 3 + 2 ^ (K + 1)) + 1 := by
+  rw [kappaT_eq_kappa]
+  exact kappa_eq K m hK hm
+
+end Caterpillars
+
+#print axioms Caterpillars.agreeT_iff
+#print axioms Caterpillars.kappaT_eq_kappa
+#print axioms Caterpillars.kappaT_eq
