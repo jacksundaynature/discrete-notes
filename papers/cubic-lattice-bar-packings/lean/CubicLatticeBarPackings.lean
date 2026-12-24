@@ -6,15 +6,21 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
-# Maximal packings of the cubic lattice by bars: Proposition 6 and `δ₃(2) = 2/3` (AMR-2026-044)
+# Maximal packings of the cubic lattice by bars: Lean proofs for AMR-2026-044
 
 "The paper" is AMR-2026-044, `papers/cubic-lattice-bar-packings/paper.md` in the repository `discrete-notes`. A cell is a
 triple of integers. The definitions follow those of the Lean files of AMR-2026-037 (`Bars037/Defs.lean`) for the square grid,
 with squares replaced by cubes and two directions by three.
 
-Contents: the four periodic packings of Proposition 6 (`prop6_three`, …, `prop6_six`), and Section 5 for dominoes in `ℤ³`
-(`delta3_two`): a periodic maximal packing with density `2/3` (`domino_upper`), and the lower bound `2N³ - 8N² ≤ 3·count` in
-every cube for every maximal packing (`domino_lower`), hence lower density at least `2/3` (`lowerDensity_ge`).
+Contents:
+- Proposition 6: the four periodic packings (`prop6_three`, …, `prop6_six`).
+- Section 5 for dominoes in `ℤ³` (`delta3_two`): a periodic maximal packing with density `2/3` (`domino_upper`), and the
+  lower bound `2N³ - 8N² ≤ 3·count` in every cube for every maximal packing (`domino_lower`), hence lower density at least
+  `2/3` (`lowerDensity_ge`).
+- Proposition 1 for `d = 3` and every `m ≥ 2` (`prop1`): every maximal packing has lower density at least
+  `3m / (2m² + 2m - 1)`.
+- The upper bound `δ₃(m) ≤ 2m / (m² + 1)` for every `m ≥ 2` (`lift_upper`): the planar packings of AMR-2026-037, lifted as in
+  Proposition 2. `bounds_m` states both bounds together.
 -/
 
 namespace Bars044
@@ -984,6 +990,529 @@ theorem delta3_two : (∃ P, IsPacking 2 P ∧ IsMaximal 2 P ∧ IsPeriodic P �
     ∀ P, IsPacking 2 P → IsMaximal 2 P → ∀ x, 2 / 3 ≤ lowerDensity P x :=
   ⟨domino_upper, fun _ hP hmax x => lowerDensity_ge hP hmax x⟩
 
+/-! ## Proposition 1 for `d = 3`
+
+Proposition 1 of the paper: `δ_d(m) ≥ dm / (dm + (m - 1)(1 + (d - 1)m))`. Here `d = 3`, so the bound is `3m / (2m² + 2m - 1)`.
+The paper counts on a torus; here the count is done in a cube, with an explicit error of order `N²`. -/
+
+/-- The sum of `f` over the cube of `N × N × N` cells with the corner `x`. -/
+def QC (x : Cell) (N : ℕ) (f : Cell → ℤ) : ℤ :=
+  ∑ i ∈ range N, ∑ j ∈ range N, ∑ k ∈ range N, f (x.1 + i, x.2.1 + j, x.2.2 + k)
+
+section QCSums
+
+variable {x : Cell} {N : ℕ}
+
+theorem QC_add (f g : Cell → ℤ) : QC x N (fun p => f p + g p) = QC x N f + QC x N g := by
+  simp only [QC, sum_add_distrib]
+
+theorem QC_sub (f g : Cell → ℤ) : QC x N (fun p => f p - g p) = QC x N f - QC x N g := by
+  simp only [QC, sum_sub_distrib]
+
+theorem QC_const (t : ℤ) : QC x N (fun _ => t) = t * N ^ 3 := by
+  simp only [QC, sum_const, card_range, nsmul_eq_mul]; ring
+
+theorem QC_le {f g : Cell → ℤ} (h : ∀ p, f p ≤ g p) : QC x N f ≤ QC x N g :=
+  sum_le_sum fun _ _ => sum_le_sum fun _ _ => sum_le_sum fun _ _ => h _
+
+theorem QC_sum {ι : Type*} (s : Finset ι) (f : ι → Cell → ℤ) :
+    QC x N (fun p => ∑ k ∈ s, f k p) = ∑ k ∈ s, QC x N (f k) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [QC]
+  | @insert a s h ih =>
+    simp only [sum_insert h]
+    rw [QC_add (f a) (fun p => ∑ k ∈ s, f k p), ih]
+
+/-- Moving by `k` changes a sum along a line by at most `2kM`. -/
+theorem shift1 {g : ℤ → ℤ} {M : ℤ} (hg : ∀ t, |g t| ≤ M) (a : ℤ) (N k : ℕ) :
+    |∑ i ∈ range N, (g (a + i + k) - g (a + i))| ≤ 2 * k * M := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have e1 : ∑ i ∈ range N, (g (a + i + ((k + 1 : ℕ) : ℤ)) - g (a + i)) =
+        ∑ i ∈ range N, (g (a + ((i + 1 : ℕ) : ℤ) + k) - g (a + i + k)) + ∑ i ∈ range N, (g (a + i + k) - g (a + i)) := by
+      rw [← sum_add_distrib]
+      refine sum_congr rfl fun i _ => ?_
+      rw [show a + ((i + 1 : ℕ) : ℤ) + k = a + i + ((k + 1 : ℕ) : ℤ) by push_cast; ring]
+      ring
+    have e2 := sum_range_sub (fun i : ℕ => g (a + i + k)) N
+    beta_reduce at e2
+    rw [e1, e2]
+    rw [abs_le]; push_cast
+    have h1 := abs_le.1 (hg (a + N + k)); have h2 := abs_le.1 (hg (a + 0 + k)); have h3 := abs_le.1 ih
+    constructor <;> linarith
+
+theorem QC_shift0 (k : ℕ) {f : Cell → ℤ} {M : ℤ} (hf : ∀ p, |f p| ≤ M) :
+    |QC x N (fun p => f (p + (k : ℤ) • e 0)) - QC x N f| ≤ 2 * k * M * N ^ 2 := by
+  have hN : ((range N).card : ℤ) * ((range N).card * (2 * k * M)) = 2 * k * M * N ^ 2 := by rw [card_range]; ring
+  unfold QC
+  rw [← sum_sub_distrib]; simp_rw [← sum_sub_distrib]
+  simp only [e, Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, Prod.mk_add_mk, add_zero]
+  rw [← hN, sum_comm]
+  refine abs_sum_le fun j => ?_
+  rw [sum_comm]
+  exact abs_sum_le fun l => shift1 (fun t => hf (t, _, _)) _ _ _
+
+theorem QC_shift1 (k : ℕ) {f : Cell → ℤ} {M : ℤ} (hf : ∀ p, |f p| ≤ M) :
+    |QC x N (fun p => f (p + (k : ℤ) • e 1)) - QC x N f| ≤ 2 * k * M * N ^ 2 := by
+  have hN : ((range N).card : ℤ) * ((range N).card * (2 * k * M)) = 2 * k * M * N ^ 2 := by rw [card_range]; ring
+  unfold QC
+  rw [← sum_sub_distrib]; simp_rw [← sum_sub_distrib]
+  simp only [e, Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, Prod.mk_add_mk, add_zero]
+  rw [← hN]
+  refine abs_sum_le fun i => ?_
+  rw [sum_comm]
+  exact abs_sum_le fun l => shift1 (fun t => hf (_, t, _)) _ _ _
+
+theorem QC_shift2 (k : ℕ) {f : Cell → ℤ} {M : ℤ} (hf : ∀ p, |f p| ≤ M) :
+    |QC x N (fun p => f (p + (k : ℤ) • e 2)) - QC x N f| ≤ 2 * k * M * N ^ 2 := by
+  have hN : ((range N).card : ℤ) * ((range N).card * (2 * k * M)) = 2 * k * M * N ^ 2 := by rw [card_range]; ring
+  unfold QC
+  rw [← sum_sub_distrib]; simp_rw [← sum_sub_distrib]
+  simp only [e, Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, Prod.mk_add_mk, add_zero]
+  rw [← hN]
+  exact abs_sum_le fun i => abs_sum_le fun j => shift1 (fun t => hf (_, _, t)) _ _ _
+
+/-- Moving by `k` cells in an axis direction changes a sum over a cube by at most `2kMN²`. -/
+theorem QC_shift (i : Fin 3) (k : ℕ) {f : Cell → ℤ} {M : ℤ} (hf : ∀ p, |f p| ≤ M) :
+    |QC x N (fun p => f (p + (k : ℤ) • e i)) - QC x N f| ≤ 2 * k * M * N ^ 2 := by
+  fin_cases i
+  · exact QC_shift0 k hf
+  · exact QC_shift1 k hf
+  · exact QC_shift2 k hf
+
+theorem QC_shift_neg (i : Fin 3) (k : ℕ) {f : Cell → ℤ} {M : ℤ} (hf : ∀ p, |f p| ≤ M) :
+    |QC x N (fun p => f (p - (k : ℤ) • e i)) - QC x N f| ≤ 2 * k * M * N ^ 2 := by
+  have := QC_shift (x := x) (N := N) i k (f := fun p => f (p - (k : ℤ) • e i)) (fun p => hf _)
+  simp only [add_sub_cancel_right] at this
+  rw [abs_sub_comm]; exact this
+
+end QCSums
+
+section Prop1
+
+variable {m : ℕ} {P : Set (Set Cell)}
+
+open Classical in
+/-- The indicator of the bars of the packing in direction `i` with the first cell `p`. -/
+noncomputable def St (P : Set (Set Cell)) (m : ℕ) (i : Fin 3) (p : Cell) : ℤ := if bar m i p ∈ P then 1 else 0
+
+/-- The indicator of the cells covered by a bar in direction `i`. -/
+noncomputable def Ci (P : Set (Set Cell)) (m : ℕ) (i : Fin 3) (p : Cell) : ℤ :=
+  ∑ t ∈ range m, St P m i (p - (t : ℤ) • e i)
+
+open Classical in
+/-- The indicator of the covered cells. -/
+noncomputable def Cc (P : Set (Set Cell)) (p : Cell) : ℤ := if p ∈ covered P then 1 else 0
+
+/-- The indicator of the obstacles on a line in direction `i`: the first cell of a bar in direction `i`, and every cell of a bar
+in another direction. -/
+noncomputable def Ob (P : Set (Set Cell)) (m : ℕ) (i : Fin 3) (p : Cell) : ℤ := St P m i p + Cc P p - Ci P m i p
+
+theorem St01 (i : Fin 3) (p : Cell) : 0 ≤ St P m i p ∧ St P m i p ≤ 1 := by unfold St; split_ifs <;> norm_num
+
+theorem Cc01 (p : Cell) : 0 ≤ Cc P p ∧ Cc P p ≤ 1 := by unfold Cc; split_ifs <;> norm_num
+
+theorem Ci_nonneg (i : Fin 3) (p : Cell) : 0 ≤ Ci P m i p := sum_nonneg fun _ _ => (St01 _ _).1
+
+theorem count_QC (P : Set (Set Cell)) (x : Cell) (N : ℕ) : (count P x N : ℤ) = QC x N (Cc P) := by
+  rw [count_eq]; rfl
+
+theorem barm_inj (hm : 2 ≤ m) {i j : Fin 3} {a b : Cell} (h : bar m i a = bar m j b) : i = j ∧ a = b := by
+  have ha : a ∈ bar m i a := ⟨0, by omega, by simp⟩
+  have ha' : a + e i ∈ bar m i a := ⟨1, by omega, by simp⟩
+  have hb : b ∈ bar m j b := ⟨0, by omega, by simp⟩
+  rw [h] at ha ha'
+  rw [← h] at hb
+  obtain ⟨s1, -, h1⟩ := ha
+  obtain ⟨s2, -, h2⟩ := ha'
+  obtain ⟨s3, -, h3⟩ := hb
+  obtain ⟨a1, a2, a3⟩ := a
+  obtain ⟨b1, b2, b3⟩ := b
+  fin_cases i <;> fin_cases j <;> simp [e, Prod.ext_iff] at h1 h2 h3 ⊢ <;> omega
+
+theorem pair_eqm (hP : IsPacking m P) {B1 B2 : Set Cell} (h1 : B1 ∈ P) (h2 : B2 ∈ P) {p : Cell} (p1 : p ∈ B1)
+    (p2 : p ∈ B2) : B1 = B2 := by
+  by_contra hne
+  exact Set.disjoint_left.1 (hP.2 _ h1 _ h2 hne) p1 p2
+
+theorem mem_start (i : Fin 3) (p : Cell) {t : ℕ} (ht : t < m) : p ∈ bar m i (p - (t : ℤ) • e i) :=
+  ⟨t, ht, (sub_add_cancel _ _).symm⟩
+
+/-- Every covered cell lies in exactly one bar of the packing. -/
+theorem cover_eq (hm : 2 ≤ m) (hP : IsPacking m P) (p : Cell) : ∑ j : Fin 3, Ci P m j p = Cc P p := by
+  classical
+  simp only [Ci, St]
+  rw [← sum_product', sum_boole]
+  by_cases hp : p ∈ covered P
+  · rw [show Cc P p = 1 by unfold Cc; rw [if_pos hp]]
+    obtain ⟨B, hB, hpB⟩ := hp
+    obtain ⟨j, b, rfl⟩ := hP.1 B hB
+    obtain ⟨t, ht, hpt⟩ := hpB
+    have hb : b = p - (t : ℤ) • e j := eq_sub_of_add_eq hpt.symm
+    have hc : ((univ ×ˢ range m).filter (fun q : Fin 3 × ℕ => bar m q.1 (p - (q.2 : ℤ) • e q.1) ∈ P)).card = 1 := by
+      apply le_antisymm
+      · apply card_le_one.2
+        rintro ⟨j1, t1⟩ h1 ⟨j2, t2⟩ h2
+        simp only [mem_filter, mem_product, mem_univ, mem_range, true_and] at h1 h2
+        have h3 := pair_eqm hP h1.2 h2.2 (mem_start j1 p h1.1) (mem_start j2 p h2.1)
+        obtain ⟨rfl, h4⟩ := barm_inj hm h3
+        have h5 : (t1 : ℤ) • e j1 = (t2 : ℤ) • e j1 := sub_right_injective h4
+        have h6 : t1 = t2 := by fin_cases j1 <;> simp [e] at h5 <;> omega
+        rw [h6]
+      · apply card_pos.2
+        refine ⟨(j, t), ?_⟩
+        simp only [mem_filter, mem_product, mem_univ, mem_range, true_and]
+        exact ⟨ht, by rw [← hb]; exact hB⟩
+    rw [hc]; norm_num
+  · rw [show Cc P p = 0 by unfold Cc; rw [if_neg hp]]
+    rw [Nat.cast_eq_zero, card_eq_zero, filter_eq_empty_iff]
+    rintro ⟨j, t⟩ h h'
+    simp only [mem_product, mem_univ, mem_range, true_and] at h
+    exact hp ⟨_, h', mem_start j p h⟩
+
+theorem Ci_le_Cc (hm : 2 ≤ m) (hP : IsPacking m P) (i : Fin 3) (p : Cell) : Ci P m i p ≤ Cc P p := by
+  rw [← cover_eq hm hP p]
+  exact single_le_sum (f := fun j => Ci P m j p) (fun j _ => Ci_nonneg j p) (mem_univ i)
+
+theorem Ob01 (hm : 2 ≤ m) (hP : IsPacking m P) (i : Fin 3) (p : Cell) : 0 ≤ Ob P m i p ∧ Ob P m i p ≤ 2 := by
+  unfold Ob
+  have := St01 (P := P) (m := m) i p; have := Cc01 (P := P) p
+  have := Ci_nonneg (P := P) (m := m) i p; have := Ci_le_Cc hm hP i p
+  constructor <;> linarith
+
+/-- On a line in direction `i`, an empty cell is followed within `m - 1` steps by an obstacle. -/
+theorem point (hm : 2 ≤ m) (hP : IsPacking m P) (hmax : IsMaximal m P) (i : Fin 3) (p : Cell) :
+    1 - Cc P p ≤ ∑ k ∈ Ico 1 m, Ob P m i (p + (k : ℤ) • e i) := by
+  classical
+  by_cases hp : p ∈ covered P
+  · rw [show Cc P p = 1 by unfold Cc; rw [if_pos hp], sub_self]
+    exact sum_nonneg fun k _ => (Ob01 hm hP i _).1
+  · obtain ⟨z, ⟨t, ht, hz⟩, hzc⟩ := meets (by omega) hmax (B := bar m i p) ⟨i, p, rfl⟩
+    have hex : ∃ k : ℕ, 1 ≤ k ∧ k < m ∧ p + (k : ℤ) • e i ∈ covered P := by
+      refine ⟨t, ?_, ht, by rw [← hz]; exact hzc⟩
+      rcases Nat.eq_zero_or_pos t with h0 | h0
+      · subst h0; exfalso; apply hp; rw [hz] at hzc; simpa using hzc
+      · exact h0
+    obtain ⟨hk1, hkm, hkc⟩ := Nat.find_spec hex
+    have hmin : ∀ j : ℕ, 1 ≤ j → j < Nat.find hex → p + (j : ℤ) • e i ∉ covered P :=
+      fun j h1 h2 hc => Nat.find_min hex h2 ⟨h1, by omega, hc⟩
+    have hCq : Cc P (p + (Nat.find hex : ℤ) • e i) = 1 := by unfold Cc; rw [if_pos hkc]
+    have hle := Ci_le_Cc hm hP i (p + (Nat.find hex : ℤ) • e i)
+    have h1 : 1 ≤ Ob P m i (p + (Nat.find hex : ℤ) • e i) := by
+      unfold Ob
+      rw [hCq]
+      rcases (show Ci P m i (p + (Nat.find hex : ℤ) • e i) = 0 ∨ 0 < Ci P m i (p + (Nat.find hex : ℤ) • e i) by
+        have := Ci_nonneg (P := P) (m := m) i (p + (Nat.find hex : ℤ) • e i); omega) with h0 | h0
+      · have := (St01 (P := P) (m := m) i (p + (Nat.find hex : ℤ) • e i)).1; linarith
+      · have hs : ∑ t ∈ range m, St P m i (p + (Nat.find hex : ℤ) • e i - (t : ℤ) • e i) ≠ 0 := ne_of_gt h0
+        obtain ⟨s, hsm, hne⟩ := exists_ne_zero_of_sum_ne_zero hs
+        have hB : bar m i (p + (Nat.find hex : ℤ) • e i - (s : ℤ) • e i) ∈ P := by
+          unfold St at hne; split_ifs at hne with h
+          · exact h
+          · exact absurd rfl hne
+        rcases Nat.eq_zero_or_pos s with hs0 | hs0
+        · subst hs0
+          have : St P m i (p + (Nat.find hex : ℤ) • e i) = 1 := by
+            unfold St; rw [if_pos (by simpa using hB)]
+          linarith
+        · exfalso
+          rw [mem_range] at hsm
+          have hc : p + (Nat.find hex : ℤ) • e i - e i ∈ covered P := by
+            refine ⟨_, hB, s - 1, by omega, ?_⟩
+            rw [Nat.cast_sub (by omega : 1 ≤ s), Nat.cast_one, sub_smul, one_smul]; abel
+          have hq : p + (Nat.find hex : ℤ) • e i - e i = p + ((Nat.find hex - 1 : ℕ) : ℤ) • e i := by
+            rw [Nat.cast_sub hk1, Nat.cast_one, sub_smul, one_smul]; abel
+          rw [hq] at hc
+          rcases Nat.lt_or_ge 1 (Nat.find hex) with hk2 | hk2
+          · exact hmin (Nat.find hex - 1) (by omega) (by omega) hc
+          · rw [show Nat.find hex - 1 = 0 by omega] at hc
+            simp at hc
+            exact hp hc
+    rw [show Cc P p = 0 by unfold Cc; rw [if_neg hp], sub_zero]
+    exact h1.trans (single_le_sum (f := fun j : ℕ => Ob P m i (p + (j : ℤ) • e i)) (fun j _ => (Ob01 hm hP i _).1)
+      (mem_Ico.2 ⟨hk1, hkm⟩))
+
+/-- **Proposition 1 of AMR-2026-044** for `d = 3`, in a cube: in every maximal packing of `ℤ³` by bars of `m ≥ 2` cells, a
+cube of `N × N × N` cells contains at least `(3mN³ - 18m³N²) / (2m² + 2m - 1)` covered cells. -/
+theorem prop1_count (hm : 2 ≤ m) (hP : IsPacking m P) (hmax : IsMaximal m P) (x : Cell) (N : ℕ) :
+    3 * (m : ℤ) * N ^ 3 - 18 * (m : ℤ) ^ 3 * N ^ 2 ≤ (2 * m ^ 2 + 2 * m - 1) * count P x N := by
+  have hOb : ∀ i p, |Ob P m i p| ≤ 2 := fun i p => abs_le.2 ⟨by linarith [(Ob01 hm hP i p).1], (Ob01 hm hP i p).2⟩
+  have hSt : ∀ i p, |St P m i p| ≤ 1 := fun i p =>
+    abs_le.2 ⟨by linarith [(St01 (P := P) (m := m) i p).1], (St01 (P := P) (m := m) i p).2⟩
+  have hm' : (2 : ℤ) ≤ m := by exact_mod_cast hm
+  have hN2 : (0 : ℤ) ≤ (N : ℤ) ^ 2 := by positivity
+  have step : ∀ i : Fin 3, (N : ℤ) ^ 3 - QC x N (Cc P) ≤
+      ((m : ℤ) - 1) * (QC x N (St P m i) + QC x N (Cc P) - QC x N (Ci P m i) + 4 * m * N ^ 2) := by
+    intro i
+    have h1 := QC_le (x := x) (N := N) (point hm hP hmax i)
+    rw [QC_sub (fun _ => (1 : ℤ)) (Cc P), QC_const,
+      QC_sum (Ico 1 m) (fun k p => Ob P m i (p + (k : ℤ) • e i))] at h1
+    have h2 : ∑ k ∈ Ico 1 m, QC x N (fun p => Ob P m i (p + (k : ℤ) • e i)) ≤
+        ∑ _k ∈ Ico 1 m, (QC x N (Ob P m i) + 4 * m * N ^ 2) := by
+      refine sum_le_sum fun k hk => ?_
+      have h3 := (abs_le.1 (QC_shift (x := x) (N := N) i k (hOb i))).2
+      have hk' : (k : ℤ) ≤ m := by have := (mem_Ico.1 hk).2; exact_mod_cast this.le
+      have : 2 * (k : ℤ) * 2 * N ^ 2 ≤ 4 * m * N ^ 2 := by nlinarith
+      linarith
+    rw [sum_const, Nat.card_Ico, nsmul_eq_mul, Nat.cast_sub (by omega : 1 ≤ m), Nat.cast_one] at h2
+    have hOb' : QC x N (Ob P m i) = QC x N (St P m i) + QC x N (Cc P) - QC x N (Ci P m i) := by
+      rw [show Ob P m i = fun p => (St P m i p + Cc P p) - Ci P m i p from rfl,
+        QC_sub (fun p => St P m i p + Cc P p) (Ci P m i), QC_add (St P m i) (Cc P)]
+    rw [hOb'] at h2
+    linarith
+  have hCi : QC x N (Ci P m 0) + QC x N (Ci P m 1) + QC x N (Ci P m 2) = QC x N (Cc P) := by
+    have h := QC_sum (x := x) (N := N) univ (Ci P m)
+    rw [Fin.sum_univ_three] at h
+    rw [← h]
+    congr 1; funext p; exact cover_eq hm hP p
+  have hS : ∀ i : Fin 3, (m : ℤ) * QC x N (St P m i) - 2 * m ^ 2 * N ^ 2 ≤ QC x N (Ci P m i) := by
+    intro i
+    have e1 : QC x N (Ci P m i) = ∑ t ∈ range m, QC x N (fun p => St P m i (p - (t : ℤ) • e i)) :=
+      QC_sum (range m) (fun t p => St P m i (p - (t : ℤ) • e i))
+    rw [e1]
+    have h2 : ∑ _t ∈ range m, (QC x N (St P m i) - 2 * m * N ^ 2) ≤
+        ∑ t ∈ range m, QC x N (fun p => St P m i (p - (t : ℤ) • e i)) := by
+      refine sum_le_sum fun t ht => ?_
+      have h3 := (abs_le.1 (QC_shift_neg (x := x) (N := N) i t (hSt i))).1
+      have ht' : (t : ℤ) ≤ m := by have := mem_range.1 ht; exact_mod_cast this.le
+      have : 2 * (t : ℤ) * 1 * N ^ 2 ≤ 2 * m * N ^ 2 := by nlinarith
+      linarith
+    rw [sum_const, card_range, nsmul_eq_mul] at h2
+    linarith
+  have hA : 3 * ((N : ℤ) ^ 3 - QC x N (Cc P)) ≤ ((m : ℤ) - 1) *
+      (QC x N (St P m 0) + QC x N (St P m 1) + QC x N (St P m 2) + 2 * QC x N (Cc P) + 12 * m * N ^ 2) := by
+    have s0 := step 0; have s1 := step 1; have s2 := step 2
+    have k := congrArg (fun t => ((m : ℤ) - 1) * t) hCi
+    linarith
+  have hB : (m : ℤ) * (QC x N (St P m 0) + QC x N (St P m 1) + QC x N (St P m 2)) ≤
+      QC x N (Cc P) + 6 * m ^ 2 * N ^ 2 := by
+    have := hS 0; have := hS 1; have := hS 2; linarith
+  have hA' := mul_le_mul_of_nonneg_left hA (by positivity : (0 : ℤ) ≤ m)
+  have hB' := mul_le_mul_of_nonneg_left hB (by linarith : (0 : ℤ) ≤ m - 1)
+  have h0 : 0 ≤ (m : ℤ) ^ 2 * N ^ 2 := by positivity
+  rw [count_QC]
+  linarith
+
+theorem prop1_ratio (hm : 2 ≤ m) (hP : IsPacking m P) (hmax : IsMaximal m P) (x : Cell) {N : ℕ} (hN : 0 < N) :
+    3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) - (18 * m ^ 3 / (2 * m ^ 2 + 2 * m - 1) : ℝ) / N ≤ ratio P x N := by
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  have hq : (0 : ℝ) < 2 * m ^ 2 + 2 * m - 1 := by nlinarith
+  have h1 : 3 * (m : ℝ) * N ^ 3 - 18 * (m : ℝ) ^ 3 * N ^ 2 ≤ (2 * m ^ 2 + 2 * m - 1) * count P x N := by
+    exact_mod_cast prop1_count hm hP hmax x N
+  have h2 : 3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) - (18 * m ^ 3 / (2 * m ^ 2 + 2 * m - 1) : ℝ) / N =
+      (3 * (m : ℝ) * N ^ 3 - 18 * (m : ℝ) ^ 3 * N ^ 2) / ((2 * m ^ 2 + 2 * m - 1) * (N : ℝ) ^ 3) := by
+    field_simp
+  unfold ratio
+  rw [h2, div_le_div_iff₀ (mul_pos hq (by positivity)) (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_right h1 (show (0 : ℝ) ≤ (N : ℝ) ^ 3 by positivity)]
+
+/-- **Proposition 1 of AMR-2026-044** for `d = 3`: every maximal packing of `ℤ³` by bars of `m ≥ 2` cells has lower density at
+least `3m / (2m² + 2m - 1)`, for every corner of the cubes. The packing need not be periodic. -/
+theorem prop1 (hm : 2 ≤ m) (hP : IsPacking m P) (hmax : IsMaximal m P) (x : Cell) :
+    3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) ≤ lowerDensity P x := by
+  have lim : Filter.Tendsto (fun N : ℕ => 3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) - (18 * m ^ 3 / (2 * m ^ 2 + 2 * m - 1) : ℝ) / N)
+      Filter.atTop (nhds (3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) - 0)) :=
+    tendsto_const_nhds.sub (tendsto_const_div_atTop_nhds_zero_nat _)
+  rw [sub_zero] at lim
+  rw [← lim.liminf_eq]
+  refine Filter.liminf_le_liminf ?_ lim.isBoundedUnder_ge (ratio_bdd_above x).isCoboundedUnder_ge
+  filter_upwards [Filter.eventually_gt_atTop 0] with N hN
+  exact prop1_ratio hm hP hmax x hN
+
+/-- The same for packings that have a density. -/
+theorem prop1_density (hm : 2 ≤ m) (hP : IsPacking m P) (hmax : IsMaximal m P) {d : ℝ} (hd : HasDensity P d) :
+    3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) ≤ d := by
+  have := prop1 hm hP hmax 0
+  unfold lowerDensity ratio at this
+  rwa [(hd 0).liminf_eq] at this
+
+end Prop1
+
+/-! ## The upper bound `δ₃(m) ≤ 2m/(m² + 1)`
+
+Proposition 2 of the paper lifts a planar packing to `ℤ³` along `(x₁, x₂, x₃) ↦ (x₁ + x₂, x₃)`. Applied to the packings of
+density `2m/(m² + 1)` of AMR-2026-037, this gives packings given by residues modulo `n = m² + 1` with `a = (m, m, 1)`: bars in
+direction 1 start at the cells with `a · x ≡ m`, bars in direction 3 at the cells with `a · x ≡ 0`, and there are no bars in
+direction 2. The conditions of `Cond` are proved here for every `m ≥ 2`. -/
+
+/-- The residues of the lifted packing, by direction. -/
+def SL (m : ℕ) : Fin 3 → Finset ℤ := ![{(m : ℤ)}, ∅, {0}]
+
+theorem emod_shift {A B : ℤ} {n : ℕ} (k : ℤ) (h : A = B + (n : ℤ) * k) : A % n = B % n := by
+  rw [h, Int.add_mul_emod_self_left]
+
+theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
+
+/-- The number of covered residues, when they are all different. -/
+theorem card_cov {m n : ℕ} {a : Cell} {S : Fin 3 → Finset ℤ} (h : Cond m n a S) :
+    (cov m n a S).card = ∑ i, (S i).card * m := by
+  classical
+  unfold cov
+  rw [card_biUnion]
+  · refine sum_congr rfl fun i _ => ?_
+    rw [card_image_of_injOn, card_product, card_range]
+    rintro ⟨s, t⟩ hst ⟨s', t'⟩ hst' heq
+    simp only [coe_product, Set.mem_prod, mem_coe, mem_range] at hst hst'
+    obtain ⟨-, rfl, rfl⟩ := h.dist i i s hst.1 s' hst'.1 t (mem_range.2 hst.2) t' (mem_range.2 hst'.2) heq
+    rfl
+  · intro i _ j _ hij
+    apply Finset.disjoint_left.2
+    intro v hv hv'
+    obtain ⟨⟨s, t⟩, hst, rfl⟩ := mem_image.1 hv
+    obtain ⟨⟨s', t'⟩, hst', he⟩ := mem_image.1 hv'
+    rw [mem_product, mem_range] at hst hst'
+    exact hij (h.dist j i s' hst'.1 s hst.1 t' (mem_range.2 hst'.2) t (mem_range.2 hst.2) he).1.symm
+
+section Lift
+
+variable {m : ℕ}
+
+theorem lift_line_m (hm : 2 ≤ m) {c : ℤ} (hc : c = m) {x : ℕ} (hx : x < m ^ 2 + 1) :
+    ∃ t ∈ range m, ((x : ℤ) + t * c) % ((m ^ 2 + 1 : ℕ) : ℤ) ∈ cov m (m ^ 2 + 1) ((m : ℤ), (m : ℤ), 1) (SL m) := by
+  subst hc
+  have hxq := Nat.div_add_mod x m
+  have hr := Nat.mod_lt x (by omega : 0 < m)
+  have hq : x / m ≤ m := Nat.div_le_of_le_mul (by rw [sq] at hx; omega)
+  generalize x / m = q at hxq hq
+  generalize x % m = r at hxq hr
+  have hxZ : (x : ℤ) = m * q + r := by exact_mod_cast hxq.symm
+  rcases Nat.eq_zero_or_pos q with hq0 | hq0
+  · refine ⟨0, mem_range.2 (by omega), ?_⟩
+    have hq0Z : (q : ℤ) = 0 := by exact_mod_cast hq0
+    rw [emod_shift (B := 0 + (r : ℤ) * comp ((m : ℤ), (m : ℤ), 1) 2) 0
+      (by simp only [comp]; push_cast; linear_combination hxZ + (m : ℤ) * hq0Z)]
+    exact mem_cov (by simp [SL]) hr
+  · rcases Nat.eq_zero_or_pos r with hr0 | hr0
+    · obtain ⟨q', hq'⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
+      have hqZ : (q : ℤ) = q' + 1 := by exact_mod_cast hq'
+      have hr0Z : (r : ℤ) = 0 := by exact_mod_cast hr0
+      refine ⟨0, mem_range.2 (by omega), ?_⟩
+      rw [emod_shift (B := (m : ℤ) + (q' : ℤ) * comp ((m : ℤ), (m : ℤ), 1) 0) 0
+        (by simp only [comp]; push_cast; linear_combination hxZ + (m : ℤ) * hqZ + hr0Z)]
+      exact mem_cov (by simp [SL]) (by omega)
+    · obtain ⟨r', hr'⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
+      obtain ⟨t, ht⟩ : ∃ t, m = q + t := ⟨m - q, by omega⟩
+      have hrZ : (r : ℤ) = r' + 1 := by exact_mod_cast hr'
+      have htZ : (m : ℤ) = q + t := by exact_mod_cast ht
+      refine ⟨t, mem_range.2 (by omega), ?_⟩
+      rw [emod_shift (B := 0 + (r' : ℤ) * comp ((m : ℤ), (m : ℤ), 1) 2) 1
+        (by simp only [comp]; push_cast; linear_combination hxZ + hrZ - (m : ℤ) * htZ)]
+      exact mem_cov (by simp [SL]) (by omega)
+
+theorem lift_line_1 (hm : 2 ≤ m) {c : ℤ} (hc : c = 1) {x : ℕ} (hx : x < m ^ 2 + 1) :
+    ∃ t ∈ range m, ((x : ℤ) + t * c) % ((m ^ 2 + 1 : ℕ) : ℤ) ∈ cov m (m ^ 2 + 1) ((m : ℤ), (m : ℤ), 1) (SL m) := by
+  subst hc
+  have hxq := Nat.div_add_mod x m
+  have hr := Nat.mod_lt x (by omega : 0 < m)
+  have hq : x / m ≤ m := Nat.div_le_of_le_mul (by rw [sq] at hx; omega)
+  generalize x / m = q at hxq hq
+  generalize x % m = r at hxq hr
+  have hxZ : (x : ℤ) = m * q + r := by exact_mod_cast hxq.symm
+  rcases Nat.eq_zero_or_pos q with hq0 | hq0
+  · refine ⟨0, mem_range.2 (by omega), ?_⟩
+    have hq0Z : (q : ℤ) = 0 := by exact_mod_cast hq0
+    rw [emod_shift (B := 0 + (r : ℤ) * comp ((m : ℤ), (m : ℤ), 1) 2) 0
+      (by simp only [comp]; push_cast; linear_combination hxZ + (m : ℤ) * hq0Z)]
+    exact mem_cov (by simp [SL]) hr
+  · rcases Nat.eq_zero_or_pos r with hr0 | hr0
+    · obtain ⟨q', hq'⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
+      have hqZ : (q : ℤ) = q' + 1 := by exact_mod_cast hq'
+      have hr0Z : (r : ℤ) = 0 := by exact_mod_cast hr0
+      refine ⟨0, mem_range.2 (by omega), ?_⟩
+      rw [emod_shift (B := (m : ℤ) + (q' : ℤ) * comp ((m : ℤ), (m : ℤ), 1) 0) 0
+        (by simp only [comp]; push_cast; linear_combination hxZ + (m : ℤ) * hqZ + hr0Z)]
+      exact mem_cov (by simp [SL]) (by omega)
+    · have hqm : q < m := by
+        by_contra hc
+        have h1 := Nat.mul_le_mul_left m (not_lt.1 hc)
+        rw [sq] at hx
+        omega
+      obtain ⟨t, ht⟩ : ∃ t, m = r + t := ⟨m - r, by omega⟩
+      have htZ : (m : ℤ) = r + t := by exact_mod_cast ht
+      refine ⟨t, mem_range.2 (by omega), ?_⟩
+      rw [emod_shift (B := (m : ℤ) + (q : ℤ) * comp ((m : ℤ), (m : ℤ), 1) 0) 0
+        (by simp only [comp]; push_cast; linear_combination hxZ - htZ)]
+      exact mem_cov (by simp [SL]) hqm
+
+theorem lift_val0 {t : ℕ} (ht : t < m) : ((m : ℤ) + t * m) % ((m ^ 2 + 1 : ℕ) : ℤ) = m + t * m := by
+  have h1 : (t : ℤ) + 1 ≤ m := by exact_mod_cast ht
+  have h2 := mul_le_mul_of_nonneg_right h1 (by positivity : (0 : ℤ) ≤ m)
+  apply Int.emod_eq_of_lt (by positivity)
+  push_cast; nlinarith
+
+theorem lift_val2 {t : ℕ} (ht : t < m) : ((0 : ℤ) + t * 1) % ((m ^ 2 + 1 : ℕ) : ℤ) = t := by
+  have h1 : (t : ℤ) + 1 ≤ m := by exact_mod_cast ht
+  rw [zero_add, mul_one]
+  apply Int.emod_eq_of_lt (by positivity)
+  push_cast; nlinarith
+
+theorem lift_dist (hm : 2 ≤ m) : ∀ i j, ∀ s ∈ SL m i, ∀ s' ∈ SL m j, ∀ t ∈ range m, ∀ t' ∈ range m,
+    (s + t * comp ((m : ℤ), (m : ℤ), 1) i) % ((m ^ 2 + 1 : ℕ) : ℤ) =
+      (s' + t' * comp ((m : ℤ), (m : ℤ), 1) j) % ((m ^ 2 + 1 : ℕ) : ℤ) → i = j ∧ s = s' ∧ t = t' := by
+  intro i j s hs s' hs' t ht t' ht' h
+  rw [mem_range] at ht ht'
+  have hm0 : (0 : ℤ) < m := by exact_mod_cast (by omega : 0 < m)
+  have h0 : (0 : ℤ) ≤ t * m := by positivity
+  have h0' : (0 : ℤ) ≤ t' * m := by positivity
+  have hlt : (t : ℤ) < m := by exact_mod_cast ht
+  have hlt' : (t' : ℤ) < m := by exact_mod_cast ht'
+  rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases j with rfl | rfl | rfl <;>
+    simp [SL] at hs hs' <;> subst hs hs' <;> simp only [comp] at h
+  · rw [lift_val0 ht, lift_val0 ht'] at h
+    have h3 : (t : ℤ) * m = t' * m := by linarith
+    exact ⟨rfl, rfl, by exact_mod_cast mul_right_cancel₀ hm0.ne' h3⟩
+  · rw [lift_val0 ht, lift_val2 ht'] at h
+    exfalso; linarith
+  · rw [lift_val2 ht, lift_val0 ht'] at h
+    exfalso; linarith
+  · rw [lift_val2 ht, lift_val2 ht'] at h
+    exact ⟨rfl, rfl, by exact_mod_cast h⟩
+
+theorem lift_cond (hm : 2 ≤ m) : Cond m (m ^ 2 + 1) ((m : ℤ), (m : ℤ), 1) (SL m) where
+  two := hm
+  pos := by positivity
+  red := by
+    intro i s hs
+    rcases fin3_cases i with rfl | rfl | rfl <;> simp [SL] at hs <;> subst hs
+    · apply Int.emod_eq_of_lt (by positivity)
+      push_cast; nlinarith
+    · simp
+  dist := lift_dist hm
+  line := by
+    intro i x hx
+    rw [mem_range] at hx
+    rcases fin3_cases i with rfl | rfl | rfl
+    · exact lift_line_m hm rfl hx
+    · exact lift_line_m hm rfl hx
+    · exact lift_line_1 hm rfl hx
+  unit := ⟨(0, 0, 1), by simp [dot]⟩
+
+/-- `δ₃(m) ≤ 2m/(m² + 1)` for every `m ≥ 2`: the planar packings of AMR-2026-037, lifted to `ℤ³` as in Proposition 2 of the
+paper, are periodic maximal packings of `ℤ³` with density `2m/(m² + 1)`. -/
+theorem lift_upper (hm : 2 ≤ m) :
+    ∃ P, IsPacking m P ∧ IsMaximal m P ∧ IsPeriodic P ∧ HasDensity P (2 * m / (m ^ 2 + 1)) := by
+  obtain ⟨h1, h2, h3, h4⟩ := res_main (lift_cond hm)
+  refine ⟨_, h1, h2, h3, ?_⟩
+  have hc : (cov m (m ^ 2 + 1) ((m : ℤ), (m : ℤ), 1) (SL m)).card = 2 * m := by
+    rw [card_cov (lift_cond hm), Fin.sum_univ_three]
+    simp [SL]; ring
+  rw [hc] at h4
+  convert h4 using 1
+  push_cast; ring
+
+/-- **Propositions 1 and 2 of AMR-2026-044** for `d = 3` and every `m ≥ 2`: there is a periodic maximal packing of `ℤ³` by bars
+of `m` cells with density `2m/(m² + 1)`, and every maximal packing has lower density at least `3m/(2m² + 2m - 1)`. Multiplied
+by `m`, the two bounds tend to `2` and to `3/2`. -/
+theorem bounds_m (hm : 2 ≤ m) :
+    (∃ P, IsPacking m P ∧ IsMaximal m P ∧ IsPeriodic P ∧ HasDensity P (2 * m / (m ^ 2 + 1))) ∧
+      ∀ P, IsPacking m P → IsMaximal m P → ∀ x, 3 * m / (2 * m ^ 2 + 2 * m - 1 : ℝ) ≤ lowerDensity P x :=
+  ⟨lift_upper hm, fun _ hP hmax x => prop1 hm hP hmax x⟩
+
+end Lift
+
 end Bars044
 
 #print axioms Bars044.prop6_three
@@ -995,3 +1524,8 @@ end Bars044
 #print axioms Bars044.lowerDensity_ge
 #print axioms Bars044.density_ge
 #print axioms Bars044.delta3_two
+#print axioms Bars044.prop1_count
+#print axioms Bars044.prop1
+#print axioms Bars044.prop1_density
+#print axioms Bars044.lift_upper
+#print axioms Bars044.bounds_m
