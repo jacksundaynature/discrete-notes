@@ -1,8 +1,8 @@
 # Common subtrees of several leaf-labelled binary trees
 
-2026-12-24 (version 2). Version 2 replaces the statements that Chapter 7 of the thesis of Humphries could not be read by a comparison with it, and adds the answer to a question of Section 8. The theorems and proofs are unchanged. The changes of version 2 have not been reviewed.
+2026-12-25 (version 3). Version 2 replaced the statements that Chapter 7 of the thesis of Humphries could not be read by a comparison with it, and added the answer to a question of Section 8. Version 3 adds a Lean proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (`lean/`, Section 12). The theorems and proofs in the text are those of version 1. The changes of versions 2 and 3 have not been reviewed.
 
-> **Status.** AMR-2026-052. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed an earlier draft and found Sections 2 to 4 and Theorem 1 proved, and Theorems 2 and 3 in a weaker form, with a gap of a power of $`\log\log n`$ (report [ANS-568](../../reviews/ANS-568-codex-mast-k.md)). Section 5 is new since then, and so are the present forms of Theorems 2 and 3 and Section 7. The same system reviewed these parts in a second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), and found them proved. The programs have not been run by the reviewer; no proof uses them. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 11 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from a later review report; we have not read that chapter ourselves.
+> **Status.** AMR-2026-052. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed an earlier draft and found Sections 2 to 4 and Theorem 1 proved, and Theorems 2 and 3 in a weaker form, with a gap of a power of $`\log\log n`$ (report [ANS-568](../../reviews/ANS-568-codex-mast-k.md)). Section 5 is new since then, and so are the present forms of Theorems 2 and 3 and Section 7. The same system reviewed these parts in a second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), and found them proved. The programs have not been run by the reviewer; no proof uses them. Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 are also proved in Lean 4 (folder `lean`, see Section 12, since version 3); the Lean file was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 11 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from a later review report; we have not read that chapter ourselves.
 
 ## Abstract
 
@@ -27,6 +27,8 @@ For $`r\ge 0`$ let $`G_r(n)`$ be the largest $`m`$ such that any $`r+1`$ trees o
 ```math
 G_{2p-1}(n)=\Theta_p\big(L^{1/p}\big),\qquad G_{2p}(n)=\Theta_p\big((L/\log L)^{1/p}\big).
 ```
+
+Theorem 1 is also proved in Lean (Section 12, version 3), in the form of inequalities: for $`n\ge n_p`$, $`G_r(n)`$ is at least $`c_p`$ times and at most $`C_p`$ times $`L^{1/p}`$, or $`(L/\log L)^{1/p}`$ for $`r=2p`$, with constants $`c_p,C_p\gt0`$ and $`n_p`$ that exist. The Lean proof has not been reviewed.
 
 The case $`G_1(n)=\Theta(\log n)`$ is known (*literature*): the lower bound is due to Martin and Thatte [6], and a balanced tree together with a caterpillar gives the upper bound [2, 6].
 
@@ -61,6 +63,8 @@ For an $`r`$-tuple $`\mathbf t=(t_1,\dots,t_r)`$ of such trees with the same lea
 
 **Lemma 1 (proof).** Let the trees $`c,t_1,\dots,t_r`$ agree, as unrooted trees, on a set $`Z`$, where $`c`$ is the caterpillar with order $`1,\dots,N`$ and the $`t_i`$ are plane trees with this leaf order. Then $`Z`$ is a union of at most $`r+1`$ chains (for various $`\sigma`$).
 
+Lemma 1 is also proved in Lean (Section 12, version 3). The Lean proof has not been reviewed.
+
 *Proof.* Let $`Z=\lbrace z_1\lt\dots\lt z_s\rbrace`$, fix one tree $`t=t_i`$, and put $`g_j=\mu(z_j,z_{j+1})`$; these are distinct numbers, because they are minima of the distinct $`d_i`$ over disjoint ranges. Suppose $`a\lt b\lt e`$ and $`g_b\gt g_a`$, $`g_b\gt g_e`$. Take the leaves $`z_a,z_b,z_{b+1},z_{e+1}`$. Then $`\mu(z_a,z_b)\le g_a\lt g_b`$ and $`\mu(z_{b+1},z_{e+1})\le g_e\lt g_b`$, so the clade of $`z_b,z_{b+1}`$ contains neither $`z_a`$ nor $`z_{e+1}`$, and the quartet is $`z_bz_{b+1}|z_az_{e+1}`$. In $`c`$ it is $`z_az_b|z_{b+1}z_{e+1}`$, a contradiction. So $`g_1,\dots,g_{s-1}`$ first decreases and then increases: there is $`h`$ with $`g_1\gt\dots\gt g_h\lt g_{h+1}\lt\dots\lt g_{s-1}`$. For leaves among $`z_1,\dots,z_{h+1}`$ every triple has type R, and for leaves among $`z_{h+1},\dots,z_s`$ every triple has type L. The leaf $`z_{h+1}`$ may be put into either part. Hence $`Z`$ is cut once into two consecutive parts, of type R and of type L. The $`r`$ cuts for the $`r`$ trees cut $`Z`$ into at most $`r+1`$ consecutive parts, and each part is a chain. ∎
 
 ## 3. The construction (upper bounds for mast)
@@ -68,6 +72,8 @@ For an $`r`$-tuple $`\mathbf t=(t_1,\dots,t_r)`$ of such trees with the same lea
 For tuples $`\mathbf t`$ on $`N`$ leaves and $`\mathbf t'`$ on $`N'`$ leaves, both of the same length $`r\ge1`$, let $`\mathbf t\otimes\mathbf t'`$ be the tuple on $`NN'`$ leaves obtained by replacing every leaf of $`t_i`$ by a copy of $`t'_i`$. The copies are called blocks; they are intervals in the leaf order and clades in every tree. Let $`F_\sigma(\mathbf t)`$ be the largest size of a $`\sigma`$-chain. Call $`\sigma`$ *pure* if it is constant and *mixed* otherwise.
 
 **Lemma 2 (proof).** Let $`r\ge1`$. If $`\sigma`$ is pure, then $`F_\sigma(\mathbf t\otimes\mathbf t')\le F_\sigma(\mathbf t)+F_\sigma(\mathbf t')-1`$. If $`\sigma`$ is mixed, then $`F_\sigma(\mathbf t\otimes\mathbf t')\le\max(2,F_\sigma(\mathbf t),F_\sigma(\mathbf t'))`$.
+
+Lemma 2 is also proved in Lean (Section 12, version 3). The Lean proof has not been reviewed.
 
 *Proof.* Let $`Z`$ be a $`\sigma`$-chain which meets at least two blocks and has at least three leaves. Suppose a block contains two leaves $`i\lt j`$ of $`Z`$. If $`Z`$ has a leaf $`l`$ in a later block, the triple is $`ij|l`$ in every tree, so $`\sigma`$ is constantly R; if $`Z`$ has a leaf in an earlier block, $`\sigma`$ is constantly L. So for mixed $`\sigma`$ every block contains at most one leaf of $`Z`$, and $`Z`$ gives a $`\sigma`$-chain of $`\mathbf t`$ of the same size. For $`\sigma`$ constantly L only the last block met by $`Z`$ can contain more than one leaf, for R only the first one. The blocks met by $`Z`$ form a chain of $`\mathbf t`$ and the leaves in one block form a chain of $`\mathbf t'`$, which gives the first bound. If $`Z`$ lies in one block or has at most two leaves, both bounds are clear. ∎
 
@@ -79,6 +85,8 @@ Fix $`h\ge 2`$. Define tuples $`V_r=V_r(h)`$ of length $`r`$. $`V_0`$ is the emp
 
 **Proposition 3 (proof).** Every chain of $`V_r(h)`$, $`r\ge 1`$, has at most $`h+1`$ leaves. Consequently the caterpillar with the common leaf order and the $`r`$ trees of $`V_r(h)`$ agree on at most $`(r+1)(h+1)`$ leaves.
 
+Proposition 3 is also proved in Lean (Section 12, version 3). The Lean proof has not been reviewed.
+
 *Proof.* In a balanced tree of height $`h`$ a chain of $`s`$ leaves gives $`s-1`$ nested vertices, so $`s\le h+1`$. Let $`r\ge 2`$. The left comb has no triple of type R and the right comb has none of type L, so a pure chain of $`W_r`$ has at most two leaves, and by Lemma 2 a pure chain of $`V_r`$ has at most $`h+1`$ leaves. A mixed chain of $`W_r`$ is in particular a chain of $`V_{r-2}`$ (for $`r=2`$: a set of at most $`h`$ leaves), so it has at most $`h+1`$ leaves by induction; by Lemma 2 the same holds in $`V_r`$. The last statement is Lemma 1. ∎
 
 ## 4. Trees with a caterpillar (lower bound)
@@ -87,6 +95,8 @@ Fix $`h\ge 2`$. Define tuples $`V_r=V_r(h)`$ of length $`r`$. $`V_0`$ is the emp
 
 * (A) There is $`Y\subset X`$ with $`|Y|\ge|X|/\Lambda`$ such that the first leaf $`x`$ of $`X`$, or the last leaf $`x`$ of $`X`$, lies outside the clade spanned by $`Y`$ in every $`t_i`$.
 * (B) There are $`Z\subseteq X`$ with $`|Z|\ge M`$ and two indices $`a\ne b`$ such that all triples of $`Z`$ have type L in $`t_a`$ and type R in $`t_b`$.
+
+Lemma 4 is also proved in Lean (Section 12, version 3). The Lean proof has not been reviewed.
 
 *Proof.* Let $`X=\lbrace 1,\dots,N\rbrace`$. The root of $`t_i`$ cuts $`X`$ into $`\lbrace 1,\dots,p_i\rbrace`$ and $`\lbrace p_i+1,\dots,N\rbrace`$. The numbers $`p_1,\dots,p_r`$ cut $`X`$ into at most $`r+1`$ intervals; let $`J_0`$ be a longest one, $`|J_0|\ge N/(r+1)`$. Let $`A`$ be the set of $`i`$ for which $`J_0`$ lies to the right of the cut, and $`B`$ the set of the other $`i`$. For $`i\in A`$ the clade spanned by any subset of $`J_0`$ does not contain the leaf $`1`$; for $`i\in B`$ it does not contain $`N`$.
 
@@ -99,6 +109,8 @@ Start with $`J=J_0`$ and call all $`i`$ active. As long as $`A`$ and $`B`$ both 
 *Case 2: it stops with active $`a\in A`$ and $`b\in B`$.* Then every piece of $`t_a`$ and of $`t_b`$ meets $`J`$ in fewer than $`|J|/(2M)`$ leaves. Choose $`z_1=\min J`$, and let $`z_{j+1}`$ be the first leaf of $`J`$ after the pieces of $`t_a`$ and of $`t_b`$ that contain $`z_j`$. Pieces are intervals, so between $`z_j`$ (included) and $`z_{j+1}`$ (excluded) there are fewer than $`|J|/(2M)`$ leaves of $`J`$. So at least $`2M`$ leaves are chosen. They lie in different pieces of $`t_a`$ and in different pieces of $`t_b`$, which gives (B). ∎
 
 **Proposition 5 (proof).** Let $`r\ge 0`$, $`m\ge 2`$. If a caterpillar $`c`$ with order $`1,\dots,N`$ and $`r`$ plane trees with the same leaf order are given and $`\log N\gt a_r(m)`$, then the $`r+1`$ trees agree, as unrooted trees, on $`m`$ leaves.
+
+Proposition 5 is also proved in Lean (Section 12, version 3). The Lean proof has not been reviewed.
 
 *Proof.* Induction on $`r`$ in steps of two. For $`r=0`$ the condition is $`N\gt m`$. Let $`r\ge 1`$; for $`r\ge 2`$ let $`M`$ be the least integer with $`\log M\gt a_{r-2}(m)`$, and for $`r=1`$ let $`M=1`$. Since $`M\ge 2`$ for $`r\ge2`$, we have $`\log M\le a_{r-2}(m)+1`$. Then $`2m\log\Lambda\le a_r(m)`$ (for $`r=1`$ both sides are $`2m`$), so $`N\gt\Lambda^{2m}`$. Put $`X_0=\lbrace 1,\dots,N\rbrace`$ and apply Lemma 4 to $`X_0`$, then to $`X_1=Y`$, and so on, for as long as (A) holds, at most $`2m`$ times; the sizes satisfy $`|X_j|\gt\Lambda^{2m-j}`$, so the lemma applies each time.
 
@@ -237,6 +249,8 @@ The second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md) (24 Decem
 
 After the second report we changed only the status, one sentence of the abstract on earlier bounds, the place of the output files in Section 9, this section, and Section 11. These changes have not been reviewed.
 
+The Lean proof of Section 12, added in version 3, was not reviewed either.
+
 ## 11. Earlier work and searches
 
 *Searches on 24 December 2026 (JST).* DataCite: agreement subtree, maximum agreement subtree, common subtree, common quartet, the authors of [1, 2, 3], and paraphrases such as "several trees", "same branching", "agree on"; also the 561 records (297 titles) of one automated author who published many notes on binary trees in November 2026, once as a list and once by the words agreement, caterpillar, phylogenetic, Szekeres, subtree, leaves, tree, tanglegram, Ramsey, comb, logarithm. arXiv abstracts: agreement subtree, agreement subtrees, common subtree. The texts of [1, 2, 3, 4]. In these places we found no bound for $`M_k(m)`$ with $`k\ge3`$ and general $`m`$ better than those of [1] quoted in Section 1. The case $`m=4`$ is treated in [3, 4]. The lists of papers citing [1] and [2] were not available to us.
@@ -247,6 +261,51 @@ After the second report we changed only the status, one sentence of the abstract
 
 The proof of Section 5 replaces the pieces along one path in [2] by a decomposition of all trees at several scales. The use of the Erdős–Szekeres theorem to give all trees one leaf order, and the idea of adding one leaf while the rest shrinks by a bounded factor, are taken from [2]; see also [6].
 
+## 12. The Lean proof (version 3)
+
+The file `lean/SeveralTrees.lean` contains a proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. `lean/README.md` has the details, the versions of Lean and Mathlib, and how to check the file.
+
+*The definitions.* The first part of the file is the Lean file of [7], unchanged (its version 7). The definitions are taken from there or follow Sections 1 to 4.
+
+- A tree is a rooted binary tree with distinct natural numbers at the leaves, read as an unrooted tree by forgetting the root. Every unrooted binary tree arises in this way.
+- A plane tree is a tree in which, at every vertex, the leaves of the left subtree are smaller than those of the right subtree; the leaf order is the order of the natural numbers. The leaves are numbered from $`0`$ instead of $`1`$.
+- Triples of type L and R, chains and $`\sigma`$-chains are defined by rooted triples, as in Section 2. The numbers $`d_i`$ and $`\mu(i,j)`$ are not used.
+- Agreement with the caterpillar is defined as in the text: the tree and the caterpillar of the order of the natural numbers induce the same unrooted tree on the set (`AgreeT`). [7] proves in Lean that this is equivalent to the agreement of all quartets.
+- The product $`\mathbf t\otimes\mathbf t'`$, the tuples $`V_r(h)`$ and the numbers $`a_r(m)`$, with logarithms to base 2, follow Sections 3 and 4.
+- $`G_r(n)`$ is `Gc r n`, defined as in Section 1: the largest $`m\le n`$ such that any caterpillar and any $`r`$ trees, all with the leaves $`0,\dots,n-1`$, agree on some set of $`m`$ leaves, that is, each of the $`r`$ trees induces on it the same unrooted tree as the caterpillar. The caterpillar may have any order of the leaves (`IsCatOrd`). The proof uses the number `G r n`, in which the caterpillar has the order of the natural numbers, and `Gc_eq` proves `Gc r n = G r n` by renaming the leaves by their rank in the order of the caterpillar.
+
+*The statements.*
+
+- `lemma1` is Lemma 1: the set is the union of $`r+1`$ sets, each of them a $`\sigma`$-chain for some $`\sigma`$. `agree_le` gives the bound $`(r+1)c`$ used in Proposition 3 when every $`\sigma`$-chain has at most $`c`$ leaves.
+- `lemma2` is Lemma 2, `chain_bound` and `prop3` are the two statements of Proposition 3, `lemma4` is Lemma 4 and `prop5` is Proposition 5.
+- `thm1_odd_report` and `thm1_even_report` are Theorem 1, for `Gc`: for $`p\ge1`$ there are $`c,C\gt0`$ and $`n_0`$ such that for all $`n\ge n_0`$, with $`L=\log n`$,
+
+```math
+cL^{1/p}\le G_{2p-1}(n)\le CL^{1/p},\qquad c\,(L/\log L)^{1/p}\le G_{2p}(n)\le C\,(L/\log L)^{1/p}.
+```
+
+The subtractions of natural numbers in the statements are listed in `lean/README.md`; `2 * p - 1` in Theorem 1 is exact since $`p\ge1`$.
+
+*Differences from the text.*
+
+- Proposition 3 is proved for $`h\ge1`$; the text assumes $`h\ge2`$.
+- In Lemma 2 the mixed bound is $`\max(a,b)`$ instead of $`\max(2,a,b)`$. This is a little stronger, and the same for trees with at least two leaves. The pure bound is proved when $`\sigma`$ takes the value L at one index (or the value R at one index), which covers a constant $`\sigma`$.
+- Lemma 1 is proved by induction on the tree instead of with the numbers $`\mu(i,j)`$. For one plane tree whose two subtrees both meet $`Z`$, the cut is the largest leaf of $`Z`$ in the left subtree: three leaves of $`Z`$ on the left, with a leaf of $`Z`$ on the right, have type R because of the quartet in the caterpillar, and three leaves on the right, with this cut, have type L. Lemma 1 is proved for any plane trees containing $`Z`$.
+- In Case 2 of Lemma 4 the leaves are chosen greedily, each one outside the pieces of $`t_a`$ and of $`t_b`$ that contain the leaves chosen before, instead of one after another along the order. Every leaf of $`J`$ shares a piece of $`t_a`$ or of $`t_b`$ with fewer than $`|J|/M`$ leaves of $`J`$, so at least $`M`$ leaves are chosen, which is the bound needed for (B).
+- Lemma 4 and Proposition 5 are stated for plane trees that contain the set $`X`$. For Theorem 1 they are proved again for trees that are plane on $`X`$ only, that is, with no leaves $`a\lt b\lt c`$ of $`X`$ forming the triple $`ac|b`$; the proofs are the same.
+- In Proposition 5 the number $`M`$ of the proof is replaced by a natural number that can be smaller; the threshold is still at most $`2^{a_r(m)}`$.
+- Theorem 1 is stated as inequalities with constants that exist, not with $`\Theta_p`$. The step of Section 6 that gives all trees one leaf order is the Erdős–Szekeres theorem applied to the positions of the leaves in each tree in turn; it gives a set $`Y`$ with $`n\le|Y|^{2^r}`$ on which all $`r`$ trees are plane, so $`\log|Y|\ge2^{-r}\log n`$. For the upper bound the trees of $`V_r(h)`$ are restricted to the leaves $`0,\dots,n-1`$ directly, so the monotonicity of $`G_r`$ is not used.
+- The proof of Theorem 1 works with `G r n`, in which the caterpillar has the order of the natural numbers. The definition `Gc` of Section 1, with a caterpillar of any order, is also in the Lean file, and `Gc_eq` proves that the two numbers are equal; `thm1_odd` and `thm1_even` are Theorem 1 for `G`.
+- The Erdős–Szekeres theorem is in the Archive of Mathlib, which is not compiled into the Mathlib library. The Lean file therefore contains a copy of the Mathlib file `Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean` at commit `0df444a360eaa60ab8c11dca51a86af692955474`, unchanged except that its `import` lines were moved to the top of the file. That file is Copyright (c) 2020 Bhavik Mehta and is released under the Apache 2.0 license; its copyright notice is kept in the copy.
+
+*Not in Lean.* The following are not in the file:
+
+- Section 5 (Propositions 6 and 7);
+- Theorems 2 and 3;
+- Section 7;
+- the earlier bounds quoted in Section 1;
+- the computations of Section 9.
+
 ## References
 
 1. B. Currie, É. Czabarka, M. Fischer, H. Simmons, L. Székely, K. Wicke, *On agreement subtrees in multiple phylogenetic trees*, arXiv:2607.12778v2 (2026).
@@ -255,8 +314,10 @@ The proof of Section 5 replaces the pieces along one path in [2] by a decomposit
 4. H. Yorke and Valyu DeepResearch, *Three phylogenetic trees on fourteen leaves always share a quartet*, preprint (2026), github.com/valyuAI/research.
 5. P. J. Humphries, *Combinatorial aspects of leaf-labelled trees*, PhD thesis, University of Canterbury (2008), doi:10.26021/1326.
 6. D. M. Martin, B. D. Thatte, *The maximum agreement subtree problem*, Discrete Appl. Math. 161 (2013), 1805–1817; arXiv:1201.5168.
+7. [*Common subtrees of caterpillars and one binary tree*](../common-subtrees-caterpillars-and-a-tree/paper.md), AMR-2026-062 (2026).
 
 ## Changes
 
+- Version 3 (2026-12-25): a Lean proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (`lean/`, Section 12, reference [7]), and the notes on it in the status, after these results and in Section 10. The statements, the proofs in the text, the programs and the data are unchanged. Not reviewed.
 - Version 2 (2026-12-24): Section 11 compares with Chapter 7 of [5]; the status and Section 10 are changed accordingly; Section 8 refers to AMR-2026-053 for the dependence on $`k`$. Not reviewed.
 - Version 1 (2026-12-24): first public version.
