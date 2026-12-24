@@ -1,8 +1,8 @@
 # Common subtrees of caterpillars and one binary tree
 
-2026-12-25 (version 1)
+2026-12-25 (version 2). Version 2 adds a Lean proof of Theorem 1 and of the first statement of Corollary 2 (`lean/`, Section 10). The statements and the proofs in the text are those of version 1. The changes of version 2 have not been reviewed.
 
-> **Status.** AMR-2026-062. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed drafts with the same statements and proofs and found all of them proved: Sections 1 to 4 in [ANS-616](../../reviews/ANS-616-codex-onecat-pell.md) and Section 5 in [ANS-622](../../reviews/ANS-622-codex-onecat-v3.md). The changes made after these reports were checked in a confirmation review and found correct ([ANS-627](../../reviews/ANS-627-codex-062-confirm.md)); see Section 9. The reviewer also checked small cases with its own programs; no proof uses them. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 8 lists what was searched. What is said here about the theses of Humphries and of Kleinman is taken from the review reports; we have not read these theses ourselves.
+> **Status.** AMR-2026-062. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed drafts with the same statements and proofs and found all of them proved: Sections 1 to 4 in [ANS-616](../../reviews/ANS-616-codex-onecat-pell.md) and Section 5 in [ANS-622](../../reviews/ANS-622-codex-onecat-v3.md). The changes made after these reports were checked in a confirmation review and found correct ([ANS-627](../../reviews/ANS-627-codex-062-confirm.md)); see Section 9. The reviewer also checked small cases with its own programs; no proof uses them. Theorem 1 and the first statement of Corollary 2 are also proved in Lean 4 (folder `lean`, see Section 10); the Lean file was not reviewed. Theorem 3 and the results of Section 5 are not proved in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 8 lists what was searched. What is said here about the theses of Humphries and of Kleinman is taken from the review reports; we have not read these theses ourselves.
 
 ## Abstract
 
@@ -14,7 +14,7 @@ P(m)=p_{m-1}+1,
 
 where $p_1,p_2,\ldots=1,2,5,12,29,70,\dots$ are the Pell numbers, $p_{i+1}=2p_i+p_{i-1}$. So $P(4)=6$, $P(5)=13$, $P(6)=30$, $P(7)=71$. For $n$ leaves the largest common subtree that can be guaranteed has $\log n/\log(1+\sqrt2)+O(1)$ leaves; this is $0.786\ldots\cdot\log_2n$, where the bounds $\frac13\log_2n$ and $2\log_2n$ were known. For rooted trees we show a similar exact result for monotone chains, with the Delannoy numbers. For $k-1$ caterpillars and one binary tree the least number of leaves is between $`p_{m-3}^{\,q}+1`$ and $`p_{m-1}^{\,q}+1`$ with $q=2^{k-2}$, so for fixed $k$ the guaranteed size is $\log n/(2^{k-2}\log(1+\sqrt2))+O(1)$.
 
-**Labels.** *Proof*: a complete handwritten argument is given here. *Computation*: a finite check by the enclosed programs, not used in a proof. *Literature*: quoted from the cited source.
+**Labels.** *Proof*: a complete handwritten argument is given here. *Computation*: a finite check by the enclosed programs, not used in a proof. *Literature*: quoted from the cited source. *Lean*: also proved in the file `lean/OneCat.lean`, see Section 10.
 
 ## 1. Definitions and results
 
@@ -26,9 +26,9 @@ The leaves are distinct integers, and the caterpillar is the unrooted binary tre
 
 For $r\ge1$ let $U(r)$ be the largest number of leaves of a tree $T$ all of whose agreement sets have at most $r+1$ leaves. The tree with two leaves is one edge. As all sets of three leaves are agreement sets, $U(1)=2$. We have $P(m)=U(m-2)+1$ for $m\ge4$.
 
-**Theorem 1 (proof).** $U(r)=p_{r+1}$ for all $r\ge1$. Equivalently, $P(m)=p_{m-1}+1$ for all $m\ge4$.
+**Theorem 1 (proof; Lean).** $U(r)=p_{r+1}$ for all $r\ge1$. Equivalently, $P(m)=p_{m-1}+1$ for all $m\ge4$.
 
-**Corollary 2 (proof).** Let $g(n)$ be the largest $m$ such that every caterpillar and every binary tree on the same $n$ leaves have a common subtree with $m$ leaves. For $m\ge4$ we have $g(n)=m$ exactly for $p_{m-1}\lt n\le p_m$. So $g(n)=\dfrac{\log n}{\log(1+\sqrt2)}+O(1)$.
+**Corollary 2 (proof; first statement also Lean).** Let $g(n)$ be the largest $m$ such that every caterpillar and every binary tree on the same $n$ leaves have a common subtree with $m$ leaves. For $m\ge4$ we have $g(n)=m$ exactly for $p_{m-1}\lt n\le p_m$. So $g(n)=\dfrac{\log n}{\log(1+\sqrt2)}+O(1)$.
 
 *Proof.* The first statement is Theorem 1, because $g(n)\ge m$ if and only if $n\ge P(m)$. The second one follows from $p_i=\big((1+\sqrt2)^i-(1-\sqrt2)^i\big)/(2\sqrt2)$. ∎
 
@@ -72,7 +72,7 @@ So $U(r)\ge p_{r+1}$ for $r\ge2$, and for $r=1$ this is clear.
 
 We show $U(2)\le5$ and $U(r)\le2U(r-1)+U(r-2)$ for $r\ge3$. With $U(1)=2$ this gives $U(r)\le p_{r+1}$.
 
-**Lemma 4 (proof; also literature).** $U(2)\le5$: if $T$ has six leaves, there is an agreement set with four leaves.
+**Lemma 4 (proof; also literature; Lean).** $U(2)\le5$: if $T$ has six leaves, there is an agreement set with four leaves.
 
 *Proof.* This is known even for any two trees, see [4, Section 5]. Here is a proof for our case. Let the leaves be $1,\dots,6$. If $T$ is a caterpillar, the statement is [6, Theorem 1] for two caterpillars and $m=4$. Otherwise $T$ has three cherries, and for a cherry $\lbrace a,b\rbrace$ and any two other leaves $c,e$ the quartet $ab|ce$ holds in $T$. So it is enough to find a cherry and two other leaves that are both larger or both smaller than its two leaves. Let $\lbrace p,6\rbrace$ be a cherry. If $p\ge3$, take the leaves $1,2$. Let $p=1$, and let $q$ be the partner of $2$. If $q\le4$, take $\lbrace2,q\rbrace$ and $5,6$; if $q=5$, take the cherry $\lbrace3,4\rbrace$ and $1,2$. Let $p=2$. If the partner of $1$ is at most $4$, take this cherry and $5,6$. Otherwise it is $5$, and then $\lbrace3,4\rbrace$ is a cherry, and we take $1,2$. ∎
 
@@ -96,7 +96,7 @@ A mixed leaf is upper-free and lower-free.
 
 A mixed leaf $c$ is called *top-critical* if one of its branches contains a decreasing chain with $r-1$ leaves, all smaller than $c$, and *bottom-critical* if one of its branches contains an increasing chain with $r-1$ leaves, all larger than $c$.
 
-**Lemma 5 (proof).** Let $S$ be an agreement set with $r+1$ leaves. Then (a) $S$ contains a leaf that is not upper-free or that is mixed and top-critical; (b) $S$ contains a leaf that is not lower-free or that is mixed and bottom-critical.
+**Lemma 5 (proof; Lean).** Let $S$ be an agreement set with $r+1$ leaves. Then (a) $S$ contains a leaf that is not upper-free or that is mixed and top-critical; (b) $S$ contains a leaf that is not lower-free or that is mixed and bottom-critical.
 
 *Proof.* By symmetry it is enough to show (a). Let $S=\lbrace c_1\lt\dots\lt c_{r+1}\rbrace$ as in (1), let $c=c_{r+1}$, and let $w$ be the vertex where $c_r$ branches off from the path from $c_1$ to $c$.
 
@@ -104,7 +104,7 @@ A mixed leaf $c$ is called *top-critical* if one of its branches contains a decr
 
 *Case 2: $v_c=w$.* Then $c_r$ is in one branch of $c$ and $c_1,\dots,c_{r-1}$ are in the other one, where $c_{r-1}\gt\dots\gt c_1$ is a decreasing chain. All these leaves are smaller than $c$. By (4) $c$ is not upper-free, or it is mixed, and then it is top-critical. ∎
 
-**Proposition 6 (proof).** $U(r)\le2U(r-1)+U(r-2)$ for $r\ge3$.
+**Proposition 6 (proof; Lean).** $U(r)\le2U(r-1)+U(r-2)$ for $r\ge3$.
 
 *Proof.* Divide the leaves of $T$ into three sets:
 
@@ -199,7 +199,23 @@ OpenAI Codex reviewed three drafts of this note on 24 December 2026 and confirme
 
 The reports draw no conclusion on priority.
 
-After ANS-622 we made these changes: in Theorem 9 the condition that $a_\varepsilon=0$ if and only if $d_\varepsilon=0$ was removed, as the report suggests; Remark 2 now compares with [5]; in Section 6 the sizes that `quartet3.cpp` tries are stated, and its output records them; items 1 and 3 of Section 7; the first three paragraphs of Section 8; the status, this section and the references. The other statements and proofs are unchanged. ANS-627 found these changes correct. After ANS-627 only the statements about the reviews in the status, in this section and in `README.md`, and the reproduction commands in `README.md` (a missing argument of `rooted2`), were changed.
+After ANS-622 we made these changes: in Theorem 9 the condition that $a_\varepsilon=0$ if and only if $d_\varepsilon=0$ was removed, as the report suggests; Remark 2 now compares with [5]; in Section 6 the sizes that `quartet3.cpp` tries are stated, and its output records them; items 1 and 3 of Section 7; the first three paragraphs of Section 8; the status, this section and the references. The other statements and proofs are unchanged. ANS-627 found these changes correct. After ANS-627, and before version 1 was published, only the statements about the reviews in the status, in this section and in `README.md`, and the reproduction commands in `README.md` (a missing argument of `rooted2`), were changed. No report covers version 2.
+
+## 10. The Lean proof (version 2)
+
+The file `lean/OneCat.lean` contains proofs in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), of
+
+* Theorem 1 in the form $P(m)=p_{m-1}+1$ for all $m\ge3$ (`Pnum_eq`), where $P(m)$ is defined as the infimum of the numbers $n$ such that every tree with at least $n$ leaves agrees with the caterpillar on some $m$ leaves; the two bounds for $U(r)$ are also stated separately (`U_le`, `U_ge`);
+* the first statement of Corollary 2, for a fixed number of leaves: for $m\ge3$ and $n\ge1$ every tree with exactly $n$ leaves has an agreement set with $m$ leaves if and only if $p_{m-1}\lt n$ (`exact_iff`);
+* Lemma 4 (`lemma4`), Lemma 5 (`L5a`, `L5b`) and Proposition 6 (`upper_step`, in the form that the induction uses).
+
+*Not in Lean.* The asymptotic formula in Corollary 2; Theorem 3; all of Section 5, that is, Theorem 7, Corollary 8, Remark 1 and Theorem 9; and the computations. Of Theorem 3 the file has only what the lower bound of Theorem 1 needs: the trees $R(a,d)$ with $D(a,d)$ leaves and the bounds on their chains. Its upper bound is not formalized.
+
+*The form of the statements.* A tree is given as a rooted binary tree with distinct natural numbers at the leaves and is read as an unrooted tree by forgetting the root. The caterpillar is the one whose leaves come in the order of the natural numbers; by renaming the leaves this covers every caterpillar, as in Section 1. "Agree on $S$" means that all quartets of leaves of $S$ are the same in both trees. That this is the equality of the induced trees is the standard fact that a binary tree is determined by its quartets; it is not proved in Lean.
+
+*Differences from the text.* The proof of Lemma 4 is different: it does not use the result for two caterpillars from [6] or the cherries. It takes the largest leaf $c$, considers the other leaves as a tree with the root next to $c$, and finds an agreement set with four leaves by going down from the root. The other proofs follow Sections 3 and 4, where chains and branches are expressed by quartets; `lean/README.md` has the details.
+
+The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
 
 ## References
 
@@ -217,4 +233,5 @@ After ANS-622 we made these changes: in Theorem 9 the condition that $a_\varepsi
 
 ## Changes
 
+- Version 2 (2026-12-25): Lean proof of Theorem 1 and of the first statement of Corollary 2 (`lean/`, Section 10), and the notes on it in the status, the labels and the headings of Theorem 1, Corollary 2, Lemmas 4 and 5 and Proposition 6. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-25): first public version.

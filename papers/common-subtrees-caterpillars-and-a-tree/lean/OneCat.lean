@@ -1,0 +1,2827 @@
+import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Data.Nat.Lattice
+
+/-!
+# Binary trees with leaves in `ℕ`, rooted triples and quartets
+
+A binary tree is given as a rooted binary tree `BT` whose leaves are natural numbers. It is
+read as an unrooted binary tree by suppressing the root. Every unrooted binary tree with at
+least two leaves arises in this way (put the root on any edge).
+
+* `trip T y z w` : the rooted triple `yz|w` (the last common ancestor of `y, z` is strictly
+  below that of `y, z, w`).
+* `Qt T a b c d` : the quartet `ab|cd` of the unrooted tree:
+  `(ab|c ∧ ab|d) ∨ (cd|a ∧ cd|b)` in rooted triples.
+-/
+
+open Finset
+
+namespace OneCat
+
+/-- Rooted binary trees with leaves labelled by natural numbers. -/
+inductive BT where
+  | leaf : ℕ → BT
+  | node : BT → BT → BT
+
+namespace BT
+
+/-- The set of leaves. -/
+def leaves : BT → Finset ℕ
+  | leaf a => {a}
+  | node l r => l.leaves ∪ r.leaves
+
+/-- The leaves are distinct. -/
+def WF : BT → Prop
+  | leaf _ => True
+  | node l r => l.WF ∧ r.WF ∧ Disjoint l.leaves r.leaves
+
+/-- The rooted triple `yz|w`. -/
+def trip : BT → ℕ → ℕ → ℕ → Prop
+  | leaf _, _, _, _ => False
+  | node l r, y, z, w => l.trip y z w ∨ r.trip y z w ∨
+      (y ∈ l.leaves ∧ z ∈ l.leaves ∧ w ∈ r.leaves) ∨ (y ∈ r.leaves ∧ z ∈ r.leaves ∧ w ∈ l.leaves)
+
+/-- The quartet `ab|cd` of the unrooted tree. -/
+def Qt (T : BT) (a b c d : ℕ) : Prop :=
+  (T.trip a b c ∧ T.trip a b d) ∨ (T.trip c d a ∧ T.trip c d b)
+
+@[simp] lemma leaves_leaf (a : ℕ) : (leaf a).leaves = {a} := rfl
+@[simp] lemma leaves_node (l r : BT) : (node l r).leaves = l.leaves ∪ r.leaves := rfl
+@[simp] lemma trip_leaf (a y z w : ℕ) : ¬ (leaf a).trip y z w := fun h => h
+lemma trip_node (l r : BT) (y z w : ℕ) : (node l r).trip y z w ↔ (l.trip y z w ∨ r.trip y z w ∨
+      (y ∈ l.leaves ∧ z ∈ l.leaves ∧ w ∈ r.leaves) ∨
+      (y ∈ r.leaves ∧ z ∈ r.leaves ∧ w ∈ l.leaves)) := Iff.rfl
+@[simp] lemma WF_node (l r : BT) : (node l r).WF ↔ l.WF ∧ r.WF ∧ Disjoint l.leaves r.leaves :=
+  Iff.rfl
+@[simp] lemma WF_leaf (a : ℕ) : (leaf a).WF := trivial
+
+lemma leaves_nonempty : ∀ T : BT, T.leaves.Nonempty
+  | leaf a => by simp
+  | node l _ => (leaves_nonempty l).mono (by simp)
+
+lemma trip_mem : ∀ {T : BT} {y z w : ℕ}, T.trip y z w →
+    y ∈ T.leaves ∧ z ∈ T.leaves ∧ w ∈ T.leaves
+  | leaf _, _, _, _, h => h.elim
+  | node l r, y, z, w, h => by
+    simp only [leaves_node, mem_union]
+    rcases h with h | h | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
+    · obtain ⟨a, b, c⟩ := trip_mem h; exact ⟨Or.inl a, Or.inl b, Or.inl c⟩
+    · obtain ⟨a, b, c⟩ := trip_mem h; exact ⟨Or.inr a, Or.inr b, Or.inr c⟩
+    · exact ⟨Or.inl h1, Or.inl h2, Or.inr h3⟩
+    · exact ⟨Or.inr h1, Or.inr h2, Or.inl h3⟩
+
+lemma trip_nmem1 {T : BT} {y z w : ℕ} (h : y ∉ T.leaves) : T.trip y z w ↔ False :=
+  ⟨fun t => h (trip_mem t).1, False.elim⟩
+lemma trip_nmem2 {T : BT} {y z w : ℕ} (h : z ∉ T.leaves) : T.trip y z w ↔ False :=
+  ⟨fun t => h (trip_mem t).2.1, False.elim⟩
+lemma trip_nmem3 {T : BT} {y z w : ℕ} (h : w ∉ T.leaves) : T.trip y z w ↔ False :=
+  ⟨fun t => h (trip_mem t).2.2, False.elim⟩
+
+lemma trip_symm : ∀ {T : BT} {y z w : ℕ}, T.trip y z w → T.trip z y w
+  | leaf _, _, _, _, h => h.elim
+  | node l r, y, z, w, h => by
+    rcases h with h | h | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
+    · exact Or.inl (trip_symm h)
+    · exact Or.inr (Or.inl (trip_symm h))
+    · exact Or.inr (Or.inr (Or.inl ⟨h2, h1, h3⟩))
+    · exact Or.inr (Or.inr (Or.inr ⟨h2, h1, h3⟩))
+
+lemma trip_comm {T : BT} {y z w : ℕ} : T.trip y z w ↔ T.trip z y w :=
+  ⟨trip_symm, trip_symm⟩
+
+/-! ### Triples in a node, by the sides of the leaves -/
+
+section node
+
+variable {l r : BT} {y z w : ℕ}
+
+lemma trip_LLL (hy : y ∈ l.leaves) (hz : z ∈ l.leaves) (hw : w ∈ l.leaves)
+    (hd : Disjoint l.leaves r.leaves) : (node l r).trip y z w ↔ l.trip y z w := by
+  have ny := disjoint_left.mp hd hy
+  constructor
+  · rintro (h | h | ⟨-, -, h⟩ | ⟨h, -, -⟩)
+    · exact h
+    · exact absurd (trip_mem h).1 ny
+    · exact absurd h (disjoint_left.mp hd hw)
+    · exact absurd h ny
+  · exact Or.inl
+
+lemma trip_RRR (hy : y ∈ r.leaves) (hz : z ∈ r.leaves) (hw : w ∈ r.leaves)
+    (hd : Disjoint l.leaves r.leaves) : (node l r).trip y z w ↔ r.trip y z w := by
+  have ny := disjoint_right.mp hd hy
+  constructor
+  · rintro (h | h | ⟨h, -, -⟩ | ⟨-, -, h⟩)
+    · exact absurd (trip_mem h).1 ny
+    · exact h
+    · exact absurd h ny
+    · exact absurd h (disjoint_right.mp hd hw)
+  · exact fun h => Or.inr (Or.inl h)
+
+lemma trip_LLR (hy : y ∈ l.leaves) (hz : z ∈ l.leaves) (hw : w ∈ r.leaves) :
+    (node l r).trip y z w := Or.inr (Or.inr (Or.inl ⟨hy, hz, hw⟩))
+
+lemma trip_RRL (hy : y ∈ r.leaves) (hz : z ∈ r.leaves) (hw : w ∈ l.leaves) :
+    (node l r).trip y z w := Or.inr (Or.inr (Or.inr ⟨hy, hz, hw⟩))
+
+lemma not_trip_LR (hy : y ∈ l.leaves) (hz : z ∈ r.leaves) (hd : Disjoint l.leaves r.leaves) :
+    ¬ (node l r).trip y z w := by
+  rintro (h | h | ⟨-, h, -⟩ | ⟨h, -, -⟩)
+  · exact disjoint_left.mp hd (trip_mem h).2.1 hz
+  · exact disjoint_left.mp hd hy (trip_mem h).1
+  · exact disjoint_left.mp hd h hz
+  · exact disjoint_left.mp hd hy h
+
+lemma not_trip_RL (hy : y ∈ r.leaves) (hz : z ∈ l.leaves) (hd : Disjoint l.leaves r.leaves) :
+    ¬ (node l r).trip y z w := fun h => not_trip_LR hz hy hd (trip_symm h)
+
+end node
+
+/-! ### Exclusivity -/
+
+lemma trip_ne3 : ∀ {T : BT}, T.WF → ∀ {y z w : ℕ}, T.trip y z w → y ≠ w
+  | leaf _, _, _, _, _, h => h.elim
+  | node l r, ⟨hl, hr, hd⟩, y, z, w, h => by
+    rcases h with h | h | ⟨h1, -, h3⟩ | ⟨h1, -, h3⟩
+    · exact trip_ne3 hl h
+    · exact trip_ne3 hr h
+    · rintro rfl; exact disjoint_left.mp hd h1 h3
+    · rintro rfl; exact disjoint_left.mp hd h3 h1
+
+lemma trip_excl : ∀ {T : BT}, T.WF → ∀ {x y z : ℕ}, x ≠ y → x ≠ z → y ≠ z →
+    T.trip x y z → T.trip x z y → False
+  | leaf _, _, _, _, _, _, _, _, h, _ => h.elim
+  | node l r, ⟨hl, hr, hd⟩, x, y, z, hxy, hxz, hyz, h1, h2 => by
+    have m1 := trip_mem h1
+    simp only [leaves_node, mem_union] at m1
+    rcases m1 with ⟨hx | hx, hy | hy, hz | hz⟩
+    · exact trip_excl hl hxy hxz hyz ((trip_LLL hx hy hz hd).mp h1) ((trip_LLL hx hz hy hd).mp h2)
+    · exact not_trip_LR hx hz hd h2
+    · exact not_trip_LR hx hy hd h1
+    · exact not_trip_LR hx hy hd h1
+    · exact not_trip_RL hx hy hd h1
+    · exact not_trip_RL hx hy hd h1
+    · exact not_trip_RL hx hz hd h2
+    · exact trip_excl hr hxy hxz hyz ((trip_RRR hx hy hz hd).mp h1) ((trip_RRR hx hz hy hd).mp h2)
+
+/-! ### Quartets -/
+
+lemma Qt_mem {T : BT} {a b c d : ℕ} (h : T.Qt a b c d) :
+    a ∈ T.leaves ∧ b ∈ T.leaves ∧ c ∈ T.leaves ∧ d ∈ T.leaves := by
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact ⟨(trip_mem h1).1, (trip_mem h1).2.1, (trip_mem h1).2.2, (trip_mem h2).2.2⟩
+  · exact ⟨(trip_mem h1).2.2, (trip_mem h2).2.2, (trip_mem h1).1, (trip_mem h1).2.1⟩
+
+lemma Qt_swap12 {T : BT} {a b c d : ℕ} : T.Qt a b c d → T.Qt b a c d := by
+  rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+  · exact Or.inl ⟨trip_symm h1, trip_symm h2⟩
+  · exact Or.inr ⟨h2, h1⟩
+
+lemma Qt_swap34 {T : BT} {a b c d : ℕ} : T.Qt a b c d → T.Qt a b d c := by
+  rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+  · exact Or.inl ⟨h2, h1⟩
+  · exact Or.inr ⟨trip_symm h1, trip_symm h2⟩
+
+lemma Qt_swap {T : BT} {a b c d : ℕ} : T.Qt a b c d → T.Qt c d a b := by
+  rintro (h | h)
+  · exact Or.inr h
+  · exact Or.inl h
+
+lemma Qt_comm12 {T : BT} {a b c d : ℕ} : T.Qt a b c d ↔ T.Qt b a c d := ⟨Qt_swap12, Qt_swap12⟩
+lemma Qt_comm34 {T : BT} {a b c d : ℕ} : T.Qt a b c d ↔ T.Qt a b d c := ⟨Qt_swap34, Qt_swap34⟩
+lemma Qt_comm {T : BT} {a b c d : ℕ} : T.Qt a b c d ↔ T.Qt c d a b := ⟨Qt_swap, Qt_swap⟩
+
+/-- At most one of the three quartets on four distinct leaves holds. -/
+lemma Qt_excl {T : BT} (hT : T.WF) {a b c d : ℕ} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) : T.Qt a b c d → T.Qt a c b d → False := by
+  rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) (⟨h3, h4⟩ | ⟨h3, h4⟩)
+  · exact trip_excl hT hab hac hbc h1 h3
+  · exact trip_excl hT (Ne.symm hab) hbd had (trip_symm h2) h3
+  · exact trip_excl hT hcd (Ne.symm hac) (Ne.symm had) h1 (trip_symm h4)
+  · exact trip_excl hT (Ne.symm hcd) (Ne.symm hbd) (Ne.symm hbc) (trip_symm h2) (trip_symm h4)
+
+/-! ### Moving the root -/
+
+lemma leaves_swap (l r : BT) : (node l r).leaves = (node r l).leaves := by
+  simp [union_comm]
+
+lemma trip_swap (l r : BT) (y z w : ℕ) : (node l r).trip y z w ↔ (node r l).trip y z w := by
+  simp only [trip_node]; tauto
+
+lemma Qt_swap_root (l r : BT) (a b c d : ℕ) : (node l r).Qt a b c d ↔ (node r l).Qt a b c d := by
+  simp only [Qt, trip_swap l r]
+
+lemma trip_swap_inner (l r A : BT) (y z w : ℕ) :
+    (node (node l r) A).trip y z w ↔ (node (node r l) A).trip y z w := by
+  rw [trip_node, trip_node (node r l), trip_swap l r, leaves_swap l r]
+
+lemma Qt_swap_inner (l r A : BT) (a b c d : ℕ) :
+    (node (node l r) A).Qt a b c d ↔ (node (node r l) A).Qt a b c d := by
+  simp only [Qt, trip_swap_inner l r A]
+
+lemma part3 {X Y Z : BT} (h1 : Disjoint X.leaves Y.leaves)
+    (h2 : Disjoint (X.leaves ∪ Y.leaves) Z.leaves) {p : ℕ}
+    (hp : p ∈ X.leaves ∪ Y.leaves ∪ Z.leaves) :
+    (p ∈ X.leaves ∧ p ∉ Y.leaves ∧ p ∉ Z.leaves) ∨ (p ∉ X.leaves ∧ p ∈ Y.leaves ∧ p ∉ Z.leaves) ∨
+    (p ∉ X.leaves ∧ p ∉ Y.leaves ∧ p ∈ Z.leaves) := by
+  simp only [mem_union] at hp
+  rcases hp with (hp | hp) | hp
+  · exact Or.inl ⟨hp, disjoint_left.mp h1 hp, disjoint_left.mp h2 (mem_union_left _ hp)⟩
+  · exact Or.inr (Or.inl ⟨disjoint_right.mp h1 hp, hp,
+      disjoint_left.mp h2 (mem_union_right _ hp)⟩)
+  · exact Or.inr (Or.inr ⟨fun h => disjoint_right.mp h2 hp (mem_union_left _ h),
+      fun h => disjoint_right.mp h2 hp (mem_union_right _ h), hp⟩)
+
+/-- Moving the root along an edge does not change the quartets. -/
+lemma Qt_rot {X Y Z : BT} (h : (node (node X Y) Z).WF) {a b c d : ℕ}
+    (ha : a ∈ (node (node X Y) Z).leaves) (hb : b ∈ (node (node X Y) Z).leaves)
+    (hc : c ∈ (node (node X Y) Z).leaves) (hd : d ∈ (node (node X Y) Z).leaves) :
+    (node (node X Y) Z).Qt a b c d ↔ (node X (node Y Z)).Qt a b c d := by
+  obtain ⟨⟨-, -, h1⟩, -, h2⟩ := h
+  simp only [leaves_node] at h2 ha hb hc hd
+  rcases part3 h1 h2 ha with ⟨a1, a2, a3⟩ | ⟨a1, a2, a3⟩ | ⟨a1, a2, a3⟩ <;>
+  rcases part3 h1 h2 hb with ⟨b1, b2, b3⟩ | ⟨b1, b2, b3⟩ | ⟨b1, b2, b3⟩ <;>
+  rcases part3 h1 h2 hc with ⟨c1, c2, c3⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2, c3⟩ <;>
+  rcases part3 h1 h2 hd with ⟨d1, d2, d3⟩ | ⟨d1, d2, d3⟩ | ⟨d1, d2, d3⟩ <;>
+  simp only [Qt, trip_node, leaves_node, mem_union, a1, a2, a3, b1, b2, b3, c1, c2, c3, d1, d2, d3,
+    trip_nmem1, trip_nmem2, trip_nmem3, not_false_eq_true, true_and, and_true, false_and,
+    and_false, or_false, false_or, true_or, or_true, and_self] <;>
+  tauto
+
+/-! ### Branches of a leaf -/
+
+/-- `Dec T c B1 B2`: the two branches of the leaf `c` of `T` are the rooted trees `B1`, `B2`,
+and the quartets of `T` are those of the tree in which `c` is attached at the root of
+`node B1 B2`. -/
+structure Dec (T : BT) (c : ℕ) (B1 B2 : BT) : Prop where
+  wf1 : B1.WF
+  wf2 : B2.WF
+  disj : Disjoint B1.leaves B2.leaves
+  cmem : c ∈ T.leaves
+  lv : B1.leaves ∪ B2.leaves = T.leaves.erase c
+  qt : ∀ a ∈ T.leaves, ∀ b ∈ T.leaves, ∀ d ∈ T.leaves, ∀ e ∈ T.leaves,
+    (T.Qt a b d e ↔ (node (node B1 B2) (leaf c)).Qt a b d e)
+
+lemma reroot_aux : ∀ (T A : BT) (c : ℕ), (node T A).WF → c ∈ T.leaves →
+    ∃ R : BT, R.WF ∧ R.leaves = (T.leaves ∪ A.leaves).erase c ∧
+      ∀ a ∈ (node T A).leaves, ∀ b ∈ (node T A).leaves, ∀ d ∈ (node T A).leaves,
+        ∀ e ∈ (node T A).leaves, ((node T A).Qt a b d e ↔ (node R (leaf c)).Qt a b d e)
+  | leaf x, A, c, h, hc => by
+    have hcx : c = x := by simpa using hc
+    subst hcx
+    obtain ⟨-, hA, hd⟩ := h
+    refine ⟨A, hA, ?_, fun a _ b _ d _ e _ => Qt_swap_root _ _ _ _ _ _⟩
+    have : c ∉ A.leaves := disjoint_left.mp hd (by simp)
+    ext y; simp only [leaves_leaf, mem_erase, mem_union, mem_singleton]
+    constructor
+    · intro hy; exact ⟨fun h => this (h ▸ hy), Or.inr hy⟩
+    · rintro ⟨h1, h2 | h2⟩
+      · exact absurd h2 h1
+      · exact h2
+  | node l r, A, c, h, hc => by
+    obtain ⟨⟨hl, hr, hlr⟩, hA, hd⟩ := h
+    simp only [leaves_node, mem_union] at hc
+    simp only [leaves_node] at hd
+    rw [disjoint_union_left] at hd
+    by_cases hcl : c ∈ l.leaves
+    · have hw : (node l (node r A)).WF :=
+        ⟨hl, ⟨hr, hA, hd.2⟩, by rw [leaves_node, disjoint_union_right]; exact ⟨hlr, hd.1⟩⟩
+      obtain ⟨R, hR, hRl, hRq⟩ := reroot_aux l (node r A) c hw hcl
+      refine ⟨R, hR, by rw [hRl]; simp [union_assoc], ?_⟩
+      intro a ha b hb d hd' e he
+      have hwf : (node (node l r) A).WF := ⟨⟨hl, hr, hlr⟩, hA, by
+        rw [leaves_node, disjoint_union_left]; exact hd⟩
+      rw [Qt_rot hwf ha hb hd' he]
+      have e1 : (node (node l r) A).leaves = (node l (node r A)).leaves := by simp [union_assoc]
+      rw [e1] at ha hb hd' he
+      exact hRq a ha b hb d hd' e he
+    · have hcr : c ∈ r.leaves := by tauto
+      have hw : (node r (node l A)).WF :=
+        ⟨hr, ⟨hl, hA, hd.1⟩, by rw [leaves_node, disjoint_union_right]; exact ⟨hlr.symm, hd.2⟩⟩
+      obtain ⟨R, hR, hRl, hRq⟩ := reroot_aux r (node l A) c hw hcr
+      refine ⟨R, hR, by rw [hRl]; congr 1; ext y; simp; tauto, ?_⟩
+      intro a ha b hb d hd' e he
+      have hwf : (node (node r l) A).WF := ⟨⟨hr, hl, hlr.symm⟩, hA, by
+        rw [leaves_node, disjoint_union_left]; exact ⟨hd.2, hd.1⟩⟩
+      have e0 : (node (node l r) A).leaves = (node (node r l) A).leaves := by
+        simp [union_comm l.leaves]
+      rw [Qt_swap_inner]
+      rw [e0] at ha hb hd' he
+      rw [Qt_rot hwf ha hb hd' he]
+      have e1 : (node (node r l) A).leaves = (node r (node l A)).leaves := by simp [union_assoc]
+      rw [e1] at ha hb hd' he
+      exact hRq a ha b hb d hd' e he
+
+lemma dec_exists {T : BT} (hT : T.WF) {c : ℕ} (hc : c ∈ T.leaves) (h3 : 3 ≤ T.leaves.card) :
+    ∃ B1 B2, Dec T c B1 B2 := by
+  cases T with
+  | leaf x => simp at h3
+  | node l r =>
+    obtain ⟨hl, hr, hlr⟩ := hT
+    have key : ∀ (T A : BT), (node T A).WF → c ∈ T.leaves →
+        (∀ a b d e, (node l r).Qt a b d e ↔ (node T A).Qt a b d e) →
+        (node T A).leaves = (node l r).leaves → ∃ B1 B2, Dec (node l r) c B1 B2 := by
+      intro T A hw hcT hq hlv
+      obtain ⟨R, hR, hRl, hRq⟩ := reroot_aux T A c hw hcT
+      cases R with
+      | leaf x =>
+        exfalso
+        have : ((T.leaves ∪ A.leaves).erase c).card = 1 := by rw [← hRl]; simp
+        rw [card_erase_of_mem (by simp [hcT]), ← leaves_node, hlv] at this
+        omega
+      | node B1 B2 =>
+        obtain ⟨h1, h2, h12⟩ := hR
+        refine ⟨B1, B2, ⟨h1, h2, h12, ?_, ?_, ?_⟩⟩
+        · rw [← hlv]; simp [hcT]
+        · rw [← leaves_node, hRl, ← leaves_node, hlv]
+        · intro a ha b hb d hd e he
+          rw [← hlv] at ha hb hd he
+          rw [hq]; exact hRq a ha b hb d hd e he
+    by_cases hcl : c ∈ l.leaves
+    · exact key l r ⟨hl, hr, hlr⟩ hcl (fun _ _ _ _ => Iff.rfl) rfl
+    · have hcr : c ∈ r.leaves := by simp only [leaves_node, mem_union] at hc; tauto
+      exact key r l ⟨hr, hl, hlr.symm⟩ hcr (fun a b d e => Qt_swap_root l r a b d e)
+        (leaves_swap r l)
+
+/-! ### Rooted subtrees -/
+
+/-- `Sub X T`: `X` is a rooted subtree of `T`. -/
+inductive Sub : BT → BT → Prop
+  | refl (X : BT) : Sub X X
+  | left {X l : BT} (r : BT) : Sub X l → Sub X (node l r)
+  | right {X r : BT} (l : BT) : Sub X r → Sub X (node l r)
+
+lemma Sub.leaves_subset {X T : BT} (h : Sub X T) : X.leaves ⊆ T.leaves := by
+  induction h with
+  | refl => exact Subset.rfl
+  | left r _ ih => exact ih.trans (by simp)
+  | right l _ ih => exact ih.trans (by simp)
+
+lemma Sub.wf {X T : BT} (h : Sub X T) (hT : T.WF) : X.WF := by
+  induction h with
+  | refl => exact hT
+  | left r _ ih => exact ih hT.1
+  | right l _ ih => exact ih hT.2.1
+
+lemma Sub.trans {X Y T : BT} (h1 : Sub X Y) (h2 : Sub Y T) : Sub X T := by
+  induction h2 with
+  | refl => exact h1
+  | left r _ ih => exact Sub.left r ih
+  | right l _ ih => exact Sub.right l ih
+
+lemma Sub.trip_iff {X T : BT} (h : Sub X T) (hT : T.WF) {x y z : ℕ} (hx : x ∈ X.leaves)
+    (hy : y ∈ X.leaves) (hz : z ∈ X.leaves) : T.trip x y z ↔ X.trip x y z := by
+  induction h with
+  | refl => exact Iff.rfl
+  | left r hs ih =>
+    have s := hs.leaves_subset
+    rw [trip_LLL (s hx) (s hy) (s hz) hT.2.2]; exact ih hT.1
+  | right l hs ih =>
+    have s := hs.leaves_subset
+    rw [trip_RRR (s hx) (s hy) (s hz) hT.2.2]; exact ih hT.2.1
+
+/-- Two leaves of a subtree and a leaf outside form a triple. -/
+lemma Sub.trip_out {X T : BT} (h : Sub X T) (hT : T.WF) {x y o : ℕ} (hx : x ∈ X.leaves)
+    (hy : y ∈ X.leaves) (ho : o ∈ T.leaves) (hoX : o ∉ X.leaves) : T.trip x y o := by
+  induction h with
+  | refl => exact absurd ho hoX
+  | left r hs ih =>
+    have s := hs.leaves_subset
+    simp only [leaves_node, mem_union] at ho
+    rcases ho with ho | ho
+    · exact Or.inl (ih hT.1 ho)
+    · exact trip_LLR (s hx) (s hy) ho
+  | right l hs ih =>
+    have s := hs.leaves_subset
+    simp only [leaves_node, mem_union] at ho
+    rcases ho with ho | ho
+    · exact trip_RRL (s hx) (s hy) ho
+    · exact Or.inr (Or.inl (ih hT.2.1 ho))
+
+/-- A leaf of a subtree, a leaf outside and another leaf of the subtree: no triple. -/
+lemma Sub.not_trip_out {X T : BT} (h : Sub X T) (hT : T.WF) {x o z : ℕ} (hx : x ∈ X.leaves)
+    (hoX : o ∉ X.leaves) (hz : z ∈ X.leaves) : ¬ T.trip x o z := by
+  induction h with
+  | refl => exact fun t => hoX (trip_mem t).2.1
+  | @left l r hs ih =>
+    have s := hs.leaves_subset
+    intro t
+    by_cases ho : o ∈ l.leaves
+    · exact ih hT.1 ((trip_LLL (s hx) ho (s hz) hT.2.2).mp t)
+    · rcases t with t | t | ⟨-, t, -⟩ | ⟨t, -, -⟩
+      · exact ho (trip_mem t).2.1
+      · exact disjoint_left.mp hT.2.2 (s hx) (trip_mem t).1
+      · exact ho t
+      · exact disjoint_left.mp hT.2.2 (s hx) t
+  | @right r l hs ih =>
+    have s := hs.leaves_subset
+    intro t
+    by_cases ho : o ∈ r.leaves
+    · exact ih hT.2.1 ((trip_RRR (s hx) ho (s hz) hT.2.2).mp t)
+    · rcases t with t | t | ⟨t, -, -⟩ | ⟨-, t, -⟩
+      · exact disjoint_right.mp hT.2.2 (s hx) (trip_mem t).1
+      · exact ho (trip_mem t).2.1
+      · exact disjoint_right.mp hT.2.2 (s hx) t
+      · exact ho t
+
+/-! ### Restriction to a set of leaves -/
+
+/-- The tree induced on the leaves in `s` (none if there are no such leaves). -/
+def prune (s : Finset ℕ) : BT → Option BT
+  | leaf a => if a ∈ s then some (leaf a) else none
+  | node l r =>
+    match prune s l, prune s r with
+    | some l', some r' => some (node l' r')
+    | some l', none => some l'
+    | none, o => o
+
+lemma prune_none (s : Finset ℕ) : ∀ T : BT, T.prune s = none → ∀ x ∈ T.leaves, x ∉ s
+  | leaf a, h, x, hx => by
+    simp only [leaves_leaf, mem_singleton] at hx; subst hx
+    intro hs; simp [prune, hs] at h
+  | node l r, h, x, hx => by
+    simp only [leaves_node, mem_union] at hx
+    cases h1 : prune s l <;> cases h2 : prune s r <;> simp [prune, h1, h2] at h
+    rcases hx with hx | hx
+    · exact prune_none s l h1 x hx
+    · exact prune_none s r h2 x hx
+
+lemma prune_some (s : Finset ℕ) : ∀ (T T' : BT), T.WF → T.prune s = some T' →
+    T'.WF ∧ T'.leaves = T.leaves.filter (· ∈ s) ∧
+      ∀ x ∈ T'.leaves, ∀ y ∈ T'.leaves, ∀ z ∈ T'.leaves, (T'.trip x y z ↔ T.trip x y z)
+  | leaf a, T', _, h => by
+    by_cases hs : a ∈ s
+    · simp only [prune, hs, if_true, Option.some.injEq] at h
+      subst h
+      refine ⟨trivial, ?_, fun _ _ _ _ _ _ => Iff.rfl⟩
+      ext x; simp only [leaves_leaf, mem_singleton, mem_filter]
+      constructor
+      · rintro rfl; exact ⟨rfl, hs⟩
+      · exact fun h => h.1
+    · simp [prune, hs] at h
+  | node l r, T', ⟨hl, hr, hlr⟩, h => by
+    cases h1 : prune s l with
+    | none =>
+      have n1 := prune_none s l h1
+      cases h2 : prune s r with
+      | none => simp [prune, h1, h2] at h
+      | some r' =>
+        simp only [prune, h1, h2, Option.some.injEq] at h
+        subst h
+        obtain ⟨w, lv, tr⟩ := prune_some s r r' hr h2
+        refine ⟨w, ?_, ?_⟩
+        · rw [lv]; ext x; simp only [mem_filter, leaves_node, mem_union]
+          constructor
+          · rintro ⟨hx, hs⟩; exact ⟨Or.inr hx, hs⟩
+          · rintro ⟨hx | hx, hs⟩
+            · exact absurd hs (n1 x hx)
+            · exact ⟨hx, hs⟩
+        · intro x hx y hy z hz
+          have m : ∀ u ∈ r'.leaves, u ∈ r.leaves := fun u hu => by
+            rw [lv] at hu; exact (mem_filter.mp hu).1
+          rw [tr x hx y hy z hz, trip_RRR (m x hx) (m y hy) (m z hz) hlr]
+    | some l' =>
+      obtain ⟨w1, lv1, tr1⟩ := prune_some s l l' hl h1
+      have m1 : ∀ u ∈ l'.leaves, u ∈ l.leaves := fun u hu => by
+        rw [lv1] at hu; exact (mem_filter.mp hu).1
+      cases h2 : prune s r with
+      | none =>
+        have n2 := prune_none s r h2
+        simp only [prune, h1, h2, Option.some.injEq] at h
+        subst h
+        refine ⟨w1, ?_, ?_⟩
+        · rw [lv1]; ext x; simp only [mem_filter, leaves_node, mem_union]
+          constructor
+          · rintro ⟨hx, hs⟩; exact ⟨Or.inl hx, hs⟩
+          · rintro ⟨hx | hx, hs⟩
+            · exact ⟨hx, hs⟩
+            · exact absurd hs (n2 x hx)
+        · intro x hx y hy z hz
+          rw [tr1 x hx y hy z hz, trip_LLL (m1 x hx) (m1 y hy) (m1 z hz) hlr]
+      | some r' =>
+        obtain ⟨w2, lv2, tr2⟩ := prune_some s r r' hr h2
+        have m2 : ∀ u ∈ r'.leaves, u ∈ r.leaves := fun u hu => by
+          rw [lv2] at hu; exact (mem_filter.mp hu).1
+        simp only [prune, h1, h2, Option.some.injEq] at h
+        subst h
+        have hd' : Disjoint l'.leaves r'.leaves :=
+          disjoint_left.mpr fun u hu hu' => disjoint_left.mp hlr (m1 u hu) (m2 u hu')
+        refine ⟨⟨w1, w2, hd'⟩, by rw [leaves_node, lv1, lv2, leaves_node, filter_union], ?_⟩
+        intro x hx y hy z hz
+        simp only [leaves_node, mem_union] at hx hy hz
+        have mem1 : ∀ u, u ∈ l'.leaves ↔ (u ∈ l.leaves ∧ u ∈ s) := fun u => by
+          rw [lv1, mem_filter]
+        have mem2 : ∀ u, u ∈ r'.leaves ↔ (u ∈ r.leaves ∧ u ∈ s) := fun u => by
+          rw [lv2, mem_filter]
+        have sx : x ∈ s := by
+          rcases hx with hx | hx
+          exacts [((mem1 x).mp hx).2, ((mem2 x).mp hx).2]
+        have sy : y ∈ s := by
+          rcases hy with hy | hy
+          exacts [((mem1 y).mp hy).2, ((mem2 y).mp hy).2]
+        have sz : z ∈ s := by
+          rcases hz with hz | hz
+          exacts [((mem1 z).mp hz).2, ((mem2 z).mp hz).2]
+        rw [trip_node, trip_node, mem1, mem1, mem1, mem2, mem2, mem2]
+        simp only [sx, sy, sz, and_true]
+        constructor
+        · rintro (t | t | t | t)
+          · exact Or.inl ((tr1 _ (trip_mem t).1 _ (trip_mem t).2.1 _ (trip_mem t).2.2).mp t)
+          · exact Or.inr (Or.inl ((tr2 _ (trip_mem t).1 _ (trip_mem t).2.1 _
+              (trip_mem t).2.2).mp t))
+          · exact Or.inr (Or.inr (Or.inl t))
+          · exact Or.inr (Or.inr (Or.inr t))
+        · rintro (t | t | t | t)
+          · have m := trip_mem t
+            have : x ∈ l'.leaves ∧ y ∈ l'.leaves ∧ z ∈ l'.leaves :=
+              ⟨(mem1 x).mpr ⟨m.1, sx⟩, (mem1 y).mpr ⟨m.2.1, sy⟩, (mem1 z).mpr ⟨m.2.2, sz⟩⟩
+            exact Or.inl ((tr1 _ this.1 _ this.2.1 _ this.2.2).mpr t)
+          · have m := trip_mem t
+            have : x ∈ r'.leaves ∧ y ∈ r'.leaves ∧ z ∈ r'.leaves :=
+              ⟨(mem2 x).mpr ⟨m.1, sx⟩, (mem2 y).mpr ⟨m.2.1, sy⟩, (mem2 z).mpr ⟨m.2.2, sz⟩⟩
+            exact Or.inr (Or.inl ((tr2 _ this.1 _ this.2.1 _ this.2.2).mpr t))
+          · exact Or.inr (Or.inr (Or.inl t))
+          · exact Or.inr (Or.inr (Or.inr t))
+
+/-- The induced tree on a nonempty set of leaves. -/
+lemma restrict_exists {T : BT} (hT : T.WF) {s : Finset ℕ} (hs : s ⊆ T.leaves)
+    (hne : s.Nonempty) : ∃ T' : BT, T'.WF ∧ T'.leaves = s ∧
+      ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, (T'.trip x y z ↔ T.trip x y z) := by
+  cases h : T.prune s with
+  | none =>
+    obtain ⟨x, hx⟩ := hne
+    exact absurd hx (prune_none s T h x (hs hx))
+  | some T' =>
+    obtain ⟨w, lv, tr⟩ := prune_some s T T' hT h
+    have e : T'.leaves = s := by
+      rw [lv]; ext x; simp only [mem_filter]
+      exact ⟨fun h => h.2, fun h => ⟨hs h, h⟩⟩
+    exact ⟨T', w, e, fun x hx y hy z hz => tr x (e ▸ hx) y (e ▸ hy) z (e ▸ hz)⟩
+
+end BT
+
+open BT
+
+/-! ### Agreement with the caterpillar -/
+
+/-- The quartet `ab|cd` of the caterpillar given by the order of `ℕ`. -/
+def Qc (a b c d : ℕ) : Prop :=
+  (a < c ∧ a < d ∧ b < c ∧ b < d) ∨ (c < a ∧ c < b ∧ d < a ∧ d < b)
+
+/-- The tree `T` and the caterpillar of the order of `ℕ` agree on `S`: every quartet of four
+distinct leaves of `S` is the same in both trees. -/
+def AgreeCT (T : BT) (S : Finset ℕ) : Prop :=
+  ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →
+    (Qc a b c d ↔ T.Qt a b c d)
+
+/-- Agreement in sorted form: `ab|cd` holds in `T` for all `a < b < c < d` in `S`. -/
+def AgS (T : BT) (S : Finset ℕ) : Prop :=
+  ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S, a < b → b < c → c < d → T.Qt a b c d
+
+lemma AgS.mono {T : BT} {S S' : Finset ℕ} (h : AgS T S) (hs : S' ⊆ S) : AgS T S' :=
+  fun a ha b hb c hc d hd => h a (hs ha) b (hs hb) c (hs hc) d (hs hd)
+
+lemma agS_of_agree {T : BT} {S : Finset ℕ} (h : AgreeCT T S) : AgS T S := by
+  intro a ha b hb c hc d hd h1 h2 h3
+  exact (h a ha b hb c hc d hd (by omega) (by omega) (by omega) (by omega) (by omega)
+    (by omega)).mp (Or.inl ⟨by omega, by omega, by omega, by omega⟩)
+
+lemma agree_aux {T : BT} (hT : T.WF) {S : Finset ℕ} (h : AgS T S) {a b c d : ℕ} (ha : a ∈ S)
+    (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (h1 : a < b) (h2 : a < c) (h3 : a < d) : Qc a b c d ↔ T.Qt a b c d := by
+  unfold Qc
+  rcases lt_or_gt_of_ne hbc with e1 | e1 <;> rcases lt_or_gt_of_ne hbd with e2 | e2 <;>
+    rcases lt_or_gt_of_ne hcd with e3 | e3
+  · exact ⟨fun _ => h a ha b hb c hc d hd h1 e1 e3, fun _ => Or.inl ⟨h2, h3, e1, e2⟩⟩
+  · exact ⟨fun _ => Qt_swap34 (h a ha b hb d hd c hc h1 e2 e3),
+      fun _ => Or.inl ⟨h2, h3, e1, e2⟩⟩
+  · omega
+  · -- d < b < c
+    have q : T.Qt a d b c := h a ha d hd b hb c hc h3 e2 e1
+    refine ⟨fun h' => by omega, fun h' => (Qt_excl hT (by omega) (by omega) (by omega)
+      (by omega) (by omega) (by omega) (Qt_swap34 h') q).elim⟩
+  · -- c < b < d
+    have q : T.Qt a c b d := h a ha c hc b hb d hd h2 e1 e2
+    refine ⟨fun h' => by omega, fun h' => (Qt_excl hT (by omega) (by omega) (by omega)
+      (by omega) (by omega) (by omega) h' q).elim⟩
+  · omega
+  · -- c < d < b
+    have q : T.Qt a c b d := Qt_swap34 (h a ha c hc d hd b hb h2 e3 e2)
+    refine ⟨fun h' => by omega, fun h' => (Qt_excl hT (by omega) (by omega) (by omega)
+      (by omega) (by omega) (by omega) h' q).elim⟩
+  · -- d < c < b
+    have q : T.Qt a d b c := Qt_swap34 (h a ha d hd c hc b hb h3 e3 e1)
+    refine ⟨fun h' => by omega, fun h' => (Qt_excl hT (by omega) (by omega) (by omega)
+      (by omega) (by omega) (by omega) (Qt_swap34 h') q).elim⟩
+
+lemma agree_of_agS {T : BT} (hT : T.WF) {S : Finset ℕ} (h : AgS T S) : AgreeCT T S := by
+  intro a ha b hb c hc d hd hab hac had hbc hbd hcd
+  have qc12 : Qc a b c d ↔ Qc b a c d := by unfold Qc; constructor <;> intro h <;> omega
+  have qc13 : Qc a b c d ↔ Qc c d a b := by unfold Qc; constructor <;> intro h <;> omega
+  have qc14 : Qc a b c d ↔ Qc d c a b := by unfold Qc; constructor <;> intro h <;> omega
+  rcases lt_or_gt_of_ne hab with e1 | e1 <;> rcases lt_or_gt_of_ne hac with e2 | e2 <;>
+    rcases lt_or_gt_of_ne had with e3 | e3 <;> rcases lt_or_gt_of_ne hbc with e4 | e4 <;>
+    rcases lt_or_gt_of_ne hbd with e5 | e5 <;> rcases lt_or_gt_of_ne hcd with e6 | e6 <;>
+    first
+    | omega
+    | exact agree_aux hT h ha hb hc hd hbc hbd hcd e1 e2 e3
+    | (rw [qc12, Qt_comm12]
+       exact agree_aux hT h hb ha hc hd hac had hcd (by omega) (by omega) (by omega))
+    | (rw [qc13, Qt_comm]
+       exact agree_aux hT h hc hd ha hb had.symm hbd.symm hab (by omega) (by omega) (by omega))
+    | (rw [qc14, Qt_comm, Qt_comm12]
+       exact agree_aux hT h hd hc ha hb hac.symm hbc.symm hab (by omega) (by omega) (by omega))
+
+lemma agree_iff {T : BT} (hT : T.WF) {S : Finset ℕ} : AgreeCT T S ↔ AgS T S :=
+  ⟨agS_of_agree, agree_of_agS hT⟩
+
+/-- In an agreement set, every quartet of the tree is a quartet of the caterpillar. -/
+lemma agS_pair {T : BT} (hT : T.WF) {S : Finset ℕ} (h : AgS T S) {x y u v : ℕ} (hx : x ∈ S)
+    (hy : y ∈ S) (hu : u ∈ S) (hv : v ∈ S) (hxy : x ≠ y) (hxu : x ≠ u) (hxv : x ≠ v)
+    (hyu : y ≠ u) (hyv : y ≠ v) (huv : u ≠ v) (q : T.Qt x y u v) :
+    (x < u ∧ x < v ∧ y < u ∧ y < v) ∨ (u < x ∧ u < y ∧ v < x ∧ v < y) :=
+  (agree_of_agS hT h x hx y hy u hu v hv hxy hxu hxv hyu hyv huv).mpr q
+
+/-- A set of four leaves is an agreement set if its sorted quartet holds. -/
+lemma agS4 {T : BT} {p q s t : ℕ} (h1 : p < q) (h2 : q < s) (h3 : s < t) (h : T.Qt p q s t) :
+    AgS T {p, q, s, t} := by
+  intro a ha b hb c hc d hd e1 e2 e3
+  simp only [mem_insert, mem_singleton] at ha hb hc hd
+  rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;>
+    rcases hc with rfl | rfl | rfl | rfl <;> rcases hd with rfl | rfl | rfl | rfl <;>
+    first | omega | exact h
+
+/-- A set of four leaves `{p, q} ∪ {s, t}` with `p, q < s, t` is an agreement set if `pq|st`. -/
+lemma agS4' {T : BT} {p q s t : ℕ} (hpq : p ≠ q) (hst : s ≠ t) (h1 : p < s) (h2 : p < t)
+    (h3 : q < s) (h4 : q < t) (h : T.Qt p q s t) : AgS T {p, q, s, t} := by
+  rcases lt_or_gt_of_ne hpq with e1 | e1 <;> rcases lt_or_gt_of_ne hst with e2 | e2
+  · exact agS4 e1 h3 e2 h
+  · have := agS4 (T := T) e1 h4 e2 (Qt_swap34 h)
+    rwa [show ({p, q, t, s} : Finset ℕ) = {p, q, s, t} by ext; simp; tauto] at this
+  · have := agS4 (T := T) e1 h1 e2 (Qt_swap12 h)
+    rwa [show ({q, p, s, t} : Finset ℕ) = {p, q, s, t} by ext; simp; tauto] at this
+  · have := agS4 (T := T) e1 h2 e2 (Qt_swap12 (Qt_swap34 h))
+    rwa [show ({q, p, t, s} : Finset ℕ) = {p, q, s, t} by ext; simp; tauto] at this
+
+end OneCat
+
+-- ===== Part: Lower =====
+
+/-!
+# The lower bound: a tree with `p_{r+1}` leaves whose agreement sets have at most `r+1` leaves
+
+* Increasing and decreasing chains of a rooted tree, and the trees `R(a,d)` with `D(a,d)`
+  leaves (Delannoy numbers) whose increasing chains have at most `a` steps and decreasing chains
+  at most `d` steps.
+* The tree `comb r`: the trees `R(r-j, j)`, `j = 0, …, r`, attached to a path.
+-/
+
+open Finset
+
+namespace OneCat
+
+open BT
+
+/-! ### Chains of rooted trees -/
+
+/-- An increasing chain (given by all its leaves): each leaf is separated from any two larger
+ones. -/
+def IncCh (X : BT) (C : Finset ℕ) : Prop :=
+  C ⊆ X.leaves ∧ ∀ u ∈ C, ∀ v ∈ C, ∀ w ∈ C, v ≠ w → u < v → u < w → X.trip v w u
+
+/-- A decreasing chain: each leaf is separated from any two smaller ones. -/
+def DecCh (X : BT) (C : Finset ℕ) : Prop :=
+  C ⊆ X.leaves ∧ ∀ u ∈ C, ∀ v ∈ C, ∀ w ∈ C, v ≠ w → v < u → w < u → X.trip v w u
+
+/-- All increasing chains have at most `k` steps (`k + 1` leaves). -/
+def IncB (X : BT) (k : ℕ) : Prop := ∀ C, IncCh X C → C.card ≤ k + 1
+
+/-- All decreasing chains have at most `k` steps. -/
+def DecB (X : BT) (k : ℕ) : Prop := ∀ C, DecCh X C → C.card ≤ k + 1
+
+lemma IncCh.mono {X : BT} {C C' : Finset ℕ} (h : IncCh X C) (hs : C' ⊆ C) : IncCh X C' :=
+  ⟨hs.trans h.1, fun u hu v hv w hw => h.2 u (hs hu) v (hs hv) w (hs hw)⟩
+
+lemma DecCh.mono {X : BT} {C C' : Finset ℕ} (h : DecCh X C) (hs : C' ⊆ C) : DecCh X C' :=
+  ⟨hs.trans h.1, fun u hu v hv w hw => h.2 u (hs hu) v (hs hv) w (hs hw)⟩
+
+lemma IncCh.down {X R : BT} (hX : Sub X R) (hR : R.WF) {C : Finset ℕ} (h : IncCh R C)
+    (hs : C ⊆ X.leaves) : IncCh X C :=
+  ⟨hs, fun u hu v hv w hw h1 h2 h3 =>
+    (hX.trip_iff hR (hs hv) (hs hw) (hs hu)).mp (h.2 u hu v hv w hw h1 h2 h3)⟩
+
+lemma DecCh.down {X R : BT} (hX : Sub X R) (hR : R.WF) {C : Finset ℕ} (h : DecCh R C)
+    (hs : C ⊆ X.leaves) : DecCh X C :=
+  ⟨hs, fun u hu v hv w hw h1 h2 h3 =>
+    (hX.trip_iff hR (hs hv) (hs hw) (hs hu)).mp (h.2 u hu v hv w hw h1 h2 h3)⟩
+
+lemma incCh_of_T {X T : BT} (hX : Sub X T) (hT : T.WF) {C : Finset ℕ} (hC : C ⊆ X.leaves)
+    (h : ∀ u ∈ C, ∀ v ∈ C, ∀ w ∈ C, v ≠ w → u < v → u < w → T.trip v w u) : IncCh X C :=
+  ⟨hC, fun u hu v hv w hw h1 h2 h3 =>
+    (hX.trip_iff hT (hC hv) (hC hw) (hC hu)).mp (h u hu v hv w hw h1 h2 h3)⟩
+
+lemma decCh_of_T {X T : BT} (hX : Sub X T) (hT : T.WF) {C : Finset ℕ} (hC : C ⊆ X.leaves)
+    (h : ∀ u ∈ C, ∀ v ∈ C, ∀ w ∈ C, v ≠ w → v < u → w < u → T.trip v w u) : DecCh X C :=
+  ⟨hC, fun u hu v hv w hw h1 h2 h3 =>
+    (hX.trip_iff hT (hC hv) (hC hw) (hC hu)).mp (h u hu v hv w hw h1 h2 h3)⟩
+
+lemma IncB.leaf (a k : ℕ) : IncB (leaf a) k := fun C hC => by
+  have := card_le_card hC.1; simp only [leaves_leaf, card_singleton] at this; omega
+
+lemma DecB.leaf (a k : ℕ) : DecB (leaf a) k := fun C hC => by
+  have := card_le_card hC.1; simp only [leaves_leaf, card_singleton] at this; omega
+
+lemma two_sides {C P Q : Finset ℕ} (hC : ∀ v ∈ C, v ∈ P ∨ v ∈ Q)
+    (hx : ∀ v ∈ C, ∀ w ∈ C, v ∈ P → w ∈ Q → False) : C ⊆ P ∨ C ⊆ Q := by
+  by_cases h : ∃ v ∈ C, v ∈ P
+  · obtain ⟨v, hv, hvP⟩ := h
+    left; intro w hw
+    rcases hC w hw with h' | h'
+    · exact h'
+    · exact (hx v hv w hw hvP h').elim
+  · right; intro w hw
+    rcases hC w hw with h' | h'
+    · exact (h ⟨w, hw, h'⟩).elim
+    · exact h'
+
+/-! ### Combining three trees -/
+
+lemma blockInc {A H M : BT} (hR : (node (node A H) M).WF)
+    (hAM : ∀ x ∈ A.leaves, ∀ y ∈ M.leaves, x < y) (hMH : ∀ x ∈ M.leaves, ∀ y ∈ H.leaves, x < y)
+    {k : ℕ} (hA : IncB A (k + 1)) (hM : IncB M k) (hH : IncB H k) :
+    IncB (node (node A H) M) (k + 1) := by
+  intro C hC
+  have hw' := hR
+  obtain ⟨⟨-, -, dAH⟩, -, dAHM⟩ := hw'
+  have sA : Sub A (node (node A H) M) := Sub.left M (Sub.left H (Sub.refl A))
+  have sH : Sub H (node (node A H) M) := Sub.left M (Sub.right A (Sub.refl H))
+  have sM : Sub M (node (node A H) M) := Sub.right (node A H) (Sub.refl M)
+  have sAH : Sub (node A H) (node (node A H) M) := Sub.left M (Sub.refl _)
+  have hAH : ∀ x ∈ A.leaves, ∀ y ∈ H.leaves, x < y := fun x hx y hy => by
+    obtain ⟨m, hm⟩ := leaves_nonempty M
+    exact (hAM x hx m hm).trans (hMH m hm y hy)
+  rcases C.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨x, hx, hxle⟩ : ∃ x ∈ C, ∀ y ∈ C, x ≤ y :=
+    ⟨C.min' hne, C.min'_mem hne, fun y hy => C.min'_le y hy⟩
+  have hcard : C.card = (C.erase x).card + 1 := (card_erase_add_one hx).symm
+  have hC' : IncCh _ (C.erase x) := hC.mono (erase_subset _ _)
+  have gt : ∀ v ∈ C.erase x, x < v := fun v hv =>
+    lt_of_le_of_ne (hxle v (mem_of_mem_erase hv)) (ne_of_mem_erase hv).symm
+  have tr : ∀ v ∈ C.erase x, ∀ w ∈ C.erase x, v ≠ w → (node (node A H) M).trip v w x :=
+    fun v hv w hw hvw =>
+      hC.2 x hx v (mem_of_mem_erase hv) w (mem_of_mem_erase hw) hvw (gt v hv) (gt w hw)
+  have mem : ∀ v ∈ C, v ∈ A.leaves ∨ v ∈ H.leaves ∨ v ∈ M.leaves := fun v hv => by
+    have := hC.1 hv; simp only [leaves_node, mem_union] at this; tauto
+  have ins : ∀ X : BT, x ∈ X.leaves → C.erase x ⊆ X.leaves → C ⊆ X.leaves := fun X h1 h2 => by
+    rw [← insert_erase hx]; exact insert_subset h1 h2
+  rcases mem x hx with hxA | hxH | hxM
+  · have hxAH : x ∈ (node A H).leaves := by simp [hxA]
+    have c1 : C.erase x ⊆ M.leaves ∨ C.erase x ⊆ (node A H).leaves := by
+      apply two_sides
+      · intro v hv; have := mem v (mem_of_mem_erase hv)
+        simp only [leaves_node, mem_union]; tauto
+      · intro v hv w hw hvM hwAH
+        have hvAH : v ∉ (node A H).leaves := disjoint_right.mp dAHM hvM
+        have hne : v ≠ w := by rintro rfl; exact hvAH hwAH
+        exact sAH.not_trip_out hR hwAH hvAH hxAH (trip_symm (tr v hv w hw hne))
+    rcases c1 with c1 | c1
+    · have := hM _ (hC'.down sM hR c1); omega
+    · have c2 : C.erase x ⊆ A.leaves ∨ C.erase x ⊆ H.leaves := by
+        apply two_sides
+        · intro v hv; have := c1 hv; simpa only [leaves_node, mem_union] using this
+        · intro v hv w hw hvA hwH
+          have hwA : w ∉ A.leaves := disjoint_right.mp dAH hwH
+          have hne : v ≠ w := by rintro rfl; exact hwA hvA
+          exact sA.not_trip_out hR hvA hwA hxA (tr v hv w hw hne)
+      rcases c2 with c2 | c2
+      · have := hA _ (hC.down sA hR (ins A hxA c2)); omega
+      · have := hH _ (hC'.down sH hR c2); omega
+  · have hsub : C ⊆ H.leaves := by
+      intro v hv
+      by_cases hvx : v = x
+      · exact hvx ▸ hxH
+      · have hlt : x < v := gt v (mem_erase.mpr ⟨hvx, hv⟩)
+        rcases mem v hv with h | h | h
+        · exact absurd (hAH v h x hxH) (by omega)
+        · exact h
+        · exact absurd (hMH v h x hxH) (by omega)
+    have := hH _ (hC.down sH hR hsub); omega
+  · have c1 : C.erase x ⊆ M.leaves ∨ C.erase x ⊆ H.leaves := by
+      apply two_sides
+      · intro v hv
+        rcases mem v (mem_of_mem_erase hv) with h | h | h
+        · exact absurd (hAM v h x hxM) (by have := gt v hv; omega)
+        · exact Or.inr h
+        · exact Or.inl h
+      · intro v hv w hw hvM hwH
+        have hwM : w ∉ M.leaves := disjoint_left.mp (disjoint_union_left.mp dAHM).2 hwH
+        have hne : v ≠ w := by rintro rfl; exact hwM hvM
+        exact sM.not_trip_out hR hvM hwM hxM (tr v hv w hw hne)
+    rcases c1 with c1 | c1
+    · have := hM _ (hC.down sM hR (ins M hxM c1)); omega
+    · have := hH _ (hC'.down sH hR c1); omega
+
+lemma blockDec {A H M : BT} (hR : (node (node A H) M).WF)
+    (hAM : ∀ x ∈ A.leaves, ∀ y ∈ M.leaves, x < y) (hMH : ∀ x ∈ M.leaves, ∀ y ∈ H.leaves, x < y)
+    {k : ℕ} (hA : DecB A k) (hM : DecB M k) (hH : DecB H (k + 1)) :
+    DecB (node (node A H) M) (k + 1) := by
+  intro C hC
+  have hw' := hR
+  obtain ⟨⟨-, -, dAH⟩, -, dAHM⟩ := hw'
+  have sA : Sub A (node (node A H) M) := Sub.left M (Sub.left H (Sub.refl A))
+  have sH : Sub H (node (node A H) M) := Sub.left M (Sub.right A (Sub.refl H))
+  have sM : Sub M (node (node A H) M) := Sub.right (node A H) (Sub.refl M)
+  have sAH : Sub (node A H) (node (node A H) M) := Sub.left M (Sub.refl _)
+  have hAH : ∀ x ∈ A.leaves, ∀ y ∈ H.leaves, x < y := fun x hx y hy => by
+    obtain ⟨m, hm⟩ := leaves_nonempty M
+    exact (hAM x hx m hm).trans (hMH m hm y hy)
+  rcases C.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨x, hx, hxle⟩ : ∃ x ∈ C, ∀ y ∈ C, y ≤ x :=
+    ⟨C.max' hne, C.max'_mem hne, fun y hy => C.le_max' y hy⟩
+  have hcard : C.card = (C.erase x).card + 1 := (card_erase_add_one hx).symm
+  have hC' : DecCh _ (C.erase x) := hC.mono (erase_subset _ _)
+  have lt : ∀ v ∈ C.erase x, v < x := fun v hv =>
+    lt_of_le_of_ne (hxle v (mem_of_mem_erase hv)) (ne_of_mem_erase hv)
+  have tr : ∀ v ∈ C.erase x, ∀ w ∈ C.erase x, v ≠ w → (node (node A H) M).trip v w x :=
+    fun v hv w hw hvw =>
+      hC.2 x hx v (mem_of_mem_erase hv) w (mem_of_mem_erase hw) hvw (lt v hv) (lt w hw)
+  have mem : ∀ v ∈ C, v ∈ A.leaves ∨ v ∈ H.leaves ∨ v ∈ M.leaves := fun v hv => by
+    have := hC.1 hv; simp only [leaves_node, mem_union] at this; tauto
+  have ins : ∀ X : BT, x ∈ X.leaves → C.erase x ⊆ X.leaves → C ⊆ X.leaves := fun X h1 h2 => by
+    rw [← insert_erase hx]; exact insert_subset h1 h2
+  rcases mem x hx with hxA | hxH | hxM
+  · have hsub : C ⊆ A.leaves := by
+      intro v hv
+      by_cases hvx : v = x
+      · exact hvx ▸ hxA
+      · have hlt : v < x := lt v (mem_erase.mpr ⟨hvx, hv⟩)
+        rcases mem v hv with h | h | h
+        · exact h
+        · exact absurd (hAH x hxA v h) (by omega)
+        · exact absurd (hAM x hxA v h) (by omega)
+    have := hA _ (hC.down sA hR hsub); omega
+  · have hxAH : x ∈ (node A H).leaves := by simp [hxH]
+    have c1 : C.erase x ⊆ M.leaves ∨ C.erase x ⊆ (node A H).leaves := by
+      apply two_sides
+      · intro v hv; have := mem v (mem_of_mem_erase hv)
+        simp only [leaves_node, mem_union]; tauto
+      · intro v hv w hw hvM hwAH
+        have hvAH : v ∉ (node A H).leaves := disjoint_right.mp dAHM hvM
+        have hne : v ≠ w := by rintro rfl; exact hvAH hwAH
+        exact sAH.not_trip_out hR hwAH hvAH hxAH (trip_symm (tr v hv w hw hne))
+    rcases c1 with c1 | c1
+    · have := hM _ (hC'.down sM hR c1); omega
+    · have c2 : C.erase x ⊆ H.leaves ∨ C.erase x ⊆ A.leaves := by
+        apply two_sides
+        · intro v hv; have := c1 hv; simp only [leaves_node, mem_union] at this; tauto
+        · intro v hv w hw hvH hwA
+          have hwH : w ∉ H.leaves := disjoint_left.mp dAH hwA
+          have hne : v ≠ w := by rintro rfl; exact hwH hvH
+          exact sH.not_trip_out hR hvH hwH hxH (tr v hv w hw hne)
+      rcases c2 with c2 | c2
+      · have := hH _ (hC.down sH hR (ins H hxH c2)); omega
+      · have := hA _ (hC'.down sA hR c2); omega
+  · have c1 : C.erase x ⊆ M.leaves ∨ C.erase x ⊆ A.leaves := by
+      apply two_sides
+      · intro v hv
+        rcases mem v (mem_of_mem_erase hv) with h | h | h
+        · exact Or.inr h
+        · exact absurd (hMH x hxM v h) (by have := lt v hv; omega)
+        · exact Or.inl h
+      · intro v hv w hw hvM hwA
+        have hwM : w ∉ M.leaves := disjoint_left.mp (disjoint_union_left.mp dAHM).1 hwA
+        have hne : v ≠ w := by rintro rfl; exact hwM hvM
+        exact sM.not_trip_out hR hvM hwM hxM (tr v hv w hw hne)
+    rcases c1 with c1 | c1
+    · have := hM _ (hC.down sM hR (ins M hxM c1)); omega
+    · have := hA _ (hC'.down sA hR c1); omega
+
+/-! ### Delannoy numbers and the trees `R(a,d)` -/
+
+/-- One row of the Delannoy numbers, from the previous row `f`. -/
+def Drow (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 1
+  | d + 1 => Drow f d + f (d + 1) + f d
+
+/-- The Delannoy numbers `D(a,d)`. -/
+def D : ℕ → ℕ → ℕ
+  | 0, _ => 1
+  | a + 1, d => Drow (D a) d
+
+lemma D_zero_left (d : ℕ) : D 0 d = 1 := rfl
+lemma D_zero_right (a : ℕ) : D a 0 = 1 := by cases a <;> rfl
+lemma D_succ (a d : ℕ) : D (a + 1) (d + 1) = D (a + 1) d + D a (d + 1) + D a d := rfl
+
+lemma D_le : ∀ a d : ℕ, D a d ≤ 3 ^ (a + d)
+  | 0, d => (D_zero_left d).le.trans (Nat.one_le_pow _ _ (by norm_num))
+  | a + 1, 0 => (D_zero_right (a + 1)).le.trans (Nat.one_le_pow _ _ (by norm_num))
+  | a + 1, d + 1 => by
+    rw [D_succ]
+    have h1 := D_le (a + 1) d
+    have h2 := D_le a (d + 1)
+    have h3 := D_le a d
+    have e1 : a + 1 + d = a + d + 1 := by ring
+    have e2 : a + (d + 1) = a + d + 1 := by ring
+    have e3 : a + 1 + (d + 1) = a + d + 2 := by ring
+    rw [e1] at h1; rw [e2] at h2; rw [e3]
+    have : 3 ^ (a + d) ≤ 3 ^ (a + d + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
+    rw [pow_succ 3 (a + d + 1)]
+    omega
+
+/-- One row of the trees `R(a+1, ·)`, from the trees `Ra = R(a, ·)`; the second argument is the
+smallest leaf. -/
+def Rrow (Ra : ℕ → ℕ → BT) (a : ℕ) : ℕ → ℕ → BT
+  | 0, o => leaf o
+  | d + 1, o => node (node (Rrow Ra a d o) (Ra (d + 1) (o + D (a + 1) d + D a d)))
+      (Ra d (o + D (a + 1) d))
+
+/-- The tree `R(a,d)` with the leaves `o, o+1, …, o + D(a,d) - 1`:
+`R(a+1,d+1) = ((A, H), M)` with `A = R(a+1,d)`, `M = R(a,d)`, `H = R(a,d+1)`, the leaves of `A`
+smaller than those of `M`, and these smaller than those of `H`. -/
+def Rt : ℕ → ℕ → ℕ → BT
+  | 0, _, o => leaf o
+  | a + 1, d, o => Rrow (Rt a) a d o
+
+lemma Rt_zero_left (d o : ℕ) : Rt 0 d o = leaf o := rfl
+lemma Rt_zero_right (a o : ℕ) : Rt a 0 o = leaf o := by cases a <;> rfl
+lemma Rt_succ (a d o : ℕ) : Rt (a + 1) (d + 1) o =
+    node (node (Rt (a + 1) d o) (Rt a (d + 1) (o + D (a + 1) d + D a d)))
+      (Rt a d (o + D (a + 1) d)) := rfl
+
+lemma Rt_props : ∀ (a d o : ℕ), (Rt a d o).WF ∧ (Rt a d o).leaves = Ico o (o + D a d) ∧
+    IncB (Rt a d o) a ∧ DecB (Rt a d o) d
+  | 0, d, o => by
+    rw [Rt_zero_left, D_zero_left]
+    exact ⟨trivial, by ext x; simp <;> omega, IncB.leaf _ _, DecB.leaf _ _⟩
+  | a + 1, 0, o => by
+    rw [Rt_zero_right, D_zero_right]
+    exact ⟨trivial, by ext x; simp <;> omega, IncB.leaf _ _, DecB.leaf _ _⟩
+  | a + 1, d + 1, o => by
+    rw [Rt_succ]
+    obtain ⟨wA, lA, iA, dA⟩ := Rt_props (a + 1) d o
+    obtain ⟨wH, lH, iH, dH⟩ := Rt_props a (d + 1) (o + D (a + 1) d + D a d)
+    obtain ⟨wM, lM, iM, dM⟩ := Rt_props a d (o + D (a + 1) d)
+    have hw : (node (node (Rt (a + 1) d o) (Rt a (d + 1) (o + D (a + 1) d + D a d)))
+        (Rt a d (o + D (a + 1) d))).WF := by
+      refine ⟨⟨wA, wH, ?_⟩, wM, ?_⟩
+      · rw [lA, lH]; exact disjoint_left.mpr (by intro x; simp only [mem_Ico]; omega)
+      · rw [leaves_node, lA, lH, lM]
+        exact disjoint_left.mpr (by intro x; simp only [mem_union, mem_Ico]; omega)
+    have hAM : ∀ x ∈ (Rt (a + 1) d o).leaves, ∀ y ∈ (Rt a d (o + D (a + 1) d)).leaves, x < y := by
+      intro x hx y hy; rw [lA] at hx; rw [lM] at hy; simp only [mem_Ico] at hx hy; omega
+    have hMH : ∀ x ∈ (Rt a d (o + D (a + 1) d)).leaves,
+        ∀ y ∈ (Rt a (d + 1) (o + D (a + 1) d + D a d)).leaves, x < y := by
+      intro x hx y hy; rw [lM] at hx; rw [lH] at hy; simp only [mem_Ico] at hx hy; omega
+    refine ⟨hw, ?_, blockInc hw hAM hMH iA iM iH, blockDec hw hAM hMH dA dM dH⟩
+    rw [leaves_node, leaves_node, lA, lH, lM, D_succ]
+    ext x; simp only [mem_union, mem_Ico]; omega
+
+/-! ### Splitting a rooted tree between two leaves -/
+
+lemma split_exists : ∀ (X : BT), X.WF → ∀ {x y : ℕ}, x ∈ X.leaves → y ∈ X.leaves → x ≠ y →
+    ∃ V1 V2, Sub (node V1 V2) X ∧
+      ((x ∈ V1.leaves ∧ y ∈ V2.leaves) ∨ (x ∈ V2.leaves ∧ y ∈ V1.leaves))
+  | leaf a, _, x, y, hx, hy, hxy => by
+    simp only [leaves_leaf, mem_singleton] at hx hy
+    exact absurd (hx.trans hy.symm) hxy
+  | node l r, ⟨hl, hr, _⟩, x, y, hx, hy, hxy => by
+    simp only [leaves_node, mem_union] at hx hy
+    rcases hx with hx | hx <;> rcases hy with hy | hy
+    · obtain ⟨V1, V2, hs, h⟩ := split_exists l hl hx hy hxy
+      exact ⟨V1, V2, Sub.left r hs, h⟩
+    · exact ⟨l, r, Sub.refl _, Or.inl ⟨hx, hy⟩⟩
+    · exact ⟨l, r, Sub.refl _, Or.inr ⟨hx, hy⟩⟩
+    · obtain ⟨V1, V2, hs, h⟩ := split_exists r hr hx hy hxy
+      exact ⟨V1, V2, Sub.right l hs, h⟩
+
+/-! ### Agreement sets inside one pendant subtree -/
+
+/-- An agreement set of `T` inside a subtree `X` whose increasing chains have at most `ka`
+steps and decreasing chains at most `kd` steps has at most `ka + kd + 1` leaves. -/
+lemma within {T X : BT} (hT : T.WF) (hX : Sub X T) {ka kd : ℕ} (hia : IncB X ka)
+    (hid : DecB X kd) {S : Finset ℕ} (hS : S ⊆ X.leaves) (hag : AgS T S) :
+    S.card ≤ ka + kd + 1 := by
+  by_cases h1 : S.card ≤ 1
+  · omega
+  have hne : S.Nonempty := card_pos.mp (by omega)
+  have hlt : S.min' hne < S.max' hne := min'_lt_max'_of_card S (by omega)
+  obtain ⟨c1, m1, lo, hc1⟩ : ∃ c1 ∈ S, (∀ y ∈ S, c1 ≤ y) ∧ c1 = S.min' hne :=
+    ⟨S.min' hne, min'_mem S hne, fun y hy => min'_le S y hy, rfl⟩
+  obtain ⟨cs, ms, hi, hcs⟩ : ∃ cs ∈ S, (∀ y ∈ S, y ≤ cs) ∧ cs = S.max' hne :=
+    ⟨S.max' hne, max'_mem S hne, fun y hy => le_max' S y hy, rfl⟩
+  rw [← hc1, ← hcs] at hlt
+  have hXw : X.WF := hX.wf hT
+  have hTS : ∀ y ∈ S, y ∈ T.leaves := fun y hy => hX.leaves_subset (hS hy)
+  have AG := agree_of_agS hT hag
+  obtain ⟨V1, V2, hV, hsplit⟩ := split_exists X hXw (hS m1) (hS ms) (ne_of_lt hlt)
+  have sV : Sub (node V1 V2) T := hV.trans hX
+  have hVw : (node V1 V2).WF := sV.wf hT
+  have key : ∀ P Q : BT, Sub P T → Sub Q T → Disjoint P.leaves Q.leaves →
+      (∀ u, u ∈ (node V1 V2).leaves ↔ u ∈ P.leaves ∨ u ∈ Q.leaves) →
+      c1 ∈ P.leaves → cs ∈ Q.leaves → S.card ≤ ka + kd + 1 := by
+    intro P Q sP sQ dPQ hPQ hc1P hcsQ
+    have nPQ : ∀ u ∈ P.leaves, u ∉ Q.leaves := fun u hu hu' => disjoint_left.mp dPQ hu hu'
+    have nVP : ∀ u, u ∉ (node V1 V2).leaves → u ∉ P.leaves := fun u hu hu' =>
+      hu ((hPQ u).mpr (Or.inl hu'))
+    have nVQ : ∀ u, u ∉ (node V1 V2).leaves → u ∉ Q.leaves := fun u hu hu' =>
+      hu ((hPQ u).mpr (Or.inr hu'))
+    have hc1V : c1 ∈ (node V1 V2).leaves := (hPQ c1).mpr (Or.inl hc1P)
+    have hcsV : cs ∈ (node V1 V2).leaves := (hPQ cs).mpr (Or.inr hcsQ)
+    have hcsP : cs ∉ P.leaves := fun h => nPQ cs h hcsQ
+    have hc1Q : c1 ∉ Q.leaves := nPQ c1 hc1P
+    set S1 := S.filter (· ∈ P.leaves) with hS1
+    set S2 := S.filter (· ∈ Q.leaves) with hS2
+    set Z := S.filter (· ∉ (node V1 V2).leaves) with hZ
+    have hcover : S ⊆ S1 ∪ S2 ∪ Z := by
+      intro y hy; simp only [hS1, hS2, hZ, mem_union, mem_filter]
+      by_cases h : y ∈ (node V1 V2).leaves
+      · rcases (hPQ y).mp h with h' | h'
+        · exact Or.inl (Or.inl ⟨hy, h'⟩)
+        · exact Or.inl (Or.inr ⟨hy, h'⟩)
+      · exact Or.inr ⟨hy, h⟩
+    have hcard : S.card ≤ S1.card + S2.card + Z.card := by
+      have a1 := card_le_card hcover
+      have a2 := card_union_le (S1 ∪ S2) Z
+      have a3 := card_union_le S1 S2
+      omega
+    have F2 : Z.card ≤ 1 := by
+      rw [card_le_one]
+      intro z hz z' hz'
+      simp only [hZ, mem_filter] at hz hz'
+      by_contra hzz
+      have hz1 : z ≠ c1 := by rintro rfl; exact hz.2 hc1V
+      have hzs : z ≠ cs := by rintro rfl; exact hz.2 hcsV
+      have hz'1 : z' ≠ c1 := by rintro rfl; exact hz'.2 hc1V
+      have hz's : z' ≠ cs := by rintro rfl; exact hz'.2 hcsV
+      have q : T.Qt z z' c1 cs := Or.inr ⟨sV.trip_out hT hc1V hcsV (hTS z hz.1) hz.2,
+        sV.trip_out hT hc1V hcsV (hTS z' hz'.1) hz'.2⟩
+      rcases agS_pair hT hag hz.1 hz'.1 m1 ms hzz hz1 hzs hz'1 hz's (ne_of_lt hlt) q with
+        ⟨h, -⟩ | ⟨-, -, h, -⟩
+      · have := lo z hz.1; omega
+      · have := hi z hz.1; omega
+    have F4 : ∀ z ∈ Z, ∀ u ∈ S1, u < z := by
+      intro z hz u hu
+      simp only [hZ, hS1, mem_filter] at hz hu
+      have hz1 : z ≠ c1 := by rintro rfl; exact hz.2 hc1V
+      by_cases hu1 : u = c1
+      · subst hu1; exact lt_of_le_of_ne (lo z hz.1) (Ne.symm hz1)
+      · have hus : u ≠ cs := by rintro rfl; exact hcsP hu.2
+        have hzs : z ≠ cs := by rintro rfl; exact hz.2 hcsV
+        have hzu : z ≠ u := by rintro rfl; exact hz.2 ((hPQ z).mpr (Or.inl hu.2))
+        have q : T.Qt c1 u z cs := Or.inl ⟨sP.trip_out hT hc1P hu.2 (hTS z hz.1) (nVP z hz.2),
+          sP.trip_out hT hc1P hu.2 (hTS cs ms) hcsP⟩
+        rcases agS_pair hT hag m1 hu.1 hz.1 ms (Ne.symm hu1) (Ne.symm hz1) (ne_of_lt hlt)
+          (Ne.symm hzu) hus hzs q with ⟨-, -, h, -⟩ | ⟨h, -⟩
+        · exact h
+        · have := lo z hz.1; omega
+    have F5 : ∀ z ∈ Z, ∀ w ∈ S2, z < w := by
+      intro z hz w hw
+      simp only [hZ, hS2, mem_filter] at hz hw
+      have hzs : z ≠ cs := by rintro rfl; exact hz.2 hcsV
+      by_cases hws : w = cs
+      · subst hws; exact lt_of_le_of_ne (hi z hz.1) hzs
+      · have hw1 : w ≠ c1 := by rintro rfl; exact hc1Q hw.2
+        have hz1 : z ≠ c1 := by rintro rfl; exact hz.2 hc1V
+        have hzw : z ≠ w := by rintro rfl; exact hz.2 ((hPQ z).mpr (Or.inr hw.2))
+        have q : T.Qt w cs c1 z := Or.inl ⟨sQ.trip_out hT hw.2 hcsQ (hTS c1 m1) hc1Q,
+          sQ.trip_out hT hw.2 hcsQ (hTS z hz.1) (nVQ z hz.2)⟩
+        rcases agS_pair hT hag hw.1 ms m1 hz.1 hws hw1 (Ne.symm hzw) (ne_of_lt hlt).symm hzs.symm
+          hz1.symm q with ⟨h, -⟩ | ⟨-, -, h, -⟩
+        · have := lo w hw.1; omega
+        · exact h
+    have F6 : ∀ u ∈ S1, ∀ v ∈ S1, ∀ w ∈ S1, v ≠ w → v < u → w < u → T.trip v w u := by
+      intro u hu v hv w hw hvw h1 h2
+      simp only [hS1, mem_filter] at hu hv hw
+      have hus : u ≠ cs := by rintro rfl; exact hcsP hu.2
+      have hu_cs : u < cs := lt_of_le_of_ne (hi u hu.1) hus
+      have q := (AG v hv.1 w hw.1 u hu.1 cs ms hvw (by omega) (by omega) (by omega) (by omega)
+        hus).mp (Or.inl ⟨h1, by omega, h2, by omega⟩)
+      rcases q with ⟨t, -⟩ | ⟨t, -⟩
+      · exact t
+      · exact (sP.not_trip_out hT hu.2 hcsP hv.2 t).elim
+    have F7 : ∀ u ∈ S2, ∀ v ∈ S2, ∀ w ∈ S2, v ≠ w → u < v → u < w → T.trip v w u := by
+      intro u hu v hv w hw hvw h1 h2
+      simp only [hS2, mem_filter] at hu hv hw
+      have hu1 : u ≠ c1 := by rintro rfl; exact hc1Q hu.2
+      have h1u : c1 < u := lt_of_le_of_ne (lo u hu.1) (Ne.symm hu1)
+      have q := (AG c1 m1 u hu.1 v hv.1 w hw.1 (Ne.symm hu1) (by omega) (by omega) (by omega)
+        (by omega) hvw).mp (Or.inl ⟨by omega, by omega, h1, h2⟩)
+      rcases Qt_swap q with ⟨-, t⟩ | ⟨t, -⟩
+      · exact t
+      · exact (sQ.not_trip_out hT hu.2 hc1Q hv.2 (trip_symm t)).elim
+    have S1X : S1 ⊆ X.leaves := (filter_subset _ _).trans hS
+    have S2X : S2 ⊆ X.leaves := (filter_subset _ _).trans hS
+    rcases Z.eq_empty_or_nonempty with hZe | ⟨z, hz⟩
+    · -- no leaf outside `V`: put `c1` in front of `S2`
+      have hc1S2 : c1 ∉ S2 := by simp only [hS2, mem_filter]; exact fun h => hc1Q h.2
+      have C2 : IncCh X (insert c1 S2) := by
+        refine incCh_of_T hX hT (insert_subset (hS m1) S2X) ?_
+        intro u hu v hv w hw hvw h1 h2
+        rw [mem_insert] at hu hv hw
+        have hv' : v ∈ S2 := by
+          rcases hv with rfl | hv
+          · rcases hu with rfl | hu
+            · omega
+            · have := lo u (mem_filter.mp hu).1; omega
+          · exact hv
+        have hw' : w ∈ S2 := by
+          rcases hw with rfl | hw
+          · rcases hu with rfl | hu
+            · omega
+            · have := lo u (mem_filter.mp hu).1; omega
+          · exact hw
+        rcases hu with rfl | hu
+        · exact sQ.trip_out hT (mem_filter.mp hv').2 (mem_filter.mp hw').2 (hTS u m1) hc1Q
+        · exact F7 u hu v hv' w hw' hvw h1 h2
+      have b2 := hia _ C2
+      rw [card_insert_of_notMem hc1S2] at b2
+      have b1 := hid S1 (decCh_of_T hX hT S1X F6)
+      rw [hZe, card_empty] at hcard
+      omega
+    · have hz' := mem_filter.mp hz
+      have hzS2 : z ∉ S2 := by
+        simp only [hS2, mem_filter]; exact fun h => nVQ z hz'.2 h.2
+      have hzS1 : z ∉ S1 := by
+        simp only [hS1, mem_filter]; exact fun h => nVP z hz'.2 h.2
+      have C2 : IncCh X (insert z S2) := by
+        refine incCh_of_T hX hT (insert_subset (hS hz'.1) S2X) ?_
+        intro u hu v hv w hw hvw h1 h2
+        rw [mem_insert] at hu hv hw
+        have hv' : v ∈ S2 := by
+          rcases hv with rfl | hv
+          · rcases hu with rfl | hu
+            · omega
+            · have := F5 v hz u hu; omega
+          · exact hv
+        have hw' : w ∈ S2 := by
+          rcases hw with rfl | hw
+          · rcases hu with rfl | hu
+            · omega
+            · have := F5 w hz u hu; omega
+          · exact hw
+        rcases hu with rfl | hu
+        · exact sQ.trip_out hT (mem_filter.mp hv').2 (mem_filter.mp hw').2 (hTS u hz'.1)
+            (nVQ u hz'.2)
+        · exact F7 u hu v hv' w hw' hvw h1 h2
+      have C1 : DecCh X (insert z S1) := by
+        refine decCh_of_T hX hT (insert_subset (hS hz'.1) S1X) ?_
+        intro u hu v hv w hw hvw h1 h2
+        rw [mem_insert] at hu hv hw
+        have hv' : v ∈ S1 := by
+          rcases hv with rfl | hv
+          · rcases hu with rfl | hu
+            · omega
+            · have := F4 v hz u hu; omega
+          · exact hv
+        have hw' : w ∈ S1 := by
+          rcases hw with rfl | hw
+          · rcases hu with rfl | hu
+            · omega
+            · have := F4 w hz u hu; omega
+          · exact hw
+        rcases hu with rfl | hu
+        · exact sP.trip_out hT (mem_filter.mp hv').2 (mem_filter.mp hw').2 (hTS u hz'.1)
+            (nVP u hz'.2)
+        · exact F6 u hu v hv' w hw' hvw h1 h2
+      have b2 := hia _ C2
+      rw [card_insert_of_notMem hzS2] at b2
+      have b1 := hid _ C1
+      rw [card_insert_of_notMem hzS1] at b1
+      omega
+  have s1 : Sub V1 T := (Sub.left V2 (Sub.refl V1)).trans sV
+  have s2 : Sub V2 T := (Sub.right V1 (Sub.refl V2)).trans sV
+  rcases hsplit with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact key V1 V2 s1 s2 hVw.2.2 (fun u => by simp only [leaves_node, mem_union]) h1 h2
+  · exact key V2 V1 s2 s1 hVw.2.2.symm (fun u => by simp only [leaves_node, mem_union]; tauto)
+      h1 h2
+
+/-! ### The tree of the lower bound -/
+
+/-- The block `X_l = R(r-l, l)`, with leaves in `[l·3^r, (l+1)·3^r)`. -/
+def Xb (r l : ℕ) : BT := Rt (r - l) l (l * 3 ^ r)
+
+/-- `comb r k`: the blocks `X_0, …, X_k` attached to a path. -/
+def comb (r : ℕ) : ℕ → BT
+  | 0 => Xb r 0
+  | k + 1 => node (comb r k) (Xb r (k + 1))
+
+lemma Xb_props (r l : ℕ) : (Xb r l).WF ∧ (Xb r l).leaves = Ico (l * 3 ^ r) (l * 3 ^ r + D (r - l) l)
+    ∧ IncB (Xb r l) (r - l) ∧ DecB (Xb r l) l :=
+  Rt_props (r - l) l (l * 3 ^ r)
+
+lemma Xb_div {r l x : ℕ} (hl : l ≤ r) (hx : x ∈ (Xb r l).leaves) : x / 3 ^ r = l := by
+  rw [(Xb_props r l).2.1, mem_Ico] at hx
+  have hD : D (r - l) l ≤ 3 ^ r := by
+    have := D_le (r - l) l; rwa [Nat.sub_add_cancel hl] at this
+  apply Nat.div_eq_of_lt_le hx.1
+  rw [add_mul, one_mul]; omega
+
+lemma comb_props (r : ℕ) : ∀ k, k ≤ r → (comb r k).WF ∧
+    (∀ x, x ∈ (comb r k).leaves ↔ (x / 3 ^ r ≤ k ∧ x ∈ (Xb r (x / 3 ^ r)).leaves)) ∧
+    (comb r k).leaves.card = ∑ l ∈ range (k + 1), D (r - l) l
+  | 0, _ => by
+    refine ⟨(Xb_props r 0).1, fun x => ?_, ?_⟩
+    · constructor
+      · intro hx
+        have := Xb_div (Nat.zero_le r) hx
+        exact ⟨by omega, by rw [this]; exact hx⟩
+      · rintro ⟨h1, h2⟩
+        have : x / 3 ^ r = 0 := Nat.le_zero.mp h1
+        rw [this] at h2; exact h2
+    · simp only [comb, zero_add, range_one, sum_singleton, (Xb_props r 0).2.1, Nat.card_Ico]
+      omega
+  | k + 1, hk => by
+    obtain ⟨w, mem, card⟩ := comb_props r k (by omega)
+    have hd : Disjoint (comb r k).leaves (Xb r (k + 1)).leaves := by
+      rw [disjoint_left]; intro x hx hx'
+      have := Xb_div hk hx'
+      have := ((mem x).mp hx).1
+      omega
+    refine ⟨⟨w, (Xb_props r (k + 1)).1, hd⟩, fun x => ?_, ?_⟩
+    · simp only [comb, leaves_node, mem_union, mem]
+      constructor
+      · rintro (⟨h1, h2⟩ | h)
+        · exact ⟨by omega, h2⟩
+        · have := Xb_div hk h
+          exact ⟨by omega, by rw [this]; exact h⟩
+      · rintro ⟨h1, h2⟩
+        rcases Nat.lt_or_ge (x / 3 ^ r) (k + 1) with h | h
+        · exact Or.inl ⟨by omega, h2⟩
+        · have : x / 3 ^ r = k + 1 := by omega
+          rw [this] at h2; exact Or.inr h2
+    · simp only [comb, leaves_node]
+      rw [card_union_of_disjoint hd, card, sum_range_succ (fun l => D (r - l) l) (k + 1),
+        (Xb_props r (k + 1)).2.1, Nat.card_Ico]
+      omega
+
+lemma Xb_sub_comb (r : ℕ) : ∀ k l, l ≤ k → Sub (Xb r l) (comb r k)
+  | 0, l, hl => by
+    have : l = 0 := by omega
+    subst this; exact Sub.refl _
+  | k + 1, l, hl => by
+    rcases Nat.lt_or_ge l (k + 1) with h | h
+    · exact Sub.left _ (Xb_sub_comb r k l (by omega))
+    · have : l = k + 1 := by omega
+      subst this; exact Sub.right _ (Sub.refl _)
+
+/-- Every agreement set of `comb r r` has at most `r + 1` leaves. -/
+theorem comb_bound (r : ℕ) {S : Finset ℕ} (hS : S ⊆ (comb r r).leaves)
+    (hag : AgS (comb r r) S) : S.card ≤ r + 1 := by
+  obtain ⟨hw, hmem, -⟩ := comb_props r r le_rfl
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · simp
+  obtain ⟨a, ma, lo⟩ : ∃ a ∈ S, ∀ y ∈ S, a ≤ y :=
+    ⟨S.min' hne, min'_mem S hne, fun y hy => min'_le S y hy⟩
+  obtain ⟨b, mb, hi⟩ : ∃ b ∈ S, ∀ y ∈ S, y ≤ b :=
+    ⟨S.max' hne, max'_mem S hne, fun y hy => le_max' S y hy⟩
+  have blk : ∀ y ∈ S, y / 3 ^ r ≤ r ∧ y ∈ (Xb r (y / 3 ^ r)).leaves := fun y hy =>
+    (hmem y).mp (hS hy)
+  have mono : ∀ y ∈ S, a / 3 ^ r ≤ y / 3 ^ r ∧ y / 3 ^ r ≤ b / 3 ^ r := fun y hy =>
+    ⟨Nat.div_le_div_right (lo y hy), Nat.div_le_div_right (hi y hy)⟩
+  have AG := agree_of_agS hw hag
+  have hj := (blk b mb).1
+  have sub : ∀ l, l ≤ r → Sub (Xb r l) (comb r r) := fun l hl => Xb_sub_comb r r l hl
+  have notin : ∀ y ∈ S, ∀ l, l ≤ r → y / 3 ^ r ≠ l → y ∉ (Xb r l).leaves := fun y _ l hl hne h =>
+    hne (Xb_div hl h)
+  rcases eq_or_lt_of_le (mono b mb).1 with hij | hij
+  · have hsub : S ⊆ (Xb r (b / 3 ^ r)).leaves := by
+      intro y hy
+      have e : y / 3 ^ r = b / 3 ^ r := le_antisymm (mono y hy).2 (hij ▸ (mono y hy).1)
+      rw [← e]; exact (blk y hy).2
+    have := within hw (sub _ hj) (Xb_props r _).2.2.1 (Xb_props r _).2.2.2 hsub hag
+    omega
+  · set i := a / 3 ^ r with hi_def
+    set j := b / 3 ^ r with hj_def
+    have hi_r : i ≤ r := by omega
+    set Si := S.filter (fun y => y / 3 ^ r = i) with hSi
+    set Sj := S.filter (fun y => y / 3 ^ r = j) with hSj
+    set Sm := S.filter (fun y => i < y / 3 ^ r ∧ y / 3 ^ r < j) with hSm
+    have hcover : S ⊆ Si ∪ Sj ∪ Sm := by
+      intro y hy
+      have := mono y hy
+      simp only [hSi, hSj, hSm, mem_union, mem_filter]
+      rcases eq_or_lt_of_le this.1 with h | h
+      · exact Or.inl (Or.inl ⟨hy, h.symm⟩)
+      · rcases eq_or_lt_of_le this.2 with h' | h'
+        · exact Or.inl (Or.inr ⟨hy, h'⟩)
+        · exact Or.inr ⟨hy, h, h'⟩
+    have hcard : S.card ≤ Si.card + Sj.card + Sm.card := by
+      have a1 := card_le_card hcover
+      have a2 := card_union_le (Si ∪ Sj) Sm
+      have a3 := card_union_le Si Sj
+      omega
+    have ab : a < b := by
+      rcases eq_or_lt_of_le (lo b mb) with h | h
+      · have e : i = j := by simp only [hi_def, hj_def, h]
+        omega
+      · exact h
+    -- the leaves in `X_i`
+    have bi : b ∉ (Xb r i).leaves := notin b mb i hi_r (by omega)
+    have Ci : DecCh (Xb r i) Si := by
+      refine decCh_of_T (sub i hi_r) hw ?_ ?_
+      · intro y hy; have hy' := mem_filter.mp hy; rw [← hy'.2]; exact (blk y hy'.1).2
+      · intro u hu v hv w hw' hvw h1 h2
+        have hu' := mem_filter.mp hu
+        have hv' := mem_filter.mp hv
+        have hw'' := mem_filter.mp hw'
+        have hub : u ≠ b := by rintro rfl; omega
+        have hub' : u < b := lt_of_le_of_ne (hi u hu'.1) hub
+        have q := (AG v hv'.1 w hw''.1 u hu'.1 b mb hvw (by omega) (by omega) (by omega)
+          (by omega) hub).mp (Or.inl ⟨h1, by omega, h2, by omega⟩)
+        have uX : u ∈ (Xb r i).leaves := by rw [← hu'.2]; exact (blk u hu'.1).2
+        have vX : v ∈ (Xb r i).leaves := by rw [← hv'.2]; exact (blk v hv'.1).2
+        rcases q with ⟨t, -⟩ | ⟨t, -⟩
+        · exact t
+        · exact ((sub i hi_r).not_trip_out hw uX bi vX t).elim
+    -- the leaves in `X_j`
+    have aj : a ∉ (Xb r j).leaves := notin a ma j hj (by omega)
+    have Cj : IncCh (Xb r j) Sj := by
+      refine incCh_of_T (sub j hj) hw ?_ ?_
+      · intro y hy; have hy' := mem_filter.mp hy; rw [← hy'.2]; exact (blk y hy'.1).2
+      · intro u hu v hv w hw' hvw h1 h2
+        have hu' := mem_filter.mp hu
+        have hv' := mem_filter.mp hv
+        have hw'' := mem_filter.mp hw'
+        have hua : u ≠ a := by rintro rfl; omega
+        have hau : a < u := lt_of_le_of_ne (lo u hu'.1) (Ne.symm hua)
+        have q := (AG a ma u hu'.1 v hv'.1 w hw''.1 (Ne.symm hua) (by omega) (by omega)
+          (by omega) (by omega) hvw).mp (Or.inl ⟨by omega, by omega, h1, h2⟩)
+        have uX : u ∈ (Xb r j).leaves := by rw [← hu'.2]; exact (blk u hu'.1).2
+        have vX : v ∈ (Xb r j).leaves := by rw [← hv'.2]; exact (blk v hv'.1).2
+        rcases Qt_swap q with ⟨-, t⟩ | ⟨t, -⟩
+        · exact t
+        · exact ((sub j hj).not_trip_out hw uX aj vX (trip_symm t)).elim
+    -- at most one leaf in each block between
+    have Cm : Sm.card ≤ (Ioo i j).card := by
+      apply card_le_card_of_injOn (fun y => y / 3 ^ r)
+      · intro y hy
+        have hy' := mem_filter.mp (mem_coe.mp hy)
+        simp only [coe_Ioo, Set.mem_Ioo]; exact hy'.2
+      · intro y hy y' hy' e
+        have hy1 := mem_filter.mp (mem_coe.mp hy)
+        have hy2 := mem_filter.mp (mem_coe.mp hy')
+        simp only at e
+        by_contra hne'
+        set l := y / 3 ^ r with hl
+        have hl_r : l ≤ r := by omega
+        have yX : y ∈ (Xb r l).leaves := (blk y hy1.1).2
+        have y'X : y' ∈ (Xb r l).leaves := by rw [e]; exact (blk y' hy2.1).2
+        have al : a ∉ (Xb r l).leaves := notin a ma l hl_r (by omega)
+        have bl : b ∉ (Xb r l).leaves := notin b mb l hl_r (by omega)
+        have q : (comb r r).Qt y y' a b :=
+          Or.inl ⟨(sub l hl_r).trip_out hw yX y'X (hS ma) al,
+            (sub l hl_r).trip_out hw yX y'X (hS mb) bl⟩
+        have hya : y ≠ a := by rintro rfl; omega
+        have hyb : y ≠ b := by rintro rfl; omega
+        have hy'a : y' ≠ a := by rintro rfl; omega
+        have hy'b : y' ≠ b := by rintro rfl; omega
+        rcases agS_pair hw hag hy1.1 hy2.1 ma mb hne' hya hyb hy'a hy'b (ne_of_lt ab) q with
+          ⟨h, -⟩ | ⟨-, -, h, -⟩
+        · have := lo y hy1.1; omega
+        · have := hi y hy1.1; omega
+    have b1 := (Xb_props r i).2.2.2 Si Ci
+    have b2 := (Xb_props r j).2.2.1 Sj Cj
+    rw [Nat.card_Ioo] at Cm
+    omega
+
+/-! ### Pell numbers -/
+
+/-- The Pell numbers `0, 1, 2, 5, 12, 29, 70, …`. -/
+def pell : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => 2 * pell (n + 1) + pell n
+
+/-- `q r = ∑_j D(r-j, j)`, the number of leaves of `comb r r`. -/
+def qs (n : ℕ) : ℕ := ∑ l ∈ range (n + 1), D (n - l) l
+
+lemma qs_rec (n : ℕ) : qs (n + 2) = 2 * qs (n + 1) + qs n := by
+  unfold qs
+  rw [sum_range_succ' _ (n + 2), sum_range_succ (fun l => D (n + 2 - (l + 1)) (l + 1)) (n + 1)]
+  have e1 : ∀ l ∈ range (n + 1), D (n + 2 - (l + 1)) (l + 1) =
+      D (n + 1 - l) l + D (n - l) (l + 1) + D (n - l) l := by
+    intro l hl; rw [mem_range] at hl
+    rw [show n + 2 - (l + 1) = (n - l) + 1 by omega, show n + 1 - l = (n - l) + 1 by omega]
+    rfl
+  rw [sum_congr rfl e1, sum_add_distrib, sum_add_distrib]
+  have e2 : ∑ l ∈ range (n + 1 + 1), D (n + 1 - l) l = ∑ l ∈ range (n + 1), D (n + 1 - l) l + 1 := by
+    rw [sum_range_succ]; simp [D_zero_left]
+  have e3 : ∑ l ∈ range (n + 1 + 1), D (n + 1 - l) l = ∑ l ∈ range (n + 1), D (n - l) (l + 1) + 1 := by
+    rw [sum_range_succ']
+    congr 1
+    exact sum_congr rfl (fun l hl => by rw [show n + 1 - (l + 1) = n - l by omega])
+  have e4 : D (n + 2 - (n + 1 + 1)) (n + 1 + 1) = 1 := by simp [D_zero_left]
+  have e5 : D (n + 2 - 0) 0 = 1 := D_zero_right _
+  rw [e4, e5]
+  omega
+
+lemma qs_eq_pell : ∀ n, qs n = pell (n + 1) ∧ qs (n + 1) = pell (n + 2)
+  | 0 => ⟨rfl, rfl⟩
+  | n + 1 => by
+    obtain ⟨h1, h2⟩ := qs_eq_pell n
+    refine ⟨h2, ?_⟩
+    rw [qs_rec, h1, h2]; rfl
+
+/-- **Lower bound.** For every `r` there is a tree with `p_{r+1}` leaves all of whose agreement
+sets with the caterpillar have at most `r + 1` leaves. -/
+theorem lower_bound (r : ℕ) : ∃ T : BT, T.WF ∧ T.leaves.card = pell (r + 1) ∧
+    ∀ S ⊆ T.leaves, AgS T S → S.card ≤ r + 1 := by
+  obtain ⟨hw, -, hc⟩ := comb_props r r le_rfl
+  refine ⟨comb r r, hw, ?_, fun S hS hag => comb_bound r hS hag⟩
+  rw [hc]; exact (qs_eq_pell r).1
+
+end OneCat
+
+-- ===== Part: Upper1 =====
+
+/-!
+# The upper bound, part 1: branches of a leaf, the extension (2), the types of leaves and
+Lemma 5
+-/
+
+open Finset
+
+namespace OneCat
+
+open BT
+
+/-- All agreement sets of `T` have at most `k` leaves. -/
+def Small (T : BT) (k : ℕ) : Prop := ∀ S ⊆ T.leaves, AgS T S → S.card ≤ k
+
+lemma card4 {p q s t : ℕ} (h1 : p ≠ q) (h2 : p ≠ s) (h3 : p ≠ t) (h4 : q ≠ s) (h5 : q ≠ t)
+    (h6 : s ≠ t) : ({p, q, s, t} : Finset ℕ).card = 4 := by
+  rw [card_insert_of_notMem (by simp [h1, h2, h3]), card_insert_of_notMem (by simp [h4, h5]),
+    card_pair h6]
+
+/-! ### Quartets through the branches of a leaf -/
+
+namespace BT.Dec
+
+variable {T : BT} {c : ℕ} {B1 B2 : BT}
+
+lemma wfR (hD : Dec T c B1 B2) : (node B1 B2).WF := ⟨hD.wf1, hD.wf2, hD.disj⟩
+
+lemma memR (hD : Dec T c B1 B2) {u : ℕ} : u ∈ (node B1 B2).leaves ↔ u ∈ T.leaves ∧ u ≠ c := by
+  rw [leaves_node, hD.lv, mem_erase]; tauto
+
+lemma c_nmem (hD : Dec T c B1 B2) : c ∉ (node B1 B2).leaves := fun h => ((memR hD).mp h).2 rfl
+
+lemma c_nmem1 (hD : Dec T c B1 B2) : c ∉ B1.leaves := fun h => c_nmem hD (mem_union_left _ h)
+lemma c_nmem2 (hD : Dec T c B1 B2) : c ∉ B2.leaves := fun h => c_nmem hD (mem_union_right _ h)
+
+lemma inT (hD : Dec T c B1 B2) {u : ℕ} (h : u ∈ (node B1 B2).leaves) : u ∈ T.leaves :=
+  ((memR hD).mp h).1
+
+lemma inT1 (hD : Dec T c B1 B2) {u : ℕ} (h : u ∈ B1.leaves) : u ∈ T.leaves :=
+  inT hD (mem_union_left _ h)
+lemma inT2 (hD : Dec T c B1 B2) {u : ℕ} (h : u ∈ B2.leaves) : u ∈ T.leaves :=
+  inT hD (mem_union_right _ h)
+
+lemma side (hD : Dec T c B1 B2) {u : ℕ} (hu : u ∈ T.leaves) (huc : u ≠ c) :
+    u ∈ B1.leaves ∨ u ∈ B2.leaves := by
+  have := (memR hD).mpr ⟨hu, huc⟩; simpa only [leaves_node, mem_union] using this
+
+lemma disjc (hD : Dec T c B1 B2) : Disjoint (node B1 B2).leaves (leaf c).leaves := by
+  rw [leaves_leaf, disjoint_singleton_right]; exact c_nmem hD
+
+/-- A quartet `uv|cw` with the leaf `c`: the triple `uv|w` of `node B1 B2`. -/
+lemma qt_c (hD : Dec T c B1 B2) {u v w : ℕ} (hu : u ∈ (node B1 B2).leaves)
+    (hv : v ∈ (node B1 B2).leaves) (hw : w ∈ (node B1 B2).leaves) :
+    T.Qt u v c w ↔ (node B1 B2).trip u v w := by
+  rw [hD.qt u (inT hD hu) v (inT hD hv) c hD.cmem w (inT hD hw)]
+  have hd := disjc hD
+  unfold Qt
+  rw [trip_LLL hu hv hw hd]
+  have t1 : (node (node B1 B2) (leaf c)).trip u v c := trip_LLR hu hv (by simp)
+  have t2 : ¬ (node (node B1 B2) (leaf c)).trip c w u := not_trip_RL (by simp) hw hd
+  constructor
+  · rintro (⟨-, h⟩ | ⟨h, -⟩)
+    · exact h
+    · exact absurd h t2
+  · intro h; exact Or.inl ⟨t1, h⟩
+
+/-- A quartet without the leaf `c`: the quartet of `node B1 B2`. -/
+lemma qt_in (hD : Dec T c B1 B2) {a b d e : ℕ} (ha : a ∈ (node B1 B2).leaves)
+    (hb : b ∈ (node B1 B2).leaves) (hd : d ∈ (node B1 B2).leaves)
+    (he : e ∈ (node B1 B2).leaves) : T.Qt a b d e ↔ (node B1 B2).Qt a b d e := by
+  rw [hD.qt a (inT hD ha) b (inT hD hb) d (inT hD hd) e (inT hD he)]
+  have hj := disjc hD
+  unfold Qt
+  rw [trip_LLL ha hb hd hj, trip_LLL ha hb he hj, trip_LLL hd he ha hj, trip_LLL hd he hb hj]
+
+lemma swap (hD : Dec T c B1 B2) : Dec T c B2 B1 :=
+  ⟨hD.wf2, hD.wf1, hD.disj.symm, hD.cmem, by rw [union_comm]; exact hD.lv,
+    fun a ha b hb d hd e he => by
+      rw [hD.qt a ha b hb d hd e he]; exact Qt_swap_inner B1 B2 (leaf c) a b d e⟩
+
+end BT.Dec
+
+/-! ### Chains below a leaf, and the extension (2) -/
+
+/-- A decreasing chain of the branches of `c` (rooted next to `c`). -/
+def DecAt (T : BT) (c : ℕ) (Y : Finset ℕ) : Prop :=
+  ∀ u ∈ Y, ∀ v ∈ Y, ∀ w ∈ Y, v ≠ w → v < u → w < u → T.Qt v w c u
+
+/-- An increasing chain of the branches of `c`. -/
+def IncAt (T : BT) (c : ℕ) (Z : Finset ℕ) : Prop :=
+  ∀ u ∈ Z, ∀ v ∈ Z, ∀ w ∈ Z, v ≠ w → u < v → u < w → T.Qt v w c u
+
+lemma decAt_two {T : BT} {c x1 x2 : ℕ} : DecAt T c {x1, x2} := by
+  intro u hu v hv w hw hvw h1 h2
+  simp only [mem_insert, mem_singleton] at hu hv hw
+  rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> rcases hw with rfl | rfl <;> omega
+
+lemma incAt_two {T : BT} {c x1 x2 : ℕ} : IncAt T c {x1, x2} := by
+  intro u hu v hv w hw hvw h1 h2
+  simp only [mem_insert, mem_singleton] at hu hv hw
+  rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> rcases hw with rfl | rfl <;> omega
+
+/-- **(2)** A decreasing chain below `c` in one branch, `c`, and an increasing chain above `c`
+in the other branch form an agreement set. -/
+lemma ext2 {T : BT} {c : ℕ} {B1 B2 : BT} (hD : Dec T c B1 B2) {Y Z : Finset ℕ}
+    (hY : Y ⊆ B1.leaves) (hZ : Z ⊆ B2.leaves) (hYc : ∀ y ∈ Y, y < c) (hZc : ∀ z ∈ Z, c < z)
+    (hYd : DecAt T c Y) (hZi : IncAt T c Z) : AgS T (insert c (Y ∪ Z)) := by
+  have m1 : ∀ p ∈ B1.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_left _ hp
+  have m2 : ∀ p ∈ B2.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_right _ hp
+  have tY : ∀ u ∈ Y, ∀ v ∈ Y, ∀ w ∈ Y, v ≠ w → v < u → w < u → (node B1 B2).trip v w u :=
+    fun u hu v hv w hw h1 h2 h3 =>
+      (hD.qt_c (m1 v (hY hv)) (m1 w (hY hw)) (m1 u (hY hu))).mp (hYd u hu v hv w hw h1 h2 h3)
+  have tZ : ∀ u ∈ Z, ∀ v ∈ Z, ∀ w ∈ Z, v ≠ w → u < v → u < w → (node B1 B2).trip v w u :=
+    fun u hu v hv w hw h1 h2 h3 =>
+      (hD.qt_c (m2 v (hZ hv)) (m2 w (hZ hw)) (m2 u (hZ hu))).mp (hZi u hu v hv w hw h1 h2 h3)
+  have tYZ : ∀ v ∈ B1.leaves, ∀ w ∈ B1.leaves, ∀ z ∈ B2.leaves, (node B1 B2).trip v w z :=
+    fun v hv w hw z hz => trip_LLR hv hw hz
+  have tZY : ∀ v ∈ B2.leaves, ∀ w ∈ B2.leaves, ∀ y ∈ B1.leaves, (node B1 B2).trip v w y :=
+    fun v hv w hw y hy => trip_RRL hv hw hy
+  have cls : ∀ p ∈ insert c (Y ∪ Z), p = c ∨ (p ∈ B1.leaves ∧ p < c ∧ p ∈ Y) ∨
+      (p ∈ B2.leaves ∧ c < p ∧ p ∈ Z) := by
+    intro p hp; rw [mem_insert, mem_union] at hp
+    rcases hp with h | h | h
+    · exact Or.inl h
+    · exact Or.inr (Or.inl ⟨hY h, hYc p h, h⟩)
+    · exact Or.inr (Or.inr ⟨hZ h, hZc p h, h⟩)
+  intro a ha b hb d hd e he h1 h2 h3
+  rcases cls a ha with ea | ⟨a1, a2, a3⟩ | ⟨a1, a2, a3⟩ <;>
+  rcases cls b hb with eb | ⟨b1, b2, b3⟩ | ⟨b1, b2, b3⟩ <;>
+  rcases cls d hd with ed | ⟨d1, d2, d3⟩ | ⟨d1, d2, d3⟩ <;>
+  rcases cls e he with ee | ⟨e1, e2, e3⟩ | ⟨e1, e2, e3⟩ <;>
+  first
+  | omega
+  | exact (hD.qt_in (m1 a a1) (m1 b b1) (m1 d d1) (m1 e e1)).mpr
+      (Or.inl ⟨tY d d3 a a3 b b3 (by omega) (by omega) (by omega),
+        tY e e3 a a3 b b3 (by omega) (by omega) (by omega)⟩)
+  | (rw [ee]; exact Qt_swap34 ((hD.qt_c (m1 a a1) (m1 b b1) (m1 d d1)).mpr
+      (tY d d3 a a3 b b3 (by omega) (by omega) (by omega))))
+  | exact (hD.qt_in (m1 a a1) (m1 b b1) (m1 d d1) (m2 e e1)).mpr
+      (Or.inl ⟨tY d d3 a a3 b b3 (by omega) (by omega) (by omega), tYZ a a1 b b1 e e1⟩)
+  | (rw [ed]; exact (hD.qt_c (m1 a a1) (m1 b b1) (m2 e e1)).mpr (tYZ a a1 b b1 e e1))
+  | exact (hD.qt_in (m1 a a1) (m1 b b1) (m2 d d1) (m2 e e1)).mpr
+      (Or.inl ⟨tYZ a a1 b b1 d d1, tYZ a a1 b b1 e e1⟩)
+  | (rw [eb]; exact Qt_swap (Qt_swap34 ((hD.qt_c (m2 d d1) (m2 e e1) (m1 a a1)).mpr
+      (tZY d d1 e e1 a a1))))
+  | exact (hD.qt_in (m1 a a1) (m2 b b1) (m2 d d1) (m2 e e1)).mpr
+      (Or.inr ⟨tZY d d1 e e1 a a1, tZ b b3 d d3 e e3 (by omega) (by omega) (by omega)⟩)
+  | (rw [ea]; exact Qt_swap ((hD.qt_c (m2 d d1) (m2 e e1) (m2 b b1)).mpr
+      (tZ b b3 d d3 e e3 (by omega) (by omega) (by omega))))
+  | exact (hD.qt_in (m2 a a1) (m2 b b1) (m2 d d1) (m2 e e1)).mpr
+      (Or.inr ⟨tZ a a3 d d3 e e3 (by omega) (by omega) (by omega),
+        tZ b b3 d d3 e e3 (by omega) (by omega) (by omega)⟩)
+
+/-! ### The types of leaves -/
+
+/-- Upper-free: if one branch has a smaller leaf, the other one has a larger leaf. -/
+def upF (c : ℕ) (P Q : Finset ℕ) : Prop :=
+  ((∃ x ∈ P, x < c) → ∃ z ∈ Q, c < z) ∧ ((∃ x ∈ Q, x < c) → ∃ z ∈ P, c < z)
+
+/-- Lower-free: if one branch has a larger leaf, the other one has a smaller leaf. -/
+def loF (c : ℕ) (P Q : Finset ℕ) : Prop :=
+  ((∃ x ∈ P, c < x) → ∃ z ∈ Q, z < c) ∧ ((∃ x ∈ Q, c < x) → ∃ z ∈ P, z < c)
+
+/-- Mixed: both branches have smaller and larger leaves. -/
+def mixed (c : ℕ) (P Q : Finset ℕ) : Prop :=
+  (∃ x ∈ P, x < c) ∧ (∃ x ∈ P, c < x) ∧ (∃ x ∈ Q, x < c) ∧ (∃ x ∈ Q, c < x)
+
+/-- Top-critical (without the condition "mixed"): a branch has a decreasing chain of `r - 1`
+leaves smaller than `c`. -/
+def topC (T : BT) (r c : ℕ) (P Q : Finset ℕ) : Prop :=
+  ∃ Y : Finset ℕ, (Y ⊆ P ∨ Y ⊆ Q) ∧ Y.card = r - 1 ∧ (∀ y ∈ Y, y < c) ∧ DecAt T c Y
+
+/-- Bottom-critical: a branch has an increasing chain of `r - 1` leaves larger than `c`. -/
+def botC (T : BT) (r c : ℕ) (P Q : Finset ℕ) : Prop :=
+  ∃ Z : Finset ℕ, (Z ⊆ P ∨ Z ⊆ Q) ∧ Z.card = r - 1 ∧ (∀ z ∈ Z, c < z) ∧ IncAt T c Z
+
+lemma upF_comm {c : ℕ} {P Q : Finset ℕ} : upF c P Q ↔ upF c Q P := by unfold upF; tauto
+lemma loF_comm {c : ℕ} {P Q : Finset ℕ} : loF c P Q ↔ loF c Q P := by unfold loF; tauto
+lemma mixed_comm {c : ℕ} {P Q : Finset ℕ} : mixed c P Q ↔ mixed c Q P := by unfold mixed; tauto
+lemma topC_comm {T : BT} {r c : ℕ} {P Q : Finset ℕ} : topC T r c P Q ↔ topC T r c Q P := by
+  unfold topC
+  constructor <;> rintro ⟨Y, h1, h2⟩ <;> exact ⟨Y, h1.symm, h2⟩
+lemma botC_comm {T : BT} {r c : ℕ} {P Q : Finset ℕ} : botC T r c P Q ↔ botC T r c Q P := by
+  unfold botC
+  constructor <;> rintro ⟨Y, h1, h2⟩ <;> exact ⟨Y, h1.symm, h2⟩
+
+lemma mixed_up {c : ℕ} {P Q : Finset ℕ} (h : mixed c P Q) : upF c P Q ∧ loF c P Q :=
+  ⟨⟨fun _ => h.2.2.2, fun _ => h.2.1⟩, ⟨fun _ => h.2.2.1, fun _ => h.1⟩⟩
+
+/-- **(3)** Every leaf is upper-free or lower-free. -/
+lemma up_or_lo {c : ℕ} {P Q : Finset ℕ} (hP : P.Nonempty) (hQ : Q.Nonempty) (hcP : c ∉ P)
+    (hcQ : c ∉ Q) : upF c P Q ∨ loF c P Q := by
+  by_contra h
+  rw [not_or] at h
+  obtain ⟨h1, h2⟩ := h
+  unfold upF at h1; unfold loF at h2
+  rw [not_and_or] at h1 h2
+  have nP : ∀ x ∈ P, x ≠ c := fun x hx e => hcP (e ▸ hx)
+  have nQ : ∀ x ∈ Q, x ≠ c := fun x hx e => hcQ (e ▸ hx)
+  obtain ⟨p, hp⟩ := hP
+  obtain ⟨q, hq⟩ := hQ
+  rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rw [_root_.not_imp] at h1 h2 <;>
+    obtain ⟨⟨x, hx, hxc⟩, h1⟩ := h1 <;> obtain ⟨⟨y, hy, hyc⟩, h2⟩ := h2 <;> push_neg at h1 h2
+  · have := h1 q hq; have := h2 q hq; have := nQ q hq; omega
+  · have := h1 y hy; omega
+  · have := h1 y hy; omega
+  · have := h1 p hp; have := h2 p hp; have := nP p hp; omega
+
+/-! ### Lemma 5 -/
+
+lemma split_card {S' P Q : Finset ℕ} (hd : Disjoint P Q) (hcov : ∀ y ∈ S', y ∈ P ∨ y ∈ Q) :
+    S'.card = (S'.filter (· ∈ P)).card + (S'.filter (· ∈ Q)).card := by
+  rw [← card_union_of_disjoint (disjoint_filter.mpr fun y _ h1 h2 => disjoint_left.mp hd h1 h2)]
+  congr 1; ext y; simp only [mem_union, mem_filter]
+  constructor
+  · intro h
+    rcases hcov y h with h' | h'
+    · exact Or.inl ⟨h, h'⟩
+    · exact Or.inr ⟨h, h'⟩
+  · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
+
+section L5
+
+variable {T : BT} {r : ℕ}
+
+lemma L5a_case1 (hT : T.WF) (hS : Small T (r + 1)) {S : Finset ℕ} (hSs : S ⊆ T.leaves)
+    (hag : AgS T S) (hcard : S.card = r + 1) {c : ℕ} (hcS : c ∈ S) (hmax : ∀ y ∈ S, y ≤ c)
+    {B1 B2 : BT} (hD : Dec T c B1 B2) (h1 : S.erase c ⊆ B1.leaves) (hne : (S.erase c).Nonempty) :
+    ¬ upF c B1.leaves B2.leaves := by
+  intro hup
+  obtain ⟨x, hx⟩ := hne
+  have hxc : x < c := lt_of_le_of_ne (hmax x (mem_of_mem_erase hx)) (ne_of_mem_erase hx)
+  obtain ⟨z, hz, hcz⟩ := hup.1 ⟨x, h1 hx, hxc⟩
+  have lez : ∀ p ∈ S, p < z := fun p hp => lt_of_le_of_lt (hmax p hp) hcz
+  have hzS : z ∉ S := fun h => by have := lez z h; omega
+  have hle : ∀ p ∈ insert z S, p ≤ z := fun p hp => by
+    rcases mem_insert.mp hp with rfl | hp
+    · exact le_rfl
+    · exact (lez p hp).le
+  have m1 : ∀ p ∈ B1.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_left _ hp
+  have m2 : ∀ p ∈ B2.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_right _ hp
+  have hag' : AgS T (insert z S) := by
+    intro a ha b hb d hd e he e1 e2 e3
+    have ha' : a ∈ S := (mem_insert.mp ha).resolve_left (by have := hle e he; omega)
+    have hb' : b ∈ S := (mem_insert.mp hb).resolve_left (by have := hle e he; omega)
+    have hd' : d ∈ S := (mem_insert.mp hd).resolve_left (by have := hle e he; omega)
+    have inB1 : ∀ p ∈ S, p < c → p ∈ B1.leaves := fun p hp hpc =>
+      h1 (mem_erase.mpr ⟨ne_of_lt hpc, hp⟩)
+    rcases mem_insert.mp he with rfl | he'
+    · have hdc := hmax d hd'
+      have aB := inB1 a ha' (by omega)
+      have bB := inB1 b hb' (by omega)
+      rcases eq_or_lt_of_le hdc with hdc | hdc
+      · rw [hdc]; exact (hD.qt_c (m1 a aB) (m1 b bB) (m2 e hz)).mpr (trip_LLR aB bB hz)
+      · have dB := inB1 d hd' hdc
+        have t1 : (node B1 B2).trip a b d :=
+          (hD.qt_c (m1 a aB) (m1 b bB) (m1 d dB)).mp (Qt_swap34 (hag a ha' b hb' d hd' c hcS
+            e1 e2 hdc))
+        exact (hD.qt_in (m1 a aB) (m1 b bB) (m1 d dB) (m2 e hz)).mpr
+          (Or.inl ⟨t1, trip_LLR aB bB hz⟩)
+    · exact hag a ha' b hb' d hd' e he' e1 e2 e3
+  have := hS _ (insert_subset (hD.inT2 hz) hSs) hag'
+  rw [card_insert_of_notMem hzS] at this; omega
+
+lemma L5a_core (hT : T.WF) {S : Finset ℕ} (hag : AgS T S) (hcard : S.card = r + 1)
+    {c : ℕ} (hcS : c ∈ S) (hmax : ∀ y ∈ S, y ≤ c) {B1 B2 : BT} (hD : Dec T c B1 B2)
+    (hcov : ∀ y ∈ S.erase c, y ∈ B1.leaves ∨ y ∈ B2.leaves)
+    (h2 : 2 ≤ ((S.erase c).filter (· ∈ B1.leaves)).card)
+    (hne2 : ∃ a' ∈ S.erase c, a' ∈ B2.leaves) :
+    ¬ upF c B1.leaves B2.leaves ∨ (mixed c B1.leaves B2.leaves ∧ topC T r c B1.leaves B2.leaves) := by
+  set S' := S.erase c with hS'
+  set A1 := S'.filter (· ∈ B1.leaves) with hA1
+  set A2 := S'.filter (· ∈ B2.leaves) with hA2
+  have AG := agree_of_agS hT hag
+  have m1 : ∀ p ∈ B1.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_left _ hp
+  have m2 : ∀ p ∈ B2.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_right _ hp
+  have lt_c : ∀ p ∈ S', p < c := fun p hp =>
+    lt_of_le_of_ne (hmax p (mem_of_mem_erase hp)) (ne_of_mem_erase hp)
+  have inS : ∀ p ∈ S', p ∈ S := fun p hp => mem_of_mem_erase hp
+  have dj := hD.disj
+  -- two leaves on the first side are below every leaf on the second side
+  have cross : ∀ a ∈ A1, ∀ b ∈ A1, a ≠ b → ∀ a' ∈ A2, a < a' := by
+    intro a ha b hb hab a' ha'
+    rw [hA1, mem_filter] at ha hb
+    rw [hA2, mem_filter] at ha'
+    have q : T.Qt a b c a' :=
+      (hD.qt_c (m1 a ha.2) (m1 b hb.2) (m2 a' ha'.2)).mpr (trip_LLR ha.2 hb.2 ha'.2)
+    have hac := lt_c a ha.1
+    have hbc := lt_c b hb.1
+    have ha'c := lt_c a' ha'.1
+    have haa' : a ≠ a' := fun e => disjoint_left.mp dj ha.2 (e ▸ ha'.2)
+    have hba' : b ≠ a' := fun e => disjoint_left.mp dj hb.2 (e ▸ ha'.2)
+    rcases agS_pair hT hag (inS a ha.1) (inS b hb.1) hcS (inS a' ha'.1) hab (by omega) haa'
+      (by omega) hba' (by omega) q with ⟨-, h, -, -⟩ | ⟨h, -⟩
+    · exact h
+    · omega
+  have cross2 : ∀ a' ∈ A2, ∀ b' ∈ A2, a' ≠ b' → ∀ a ∈ A1, a' < a := by
+    intro a ha b hb hab a' ha'
+    rw [hA2, mem_filter] at ha hb
+    rw [hA1, mem_filter] at ha'
+    have q : T.Qt a b c a' :=
+      (hD.swap.qt_c (m1' a ha.2) (m1' b hb.2) (m2' a' ha'.2)).mpr (trip_LLR ha.2 hb.2 ha'.2)
+    have hac := lt_c a ha.1
+    have hbc := lt_c b hb.1
+    have ha'c := lt_c a' ha'.1
+    have haa' : a ≠ a' := fun e => disjoint_left.mp dj ha'.2 (e ▸ ha.2)
+    have hba' : b ≠ a' := fun e => disjoint_left.mp dj ha'.2 (e ▸ hb.2)
+    rcases agS_pair hT hag (inS a ha.1) (inS b hb.1) hcS (inS a' ha'.1) hab (by omega) haa'
+      (by omega) hba' (by omega) q with ⟨-, h, -, -⟩ | ⟨h, -⟩
+    · exact h
+    · omega
+  obtain ⟨a', ha'S, ha'B⟩ := hne2
+  have ha'A2 : a' ∈ A2 := by rw [hA2, mem_filter]; exact ⟨ha'S, ha'B⟩
+  obtain ⟨a, haA, b, hbA, hab⟩ := one_lt_card.mp (by omega : 1 < A1.card)
+  have A2_le : A2.card ≤ 1 := by
+    by_contra h
+    obtain ⟨u, hu, v, hv, huv⟩ := one_lt_card.mp (by omega : 1 < A2.card)
+    have := cross a haA b hbA hab u hu
+    have := cross2 u hu v hv huv a haA
+    omega
+  have hsplit : S'.card = A1.card + A2.card := split_card dj hcov
+  have hS'card : S'.card = r := by rw [hS', card_erase_of_mem hcS, hcard]; rfl
+  have A2_one : A2.card = 1 := le_antisymm A2_le (card_pos.mpr ⟨a', ha'A2⟩)
+  have A1card : A1.card = r - 1 := by omega
+  have hdec : DecAt T c A1 := by
+    intro u hu v hv w hw hvw h1 h2
+    rw [hA1, mem_filter] at hu hv hw
+    have huc := lt_c u hu.1
+    exact Qt_swap34 ((AG v (inS v hv.1) w (inS w hw.1) u (inS u hu.1) c hcS hvw (by omega)
+      (by omega) (by omega) (by omega) (by omega)).mp (Or.inl ⟨h1, by omega, h2, by omega⟩))
+  have htop : topC T r c B1.leaves B2.leaves :=
+    ⟨A1, Or.inl (fun y hy => (mem_filter.mp hy).2), A1card,
+      fun y hy => lt_c y (mem_filter.mp hy).1, hdec⟩
+  by_cases hup : upF c B1.leaves B2.leaves
+  · right
+    refine ⟨⟨⟨a, (mem_filter.mp haA).2, lt_c a (mem_filter.mp haA).1⟩, ?_,
+      ⟨a', ha'B, lt_c a' ha'S⟩, ?_⟩, htop⟩
+    · exact hup.2 ⟨a', ha'B, lt_c a' ha'S⟩
+    · exact hup.1 ⟨a, (mem_filter.mp haA).2, lt_c a (mem_filter.mp haA).1⟩
+  · exact Or.inl hup
+where
+  m1' {B1 B2 : BT} (p : ℕ) (hp : p ∈ B2.leaves) : p ∈ (node B2 B1).leaves := mem_union_left _ hp
+  m2' {B1 B2 : BT} (p : ℕ) (hp : p ∈ B1.leaves) : p ∈ (node B2 B1).leaves := mem_union_right _ hp
+
+/-- **Lemma 5(a).** An agreement set with `r + 1` leaves contains a leaf `c` (its largest leaf)
+that is not upper-free, or mixed and top-critical. -/
+lemma L5a (hT : T.WF) (hS : Small T (r + 1)) (hr : 3 ≤ r) {S : Finset ℕ} (hSs : S ⊆ T.leaves)
+    (hag : AgS T S) (hcard : S.card = r + 1) :
+    ∃ c ∈ S, ∀ B1 B2, Dec T c B1 B2 → ¬ upF c B1.leaves B2.leaves ∨
+      (mixed c B1.leaves B2.leaves ∧ topC T r c B1.leaves B2.leaves) := by
+  have hne : S.Nonempty := card_pos.mp (by omega)
+  refine ⟨S.max' hne, max'_mem S hne, fun B1 B2 hD => ?_⟩
+  set c := S.max' hne with hc
+  have hcS : c ∈ S := max'_mem S hne
+  have hmax : ∀ y ∈ S, y ≤ c := fun y hy => le_max' S y hy
+  have hcov : ∀ y ∈ S.erase c, y ∈ B1.leaves ∨ y ∈ B2.leaves := fun y hy =>
+    hD.side (hSs (mem_of_mem_erase hy)) (ne_of_mem_erase hy)
+  have hS'card : (S.erase c).card = r := by rw [card_erase_of_mem hcS, hcard]; rfl
+  set A1 := (S.erase c).filter (· ∈ B1.leaves) with hA1
+  set A2 := (S.erase c).filter (· ∈ B2.leaves) with hA2
+  have hsplit : (S.erase c).card = A1.card + A2.card := split_card hD.disj hcov
+  have hcov' : ∀ y ∈ S.erase c, y ∈ B2.leaves ∨ y ∈ B1.leaves := fun y hy => (hcov y hy).symm
+  rcases Nat.eq_zero_or_pos A2.card with h0 | h0
+  · left
+    refine L5a_case1 hT hS hSs hag hcard hcS hmax hD ?_ (card_pos.mp (by omega))
+    intro y hy
+    rcases hcov y hy with h | h
+    · exact h
+    · exact absurd (card_eq_zero.mp h0 ▸ (mem_filter.mpr ⟨hy, h⟩ : y ∈ A2)) (notMem_empty y)
+  rcases Nat.eq_zero_or_pos A1.card with h1 | h1
+  · left
+    rw [upF_comm]
+    refine L5a_case1 hT hS hSs hag hcard hcS hmax hD.swap ?_ (card_pos.mp (by omega))
+    intro y hy
+    rcases hcov y hy with h | h
+    · exact absurd (card_eq_zero.mp h1 ▸ (mem_filter.mpr ⟨hy, h⟩ : y ∈ A1)) (notMem_empty y)
+    · exact h
+  by_cases hA : 2 ≤ A1.card
+  · obtain ⟨a', ha'⟩ := card_pos.mp h0
+    exact L5a_core hT hag hcard hcS hmax hD hcov hA ⟨a', (mem_filter.mp ha').1,
+      (mem_filter.mp ha').2⟩
+  · obtain ⟨a', ha'⟩ := card_pos.mp h1
+    have := L5a_core hT hag hcard hcS hmax hD.swap hcov' (by rw [← hA2]; omega)
+      ⟨a', (mem_filter.mp ha').1, (mem_filter.mp ha').2⟩
+    rwa [upF_comm, mixed_comm, topC_comm] at this
+
+/-! Lemma 5(b): the same with the order reversed. -/
+
+lemma L5b_case1 (hT : T.WF) (hS : Small T (r + 1)) {S : Finset ℕ} (hSs : S ⊆ T.leaves)
+    (hag : AgS T S) (hcard : S.card = r + 1) {c : ℕ} (hcS : c ∈ S) (hmin : ∀ y ∈ S, c ≤ y)
+    {B1 B2 : BT} (hD : Dec T c B1 B2) (h1 : S.erase c ⊆ B1.leaves) (hne : (S.erase c).Nonempty) :
+    ¬ loF c B1.leaves B2.leaves := by
+  intro hlo
+  obtain ⟨x, hx⟩ := hne
+  have hxc : c < x := lt_of_le_of_ne (hmin x (mem_of_mem_erase hx)) (ne_of_mem_erase hx).symm
+  obtain ⟨z, hz, hcz⟩ := hlo.1 ⟨x, h1 hx, hxc⟩
+  have gez : ∀ p ∈ S, z < p := fun p hp => lt_of_lt_of_le hcz (hmin p hp)
+  have hzS : z ∉ S := fun h => by have := gez z h; omega
+  have hge : ∀ p ∈ insert z S, z ≤ p := fun p hp => by
+    rcases mem_insert.mp hp with rfl | hp
+    · exact le_rfl
+    · exact (gez p hp).le
+  have m1 : ∀ p ∈ B1.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_left _ hp
+  have m2 : ∀ p ∈ B2.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_right _ hp
+  have hag' : AgS T (insert z S) := by
+    intro a ha b hb d hd e he e1 e2 e3
+    have hb' : b ∈ S := (mem_insert.mp hb).resolve_left (by have := hge a ha; omega)
+    have hd' : d ∈ S := (mem_insert.mp hd).resolve_left (by have := hge a ha; omega)
+    have he' : e ∈ S := (mem_insert.mp he).resolve_left (by have := hge a ha; omega)
+    have inB1 : ∀ p ∈ S, c < p → p ∈ B1.leaves := fun p hp hpc =>
+      h1 (mem_erase.mpr ⟨(ne_of_lt hpc).symm, hp⟩)
+    rcases mem_insert.mp ha with rfl | ha'
+    · have hbc := hmin b hb'
+      have dB := inB1 d hd' (by omega)
+      have eB := inB1 e he' (by omega)
+      rcases eq_or_lt_of_le hbc with hbc | hbc
+      · rw [← hbc]
+        exact Qt_swap (Qt_swap34 ((hD.qt_c (m1 d dB) (m1 e eB) (m2 a hz)).mpr
+          (trip_LLR dB eB hz)))
+      · have bB := inB1 b hb' hbc
+        have t1 : (node B1 B2).trip d e b :=
+          (hD.qt_c (m1 d dB) (m1 e eB) (m1 b bB)).mp (Qt_swap (hag c hcS b hb' d hd' e he'
+            hbc e2 e3))
+        exact (hD.qt_in (m2 a hz) (m1 b bB) (m1 d dB) (m1 e eB)).mpr
+          (Or.inr ⟨trip_LLR dB eB hz, t1⟩)
+    · exact hag a ha' b hb' d hd' e he' e1 e2 e3
+  have := hS _ (insert_subset (hD.inT2 hz) hSs) hag'
+  rw [card_insert_of_notMem hzS] at this; omega
+
+lemma L5b_core (hT : T.WF) {S : Finset ℕ} (hag : AgS T S) (hcard : S.card = r + 1)
+    {c : ℕ} (hcS : c ∈ S) (hmin : ∀ y ∈ S, c ≤ y) {B1 B2 : BT} (hD : Dec T c B1 B2)
+    (hcov : ∀ y ∈ S.erase c, y ∈ B1.leaves ∨ y ∈ B2.leaves)
+    (h2 : 2 ≤ ((S.erase c).filter (· ∈ B1.leaves)).card)
+    (hne2 : ∃ a' ∈ S.erase c, a' ∈ B2.leaves) :
+    ¬ loF c B1.leaves B2.leaves ∨ (mixed c B1.leaves B2.leaves ∧ botC T r c B1.leaves B2.leaves) := by
+  set S' := S.erase c with hS'
+  set A1 := S'.filter (· ∈ B1.leaves) with hA1
+  set A2 := S'.filter (· ∈ B2.leaves) with hA2
+  have AG := agree_of_agS hT hag
+  have m1 : ∀ p ∈ B1.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_left _ hp
+  have m2 : ∀ p ∈ B2.leaves, p ∈ (node B1 B2).leaves := fun p hp => mem_union_right _ hp
+  have gt_c : ∀ p ∈ S', c < p := fun p hp =>
+    lt_of_le_of_ne (hmin p (mem_of_mem_erase hp)) (ne_of_mem_erase hp).symm
+  have inS : ∀ p ∈ S', p ∈ S := fun p hp => mem_of_mem_erase hp
+  have dj := hD.disj
+  have cross : ∀ a ∈ A1, ∀ b ∈ A1, a ≠ b → ∀ a' ∈ A2, a' < a := by
+    intro a ha b hb hab a' ha'
+    rw [hA1, mem_filter] at ha hb
+    rw [hA2, mem_filter] at ha'
+    have q : T.Qt a b c a' :=
+      (hD.qt_c (m1 a ha.2) (m1 b hb.2) (m2 a' ha'.2)).mpr (trip_LLR ha.2 hb.2 ha'.2)
+    have hac := gt_c a ha.1
+    have hbc := gt_c b hb.1
+    have ha'c := gt_c a' ha'.1
+    have haa' : a ≠ a' := fun e => disjoint_left.mp dj ha.2 (e ▸ ha'.2)
+    have hba' : b ≠ a' := fun e => disjoint_left.mp dj hb.2 (e ▸ ha'.2)
+    rcases agS_pair hT hag (inS a ha.1) (inS b hb.1) hcS (inS a' ha'.1) hab (by omega) haa'
+      (by omega) hba' (by omega) q with ⟨h, -⟩ | ⟨-, -, h, -⟩
+    · omega
+    · exact h
+  have cross2 : ∀ a' ∈ A2, ∀ b' ∈ A2, a' ≠ b' → ∀ a ∈ A1, a < a' := by
+    intro a ha b hb hab a' ha'
+    rw [hA2, mem_filter] at ha hb
+    rw [hA1, mem_filter] at ha'
+    have q : T.Qt a b c a' :=
+      (hD.swap.qt_c (L5a_core.m1' a ha.2) (L5a_core.m1' b hb.2) (L5a_core.m2' a' ha'.2)).mpr
+        (trip_LLR ha.2 hb.2 ha'.2)
+    have hac := gt_c a ha.1
+    have hbc := gt_c b hb.1
+    have ha'c := gt_c a' ha'.1
+    have haa' : a ≠ a' := fun e => disjoint_left.mp dj ha'.2 (e ▸ ha.2)
+    have hba' : b ≠ a' := fun e => disjoint_left.mp dj ha'.2 (e ▸ hb.2)
+    rcases agS_pair hT hag (inS a ha.1) (inS b hb.1) hcS (inS a' ha'.1) hab (by omega) haa'
+      (by omega) hba' (by omega) q with ⟨h, -⟩ | ⟨-, -, h, -⟩
+    · omega
+    · exact h
+  obtain ⟨a', ha'S, ha'B⟩ := hne2
+  have ha'A2 : a' ∈ A2 := by rw [hA2, mem_filter]; exact ⟨ha'S, ha'B⟩
+  obtain ⟨a, haA, b, hbA, hab⟩ := one_lt_card.mp (by omega : 1 < A1.card)
+  have A2_le : A2.card ≤ 1 := by
+    by_contra h
+    obtain ⟨u, hu, v, hv, huv⟩ := one_lt_card.mp (by omega : 1 < A2.card)
+    have := cross a haA b hbA hab u hu
+    have := cross2 u hu v hv huv a haA
+    omega
+  have hsplit : S'.card = A1.card + A2.card := split_card dj hcov
+  have hS'card : S'.card = r := by rw [hS', card_erase_of_mem hcS, hcard]; rfl
+  have A2_one : A2.card = 1 := le_antisymm A2_le (card_pos.mpr ⟨a', ha'A2⟩)
+  have A1card : A1.card = r - 1 := by omega
+  have hinc : IncAt T c A1 := by
+    intro u hu v hv w hw hvw h1 h2
+    rw [hA1, mem_filter] at hu hv hw
+    have huc := gt_c u hu.1
+    exact (AG v (inS v hv.1) w (inS w hw.1) c hcS u (inS u hu.1) hvw (by omega)
+      (by omega) (by omega) (by omega) (by omega)).mp (Or.inr ⟨by omega, by omega, h1, h2⟩)
+  have hbot : botC T r c B1.leaves B2.leaves :=
+    ⟨A1, Or.inl (fun y hy => (mem_filter.mp hy).2), A1card,
+      fun y hy => gt_c y (mem_filter.mp hy).1, hinc⟩
+  by_cases hlo : loF c B1.leaves B2.leaves
+  · right
+    refine ⟨⟨?_, ⟨a, (mem_filter.mp haA).2, gt_c a (mem_filter.mp haA).1⟩, ?_,
+      ⟨a', ha'B, gt_c a' ha'S⟩⟩, hbot⟩
+    · exact hlo.2 ⟨a', ha'B, gt_c a' ha'S⟩
+    · exact hlo.1 ⟨a, (mem_filter.mp haA).2, gt_c a (mem_filter.mp haA).1⟩
+  · exact Or.inl hlo
+
+/-- **Lemma 5(b).** An agreement set with `r + 1` leaves contains a leaf `c` (its smallest leaf)
+that is not lower-free, or mixed and bottom-critical. -/
+lemma L5b (hT : T.WF) (hS : Small T (r + 1)) (hr : 3 ≤ r) {S : Finset ℕ} (hSs : S ⊆ T.leaves)
+    (hag : AgS T S) (hcard : S.card = r + 1) :
+    ∃ c ∈ S, ∀ B1 B2, Dec T c B1 B2 → ¬ loF c B1.leaves B2.leaves ∨
+      (mixed c B1.leaves B2.leaves ∧ botC T r c B1.leaves B2.leaves) := by
+  have hne : S.Nonempty := card_pos.mp (by omega)
+  refine ⟨S.min' hne, min'_mem S hne, fun B1 B2 hD => ?_⟩
+  set c := S.min' hne with hc
+  have hcS : c ∈ S := min'_mem S hne
+  have hmin : ∀ y ∈ S, c ≤ y := fun y hy => min'_le S y hy
+  have hcov : ∀ y ∈ S.erase c, y ∈ B1.leaves ∨ y ∈ B2.leaves := fun y hy =>
+    hD.side (hSs (mem_of_mem_erase hy)) (ne_of_mem_erase hy)
+  have hS'card : (S.erase c).card = r := by rw [card_erase_of_mem hcS, hcard]; rfl
+  set A1 := (S.erase c).filter (· ∈ B1.leaves) with hA1
+  set A2 := (S.erase c).filter (· ∈ B2.leaves) with hA2
+  have hsplit : (S.erase c).card = A1.card + A2.card := split_card hD.disj hcov
+  have hcov' : ∀ y ∈ S.erase c, y ∈ B2.leaves ∨ y ∈ B1.leaves := fun y hy => (hcov y hy).symm
+  rcases Nat.eq_zero_or_pos A2.card with h0 | h0
+  · left
+    refine L5b_case1 hT hS hSs hag hcard hcS hmin hD ?_ (card_pos.mp (by omega))
+    intro y hy
+    rcases hcov y hy with h | h
+    · exact h
+    · exact absurd (card_eq_zero.mp h0 ▸ (mem_filter.mpr ⟨hy, h⟩ : y ∈ A2)) (notMem_empty y)
+  rcases Nat.eq_zero_or_pos A1.card with h1 | h1
+  · left
+    rw [loF_comm]
+    refine L5b_case1 hT hS hSs hag hcard hcS hmin hD.swap ?_ (card_pos.mp (by omega))
+    intro y hy
+    rcases hcov y hy with h | h
+    · exact absurd (card_eq_zero.mp h1 ▸ (mem_filter.mpr ⟨hy, h⟩ : y ∈ A1)) (notMem_empty y)
+    · exact h
+  by_cases hA : 2 ≤ A1.card
+  · obtain ⟨a', ha'⟩ := card_pos.mp h0
+    exact L5b_core hT hag hcard hcS hmin hD hcov hA ⟨a', (mem_filter.mp ha').1,
+      (mem_filter.mp ha').2⟩
+  · obtain ⟨a', ha'⟩ := card_pos.mp h1
+    have := L5b_core hT hag hcard hcS hmin hD.swap hcov' (by rw [← hA2]; omega)
+      ⟨a', (mem_filter.mp ha').1, (mem_filter.mp ha').2⟩
+    rwa [loF_comm, mixed_comm, botC_comm] at this
+
+end L5
+
+end OneCat
+
+-- ===== Part: Upper2 =====
+
+/-!
+# The upper bound, part 2: the leaves of `M` (cherries), Lemma 4, Proposition 6, and the
+main theorem
+-/
+
+open Finset
+
+namespace OneCat
+
+open BT
+
+/-! ### Cherries next to a leaf -/
+
+/-- `Ch T y u v`: the two leaves `u, v` form one branch of the leaf `y`. Recorded by the
+quartets that this implies. -/
+structure Ch (T : BT) (y u v : ℕ) : Prop where
+  mu : u ∈ T.leaves
+  mv : v ∈ T.leaves
+  my : y ∈ T.leaves
+  uv : u ≠ v
+  yu : y ≠ u
+  yv : y ≠ v
+  ch : ∀ s ∈ T.leaves, ∀ t ∈ T.leaves, s ≠ u → s ≠ v → t ≠ u → t ≠ v → s ≠ t → T.Qt u v s t
+  sp : ∀ w, (w = u ∨ w = v) → ∀ s ∈ T.leaves, ∀ t ∈ T.leaves, s ≠ u → s ≠ v → s ≠ y →
+    t ≠ u → t ≠ v → t ≠ y → T.Qt s t y w
+  rep : ∀ w, (w = u ∨ w = v) → ∀ a ∈ T.leaves, ∀ b ∈ T.leaves, ∀ d ∈ T.leaves,
+    a ≠ u → a ≠ v → a ≠ y → b ≠ u → b ≠ v → b ≠ y → d ≠ u → d ≠ v → d ≠ y →
+    (T.Qt y a b d ↔ T.Qt w a b d)
+
+lemma ch_of_dec {T : BT} {y u v : ℕ} {B B' : BT} (hD : Dec T y B B') (hB' : B'.leaves = {u, v})
+    (huv : u ≠ v) : Ch T y u v := by
+  have uB' : u ∈ B'.leaves := by rw [hB']; simp
+  have vB' : v ∈ B'.leaves := by rw [hB']; simp
+  have mB : ∀ s ∈ T.leaves, s ≠ u → s ≠ v → s ≠ y → s ∈ B.leaves := fun s hs h1 h2 h3 =>
+    (hD.side hs h3).resolve_right (by rw [hB']; simp [h1, h2])
+  have m1 : ∀ p ∈ B.leaves, p ∈ (node B B').leaves := fun p hp => mem_union_left _ hp
+  have m2 : ∀ p ∈ B'.leaves, p ∈ (node B B').leaves := fun p hp => mem_union_right _ hp
+  have wB' : ∀ w, (w = u ∨ w = v) → w ∈ B'.leaves := by
+    rintro w (rfl | rfl)
+    · exact uB'
+    · exact vB'
+  refine ⟨hD.inT2 uB', hD.inT2 vB', hD.cmem, huv, fun e => hD.c_nmem2 (by rw [e]; exact uB'),
+    fun e => hD.c_nmem2 (by rw [e]; exact vB'), ?_, ?_, ?_⟩
+  · intro s hs t ht hsu hsv htu htv hst
+    by_cases hsy : s = y
+    · rw [hsy]
+      have tB := mB t ht htu htv (fun e => hst (hsy.trans e.symm))
+      exact (hD.qt_c (m2 u uB') (m2 v vB') (m1 t tB)).mpr (trip_RRL uB' vB' tB)
+    by_cases hty : t = y
+    · rw [hty]
+      have sB := mB s hs hsu hsv hsy
+      exact Qt_swap34 ((hD.qt_c (m2 u uB') (m2 v vB') (m1 s sB)).mpr (trip_RRL uB' vB' sB))
+    have sB := mB s hs hsu hsv hsy
+    have tB := mB t ht htu htv hty
+    exact (hD.qt_in (m2 u uB') (m2 v vB') (m1 s sB) (m1 t tB)).mpr
+      (Or.inl ⟨trip_RRL uB' vB' sB, trip_RRL uB' vB' tB⟩)
+  · intro w hw s hs t ht h1 h2 h3 h4 h5 h6
+    have sB := mB s hs h1 h2 h3
+    have tB := mB t ht h4 h5 h6
+    exact (hD.qt_c (m1 s sB) (m1 t tB) (m2 w (wB' w hw))).mpr (trip_LLR sB tB (wB' w hw))
+  · intro w hw a ha b hb d hd h1 h2 h3 h4 h5 h6 h7 h8 h9
+    have aB := mB a ha h1 h2 h3
+    have bB := mB b hb h4 h5 h6
+    have dB := mB d hd h7 h8 h9
+    have hwB := wB' w hw
+    rw [Qt_comm, hD.qt_c (m1 b bB) (m1 d dB) (m1 a aB), hD.qt_in (m2 w hwB) (m1 a aB) (m1 b bB)
+      (m1 d dB)]
+    unfold Qt
+    constructor
+    · intro h; exact Or.inr ⟨trip_LLR bB dB hwB, h⟩
+    · rintro (⟨h, -⟩ | ⟨-, h⟩)
+      · exact absurd h (not_trip_RL hwB aB hD.disj)
+      · exact h
+
+lemma Ch.symm {T : BT} {y u v : ℕ} (h : Ch T y u v) : Ch T y v u :=
+  ⟨h.mv, h.mu, h.my, h.uv.symm, h.yv, h.yu,
+    fun s hs t ht h1 h2 h3 h4 h5 => Qt_swap12 (h.ch s hs t ht h2 h1 h4 h3 h5),
+    fun w hw s hs t ht h1 h2 h3 h4 h5 h6 => h.sp w hw.symm s hs t ht h2 h1 h3 h5 h4 h6,
+    fun w hw a ha b hb d hd h1 h2 h3 h4 h5 h6 h7 h8 h9 =>
+      h.rep w hw.symm a ha b hb d hd h2 h1 h3 h5 h4 h6 h8 h7 h9⟩
+
+/-- A leaf of a cherry is not mixed: one of its branches is the other leaf of the cherry. -/
+lemma notMixed {T : BT} (hT : T.WF) {y u v : ℕ} (hc : Ch T y u v) {C1 C2 : BT}
+    (hD : Dec T u C1 C2) : ¬ mixed u C1.leaves C2.leaves := by
+  have key : ∀ {C1 C2 : BT}, Dec T u C1 C2 → v ∈ C1.leaves → ∀ p ∈ C1.leaves, p = v := by
+    intro C1 C2 hD hv p hp
+    by_contra hpv
+    obtain ⟨w, hw⟩ := leaves_nonempty C2
+    have hpu : p ≠ u := fun e => hD.c_nmem1 (by rw [← e]; exact hp)
+    have hwu : w ≠ u := fun e => hD.c_nmem2 (by rw [← e]; exact hw)
+    have hwv : w ≠ v := fun e => disjoint_left.mp hD.disj hv (by rw [← e]; exact hw)
+    have hpw : p ≠ w := fun e => disjoint_left.mp hD.disj hp (by rw [e]; exact hw)
+    have m1 : ∀ q ∈ C1.leaves, q ∈ (node C1 C2).leaves := fun q hq => mem_union_left _ hq
+    have m2 : ∀ q ∈ C2.leaves, q ∈ (node C1 C2).leaves := fun q hq => mem_union_right _ hq
+    have q1 : T.Qt v p u w := (hD.qt_c (m1 v hv) (m1 p hp) (m2 w hw)).mpr (trip_LLR hv hp hw)
+    have q2 : T.Qt u v p w := hc.ch p (hD.inT1 hp) w (hD.inT2 hw) hpu hpv hwu hwv hpw
+    exact Qt_excl hT hc.uv hwu.symm hpu.symm hwv.symm (Ne.symm hpv) hpw.symm (Qt_swap34 q2)
+      (Qt_swap q1)
+  intro hmix
+  rcases hD.side hc.mv hc.uv.symm with hv | hv
+  · obtain ⟨x1, hx1, h1⟩ := hmix.1
+    obtain ⟨x2, hx2, h2⟩ := hmix.2.1
+    have e1 := key hD hv x1 hx1
+    have e2 := key hD hv x2 hx2
+    omega
+  · obtain ⟨x1, hx1, h1⟩ := hmix.2.2.1
+    obtain ⟨x2, hx2, h2⟩ := hmix.2.2.2
+    have e1 := key hD.swap hv x1 hx1
+    have e2 := key hD.swap hv x2 hx2
+    omega
+
+lemma card_four_le (a b c d : ℕ) : ({a, b, c, d} : Finset ℕ).card ≤ 4 := by
+  apply (card_insert_le _ _).trans
+  apply Nat.succ_le_succ
+  apply (card_insert_le _ _).trans
+  apply Nat.succ_le_succ
+  apply (card_insert_le _ _).trans
+  simp
+
+/-- Two leaves `y ≠ y'` whose cherries share a leaf: impossible if the tree has at least five
+leaves. -/
+lemma ch_disj {T : BT} (hT : T.WF) (h5 : 5 ≤ T.leaves.card) {y y' u v v' : ℕ}
+    (hc : Ch T y u v) (hc' : Ch T y' u v') (hyy : y ≠ y') (h1 : y' ≠ v) (h2 : y ≠ v') : False := by
+  by_cases hvv : v = v'
+  · subst hvv
+    obtain ⟨w, hw, hwn⟩ := exists_mem_notMem_of_card_lt_card
+      (lt_of_le_of_lt (card_four_le u v y y') (by omega : 4 < T.leaves.card))
+    simp only [mem_insert, mem_singleton, not_or] at hwn
+    obtain ⟨hwu, hwv, hwy, hwy'⟩ := hwn
+    have q1 : T.Qt y' w y u := hc.sp u (Or.inl rfl) y' hc'.my w hw hc'.yu h1 (Ne.symm hyy)
+      hwu hwv hwy
+    have q2 : T.Qt y w y' u := hc'.sp u (Or.inl rfl) y hc.my w hw hc.yu h2 hyy hwu hwv hwy'
+    exact Qt_excl hT (Ne.symm hwy') hc'.yu (Ne.symm hyy) hwu hwy hc.yu.symm (Qt_swap34 q1)
+      (Qt_swap34 (Qt_swap q2))
+  · have q1 : T.Qt u v v' y' := hc.ch v' hc'.mv y' hc'.my hc'.uv.symm (Ne.symm hvv) hc'.yu h1
+      hc'.yv.symm
+    have q2 : T.Qt u v' v y' := hc'.ch v hc.mv y' hc'.my hc.uv.symm hvv hc'.yu hc'.yv h1.symm
+    exact Qt_excl hT hc.uv hc'.uv hc'.yu.symm hvv h1.symm hc'.yv.symm q1 q2
+
+/-! ### The leaves of `M` have cherries -/
+
+section M
+
+variable {T : BT} {r : ℕ}
+
+lemma cherry_core (hT : T.WF) (hS : Small T (r + 1)) (hr : 3 ≤ r) {y : ℕ} {B B' : BT}
+    (hD : Dec T y B B') {Y : Finset ℕ} (hY : Y ⊆ B.leaves) (hYc : Y.card = r - 1)
+    (hYlt : ∀ p ∈ Y, p < y) (hYd : DecAt T y Y) (hmix : mixed y B.leaves B'.leaves)
+    (hbot : botC T r y B.leaves B'.leaves) : ∃ x z, x < y ∧ y < z ∧ B'.leaves = {x, z} := by
+  have sub2 : ∀ {X : BT} {a b : ℕ}, a ∈ X.leaves → b ∈ X.leaves → ({a, b} : Finset ℕ) ⊆ X.leaves :=
+    fun ha hb p hp => by
+      simp only [mem_insert, mem_singleton] at hp
+      rcases hp with rfl | rfl
+      · exact ha
+      · exact hb
+  have up1 : ∀ z1 ∈ B'.leaves, ∀ z2 ∈ B'.leaves, y < z1 → y < z2 → z1 = z2 := by
+    have key : ∀ a ∈ B'.leaves, ∀ b ∈ B'.leaves, y < a → a < b → False := by
+      intro a ha b hb hya hab
+      have hag := ext2 hD hY (sub2 ha hb) hYlt
+        (by intro p hp; simp only [mem_insert, mem_singleton] at hp; rcases hp with rfl | rfl <;> omega)
+        hYd incAt_two
+      have hsub : insert y (Y ∪ {a, b}) ⊆ T.leaves :=
+        insert_subset hD.cmem (union_subset (fun p hp => hD.inT1 (hY hp))
+          (fun p hp => hD.inT2 (sub2 ha hb hp)))
+      have hc := hS _ hsub hag
+      have hdisj : Disjoint Y {a, b} := disjoint_left.mpr fun p hp hp' =>
+        disjoint_left.mp hD.disj (hY hp) (sub2 ha hb hp')
+      have hyn : y ∉ Y ∪ {a, b} := by
+        simp only [mem_union, mem_insert, mem_singleton, not_or]
+        exact ⟨fun h => by have := hYlt y h; omega, by omega, by omega⟩
+      rw [card_insert_of_notMem hyn, card_union_of_disjoint hdisj, hYc, card_pair (ne_of_lt hab)]
+        at hc
+      omega
+    intro z1 h1 z2 h2 l1 l2
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · exact key z1 h1 z2 h2 l1 h
+    · exact key z2 h2 z1 h1 l2 h
+  obtain ⟨Z, hZsub, hZc, hZgt, hZi⟩ := hbot
+  have hZB : Z ⊆ B.leaves := hZsub.resolve_right fun hZ' => by
+    obtain ⟨a, ha, b, hb, hab⟩ := one_lt_card.mp (by omega : 1 < Z.card)
+    exact hab (up1 a (hZ' ha) b (hZ' hb) (hZgt a ha) (hZgt b hb))
+  have dn1 : ∀ x1 ∈ B'.leaves, ∀ x2 ∈ B'.leaves, x1 < y → x2 < y → x1 = x2 := by
+    have key : ∀ a ∈ B'.leaves, ∀ b ∈ B'.leaves, a < b → b < y → False := by
+      intro a ha b hb hab hby
+      have hag := ext2 hD.swap (sub2 ha hb) hZB
+        (by intro p hp; simp only [mem_insert, mem_singleton] at hp; rcases hp with rfl | rfl <;> omega)
+        hZgt decAt_two hZi
+      have hsub : insert y ({a, b} ∪ Z) ⊆ T.leaves :=
+        insert_subset hD.cmem (union_subset (fun p hp => hD.inT2 (sub2 ha hb hp))
+          (fun p hp => hD.inT1 (hZB hp)))
+      have hc := hS _ hsub hag
+      have hdisj : Disjoint {a, b} Z := disjoint_left.mpr fun p hp hp' =>
+        disjoint_left.mp hD.disj (hZB hp') (sub2 ha hb hp)
+      have hyn : y ∉ {a, b} ∪ Z := by
+        simp only [mem_union, mem_insert, mem_singleton, not_or]
+        exact ⟨⟨by omega, by omega⟩, fun h => by have := hZgt y h; omega⟩
+      rw [card_insert_of_notMem hyn, card_union_of_disjoint hdisj, hZc, card_pair (ne_of_lt hab)]
+        at hc
+      omega
+    intro x1 h1 x2 h2 l1 l2
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · exact key x1 h1 x2 h2 h l2
+    · exact key x2 h2 x1 h1 h l1
+  obtain ⟨x, hx, hxy⟩ := hmix.2.2.1
+  obtain ⟨z, hz, hyz⟩ := hmix.2.2.2
+  refine ⟨x, z, hxy, hyz, ?_⟩
+  ext p
+  simp only [mem_insert, mem_singleton]
+  constructor
+  · intro hp
+    have hpy : p ≠ y := fun e => hD.c_nmem2 (by rw [← e]; exact hp)
+    rcases lt_or_gt_of_ne hpy with h | h
+    · exact Or.inl (dn1 p hp x hx h hxy)
+    · exact Or.inr (up1 p hp z hz h hyz)
+  · rintro (rfl | rfl)
+    · exact hx
+    · exact hz
+
+/-- A leaf of `M` (mixed, top- and bottom-critical) has a cherry `{x, z}` with `x < y < z` as
+one branch. -/
+lemma ch_of_M (hT : T.WF) (hS : Small T (r + 1)) (hr : 3 ≤ r) {y : ℕ} {B1 B2 : BT}
+    (hD : Dec T y B1 B2) (hmix : mixed y B1.leaves B2.leaves) (htop : topC T r y B1.leaves B2.leaves)
+    (hbot : botC T r y B1.leaves B2.leaves) : ∃ x z, x < y ∧ y < z ∧ Ch T y x z := by
+  obtain ⟨Y, hYs, hYc, hYlt, hYd⟩ := htop
+  rcases hYs with hY | hY
+  · obtain ⟨x, z, h1, h2, h3⟩ := cherry_core hT hS hr hD hY hYc hYlt hYd hmix hbot
+    exact ⟨x, z, h1, h2, ch_of_dec hD h3 (by omega)⟩
+  · obtain ⟨x, z, h1, h2, h3⟩ := cherry_core hT hS hr hD.swap hY hYc hYlt hYd
+      (mixed_comm.mp hmix) (botC_comm.mp hbot)
+    exact ⟨x, z, h1, h2, ch_of_dec hD.swap h3 (by omega)⟩
+
+/-- An agreement set with `r` leaves in `M`, extended by the outer cherry leaves of its
+smallest and largest leaf, gives an agreement set with `r + 2` leaves: impossible. -/
+lemma M_ext (hT : T.WF) (hS : Small T (r + 1)) (hr : 3 ≤ r) {S : Finset ℕ} (hSs : S ⊆ T.leaves)
+    (hag : AgS T S) (hcard : S.card = r)
+    (cherry : ∀ y ∈ S, ∃ x z, x < y ∧ y < z ∧ Ch T y x z)
+    (nm : ∀ s ∈ S, ∀ y x z, Ch T y x z → s ≠ x ∧ s ≠ z)
+    (disj : ∀ y ∈ S, ∀ y' ∈ S, y ≠ y' → ∀ x z x' z', Ch T y x z → Ch T y' x' z' →
+      x ≠ x' ∧ x ≠ z' ∧ z ≠ x' ∧ z ≠ z') : False := by
+  have hne : S.Nonempty := card_pos.mp (by omega)
+  obtain ⟨c1, m1, lo⟩ : ∃ c ∈ S, ∀ y ∈ S, c ≤ y :=
+    ⟨S.min' hne, min'_mem S hne, fun y hy => min'_le S y hy⟩
+  obtain ⟨cr, mr, hi⟩ : ∃ c ∈ S, ∀ y ∈ S, y ≤ c :=
+    ⟨S.max' hne, max'_mem S hne, fun y hy => le_max' S y hy⟩
+  have h1r : c1 < cr := by
+    obtain ⟨a, ha, b, hb, hab⟩ := one_lt_card.mp (by omega : 1 < S.card)
+    rcases lt_or_gt_of_ne hab with h | h
+    · exact lt_of_le_of_lt (lo a ha) (lt_of_lt_of_le h (hi b hb))
+    · exact lt_of_le_of_lt (lo b hb) (lt_of_lt_of_le h (hi a ha))
+  obtain ⟨x, z1, hx, hz1, hc1⟩ := cherry c1 m1
+  obtain ⟨x2, z, hx2, hz, hcr⟩ := cherry cr mr
+  have xS : ∀ s ∈ S, s ≠ x ∧ s ≠ z1 := fun s hs => nm s hs c1 x z1 hc1
+  have zS : ∀ s ∈ S, s ≠ x2 ∧ s ≠ z := fun s hs => nm s hs cr x2 z hcr
+  obtain ⟨dxx2, dxz, dz1x2, dz1z⟩ := disj c1 m1 cr mr (ne_of_lt h1r) x z1 x2 z hc1 hcr
+  have xlt : ∀ s ∈ S, x < s := fun s hs => lt_of_lt_of_le hx (lo s hs)
+  have zgt : ∀ s ∈ S, s < z := fun s hs => lt_of_le_of_lt (hi s hs) hz
+  have hxS : x ∉ S := fun h => by have := xlt x h; omega
+  have hzS : z ∉ S := fun h => by have := zgt z h; omega
+  have hxz : x < z := lt_trans hx (lt_trans h1r hz)
+  have xT := hc1.mu
+  have zT := hcr.mv
+  have c1T := hSs m1
+  have crT := hSs mr
+  have hag' : AgS T (insert x (insert z S)) := by
+    have bnd : ∀ p ∈ insert x (insert z S), x ≤ p ∧ p ≤ z := by
+      intro p hp
+      rcases mem_insert.mp hp with rfl | hp
+      · omega
+      rcases mem_insert.mp hp with rfl | hp
+      · omega
+      · exact ⟨(xlt p hp).le, (zgt p hp).le⟩
+    intro a ha b hb d hd e he e1 e2 e3
+    have bnda := bnd a ha
+    have bnde := bnd e he
+    have hb' : b ∈ S := by
+      rcases mem_insert.mp hb with h | hb
+      · omega
+      rcases mem_insert.mp hb with h | hb
+      · omega
+      · exact hb
+    have hd' : d ∈ S := by
+      rcases mem_insert.mp hd with h | hd
+      · omega
+      rcases mem_insert.mp hd with h | hd
+      · omega
+      · exact hd
+    have ha' : a = x ∨ a ∈ S := by
+      rcases mem_insert.mp ha with h | ha
+      · exact Or.inl h
+      rcases mem_insert.mp ha with h | ha
+      · omega
+      · exact Or.inr ha
+    have he' : e = z ∨ e ∈ S := by
+      rcases mem_insert.mp he with h | he
+      · omega
+      rcases mem_insert.mp he with h | he
+      · exact Or.inl h
+      · exact Or.inr he
+    have bT := hSs hb'
+    have dT := hSs hd'
+    have f1 := xlt b hb'
+    have f2 := xlt d hd'
+    have f3 := zgt b hb'
+    have f4 := zgt d hd'
+    have f5 := lo b hb'
+    have f6 := lo d hd'
+    have f7 := hi b hb'
+    have f8 := hi d hd'
+    have bx := xS b hb'
+    have dx := xS d hd'
+    have bz := zS b hb'
+    have dz := zS d hd'
+    rcases ha' with hax | ha' <;> rcases he' with hez | he'
+    · rw [hax, hez]
+      by_cases hb1 : b = c1 <;> by_cases hdr : d = cr
+      · rw [hb1, hdr]
+        have q := hc1.sp x (Or.inl rfl) cr crT z zT (xS cr mr).1 (xS cr mr).2 (by omega)
+          (by omega) (Ne.symm dz1z) (by omega)
+        exact Qt_swap12 (Qt_swap q)
+      · rw [hb1]
+        have q := hc1.sp x (Or.inl rfl) d dT z zT dx.1 dx.2 (by omega) (by omega)
+          (Ne.symm dz1z) (by omega)
+        exact Qt_swap12 (Qt_swap q)
+      · rw [hdr]
+        exact hcr.sp z (Or.inr rfl) x xT b bT dxx2 (by omega) (by omega) bz.1 bz.2 (by omega)
+      · have q := hag c1 m1 b hb' d hd' cr mr (by omega) e2 (by omega)
+        have q1 := (hc1.rep x (Or.inl rfl) b bT d dT cr crT bx.1 bx.2 (by omega) dx.1 dx.2
+          (by omega) (xS cr mr).1 (xS cr mr).2 (by omega)).mp q
+        have q2 : T.Qt cr d x b := Qt_swap12 (Qt_swap q1)
+        have q3 := (hcr.rep z (Or.inr rfl) d dT x xT b bT dz.1 dz.2 (by omega) dxx2 (by omega)
+          (by omega) bz.1 bz.2 (by omega)).mp q2
+        exact Qt_swap (Qt_swap12 q3)
+    · rw [hax]
+      have eT := hSs he'
+      have ex := xS e he'
+      have g1 := xlt e he'
+      have g2 := lo e he'
+      by_cases hb1 : b = c1
+      · rw [hb1]
+        have q := hc1.sp x (Or.inl rfl) d dT e eT dx.1 dx.2 (by omega) ex.1 ex.2 (by omega)
+        exact Qt_swap12 (Qt_swap q)
+      · have q := hag c1 m1 b hb' d hd' e he' (by omega) e2 e3
+        exact (hc1.rep x (Or.inl rfl) b bT d dT e eT bx.1 bx.2 (by omega) dx.1 dx.2 (by omega)
+          ex.1 ex.2 (by omega)).mp q
+    · rw [hez]
+      have aT := hSs ha'
+      have az := zS a ha'
+      have g1 := zgt a ha'
+      have g2 := hi a ha'
+      by_cases hdr : d = cr
+      · rw [hdr]
+        exact hcr.sp z (Or.inr rfl) a aT b bT az.1 az.2 (by omega) bz.1 bz.2 (by omega)
+      · have q := hag a ha' b hb' d hd' cr mr e1 e2 (by omega)
+        have q' : T.Qt cr d a b := Qt_swap12 (Qt_swap q)
+        have r' := (hcr.rep z (Or.inr rfl) d dT a aT b bT dz.1 dz.2 (by omega) az.1 az.2
+          (by omega) bz.1 bz.2 (by omega)).mp q'
+        exact Qt_swap (Qt_swap12 r')
+    · exact hag a ha' b hb' d hd' e he' e1 e2 e3
+  have := hS _ (insert_subset xT (insert_subset zT hSs)) hag'
+  rw [card_insert_of_notMem (by simp [hxS, ne_of_lt hxz]), card_insert_of_notMem hzS, hcard]
+    at this
+  omega
+
+end M
+
+/-! ### Lemma 4: `U(2) ≤ 5` -/
+
+lemma desc {R : BT} (hR : R.WF)
+    (NT : ∀ p ∈ R.leaves, ∀ q ∈ R.leaves, ∀ s ∈ R.leaves, p < q → q < s → ¬ R.trip p q s)
+    {X : BT} (hX : Sub X R) (h2 : 2 ≤ X.leaves.card) :
+    ∃ d Y, Sub Y X ∧ X.leaves = insert d Y.leaves ∧ d ∉ Y.leaves ∧
+      ∀ p ∈ Y.leaves, ∀ q ∈ Y.leaves, R.trip p q d := by
+  cases X with
+  | leaf a => simp at h2
+  | node A B =>
+    have hw : (node A B).WF := hX.wf hR
+    obtain ⟨-, -, dAB⟩ := hw
+    have sR := hX.leaves_subset
+    have tr : ∀ p q s, p ∈ (node A B).leaves → q ∈ (node A B).leaves → s ∈ (node A B).leaves →
+        (node A B).trip p q s → R.trip p q s := fun p q s hp hq hs h =>
+      (hX.trip_iff hR hp hq hs).mpr h
+    have mA : ∀ p ∈ A.leaves, p ∈ (node A B).leaves := fun p hp => mem_union_left _ hp
+    have mB : ∀ p ∈ B.leaves, p ∈ (node A B).leaves := fun p hp => mem_union_right _ hp
+    by_cases hA : 2 ≤ A.leaves.card
+    · by_cases hB : 2 ≤ B.leaves.card
+      · exfalso
+        have key : ∀ a1 ∈ A.leaves, ∀ a2 ∈ A.leaves, ∀ b1 ∈ B.leaves, ∀ b2 ∈ B.leaves,
+            a1 < a2 → b1 < b2 → False := by
+          intro a1 ha1 a2 ha2 b1 hb1 b2 hb2 h1 h2
+          have t1 := tr a1 a2 b2 (mA _ ha1) (mA _ ha2) (mB _ hb2) (trip_LLR ha1 ha2 hb2)
+          have t2 := tr b1 b2 a2 (mB _ hb1) (mB _ hb2) (mA _ ha2) (trip_RRL hb1 hb2 ha2)
+          have n1 : a2 ≠ b2 := fun e => disjoint_left.mp dAB ha2 (by rw [e]; exact hb2)
+          rcases lt_or_gt_of_ne n1 with h | h
+          · exact NT a1 (sR (mA _ ha1)) a2 (sR (mA _ ha2)) b2 (sR (mB _ hb2)) h1 h t1
+          · exact NT b1 (sR (mB _ hb1)) b2 (sR (mB _ hb2)) a2 (sR (mA _ ha2)) h2 h t2
+        obtain ⟨a1, ha1, a2, ha2, ha⟩ := one_lt_card.mp hA
+        obtain ⟨b1, hb1, b2, hb2, hb⟩ := one_lt_card.mp hB
+        rcases lt_or_gt_of_ne ha with h1 | h1 <;> rcases lt_or_gt_of_ne hb with h2 | h2
+        · exact key a1 ha1 a2 ha2 b1 hb1 b2 hb2 h1 h2
+        · exact key a1 ha1 a2 ha2 b2 hb2 b1 hb1 h1 h2
+        · exact key a2 ha2 a1 ha1 b1 hb1 b2 hb2 h1 h2
+        · exact key a2 ha2 a1 ha1 b2 hb2 b1 hb1 h1 h2
+      · obtain ⟨d, hd⟩ : ∃ d, B.leaves = {d} :=
+          card_eq_one.mp (by have := card_pos.mpr (leaves_nonempty B); omega)
+        have hdB : d ∈ B.leaves := by rw [hd]; simp
+        refine ⟨d, A, Sub.left B (Sub.refl A), ?_, ?_, ?_⟩
+        · rw [leaves_node, hd, union_comm, insert_eq]
+        · exact fun h => disjoint_left.mp dAB h hdB
+        · intro p hp q hq
+          exact tr p q d (mA _ hp) (mA _ hq) (mB _ hdB) (trip_LLR hp hq hdB)
+    · obtain ⟨d, hd⟩ : ∃ d, A.leaves = {d} :=
+        card_eq_one.mp (by have := card_pos.mpr (leaves_nonempty A); omega)
+      have hdA : d ∈ A.leaves := by rw [hd]; simp
+      refine ⟨d, B, Sub.right A (Sub.refl B), ?_, ?_, ?_⟩
+      · rw [leaves_node, hd, insert_eq]
+      · exact fun h => disjoint_left.mp dAB hdA h
+      · intro p hp q hq
+        exact tr p q d (mB _ hp) (mB _ hq) (mA _ hdA) (trip_RRL hp hq hdA)
+
+lemma NT_of_small {T : BT} (hS : Small T 3) {c : ℕ} {B1 B2 : BT} (hD : Dec T c B1 B2)
+    (hcmax : ∀ p ∈ T.leaves, p ≤ c) :
+    ∀ p ∈ (node B1 B2).leaves, ∀ q ∈ (node B1 B2).leaves, ∀ s ∈ (node B1 B2).leaves,
+      p < q → q < s → ¬ (node B1 B2).trip p q s := by
+  intro p hp q hq s hs h1 h2 t
+  have hsc : s < c := lt_of_le_of_ne (hcmax s (hD.inT hs)) (fun e => hD.c_nmem (e ▸ hs))
+  have q4 : T.Qt p q s c := Qt_swap34 ((hD.qt_c hp hq hs).mpr t)
+  have hsub : ({p, q, s, c} : Finset ℕ) ⊆ T.leaves := by
+    intro x hx
+    simp only [mem_insert, mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl | rfl
+    · exact hD.inT hp
+    · exact hD.inT hq
+    · exact hD.inT hs
+    · exact hD.cmem
+  have := hS _ hsub (agS4 h1 h2 hsc q4)
+  rw [card4 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)] at this
+  omega
+
+lemma L4_core {T : BT} (hS : Small T 3) {c : ℕ} {B1 B2 : BT} (hD : Dec T c B1 B2)
+    (hcmax : ∀ p ∈ T.leaves, p ≤ c) {d d' d'' e f : ℕ} {Y1 Y2 Y3 : Finset ℕ}
+    (hY1 : Y1 ⊆ (node B1 B2).leaves) (hY2 : Y2 ⊆ Y1) (hY3 : Y3 ⊆ Y2)
+    (hd : d ∈ (node B1 B2).leaves) (hd' : d' ∈ Y1) (hd'' : d'' ∈ Y2) (he : e ∈ Y3) (hf : f ∈ Y3)
+    (nd : d ∉ Y1) (nd' : d' ∉ Y2) (nd'' : d'' ∉ Y3) (hef : e < f)
+    (t1 : ∀ p ∈ Y1, ∀ q ∈ Y1, (node B1 B2).trip p q d)
+    (t2 : ∀ p ∈ Y2, ∀ q ∈ Y2, (node B1 B2).trip p q d')
+    (t3 : ∀ p ∈ Y3, ∀ q ∈ Y3, (node B1 B2).trip p q d'') : False := by
+  have NT := NT_of_small hS hD hcmax
+  have nt2 : ∀ p ∈ (node B1 B2).leaves, ∀ q ∈ (node B1 B2).leaves, ∀ s ∈ (node B1 B2).leaves,
+      (node B1 B2).trip p q s → ¬ (p < q ∧ q < s) ∧ ¬ (q < p ∧ p < s) :=
+    fun p hp q hq s hs t => ⟨fun h => NT p hp q hq s hs h.1 h.2 t,
+      fun h => NT q hq p hp s hs h.1 h.2 (trip_symm t)⟩
+  have four : ∀ p q s t, p ∈ (node B1 B2).leaves → q ∈ (node B1 B2).leaves →
+      s ∈ (node B1 B2).leaves → t ∈ (node B1 B2).leaves → p ≠ q → s ≠ t → p < s → p < t →
+      q < s → q < t → (node B1 B2).Qt p q s t → False := by
+    intro p q s t hp hq hs ht hpq hst h1 h2 h3 h4 qq
+    have q4 : T.Qt p q s t := (hD.qt_in hp hq hs ht).mpr qq
+    have hsub : ({p, q, s, t} : Finset ℕ) ⊆ T.leaves := by
+      intro x hx
+      simp only [mem_insert, mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact hD.inT hp
+      · exact hD.inT hq
+      · exact hD.inT hs
+      · exact hD.inT ht
+    have := hS _ hsub (agS4' hpq hst h1 h2 h3 h4 q4)
+    rw [card4 hpq (by omega) (by omega) (by omega) (by omega) hst] at this
+    omega
+  have e2 := hY3 he
+  have f2 := hY3 hf
+  have e1 := hY2 e2
+  have f1 := hY2 f2
+  have d''1 := hY2 hd''
+  have r1 : ∀ p ∈ Y1, p ∈ (node B1 B2).leaves := fun p hp => hY1 hp
+  have n1 : d ≠ d' := fun h => nd (h ▸ hd')
+  have n2 : d ≠ d'' := fun h => nd (h ▸ d''1)
+  have n3 : d ≠ e := fun h => nd (h ▸ e1)
+  have n4 : d ≠ f := fun h => nd (h ▸ f1)
+  have n5 : d' ≠ d'' := fun h => nd' (h ▸ hd'')
+  have n6 : d' ≠ e := fun h => nd' (h ▸ e2)
+  have n7 : d' ≠ f := fun h => nd' (h ▸ f2)
+  have n8 : d'' ≠ e := fun h => nd'' (h ▸ he)
+  have n9 : d'' ≠ f := fun h => nd'' (h ▸ hf)
+  have k3 := nt2 e (r1 e e1) f (r1 f f1) d'' (r1 d'' d''1) (t3 e he f hf)
+  have k2 := nt2 d'' (r1 d'' d''1) e (r1 e e1) d' (r1 d' hd') (t2 d'' hd'' e e2)
+  have k1 := nt2 e (r1 e e1) d' (r1 d' hd') d hd (t1 e e1 d' hd')
+  have Q1 : (node B1 B2).Qt d' d'' e f := Or.inr ⟨t2 e e2 f f2, t3 e he f hf⟩
+  have Q2 : (node B1 B2).Qt d d' d'' f := Or.inr ⟨t1 d'' d''1 f f1, t2 d'' hd'' f f2⟩
+  rcases lt_or_gt_of_ne n8 with h | h
+  · exact four d' d'' e f (r1 d' hd') (r1 d'' d''1) (r1 e e1) (r1 f f1) n5 (ne_of_lt hef)
+      (by omega) (by omega) h (by omega) Q1
+  · exact four d d' d'' f hd (r1 d' hd') (r1 d'' d''1) (r1 f f1) n1 n9
+      (by omega) (by omega) (by omega) (by omega) Q2
+
+/-- **Lemma 4.** `U(2) ≤ 5`: a tree with six leaves has an agreement set with four leaves. -/
+lemma lemma4 {T : BT} (hT : T.WF) (hS : Small T 3) : T.leaves.card ≤ 5 := by
+  by_contra hlt
+  push Not at hlt
+  have hne := leaves_nonempty T
+  have hc : T.leaves.max' hne ∈ T.leaves := max'_mem _ _
+  have hcmax : ∀ p ∈ T.leaves, p ≤ T.leaves.max' hne := fun p hp => le_max' _ p hp
+  obtain ⟨B1, B2, hD⟩ := dec_exists hT hc (by omega)
+  have hRcard : 5 ≤ (node B1 B2).leaves.card := by
+    rw [leaves_node, hD.lv, card_erase_of_mem hc]; omega
+  have NT := NT_of_small hS hD hcmax
+  obtain ⟨d, Y1, s1, e1, n1, t1⟩ := desc hD.wfR NT (Sub.refl _) (by omega)
+  have c1 : 4 ≤ Y1.leaves.card := by
+    rw [e1, card_insert_of_notMem n1] at hRcard; omega
+  obtain ⟨d', Y2, s2, e2, n2, t2⟩ := desc hD.wfR NT s1 (by omega)
+  have c2 : 3 ≤ Y2.leaves.card := by
+    rw [e2, card_insert_of_notMem n2] at c1; omega
+  obtain ⟨d'', Y3, s3, e3, n3, t3⟩ := desc hD.wfR NT (s2.trans s1) (by omega)
+  have c3 : 2 ≤ Y3.leaves.card := by
+    rw [e3, card_insert_of_notMem n3] at c2; omega
+  obtain ⟨e, he, f, hf, hef⟩ := one_lt_card.mp (by omega : 1 < Y3.leaves.card)
+  have hY1 : Y1.leaves ⊆ (node B1 B2).leaves := by rw [e1]; exact subset_insert _ _
+  have hY2 : Y2.leaves ⊆ Y1.leaves := by rw [e2]; exact subset_insert _ _
+  have hY3 : Y3.leaves ⊆ Y2.leaves := by rw [e3]; exact subset_insert _ _
+  have hd : d ∈ (node B1 B2).leaves := by rw [e1]; exact mem_insert_self _ _
+  have hd' : d' ∈ Y1.leaves := by rw [e2]; exact mem_insert_self _ _
+  have hd'' : d'' ∈ Y2.leaves := by rw [e3]; exact mem_insert_self _ _
+  rcases lt_or_gt_of_ne hef with h | h
+  · exact L4_core hS hD hcmax hY1 hY2 hY3 hd hd' hd'' he hf n1 n2 n3 h t1 t2 t3
+  · exact L4_core hS hD hcmax hY1 hY2 hY3 hd hd' hd'' hf he n1 n2 n3 h t1 t2 t3
+
+/-! ### Proposition 6 and the upper bound -/
+
+lemma agS_small {T : BT} {S : Finset ℕ} (h : S.card ≤ 3) : AgS T S := by
+  intro a ha b hb c hc d hd h1 h2 h3
+  have hsub : ({a, b, c, d} : Finset ℕ) ⊆ S := by
+    intro x hx
+    simp only [mem_insert, mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl | rfl <;> assumption
+  have := card_le_card hsub
+  rw [card4 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)] at this
+  omega
+
+lemma base1 {T : BT} (hS : Small T 2) : T.leaves.card ≤ 2 := by
+  by_contra h
+  obtain ⟨S, hS3, hSc⟩ := exists_subset_card_eq (show 3 ≤ T.leaves.card by omega)
+  have := hS S hS3 (agS_small (by omega))
+  omega
+
+/-- The induced tree on a set of leaves inherits a bound on the agreement sets. -/
+lemma restrict_small {T : BT} (hT : T.WF) {s : Finset ℕ} (hs : s ⊆ T.leaves) (hne : s.Nonempty)
+    {k : ℕ} (h : ∀ S ⊆ s, AgS T S → S.card ≤ k) : ∃ T' : BT, T'.WF ∧ T'.leaves = s ∧ Small T' k := by
+  obtain ⟨T', w, lv, tr⟩ := restrict_exists hT hs hne
+  refine ⟨T', w, lv, fun S hS hag => h S (lv ▸ hS) ?_⟩
+  have m : ∀ x ∈ S, x ∈ s := fun x hx => lv ▸ hS hx
+  intro a ha b hb c hc d hd h1 h2 h3
+  have q := hag a ha b hb c hc d hd h1 h2 h3
+  unfold Qt at q ⊢
+  rwa [tr a (m a ha) b (m b hb) c (m c hc), tr a (m a ha) b (m b hb) d (m d hd),
+    tr c (m c hc) d (m d hd) a (m a ha), tr c (m c hc) d (m d hd) b (m b hb)] at q
+
+open Classical in
+/-- A chosen pair of branches of each leaf. -/
+noncomputable def br (T : BT) (c : ℕ) : BT × BT :=
+  if h : ∃ B : BT × BT, Dec T c B.1 B.2 then h.choose else (leaf 0, leaf 0)
+
+lemma br_dec {T : BT} (hT : T.WF) {c : ℕ} (hc : c ∈ T.leaves) (h3 : 3 ≤ T.leaves.card) :
+    Dec T c (br T c).1 (br T c).2 := by
+  have h : ∃ B : BT × BT, Dec T c B.1 B.2 := by
+    obtain ⟨B1, B2, hD⟩ := dec_exists hT hc h3
+    exact ⟨(B1, B2), hD⟩
+  rw [br, dif_pos h]; exact h.choose_spec
+
+lemma pell_succ_succ (n : ℕ) : pell (n + 2) = 2 * pell (n + 1) + pell n := rfl
+
+lemma pell_mono : ∀ n, pell n ≤ pell (n + 1)
+  | 0 => by decide
+  | n + 1 => by rw [pell_succ_succ]; have := pell_mono n; omega
+
+lemma pell_ge : ∀ n, 4 ≤ n → 12 ≤ pell n
+  | 0, h => by omega
+  | 1, h => by omega
+  | 2, h => by omega
+  | 3, h => by omega
+  | 4, _ => by decide
+  | n + 5, _ => le_trans (pell_ge (n + 4) (by omega)) (pell_mono (n + 4))
+
+/-- **Proposition 6** (the inductive step): `U(r) ≤ 2 U(r-1) + U(r-2)` for `r ≥ 3`. -/
+lemma upper_step (r : ℕ) (hr : 3 ≤ r)
+    (IH : ∀ r' < r, 1 ≤ r' → ∀ T : BT, T.WF → Small T (r' + 1) → T.leaves.card ≤ pell (r' + 1))
+    (T : BT) (hT : T.WF) (hS : Small T (r + 1)) : T.leaves.card ≤ pell (r + 1) := by
+  by_cases h6 : T.leaves.card ≤ 5
+  · have := pell_ge (r + 1) (by omega); omega
+  push Not at h6
+  classical
+  have hDex : ∀ c ∈ T.leaves, Dec T c (br T c).1 (br T c).2 := fun c hc =>
+    br_dec hT hc (by omega)
+  set inM : ℕ → Prop := fun c => mixed c (br T c).1.leaves (br T c).2.leaves ∧
+    topC T r c (br T c).1.leaves (br T c).2.leaves ∧ botC T r c (br T c).1.leaves (br T c).2.leaves
+    with hinM
+  set inL : ℕ → Prop := fun c => upF c (br T c).1.leaves (br T c).2.leaves ∧
+    ¬ (mixed c (br T c).1.leaves (br T c).2.leaves ∧ topC T r c (br T c).1.leaves (br T c).2.leaves)
+    with hinL
+  set L := T.leaves.filter inL with hL
+  set M := T.leaves.filter inM with hM
+  set H := T.leaves.filter (fun c => ¬ inL c ∧ ¬ inM c) with hH
+  have hLM : ∀ c, inL c → ¬ inM c := fun c h1 h2 => h1.2 ⟨h2.1, h2.2.1⟩
+  have e : T.leaves = L ∪ M ∪ H := by
+    ext c
+    simp only [hL, hM, hH, mem_union, mem_filter]
+    constructor
+    · intro hc
+      by_cases h1 : inL c
+      · exact Or.inl (Or.inl ⟨hc, h1⟩)
+      · by_cases h2 : inM c
+        · exact Or.inl (Or.inr ⟨hc, h2⟩)
+        · exact Or.inr ⟨hc, h1, h2⟩
+    · rintro ((⟨h, -⟩ | ⟨h, -⟩) | ⟨h, -⟩) <;> exact h
+  have d1 : Disjoint L M := by
+    rw [disjoint_left]; intro c h1 h2
+    exact hLM c (mem_filter.mp h1).2 (mem_filter.mp h2).2
+  have d2 : Disjoint (L ∪ M) H := by
+    rw [disjoint_left]; intro c h1 h2
+    have h2' := (mem_filter.mp h2).2
+    rcases mem_union.mp h1 with h | h
+    · exact h2'.1 (mem_filter.mp h).2
+    · exact h2'.2 (mem_filter.mp h).2
+  have hcard : T.leaves.card = L.card + M.card + H.card := by
+    rw [e, card_union_of_disjoint d2, card_union_of_disjoint d1]
+  have h5 : 5 ≤ T.leaves.card := by omega
+  have hr1 : r - 1 + 1 = r := by omega
+  have hr2 : r - 2 + 1 = r - 1 := by omega
+  -- the set `L`
+  have bL : L.card ≤ pell r := by
+    rcases L.eq_empty_or_nonempty with h | h
+    · rw [h, card_empty]; exact Nat.zero_le _
+    obtain ⟨T', w, lv, sm⟩ := restrict_small hT (filter_subset _ _) h (k := r) (by
+      intro S hSL hag
+      by_contra hc
+      push Not at hc
+      obtain ⟨S0, hS0, hS0c⟩ := exists_subset_card_eq (show r + 1 ≤ S.card by omega)
+      obtain ⟨c, hcS, hc⟩ := L5a hT hS hr (hS0.trans (hSL.trans (filter_subset _ _)))
+        (hag.mono hS0) hS0c
+      have hcL := mem_filter.mp (hSL (hS0 hcS))
+      rcases hc _ _ (hDex c hcL.1) with h1 | h1
+      · exact h1 hcL.2.1
+      · exact hcL.2.2 h1)
+    have := IH (r - 1) (by omega) (by omega) T' w (by rw [hr1]; exact sm)
+    rwa [hr1, lv] at this
+  -- the set `H`
+  have bH : H.card ≤ pell r := by
+    rcases H.eq_empty_or_nonempty with h | h
+    · rw [h, card_empty]; exact Nat.zero_le _
+    obtain ⟨T', w, lv, sm⟩ := restrict_small hT (filter_subset _ _) h (k := r) (by
+      intro S hSH hag
+      by_contra hc
+      push Not at hc
+      obtain ⟨S0, hS0, hS0c⟩ := exists_subset_card_eq (show r + 1 ≤ S.card by omega)
+      obtain ⟨c, hcS, hc⟩ := L5b hT hS hr (hS0.trans (hSH.trans (filter_subset _ _)))
+        (hag.mono hS0) hS0c
+      have hcH := mem_filter.mp (hSH (hS0 hcS))
+      have hD := hDex c hcH.1
+      have hup := up_or_lo (leaves_nonempty _) (leaves_nonempty _) hD.c_nmem1 hD.c_nmem2
+      have nL : upF c (br T c).1.leaves (br T c).2.leaves →
+          mixed c (br T c).1.leaves (br T c).2.leaves ∧ topC T r c (br T c).1.leaves (br T c).2.leaves :=
+        fun hu => by by_contra h; exact hcH.2.1 ⟨hu, h⟩
+      have nM := hcH.2.2
+      rcases hc _ _ hD with h1 | ⟨hmx, hbt⟩
+      · rcases hup with hu | hl
+        · exact h1 (mixed_up (nL hu).1).2
+        · exact h1 hl
+      · exact nM ⟨hmx, (nL (mixed_up hmx).1).2, hbt⟩)
+    have := IH (r - 1) (by omega) (by omega) T' w (by rw [hr1]; exact sm)
+    rwa [hr1, lv] at this
+  -- the set `M`
+  have bM : M.card ≤ pell (r - 1) := by
+    rcases M.eq_empty_or_nonempty with h | h
+    · rw [h, card_empty]; exact Nat.zero_le _
+    obtain ⟨T', w, lv, sm⟩ := restrict_small hT (filter_subset _ _) h (k := r - 1) (by
+      intro S hSM hag
+      by_contra hc
+      push Not at hc
+      obtain ⟨S0, hS0, hS0c⟩ := exists_subset_card_eq (show r ≤ S.card by omega)
+      have inMS : ∀ y ∈ S0, y ∈ T.leaves ∧ inM y := fun y hy => mem_filter.mp (hSM (hS0 hy))
+      have nm : ∀ s ∈ S0, ∀ y x z, Ch T y x z → s ≠ x ∧ s ≠ z := by
+        intro s hs y x z hc
+        have hmx := (inMS s hs).2.1
+        constructor
+        · rintro rfl; exact notMixed hT hc (hDex s hc.mu) hmx
+        · rintro rfl; exact notMixed hT hc.symm (hDex s hc.mv) hmx
+      refine M_ext hT hS hr (hS0.trans (hSM.trans (filter_subset _ _))) (hag.mono hS0) hS0c
+        ?_ nm ?_
+      · intro y hy
+        obtain ⟨hyT, hmx, htop, hbot⟩ := inMS y hy
+        exact ch_of_M hT hS hr (hDex y hyT) hmx htop hbot
+      · intro y hy y' hy' hyy x z x' z' hc hc'
+        refine ⟨?_, ?_, ?_, ?_⟩
+        · intro e
+          rw [← e] at hc'
+          exact ch_disj hT h5 hc hc' hyy (nm y' hy' y x z hc).2 (nm y hy y' x z' hc').2
+        · intro e
+          have hc'' := hc'.symm
+          rw [← e] at hc''
+          exact ch_disj hT h5 hc hc'' hyy (nm y' hy' y x z hc).2 (nm y hy y' x' z' hc').1
+        · intro e
+          have hc'' := hc.symm
+          rw [e] at hc''
+          exact ch_disj hT h5 hc'' hc' hyy (nm y' hy' y x z hc).1 (nm y hy y' x' z' hc').2
+        · intro e
+          have hc1 := hc.symm
+          have hc2 := hc'.symm
+          rw [e] at hc1
+          exact ch_disj hT h5 hc1 hc2 hyy (nm y' hy' y x z hc).1 (nm y hy y' x' z' hc').1)
+    have := IH (r - 2) (by omega) (by omega) T' w (by rw [hr2]; exact sm)
+    rwa [hr2, lv] at this
+  have hp : pell (r + 1) = 2 * pell r + pell (r - 1) := by
+    rw [show r + 1 = (r - 1) + 2 by omega, pell_succ_succ, show r - 1 + 1 = r by omega]
+  omega
+
+/-- **Upper bound.** A tree all of whose agreement sets have at most `r + 1` leaves has at most
+`p_{r+1}` leaves. -/
+theorem upper_bound : ∀ r, 1 ≤ r → ∀ T : BT, T.WF → Small T (r + 1) →
+    T.leaves.card ≤ pell (r + 1) := by
+  intro r
+  induction r using Nat.strong_induction_on with
+  | _ r IH =>
+    intro hr T hT hS
+    rcases Nat.lt_or_ge r 3 with h | h
+    · interval_cases r
+      · exact base1 hS
+      · exact lemma4 hT hS
+    · exact upper_step r h (fun r' hr' h1 => IH r' hr' h1) T hT hS
+
+end OneCat
+
+-- ===== Part: Main =====
+
+/-!
+# Main theorem
+
+`P(m) = p_{m-1} + 1`: the least `n` such that every binary tree with at least `n` leaves (the
+leaves are distinct natural numbers) agrees with the caterpillar of the order of the leaves on
+some set of `m` leaves. Equivalently `U(r) = p_{r+1}`.
+-/
+
+open Finset
+
+namespace OneCat
+
+open BT
+
+/-- The set of `n` such that every tree with at least `n` leaves has a set of `m` leaves on
+which it agrees with the caterpillar. -/
+def Pset (m : ℕ) : Set ℕ :=
+  {n | ∀ T : BT, T.WF → n ≤ T.leaves.card → ∃ S ⊆ T.leaves, S.card = m ∧ AgreeCT T S}
+
+/-- `P(m)`, the least such `n`. -/
+noncomputable def Pnum (m : ℕ) : ℕ := sInf (Pset m)
+
+/-- **Theorem 1, upper bound.** If all agreement sets of `T` with the caterpillar have at most
+`r + 1` leaves (`r ≥ 1`), then `T` has at most `p_{r+1}` leaves. -/
+theorem U_le (r : ℕ) (hr : 1 ≤ r) (T : BT) (hT : T.WF)
+    (h : ∀ S ⊆ T.leaves, AgreeCT T S → S.card ≤ r + 1) : T.leaves.card ≤ pell (r + 1) :=
+  upper_bound r hr T hT fun S hS hag => h S hS (agree_of_agS hT hag)
+
+/-- **Theorem 1, lower bound.** There is a tree with `p_{r+1}` leaves all of whose agreement
+sets with the caterpillar have at most `r + 1` leaves. -/
+theorem U_ge (r : ℕ) : ∃ T : BT, T.WF ∧ T.leaves.card = pell (r + 1) ∧
+    ∀ S ⊆ T.leaves, AgreeCT T S → S.card ≤ r + 1 := by
+  obtain ⟨T, hT, hc, hS⟩ := lower_bound r
+  exact ⟨T, hT, hc, fun S hS' hag => hS S hS' (agS_of_agree hag)⟩
+
+lemma mem_Pset {m : ℕ} (hm : 3 ≤ m) : pell (m - 1) + 1 ∈ Pset m := by
+  intro T hT hn
+  by_contra hno
+  push Not at hno
+  have h : ∀ S ⊆ T.leaves, AgreeCT T S → S.card ≤ m - 2 + 1 := by
+    intro S hS hag
+    by_contra hc
+    push Not at hc
+    obtain ⟨S0, hS0, hS0c⟩ := exists_subset_card_eq (show m ≤ S.card by omega)
+    exact hno S0 (hS0.trans hS) hS0c ((agree_iff hT).mpr ((agS_of_agree hag).mono hS0))
+  have := U_le (m - 2) (by omega) T hT h
+  rw [show m - 2 + 1 = m - 1 by omega] at this
+  omega
+
+lemma not_mem_Pset {m n : ℕ} (hm : 3 ≤ m) (hn : n ≤ pell (m - 1)) : n ∉ Pset m := by
+  intro hP
+  obtain ⟨T, hT, hc, hS⟩ := U_ge (m - 2)
+  rw [show m - 2 + 1 = m - 1 by omega] at hc
+  obtain ⟨S, hSs, hSc, hag⟩ := hP T hT (by omega)
+  have := hS S hSs hag
+  omega
+
+/-- **Theorem 1.** `P(m) = p_{m-1} + 1` for `m ≥ 3` (the manuscript states it for `m ≥ 4`). -/
+theorem Pnum_eq (m : ℕ) (hm : 3 ≤ m) : Pnum m = pell (m - 1) + 1 := by
+  apply le_antisymm (Nat.sInf_le (mem_Pset hm))
+  apply le_csInf ⟨_, mem_Pset hm⟩
+  intro n hn
+  by_contra h
+  exact not_mem_Pset hm (by omega) hn
+
+/-- **Corollary 2 (the form for a fixed number of leaves).** For `m ≥ 3` and `n ≥ 1`: every
+tree with exactly `n` leaves has a set of `m` leaves on which it agrees with the caterpillar if
+and only if `n > p_{m-1}`. -/
+theorem exact_iff (m n : ℕ) (hm : 3 ≤ m) (hn : 1 ≤ n) :
+    (∀ T : BT, T.WF → T.leaves.card = n → ∃ S ⊆ T.leaves, S.card = m ∧ AgreeCT T S) ↔
+      pell (m - 1) < n := by
+  constructor
+  · intro h
+    by_contra hle
+    push Not at hle
+    obtain ⟨T, hT, hc, hS⟩ := U_ge (m - 2)
+    rw [show m - 2 + 1 = m - 1 by omega] at hc
+    obtain ⟨s, hs, hsc⟩ := exists_subset_card_eq (show n ≤ T.leaves.card by omega)
+    have hne : s.Nonempty := card_pos.mp (by omega)
+    obtain ⟨T', hT', lv, sm⟩ := restrict_small hT hs hne (k := m - 2 + 1)
+      (fun S hS0 hag => hS S (hS0.trans hs) (agree_of_agS hT hag))
+    obtain ⟨S, hSs, hSc, hag⟩ := h T' hT' (by rw [lv, hsc])
+    have := sm S hSs (agS_of_agree hag)
+    omega
+  · intro hlt T hT hc
+    exact mem_Pset hm T hT (by omega)
+
+end OneCat
+
+/-! ### Checks -/
+
+example : OneCat.pell 1 = 1 ∧ OneCat.pell 2 = 2 ∧ OneCat.pell 3 = 5 ∧ OneCat.pell 4 = 12 ∧
+    OneCat.pell 5 = 29 ∧ OneCat.pell 6 = 70 := ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+#print axioms OneCat.Pnum_eq
+#print axioms OneCat.exact_iff
+#print axioms OneCat.U_le
+#print axioms OneCat.U_ge
+#print axioms OneCat.lower_bound
+#print axioms OneCat.upper_bound
+#print axioms OneCat.lemma4
+#print axioms OneCat.agree_iff
