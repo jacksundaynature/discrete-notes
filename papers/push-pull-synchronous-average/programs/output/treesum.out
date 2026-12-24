@@ -1,0 +1,9 @@
+n 3 trees 1 starts 3 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 1.000000, bound 2.000000
+n 4 trees 2 starts 8 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 2.333333, bound 3.333333
+n 5 trees 3 starts 15 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 3.666667, bound 4.666667
+n 6 trees 6 starts 36 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 5.000000, bound 6.000000
+n 7 trees 11 starts 77 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 6.409091, bound 7.333333
+n 8 trees 23 starts 184 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 7.742424, bound 8.666667
+n 9 trees 47 starts 423 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 9.075758, bound 10.000000
+n 10 trees 106 starts 1060 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 10.409091, bound 11.333333
+n 11 trees 235 starts 2585 sum > bound: 0  equality not exactly at path ends: 0  control bound - 1/10 exceeded: 2  largest other sum 11.742424, bound 12.666667

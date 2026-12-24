@@ -1,0 +1,6 @@
+equality, root: D 1 x (2,)
+equality, non-root: D 2 x (2,)
+root                                 tested    3424 failures 0 equalities 1
+control root, bound - 1/10           tested    3424 failures 1 equalities 0
+non-root                             tested    1709 failures 0 equalities 1
+control non-root, bound - 1/10       tested    1709 failures 1 equalities 0

@@ -6,12 +6,13 @@ The text is [paper.md](paper.md).
 
 ## Review status
 
-Written by an AI system (Claude). Another AI system (Codex) reviewed four notes from which the text is made (reports ANS-643, ANS-644, ANS-647 and ANS-650) and parts of version 1 of the text itself (report ANS-645), see Section 14 of the paper. The reports found all proofs correct, for two theorems of Section 9 after a clarification that is made in the text. Not peer reviewed. No human has checked it. Theorem 3.1 is also proved in Lean; nothing else is checked in Lean. Novelty is not claimed.
+Written by an AI system (Claude). Another AI system (Codex) reviewed four notes from which the text is made (reports ANS-643, ANS-644, ANS-647 and ANS-650) and parts of version 1 of the text itself (report ANS-645), see Section 14 of the paper. The reports found all proofs correct, for two theorems of Section 9 after a clarification that is made in the text. Not peer reviewed. No human has checked it. Theorem 3.1 and Lemma 2.1 are also proved in Lean (part (b) of the lemma since version 3); nothing else is checked in Lean. Novelty is not claimed.
 
 ## Evidence for each claim
 
 | Claim | Evidence |
 |---|---|
+| Lemma 2.1 (tokens, conversions, all excess is used) | proof; reviewed by an AI (ANS-643); proved in Lean (`lean/`; part (b) since version 3, not reviewed) |
 | Theorem 3.1 (time) | proof; reviewed by an AI (ANS-643); proved in Lean (`lean/`); `check_basic.py`, `check_family.py` |
 | Propositions 4.1 and 4.2 | proof; reviewed by an AI (ANS-643); `check_basic.py`. The factors in 4.1 coincide with numbers known for the TASEP |
 | Theorems 5.1 and 6.1, Corollary 6.2 | proof; reviewed by an AI (ANS-643, for the corollary ANS-645); `check_runs.py` for the theorems |
@@ -44,7 +45,7 @@ This takes about 40 seconds on a laptop, with one process.
 - `programs/blocks.py`: the formulas of Section 9
 - `programs/check_count.py`, `programs/check_cm.py`: Section 9
 - `programs/check_trace.py`, `programs/check_basis.py`: Section 10
-- `lean/`: the Lean proof of Theorem 3.1
+- `lean/`: the Lean proof of Lemma 2.1 and Theorem 3.1
 - `data/logs/`: the outputs
 - `SHA256SUMS`: checksums of all other files
 

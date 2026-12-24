@@ -1,0 +1,6 @@
+n 3 graphs 2 path 2 (4/3)n-2 = 2 equal True  largest value of another graph 3/2 = 1.500000
+n 4 graphs 6 path 10/3 (4/3)n-2 = 10/3 equal True  largest value of another graph 29/11 = 2.636364
+n 5 graphs 21 path 14/3 (4/3)n-2 = 14/3 equal True  largest value of another graph 91/22 = 4.136364
+n 6 graphs 112 path 6 (4/3)n-2 = 6 equal True  largest value of another graph 361/66 = 5.469697
+n 7 graphs 853 path 22/3 (4/3)n-2 = 22/3 equal True  largest value of another graph 449/66 = 6.803030
+violations with LOWER = 3/5: 9

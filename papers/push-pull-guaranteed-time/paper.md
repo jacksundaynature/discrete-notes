@@ -1,12 +1,12 @@
 # The guaranteed time of push&pull rumour spreading: best constants
 
-2026-12-25 (version 1)
+2026-12-25 (version 2). Version 2 refers to [AMR-2026-069](../push-pull-synchronous-average/paper.md), which proves Conjecture 1.4 for trees, confirms it in exact arithmetic for $n\le8$ and improves the general bound $4.6n$ for the synchronous average time to $1.651n$. The theorems and their proofs are those of version 1.
 
-> **Status.** AMR-2026-066, a sequel of [AMR-2026-049](../push-pull-slowest-graph/paper.md) and [AMR-2026-065](../push-pull-fastest-graph/paper.md). Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese in [ANS-632](../../reviews/ANS-632-codex-gst.md) and found its three theorems proved. After that report Theorem 1.1 was replaced by a stronger form whose proof is from the report, and Remark 3.1 and the computations for $n\ge8$ in Section 6 were added. A confirmation review, [ANS-639](../../reviews/ANS-639-codex-066-gst-confirm.md), of these changes and of the English text of the proofs found the three theorems proved and asked for one correction, in Remark 3.1, which was made. The other parts of the English text were not reviewed separately. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 8).
+> **Status.** AMR-2026-066, a sequel of [AMR-2026-049](../push-pull-slowest-graph/paper.md) and [AMR-2026-065](../push-pull-fastest-graph/paper.md). Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese in [ANS-632](../../reviews/ANS-632-codex-gst.md) and found its three theorems proved. After that report Theorem 1.1 was replaced by a stronger form whose proof is from the report, and Remark 3.1 and the computations for $n\ge8$ in Section 6 were added. A confirmation review, [ANS-639](../../reviews/ANS-639-codex-066-gst-confirm.md), of these changes and of the English text of the proofs found the three theorems proved and asked for one correction, in Remark 3.1, which was made. The other parts of the English text, and the changes of version 2, were not reviewed separately. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 8).
 
 ## Abstract
 
-In the push&pull protocol every vertex of a connected graph with $n$ vertices calls random neighbours, and a rumour known to one of the two is then known to both. The guaranteed time is the smallest $t$ such that, for every start, all vertices know the rumour at time $t$ with probability at least $1-\frac1n$. Acan, Collevecchio, Mehrabian and Wormald bounded it in terms of the average time and of $n$, and asked for the best constants. We determine them. The guaranteed time is at most $\log n+1$ times the average time; it is at most $(\frac14+o(1))\,n\log n$, for the asynchronous and for the synchronous protocol; and for the asynchronous protocol it is at least $\log n-1$, while some graphs have $\log n+O(\log\log n)$. All three leading constants are the best possible. So the slowest graph for the guaranteed time is, up to a factor $1+o(1)$, the double star, whereas for the average time the path is conjectured to be the slowest one. For the synchronous average time we conjecture the maximum $\frac43n-2$, the value of the path, and verify this numerically for all connected graphs with at most nine vertices.
+In the push&pull protocol every vertex of a connected graph with $n$ vertices calls random neighbours, and a rumour known to one of the two is then known to both. The guaranteed time is the smallest $t$ such that, for every start, all vertices know the rumour at time $t$ with probability at least $1-\frac1n$. Acan, Collevecchio, Mehrabian and Wormald bounded it in terms of the average time and of $n$, and asked for the best constants. We determine them. The guaranteed time is at most $\log n+1$ times the average time; it is at most $(\frac14+o(1))\,n\log n$, for the asynchronous and for the synchronous protocol; and for the asynchronous protocol it is at least $\log n-1$, while some graphs have $\log n+O(\log\log n)$. All three leading constants are the best possible. So the slowest graph for the guaranteed time is, up to a factor $1+o(1)$, the double star, whereas for the average time the path is conjectured to be the slowest one. For the synchronous average time we conjecture the maximum $\frac43n-2$, the value of the path, and verify this numerically for all connected graphs with at most nine vertices. The sequel [AMR-2026-069](../push-pull-synchronous-average/paper.md) proves it for trees.
 
 ## 1. Results
 
@@ -46,18 +46,18 @@ So the constant $1$ in Theorem 1.1 and the constant $\frac14$ in Theorem 1.2 can
 |---|---|---|---|
 | (1), (4): $c\,\mathrm{ast}\le\mathrm{gst}$ | $1-\frac1n$ | $1$ | the path, by [ACMW, Section 2.3] |
 | (1), (4): $\mathrm{gst}\le c\,\mathrm{ast}\log n$ | $e$ | $1$ | Theorem 1.1 and (1.1) |
-| (2): $c\log n<\mathrm{ast}_{\mathrm a}$ | $\frac15$ | $\frac12$ | AMR-2026-065 |
-| (2): $\mathrm{ast}_{\mathrm a}<cn$ | $4$ | open, in $\lbrack1,\,3-\sqrt2\rbrack$ | the path; AMR-2026-049 |
+| (2): $c\log n\lt\mathrm{ast}_{\mathrm a}$ | $\frac15$ | $\frac12$ | AMR-2026-065 |
+| (2): $\mathrm{ast}_{\mathrm a}\lt cn$ | $4$ | open, in $\lbrack1,\,3-\sqrt2\rbrack$ | the path; AMR-2026-049 |
 | (3): $c\log n\le\mathrm{gst}_{\mathrm a}$ | $\frac15$ | $1$ | Theorem 1.3 |
 | (3): $\mathrm{gst}_{\mathrm a}\le c\,n\log n$ | $4e$ | $\frac14$ | Theorem 1.2 and (1.1) |
-| (5): $\mathrm{ast}_{\mathrm s}<cn$ | $4.6$ | open, in $\lbrack\frac43,\,4.6\rbrack$ | the path; [ACMW] |
-| (6): $\mathrm{gst}_{\mathrm s}<c\,n\log n$ | $4.6e$ | $\frac14$ | Theorem 1.2 and (1.1) |
+| (5): $\mathrm{ast}_{\mathrm s}\lt cn$ | $4.6$ | open, in $\lbrack\frac43,\,1.651\rbrack$ | the path; AMR-2026-069 |
+| (6): $\mathrm{gst}_{\mathrm s}\lt c\,n\log n$ | $4.6e$ | $\frac14$ | Theorem 1.2 and (1.1) |
 
 So only the constants for the largest average time remain open. For the asynchronous protocol AMR-2026-049 conjectures the maximum $n-\frac53$. For the synchronous one we have the following.
 
 **Conjecture 1.4.** *For every connected graph with $n\ge3$ vertices $\mathrm{ast}_{\mathrm s}(G)\le\frac43n-2$, with equality only for the path.*
 
-This is supported by a computation in double precision, see Section 6. We have no proof.
+In [AMR-2026-069](../push-pull-synchronous-average/paper.md) this is proved for trees, and confirmed in exact arithmetic for all connected graphs with $n\le8$. For $n=9$ it is supported by a computation in double precision, see Section 6. For graphs with cycles and $n\ge9$ we have no proof.
 
 The path has $\mathrm{gst}_{\mathrm a}\sim n$ and $\mathrm{gst}_{\mathrm s}\sim\frac43n$ [ACMW, Section 2.3]. So the conjectured slowest graph for the average time is far from the slowest one for the guaranteed time. The complete graph has $\mathrm{gst}_{\mathrm a}\sim\frac32\log n$ and the star $\mathrm{gst}_{\mathrm a}\sim2\log n$ [ACMW, Sections 2.1 and 2.2]. So these are not the fastest graphs for the guaranteed time.
 
@@ -75,7 +75,7 @@ An order $v_0,v_1,\dots,v_{n-1}$ of the vertices is *admissible* if every $v_k$ 
 
 **Lemma 2.2.** *For every admissible order $\sum_{k=1}^{n-1}\frac1{A_k}\le6(n-1)$.*
 
-*Proof.* Since $v_k$ has a neighbour in $S_k$, $A_k\ge\frac1{d(v_k)}$. We call $k$ *slow* if $A_k\le\frac14$. Let $k$ be slow and $d=d(v_k)$. Every neighbour of $v_k$ in $S_k$ adds at least $\frac1d$ to $A_k$. So there are at most $\frac d4$ of them. Let $l$ be the next slow index. Then $v_k\in S_l$, and every neighbour of $v_k$ outside $S_l$ adds at least $\frac1d$ to $A_l$. So there are at most $\frac d4$ of these, too, and at least $\frac d2$ neighbours of $v_k$ are in $S_l\setminus S_k$. If $k$ is the last slow index, this holds with $V$ in place of $S_l$. For different slow $k$ these sets are disjoint, and they do not contain $v_0$. So the sum of $\frac12d(v_k)$ over the slow $k$ is at most $n-1$, and the sum of $\frac1{A_k}\le d(v_k)$ over the slow $k$ is at most $2(n-1)$. The other $k$ have $\frac1{A_k}<4$. $\square$
+*Proof.* Since $v_k$ has a neighbour in $S_k$, $A_k\ge\frac1{d(v_k)}$. We call $k$ *slow* if $A_k\le\frac14$. Let $k$ be slow and $d=d(v_k)$. Every neighbour of $v_k$ in $S_k$ adds at least $\frac1d$ to $A_k$. So there are at most $\frac d4$ of them. Let $l$ be the next slow index. Then $v_k\in S_l$, and every neighbour of $v_k$ outside $S_l$ adds at least $\frac1d$ to $A_l$. So there are at most $\frac d4$ of these, too, and at least $\frac d2$ neighbours of $v_k$ are in $S_l\setminus S_k$. If $k$ is the last slow index, this holds with $V$ in place of $S_l$. For different slow $k$ these sets are disjoint, and they do not contain $v_0$. So the sum of $\frac12d(v_k)$ over the slow $k$ is at most $n-1$, and the sum of $\frac1{A_k}\le d(v_k)$ over the slow $k$ is at most $2(n-1)$. The other $k$ have $\frac1{A_k}\lt4$. $\square$
 
 The constant $6$ is not optimized. [AMR-2026-057](../push-pull-minimum-degree/paper.md) has better bounds for every order under conditions on the minimum degree. Here we only need a bound $O(n)$ without conditions.
 
@@ -99,7 +99,7 @@ Let $H(t)=\int_t^\infty S(u)\,du$. First,
 H(t)\le\mu\,S(t)\qquad(t\ge0).\tag{3.3}
 ```
 
-In the asynchronous protocol this follows from $S(t+u)\le S(t)S(u)$ by integration over $u$. In the synchronous one $S$ is constant between integers. For an integer $k$ we have $S(k+u)\le S(k)S(u)$ for all real $u\ge0$, so $H(k)\le\mu S(k)$. For $t=k+r$ with $0\le r<1$ we get $H(t)=H(k)-rS(k)\le\mu S(k)=\mu S(t)$.
+In the asynchronous protocol this follows from $S(t+u)\le S(t)S(u)$ by integration over $u$. In the synchronous one $S$ is constant between integers. For an integer $k$ we have $S(k+u)\le S(k)S(u)$ for all real $u\ge0$, so $H(k)\le\mu S(k)$. For $t=k+r$ with $0\le r\lt1$ we get $H(t)=H(k)-rS(k)\le\mu S(k)=\mu S(t)$.
 
 By (3.3) the derivative of $e^{t/\mu}H(t)$, which exists except at jumps of $S$, is $e^{t/\mu}\bigl(\frac{H(t)}\mu-S(t)\bigr)\le0$. So $H(t)\le H(0)e^{-t/\mu}=\mu e^{-t/\mu}$. For $t\ge\mu$, since $S$ does not increase,
 
@@ -107,7 +107,7 @@ By (3.3) the derivative of $e^{t/\mu}H(t)$, which exists except at jumps of $S$,
 \mu\,S(t)\le\int_{t-\mu}^tS(u)\,du\le H(t-\mu)\le\mu\,e^{1-t/\mu}.
 ```
 
-For $t<\mu$ the right side of (3.2) is larger than $1$. This proves (3.2).
+For $t\lt\mu$ the right side of (3.2) is larger than $1$. This proves (3.2).
 
 For $t=(\log n+1)\,\mathrm{ast}(G)$ and every $v$ we have $t\ge(\log n+1)\,\mathbb E\,T_v$, so $\mathbb P(T_v>t)\le\frac1n$ by (3.2). Hence $\mathrm{gst}(G)\le t$. $\square$
 
@@ -121,11 +121,11 @@ In (3.2) the factor $e$ cannot be omitted. The tail of $T$ need not be below the
 \mathrm{gst}_{\mathrm a}(G)\le\frac n{n-1}\,\log n\cdot\mathrm{ast}_{\mathrm a}(G),\qquad\mathrm{gst}_{\mathrm s}(G)\le\frac n{n-1}\,\log n\cdot\mathrm{ast}_{\mathrm s}(G)+1 .
 ```
 
-Indeed, in the asynchronous case let $t=\mathrm{gst}_{\mathrm a}(G)$, and choose $v$ with $S(t)=\frac1n$. Then $S(u)\ge n^{-u/t}$ for $0<u\le t$, and $\mu\ge\int_0^tn^{-u/t}du=\frac{t(1-1/n)}{\log n}$. In the synchronous case let $t=\mathrm{gst}_{\mathrm s}(G)-1$, which is an integer, and choose $v$ with $S(t)>\frac1n$. If $t\ge1$, then $S(u)\ge n^{-u/t}$ for the integers $0\le u\le t$, and $\mu\ge\sum_{u=0}^{t-1}n^{-u/t}\ge\frac{t(1-1/n)}{\log n}$. We use this remark nowhere.
+Indeed, in the asynchronous case let $t=\mathrm{gst}_{\mathrm a}(G)$, and choose $v$ with $S(t)=\frac1n$. Then $S(u)\ge n^{-u/t}$ for $0\lt u\le t$, and $\mu\ge\int_0^tn^{-u/t}du=\frac{t(1-1/n)}{\log n}$. In the synchronous case let $t=\mathrm{gst}_{\mathrm s}(G)-1$, which is an integer, and choose $v$ with $S(t)>\frac1n$. If $t\ge1$, then $S(u)\ge n^{-u/t}$ for the integers $0\le u\le t$, and $\mu\ge\sum_{u=0}^{t-1}n^{-u/t}\ge\frac{t(1-1/n)}{\log n}$. We use this remark nowhere.
 
 ## 4. Proof of Theorem 1.2
 
-Let $n\ge3$, $\delta=\frac1{\log n}<1$ and $\theta=\frac{4(1-\delta)}n$. By Lemma 2.1 $\frac\theta{A(S)}\le1-\delta$ for all $S$.
+Let $n\ge3$, $\delta=\frac1{\log n}\lt1$ and $\theta=\frac{4(1-\delta)}n$. By Lemma 2.1 $\frac\theta{A(S)}\le1-\delta$ for all $S$.
 
 *Asynchronous protocol.* The waiting time $X$ in the state $S$ is independent of the vertex that learns the rumour next, and $\mathbb E\,e^{\theta X}=\bigl(1-\frac\theta{A(S)}\bigr)^{-1}$. So $\mathbb E\,e^{\theta T}$ is at most the maximum of $\prod_k\bigl(1-\frac\theta{A_k}\bigr)^{-1}$ over all admissible orders. The function $-\log(1-x)$ is convex, so it is at most $\frac{x\log(1/\delta)}{1-\delta}$ for $0\le x\le1-\delta$. By Lemma 2.2
 
@@ -161,7 +161,7 @@ The first inequality holds because the fraction increases with $\pi$, and the se
 t\ge\frac{2\log(n-1)}c=\log(n-1)-\frac{\log(n-1)}{2n-1}\ge\log n-1 .
 ```
 
-The last step holds because $\log\frac n{n-1}\le\frac1{n-1}\le\frac12$ and $\frac{\log(n-1)}{2n-1}<\frac12$.
+The last step holds because $\log\frac n{n-1}\le\frac1{n-1}\le\frac12$ and $\frac{\log(n-1)}{2n-1}\lt\frac12$.
 
 *The graph.* Let $N$ be even, $D=\lceil\log N\rceil$, $u_0=\frac N{20D^2}$ and $\varepsilon=\frac1{\log D}$. By [F, Lemma 4.1] there is for all large $N$ a union $H$ of $D$ perfect matchings on $[N]=\lbrace1,\dots,N\rbrace$, where an edge in several matchings is taken once, such that
 
@@ -199,7 +199,7 @@ In these three cases $\frac\theta A\le0.6$, and the sum of the squares $(\frac\t
 \mathbb E\,e^{\theta T_h}\le C_1\,nD^2 .\tag{5.2}
 ```
 
-*Start in $K$.* Let $J=D^3$, and let $\tau$ be the first time when $h$ knows the rumour or $J$ vertices of $K$ know it. For large $N$ we have $J\le u_0$. Before $\tau$ the hub does not know the rumour, and $k$ vertices of $K$ know it, $1\le k<J$. For $k=1$ we have the factor $2(D+1)$, and for $2\le k<J$ we have $\frac\theta A\le\frac{\theta(D+1)}{2b}\le\frac{1+O(1/D)}k$. So $\mathbb E\,e^{\theta\tau}\le C_2DJ=C_2D^4$.
+*Start in $K$.* Let $J=D^3$, and let $\tau$ be the first time when $h$ knows the rumour or $J$ vertices of $K$ know it. For large $N$ we have $J\le u_0$. Before $\tau$ the hub does not know the rumour, and $k$ vertices of $K$ know it, $1\le k\lt J$. For $k=1$ we have the factor $2(D+1)$, and for $2\le k\lt J$ we have $\frac\theta A\le\frac{\theta(D+1)}{2b}\le\frac{1+O(1/D)}k$. So $\mathbb E\,e^{\theta\tau}\le C_2DJ=C_2D^4$.
 
 For $v\in K$ we have $\sum_{u\sim v}r_{uv}\le1+\frac D{D-1}+\frac1{n-1}\le3$. So before $\tau$ the rate at which the next vertex learns the rumour is at most $3k$, and the rate for $h$ is at least $\frac k{D+1}$. Therefore, for every history, the next vertex is $h$ with probability at least $p=\frac1{3(D+1)}$. The probability that $J$ vertices of $K$ know the rumour before $h$ is at most $(1-p)^{J-1}\le\exp\bigl(-\frac{D^3-1}{3(D+1)}\bigr)\le\frac1{2n}$ for large $N$.
 
@@ -229,9 +229,9 @@ For the path, $\mathrm{ast}_{\mathrm s}=\frac43n-2$ for $n\ge3$ [ACMW, Section 2
 
 For $n=9$ the graphs are obtained from every connected graph with eight vertices by adding a vertex with every non-empty neighbourhood. This gives every connected graph, because a connected graph has a vertex whose removal leaves it connected.
 
-**This is not a proof, not even for these $n$.** The program uses floating-point numbers in double precision, without interval arithmetic and without a bound for the rounding errors. The largest values agree with $\frac43n-2$ in all ten printed decimals, and the next values are smaller by much more than the rounding errors that we expect. For $n\le7$ a separate program in another language (`small.py`) also finds no graph above $\frac43n-2$ and the same largest values. For $n\le5$ report ANS-639 confirmed the largest values, and that only the path has them, in exact arithmetic. As a control, the bound lowered by $0.6$ fails for 11 of the graphs with at most eight vertices. For $n\ge10$ we tested only trees.
+**This is not a proof, not even for these $n$.** The program uses floating-point numbers in double precision, without interval arithmetic and without a bound for the rounding errors. The largest values agree with $\frac43n-2$ in all ten printed decimals, and the next values are smaller by much more than the rounding errors that we expect. For $n\le7$ a separate program in another language (`small.py`) also finds no graph above $\frac43n-2$ and the same largest values. For $n\le5$ report ANS-639 confirmed the largest values, and that only the path has them, in exact arithmetic. As a control, the bound lowered by $0.6$ fails for 11 of the graphs with at most eight vertices. For $n\ge10$ we tested only trees. Later, [AMR-2026-069](../push-pull-synchronous-average/paper.md) computed the values for all connected graphs with $n\le8$ in exact arithmetic, with the same result, and proved the conjecture for all trees.
 
-The bound in [ACMW] for all graphs is $4.6n$. We have not tried to improve it here.
+The bound in [ACMW] for all graphs is $4.6n$. In [AMR-2026-069](../push-pull-synchronous-average/paper.md) it is improved to $1.651n$.
 
 ## 7. Programs and tests
 
@@ -264,7 +264,7 @@ On 2026-12-25 we made six web searches, for the constants of the guaranteed time
 
 **What remains open.**
 
-- The best constants for the largest average time: Conjecture 1.4 and the conjecture in AMR-2026-049.
+- The best constants for the largest average time: Conjecture 1.4 for graphs with cycles and at least nine vertices, see AMR-2026-069, and the conjecture in AMR-2026-049.
 - The second terms in Theorems 1.2 and 1.3. We do not know whether $\log\log n$ is needed.
 - Whether the assumptions of [BCh] and [SS] are satisfied here, see Remark 3.1.
 
@@ -275,6 +275,11 @@ On 2026-12-25 we made six web searches, for the constants of the guaranteed time
 - Codex, report [ANS-632](../../reviews/ANS-632-codex-gst.md): the review of the working note. It found the three theorems proved. The form of Theorem 1.1 with $\log n+1$, its proof, the reference to [BCo], the example after the proof, and the advice to be careful with papers of which we read only the abstract are from this report. It also reproduced the outputs of `orders.py`, `doublestar.py` and an earlier version of `small.py` byte by byte, and confirmed the results with its own programs.
 - Codex, report [ANS-639](../../reviews/ANS-639-codex-066-gst-confirm.md): the confirmation review. It found that Remark 3.1 must be restricted to integer times for the synchronous protocol, and it confirmed Conjecture 1.4 for $n\le5$ in exact arithmetic.
 
+## Changes
+
+- Version 2 (2026-12-25): references to AMR-2026-069 in the abstract, in the table and after Conjecture 1.4 in Section 1, in Section 6 and in Section 8, with the reference [S]; the upper end $4.6$ of the range for the constant in (5) is now $1.651$. The sentences that we have no proof of Conjecture 1.4 and have not tried to improve $4.6n$ were replaced. The status and `README.md` were changed accordingly. In the formulas the sign $\lt$ is now typed as a TeX command, for the display in browsers. The theorems, the proofs, the conjecture, the programs and the data are unchanged. Not reviewed.
+- Version 1 (2026-12-25): first public version.
+
 ## References
 
 - [ACMW] H. Acan, A. Collevecchio, A. Mehrabian, N. Wormald, On the push&pull protocol for rumour spreading, arXiv:1411.0948.
@@ -282,4 +287,5 @@ On 2026-12-25 we made six web searches, for the constants of the guaranteed time
 - [BCo] M. Brown, J. E. Cohen, Markov's inequality: sharpness, renewal theory, finite samples, reliability theory, 2023. Cited from ANS-632, where a link is given; not read.
 - [F] AMR-2026-065, *The fastest graph for asynchronous push&pull rumour spreading*, 2026, [papers/push-pull-fastest-graph](../push-pull-fastest-graph/paper.md).
 - [GNW] G. Giakkoupis, Y. Nazari, P. Woelfel, How asynchrony affects rumor spreading time, *PODC 2016*. Only the abstract was read.
+- [S] AMR-2026-069, *The largest average time of synchronous push&pull rumour spreading: trees, and a linear bound for all graphs*, 2026, [papers/push-pull-synchronous-average](../push-pull-synchronous-average/paper.md).
 - [SS] M. Shaked, J. G. Shanthikumar, IFRA properties of some Markov jump processes with general state space, *Math. Oper. Res.* 12 (1987), 562–568, doi:10.1287/moor.12.3.562. Only the abstract was read.

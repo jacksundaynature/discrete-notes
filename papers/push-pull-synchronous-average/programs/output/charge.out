@@ -1,0 +1,2 @@
+scalar inequality: tested 160000 failures 0  control 0.95 kappa: 9576
+orders 2880 positive losses 655 in cases 1,2,3: [434, 13, 208]  failures 0  control 0.5 kappa: 3  largest sum/(n-1): 0.02793, kappa 0.05081

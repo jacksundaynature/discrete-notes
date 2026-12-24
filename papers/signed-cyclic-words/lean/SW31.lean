@@ -1,15 +1,16 @@
 import Mathlib
 
 /-!
-# AMR-2026-067, Theorem 3.1
+# AMR-2026-067, Lemma 2.1 and Theorem 3.1
 
 Cyclic words of odd integers indexed by `ZMod ℓ`, the rule (1)
 `u_n ↦ u_n + sgn u_{n+1} - sgn u_n` applied to all entries at once,
 the excess, `J₊`, `J₋`, conversions and the time of the last conversion.
 The upper bound is `Thm31Upper` (a `Prop`), proved in `thm31_upper`; the equality case is
 `Thm31Eq`, proved in `thm31_eq`; both together are `thm31`. Lemma 2.1 (a) is `conv_iff`,
-`conv_effect` and `sign_of_not_conv`. The only subtraction of natural numbers in the
-statements is `ℓ - 2` with `ℓ ≥ 2`, which is exact.
+`conv_effect` and `sign_of_not_conv`. Lemma 2.1 (b) is `Lemma21b` (a `Prop`), proved in
+`lemma21b` (added in the second version of the file). The only subtraction of natural numbers
+in the statements is `ℓ - 2` with `ℓ ≥ 2`, which is exact.
 -/
 
 namespace SW31
@@ -850,6 +851,256 @@ theorem thm31_eq : Thm31Eq := by
 /-- **Theorem 3.1**, both parts. -/
 theorem thm31 : Thm31Upper ∧ Thm31Eq := ⟨thm31_upper, thm31_eq⟩
 
+/-! ## Lemma 2.1 (b) -/
+
+/-- **Lemma 2.1 (b)** (statement only). For a word of odd integers with `|σ| < ℓ`: the
+conversions `(t, n)` are finitely many, exactly `J₊ + J₋`; after the last one all entries are
+`±1`; and then the word has both signs. -/
+def Lemma21b : Prop :=
+  ∀ (ℓ : ℕ) [NeZero ℓ], ∀ u : ZMod ℓ → ℤ, (∀ n, Odd (u n)) → |∑ n, u n| < (ℓ : ℤ) →
+    {x : ℕ × ZMod ℓ | IsConv u x.1 x.2}.Finite ∧
+    {x : ℕ × ZMod ℓ | IsConv u x.1 x.2}.ncard = Jplus u + Jminus u ∧
+    ∀ t, lastConv u ≤ t →
+      (∀ n, |traj u t n| = 1) ∧ (∃ n, traj u t n = 1) ∧ ∃ n, traj u t n = -1
+
+/-- `|σ| < ℓ` with odd entries forces `ℓ ≥ 2`. -/
+lemma two_le_of (hodd : ∀ n, Odd (u n)) (hσ : |∑ n, u n| < (ℓ : ℤ)) : 2 ≤ ℓ := by
+  by_contra h
+  have h1 : ℓ = 1 := by have := NeZero.ne ℓ; omega
+  subst h1
+  have e : ∑ n : ZMod 1, u n = u 0 := by
+    show ∑ n : Fin 1, u n = u 0
+    exact Fin.sum_univ_one u
+  rw [e, abs_lt] at hσ
+  rcases sgn_cases _ (hodd 0) with h | h
+  · have := Int.odd_iff.mp (hodd 0); push_cast at hσ; omega
+  · have := Int.odd_iff.mp (hodd 0); push_cast at hσ; omega
+
+lemma excess_const_of_not_conv (hodd : ∀ n, Odd (u n)) (t : ℕ) (p : ZMod ℓ)
+    (h : ¬ IsConv u (t + 1) p) : excess (traj u (t + 1) p) = excess (traj u t p) := by
+  have h1 := excess_succ_le hodd t p
+  unfold IsConv at h
+  rw [Nat.add_sub_cancel] at h
+  have : ¬ excess (traj u (t + 1) p) < excess (traj u t p) := fun h' => h ⟨by omega, h'⟩
+  omega
+
+lemma no_conv_after (hℓ : 2 ≤ ℓ) (hodd : ∀ n, Odd (u n)) (hσ : |∑ n, u n| < (ℓ : ℤ))
+    {s : ℕ} {q : ZMod ℓ} (hs : ℓ - 2 + min (Jplus u) (Jminus u) < s) : ¬ IsConv u s q :=
+  fun h => absurd (conv_time_le hℓ hodd hσ h) (by omega)
+
+lemma sum_one : ∑ _q : ZMod ℓ, (1 : ℤ) = ℓ := by
+  simp [Finset.card_univ, ZMod.card]
+
+/-- **All excess is used**: at the time `ℓ - 2 + min J₊ J₋` (after which there is no
+conversion) no place has excess left. If a place had excess left, every token would pass it
+without conversion, so all tokens would get its sign, and `|σ| ≥ ℓ`. -/
+theorem excess_zero_late (hℓ : 2 ≤ ℓ) (hodd : ∀ n, Odd (u n)) (hσ : |∑ n, u n| < (ℓ : ℤ))
+    (p : ZMod ℓ) : excess (traj u (ℓ - 2 + min (Jplus u) (Jminus u)) p) = 0 := by
+  set B := ℓ - 2 + min (Jplus u) (Jminus u) with hB
+  by_contra hne
+  have h1 : 1 ≤ excess (traj u B p) := by omega
+  have hstay : ∀ t, 1 ≤ excess (traj u (B + t) p) := by
+    intro t
+    induction t with
+    | zero => simpa using h1
+    | succ t ih =>
+      have hnc : ¬ IsConv u (B + t + 1) p := no_conv_after hℓ hodd hσ (by omega)
+      rw [← add_assoc, excess_const_of_not_conv hodd _ p hnc]
+      exact ih
+  have hnext : ∀ t, (traj u (B + t) (p + 1)).sign = (u p).sign := by
+    intro t
+    have hnc : ¬ IsConv u (B + t + 1) p := no_conv_after hℓ hodd hσ (by omega)
+    rw [conv_iff hodd] at hnc
+    have hs : (traj u (B + t) (p + 1)).sign = (traj u (B + t) p).sign := by
+      by_contra hc
+      exact hnc ⟨hstay t, hc⟩
+    rw [hs]
+    exact sign_persist hodd p (B + t) (hstay t) (B + t) (by omega)
+  have hprop : ∀ j t, (traj u (B + t + j) (p + 1 - (j : ZMod ℓ))).sign = (u p).sign := by
+    intro j
+    induction j with
+    | zero => intro t; simpa using hnext t
+    | succ j ih =>
+      intro t
+      have hnc : ¬ IsConv u (B + t + j + 1) (p + 1 - ((j + 1 : ℕ) : ZMod ℓ)) :=
+        no_conv_after hℓ hodd hσ (by omega)
+      have hs := sign_of_not_conv hodd (B + t + j) _ hnc
+      have e : p + 1 - ((j + 1 : ℕ) : ZMod ℓ) + 1 = p + 1 - (j : ZMod ℓ) := by push_cast; ring
+      rw [e, ih t] at hs
+      rw [show B + t + (j + 1) = B + t + j + 1 by omega]
+      exact hs
+  have hall : ∀ q, (traj u (B + ℓ) q).sign = (u p).sign := by
+    intro q
+    have hjl : (p + 1 - q).val < ℓ := ZMod.val_lt _
+    have h := hprop (p + 1 - q).val (ℓ - (p + 1 - q).val)
+    have e1 : B + (ℓ - (p + 1 - q).val) + (p + 1 - q).val = B + ℓ := by omega
+    have e2 : p + 1 - (((p + 1 - q).val : ℕ) : ZMod ℓ) = q := by
+      rw [ZMod.natCast_zmod_val]; ring
+    rw [e1, e2] at h
+    exact h
+  have hsum := sum_traj u (B + ℓ)
+  have hσ' := abs_lt.mp hσ
+  rcases sign_pm (hodd p) with he | he
+  · have hge : ∀ q, (1 : ℤ) ≤ traj u (B + ℓ) q := by
+      intro q
+      have hq := hall q
+      rw [he] at hq
+      rcases sgn_cases _ (odd_traj hodd (B + ℓ) q) with h | h
+      · omega
+      · rw [h.2.1] at hq; norm_num at hq
+    have := Finset.sum_le_sum (fun q (_ : q ∈ Finset.univ) => hge q)
+    rw [sum_one, hsum] at this
+    linarith
+  · have hle : ∀ q, traj u (B + ℓ) q ≤ (-1 : ℤ) := by
+      intro q
+      have hq := hall q
+      rw [he] at hq
+      rcases sgn_cases _ (odd_traj hodd (B + ℓ) q) with h | h
+      · rw [h.2.1] at hq; norm_num at hq
+      · omega
+    have := Finset.sum_le_sum (fun q (_ : q ∈ Finset.univ) => hle q)
+    have e : ∑ _q : ZMod ℓ, (-1 : ℤ) = -ℓ := by
+      rw [Finset.sum_neg_distrib, sum_one]
+    rw [e, hsum] at this
+    linarith
+
+/-- The excess of a place falls by exactly the number of its conversions. -/
+lemma count_eq (hodd : ∀ n, Odd (u n)) (p : ZMod ℓ) :
+    ∀ T, excess (traj u T p) + (convTimesAt u p T).card = excess (u p) := by
+  classical
+  intro T
+  induction T with
+  | zero =>
+    have : convTimesAt u p 0 = ∅ := by
+      unfold convTimesAt
+      ext t
+      simp only [Finset.mem_filter, Finset.mem_range, Finset.notMem_empty, iff_false, not_and]
+      intro ht hc; have := hc.1; omega
+    rw [this]; simp [traj]
+  | succ T ih =>
+    have hrange : Finset.range (T + 1 + 1) = insert (T + 1) (Finset.range (T + 1)) :=
+      Finset.range_add_one
+    by_cases hc : IsConv u (T + 1) p
+    · have hset : convTimesAt u p (T + 1) = insert (T + 1) (convTimesAt u p T) := by
+        unfold convTimesAt
+        rw [hrange, Finset.filter_insert, if_pos hc]
+      have hnot : T + 1 ∉ convTimesAt u p T := by
+        unfold convTimesAt; simp
+      rw [hset, Finset.card_insert_of_notMem hnot]
+      have := (conv_effect hodd T p hc).1
+      omega
+    · have hset : convTimesAt u p (T + 1) = convTimesAt u p T := by
+        unfold convTimesAt
+        rw [hrange, Finset.filter_insert, if_neg hc]
+      rw [hset, excess_const_of_not_conv hodd T p hc]
+      exact ih
+
+open Classical in
+/-- The conversions `(time, place)` with time `≤ T`. -/
+noncomputable def convSet (u : ZMod ℓ → ℤ) (T : ℕ) : Finset (ℕ × ZMod ℓ) :=
+  (Finset.range (T + 1) ×ˢ Finset.univ).filter (fun x => IsConv u x.1 x.2)
+
+lemma convSet_card (T : ℕ) : (convSet u T).card = ∑ p, (convTimesAt u p T).card := by
+  classical
+  unfold convSet convTimesAt
+  rw [Finset.card_filter, Finset.sum_product, Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun p _ => ?_)
+  rw [Finset.card_filter]
+
+lemma sum_excess (hodd : ∀ n, Odd (u n)) : ∑ p, excess (u p) = Jplus u + Jminus u := by
+  classical
+  unfold Jplus Jminus
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun n => 0 < u n)]
+  congr 1
+  refine Finset.sum_congr ?_ (fun _ _ => rfl)
+  ext n
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt]
+  rcases sgn_cases _ (hodd n) with h | h <;> constructor <;> intro <;> omega
+
+/-- **Lemma 2.1 (b)**, the number of conversions: finitely many, exactly `J₊ + J₋`. -/
+theorem conv_finite_card (hodd : ∀ n, Odd (u n)) (hσ : |∑ n, u n| < (ℓ : ℤ)) :
+    {x : ℕ × ZMod ℓ | IsConv u x.1 x.2}.Finite ∧
+      {x : ℕ × ZMod ℓ | IsConv u x.1 x.2}.ncard = Jplus u + Jminus u := by
+  classical
+  have hℓ := two_le_of hodd hσ
+  have hset : {x : ℕ × ZMod ℓ | IsConv u x.1 x.2} =
+      ↑(convSet u (ℓ - 2 + min (Jplus u) (Jminus u))) := by
+    ext x
+    simp only [convSet, Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_product,
+      Finset.mem_range, Finset.mem_univ, and_true]
+    constructor
+    · intro h
+      exact ⟨by have := conv_time_le hℓ hodd hσ h; omega, h⟩
+    · exact fun h => h.2
+  rw [hset]
+  refine ⟨Finset.finite_toSet _, ?_⟩
+  rw [Set.ncard_coe_finset, convSet_card, ← sum_excess hodd]
+  refine Finset.sum_congr rfl (fun p _ => ?_)
+  have := count_eq hodd p (ℓ - 2 + min (Jplus u) (Jminus u))
+  rw [excess_zero_late hℓ hodd hσ p] at this
+  omega
+
+/-- If the excess of a place falls between two times, there is a conversion in between. -/
+lemma conv_between (hodd : ∀ n, Odd (u n)) (p : ZMod ℓ) {t₁ t₂ : ℕ} (h12 : t₁ ≤ t₂)
+    (h : excess (traj u t₂ p) < excess (traj u t₁ p)) :
+    ∃ s, t₁ < s ∧ s ≤ t₂ ∧ IsConv u s p := by
+  induction t₂, h12 using Nat.le_induction with
+  | base => omega
+  | succ t₂ h12 ih =>
+    by_cases hc : IsConv u (t₂ + 1) p
+    · exact ⟨t₂ + 1, by omega, le_rfl, hc⟩
+    · rw [excess_const_of_not_conv hodd t₂ p hc] at h
+      obtain ⟨s, h1, h2, h3⟩ := ih h
+      exact ⟨s, h1, by omega, h3⟩
+
+/-- **Lemma 2.1 (b)**, the final word: after the last conversion all entries are `±1`. -/
+theorem final_pm (hodd : ∀ n, Odd (u n)) (hσ : |∑ n, u n| < (ℓ : ℤ)) {t : ℕ}
+    (ht : lastConv u ≤ t) (n : ZMod ℓ) : |traj u t n| = 1 := by
+  have hℓ := two_le_of hodd hσ
+  have hz : excess (traj u t n) = 0 := by
+    by_contra hne
+    have h0 := excess_zero_late hℓ hodd hσ n
+    by_cases htB : ℓ - 2 + min (Jplus u) (Jminus u) ≤ t
+    · have := excess_anti hodd n htB
+      omega
+    · obtain ⟨s, hs1, -, hs3⟩ := conv_between hodd n (by omega : t ≤ ℓ - 2 + min (Jplus u) (Jminus u))
+        (by omega)
+      have hbdd : BddAbove {t | ∃ n, IsConv u t n} :=
+        ⟨ℓ - 2 + min (Jplus u) (Jminus u), fun s ⟨q, hq⟩ => conv_time_le hℓ hodd hσ hq⟩
+      have := le_csSup hbdd ⟨n, hs3⟩
+      unfold lastConv at ht
+      omega
+  rcases excess_spec _ (odd_traj hodd t n) with h | h
+  · rw [hz] at h; rw [abs_of_pos h.1]; omega
+  · rw [hz] at h; rw [abs_of_neg h.1]; omega
+
+/-- **Lemma 2.1 (b)**, both signs: after the last conversion the word has both signs. -/
+theorem final_both (hodd : ∀ n, Odd (u n)) (hσ : |∑ n, u n| < (ℓ : ℤ)) {t : ℕ}
+    (ht : lastConv u ≤ t) : (∃ n, traj u t n = 1) ∧ ∃ n, traj u t n = -1 := by
+  have hpm : ∀ n, traj u t n = 1 ∨ traj u t n = -1 := fun n =>
+    (abs_eq (by norm_num : (0 : ℤ) ≤ 1)).mp (final_pm hodd hσ ht n)
+  have hsum := sum_traj u t
+  have hσ' := abs_lt.mp hσ
+  constructor
+  · by_contra hno
+    push Not at hno
+    have hall : ∀ n, traj u t n = -1 := fun n => (hpm n).resolve_left (hno n)
+    have e : ∑ n, traj u t n = -(ℓ : ℤ) := by
+      rw [Finset.sum_congr rfl (fun n _ => hall n), Finset.sum_neg_distrib, sum_one]
+    linarith
+  · by_contra hno
+    push Not at hno
+    have hall : ∀ n, traj u t n = 1 := fun n => (hpm n).resolve_right (hno n)
+    have e : ∑ n, traj u t n = (ℓ : ℤ) := by
+      rw [Finset.sum_congr rfl (fun n _ => hall n), sum_one]
+    linarith
+
+/-- **Lemma 2.1 (b)**, all parts. -/
+theorem lemma21b : Lemma21b := by
+  intro ℓ _ u hodd hσ
+  obtain ⟨h1, h2⟩ := conv_finite_card hodd hσ
+  exact ⟨h1, h2, fun t ht => ⟨final_pm hodd hσ ht, final_both hodd hσ ht⟩⟩
+
 /-! Sanity checks by evaluation (not part of any proof). `traj` is not memoized, so the
 cost grows like `2 ^ t`; only small times are evaluated. -/
 
@@ -872,3 +1123,4 @@ end SW31
 #print axioms SW31.conv_iff
 #print axioms SW31.conv_effect
 #print axioms SW31.sign_of_not_conv
+#print axioms SW31.lemma21b

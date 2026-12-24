@@ -1,6 +1,8 @@
-# Lean proof of Theorem 3.1
+# Lean proof of Lemma 2.1 and Theorem 3.1
 
 `SW31.lean` is a Lean 4 proof of Theorem 3.1 of the report (`../paper.md`), both parts. Let ℓ ≥ 2, and let u be a cyclic word of odd integers with |σ| < ℓ and (J₊, J₋) ≠ (0, 0). Then every conversion happens at a time ≤ ℓ − 2 + min(J₊, J₋), and so does the last one (`thm31_upper`). For each pair (J₊, J₋) ≠ (0, 0) that occurs for the length ℓ there is a word with these J₊, J₋ whose last conversion is at the time ℓ − 2 + min(J₊, J₋) (`thm31_eq`). The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+
+The second version of the file adds Lemma 2.1 (b) (`lemma21b`): for a word of odd integers with |σ| < ℓ the conversions are finitely many, exactly J₊ + J₋; after the last one all entries are ±1; and then the word has both signs. See the section "Lemma 2.1 (b)" below. Lemma 2.1 (a) was in the file from the start (`conv_iff`, `conv_effect`, `sign_of_not_conv`, see "Conversions"). So all of Lemma 2.1 is now in the file.
 
 The other results of the report are not in the file.
 
@@ -26,7 +28,7 @@ The equality case is `Thm31Eq`, proved in `thm31_eq`. A pair (J₊, J₋) *occur
 
 The proof follows Section 3 of the report. The tokens are not defined as objects: the token that is at the place q at the time r is at q − i at the time r + i. One lemma (`cross`) does the work of following a token. If this token has another sign at the time r + L, then it is converted on the way, at a place q − i at the time r + i with 1 ≤ i ≤ L, by a place whose start sign is the new sign. A place that converts at the time t has had its start sign up to the time t (`conv_persist`). A place converts at most as often as its start excess (`count_le`). So the conversions by places of start sign + are at most J₊, and those by places of start sign − at most J₋ (`convPairs_card_le`).
 
-`conv_time_le` takes any conversion (t, n), not only the last one, and ε = sgn u_n. Since |σ| < ℓ, some place p has the other sign at the time t (`sum_traj`: σ does not change). The token at p at the time t was at n at the time s = t − d, where d is the distance from p to n, 1 ≤ d ≤ ℓ − 1. By `cross` it is converted at a place k = n − δ of the other sign at the time s + δ. The two counts of the report then give s + 1 conversions by places of sign −ε and t − ℓ + δ + 1 by places of sign ε. The maps are injective because 1 ≤ i ≤ ℓ − 1 (`natCast_inj_of_lt`). This gives min(J₊, J₋) ≥ t − ℓ + 2. The proof does not need that t is the last conversion. Lemma 2.1 (b) (all excess is used up) is not needed for the upper bound and is not in the file.
+`conv_time_le` takes any conversion (t, n), not only the last one, and ε = sgn u_n. Since |σ| < ℓ, some place p has the other sign at the time t (`sum_traj`: σ does not change). The token at p at the time t was at n at the time s = t − d, where d is the distance from p to n, 1 ≤ d ≤ ℓ − 1. By `cross` it is converted at a place k = n − δ of the other sign at the time s + δ. The two counts of the report then give s + 1 conversions by places of sign −ε and t − ℓ + δ + 1 by places of sign ε. The maps are injective because 1 ≤ i ≤ ℓ − 1 (`natCast_inj_of_lt`). This gives min(J₊, J₋) ≥ t − ℓ + 2. The proof does not need that t is the last conversion. Lemma 2.1 (b) (all excess is used up) is not needed for the upper bound. It is proved in the second version of the file, with the upper bound (see "Lemma 2.1 (b)").
 
 ## The proof of equality
 
@@ -38,6 +40,23 @@ By the upper bound it is enough to find a conversion at the time ℓ − 2 + j (
 - The place 1 still has excess. It converts only when the token that comes from the place 2 is negative (`excess_lower`). Before the time ℓ − c − 2 the place 2 is positive, since these tokens start at the places 2, …, ℓ − c − 1 with +1 and pass only places without excess. So up to the time ℓ + j − 3 the place 1 converts at most c + j − 1 times, and of its excess j + c at least 1 is left.
 
 The report counts all c + j conversions of the place 1. The file does not need this count. It needs only the conversion at the last time, and the upper bound does the rest.
+
+## Lemma 2.1 (b) (second version of the file)
+
+`Lemma21b` states, for every ℓ ≥ 1 and every word u of odd integers with |σ| < ℓ:
+
+- the set of conversions {(t, n) | `IsConv u t n`} is finite, and its number of elements (`Set.ncard`) is `Jplus u + Jminus u`;
+- for every time t ≥ `lastConv u` all entries `traj u t n` have absolute value 1;
+- and at such a time some entry is 1 and some entry is −1.
+
+The hypothesis ℓ ≥ 2 of Theorem 3.1 is not needed here: odd entries with |σ| < ℓ force ℓ ≥ 2 (`two_le_of`). If there is no conversion, `lastConv u` is 0, and the statement is about the start word and all later times.
+
+The proof follows the report with one change in the order. The report shows first that all excess is used and then counts. The file uses the upper bound of Theorem 3.1 for every conversion (`conv_time_le`, which does not assume (J₊, J₋) ≠ (0, 0)): there is no conversion after the time B = ℓ − 2 + min(J₊, J₋). Then:
+
+- *All excess is used* (`excess_zero_late`). Suppose that a place p has excess at the time B. With no conversions after B, its excess and its sign stay (`excess_const_of_not_conv`, `sign_persist`). As p does not convert, the token that comes to p always has the sign of p (`conv_iff`), and as no place converts, this token keeps its sign on the way (`sign_of_not_conv`). After ℓ more steps all places have the sign of p, so |σ| ≥ ℓ, against the hypothesis. This is the argument of the report.
+- *The number* (`conv_finite_card`). The excess of a place falls by exactly the number of its conversions (`count_eq`, by Lemma 2.1 (a)). With no excess left at the time B, the number of conversions of a place is its start excess, and the sum over all places is J₊ + J₋ (`sum_excess`). All conversions have time ≤ B, so the set of conversions is the finite set `convSet u B`.
+- *After the last conversion* (`final_pm`). If a place had excess at a time t ≥ `lastConv u`, its excess would fall before the time B, so there would be a conversion after t (`conv_between`), against the choice of t. Odd entries without excess are ±1.
+- *Both signs* (`final_both`). If all entries were 1, or all −1, then σ would be ℓ or −ℓ (`sum_traj`).
 
 ## Versions and how to check
 
@@ -54,4 +73,4 @@ The file is a single module that only imports `Mathlib`. No Lake project is incl
 lean SW31.lean
 ```
 
-It should print no errors, only warnings (unused section variables, a deprecated tactic name, linter suggestions) and the output of the `#eval` check and of `#print axioms`. On an Apple M4 Max this took about 13 seconds and 6.1 GB of memory, most of it for loading Mathlib.
+It should print no errors, only warnings (unused section variables, a deprecated tactic name, linter suggestions) and the output of the `#eval` check and of `#print axioms`. On an Apple M4 Max this took about 13 seconds and 6.0 GB of memory (second version), most of it for loading Mathlib.

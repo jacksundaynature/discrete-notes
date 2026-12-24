@@ -1,0 +1,5 @@
+n 4 2n-3 = 5  from x_1: path 5, with the edge 5  control, from x_2: 3, 2
+n 5 2n-3 = 7  from x_1: path 7, with the edge 7  control, from x_2: 5, 5
+n 6 2n-3 = 9  from x_1: path 9, with the edge 9  control, from x_2: 7, 7
+n 7 2n-3 = 11  from x_1: path 11, with the edge 11  control, from x_2: 9, 9
+n 8 2n-3 = 13  from x_1: path 13, with the edge 13  control, from x_2: 11, 11

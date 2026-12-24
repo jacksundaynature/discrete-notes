@@ -1,0 +1,1 @@
+triples with a+b-2<D: 671649  with F<1: 430653  failures (a+b>=22, D>=21, E<=D/48): [0, 0, 0]  control E<=D/80 fails: 67433  largest E/D: (0.016581308411214954, 200, 54, 54)

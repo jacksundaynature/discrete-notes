@@ -1,0 +1,15 @@
+Theorem 2                                            tested    6778 failures 0
+Theorem 3 (pull only)                                tested    6778 failures 0
+control Theorem 2 with 1.2(n-1)-0.6d                 tested    6778 failures 42
+control Theorem 3 with bound - 0.01                  tested    6778 failures 17
+control pull only D_{9/10} >= 1                      tested  115148 failures 878
+control pull only k>=2: D_{59/100} >= 1              tested  106370 failures 85
+control random configurations, D_{1/2} >= 1          tested   20000 failures 1791
+k=1, i=1: loss <= kappa(d(u)-1)                      tested    1508 failures 0
+k=1, i>=2: loss <= 0                                 tested    7270 failures 0
+positive losses of every order <= kappa(n-1)         tested    6778 failures 0
+pull only D_1 >= 1                                   tested  115148 failures 0
+pull only k>=2: D_{3/5} >= 1                         tested  106370 failures 0
+push&pull D_1 >= 1                                   tested  115148 failures 0
+push&pull k>=2: D_{3/5} >= 1                         tested  106370 failures 0
+random configurations, k>=2: D_{3/5} >= 1            tested   20000 failures 0

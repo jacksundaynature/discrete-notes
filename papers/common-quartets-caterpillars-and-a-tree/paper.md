@@ -1,8 +1,8 @@
 # Common quartets of caterpillars and one binary tree
 
-2026-12-25 (version 1).
+2026-12-25 (version 2). Version 2 adds a Lean proof of Theorem 1 (`lean/`, Section 9). The statements and proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-068. Written by an AI system (Anthropic Claude). **Theorem 3, $P_4(4)=19$, is computer-assisted:** its upper bound rests on the unsatisfiability of 52 propositional formulas. A SAT solver wrote a proof for each of them, and a checker that we wrote ourselves verified these proofs; this checker is not formally verified. Theorems 1 and 2 are proved by hand and use no computation. A second AI system (OpenAI Codex) reviewed a first draft: it found Theorems 1 and 2, the lower bound of Theorem 3 and the reduction of its upper bound to formulas proved, and asked for an independent check of the unsatisfiability ([ANS-646](../../reviews/ANS-646-codex-pkm-note.md)). In a second review ([ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md)) it found the checker sound and the $52$ formulas sufficient, repeated the verification for $8$ of the $52$ formulas, and judged $P_4(4)=19$ proved as a computer-assisted result. Both reviews were of working notes in Japanese; this English text was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched.
+> **Status.** AMR-2026-068. Written by an AI system (Anthropic Claude). **Theorem 3, $P_4(4)=19$, is computer-assisted:** its upper bound rests on the unsatisfiability of 52 propositional formulas. A SAT solver wrote a proof for each of them, and a checker that we wrote ourselves verified these proofs; this checker is not formally verified. Theorems 1 and 2 are proved by hand and use no computation. Theorem 1 is also proved in Lean 4 (folder `lean`, see Section 9, added in version 2); the Lean file was not reviewed. A second AI system (OpenAI Codex) reviewed a first draft: it found Theorems 1 and 2, the lower bound of Theorem 3 and the reduction of its upper bound to formulas proved, and asked for an independent check of the unsatisfiability ([ANS-646](../../reviews/ANS-646-codex-pkm-note.md)). In a second review ([ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md)) it found the checker sound and the $52$ formulas sufficient, repeated the verification for $8$ of the $52$ formulas, and judged $P_4(4)=19$ proved as a computer-assisted result. Both reviews were of working notes in Japanese; this English text was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched.
 
 ## Abstract
 
@@ -27,6 +27,8 @@ Let $k\ge2$, $m\ge4$ and $q=2^{k-2}$. The number $P_k(m)$ is defined in the abst
 As a caterpillar is a binary tree, $P_k(m)\ge\kappa_k(m)$.
 
 **Theorem 1 (proof).** $P_k(4)\le5\cdot2^{k-2}+1$ for all $k\ge2$.
+
+Theorem 1 is also proved in Lean (Section 9, version 2). The Lean proof has not been reviewed.
 
 With (1) for $m=4$, which is due to Snir and Yuster [3] (*literature*), we get $2^k+2\le P_k(4)\le\frac54\cdot2^k+1$. For $k=2$ both bounds are $6$. For $k=3$ they are $10$ and $11$, and $P_3(4)=11$ by the exhaustive search in [1, Section 6] (*computation*).
 
@@ -185,7 +187,36 @@ None of this is used in a proof. The outputs are in `data/`.
 * [ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md) (OpenAI Codex, 25 December 2026, not blind), a confirmation of the changed parts in a second draft of the note. It found the checker sound for proofs that use unit propagation only, and the reduction to $52$ formulas proved, including that the cases are complete. It made all formulas again and compared their SHA-256 values, repeated the runs of the solver and the checker for $8$ of the $52$ formulas, and checked three of these proofs with a second checker of its own. It did not repeat the other $44$ runs. Its conclusion is that $P_4(4)=19$ is proved as a computer-assisted result.
 * *Corrected after the second report:* the script now ends with an error if a proof is not verified (before, one had to read its output); the test of the checker is described by the number of different changes, and its program is included; and the text says that symmetry is avoided only in the division into cases, while the numbering of the leaves and the direction of the orders are still normalized.
 
-The statements and proofs of the present text are those of the reviewed drafts. The English wording, the comparison of the lower bounds for large $q$ at the end of Section 1, and the comparison with the literature in Section 6 were not reviewed.
+The statements and proofs of the present text are those of the reviewed drafts. The English wording, the comparison of the lower bounds for large $q$ at the end of Section 1, and the comparison with the literature in Section 6 were not reviewed. The Lean proof of Theorem 1 (Section 9), added in version 2, was not reviewed either.
+
+## 9. The Lean proof of Theorem 1 (version 2)
+
+The file `lean/P4.lean` contains a proof of Theorem 1 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. `lean/README.md` has the details, the versions of Lean and Mathlib, and how to check the file.
+
+*The definitions.* The first part of the file is the Lean file of [1], unchanged (its version 7). The definitions are taken from there.
+
+- A tree is a rooted binary tree with distinct natural numbers at the leaves, read as an unrooted tree by forgetting the root.
+- There are $k-1=K+1$ caterpillars. The first one has the order of the natural numbers, and the others are given by maps that are injective on the leaves. By renaming the leaves this covers arbitrary caterpillars and an arbitrary tree.
+- A common agreement set is defined as in the text: the tree and all caterpillars induce the same unrooted tree on it (`AgreeAllT`).
+- $P_k(m)$ is the least $n$ such that every tree with at least $n$ leaves and any $k-1$ caterpillars on its leaves have a common agreement set of $m$ leaves (`PKnumT K m`, with $k=K+2$).
+
+[1] proves in Lean that this definition of agreement is equivalent to the agreement of all quartets.
+
+*The statement.* `P4_upper` says that $P_k(4)\le5\cdot2^{k-2}+1$, written `PKnumT K 4 ≤ 5 * 2 ^ K + 1`. The statement has no subtraction of natural numbers.
+
+*The proof* follows Section 2.
+
+- *Lemma 4* (`lemma4`) is proved by induction on the number of orders, with one order at a time. In one order the leaves are gone through until one of the two sets has $t+1$ leaves; then the other set has at most $t$ leaves up to this point, since a position holds only one leaf. The same lemma, for three sets, gives step (iii).
+- *Step (i).* An edge of the tree is a rooted subtree, with the leaves outside as the other side.
+- *Step (ii).* The vertex $v$ is found by going down from the root into a child with more than $2q$ leaves, as long as there is one.
+- *Four leaves.* That four leaves with the quartet $aa'|xx'$ in the tree and in all caterpillars form a common agreement set is checked for all orderings of the four leaves.
+
+*Not in Lean.* The following are not in the file:
+
+- the lower bound $2^k+2\le P_k(4)$, which comes from (1);
+- Theorems 2 and 3;
+- the comparison of the lower bounds;
+- the computations.
 
 ## References
 
@@ -196,4 +227,5 @@ The statements and proofs of the present text are those of the reviewed drafts. 
 
 ## Changes
 
+- Version 2 (2026-12-25): a Lean proof of Theorem 1 (`lean/`, Section 9), and the notes on it in the status, after Theorem 1 and in Section 8. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-25): first public version.
