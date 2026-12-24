@@ -99,4 +99,4 @@ No mathematical correction is required within the requested scope.
 
 ---
 
-*Editorial note (2026-12-24; added on publication, not part of the report).* The report is about the text of [AMR-2026-020](../papers/maximal-bar-packings/paper.md) before its last changes; its line numbers refer to that version. After the report only the statements about the review status in the paper and its README were changed. The report above is unchanged. SHA-256 of the original report: `76c14ace265d8fd160d519e4021aff584b1c777e45f9edf6d445304f09f2bb3c`.
+*Editorial note (2026-12-24; added on publication, not part of the report).* The report is about the text of [AMR-2026-020](../papers/maximal-bar-packings/paper.md) before its last changes; its line numbers refer to that version. After the report only the statements about the review status in the paper and its README were changed. Version 2 added a Lean proof of Theorem 1 and Theorem 4 (b) and the passages on it, which this report does not cover. The report above is unchanged. SHA-256 of the original report: `76c14ace265d8fd160d519e4021aff584b1c777e45f9edf6d445304f09f2bb3c`.

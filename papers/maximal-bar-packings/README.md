@@ -8,18 +8,26 @@
 |---|---|---|---|
 | Theorem 1, bars of three cells: density 24/41 | proof | Section 2, checkable by hand | `verify_pattern82.py`; the reviewer's own program (ANS-467) |
 | Theorem 1, bars of four cells: density 8/17 | proof | Section 5, checkable by hand | `check_m4.py`; the reviewer's own program (ANS-481) |
+| Theorem 1, both packings, a second time | Lean | `lean/MaximalBarPackings.lean`: `theorem1_three`, `theorem1_four`, `covered3_iff` | not reviewed; compiled again by a second Claude agent |
 | Theorem 2: the lower bound 24/41 with the error term 47N | computer-assisted proof | Section 3.4, and the two parts of the Proposition below | ANS-467 (which derived the constant 47) |
 | Proposition of Section 3.3, part 1: 4 × 5 windows | computation (exact, integers, exhaustive) | `verify_certificate.cpp` | `check_stage1.py`; the reviewer's own program (ANS-467) |
 | Proposition of Section 3.3, part 2: 6 × 6 windows | computation (exact, integers, exhaustive with proved pruning) | `verify_certificate.cpp` | the reviewer's own program (ANS-467) |
 | Theorem 3: the lower bound 8/17 with the error term 46N | computer-assisted proof | Section 5; `check_m4.py` for the 4 × 4 windows (exact, integers, exhaustive) | the reviewer's own program and proof (ANS-481) |
 | Theorem 4 (a): the covered set of a periodic packing of density 24/41 | computer-assisted proof | Section 6, `check_uniqueness.py`, and the Proposition of Section 3.3 | the reviewer's own programs (ANS-481), after a repair of our first version |
 | Theorem 4 (b): uncountably many packings | proof | Section 6 | ANS-481 |
+| Theorem 4 (b), a second time | Lean | `lean/MaximalBarPackings.lean`: `theorem4b` | not reviewed; compiled again by a second Claude agent |
 | The remarks on packings that are not periodic (end of Section 6) | proof | Section 6 | ANS-487 |
 | The bound 27/47 | computer-assisted proof | Section 7, `check_small.py` | two programs of the reviewer (ANS-467) |
 | Theorem 5: vertical periods 1 to 9 | proof for the upper bounds and for period 1; exact computation for the other lower bounds | Section 8, `check_certificate.cpp` | a separate checker of the reviewer (ANS-403) |
 | The lower bounds 6/11 and 16/37 | literature | stated by Goddard; not used here | nobody |
 
-The text of `paper.md` was written after ANS-403, ANS-467 and ANS-481. A confirmation review, ANS-487, checked selected parts of it (listed at the beginning of the paper) and found them correct. After that review only the statements about the review status were changed.
+The text of `paper.md` was written after ANS-403, ANS-467 and ANS-481. A confirmation review, ANS-487, checked selected parts of it (listed at the beginning of the paper) and found them correct. After that review only the statements about the review status were changed. Version 2 adds the Lean file and the passages on it, which were not reviewed.
+
+## Lean
+
+Theorem 1 (both packings) and Theorem 4 (b) were confirmed in Lean 4 (Section 11 of the paper). The definitions are copied from the Lean files of AMR-2026-037. The Lean proofs differ from the paper in two points. Theorem 1 is reduced to a general statement about packings given by residues modulo n, whose finite conditions (Checks 1, 3 and 4 of Section 2) are checked by the kernel. For Theorem 4 (b) the file uses only the 4 × 4 squares with upper left cell (0, 8 + 82k), one row of squares, instead of all squares whose upper left cell has residue 8; this is enough for uncountably many packings.
+
+Not formalized are Theorems 2 and 3 (the lower bounds), Theorem 4 (a), the bound 27/47 and Theorem 5. See [lean/README.md](lean/README.md). Checking the file took about 6 seconds and 3.3 GB of memory on an Apple M4 Max; it needs Lean v4.33.1 and Mathlib v4.33.1.
 
 ## Reproduce
 
@@ -63,6 +71,8 @@ c++ -O2 -std=c++17 -o ../build/make_certificate make_certificate.cpp
 
 Requirements: Python 3 (standard library) and a C++17 compiler.
 
+The folder `lean/` contains the Lean proof of Theorem 1 and Theorem 4 (b), with its own README and checksums; how to check it is described there.
+
 ## Files
 
 | File | Contents | SHA-256 |
@@ -92,3 +102,6 @@ Requirements: Python 3 (standard library) and a C++17 compiler.
 | `programs/verify_pattern.py` | checks the packing of density 16/27; controls | `ad32892acc5763df11a767e360b2a14440fd1aac94392005ca6dd72f4854127e` |
 | `programs/check_certificate.cpp` | checks a certificate of Section 8 | `4d34b85e1cded1c4018d762984db84f9ed144733068f26e2ec188b073c1170e8` |
 | `programs/make_certificate.cpp` | computes a certificate of Section 8; its output need not be trusted | `08c6c12ce4e1b5ac809f67cdd7c6d3b4344ed2c67285e6f9ec86d7611daca8b9` |
+| `lean/MaximalBarPackings.lean` | Lean proof of Theorem 1 and Theorem 4 (b) | `3a47294d0efb2172d430d5750496eee0aeed2c924cf20bfbbd3ddb040a437453` |
+| `lean/README.md` | what the Lean file proves and how to check it | `17b0c5e1399721e13b8aad2eb5f87334b8a556d82499c6e6cf73cda53a19da54` |
+| `lean/SHA256SUMS` | checksums of the two files above | `afe8f39c5d370d47ecc54d746550910a7859f59847ad879b7b3a158c18f2d2c7` |
