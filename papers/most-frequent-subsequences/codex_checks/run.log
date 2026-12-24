@@ -1,0 +1,26 @@
+# check_p32
+ORIGINAL PASS (1540, 3080, 98560)
+CONTROL REJECTED bound=1.5 ('coordinate inequality', (0, 0, 0), 2)
+CONTROL REJECTED missing_edge ('missing edges', 1)
+CONTROL REJECTED zero_rhs ('coordinate inequality', (0, 0, 0), 2)
+CONTROL REJECTED negative_weight 
+CONTROL REJECTED changed_vertex ('coordinate inequality', (0, 0, 0), 2)
+CONTROL REJECTED changed_word 
+# check55_independent
+ROOT BRACKET PASS; reciprocal approximately 1.5419506982701874
+PF ENCLOSURES PASS via four normalized interval linear systems
+F1 PASS: 31 functionals; 14 exact phase edges; 48 contracting edges; theta < 0.9998010400677231
+F2 PASS: 196 exit inequalities; uniform relative gap > 0.002065879538025754 at ('r>=4', 'v1', 1, 1)
+F3 PASS: direct r=0..1; invariant positive cone from r=1
+Relative losses: [(0.04051068318041618, 0.04051068318041618), (0.0006434145963744277, 0.0006434145963744277)]
+ORIGINAL PASS
+CONTROL REJECTED shifted_root root bracket
+CONTROL REJECTED missing_edge missing dual edge
+CONTROL REJECTED zero_rhs ('dual inequality', 0, 1)
+CONTROL REJECTED negative_weight 
+CONTROL REJECTED changed_functional ('dual inequality', 14, 0)
+CONTROL REJECTED changed_cycle_scale ('dual inequality', 0, 1)
+CONTROL REJECTED singular_cone_basis undetermined cone orientation
+# check_transfer
+TRANSFER/DEFINITION PASS: 3175 cases; five periods; binary pattern length 0..6; m=0..4
+BROKEN t^-1 CONTROL: wrong coefficient 16 != direct count 8

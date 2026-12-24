@@ -1,0 +1,16 @@
+1. enclosure of x* OK  T=1/x* ~ 1.5419506982701874
+2. relative error of the eigenvectors 2.207417107489542e-53
+3. certificate OK  functionals 31  coefficient sums off the cycles <= 0.9998010400677231
+4. s* = 0.1269042404985483
+   r>=4 inflation 1+e: e= 1.0753289800261073e-07
+   nodes off the paths checked: 196  smallest margin 0.002065879538025754 r>=4 j=1 v1 phase 1
+5. a_r < s*: r<=1 directly, r>=1 by an invariant cone.  (s*-a_r)/s* = ['4.0511e-02', '6.4341e-04']
+ALL OK
+unchanged (should be accepted) -> accepted
+x* shifted by 1e-30 -> rejected 
+G smaller than g01 -> rejected (0, 1, 0)
+G larger than 1/g10 -> rejected (7, 1, 0)
+one functional shrunk by 1% -> rejected (3, 1, 0)
+coefficients of one combination reduced by 1% -> rejected (0, 1, 0)
+one edge deleted -> rejected 
+eigenvector y0 perturbed by 1e-20 -> rejected 

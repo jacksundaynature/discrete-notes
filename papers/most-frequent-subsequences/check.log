@@ -1,0 +1,35 @@
+certs/lo_p10.json          0001100111 rate  >= 1.5504863 (|v|=4)
+   controls rejected: [True]
+certs/lo_p15.json          000100100111011 rate  >= 1.5322865 (|v|=12)
+   controls rejected: [True]
+certs/lo_p16.json          0001001110011101 rate  >= 1.5316949 (|v|=14)
+   controls rejected: [True]
+certs/lo_p19.json          1100010110000110110 rate  >= 1.5290012 (|v|=15)
+   controls rejected: [True]
+certs/lo_p24.json          110110111001000111001000 rate  >= 1.5274275 (|v|=19)
+   controls rejected: [True]
+certs/lo_p28.json          0010001011101011100100011011 rate  >= 1.5270478 (|v|=6)
+   controls rejected: [True]
+certs/lo_p32.json          11000110110001001110010001101110 rate  >= 1.5264975 (|v|=38)
+   controls rejected: [True]
+certs/lo_p4.json           0011 rate  >= 1.5537738 (|v|=2)
+   controls rejected: [True]
+certs/up_p10.json          0001100111 mu_2 <= 1.5505000 (11 vertices)
+   controls rejected: [True, True]
+certs/up_p15_codex.json    000100100111011 mu_2 <= 1.5322867 (283 vertices)
+   controls rejected: [True, True]
+certs/up_p15.json          000100100111011 mu_2 <= 1.5324000 (120 vertices)
+   controls rejected: [True, True]
+certs/up_p16_codex.json    0001001110011101 mu_2 <= 1.5320300 (265 vertices)
+   controls rejected: [True, True]
+certs/up_p19.json          1100010110000110110 mu_2 <= 1.5300000 (99 vertices)
+   controls rejected: [True, True]
+certs/up_p24.json          110110111001000111001000 mu_2 <= 1.5280000 (285 vertices)
+   controls rejected: [True, True]
+certs/up_p28.json          0010001011101011100100011011 mu_2 <= 1.5275000 (494 vertices)
+   controls rejected: [True, True]
+certs/up_p32.json          11000110110001001110010001101110 mu_2 <= 1.5268000 (1541 vertices)
+   controls rejected: [True, True]
+certs/up_p4.json           0011 mu_2 <= 1.5537800 (5 vertices)
+   controls rejected: [True, True]
+ALL OK

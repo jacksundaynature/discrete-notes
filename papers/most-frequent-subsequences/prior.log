@@ -1,0 +1,52 @@
+start 2026-12-24 09:47:28 JST
+
+## descriptions.description:"subword entropy" total 3
+   10.48550/arxiv.2612.27812 2026-12-18 How Language Structure Shapes Cross-Lingual Model Merging
+   10.4230/lipics.aofa.2024.3 2024-07-18 Maximal Number of Subword Occurrences in a Word
+   10.48550/arxiv.2406.02971 2024-06-06 Maximal number of subword occurrences in a word
+
+## descriptions.description:"most frequent subsequence" total 2
+   10.5281/zenodo.25175501 2026-12-14 Disproof of Fang's Conjecture 5.7 on the length of a most frequent subsequence
+   10.5281/zenodo.25175502 2026-12-14 Disproof of Fang's Conjecture 5.7 on the length of a most frequent subsequence
+
+## descriptions.description:"most frequent subsequences" total 2
+   10.5281/zenodo.25268664 2026-12-16 Lean proofs and reproduction code for "A linear excess over half for the shortest most frequent binary subsequence"
+   10.5281/zenodo.25268663 2026-12-16 Lean proofs and reproduction code for "A linear excess over half for the shortest most frequent binary subsequence"
+
+## descriptions.description:"most frequent subword" total 0
+
+## titles.title:(frequent AND subsequence) AND created:[2024-06-01 TO *] total 5
+   10.5281/zenodo.25268664 2026-12-16 Lean proofs and reproduction code for "A linear excess over half for the shortest most frequent binary subsequence"
+   10.5281/zenodo.25268663 2026-12-16 Lean proofs and reproduction code for "A linear excess over half for the shortest most frequent binary subsequence"
+   10.5281/zenodo.25192438 2026-12-14 A strict exponential gap for the most frequent subsequence at fixed retention density
+   10.5281/zenodo.25175501 2026-12-14 Disproof of Fang's Conjecture 5.7 on the length of a most frequent subsequence
+   10.5281/zenodo.25175502 2026-12-14 Disproof of Fang's Conjecture 5.7 on the length of a most frequent subsequence
+
+## descriptions.description:Fang AND descriptions.description:(subsequence OR subword) AND created:[2024-06-01 TO *] total 6
+   10.5281/zenodo.25578090 2026-12-23 Spectral Gap and Exact Structural Rigidity for Almost Perfect Additive Complements
+   10.5281/zenodo.25578089 2026-12-23 Spectral Gap and Exact Structural Rigidity for Almost Perfect Additive Complements
+   10.5281/zenodo.25175501 2026-12-14 Disproof of Fang's Conjecture 5.7 on the length of a most frequent subsequence
+   10.5281/zenodo.25175502 2026-12-14 Disproof of Fang's Conjecture 5.7 on the length of a most frequent subsequence
+   10.5281/zenodo.25034596 2026-12-10 Exact consecutive-pattern distributions on doubled quasi-Stirling permutations
+   10.5281/zenodo.24899427 2026-12-06 Computer-assisted counterexamples to Wang–Fang–Li–Fu's binary deletion-intersection conjecture at every radius t ≥ 5
+
+## descriptions.description:Saatashvili AND created:[2025-09-01 TO *] total 4
+   10.5281/zenodo.25268664 2026-12-16 Lean proofs and reproduction code for "A linear excess over half for the shortest most frequent binary subsequence"
+   10.5281/zenodo.25268663 2026-12-16 Lean proofs and reproduction code for "A linear excess over half for the shortest most frequent binary subsequence"
+   10.5281/zenodo.24547313 2026-11-26 Row deletion in normalized Hadamard matrices and rigid facets of Vietoris-Rips complexes of hypercubes
+   10.5281/zenodo.24547314 2026-11-26 Row deletion in normalized Hadamard matrices and rigid facets of Vietoris-Rips complexes of hypercubes
+
+## descriptions.description:"subword occurrences" AND created:[2024-06-01 TO *] total 1
+   10.4230/artifacts.22450 2024-11-27 fwjmath/maxocc-subword
+
+## descriptions.description:"joint spectral radius" AND descriptions.description:(subsequence OR subword OR "periodic word") total 4
+   10.5281/zenodo.25023483 2026-12-09 Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System collatz-T-5or7mod8
+   10.5281/zenodo.25023482 2026-12-09 Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System collatz-T-5or7mod8
+   10.48550/arxiv.2209.00449 2022-09-02 On marginal growth rates of matrix products
+   10.48550/arxiv.1201.6236 2022-03-13 Extremal sequences of polynomial complexity
+
+## relatedIdentifiers.relatedIdentifier:*2406.02971* total 1
+   10.4230/lipics.aofa.2024.3 2024-07-18 Maximal Number of Subword Occurrences in a Word
+
+## relatedIdentifiers.relatedIdentifier:*2509.22619* total 0
+end 2026-12-24 09:48:32 JST
