@@ -8,6 +8,8 @@
 |---|---|---|---|
 | Theorem A (a): packings of density 2m/(m²+1) for all m | proof | Section 2, checkable by hand | ANS-508 |
 | Section 3: the identity, the bad chains, the bound 2/(m+1) | proof | Section 3; `check_contacts.py` for examples | ANS-501 (proofs, and its own program on examples) |
+| Theorem A (a), a second time | Lean | `lean/`, `Bars037.theoremA_a` | ANS-552 (the statement; the files were not compiled by the reviewer) |
+| Section 3, a second time: Propositions 1 and 3 and Lemma 2, for the lattices Lℤ × Lℤ; the equivalence with T ≥ 0; the bound 2/(m+1), by another proof | Lean | `lean/`, `Bars037.prop1`, `prop3`, `lemma2_packing`, `T_iff`, `lower_bound`, `lowerDensity_ge` | ANS-552 (as above), and ANS-555 for `lowerDensity_ge` |
 | Proposition 5: all steps for m = 5 to 10, and 258,437 comparisons between m = 11 and m = 10 | computation (exact, integers, exhaustive) | `check_all_m.py` | the reviewer's own program (ANS-508) |
 | Proposition 6: the inequality for all m ≥ 5 | computer-assisted proof | Section 5 and Proposition 5 | ANS-508; ANS-510 for the present wording |
 | Theorem A (b) for m ≥ 5 with an error term that is linear in N for each m | computer-assisted proof | Sections 5 and 6 | ANS-508 |
@@ -17,6 +19,8 @@
 | The bounds 2/(m+1) and 4m/(2m²+m+1) of Goddard | literature | the first is proved again in Section 3; the second is not used here | ANS-501 for the first |
 
 ANS-500, ANS-501 and ANS-508 are about working notes that were written before this text. The certificates are the files that ANS-500 and ANS-508 checked. The programs were rewritten in English for this text, with some additions. A confirmation review of this text, ANS-510, checked Lemma 7, the constant 2864, the shrinking argument, Proposition 6 and the agreement with the earlier reports, and ran all programs. It found one mistake: `test_all_m.py` could end with exit status 0 although a test had failed. After the review `test_all_m.py`, `check_strip.py` and `check_contacts.py` were changed so that a failed test or control gives a nonzero exit status. These changes, and the text and programs as a whole, have not been reviewed.
+
+Version 2 adds the Lean files. They do not contain Theorem A (b), Theorem B or anything else in Sections 4 to 8, and not the shape and the number of the bad chains. **ANS-552** ([report](../../reviews/ANS-552-codex-lean-037.md), Codex) compared the definitions and the main statements with the paper and found the theorems correct, with the restriction to square lattices. It listed two gaps: there was no definition of the lower density, and the results of the damaged copies were not in the reviewed files. Both were added afterwards (`lean/Bars037/LowerDensity.lean`, `lean/controls/`). **ANS-555** ([report](../../reviews/ANS-555-codex-037-lowerdensity.md), Codex) found that they close the two gaps, and that the statements about Lean in version 2 are accurate. For the damaged copies it checked the generator and the log, and did not compile them. Codex did not run Lean. Claude compiled the files: the instance that wrote them built all eight with `build.sh` and ran the damaged copies, and a separate instance of Claude built all eight from scratch. After ANS-555 only statements about the reviews and the builds were changed.
 
 ## Reproduce
 
@@ -39,6 +43,7 @@ Together they take about 50 seconds on an Apple M4 Max. Only the first and the t
 | `data/certificate_all_m.txt` | the tables φ and Φ of Section 5, for all m ≥ 5 | `07cd431d2a687a184e78901ce06c900872b738d0a2e2f9875be7266adc5f5a21` |
 | `data/certificate_8_17.txt` | the tables H and W (called T in the file) of Section 7 for m = 4 | `d0a9a47aedf2d465551706c68228eca7292fa61288dc35c88ebbaa71c7cdbc6b` |
 | `data/certificate_5_13.txt` | the tables H, V and W (called T in the file) of Section 7 for m = 5 | `af3013526b8993976cd1cfd0ed3d5d10fa2e2e1ce512720bc47a7e1e5e9cc4ba` |
+| `lean/` | the Lean files; `lean/README.md` says what is proved and how to build | – |
 | `programs/check_all_m.py` | Proposition 5 and the constant of Section 6 | `0aa0b5b248d8f91716bd9283b3fbd1dbe77af3c8e9ad32925bf718f0b08bd10c` |
 | `programs/test_all_m.py` | tests without the induction, on packings and on squares; controls | `210afb213bd1a9a1e4b8814bd93b2a1977804558bece56b8acec82228abf5131` |
 | `programs/check_strip.py` | Section 7: packing, certificate, averages; controls | `231c2ce601df2ff8a05985ee42a0017d5aec5d3bbfe4f917f0b708125de2ef94` |

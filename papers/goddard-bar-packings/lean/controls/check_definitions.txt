@@ -1,0 +1,14 @@
+packings 540
+bad chains 202
+eps>0 353
+delta>0 388
+T<0 5
+fail p1 0
+fail p3 0
+fail l2 0
+control short: p1 fails 456
+control wide: p3 or l2 fails 136
+example T=0 6
+squares 288
+fail count 0
+fail lower 0

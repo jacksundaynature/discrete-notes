@@ -1,0 +1,42 @@
+Bad1 Example: the vertical bars start at the residue m + 1 -> exit 1
+    Bad1.lean:30:50: error: Type mismatch
+  h'
+Bad2 Example: another density in Theorem A (a) -> exit 1
+    Bad2.lean:184:21: error: Type mismatch
+  this
+Bad3 Lower: 2/m instead of 2/(m+1) in Corollary 4 -> exit 1
+    Bad3.lean:310:13: error: linarith failed to find a contradiction
+      P : Set (Set (ℤ × ℤ))
+Bad4 Periodic: delta with m instead of M -> exit 1
+    Bad4.lean:164:2: error: unsolved goals
+      case pos
+Bad5 Periodic: m^2 + 2 in Proposition 1 -> exit 1
+    Bad5.lean:398:2: error: ring failed, ring expressions not equal
+      P : Set (Set (ℤ × ℤ))
+Bad6 Chains: c(K) >= v(K) in Lemma 2 -> exit 1
+    Bad6.lean:113:24: error: omega could not prove the goal:
+      a possible counterexample may satisfy the constraints
+Bad7 Chains: at least three vertices in Lemma 2 -> exit 1
+    Bad7.lean:118:32: error: Application type mismatch: The argument
+  h3
+Bad8 Sides: m instead of M before epsilon in Proposition 3 -> exit 1
+    Bad8.lean:258:127: error: unsolved goals
+      m L : ℕ
+Bad9 Sides: long sides of m + 1 cells -> exit 1
+    Bad9.lean:127:36: error: Application type mismatch: The argument
+  i1
+Bad10 Density: T > 0 instead of T >= 0 -> exit 1
+    Bad10.lean:113:64: error: typeclass instance problem is stuck
+  NeZero 1
+Bad11 LowerDensity: 2/m for the lower density -> exit 1
+    Bad11.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 / (↑m + 1)
+Good1 Defs: no change -> exit 0
+Good2 Lower: no change -> exit 0
+Good3 Example: no change -> exit 0
+Good4 LowerDensity: no change -> exit 0
+Good5 Periodic: no change -> exit 0
+Good6 Chains: no change -> exit 0
+Good7 Sides: no change -> exit 0
+Good8 Density: no change -> exit 0
+copies with an unexpected result: 0
