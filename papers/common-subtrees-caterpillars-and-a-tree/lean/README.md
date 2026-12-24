@@ -8,6 +8,8 @@ U(r) = p_(r+1)  for r ≥ 1,     equivalently     P(m) = p_(m-1) + 1  for m ≥ 
 
 where p_0, p_1, p_2, … = 0, 1, 2, 5, 12, 29, 70, … are the Pell numbers. The file proves P(m) = p_(m−1) + 1 for all m ≥ 3, which includes the range m ≥ 4 of the note.
 
+Version 2 of the file adds Theorem 10 (rooted trees with bounded chains and bounded agreement sets), see the section "Theorem 10" below.
+
 Both bounds are proved. The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
 ## What is proved
@@ -23,6 +25,10 @@ Both bounds are proved. The file has no `sorry`. The theorems use only the axiom
 | `OneCat.upper_step` | Proposition 6: U(r) ≤ 2 U(r−1) + U(r−2) for r ≥ 3, in the form used by the induction. |
 | `OneCat.lower_bound` | Section 3: the comb of the trees R(r − l, l), with Σ_l D(r − l, l) = p_(r+1) leaves (`qs_eq_pell`). |
 | `OneCat.agree_iff` | For a tree with distinct leaves, agreeing with the caterpillar on S is the same as having the quartet ab\|cd for all a < b < c < d in S. |
+| `OneCat.Fnum_eq` | Theorem 10: for max(a, d) ≤ r ≤ a + d, `Fnum r a d = ∑ j ∈ Icc (r - a) d, D (r - j) j`. *Version 2.* |
+| `OneCat.Fnum_all` | Theorem 10 for all r, a, d, with the reduction to a′ = min(a, r), d′ = min(d, r), r′ = min(r, a′ + d′) (`Fnum_reduce`). *Version 2.* |
+| `OneCat.T10_upper`, `OneCat.T10_lower` | The two bounds of Theorem 10. *Version 2.* |
+| `OneCat.gcomb_bound` | Agreement sets of arbitrary blocks attached to a path, the generalization of `comb_bound`. *Version 2.* |
 
 The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pell numbers.
 
@@ -54,6 +60,18 @@ The lines `example : pell 1 = 1 ∧ … ∧ pell 6 = 70` at the end check the Pe
 
 **Lower bound.** The trees R(a, d) of Theorem 3 are built from Delannoy numbers (`Rt`, `Rt_props`), with the bounds on increasing and decreasing chains (`blockInc`, `blockDec`); the upper bound of Theorem 3 is not used and not formalized. The comb of R(r − l, l), l = 0, …, r, has p_(r+1) leaves, and an agreement set has at most r + 1 leaves (`within`, `comb_bound`).
 
+## Theorem 10 (version 2)
+
+**Definition.** `Fnum r a d` is the `sSup` of the numbers of leaves of trees `R : BT` with `R.WF`, `IncB R a` (every increasing chain has at most a steps, that is a(R) ≤ a), `DecB R d` (d(R) ≤ d), and only agreement sets with the caterpillar (`AgreeCT`) of at most r + 1 leaves. Here R is a rooted tree: its root is the top node of the term, and the chains are taken with respect to it. The agreement sets do not depend on the root.
+
+**Upper bound** (`T10_upper`). As in the note: the blocks X_0, …, X_(r−a−1), R, X_(d+1), …, X_r are attached to a path (`gcomb`). Before that, the leaves of each block are renamed into an interval of width M = 3^r + |R| by their ranks (`BT.map`, `ren`). Renaming by a strictly increasing map keeps the chains and the agreement sets (`IncB_map`, `DecB_map`, `small_map`). `gcomb_bound` shows that an agreement set lies in one block (then R is bounded by the hypothesis and X_j by `within`), or has at most kd_i + 1 leaves in its first block i, ka_j + 1 in its last block j, and one in each block between. The five cases of the note are then checked by arithmetic, and Theorem 1 (`upper_bound`) gives the bound. The case r = 0 is the one-leaf tree. The separate cases a = 0, d = 0 and r = 1 of the note are not needed.
+
+**Lower bound** (`T10_lower`). The blocks X_(r−a), …, X_d attached to a path, with the root on the edge next to X_d: this is the choice l = d − 1 allowed in the note (version 3, Section 11). For r = a + d the tree is R(a, d). The bounds on the chains are proved by induction along the path (`inc_node`, `dec_node`): in `node L Q`, with all leaves of L smaller than those of Q, an increasing chain with leaves in Q has at most one leaf in L, and a decreasing chain with leaves in L has at most one leaf in Q. The agreement sets are bounded by `gcomb_bound` directly, without going through the tree of Section 3.
+
+**Other values** (`Fnum_reduce`). Every increasing or decreasing chain is an agreement set (`agS_of_incCh`, `agS_of_decCh`), and every agreement set has at most a(R) + d(R) + 1 leaves (`within`). So the conditions for (r; a, d) and for (r′; a′, d′) define the same trees.
+
+**Natural numbers in Theorem 10.** r − a ≥ 0 and r − d ≥ 0 by the hypotheses; r − j ≥ 0 for the indices j ≤ r of the blocks; a + d − r ≥ 0 for r ≤ a + d; d + 1 − (r − a) = a + d − r + 1.
+
 ## Versions and how to check
 
 - Lean `v4.33.1` (`leanprover/lean4:v4.33.1`).
@@ -69,6 +87,6 @@ The file is a single module that only imports Mathlib. No Lake project is includ
 lean OneCat.lean
 ```
 
-It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 11 seconds and 3.4 GB of memory, most of it for loading Mathlib.
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 11 seconds and 3.4 GB of memory (version 2), most of it for loading Mathlib.
 
 `SHA256SUMS` lists the checksums of the files in this folder.

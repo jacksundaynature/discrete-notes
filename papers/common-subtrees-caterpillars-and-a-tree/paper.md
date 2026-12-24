@@ -1,8 +1,8 @@
 # Common subtrees of caterpillars and one binary tree
 
-2026-12-25 (version 2). Version 2 adds a Lean proof of Theorem 1 and of the first statement of Corollary 2 (`lean/`, Section 10). The statements and the proofs in the text are those of version 1. The changes of version 2 have not been reviewed.
+2026-12-25 (version 3). Version 3 adds Theorem 10 (Section 11), which answers question 4 of Section 7, and its Lean proof (`lean/`, Section 10). Version 2 added a Lean proof of Theorem 1 and of the first statement of Corollary 2 (`lean/`, Section 10). The other statements and proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-062. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed drafts with the same statements and proofs and found all of them proved: Sections 1 to 4 in [ANS-616](../../reviews/ANS-616-codex-onecat-pell.md) and Section 5 in [ANS-622](../../reviews/ANS-622-codex-onecat-v3.md). The changes made after these reports were checked in a confirmation review and found correct ([ANS-627](../../reviews/ANS-627-codex-062-confirm.md)); see Section 9. The reviewer also checked small cases with its own programs; no proof uses them. Theorem 1 and the first statement of Corollary 2 are also proved in Lean 4 (folder `lean`, see Section 10); the Lean file was not reviewed. Theorem 3 and the results of Section 5 are not proved in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 8 lists what was searched. What is said here about the theses of Humphries and of Kleinman is taken from the review reports; we have not read these theses ourselves.
+> **Status.** AMR-2026-062. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed drafts with the same statements and proofs and found all of them proved: Sections 1 to 4 in [ANS-616](../../reviews/ANS-616-codex-onecat-pell.md) and Section 5 in [ANS-622](../../reviews/ANS-622-codex-onecat-v3.md). The changes made after these reports were checked in a confirmation review and found correct ([ANS-627](../../reviews/ANS-627-codex-062-confirm.md)); see Section 9. The reviewer also checked small cases with its own programs; no proof uses them. Theorem 1, the first statement of Corollary 2 and Theorem 10 are also proved in Lean 4 (folder `lean`, see Section 10); the Lean file was not reviewed. Theorem 3 and the results of Section 5 are not proved in Lean. Theorem 10 was reviewed in [ANS-633](../../reviews/ANS-633-codex-062-thm10.md): the reviewer found a false step in the proof of the lower bound and gave a repair, which is used here; the rewritten proof was checked in a confirmation review and found correct ([ANS-635](../../reviews/ANS-635-codex-062-thm10-confirm.md)). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 8 lists what was searched. What is said here about the theses of Humphries and of Kleinman is taken from the review reports; we have not read these theses ourselves.
 
 ## Abstract
 
@@ -12,7 +12,7 @@ Let $P(m)$ be the least $n$ such that any caterpillar and any unrooted binary tr
 P(m)=p_{m-1}+1,
 ```
 
-where $p_1,p_2,\ldots=1,2,5,12,29,70,\dots$ are the Pell numbers, $p_{i+1}=2p_i+p_{i-1}$. So $P(4)=6$, $P(5)=13$, $P(6)=30$, $P(7)=71$. For $n$ leaves the largest common subtree that can be guaranteed has $\log n/\log(1+\sqrt2)+O(1)$ leaves; this is $0.786\ldots\cdot\log_2n$, where the bounds $\frac13\log_2n$ and $2\log_2n$ were known. For rooted trees we show a similar exact result for monotone chains, with the Delannoy numbers. For $k-1$ caterpillars and one binary tree the least number of leaves is between $`p_{m-3}^{\,q}+1`$ and $`p_{m-1}^{\,q}+1`$ with $q=2^{k-2}$, so for fixed $k$ the guaranteed size is $\log n/(2^{k-2}\log(1+\sqrt2))+O(1)$.
+where $p_1,p_2,\ldots=1,2,5,12,29,70,\dots$ are the Pell numbers, $p_{i+1}=2p_i+p_{i-1}$. So $P(4)=6$, $P(5)=13$, $P(6)=30$, $P(7)=71$. For $n$ leaves the largest common subtree that can be guaranteed has $\log n/\log(1+\sqrt2)+O(1)$ leaves; this is $0.786\ldots\cdot\log_2n$, where the bounds $\frac13\log_2n$ and $2\log_2n$ were known. For rooted trees we show a similar exact result for monotone chains, with the Delannoy numbers, and a common generalization of both results. For $k-1$ caterpillars and one binary tree the least number of leaves is between $`p_{m-3}^{\,q}+1`$ and $`p_{m-1}^{\,q}+1`$ with $q=2^{k-2}$, so for fixed $k$ the guaranteed size is $\log n/(2^{k-2}\log(1+\sqrt2))+O(1)$.
 
 **Labels.** *Proof*: a complete handwritten argument is given here. *Computation*: a finite check by the enclosed programs, not used in a proof. *Literature*: quoted from the cited source. *Lean*: also proved in the file `lean/OneCat.lean`, see Section 10.
 
@@ -176,7 +176,7 @@ The reviewer also checked Sections 2 to 4 with separate programs, among others f
 1. Two arbitrary binary trees. The number $p_{m-1}+1$ is a lower bound for the least number of leaves that forces a common subtree with $m$ leaves, and it is the value for $m=4$ (*literature* [4]) and for $m=5$ (*literature*, from the report ANS-622: $13$ is stated in the thesis of Kleinman [11, p. 52]).
 2. The exact value of $P_k(m)$ for $k\ge3$. For $k$ caterpillars without a further tree it is in [7].
 3. One caterpillar and several binary trees. For a fixed number of trees the order of magnitude is in [5, Theorem 1].
-4. Rooted trees with $a(R)\le a$, $d(R)\le d$, all of whose agreement sets have at most $r+1$ leaves, where $a,d\le r\le a+d$. In all cases that we computed the largest number of leaves is $\sum_{i=r-d}^aD(i,r-i)$: it is $6$, $10$, $11$ for $(r;a,d)=(3;3,1),(3;2,2),(3;3,2)$, $8$ for $(4;1,4)$ and $10$ for $(5;1,5)$. For $a+d=r$ this is Theorem 3 and for $a=d=r$ Theorem 1.
+4. (*Answered in version 3 by Theorem 10 in Section 11: the formula holds in all cases.*) Rooted trees with $a(R)\le a$, $d(R)\le d$, all of whose agreement sets have at most $r+1$ leaves, where $a,d\le r\le a+d$. In all cases that we computed the largest number of leaves is $\sum_{i=r-d}^aD(i,r-i)$: it is $6$, $10$, $11$ for $(r;a,d)=(3;3,1),(3;2,2),(3;3,2)$, $8$ for $(4;1,4)$ and $10$ for $(5;1,5)$. For $a+d=r$ this is Theorem 3 and for $a=d=r$ Theorem 1.
 
 ## 8. Earlier work and searches
 
@@ -187,6 +187,8 @@ Mirsky's theorem [8] is a standard result, and its short proof is given in Secti
 *The theses of Humphries [10] and Kleinman [11].* We have not read them; the following is taken from the review reports. Chapter 7 of [10] defines the numbers of leaves that force a common subtree, for arbitrary trees and for caterpillars. The reviewer found neither the numbers of Theorem 1 nor those of Theorem 3 there. Theorem 4.1.8 of [11] (page 54) gives $m^2-2m-2$ and $m^2-2m-1$ as bounds for two caterpillars, that is, for the number in [6, Theorem 1]; this is a different problem.
 
 *Searches on 24 December 2026 (JST).* DataCite: agreement subtree or agreement subtrees in titles; phylogenetic with Delannoy, Pell, Erdős–Szekeres or Ramsey; common subtree with Ramsey, extremal, bound or logarithm; agreement subtree and caterpillar in descriptions. arXiv: abstracts with "agreement subtree". A later search (23:43) for agreement subtrees, and for caterpillars with subtrees or Erdős–Szekeres, in titles gave nothing on several caterpillars and one tree. We read the titles. In these places we found neither the numbers of Theorem 1 and Theorem 3 nor the constants of Corollaries 2 and 8. The reviewer searched as well and found no earlier statement of Theorem 1 or Theorem 3. None of this shows that there is no earlier result. Novelty is not claimed.
+
+*For Theorem 10 (version 3).* DataCite, 25 December 2026, 00:50 (JST): agreement subtree or agreement subtrees in titles; phylogenetic with Delannoy; Pell or Delannoy with binary tree and leaves; caterpillar and subtree in titles. We read the titles and found nothing on this question. The reviewer searched as well and found no earlier statement of Theorem 10. That the antidiagonal sums of the Delannoy numbers are the Pell numbers is recorded in the OEIS, A008288 (from the report ANS-633). This does not show that there is no earlier result, and novelty is not claimed.
 
 ## 9. Review
 
@@ -199,23 +201,96 @@ OpenAI Codex reviewed three drafts of this note on 24 December 2026 and confirme
 
 The reports draw no conclusion on priority.
 
-After ANS-622 we made these changes: in Theorem 9 the condition that $a_\varepsilon=0$ if and only if $d_\varepsilon=0$ was removed, as the report suggests; Remark 2 now compares with [5]; in Section 6 the sizes that `quartet3.cpp` tries are stated, and its output records them; items 1 and 3 of Section 7; the first three paragraphs of Section 8; the status, this section and the references. The other statements and proofs are unchanged. ANS-627 found these changes correct. After ANS-627, and before version 1 was published, only the statements about the reviews in the status, in this section and in `README.md`, and the reproduction commands in `README.md` (a missing argument of `rooted2`), were changed. No report covers version 2.
+After ANS-622 we made these changes: in Theorem 9 the condition that $a_\varepsilon=0$ if and only if $d_\varepsilon=0$ was removed, as the report suggests; Remark 2 now compares with [5]; in Section 6 the sizes that `quartet3.cpp` tries are stated, and its output records them; items 1 and 3 of Section 7; the first three paragraphs of Section 8; the status, this section and the references. The other statements and proofs are unchanged. ANS-627 found these changes correct. After ANS-627, and before version 1 was published, only the statements about the reviews in the status, in this section and in `README.md`, and the reproduction commands in `README.md` (a missing argument of `rooted2`), were changed. No report covers the Lean proofs of versions 2 and 3.
 
-## 10. The Lean proof (version 2)
+*Version 3.* [ANS-633](../../reviews/ANS-633-codex-062-thm10.md) (25 December 2026, not blind) is on a note with Theorem 10. It found the upper bound, the reduction for other $r$ and Remark 3 proved. The proof of the lower bound contained a false step: it said that an increasing chain with leaves in several blocks cannot end on the side of the root with the smaller leaves, and similarly for decreasing chains. The report gives a counterexample to this step and a complete replacement; the proof in Section 11 follows it. The report also gives the argument in Remark 4, and it confirmed the computations, in part with separate programs. It does not establish priority. After this report Section 11 was written from the note with the repair.
+
+[ANS-635](../../reviews/ANS-635-codex-062-thm10-confirm.md) (25 December 2026, not blind) is a confirmation review of this section, which had the number 10 in the reviewed text and is otherwise unchanged: the proof of the lower bound, the reduction for other $r$, Remarks 3 and 4 and the account of the false step are correct, and no correction was asked for. The reviewer checked small cases with a separate program and did not repeat the complete runs of ours. After this report only the statements about the reviews, the numbers of the sections and versions and the list of changes were changed, and the Lean proof of Theorem 10 with the notes on it was added.
+
+## 10. The Lean proof (versions 2 and 3)
 
 The file `lean/OneCat.lean` contains proofs in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), of
 
 * Theorem 1 in the form $P(m)=p_{m-1}+1$ for all $m\ge3$ (`Pnum_eq`), where $P(m)$ is defined as the infimum of the numbers $n$ such that every tree with at least $n$ leaves agrees with the caterpillar on some $m$ leaves; the two bounds for $U(r)$ are also stated separately (`U_le`, `U_ge`);
 * the first statement of Corollary 2, for a fixed number of leaves: for $m\ge3$ and $n\ge1$ every tree with exactly $n$ leaves has an agreement set with $m$ leaves if and only if $p_{m-1}\lt n$ (`exact_iff`);
-* Lemma 4 (`lemma4`), Lemma 5 (`L5a`, `L5b`) and Proposition 6 (`upper_step`, in the form that the induction uses).
+* Lemma 4 (`lemma4`), Lemma 5 (`L5a`, `L5b`) and Proposition 6 (`upper_step`, in the form that the induction uses);
+* new in version 3: Theorem 10 (`Fnum_eq`), where $F(r;a,d)$ is defined as the supremum of the numbers of leaves of the trees in question; the two bounds separately (`T10_upper`, `T10_lower`); and the formula for all $r,a,d\ge0$, with the reduction to $a'$, $d'$, $r'$ of Section 11 (`Fnum_all`, `Fnum_reduce`).
 
-*Not in Lean.* The asymptotic formula in Corollary 2; Theorem 3; all of Section 5, that is, Theorem 7, Corollary 8, Remark 1 and Theorem 9; and the computations. Of Theorem 3 the file has only what the lower bound of Theorem 1 needs: the trees $R(a,d)$ with $D(a,d)$ leaves and the bounds on their chains. Its upper bound is not formalized.
+*Not in Lean.* The asymptotic formula in Corollary 2; Theorem 3; all of Section 5, that is, Theorem 7, Corollary 8, Remark 1 and Theorem 9; Remarks 3 and 4; and the computations. Theorem 3 is not stated in the file, and its proof in Section 2 is not formalized. The file has the trees $R(a,d)$ with $D(a,d)$ leaves and the bounds on their chains, the inequality (5) (`within`) and Theorem 10 for $r=a+d$; Theorem 3 follows from these as in Remark 3.
 
-*The form of the statements.* A tree is given as a rooted binary tree with distinct natural numbers at the leaves and is read as an unrooted tree by forgetting the root. The caterpillar is the one whose leaves come in the order of the natural numbers; by renaming the leaves this covers every caterpillar, as in Section 1. "Agree on $S$" means that all quartets of leaves of $S$ are the same in both trees. That this is the equality of the induced trees is the standard fact that a binary tree is determined by its quartets; it is not proved in Lean.
+*The form of the statements.* A tree is given as a rooted binary tree with distinct natural numbers at the leaves and is read as an unrooted tree by forgetting the root; only the chains in Theorem 10 are taken with respect to the root. The caterpillar is the one whose leaves come in the order of the natural numbers; by renaming the leaves this covers every caterpillar, as in Section 1. "Agree on $S$" means that all quartets of leaves of $S$ are the same in both trees. That this is the equality of the induced trees is the standard fact that a binary tree is determined by its quartets; it is not proved in Lean.
 
-*Differences from the text.* The proof of Lemma 4 is different: it does not use the result for two caterpillars from [6] or the cherries. It takes the largest leaf $c$, considers the other leaves as a tree with the root next to $c$, and finds an agreement set with four leaves by going down from the root. The other proofs follow Sections 3 and 4, where chains and branches are expressed by quartets; `lean/README.md` has the details.
+*Differences from the text.* The proof of Lemma 4 is different: it does not use the result for two caterpillars from [6] or the cherries. It takes the largest leaf $c$, considers the other leaves as a tree with the root next to $c$, and finds an agreement set with four leaves by going down from the root. The other proofs follow Sections 3 and 4, where chains and branches are expressed by quartets.
+
+The proof of the upper bound of Theorem 10 follows Section 11; the leaves of the blocks are renamed explicitly, and the cases $a=0$, $d=0$ and $r=1$ are not treated separately. In the lower bound the root is fixed on the edge next to $X_d$, that is, $l=d-1$; the text allows every $l$ with $r-a\le l\le d-1$. The bounds on the chains are proved by induction along the path instead of the distinction of cases in the text, and the agreement sets are bounded directly, without the tree of Section 3. `lean/README.md` has the details.
 
 The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
+
+## 11. Rooted trees with bounded chains and bounded agreement sets (version 3)
+
+This section answers question 4 of Section 7. For $r,a,d\ge0$ let $F(r;a,d)$ be the largest number of leaves of a rooted binary tree $R$ with $a(R)\le a$ and $d(R)\le d$, all of whose agreement sets have at most $r+1$ leaves. For agreement sets $R$ is considered as an unrooted tree, that is, the root is forgotten.
+
+**Theorem 10 (proof; Lean).** Let $a,d\ge0$ and $\max(a,d)\le r\le a+d$. Then
+
+```math
+F(r;a,d)=\sum_{j=r-a}^{d}D(r-j,j).
+```
+
+For $a=d=r$ this is Theorem 1, and for $r=a+d$ it is Theorem 3. The sum over all $j$ from $0$ to $r$ is the Pell number $p_{r+1}$ (Section 3); this identity is well known.
+
+*Other values of $r$.* For arbitrary $r,a,d\ge0$ put $a'=\min(a,r)$, $d'=\min(d,r)$ and $r'=\min(r,a'+d')$. Then $F(r;a,d)=F(r';a',d')$, and Theorem 10 applies to the right side. To see this, let $R$ have at least two leaves and only agreement sets with at most $r+1$ leaves; then $r\ge1$. Every chain is an agreement set, so $a(R),d(R)\le r$. Moreover
+
+(5) every agreement set of $R$ has at most $a(R)+d(R)+1$ leaves.
+
+For at least four leaves this is shown in the case $i=j$ of Section 3, and otherwise it follows from $a(R),d(R)\ge1$. So for $r\gt a'+d'$ the condition on the agreement sets follows from the other two.
+
+*Proof of Theorem 10.* If $a=0$ or $d=0$, then $R$ is a single leaf, $r=a+d$, and the sum is $1$. If $a=d=r=1$, then $R$ has at most two leaves, and the sum is $D(1,0)+D(0,1)=2$. In all other cases $a,d\ge1$ and $r\ge2$, which we assume now. Let $X_j$ be the copy of $R(r-j,j)$ as in Section 3.
+
+*Upper bound.* Let $R$ satisfy the three conditions. Consider the blocks
+
+```math
+X_0,\ X_1,\ \dots,\ X_{r-a-1},\ R,\ X_{d+1},\ \dots,\ X_r ,
+```
+
+where the leaves are renamed such that all leaves of a block are smaller than those of the next one, without changing the order inside a block. Attach the blocks in this order to a path, each at its root, as in Section 3. (If $a=r$ there is no block before $R$, and if $d=r$ there is none after it.) Let $T$ be this unrooted tree. We show that all agreement sets of $T$ have at most $r+1$ leaves. Then Theorem 1 gives
+
+```math
+|R|+\sum_{j\lt r-a}D(r-j,j)+\sum_{j\gt d}D(r-j,j)\ \le\ p_{r+1}=\sum_{j=0}^{r}D(r-j,j),
+```
+
+and this is the upper bound.
+
+Let $S$ be an agreement set with $s\ge4$ leaves, $c_1$ its smallest and $c_s$ its largest leaf. If $c_1$ and $c_s$ are in the same block, then $S$ is contained in this block, and $s\le r+1$, for $R$ by assumption and for $X_j$ by Section 3. Otherwise, as in Section 3, the leaves of $S$ in the block of $c_1$ form a decreasing chain, those in the block of $c_s$ an increasing chain, and each block in between contains at most one leaf of $S$. A decreasing chain has at most $i+1$ leaves in $X_i$ and at most $d+1$ in $R$; an increasing one has at most $r-j+1$ leaves in $X_j$ and at most $a+1$ in $R$.
+
+* $c_1\in X_i$, $c_s\in X_j$, and $R$ is not between them: $s\le(i+1)+(j-i-1)+(r-j+1)=r+1$.
+* $c_1\in X_i$, $c_s\in X_j$, and $R$ is between them: $R$ stands in the place of the $a+d-r+1\ge1$ blocks $X_{r-a},\dots,X_d$, so there are at most $j-i-1$ blocks in between, and again $s\le r+1$.
+* $c_1\in X_i$ and $c_s\in R$: there are $r-a-1-i$ blocks in between, so $s\le(i+1)+(r-a-1-i)+(a+1)=r+1$.
+* $c_1\in R$ and $c_s\in X_j$: there are $j-d-1$ blocks in between, so $s\le(d+1)+(j-d-1)+(r-j+1)=r+1$.
+
+*Lower bound.* If $r=a+d$, the sum is $D(a,d)$, and the tree $R(a,d)$ has all the properties by Section 2 and (5). Let $r\lt a+d$. Attach the blocks $X_{r-a},\dots,X_d$ in this order to a path. This tree is induced by the tree of Section 3, so its agreement sets have at most $r+1$ leaves. Choose $l$ with $r-a\le l\le d-1$ and put the root on the edge of the path between $X_l$ and $X_{l+1}$. (If there are only two blocks, this is the edge that joins their roots.)
+
+Consider an increasing chain, and let its last leaf $w$ be in $X_j$. The leaves of the chain in $X_j$ form an increasing chain with at most $r-j$ steps, and $r-j\le a$. So we may suppose that the chain has leaves outside $X_j$. All leaves of the chain are at most $w$, so these leaves are in blocks $X_i$ with $i\lt j$.
+
+* *Let $j\ge l+1$.* On the way from the root to $X_j$ the other side of the root and the blocks $X_{l+1},\dots,X_{j-1}$ branch off. Each of these $j-l$ parts contains at most one leaf of the chain: if $x$ and a later leaf $x'$ were in the same part, then $x$ would not be separated from $x'$ and $w$. The blocks after $X_j$ contain none. So there are at most $(r-j)+(j-l)=r-l\le a$ steps.
+* *Let $j\le l$.* The blocks that branch off before $X_j$ is reached, and the other side of the root, have larger leaves than $X_j$. So the leaves of the chain outside $X_j$ are in the blocks $X_i$ with $r-a\le i\lt j$, and in particular $j\gt r-a$. All these blocks are together on the other side of the vertex where $X_j$ is attached, so they contain at most one leaf of the chain. So there are at most $(r-j)+1\le a$ steps.
+
+For a decreasing chain let the last leaf be in $X_j$. In $X_j$ it has at most $j\le d$ steps. If it has leaves outside $X_j$, they are in blocks $X_i$ with $i\gt j$. For $j\le l$ they are on the other side of the root or in $X_{j+1},\dots,X_l$, at most one in each of these $l-j+1$ parts, and there are at most $j+(l-j+1)=l+1\le d$ steps. For $j\ge l+1$ they are in the blocks after $X_j$, so $j\lt d$; there is at most one, and there are at most $j+1\le d$ steps. ∎
+
+**Remark 3 (proof).** For $r=a+d$ the upper bound above, together with (5), gives a second proof of the upper bound of Theorem 3, from Theorem 1.
+
+**Remark 4 (proof).** It would be simpler to divide the leaves of $R$ into classes $Y_j$, $r-a\le j\le d$, with $a(Y_j)\le r-j$ and $d(Y_j)\le j$, and to use Theorem 3 for each class. This is not always possible. For $(r;a,d)=(3;2,2)$ take
+
+```math
+R=(((((1,((3,5),4)),2),10),9),((6,8),7)),
+```
+
+which satisfies the three conditions (*computation*). Suppose that $Y_1$ and $Y_2$ are such classes, so $d(Y_1)\le1$ and $a(Y_2)\le1$. If $Y_1$ contains some $z\ge6$, then it contains at most one of the leaves $1,\dots,5$, because $z\gt v\gt u$ is a decreasing chain for any two leaves $u\lt v$ of these. So $Y_2$ contains four of them, among them $p\in\lbrace1,2\rbrace$ and two leaves $q\lt t$ from $\lbrace3,4,5\rbrace$, and $p\lt q\lt t$ is an increasing chain with two steps, a contradiction. Otherwise $6,9,10\in Y_2$, and $6\lt9\lt10$ is an increasing chain with two steps, again a contradiction. (This argument is from the report ANS-633.)
+
+*Computation* (not used in the proof of Theorem 10).
+
+* `programs/check_glue.py`: for all rooted trees $R$ with 2 to 6 leaves and all $(r;a,d)$ with $1\le a,d\le r\le a+d$ and $2\le r\le5$, the tree $T$ of the upper bound has only agreement sets with at most $r+1$ leaves if and only if $R$ satisfies the three conditions; the proof needs only one direction. There were 22482 cases that satisfy them and 24554 that do not, and no exception. Control: if the block $X_{r-a}$ is kept in addition to $R$, the bound fails in 1107 of the 3256 cases with at most 5 leaves that satisfy the conditions. The program also checks the trees of the lower bound for $2\le r\le7$ and every choice of $l$, 230 cases, without an exception.
+* The values agree with those found by exhaustive search, see question 4 of Section 7.
+* `programs/part.cpp`: of the 280 trees with ten leaves for $(r;a,d)=(3;2,2)$, 260 have no division as in Remark 4.
 
 ## References
 
@@ -233,5 +308,6 @@ The Lean proof was written by Claude and compiled twice by Claude. It was not re
 
 ## Changes
 
+- Version 3 (2026-12-25): Theorem 10 with its proof, two remarks and computations (Section 11, `programs/check_glue.py`, `programs/part.cpp`), its Lean proof (`lean/`, Section 10), and the notes on it in the status, the abstract, Section 7 (question 4) and Sections 8 to 10. The other statements and proofs, the Lean proofs of version 2, the other programs and their data are unchanged.
 - Version 2 (2026-12-25): Lean proof of Theorem 1 and of the first statement of Corollary 2 (`lean/`, Section 10), and the notes on it in the status, the labels and the headings of Theorem 1, Corollary 2, Lemmas 4 and 5 and Proposition 6. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-25): first public version.

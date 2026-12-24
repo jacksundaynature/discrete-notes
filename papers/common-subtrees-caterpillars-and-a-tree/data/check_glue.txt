@@ -1,0 +1,7 @@
+(1) rooted trees of the lower bound, 2<=r<=7: 230 all within the bounds
+(2) n 2 admissible 44 not admissible 0 exceptions 0 (3) control fails 14
+(2) n 3 admissible 116 not admissible 16 exceptions 0 (3) control fails 38
+(2) n 4 admissible 464 not admissible 196 exceptions 0 (3) control fails 156
+(2) n 5 admissible 2632 not admissible 1988 exceptions 0 (3) control fails 899
+(2) n 6 admissible 19226 not admissible 22354 exceptions 0 (3) control fails -
+G(r;a,d): (2;2,2)=5 (3;2,2)=10 (3;3,1)=6 (3;3,2)=11 (3;3,3)=12 (4;1,4)=8 (5;1,5)=10 (4;2,3)=20

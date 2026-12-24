@@ -1,0 +1,1 @@
+(r;a,d)=(3;2,2) trees 280 skipped 0  without P1 260 (((((1,((3,5),4)),10),2),9),((6,8),7))  without P2 0   control 280
