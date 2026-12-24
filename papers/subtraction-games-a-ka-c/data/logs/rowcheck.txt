@@ -1,0 +1,2 @@
+m = 2..24 transitions and starts 6417 failures 0
+control (last letter of row 2 changed, m=4): failures 28 / 28

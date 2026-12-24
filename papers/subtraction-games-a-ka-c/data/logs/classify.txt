@@ -1,0 +1,7 @@
+(1) state machine and table 29565 differences 0
+(2) k 2 total 315 differences 0 {'S': 147, '0': 168} residues on a boundary 21
+(2) k 4 total 645 differences 0 {'S': 301, '0': 293, 'O': 51} residues on a boundary 51
+(2) k 6 total 897 differences 0 {'S': 417, '0': 371, 'O': 109} residues on a boundary 81
+(2) k 8 total 1086 differences 0 {'S': 504, '0': 420, 'O': 162} residues on a boundary 104
+(2) k 10 total 1251 differences 0 {'S': 580, '0': 458, 'O': 213} residues on a boundary 125
+(2) k 12 total 1381 differences 0 {'S': 641, '0': 482, 'O': 258} residues on a boundary 137

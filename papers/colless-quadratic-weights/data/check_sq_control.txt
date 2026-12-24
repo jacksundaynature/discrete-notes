@@ -1,0 +1,4 @@
+FAIL (Q) 3 4 2
+FAIL Theorem 1 with the weight 1/n^2 first n 6
+FAIL Lemma 5 0 3 0
+control: {'(Q)': 12, 'Theorem 1 with the weight 1/n^2': 1, 'Lemma 5': 926}

@@ -1,0 +1,1 @@
+Lemma 9 504 failures 0 / Lemma 10 (cyclic word, primitive) 504 failures 0 / F_t,L_t 1512 failures 0 / common suffix 336 failures 0 / controls 120 passed 0

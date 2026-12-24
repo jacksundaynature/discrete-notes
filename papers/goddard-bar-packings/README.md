@@ -1,0 +1,45 @@
+# AMR-2026-037: status and reproduction
+
+*Goddard's conjecture on maximal packings of the square grid by bars is false only for bars of three cells* ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+
+## Evidence for each claim
+
+| Claim in `paper.md` | Label | Evidence | Checked again by |
+|---|---|---|---|
+| Theorem A (a): packings of density 2m/(m²+1) for all m | proof | Section 2, checkable by hand | ANS-508 |
+| Section 3: the identity, the bad chains, the bound 2/(m+1) | proof | Section 3; `check_contacts.py` for examples | ANS-501 (proofs, and its own program on examples) |
+| Proposition 5: all steps for m = 5 to 10, and 258,437 comparisons between m = 11 and m = 10 | computation (exact, integers, exhaustive) | `check_all_m.py` | the reviewer's own program (ANS-508) |
+| Proposition 6: the inequality for all m ≥ 5 | computer-assisted proof | Section 5 and Proposition 5 | ANS-508; ANS-510 for the present wording |
+| Theorem A (b) for m ≥ 5 with an error term that is linear in N for each m | computer-assisted proof | Sections 5 and 6 | ANS-508 |
+| Lemma 7 and the explicit error term 2864N, independent of m | proof, with one maximum found by a program | Section 6; `check_all_m.py` for the maximum; `test_all_m.py` for examples | ANS-510 (proof, and its own computation of the maximum) |
+| Proposition 8 and Theorem B: m = 4 and m = 5 | computer-assisted proof | Section 7; `check_strip.py` | the reviewer's own program and proof (ANS-500, which derived the constants 235 and 2714) |
+| The minimum density 24/41 for m = 3 | computer-assisted proof | [AMR-2026-020](../maximal-bar-packings/paper.md) | ANS-467 |
+| The bounds 2/(m+1) and 4m/(2m²+m+1) of Goddard | literature | the first is proved again in Section 3; the second is not used here | ANS-501 for the first |
+
+ANS-500, ANS-501 and ANS-508 are about working notes that were written before this text. The certificates are the files that ANS-500 and ANS-508 checked. The programs were rewritten in English for this text, with some additions. A confirmation review of this text, ANS-510, checked Lemma 7, the constant 2864, the shrinking argument, Proposition 6 and the agreement with the earlier reports, and ran all programs. It found one mistake: `test_all_m.py` could end with exit status 0 although a test had failed. After the review `test_all_m.py`, `check_strip.py` and `check_contacts.py` were changed so that a failed test or control gives a nonzero exit status. These changes, and the text and programs as a whole, have not been reviewed.
+
+## Reproduce
+
+Run from the folder `programs`.
+
+```
+python3 check_all_m.py ../data/certificate_all_m.txt
+python3 test_all_m.py ../data/certificate_all_m.txt
+python3 check_strip.py ../data/certificate_8_17.txt
+python3 check_strip.py ../data/certificate_5_13.txt
+python3 check_contacts.py
+```
+
+Together they take about 50 seconds on an Apple M4 Max. Only the first and the third command are needed for Theorem A. Each program ends with exit status 0 only if its checks succeed. The controls are part of the programs. Requirements: Python 3, standard library only.
+
+## Files
+
+| File | Contents | SHA-256 |
+|---|---|---|
+| `data/certificate_all_m.txt` | the tables φ and Φ of Section 5, for all m ≥ 5 | `07cd431d2a687a184e78901ce06c900872b738d0a2e2f9875be7266adc5f5a21` |
+| `data/certificate_8_17.txt` | the tables H and W (called T in the file) of Section 7 for m = 4 | `d0a9a47aedf2d465551706c68228eca7292fa61288dc35c88ebbaa71c7cdbc6b` |
+| `data/certificate_5_13.txt` | the tables H, V and W (called T in the file) of Section 7 for m = 5 | `af3013526b8993976cd1cfd0ed3d5d10fa2e2e1ce512720bc47a7e1e5e9cc4ba` |
+| `programs/check_all_m.py` | Proposition 5 and the constant of Section 6 | `0aa0b5b248d8f91716bd9283b3fbd1dbe77af3c8e9ad32925bf718f0b08bd10c` |
+| `programs/test_all_m.py` | tests without the induction, on packings and on squares; controls | `210afb213bd1a9a1e4b8814bd93b2a1977804558bece56b8acec82228abf5131` |
+| `programs/check_strip.py` | Section 7: packing, certificate, averages; controls | `231c2ce601df2ff8a05985ee42a0017d5aec5d3bbfe4f917f0b708125de2ef94` |
+| `programs/check_contacts.py` | Section 3: identities on examples; control | `40db57df6a39c5026ca5ab2cbe8ba3632f49702be418c2f3a675e9ed4e974220` |

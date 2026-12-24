@@ -1,0 +1,4 @@
+M 2 CERTIFIED boxes 47427 accepted 32196 smallest accepted lower bound 1.27e-06
+M 3 CERTIFIED boxes 31378 accepted 24229 smallest accepted lower bound 2.71e-05
+M 4 CERTIFIED boxes 30465 accepted 23493 smallest accepted lower bound 1.40e-05
+controls: target +0.15, M=2: NOT CERTIFIED | one supply term fewer, M=3: NOT CERTIFIED | no supply, M=2: NOT CERTIFIED

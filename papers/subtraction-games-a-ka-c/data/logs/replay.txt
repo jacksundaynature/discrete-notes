@@ -1,0 +1,10 @@
+k 2 parts 8 checks 371 differences from the records 0 windows not unique at q=Q0+10 0
+k 2: records identical
+k 4 parts 24 checks 6474 differences from the records 0 windows not unique at q=Q0+10 0
+k 4: records identical
+k 6 parts 50 checks 26884 differences from the records 0 windows not unique at q=Q0+10 0
+k 6: records identical
+k 8 parts 84 checks 82546 differences from the records 0 windows not unique at q=Q0+10 0
+k 8: records identical
+k 10 parts 126 checks 162502 differences from the records 0 windows not unique at q=Q0+10 0
+k 10: records identical

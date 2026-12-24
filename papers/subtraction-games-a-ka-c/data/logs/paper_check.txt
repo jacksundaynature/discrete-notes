@@ -1,0 +1,2 @@
+(1) residues 152 differences 0
+(2) table for k=4 600 differences 0

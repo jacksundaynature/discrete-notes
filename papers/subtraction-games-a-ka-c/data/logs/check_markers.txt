@@ -1,0 +1,5 @@
+k 2 parts (p linear) 3  (i) not unique 0  (ii) too few repetitions 0  (iii) one-letter blocks 0  extra (q*+1..q*+15) 0
+k 4 parts (p linear) 11  (i) not unique 0  (ii) too few repetitions 0  (iii) one-letter blocks 0  extra (q*+1..q*+15) 0
+k 6 parts (p linear) 29  (i) not unique 0  (ii) too few repetitions 0  (iii) one-letter blocks 0  extra (q*+1..q*+15) 0
+k 8 parts (p linear) 51  (i) not unique 0  (ii) too few repetitions 0  (iii) one-letter blocks 0  extra (q*+1..q*+15) 0
+k 10 parts (p linear) 79  (i) not unique 0  (ii) too few repetitions 0  (iii) one-letter blocks 0  extra (q*+1..q*+15) 0

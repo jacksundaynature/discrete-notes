@@ -1,0 +1,4 @@
+k 8, a = 6..9:
+records 270 270 different 0
+k 10, a = 5..11:
+records 616 616 different 0

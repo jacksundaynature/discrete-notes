@@ -1,0 +1,13 @@
+k=3, f(d)=d: root splits that give the least cost, from m=1: [1, 1, 1, 1, 1, 2, 2, 3, 4, 2, 2, 1, 1, 1]
+k=4, f(d)=d: root splits that give the least cost, from m=1: [1, 1, 1, 1, 1, 1, 2, 3, 3, 4, 5, 3, 2, 2]
+k=5 m=10 leaves=41 parts (inner vertices) (3, 3, 1, 1, 1): balanced tree 20=4*5, other tree 16=4*4
+k=6 m=12 leaves=61 parts (inner vertices) (4, 3, 1, 1, 1, 1): balanced tree 30=5*6, other tree 25=5*5
+k=7 m=14 leaves=85 parts (inner vertices) (4, 4, 1, 1, 1, 1, 1): balanced tree 42=6*7, other tree 30=6*5
+k=8 m=16 leaves=113 parts (inner vertices) (5, 4, 1, 1, 1, 1, 1, 1): balanced tree 56=7*8, other tree 42=7*6
+k=5, m<=40: balanced tree not optimal for m = [10, 12, 25, 27, 35, 37, 38, 39, 40]
+k=6, m<=30: balanced tree not optimal for m = [11, 12, 13, 14, 15, 16]
+k=7, m<=24: balanced tree not optimal for m = [12, 13, 14, 15, 16, 17, 18, 19, 20]
+k=4, sum over pairs, m<=20: not optimal for [(16, 16, 15)]
+k=4, deviation from the median, m<=20: not optimal for [(11, 8, 6), (12, 8, 6), (13, 8, 7), (14, 8, 6), (15, 8, 6), (16, 6, 5)]
+ALL OK 699620
+{'Theorem 1': 2, 'Theorem 1, f(d)=d^2, only the balanced tree': 2, 'Lemma 5': 448759, 'recursion for F(-1) and F(0)': 4, 'Proposition 4': 31071, 'Theorem 2': 150000, 'inequality (3) at integers': 62965, 'Theorem 3': 16, 'Theorem 3, from m to km+1': 16, 'least m': 3, 'squares, only the balanced tree': 5, 'k=3: mean deviation and pairs': 6775, 'k=4 pairs': 1, 'k=4 median': 1}

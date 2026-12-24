@@ -1,0 +1,2 @@
+ALL OK 6292286
+{'K(d,n)>=q(n)': 22264, 'R+ formula': 5566, 'AB odd,even': 5566, 'gain odd,even': 5566, 'odd,even D=1': 242, 'q convex': 484, 'last estimate': 968, 'R0 formula': 5566, 'R0<=2/(1+z)<=K(1,a)+K(1,b)': 5566, 'R bound': 10406, 'R- formula': 5324, 'AB even,odd': 5324, 'gain even,odd': 5324, 'even,odd D=2': 242, 'R0<=q(m)-q(n)': 5324, 'odd,even D=1, T>=s': 231, '(P)': 1349370, "(Q')": 990176, '(Q)': 991738, 'table': 1136916, 'd^p n^(1-p): split not better than the MB tree': 1740123}

@@ -1,0 +1,3 @@
+FAIL (Q) 0 3 4 2
+FAIL d^p n^(1-p): split not better than the MB tree p=101/100 s=3 (7, 4)
+control: {'(Q)': 48, 'd^p n^(1-p): split not better than the MB tree': 772}

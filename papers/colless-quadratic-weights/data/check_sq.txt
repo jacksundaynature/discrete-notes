@@ -1,0 +1,10 @@
+q=2, f(d)=d^2, m0=3: first k=0, n=6, split (4,2), difference -1/9
+q=2, f(d)=d^2, m0=5: first k=0, n=10, split (6,4), difference -1/25
+q=2, f(d)=d^4, m0=3: first k=1, n=12, split (7,5), difference -559/11025
+q=2, f(d)=d^4, m0=5: first k=1, n=20, split (11,9), difference -4751/245025
+q=2, f(d)=d^10, m0=3: first k=4, n=96, split (49,47), difference -10379542681784449/322729116960875625
+q=2, f(d)=d^10, m0=5: first k=4, n=160, split (81,79), difference -7959449862463900841/622454053282137101025
+q=1.01, f(d)=d^3: smallest n for which the MB tree is not optimal: (1280, [(641, 639)])
+q=1.01, f(d)=d^4: smallest n for which the MB tree is not optimal: (4608, [(2305, 2303)])
+ALL OK 2198416
+{'(P)': 561795, "(Q')": 459681, '(Q)': 457218, 'identity odd,even': 91488, 'gain odd,even': 91488, 'bound odd,even': 69568, 'identity even,odd': 89408, 'gain even,odd': 89408, 'MB split': 4096, 'identity even,even': 94624, 'identity odd,odd': 92576, 'M=0 odd,odd, a=b+2': 1087, 'bound even,odd, D=2': 1119, 'gain odd,odd': 21856, 'bound even,odd, D>=3': 66402, 'Theorem 1, weight 1/n from s on': 98, 'only the MB split at n=s': 98, 'Theorem 1, pseudorandom': 200, 'Theorem 2, pseudorandom': 200, 'Theorem 1, only the MB tree': 100, 'Theorem 2, only the MB tree': 100, '1/n, n=6: two optimal splits': 1, 'n=5: optimal iff w(3)<=8w(5)': 150, 'Lemma 5': 940, 'Proposition 3, condition implies negative': 104, 'integer bounds': 4607, 'q=1.01': 2, '2^1.01<2.014': 1, 'bound (2)': 1}

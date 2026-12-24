@@ -1,0 +1,5 @@
+k 4 a<= 7 residues so far 140 sequences that differ 0 period checks 140 failures 0 surviving class {'S': 63, '0': 56, 'O': 21} last turn with a change 3
+k 6 a<= 6 residues so far 287 sequences that differ 0 period checks 287 failures 0 surviving class {'S': 129, '0': 104, 'O': 54} last turn with a change 5
+k 8 a<= 5 residues so far 422 sequences that differ 0 period checks 422 failures 0 surviving class {'S': 190, '0': 141, 'O': 91} last turn with a change 7
+k 10 a<= 4 residues so far 532 sequences that differ 0 period checks 532 failures 0 surviving class {'S': 241, '0': 165, 'O': 126} last turn with a change 7
+controls 75 residues: anchor shift changed -> differ 16  sign rule changed -> differ 47

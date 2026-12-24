@@ -1,0 +1,10 @@
+k 2 controls 90 rejected 86
+  passed, except those that only add a block to V with a constant period: 0 []
+k 4 controls 288 rejected 285
+  passed, except those that only add a block to V with a constant period: 0 []
+k 6 controls 600 rejected 600
+  passed, except those that only add a block to V with a constant period: 0 []
+k 8 controls 1008 rejected 1006
+  passed, except those that only add a block to V with a constant period: 0 []
+k 10 controls 1512 rejected 1510
+  passed, except those that only add a block to V with a constant period: 0 []

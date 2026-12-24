@@ -1,0 +1,10 @@
+k 2 A0 3 period 2 regions 8 symbolic covering OK
+  controls: one region removed 8 NG 8
+k 4 A0 5 period 6 regions 24 symbolic covering OK
+  controls: one region removed 24 NG 24
+k 6 A0 8 period 12 regions 50 symbolic covering OK
+  controls: one region removed 50 NG 50
+k 8 A0 10 period 60 regions 84 symbolic covering OK
+  controls: one region removed 84 NG 84
+k 10 A0 12 period 60 regions 126 symbolic covering OK
+  controls: one region removed 126 NG 126

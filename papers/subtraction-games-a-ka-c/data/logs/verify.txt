@@ -1,0 +1,7 @@
+(A) even k = 2..40 20 failures 0
+(B) 2 total 12 differences 0
+(B) 4 total 24 differences 0
+(B) 6 total 36 differences 0
+(B) 8 total 48 differences 0
+(B) 10 total 60 differences 0
+(C) control: last right type moved by 1, detected 4 / 4

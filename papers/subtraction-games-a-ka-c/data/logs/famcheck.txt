@@ -1,0 +1,10 @@
+comparisons 7124 differences 0
+a0 = 3 (a,j,s) not covered or covered twice: [] 0
+comparisons 11860 differences 0
+a0 = 5 (a,j,s) not covered or covered twice: [] 0
+comparisons 16556 differences 0
+a0 = 8 (a,j,s) not covered or covered twice: [] 0
+comparisons 21256 differences 0
+a0 = 10 (a,j,s) not covered or covered twice: [] 0
+comparisons 25940 differences 0
+a0 = 12 (a,j,s) not covered or covered twice: [] 0

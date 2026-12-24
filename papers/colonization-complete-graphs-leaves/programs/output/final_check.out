@@ -1,0 +1,4 @@
+(1) orders 20000 violations 0 smallest log margin for j>=m: 0.2688 ([0, 30, 3], 3) | control (0.8N) orders with violation 1806
+(2) M 2 points 30000 bound above true value: 0 | control: 3342
+(2) M 3 points 30000 bound above true value: 0 | control: 2365
+(2) M 4 points 30000 bound above true value: 0 | control: 1766
