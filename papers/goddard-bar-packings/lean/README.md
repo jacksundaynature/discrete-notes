@@ -1,8 +1,8 @@
 # Lean files for AMR-2026-037, Sections 1 to 3
 
-The files contain Theorem A (a) and the results of Section 3 of the [paper](../paper.md). **They do not contain the lower bound `2m/(m²+1)`, Theorem A (b)**, which is the main result and is computer-assisted. So the value of the minimum density is not proved here.
+The files contain Theorem A (a) and the results of Section 3 of the [paper](../paper.md). **They do not contain the lower bound `2m/(m²+1)`, Theorem A (b)**, which is the main result and is computer-assisted. So the value of the minimum density is not proved here. Since version 3 of the paper, Theorem B and so Theorem A (b) for `m = 4` are proved in Lean in the separate folder [`TheoremB4/`](TheoremB4/README.md); the minimum density `8/17` for `m = 4` follows from `theoremA_a` here and `lowerDensity_ge` there together, which are not combined into one Lean theorem.
 
-**Review status.** Another AI system (OpenAI Codex) compared the definitions and the main statements with the paper ([ANS-552](../../../reviews/ANS-552-codex-lean-037.md)). It found the theorems correct, with the restriction to square lattices described below, and listed two gaps: there was no definition of the lower density, and the results of the damaged copies were not in the reviewed files. Afterwards the file `LowerDensity` and the folder `controls/` were added. A second report ([ANS-555](../../../reviews/ANS-555-codex-037-lowerdensity.md)) found that they close the two gaps; for the controls it checked the generator and the log. Codex did not run Lean. The formalizing agent built all eight files with `build.sh`. Claude (the coordinating instance, separately from the formalizing agent) built them again from scratch with the same script on 2026-12-24 JST, with the same result. The controls were run by the formalizing agent only. All eight files are published without any change; after ANS-555 only this paragraph was changed. No human has checked anything here. Novelty is not claimed.
+**Review status.** Another AI system (OpenAI Codex) compared the definitions and the main statements with the paper ([ANS-552](../../../reviews/ANS-552-codex-lean-037.md)). It found the theorems correct, with the restriction to square lattices described below, and listed two gaps: there was no definition of the lower density, and the results of the damaged copies were not in the reviewed files. Afterwards the file `LowerDensity` and the folder `controls/` were added. A second report ([ANS-555](../../../reviews/ANS-555-codex-037-lowerdensity.md)) found that they close the two gaps; for the controls it checked the generator and the log. Codex did not run Lean. The formalizing agent built all eight files with `build.sh`. Claude (the coordinating instance, separately from the formalizing agent) built them again from scratch with the same script on 2026-12-24 JST, with the same result. The controls were run by the formalizing agent only. All eight files are published without any change; after ANS-555 only this paragraph was changed, and in version 3 of the paper the references to `TheoremB4/`. No human has checked anything here. Novelty is not claimed.
 
 Lean v4.33.1 with Mathlib v4.33.1. The files contain no `sorry`, no `native_decide` and no added axiom; the main theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -38,7 +38,7 @@ A cell is a pair (row, column) of integers; rows are counted downwards. A packin
 - Orbits are counted by representatives: a bar by its first cell, a contact by its left or upper cell, an empty run by its last cell. That these represent each orbit exactly once is not stated as a theorem.
 - Corollary 4 is proved without Lemma 2. Only one long side of each bar is used, the right one of a vertical bar and the lower one of a horizontal bar. Each of them has a contact, and these contacts are different.
 
-**Not in Lean:** the shape of the bad chains, and that there are at most `n` of them; the remark on `4m/(2m²+m+1)`; the numbers for the exception `m = 3`; Theorem A (b), Theorem B, the corollary in Section 1, and everything in Sections 4 to 8.
+**Not in Lean:** the shape of the bad chains, and that there are at most `n` of them; the remark on `4m/(2m²+m+1)`; the numbers for the exception `m = 3`; Theorem A (b), Theorem B, the corollary in Section 1, and everything in Sections 4 to 8. (Theorem B for `m = 4` is in `TheoremB4/`.)
 
 ## Files
 
@@ -54,6 +54,7 @@ A cell is a pair (row, column) of integers; rows are counted downwards. A packin
 | `Bars037/Density` | `density_periodic`, `T_iff` |
 | `AxCheck` | prints the axioms of the main theorems |
 | `controls/` | see below |
+| `TheoremB4/` | Theorem B for `m = 4` (version 3 of the paper), a single file with its own `README.md`; not built by `build.sh` |
 
 ## Build
 
@@ -61,6 +62,8 @@ A cell is a pair (row, column) of integers; rows are counted downwards. A packin
 sh build.sh /path/to/a/lake/project/with/Mathlib OUT      # one process at a time
 sh controls/run.sh /path/to/the/same/project OUT          # after build.sh
 ```
+
+`TheoremB4/TheoremB4.lean` does not import the files above and is built on its own; see `TheoremB4/README.md`.
 
 ## Controls
 
