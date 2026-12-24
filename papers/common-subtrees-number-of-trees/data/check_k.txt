@@ -1,0 +1,8 @@
+k q n | longest set monotone in all orders | largest common subtree of the caterpillars, bound q+2
+2 2 4 | 2 | 4 4
+2 3 9 | 3 | 5 5
+2 4 16 | 4 | 6 6
+3 2 16 | 2 | 4 4
+3 3 81 | 3 | - 
+4 2 256 | 2 | - 
+CONTROL one order left out, n = 16 : longest monotone set 4 exceeds 2 True

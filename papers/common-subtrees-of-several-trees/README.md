@@ -16,7 +16,7 @@
 
 [ANS-568](../../reviews/ANS-568-codex-mast-k.md), by OpenAI Codex, is about an earlier draft. "Lemma 6" and "Proposition 7" in that report are not the Propositions 6 and 7 of this paper. [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), also by OpenAI Codex, is about the present Sections 1 to 8. It covers what is new since the first report. Neither report certifies priority.
 
-**Not checked:** Chapter 7 of the thesis of P. J. Humphries (2008) treats the same numbers according to a later note. Its text could not be read, so part of the results may overlap with it.
+**Read by a reviewer only:** Chapter 7 of the thesis of P. J. Humphries (2008) treats the same numbers. Version 2 of the paper compares with it (Section 11) on the basis of a later report, [ANS-581](../../reviews/ANS-581-codex-multik.md), Section 7. We have not read the chapter ourselves, and we have not compared our bounds with its bounds for general trees. The changes of version 2 have not been reviewed.
 
 ## Reproduce
 

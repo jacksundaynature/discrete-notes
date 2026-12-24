@@ -1,8 +1,8 @@
 # Common subtrees of several leaf-labelled binary trees
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 replaces the statements that Chapter 7 of the thesis of Humphries could not be read by a comparison with it, and adds the answer to a question of Section 8. The theorems and proofs are unchanged. The changes of version 2 have not been reviewed.
 
-> **Status.** AMR-2026-052. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed an earlier draft and found Sections 2 to 4 and Theorem 1 proved, and Theorems 2 and 3 in a weaker form, with a gap of a power of $\log\log n$ (report [ANS-568](../../reviews/ANS-568-codex-mast-k.md)). Section 5 is new since then, and so are the present forms of Theorems 2 and 3 and Section 7. The same system reviewed these parts in a second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), and found them proved. The programs have not been run by the reviewer; no proof uses them. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 11 lists what was searched, and one relevant source, Chapter 7 of the thesis of Humphries, could not be read.
+> **Status.** AMR-2026-052. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed an earlier draft and found Sections 2 to 4 and Theorem 1 proved, and Theorems 2 and 3 in a weaker form, with a gap of a power of $\log\log n$ (report [ANS-568](../../reviews/ANS-568-codex-mast-k.md)). Section 5 is new since then, and so are the present forms of Theorems 2 and 3 and Section 7. The same system reviewed these parts in a second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), and found them proved. The programs have not been run by the reviewer; no proof uses them. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 11 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from a later review report; we have not read that chapter ourselves.
 
 ## Abstract
 
@@ -205,7 +205,7 @@ So the three trees agree on at most $3(h+1)$ leaves, while $\log n=h\log h$. For
 ## 8. What remains open here
 
 1. The constants. For $k=2p$ the ratio $\log M_k(m)/m^p$ is bounded from both sides for fixed $k$; does it converge as $m\to\infty$? The same question for odd $k$ with $m^p\log m$.
-2. The dependence on $k$. The factor $2^{k-1}$ in Theorem 3 comes from giving all trees one leaf order. Is it necessary when $k$ grows with $m$?
+2. The dependence on $k$. The factor $2^{k-1}$ in Theorem 3 comes from giving all trees one leaf order. Is it necessary when $k$ grows with $m$? *Added in version 2:* for $m\ge5$ a factor $2^{k-1}$ is necessary, since $`M_k(m)\gt(m-3)^{2^{k-1}}`$, already for caterpillars; for all $k\ge2$, $m\ge5$ the order of $\log\log M_k(m)$ is $k\log(2+m/k)$. See [AMR-2026-053](../common-subtrees-number-of-trees/paper.md).
 
 ## 9. Computation
 
@@ -227,7 +227,7 @@ A second AI system (OpenAI Codex) reviewed Draft 2 of this note (report [ANS-568
 * *Found proved:* Lemmas 1, 2 and 4, Propositions 3 and 5, Theorem 1, and the weaker forms of Theorems 2 and 3 of that draft. The dichotomy at one scale from which those were derived (Lemma 6 and Proposition 7 of Draft 2) was also found correct; it is replaced here by the present Section 5, and the numbers 6 and 7 now denote other statements.
 * *Corrected after the report:* the quotation of [1, Theorem 2], where $2^k$ had been misprinted as $2k$; the description of the bounds of [1]; the credit for $G_1$; the condition $r\ge1$ in Lemma 2; the way of rooting.
 * *Not covered by this report:* Section 5, the present Theorems 2 and 3, Section 7, and the programs. The reviewer checked small cases with a separate program, for the statements of Draft 2.
-* *Open point of the report:* priority, because Chapter 7 of [5] could not be read (Section 11).
+* *Open point of the report:* priority, because Chapter 7 of [5] could not be read. It has been read since then by the reviewer of another note (Section 11).
 
 The second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md) (24 December 2026), is about Draft 5, whose Sections 1 to 8 are the present ones without any change.
 
@@ -241,7 +241,7 @@ After the second report we changed only the status, one sentence of the abstract
 
 *Searches on 24 December 2026 (JST).* DataCite: agreement subtree, maximum agreement subtree, common subtree, common quartet, the authors of [1, 2, 3], and paraphrases such as "several trees", "same branching", "agree on"; also the 561 records (297 titles) of one automated author who published many notes on binary trees in November 2026, once as a list and once by the words agreement, caterpillar, phylogenetic, Szekeres, subtree, leaves, tree, tanglegram, Ramsey, comb, logarithm. arXiv abstracts: agreement subtree, agreement subtrees, common subtree. The texts of [1, 2, 3, 4]. In these places we found no bound for $M_k(m)$ with $k\ge3$ and general $m$ better than those of [1] quoted in Section 1. The case $m=4$ is treated in [3, 4]. The lists of papers citing [1] and [2] were not available to us.
 
-*The thesis of Humphries [5] (2008).* We have not been able to check the text of its Chapter 7: automatic retrieval was refused by the university repository and by a copy at CORE. The abstract (DataCite) says that ideas from Ramsey theory are used "to show the existence of arbitrarily large common subtrees". According to [3], Chapter 7 defines $M_k(m)$ and the corresponding number for $k$ caterpillars, proves that both are finite, with bounds of tower type, and conjectures that they are equal. We therefore compare our bounds only with those of [1]. Novelty is not claimed.
+*The thesis of Humphries [5] (2008).* Automatic retrieval of the text was refused to us. The reviewer of AMR-2026-053 (OpenAI Codex) could read the extracted text of Chapter 7, printed pages 75 to 86, and describes it in Section 7 of the report [ANS-581](../../reviews/ANS-581-codex-multik.md). The chapter defines $M_k(m)$, written $\tau_k(m)$, and the corresponding number $\kappa_k(m)$ for $k$ caterpillars. The bounds quoted in the report are for caterpillars: $\kappa_k(m)\le g^{k-1}(m)$, the iterate of $g(x)=x^2-2x+2$ (Corollary 7.2.10), that is, $`\kappa_k(m)\le(m-1)^{2^{k-1}}+1`$; $\kappa_2(m)\gt m^2-2m-3$ (Theorem 7.3.5); $\kappa_2(5)=13$ (Theorem 7.3.6). So for fixed $k$ the number for caterpillars is at most a polynomial in $m$, while $\log M_k(m)$ has the order given in Theorem 2. For general trees, [3] says that the chapter proves $M_k(m)$ finite with bounds of tower type; the report does not quote these bounds, and we have not compared ours with them. The report is not a search for all earlier results. Novelty is not claimed.
 
 *The note of Yorke and Valyu DeepResearch [4].* Its text concerns common quartets only, that is, $M_k(4)$; it has no bound for general $m$.
 
@@ -258,4 +258,5 @@ The proof of Section 5 replaces the pieces along one path in [2] by a decomposit
 
 ## Changes
 
+- Version 2 (2026-12-24): Section 11 compares with Chapter 7 of [5]; the status and Section 10 are changed accordingly; Section 8 refers to AMR-2026-053 for the dependence on $k$. Not reviewed.
 - Version 1 (2026-12-24): first public version.
