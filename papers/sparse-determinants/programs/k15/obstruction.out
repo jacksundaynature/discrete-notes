@@ -1,0 +1,7 @@
+Weights: {(2, 2): Fraction(1, 1), (2, 9): Fraction(6, 5), (9, 9): Fraction(5, 1), (18, 18): Fraction(424, 5)}
+Sum of weights: 92
+s coefficient: 0
+H: {2: Fraction(8, 5), 9: Fraction(56, 45), 18: Fraction(424, 45)}
+L: {2: Fraction(255, 2), 9: Fraction(385, 9), 18: Fraction(1060, 9)}
+W minimum enclosed in: 0.04279858774498023 0.04279858774498023
+PROVED BY INTEGER INTERVALS: W > 1/25; max G > 1/2300

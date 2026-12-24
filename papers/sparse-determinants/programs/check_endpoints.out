@@ -1,0 +1,8 @@
+k 3 closed form error 0.0 value 0.0246144784864 | exact lower bound 234511/12884080 as stated: True positive: True
+k 4 closed form error 1.15e-41 value 0.211426690744 | exact lower bound 30195749331/154756187500 as stated: True positive: True
+k 2 value -0.165454072525
+log 5 > 53/35: True | 53/35 - 4/5 = 5/7: True
+control, log 5 > 57/35 is not certified: True
+b0 1.22074408461 | (6/5)^4 < 6/5 + 1: True
+k = 2, log H - C: 0.0
+k = 3..1000, min of log H - C: 0.0080904303 at k = 3 | all positive: True

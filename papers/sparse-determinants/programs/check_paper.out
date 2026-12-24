@@ -1,0 +1,30 @@
+OK   (P1) k^2(3-4/e)-2N k0=8 positive num [1, 21, 140, 290] den t + 7
+OK   (P2) eN-2(k+1)^2 k0=8 positive num [1, 20, 126, 237] den 1
+OK   (P3) f'(k-2) k0=8 positive num [1, 35, 488, 3372, 11472, 15228] den (t + 6)**2*(t + 7)*(t + 8)**2*(t**2 + 15*t + 57)
+OK   (P4) -upper bound of f(k-2) k0=8 positive num [1, 35, 479, 3153, 9702, 10476] den (t + 6)*(t + 7)*(t + 8)**2*(2*t + 15)*(t**2 + 15*t + 57)
+OK   (P5) (k^2+k-1)/4-(2k+1) k0=8 positive num [1, 9, 3] den 4
+OK   control P4 at k0=5 k0=5 NOT certified num [1, 20, 149, 462, 342, -594] den (t + 3)*(t + 4)*(t + 5)**2*(2*t + 9)*(t**2 + 9*t + 21)
+OK   control P5 at k0=7 k0=7 NOT certified num [1, 7, -5] den 4
+table P1 True True
+table P2 True True
+table P3 True True
+table P4 True True
+table control (P4 constant -4 -> -5): False
+q' factor: 0
+G 8 max off (k,k) -0.000485915 (9, 9) G(k,k) 0.0
+G 9 max off (k,k) -0.000317562 (10, 10) G(k,k) 1.67e-52
+G 10 max off (k,k) -0.000215202 (9, 9) G(k,k) 1.67e-52
+G 15 max off (k,k) -4.50103e-5 (14, 14) G(k,k) -1.67e-52
+G 16 max off (k,k) -3.50212e-5 (15, 15) G(k,k) 0.0
+G 17 max off (k,k) -2.76572e-5 (16, 16) G(k,k) -8.35e-53
+G 20 max off (k,k) -1.46667e-5 (19, 19) G(k,k) 8.35e-53
+G 30 max off (k,k) -2.99114e-6 (29, 29) G(k,k) 8.35e-53
+k 2 g(k) 0.013846554 q(1/k) -0.16545407 e^C 1.259921 Scheinerman c_k 1.3642616 k(1-e^C/sqrt k) 0.218203
+k 3 g(k) 0.26901316 q(1/k) 0.024614478 e^C 1.5746101 Scheinerman c_k 1.6983813 k(1-e^C/sqrt k) 0.272695
+k 4 g(k) 0.4946718 q(1/k) 0.21142669 e^C 1.8472349 Scheinerman c_k 1.9759439 k(1-e^C/sqrt k) 0.30553
+k 5 g(k) 0.68544994 q(1/k) 0.37548 e^C 2.0891976 Scheinerman c_k 2.2178861 k(1-e^C/sqrt k) 0.328412
+k 6 g(k) 0.84849068 q(1/k) 0.51868431 e^C 2.30841 Scheinerman c_k 2.435156 k(1-e^C/sqrt k) 0.345573
+k 8 g(k) 1.1150096 q(1/k) 0.75728191 e^C 2.6976125 Scheinerman c_k 2.8187001 k(1-e^C/sqrt k) 0.37
+k 15 g(k) 1.7205919 q(1/k) 1.3146543 e^C 3.7663612 Scheinerman c_k 3.8689601 k(1-e^C/sqrt k) 0.412946
+k 50 g(k) 2.9136028 q(1/k) 2.4530969 e^C 7.0056174 Scheinerman c_k 7.0703747 k(1-e^C/sqrt k) 0.462804
+k=3 closed form 0.024614478 k=2 0.013846554

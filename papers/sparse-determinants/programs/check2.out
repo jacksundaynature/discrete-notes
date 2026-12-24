@@ -1,0 +1,4 @@
+Section 4 identities, max error 1.61e-40
+random matrices 2163 violations 0 min (bound-log|det|)/n 0.4216
+k=8 plane: log|det|-57C_8 = 0.0
+near-plane matrices 6000 violations 0 min margin 0.058177 | control (C lowered by 0.002) violations 1238

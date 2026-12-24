@@ -1,0 +1,4 @@
+{"double_tail_upper": "-0.02196581258864154", "finite_max_pair": [4, 6], "finite_pairs": 2210, "finite_upper": "-0.00004737402658542808", "induction_lower": "0.8365223355957553", "k": 15, "mixed_tail_c": 31, "mixed_tail_upper": "-0.01632247957735226", "peeling_two_lower": "0.2133161550358100"}
+BROKEN CONTROL REJECTED C_minus_1_over_1000 G(k,k) does not enclose zero
+BROKEN CONTROL REJECTED s_plus_1_over_20 degree-two peeling margin not positive
+PASS: k=15, all integer degrees >=3; degree-1 and degree-2 peeling strict

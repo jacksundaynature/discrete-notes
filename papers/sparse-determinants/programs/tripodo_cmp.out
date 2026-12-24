@@ -1,0 +1,16 @@
+identity q(c,1/k)=g(k/c)-(B/2)(1-k/c)^2, max error 3.2142e-40
+min of g over c!=k, k<=200: 1.2458e-5
+first k with a negative column deficit: 2
+2 negative at c = [1] q(1,1/k)= -0.165454
+3 negative at c = [] q(1,1/k)= 0.0246145
+4 negative at c = [] q(1,1/k)= 0.211427
+5 negative at c = [] q(1,1/k)= 0.37548
+6 negative at c = [] q(1,1/k)= 0.518684
+7 negative at c = [] q(1,1/k)= 0.644857
+8 negative at c = [] q(1,1/k)= 0.757282
+10 negative at c = [] q(1,1/k)= 0.950497
+14 negative at c = [] q(1,1/k)= 1.25171
+15 negative at c = [] q(1,1/k)= 1.31465
+20 negative at c = [] q(1,1/k)= 1.58053
+50 negative at c = [] q(1,1/k)= 2.4531
+200 negative at c = [] q(1,1/k)= 3.81172

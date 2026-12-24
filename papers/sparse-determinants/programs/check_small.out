@@ -1,0 +1,6 @@
+3 max 2 max^7 <= 24^n: True | equality: False
+4 max 3 max^7 <= 24^n: True | equality: False
+5 max 5 max^7 <= 24^n: True | equality: False
+6 max 9 max^7 <= 24^n: True | equality: False
+7 max 24 max^7 <= 24^n: True | equality: True
+control, violations with 23 in place of 24: 1
