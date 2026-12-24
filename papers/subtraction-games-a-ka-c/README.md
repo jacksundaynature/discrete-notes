@@ -1,6 +1,6 @@
 # AMR-2026-035: status and reproduction
 
-*Subtraction games {a, ka, c}: the period for all large c, and Zhang's linearity conjecture for the bases {a, ka}* ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+*Subtraction games {a, ka, c}: the period for all large c, and Zhang's linearity conjecture for the bases {a, ka}* (version 2) ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
 ## Review status
 
@@ -12,7 +12,8 @@
   - Section 5: the bands $J_t$, as proposed in ANS-503, instead of a separate estimate for each column;
   - Section 6: two sentences in the proof that $p$ is not a proper divisor, and the remark that a visitor that dies in the visit is counted;
   - Section 9: the checks by the reviewer; Section 13, the status note and the provenance.
-- After ANS-519 only the name $B_t$ for the bands of the later turns (Sections 5 and 6), as proposed in the report, and the sentences about this review and about the runs below were added.
+- After ANS-519 only the name $B_t$ for the bands of the later turns (Sections 5 and 6), as proposed in the report, and the sentences about this review and about the runs below were added in version 1.
+- Version 2 only adds references to earlier work in Section 10 of the paper. Codex compared a draft of the added statements with the sources and found them correct (report ANS-524, Section 7); the present wording was written after that report.
 - `METHOD.md` is an English version of the reviewed notes on the certificates.
 
 ## Evidence for each claim

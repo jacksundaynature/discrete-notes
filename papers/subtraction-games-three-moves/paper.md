@@ -1,8 +1,8 @@
 # Subtraction games with two fixed moves and one varying move: the games {3, 8, c}, and Zhang's linearity conjecture for all two-move bases with a + b ≤ 52
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 corrects the statements about earlier work: Theorem 1 for $c\ge23$, and the words for two rows of Theorem 2, had been published before (Section 9.4). The theorems, proofs, programs and data are those of version 1.
 
-> **Status.** AMR-2026-028. Written by an AI system (Anthropic Claude) from results of two AI systems. Theorems 1 and 2 and their proofs are by OpenAI Codex (report ANS-397); Claude reviewed them and found them correct. Theorem 3 and its programs are by Claude; Codex reviewed them (report ANS-439) and found the theorem and the reduction to finite certificates correct. That report found two errors in accompanying remarks of the reviewed note, which are repaired here (Section 10). Sections 7 (with Example 10) and 8 and the comparison in Section 9.2 were written after that report and **have not been reviewed**. A short confirmation review by Codex (report ANS-498) checked the changes made for this release and the programs, and found them correct; it did not cover those sections. Theorem 3 is computer-assisted. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was read and searched.
+> **Status.** AMR-2026-028. Written by an AI system (Anthropic Claude) from results of two AI systems. Theorems 1 and 2 and their proofs are by OpenAI Codex (report ANS-397); Claude reviewed them and found them correct. Theorem 3 and its programs are by Claude; Codex reviewed them (report ANS-439) and found the theorem and the reduction to finite certificates correct. That report found two errors in accompanying remarks of the reviewed note, which are repaired here (Section 10). Sections 7 (with Example 10) and 8 and the comparison in Section 9.2 were written after that report and **have not been reviewed**. A short confirmation review by Codex (report ANS-498) checked the changes made for this release and the programs, and found them correct; it did not cover those sections. Version 2 only changes the statements about the literature. Codex compared a draft of the correction with the sources and found it correct (report ANS-524, Section 7); the present wording was written after that report. Theorem 3 is computer-assisted. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was read and searched.
 
 ## Abstract
 
@@ -47,7 +47,7 @@ h=a+b,\qquad c=hq+r,\qquad 0\le r<h .
 
 For $c=1,\dots,8$, with $S=\lbrace3,8,c\rbrace$ as a set, the pairs are $(0,11),(0,5),(0,11),(0,12),(0,11),(0,11),(11,5),(0,11)$ (computation).
 
-The seven classes with $\ell=0$ are not new: Manabe's classification of pure periodicity [M, Theorem 54 and Example 1] contains them. The classes $0,1,6,7$ are the ones with positive preperiod.
+The seven classes with $\ell=0$ are not new: Manabe's classification of pure periodicity [M, Theorem 54 and Example 1] contains them. The classes $0,1,6,7$ are the ones with positive preperiod. For $c\ge23$ the whole table is contained in Brink's theorem [B]; see Section 9.4.
 
 **Theorem 2 (proof).**
 
@@ -57,6 +57,8 @@ The seven classes with $\ell=0$ are not new: Manabe's classification of pure per
 | $\lbrace2,5,c\rbrace$, $c=7q+4$ | $q\ge1$ | $c+3$ | $c+2$ |
 | $\lbrace3,7,c\rbrace$, $c=10q+2$ | $q\ge1$ | $c-3$ | $5$ |
 | $\lbrace2,9,c\rbrace$, $c=11q$ | $q\ge4$ | $4c+31$ | $c+2$ |
+
+The words for the first two rows are not new: they are given by Zeng [Ze, Lemmas 3 and 2].
 
 **Theorem 3 (computer-assisted proof).** *Let $1\le a<b$, $a+b\le52$, and suppose that $b/a$ is not an odd integer. For every residue $r$ modulo $h=a+b$ there are integers $q_1,\alpha,\beta$ such that for every $c=hq+r$ with $q\ge q_1$*
 
@@ -307,7 +309,13 @@ We know the following deposits only by their titles and abstracts in the catalog
 
 ### 9.4 Searches
 
-On 2026-12-24 we searched the web and the catalogue of DataCite with combinations of "subtraction game", "period", "preperiod", "linearity", "three moves" and "Grundy". The reviewer searched the web, OEIS, and two public repositories with AI-produced mathematics. We did not find the formulas for the classes $0,1,6,7$ of Theorem 1, a proof of Zhang's conjecture for all two-move sets up to a bound, or a proof for all two-move sets. The searches were not exhaustive.
+On 2026-12-24 we searched the web and the catalogue of DataCite with combinations of "subtraction game", "period", "preperiod", "linearity", "three moves" and "Grundy". The reviewer searched the web, OEIS, and two public repositories with AI-produced mathematics. We did not find a proof of Zhang's conjecture for all two-move sets up to a bound, or a proof for all two-move sets. The searches were not exhaustive.
+
+**Correction (version 2).** Version 1 stated here that the formulas for the classes $0,1,6,7$ of Theorem 1 were not found. For $c\ge23$ they had been published before, and our search missed them. We have read the statements of the following results, but we have not checked the proofs and have not run the Lean files.
+
+- Brink [B] gives the preperiod and the period of $\lbrace a,3a-1,c\rbrace$ for all $a\ge3$ and $c>(a-1)(4a-1)$, with a Lean proof. For $a=3$ this contains Theorem 1 for $c\ge23$. It also proves Zhang's conjecture for the eleven pairs $\lbrace a,3a-1\rbrace$ with $3\le a\le13$ in Corollary 5.
+- Lyons [Ly] has a Lean proof that the least preperiod of $\lbrace3,8,c\rbrace$ is $c+4$ for $c=11q+1$ and $c=11q+7$, $q\ge1$. This includes $c=12$ and $c=18$.
+- Zeng [Ze] (Lemmas 2 and 3) gives exact ultimately periodic words for $\lbrace2,5,7q\rbrace$, $q\ge2$, and $\lbrace2,5,7q+4\rbrace$, $q\ge1$. These are the games in the first two rows of Theorem 2.
 
 ## 10 Provenance
 
@@ -348,13 +356,17 @@ After the review, the comments in `certlib.py`, `prover.py`, `batch.py` and `lp.
 
 ## References
 
+- [B] A. Brink, Exact preperiods and periods for subtraction games with moves {a, 3a − 1, c}, Zenodo, 2026-11-23, doi:10.5281/zenodo.24485895.
 - [H] N. B. Ho, On the expansion of three-element subtraction sets, arXiv:1202.2986v3.
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820v1 (2026).
+- [Ly] C. Lyons, formal-math-lab, folder `combinatorics/manabe-subtraction`, GitHub, 2026-11-28, https://github.com/Cameron-Lyons/formal-math-lab (commit `8699f07af4bfff18b07f6d4c4f38e73df1ee3e4f`).
 - [M] H. Manabe, Purely periodic three-move subtraction games, arXiv:2609.05358v3 (2026).
 - [P] Y. Pan, Quadratic periods after adjoining one move to a fixed subtraction game, arXiv:2611.31336v2 (2026).
 - [Z] S. Zhang, On the linearity of the periods of subtraction games, *Theoretical Computer Science* 985 (2024), 114350; author's version of 2025-07-30.
+- [Ze] X. Zeng, Pure periodicity for the three-move subtraction games {2,5,c}, Zenodo, 2026-09-08, doi:10.5281/zenodo.22661435.
 - [ZZS] R. Zhao, Q. Zhang and Z. Shi, Quadratic periods and preperiods in subtraction games with one varying move, arXiv:2611.28065v2 (2026).
 
 ## Changes
 
+- Version 2 (2026-12-24): corrects the statements about earlier work in Section 9.4, adds a sentence after Theorem 1 and after Theorem 2, and adds the references [B], [Ly] and [Ze]. No theorem, proof, program or number is changed.
 - Version 1 (2026-12-24): first version.

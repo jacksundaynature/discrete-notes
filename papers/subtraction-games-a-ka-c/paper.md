@@ -1,8 +1,8 @@
 # Subtraction games {a, ka, c}: the period for all large c, and Zhang's linearity conjecture for the bases {a, ka}
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 only adds references to earlier work in Section 10. The theorems, proofs, programs and data are those of version 1.
 
-> **Status.** AMR-2026-035. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). The review of this paper (report ANS-503) found Theorem 1, Corollary 2 and Theorem 3 proved, and no gap. Theorem 4 is computer-assisted; it was reviewed before (ANS-474 for $k\le8$, ANS-494 for $k=10$), and ANS-503 checked that it is stated here as in the reviewed notes. A confirmation review (report ANS-519) found the changes made after ANS-503 correct; the file `README.md` lists them. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was read and searched.
+> **Status.** AMR-2026-035. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). The review of this paper (report ANS-503) found Theorem 1, Corollary 2 and Theorem 3 proved, and no gap. Theorem 4 is computer-assisted; it was reviewed before (ANS-474 for $k\le8$, ANS-494 for $k=10$), and ANS-503 checked that it is stated here as in the reviewed notes. A confirmation review (report ANS-519) found the changes made after ANS-503 correct; the file `README.md` lists them. Version 2 only changes Section 10 and the references. Codex compared a draft of the added statements with the sources and found them correct (report ANS-524, Section 7); the present wording was written after that report. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 10 says what was read and searched.
 
 ## Abstract
 
@@ -355,7 +355,9 @@ The proofs of Theorems 1 and 3 do not use the following computations.
 
 Read: [Z], [M], [P], [ZZS] and [L]. Zhang proved the conjecture for $\lbrace1,b\rbrace$, $\lbrace a,2a\rbrace$, $\lbrace a,a+1,\dots,b\rbrace$ and sets of odd numbers that contain 1. The conjecture is false for some sets of three fixed moves [ZZS, P]. The companion report [R] proves it for all two-move sets with $a+b\le52$ by computer.
 
-On 2026-12-24 we searched DataCite ("subtraction game Grundy period", 28 records, and other combinations) and the web for the family $\lbrace a,ka,c\rbrace$. We did not find Theorem 1 or Corollary 2 for general even $k$, or the uniform family of Theorem 3. Several deposits on three-move games were seen only as titles and abstracts; one of them (10.5281/zenodo.24641739) concerns $\lbrace1,2k,m(2k-1)-1\rbrace$ and also states an unbounded slope. This was a limited search, and we do not claim novelty.
+On 2026-12-24 we searched DataCite ("subtraction game Grundy period", 28 records, and other combinations) and the web for the family $\lbrace a,ka,c\rbrace$. We did not find Theorem 1 or Corollary 2 for general even $k$, or the uniform family of Theorem 3. Several deposits on three-move games were seen only as titles and abstracts. This was a limited search, and we do not claim novelty.
+
+Added in version 2, from the statements of the results; we have not checked the proofs. Brink [B] proves the conjecture for the bases $\lbrace a,3a-1\rbrace$, $a\ge3$, with explicit $\ell$ and $p$. These bases are not of the form $\lbrace a,ka\rbrace$. Eriksson [E] gives $\ell$ and $p$ for $\lbrace1,k,M(k-1)-1\rbrace$ with even $k\ge6$ and $M\ge2$, where the slopes of $\ell$ go up to $k/2-1$. For large $c$ these games belong to the case $a=1$ of Theorem 1.
 
 ## 11 Open points
 
@@ -372,6 +374,8 @@ All theorems, proofs and programs: Claude. Taken over from the reviews by Codex:
 
 ## References
 
+- [B] A. Brink, Exact preperiods and periods for subtraction games with moves {a, 3a − 1, c}, Zenodo, 2026-11-23, doi:10.5281/zenodo.24485895.
+- [E] L. Eriksson, Exact four-phase soliton dynamics, cubic preperiod explosion, and shadow-invariance laws for three-element subtraction games, Zenodo, 2026-11-28, doi:10.5281/zenodo.24641740.
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820v1 (2026).
 - [M] H. Manabe, Purely periodic three-move subtraction games, arXiv:2609.05358v3 (2026).
 - [P] Y. Pan, Quadratic periods after adjoining one move to a fixed subtraction game, arXiv:2611.31336v2 (2026).
