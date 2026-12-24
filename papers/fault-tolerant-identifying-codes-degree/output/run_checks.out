@@ -1,0 +1,28 @@
+RED degrees [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] orders [56, 72, 88, 104, 120, 153, 190, 231, 276, 325, 378, 435, 496, 561]
+DET degrees [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] orders [100, 124, 148, 172, 196, 220, 244, 268, 292, 632, 680, 728, 776, 824]
+ERR degrees [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] orders [72, 92, 112, 132, 152, 172, 192, 212, 232, 252, 272, 292, 312, 332]
+regular, connected, valid, bound attained, control fails: problems 0
+RED (degree, g or h, vertices): [(3, 4, 28), (4, 6, 54), (5, 6, 66), (6, 8, 104), (7, 8, 120), (8, 10, 170), (9, 10, 190), (10, 12, 252), (11, 12, 276), (12, 14, 350)]
+DET (degree, g or h, vertices): [(4, 12, 62), (5, 12, 74), (6, 12, 86), (7, 12, 98), (8, 24, 220), (9, 24, 244), (10, 24, 268), (11, 24, 292), (12, 24, 316)]
+ERR (degree, g or h, vertices): [(3, 12, 72), (4, 12, 92), (5, 12, 112), (6, 12, 132), (7, 12, 152), (8, 12, 172), (9, 12, 192), (10, 12, 212), (11, 12, 232), (12, 12, 252)]
+regular, connected, code, equality, control fails: problems 0
+RED d 3 structure as in the theorem True component sizes {4: 8} detectors seen by non-detectors {2: 24}
+DET d 3 structure as in the theorem True component sizes {72: 1} detectors seen by non-detectors {2: 12, 3: 16}
+ERR d 3 structure as in the theorem True component sizes {60: 1} detectors seen by non-detectors {3: 12}
+RED d 4 structure as in the theorem True component sizes {4: 8} detectors seen by non-detectors {2: 40}
+DET d 4 structure as in the theorem True component sizes {72: 1} detectors seen by non-detectors {2: 12, 3: 40}
+ERR d 4 structure as in the theorem True component sizes {60: 1} detectors seen by non-detectors {3: 32}
+extremal.json: exceptions 0
+051, 50 vertices (True, {36: 1}, {3: 8, 2: 6})
+trureturing, 50 vertices: SKIPPED, the file is not part of this folder (see README.md)
+minimal codes 188 violations 0
+DET max degree 3 optima 3 least density 0.8125 bound 0.7200
+DET max degree 4 optima 6 least density 0.6667 bound 0.5806
+DET max degree 5 optima 21 least density 0.5556 bound 0.4865
+ERR max degree 3 optima 3 least density 0.8750 bound 0.8333
+ERR max degree 4 optima 6 least density 0.7222 bound 0.6522
+ERR max degree 5 optima 21 least density 0.6471 bound 0.5357
+RED max degree 3 optima 36 least density 0.5714 bound 0.5714
+RED max degree 4 optima 45 least density 0.5000 bound 0.4444
+RED max degree 5 optima 47 least density 0.4375 bound 0.3636
+ALL CHECKS PASSED

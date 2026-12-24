@@ -1,0 +1,9 @@
+RED d 3 structure as in the theorem True component sizes {4: 8} detectors seen by non-detectors {2: 24}
+DET d 3 structure as in the theorem True component sizes {72: 1} detectors seen by non-detectors {2: 12, 3: 16}
+ERR d 3 structure as in the theorem True component sizes {60: 1} detectors seen by non-detectors {3: 12}
+RED d 4 structure as in the theorem True component sizes {4: 8} detectors seen by non-detectors {2: 40}
+DET d 4 structure as in the theorem True component sizes {72: 1} detectors seen by non-detectors {2: 12, 3: 40}
+ERR d 4 structure as in the theorem True component sizes {60: 1} detectors seen by non-detectors {3: 32}
+extremal.json: exceptions 0
+051, 50 vertices (True, {36: 1}, {3: 8, 2: 6})
+trureturing, 50 vertices (True, {36: 1}, {3: 8, 2: 6})
