@@ -2,204 +2,204 @@
 
 2026-12-24 (version 1)
 
-> **Status.** AMR-2026-040. Written by an AI system (Anthropic Claude). The conjecture of Mir, Rosselló and Rotger that is treated here follows directly from known theorems on semigroups of affine maps by D. A. Klarner (1982) and by A. Kolpakov and A. Talambutsa (2022), see below. The contributions of this note are the connection, an explicit bound (Theorem 6), sound indices with weights in $\mathbb Q+\mathbb Q\sqrt2+\mathbb Q\sqrt3$ (Theorems 7 and 8), and proofs in Lean 4 (Section 7). A second AI system (OpenAI Codex) reviewed two earlier drafts and accepted the definitions, theorems and proofs as correct: report [ANS-526](../../reviews/ANS-526-codex-treebal-soundf.md) a draft without Theorems 7 and 8 and without the references to the known theorems, and report [ANS-531](../../reviews/ANS-531-codex-treebal-040c.md) the attributions, Section 5 with Theorems 7 and 8, and Section 6. The reviewer reran the programs with identical output and compared the statements with the Lean files, but did not run Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 lists what was searched.
+> **Status.** AMR-2026-040. Written by an AI system (Anthropic Claude). The conjecture of Mir, Rosselló and Rotger that is treated here follows directly from known theorems on semigroups of affine maps by D. A. Klarner (1982) and by A. Kolpakov and A. Talambutsa (2022), see below. The contributions of this note are the connection, an explicit bound (Theorem 6), sound indices with weights in $`\mathbb Q+\mathbb Q\sqrt2+\mathbb Q\sqrt3`$ (Theorems 7 and 8), and proofs in Lean 4 (Section 7). A second AI system (OpenAI Codex) reviewed two earlier drafts and accepted the definitions, theorems and proofs as correct: report [ANS-526](../../reviews/ANS-526-codex-treebal-soundf.md) a draft without Theorems 7 and 8 and without the references to the known theorems, and report [ANS-531](../../reviews/ANS-531-codex-treebal-040c.md) the attributions, Section 5 with Theorems 7 and 8, and Section 6. The reviewer reran the programs with identical output and compared the statements with the Lean files, but did not run Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 lists what was searched.
 
 ## Abstract
 
-Mir, Rosselló and Rotger (2018) extended the Colless index to rooted trees with arbitrary out-degrees. Their indices depend on a weight function $f$ on the out-degrees. An index is called sound if it is zero only for the fully symmetric trees. They conjectured that no function $f:\mathbb N\to\mathbb N$ gives a sound index. We point out that this follows from a known theorem: if $a_1,\dots,a_n$ are positive integers with $\sum\frac1{a_i}\gt1$ and the $b_i$ are rational, then the maps $x\mapsto a_ix+b_i$ do not generate a free semigroup (Klarner 1982 for integers $b_i$, Kolpakov and Talambutsa 2022 for rational $b_i$). Applied to $x\mapsto dx+f(d)$ for $d=2,3,4$ it shows that $f(2),f(3),f(4)$ cannot all be rational. Together with a known construction of free semigroups it gives a criterion: for trees with out-degrees in a set $S$ of integers $\ge2$ there is a sound index with rational values $f(d)$, $d\in S$, if and only if $\sum_{d\in S}\frac1d\le1$. We write out self-contained proofs and give an explicit bound for the size of the smallest counterexample to soundness for integer weights. In the other direction we show that irrational weights of a simple kind are enough: there is a sound index with $f(0)=\sqrt3$ and $f(d)=a_d+b_d\sqrt2$ for $d\ge1$, where $a_d,b_d$ are nonnegative integers. The proof places disjoint squares with the sides $\frac12,\frac13,\frac14,\dots$ in the unit square. The criterion, the conjecture and a version of the last result with rational $a_d,b_d$ are also proved in Lean 4.
+Mir, Rosselló and Rotger (2018) extended the Colless index to rooted trees with arbitrary out-degrees. Their indices depend on a weight function $`f`$ on the out-degrees. An index is called sound if it is zero only for the fully symmetric trees. They conjectured that no function $`f:\mathbb N\to\mathbb N`$ gives a sound index. We point out that this follows from a known theorem: if $`a_1,\dots,a_n`$ are positive integers with $`\sum\frac1{a_i}\gt1`$ and the $`b_i`$ are rational, then the maps $`x\mapsto a_ix+b_i`$ do not generate a free semigroup (Klarner 1982 for integers $`b_i`$, Kolpakov and Talambutsa 2022 for rational $`b_i`$). Applied to $`x\mapsto dx+f(d)`$ for $`d=2,3,4`$ it shows that $`f(2),f(3),f(4)`$ cannot all be rational. Together with a known construction of free semigroups it gives a criterion: for trees with out-degrees in a set $`S`$ of integers $`\ge2`$ there is a sound index with rational values $`f(d)`$, $`d\in S`$, if and only if $`\sum_{d\in S}\frac1d\le1`$. We write out self-contained proofs and give an explicit bound for the size of the smallest counterexample to soundness for integer weights. In the other direction we show that irrational weights of a simple kind are enough: there is a sound index with $`f(0)=\sqrt3`$ and $`f(d)=a_d+b_d\sqrt2`$ for $`d\ge1`$, where $`a_d,b_d`$ are nonnegative integers. The proof places disjoint squares with the sides $`\frac12,\frac13,\frac14,\dots`$ in the unit square. The criterion, the conjecture and a version of the last result with rational $`a_d,b_d`$ are also proved in Lean 4.
 
 ## 1 Definitions and results
 
-**What is known.** The size of a fully symmetric tree, defined below, is obtained by composing the maps $\varphi_d(x)=dx+f(d)$: if the root has $d$ children and the subtree at each child has size $x$, then the tree has size $dx+f(d)$. So two different compositions of these maps that are equal as maps give two different fully symmetric trees of the same size, and by Lemma 10 of [MRR] the index is then not sound. The following is Theorem 3 of [KT].
+**What is known.** The size of a fully symmetric tree, defined below, is obtained by composing the maps $`\varphi_d(x)=dx+f(d)`$: if the root has $`d`$ children and the subtree at each child has size $`x`$, then the tree has size $`dx+f(d)`$. So two different compositions of these maps that are equal as maps give two different fully symmetric trees of the same size, and by Lemma 10 of [MRR] the index is then not sound. The following is Theorem 3 of [KT].
 
-*Let $a_1,\dots,a_n$ be positive integers and $b_1,\dots,b_n$ rational numbers. If $\frac1{a_1}+\dots+\frac1{a_n}\gt1$, then the semigroup generated by the maps $x\mapsto a_ix+b_i$ is not free with these generators.*
+*Let $`a_1,\dots,a_n`$ be positive integers and $`b_1,\dots,b_n`$ rational numbers. If $`\frac1{a_1}+\dots+\frac1{a_n}\gt1`$, then the semigroup generated by the maps $`x\mapsto a_ix+b_i`$ is not free with these generators.*
 
-According to [KT], the case of integers $b_i$ is Theorem 1.1 of Klarner [Kl], and [Kl] attributes a part of the proof, the case of equal slopes $a_i$, to R. Rivest. We could not read [Kl] and rely on [KT] for this. The following statements below are direct consequences of this theorem: Corollary 3, which contains the conjecture of [MRR]; the implication from the first to the second statement in Theorem 2; and Corollary 5. Theorem 4 is essentially the same theorem. The construction for the other implication in Theorem 2 is also known for finite sets, see Section 3.
+According to [KT], the case of integers $`b_i`$ is Theorem 1.1 of Klarner [Kl], and [Kl] attributes a part of the proof, the case of equal slopes $`a_i`$, to R. Rivest. We could not read [Kl] and rely on [KT] for this. The following statements below are direct consequences of this theorem: Corollary 3, which contains the conjecture of [MRR]; the implication from the first to the second statement in Theorem 2; and Corollary 5. Theorem 4 is essentially the same theorem. The construction for the other implication in Theorem 2 is also known for finite sets, see Section 3.
 
 What this note adds is the connection between the conjecture and these theorems, the explicit bound in Theorem 6, the sound indices in Theorems 7 and 8, and the Lean proofs.
 
-**Definitions.** They are those of [MRR]. A *tree* is a finite rooted tree without vertices of out-degree 1; isomorphic trees are equal. $\mathbb N$ contains 0. Let $f:\mathbb N\to\mathbb R_{\ge0}$. The *$f$-size* of a tree $T$ is
+**Definitions.** They are those of [MRR]. A *tree* is a finite rooted tree without vertices of out-degree 1; isomorphic trees are equal. $`\mathbb N`$ contains 0. Let $`f:\mathbb N\to\mathbb R_{\ge0}`$. The *$`f`$-size* of a tree $`T`$ is
 
 ```math
 \delta_f(T)=\sum_{v}f(\deg v),
 ```
 
-where $v$ runs over all vertices, including the leaves, and $\deg v$ is the out-degree. A *dissimilarity* $D$ assigns to every nonempty finite sequence of real numbers a real number $\ge0$, does not depend on the order of the sequence, and is 0 if and only if all entries are equal. Examples are the mean deviation from the median, the variance and the standard deviation (with the value 0 for sequences of length 1). The *Colless-like index* of $T$ is
+where $`v`$ runs over all vertices, including the leaves, and $`\deg v`$ is the out-degree. A *dissimilarity* $`D`$ assigns to every nonempty finite sequence of real numbers a real number $`\ge0`$, does not depend on the order of the sequence, and is 0 if and only if all entries are equal. Examples are the mean deviation from the median, the variance and the standard deviation (with the value 0 for sequences of length 1). The *Colless-like index* of $`T`$ is
 
 ```math
 \mathfrak C_{D,f}(T)=\sum_vD\bigl(\delta_f(T_1),\dots,\delta_f(T_k)\bigr),
 ```
 
-where $v$ runs over the inner vertices and $T_1,\dots,T_k$ are the subtrees at the children of $v$. A tree is *fully symmetric* if at every inner vertex the subtrees at the children are isomorphic. The index of such a tree is 0. The index is *sound* if every tree $T$ with $\mathfrak C_{D,f}(T)=0$ is fully symmetric.
+where $`v`$ runs over the inner vertices and $`T_1,\dots,T_k`$ are the subtrees at the children of $`v`$. A tree is *fully symmetric* if at every inner vertex the subtrees at the children are isomorphic. The index of such a tree is 0. The index is *sound* if every tree $`T`$ with $`\mathfrak C_{D,f}(T)=0`$ is fully symmetric.
 
-A *word* is a finite sequence $w=(d_1,\dots,d_h)$ of integers $\ge2$, possibly empty. The fully symmetric trees correspond to the words: in the tree $\mathrm{FS}(w)$ all vertices at depth $i-1$ have out-degree $d_i$, and the vertices at depth $h$ are leaves. The number of leaves is $n(w)=d_1\cdots d_h$, and
+A *word* is a finite sequence $`w=(d_1,\dots,d_h)`$ of integers $`\ge2`$, possibly empty. The fully symmetric trees correspond to the words: in the tree $`\mathrm{FS}(w)`$ all vertices at depth $`i-1`$ have out-degree $`d_i`$, and the vertices at depth $`h`$ are leaves. The number of leaves is $`n(w)=d_1\cdots d_h`$, and
 
 ```math
 \delta_f(\mathrm{FS}(w))=f(d_1)+d_1f(d_2)+\dots+d_1\cdots d_{h-1}f(d_h)+n(w)f(0).\qquad(1)
 ```
 
-**Lemma 1** ([MRR], Lemma 10). *$\mathfrak C_{D,f}$ is sound if and only if $\delta_f(T_1)\ne\delta_f(T_2)$ for any two different fully symmetric trees $T_1,T_2$.*
+**Lemma 1** ([MRR], Lemma 10). *$`\mathfrak C_{D,f}`$ is sound if and only if $`\delta_f(T_1)\ne\delta_f(T_2)`$ for any two different fully symmetric trees $`T_1,T_2`$.*
 
-In particular soundness depends only on $f$. If $\delta_f(T_1)=\delta_f(T_2)$, then a tree whose root has only $T_1$ and $T_2$ as subtrees at its children, each at least once, has index 0 and is not fully symmetric.
+In particular soundness depends only on $`f`$. If $`\delta_f(T_1)=\delta_f(T_2)`$, then a tree whose root has only $`T_1`$ and $`T_2`$ as subtrees at its children, each at least once, has index 0 and is not fully symmetric.
 
-**Theorem 2 (from known results, see above; proof below; also in Lean).** *Let $S$ be a nonempty set of integers $\ge2$, finite or infinite, and let $D$ be a dissimilarity. The following are equivalent.*
+**Theorem 2 (from known results, see above; proof below; also in Lean).** *Let $`S`$ be a nonempty set of integers $`\ge2`$, finite or infinite, and let $`D`$ be a dissimilarity. The following are equivalent.*
 
-- *There is a function $f:\mathbb N\to\mathbb R_{\ge0}$ with rational values $f(d)$ for $d\in S$ such that every tree $T$ with all out-degrees in $S\cup\lbrace0\rbrace$ and $\mathfrak C_{D,f}(T)=0$ is fully symmetric.*
-- *$\sum_{d\in S}\frac1d\le1$.*
+- *There is a function $`f:\mathbb N\to\mathbb R_{\ge0}`$ with rational values $`f(d)`$ for $`d\in S`$ such that every tree $`T`$ with all out-degrees in $`S\cup\lbrace0\rbrace`$ and $`\mathfrak C_{D,f}(T)=0`$ is fully symmetric.*
+- *$`\sum_{d\in S}\frac1d\le1`$.*
 
-The value $f(0)$ is not required to be rational. In our construction it is irrational.
+The value $`f(0)`$ is not required to be rational. In our construction it is irrational.
 
-**Corollary 3 (from [KT], Theorem 3; proof below; also in Lean).** *If $f(2),f(3),f(4)$ are rational, then $\mathfrak C_{D,f}$ is not sound, for any $D$. In particular no $f:\mathbb N\to\mathbb N$ gives a sound index. This is the conjecture in [MRR].*
+**Corollary 3 (from [KT], Theorem 3; proof below; also in Lean).** *If $`f(2),f(3),f(4)`$ are rational, then $`\mathfrak C_{D,f}`$ is not sound, for any $`D`$. In particular no $`f:\mathbb N\to\mathbb N`$ gives a sound index. This is the conjecture in [MRR].*
 
-*Proof.* Theorem 2 for $S=\lbrace2,3,4\rbrace$, because $\frac12+\frac13+\frac14=\frac{13}{12}$. $\square$
+*Proof.* Theorem 2 for $`S=\lbrace2,3,4\rbrace`$, because $`\frac12+\frac13+\frac14=\frac{13}{12}`$. $`\square`$
 
 The next statement is a variant of Theorem 3 of [KT].
 
-**Theorem 4 (essentially known; proof below; also in Lean).** *Let $S$ be a finite set of integers $\ge2$ with $\sum_{d\in S}\frac1d\gt1$. Let $b,c$ be real numbers such that $f(d)-(d-1)c$ is an integer multiple of $b$ for all $d\in S$. Then there are two different words over $S$ which are permutations of each other and whose fully symmetric trees have the same $f$-size. So $\mathfrak C_{D,f}$ is not sound, for any $D$.*
+**Theorem 4 (essentially known; proof below; also in Lean).** *Let $`S`$ be a finite set of integers $`\ge2`$ with $`\sum_{d\in S}\frac1d\gt1`$. Let $`b,c`$ be real numbers such that $`f(d)-(d-1)c`$ is an integer multiple of $`b`$ for all $`d\in S`$. Then there are two different words over $`S`$ which are permutations of each other and whose fully symmetric trees have the same $`f`$-size. So $`\mathfrak C_{D,f}`$ is not sound, for any $`D`$.*
 
-The number $c$ is not a real generalization: the translation $x\mapsto x+c$ conjugates $x\mapsto dx+f(d)$ to $x\mapsto dx+f(d)-(d-1)c$.
+The number $`c`$ is not a real generalization: the translation $`x\mapsto x+c`$ conjugates $`x\mapsto dx+f(d)`$ to $`x\mapsto dx+f(d)-(d-1)c`$.
 
-**Corollary 5 (from [KT], Theorem 3; proof below).** *Let $r\gt0$ be real such that $r^k$ is rational for some integer $k\ge1$, and let $f(n)=r^n$ for $n\ge2$. Then $\mathfrak C_{D,f}$ is not sound.*
+**Corollary 5 (from [KT], Theorem 3; proof below).** *Let $`r\gt0`$ be real such that $`r^k`$ is rational for some integer $`k\ge1`$, and let $`f(n)=r^n`$ for $`n\ge2`$. Then $`\mathfrak C_{D,f}`$ is not sound.*
 
-*Proof.* The values of $f$ on the multiples of $k$ are rational. Since $\sum_j\frac1{kj}$ diverges, there is a finite set $S$ of such multiples, all $\ge2$, with $\sum_{d\in S}\frac1d\gt1$. Apply Theorem 4 with $c=0$ and $1/b$ a common denominator. $\square$
+*Proof.* The values of $`f`$ on the multiples of $`k`$ are rational. Since $`\sum_j\frac1{kj}`$ diverges, there is a finite set $`S`$ of such multiples, all $`\ge2`$, with $`\sum_{d\in S}\frac1d\gt1`$. Apply Theorem 4 with $`c=0`$ and $`1/b`$ a common denominator. $`\square`$
 
-For $f(n)=r^n$ with transcendental $r$ the index is sound [MRR]. The paper [MRR] also gives counterexamples to soundness for $r=2$ and $r=\sqrt2$.
+For $`f(n)=r^n`$ with transcendental $`r`$ the index is sound [MRR]. The paper [MRR] also gives counterexamples to soundness for $`r=2`$ and $`r=\sqrt2`$.
 
-**Theorem 6 (proof).** *Let $f(0),f(2),f(3),f(4)$ be integers and $A=f(0)+\max\bigl(f(2),\frac{f(3)}2,\frac{f(4)}3\bigr)$. For every real number $X\ge2^{27}(A+1)^{25/2}$ there are two different fully symmetric trees with at most $X$ leaves and the same $f$-size, and so there is a tree with at most $2X$ leaves which is not fully symmetric and has $\mathfrak C_{D,f}=0$.*
+**Theorem 6 (proof).** *Let $`f(0),f(2),f(3),f(4)`$ be integers and $`A=f(0)+\max\bigl(f(2),\frac{f(3)}2,\frac{f(4)}3\bigr)`$. For every real number $`X\ge2^{27}(A+1)^{25/2}`$ there are two different fully symmetric trees with at most $`X`$ leaves and the same $`f`$-size, and so there is a tree with at most $`2X`$ leaves which is not fully symmetric and has $`\mathfrak C_{D,f}=0`$.*
 
-The sound indices in [MRR] use $f(n)=r^n$ and $f(n)=\log_r(n+r)$ with transcendental $r$, for example $e^n$ and $\ln(n+e)$. For these functions the values $f(0),f(1),f(2),\dots$ are linearly independent over $\mathbb Q$: the powers of $r$ are, and the numbers $n+r$ are multiplicatively independent. The next two theorems show that values in a space of dimension 3 are enough.
+The sound indices in [MRR] use $`f(n)=r^n`$ and $`f(n)=\log_r(n+r)`$ with transcendental $`r`$, for example $`e^n`$ and $`\ln(n+e)`$. For these functions the values $`f(0),f(1),f(2),\dots`$ are linearly independent over $`\mathbb Q`$: the powers of $`r`$ are, and the numbers $`n+r`$ are multiplicatively independent. The next two theorems show that values in a space of dimension 3 are enough.
 
-**Theorem 7 (proof; also in Lean).** *For $d\ge2$ let $k\ge1$ be the integer with $2^k\le d\lt2^{k+1}$, and let*
+**Theorem 7 (proof; also in Lean).** *For $`d\ge2`$ let $`k\ge1`$ be the integer with $`2^k\le d\lt2^{k+1}`$, and let*
 
 ```math
 f(d)=d\Bigl(\frac{d-2^k}{2^k}+\bigl(1-2^{1-k}\bigr)\sqrt2\Bigr),\qquad f(1)=0,\qquad f(0)=\sqrt3 .
 ```
 
-*Then $\mathfrak C_{D,f}$ is sound, for any $D$. All values of $f$ are in $\mathbb Q+\mathbb Q\sqrt2+\mathbb Q\sqrt3$, and $0\le f(d)\lt(1+\sqrt2)d$ for $d\ge1$.*
+*Then $`\mathfrak C_{D,f}`$ is sound, for any $`D`$. All values of $`f`$ are in $`\mathbb Q+\mathbb Q\sqrt2+\mathbb Q\sqrt3`$, and $`0\le f(d)\lt(1+\sqrt2)d`$ for $`d\ge1`$.*
 
-**Theorem 8 (proof with a finite computation).** *There are integers $0\le a_d,b_d\lt d$ for $d\ge2$ such that $\mathfrak C_{D,f}$ is sound, for any $D$, for the function $f$ with $f(d)=a_d+b_d\sqrt2$ for $d\ge2$, $f(1)=0$ and $f(0)=\sqrt3$.*
+**Theorem 8 (proof with a finite computation).** *There are integers $`0\le a_d,b_d\lt d`$ for $`d\ge2`$ such that $`\mathfrak C_{D,f}`$ is sound, for any $`D`$, for the function $`f`$ with $`f(d)=a_d+b_d\sqrt2`$ for $`d\ge2`$, $`f(1)=0`$ and $`f(0)=\sqrt3`$.*
 
-So the conjecture of [MRR] is true for $f:\mathbb N\to\mathbb N$, but the analogous statement for functions with values in $\mathbb N+\mathbb N\sqrt2+\mathbb N\sqrt3$ is false.
+So the conjecture of [MRR] is true for $`f:\mathbb N\to\mathbb N`$, but the analogous statement for functions with values in $`\mathbb N+\mathbb N\sqrt2+\mathbb N\sqrt3`$ is false.
 
 ## 2 Proof of Theorem 4
 
-This is another proof of the known theorem. The division of the words into classes and the sum of the $\frac1{n(w)}$ are as in the proof in [KT], which follows [Kl]. That proof then passes to maps with equal slopes and uses an argument attributed to Rivest. Here we bound the number of values in each class directly.
+This is another proof of the known theorem. The division of the words into classes and the sum of the $`\frac1{n(w)}`$ are as in the proof in [KT], which follows [Kl]. That proof then passes to maps with equal slopes and uses an argument attributed to Rivest. Here we bound the number of values in each class directly.
 
-For $w=(d_1,\dots,d_h)$ let $P_i=d_1\cdots d_{i-1}$, so $P_1=1$. Then
+For $`w=(d_1,\dots,d_h)`$ let $`P_i=d_1\cdots d_{i-1}`$, so $`P_1=1`$. Then
 
 ```math
 \sum_{i=1}^hP_i(d_i-1)=n(w)-1.\qquad(2)
 ```
 
-Write $f(d)=m_db+(d-1)c$ with integers $m_d$ for $d\in S$. We may replace $m_d$ by $m_d+k(d-1)$ and $c$ by $c-kb$. So we can assume $m_d\ge0$. By (1) and (2) the $f$-size of $\mathrm{FS}(w)$ is
+Write $`f(d)=m_db+(d-1)c`$ with integers $`m_d`$ for $`d\in S`$. We may replace $`m_d`$ by $`m_d+k(d-1)`$ and $`c`$ by $`c-kb`$. So we can assume $`m_d\ge0`$. By (1) and (2) the $`f`$-size of $`\mathrm{FS}(w)`$ is
 
 ```math
 b\mu(w)+c(n(w)-1)+n(w)f(0),\qquad\mu(w)=\sum_{i=1}^hP_im_{d_i}.
 ```
 
-It is therefore enough to find two different words that are permutations of each other and have the same value of $\mu$, because $n(w)$ is then the same too. Let $A=\max_{d\in S}\frac{m_d}{d-1}$. By (2), $\mu(w)$ is an integer with $0\le\mu(w)\le A(n(w)-1)$. So $\mu$ takes at most $An+1\le(A+1)n$ values on the words with $n(w)=n$.
+It is therefore enough to find two different words that are permutations of each other and have the same value of $`\mu`$, because $`n(w)`$ is then the same too. Let $`A=\max_{d\in S}\frac{m_d}{d-1}`$. By (2), $`\mu(w)`$ is an integer with $`0\le\mu(w)\le A(n(w)-1)`$. So $`\mu`$ takes at most $`An+1\le(A+1)n`$ values on the words with $`n(w)=n`$.
 
-Let $\sigma=\sum_{d\in S}\frac1d\gt1$, and consider the words of length $L$ over $S$. Then
+Let $`\sigma=\sum_{d\in S}\frac1d\gt1`$, and consider the words of length $`L`$ over $`S`$. Then
 
 ```math
 \sum_w\frac1{n(w)}=\Bigl(\sum_{d\in S}\frac1d\Bigr)^L=\sigma^L .
 ```
 
-Divide these words into classes: two words are in the same class if they are permutations of each other. There are at most $(L+1)^{|S|}$ classes, and $n(w)$ is constant on each class. Suppose that $\mu$ takes different values on different words of the same class, for every class. Then a class with $n(w)=n$ has at most $(A+1)n$ words, and its part of the sum is at most $A+1$. Hence $\sigma^L\le(A+1)(L+1)^{|S|}$. This is false for large $L$. So some class contains two words with the same $\mu$. The last statement of the theorem follows from Lemma 1. $\square$
+Divide these words into classes: two words are in the same class if they are permutations of each other. There are at most $`(L+1)^{|S|}`$ classes, and $`n(w)`$ is constant on each class. Suppose that $`\mu`$ takes different values on different words of the same class, for every class. Then a class with $`n(w)=n`$ has at most $`(A+1)n`$ words, and its part of the sum is at most $`A+1`$. Hence $`\sigma^L\le(A+1)(L+1)^{|S|}`$. This is false for large $`L`$. So some class contains two words with the same $`\mu`$. The last statement of the theorem follows from Lemma 1. $`\square`$
 
 ## 3 Proof of Theorem 2
 
-*The first statement implies the second one.* Let $\sum_{d\in S}\frac1d\gt1$ and let $f(d)$ be rational for $d\in S$. A finite subset $S'$ of $S$ has $\sum_{d\in S'}\frac1d\gt1$. Theorem 4 with $c=0$ and $1/b$ a common denominator gives two different words $u,w$ over $S'$ with the same $f$-size. Let $d\in S$. The tree whose root has $d$ children, one with the subtree $\mathrm{FS}(u)$ and $d-1$ with the subtree $\mathrm{FS}(w)$, has index 0 and is not fully symmetric.
+*The first statement implies the second one.* Let $`\sum_{d\in S}\frac1d\gt1`$ and let $`f(d)`$ be rational for $`d\in S`$. A finite subset $`S'`$ of $`S`$ has $`\sum_{d\in S'}\frac1d\gt1`$. Theorem 4 with $`c=0`$ and $`1/b`$ a common denominator gives two different words $`u,w`$ over $`S'`$ with the same $`f`$-size. Let $`d\in S`$. The tree whose root has $`d`$ children, one with the subtree $`\mathrm{FS}(u)`$ and $`d-1`$ with the subtree $`\mathrm{FS}(w)`$, has index 0 and is not fully symmetric.
 
-*The second statement implies the first one.* The construction is known for finite $S$. Disjoint intervals of length $\frac1{a_i}$ are the basis of the sufficient conditions for free semigroups in [KT], Theorem 1, which according to [KT] is equivalent to Theorem 2.3 of [Kl] for integer maps. For finite sets with $\sum\frac1{a_i}=1$ the formula below for $f(d)$ is formula (16) of [ST], with $d_1=1$ and $d_2=0$ there. The passage from maps to values at one point, by an irrational $f(0)$, and to infinite $S$ is simple. We give a complete proof.
+*The second statement implies the first one.* The construction is known for finite $`S`$. Disjoint intervals of length $`\frac1{a_i}`$ are the basis of the sufficient conditions for free semigroups in [KT], Theorem 1, which according to [KT] is equivalent to Theorem 2.3 of [Kl] for integer maps. For finite sets with $`\sum\frac1{a_i}=1`$ the formula below for $`f(d)`$ is formula (16) of [ST], with $`d_1=1`$ and $`d_2=0`$ there. The passage from maps to values at one point, by an irrational $`f(0)`$, and to infinite $`S`$ is simple. We give a complete proof.
 
-For $d\in S$ let
+For $`d\in S`$ let
 
 ```math
 g(d)=\sum_{e\in S,e\lt d}\frac1e,\qquad f(d)=dg(d),
 ```
 
-let $f(d)=0$ for all other $d\ge1$, and let $f(0)$ be a positive irrational number. Then $f(d)$ is rational and $\ge0$. The intervals $J_d=[g(d),g(d)+\frac1d)$ for $d\in S$ are disjoint, and they are contained in $[0,1)$, because $\sum_{d\in S}\frac1d\le1$. For a word $w=(d_1,\dots,d_h)$ over $S$ let
+let $`f(d)=0`$ for all other $`d\ge1`$, and let $`f(0)`$ be a positive irrational number. Then $`f(d)`$ is rational and $`\ge0`$. The intervals $`J_d=[g(d),g(d)+\frac1d)`$ for $`d\in S`$ are disjoint, and they are contained in $`[0,1)`$, because $`\sum_{d\in S}\frac1d\le1`$. For a word $`w=(d_1,\dots,d_h)`$ over $`S`$ let
 
 ```math
 x(w)=\frac1{n(w)}\sum_{i=1}^hP_if(d_i)=\sum_{i=1}^h\frac{g(d_i)}{d_{i+1}\cdots d_h}.
 ```
 
-For the empty word this is 0. If $w$ is not empty and $w'$ is $w$ without its last letter $d_h$, then $x(w)=g(d_h)+\frac{x(w')}{d_h}$. By induction $x(w)\in[0,1)$, and $x(w)\in J_{d_h}$.
+For the empty word this is 0. If $`w`$ is not empty and $`w'`$ is $`w`$ without its last letter $`d_h`$, then $`x(w)=g(d_h)+\frac{x(w')}{d_h}`$. By induction $`x(w)\in[0,1)`$, and $`x(w)\in J_{d_h}`$.
 
-By (1), $\delta_f(\mathrm{FS}(w))=n(w)(x(w)+f(0))$. Let two words $u,w$ over $S$ have the same $f$-size. The numbers $n(u)x(u)$ and $n(w)x(w)$ are rational and $f(0)$ is irrational, so $n(u)=n(w)$ and $x(u)=x(w)$. If one of the words is empty, then $n=1$ and both are empty. Otherwise both have the same last letter, because the $J_d$ are disjoint. If we remove it, the new words again have the same $n$ and the same $x$. By induction $u=w$.
+By (1), $`\delta_f(\mathrm{FS}(w))=n(w)(x(w)+f(0))`$. Let two words $`u,w`$ over $`S`$ have the same $`f`$-size. The numbers $`n(u)x(u)`$ and $`n(w)x(w)`$ are rational and $`f(0)`$ is irrational, so $`n(u)=n(w)`$ and $`x(u)=x(w)`$. If one of the words is empty, then $`n=1`$ and both are empty. Otherwise both have the same last letter, because the $`J_d`$ are disjoint. If we remove it, the new words again have the same $`n`$ and the same $`x`$. By induction $`u=w`$.
 
-So different fully symmetric trees with out-degrees in $S\cup\lbrace0\rbrace$ have different $f$-sizes. As in the proof of Lemma 1 in [MRR], it follows by induction on the size that a tree with these out-degrees and index 0 is fully symmetric: the subtrees at the children of the root have index 0, so they are fully symmetric; they have the same $f$-size, so they are isomorphic. $\square$
+So different fully symmetric trees with out-degrees in $`S\cup\lbrace0\rbrace`$ have different $`f`$-sizes. As in the proof of Lemma 1 in [MRR], it follows by induction on the size that a tree with these out-degrees and index 0 is fully symmetric: the subtrees at the children of the root have index 0, so they are fully symmetric; they have the same $`f`$-size, so they are isomorphic. $`\square`$
 
 ## 4 Proof of Theorem 6
 
 The lower bound for the number of words in this proof, with its induction, is known: it is inequality (4) in the proof of Theorem 2 of [ST], for the slopes 2, 3, 4. We repeat it with a rational exponent. The number of values is then compared with the number of words as in Section 2.
 
-Let $s=\frac{27}{25}$. Then $2^{-s}+3^{-s}+4^{-s}\gt0.473+0.305+0.2237\gt1$. Let $W(X)$ be the number of words $w$ over $\lbrace2,3,4\rbrace$ with $n(w)\le X$. We show $W(X)\gt(X/4)^s$ for all real $X\ge1$. For $1\le X\lt4$ this holds because $W(X)\ge1$. We continue by induction on $\lfloor\log_2X\rfloor$. For $X\ge4$ we remove the first letter of a nonempty word and get
+Let $`s=\frac{27}{25}`$. Then $`2^{-s}+3^{-s}+4^{-s}\gt0.473+0.305+0.2237\gt1`$. Let $`W(X)`$ be the number of words $`w`$ over $`\lbrace2,3,4\rbrace`$ with $`n(w)\le X`$. We show $`W(X)\gt(X/4)^s`$ for all real $`X\ge1`$. For $`1\le X\lt4`$ this holds because $`W(X)\ge1`$. We continue by induction on $`\lfloor\log_2X\rfloor`$. For $`X\ge4`$ we remove the first letter of a nonempty word and get
 
 ```math
 W(X)=1+W(\tfrac X2)+W(\tfrac X3)+W(\tfrac X4)\gt(2^{-s}+3^{-s}+4^{-s})(X/4)^s\gt(X/4)^s .
 ```
 
-By (1) and (2) the $f$-size of $\mathrm{FS}(w)$ is an integer between 0 and $An(w)$. So for the words with $n(w)\le X$ there are at most $AX+1\le(A+1)X$ values. If $X\ge2^{27}(A+1)^{25/2}=4^{27/2}(A+1)^{25/2}$, then $X^{2/25}\ge4^{27/25}(A+1)$, so $(X/4)^s\ge(A+1)X$, and two different words have the same $f$-size. $\square$
+By (1) and (2) the $`f`$-size of $`\mathrm{FS}(w)`$ is an integer between 0 and $`An(w)`$. So for the words with $`n(w)\le X`$ there are at most $`AX+1\le(A+1)X`$ values. If $`X\ge2^{27}(A+1)^{25/2}=4^{27/2}(A+1)^{25/2}`$, then $`X^{2/25}\ge4^{27/25}(A+1)`$, so $`(X/4)^s\ge(A+1)X`$, and two different words have the same $`f`$-size. $`\square`$
 
 The bound is far from the truth in small examples; see Section 8.
 
 ## 5 Proof of Theorems 7 and 8
 
-The proof is the one of Section 3 with squares instead of intervals. Such arguments are standard for free semigroups ("ping-pong"). The packing used for Theorem 7 is also known: placing the squares with the sides $\frac1d$, $2^k\le d\lt2^{k+1}$, in one row for each $k$ is, according to the report ANS-531, the solution of Problem 6.4 in the book of Petković [Pe]. What we add is the use of such packings for sound indices.
+The proof is the one of Section 3 with squares instead of intervals. Such arguments are standard for free semigroups ("ping-pong"). The packing used for Theorem 7 is also known: placing the squares with the sides $`\frac1d`$, $`2^k\le d\lt2^{k+1}`$, in one row for each $`k`$ is, according to the report ANS-531, the solution of Problem 6.4 in the book of Petković [Pe]. What we add is the use of such packings for sound indices.
 
-**Lemma 9.** *For $d\ge2$ let $g(d)=(g_1(d),g_2(d))$ be points with rational coordinates such that the squares $Q_d=g(d)+[0,\frac1d)^2$ are contained in $[0,1)^2$ and are pairwise disjoint. Let $f(d)=d\bigl(g_1(d)+g_2(d)\sqrt2\bigr)$ for $d\ge2$, $f(1)=0$ and $f(0)=\sqrt3$. Then $\mathfrak C_{D,f}$ is sound, for any $D$.*
+**Lemma 9.** *For $`d\ge2`$ let $`g(d)=(g_1(d),g_2(d))`$ be points with rational coordinates such that the squares $`Q_d=g(d)+[0,\frac1d)^2`$ are contained in $`[0,1)^2`$ and are pairwise disjoint. Let $`f(d)=d\bigl(g_1(d)+g_2(d)\sqrt2\bigr)`$ for $`d\ge2`$, $`f(1)=0`$ and $`f(0)=\sqrt3`$. Then $`\mathfrak C_{D,f}`$ is sound, for any $`D`$.*
 
-*Proof.* For a word $w=(d_1,\dots,d_h)$ let
+*Proof.* For a word $`w=(d_1,\dots,d_h)`$ let
 
 ```math
 x(w)=\frac1{n(w)}\sum_{i=1}^hP_id_ig(d_i)=\sum_{i=1}^h\frac{g(d_i)}{d_{i+1}\cdots d_h}\in\mathbb Q^2 .
 ```
 
-For the empty word this is 0. If $w'$ is $w$ without its last letter $d_h$, then $x(w)=g(d_h)+\frac{x(w')}{d_h}$. By induction $x(w)\in[0,1)^2$, and $x(w)\in Q_{d_h}$ if $w$ is not empty. By (1),
+For the empty word this is 0. If $`w'`$ is $`w`$ without its last letter $`d_h`$, then $`x(w)=g(d_h)+\frac{x(w')}{d_h}`$. By induction $`x(w)\in[0,1)^2`$, and $`x(w)\in Q_{d_h}`$ if $`w`$ is not empty. By (1),
 
 ```math
 \delta_f(\mathrm{FS}(w))=n(w)\bigl(x_1(w)+x_2(w)\sqrt2+\sqrt3\bigr).
 ```
 
-The numbers $1,\sqrt2,\sqrt3$ are linearly independent over $\mathbb Q$. So the $f$-size determines $n(w)$ and $x(w)$. If $n(w)=1$, then $w$ is empty. Otherwise $x(w)$ determines the last letter, because the squares are disjoint, and then also $n(w')$ and $x(w')$. By induction $n(w)$ and $x(w)$ determine $w$. So different words have different $f$-sizes, and Lemma 1 gives the result. $\square$
+The numbers $`1,\sqrt2,\sqrt3`$ are linearly independent over $`\mathbb Q`$. So the $`f`$-size determines $`n(w)`$ and $`x(w)`$. If $`n(w)=1`$, then $`w`$ is empty. Otherwise $`x(w)`$ determines the last letter, because the squares are disjoint, and then also $`n(w')`$ and $`x(w')`$. By induction $`n(w)`$ and $`x(w)`$ determine $`w`$. So different words have different $`f`$-sizes, and Lemma 1 gives the result. $`\square`$
 
-*Proof of Theorem 7.* Here $g(d)=\bigl(\frac{d-2^k}{2^k},1-2^{1-k}\bigr)$. For $2^k\le d\lt2^{k+1}$ we have $\frac1d\le2^{-k}$. So the first coordinates of the points of $Q_d$ are in the interval $[\frac j{2^k},\frac{j+1}{2^k})$ with $j=d-2^k$, and $0\le j\lt2^k$. These intervals are disjoint for different $d$ with the same $k$. The second coordinates are in $[1-2^{1-k},1-2^{-k})$. These intervals are disjoint for different $k$. All of them are in $[0,1)$, and Lemma 9 applies. The bound for $f(d)$ follows from $0\le g_1(d),g_2(d)\lt1$. $\square$
+*Proof of Theorem 7.* Here $`g(d)=\bigl(\frac{d-2^k}{2^k},1-2^{1-k}\bigr)`$. For $`2^k\le d\lt2^{k+1}`$ we have $`\frac1d\le2^{-k}`$. So the first coordinates of the points of $`Q_d`$ are in the interval $`[\frac j{2^k},\frac{j+1}{2^k})`$ with $`j=d-2^k`$, and $`0\le j\lt2^k`$. These intervals are disjoint for different $`d`$ with the same $`k`$. The second coordinates are in $`[1-2^{1-k},1-2^{-k})`$. These intervals are disjoint for different $`k`$. All of them are in $`[0,1)`$, and Lemma 9 applies. The bound for $`f(d)`$ follows from $`0\le g_1(d),g_2(d)\lt1`$. $`\square`$
 
-*Proof of Theorem 8.* We need squares as in Lemma 9 with $g(d)=\bigl(\frac{a_d}d,\frac{b_d}d\bigr)$. We choose them for $d=2,3,\dots$ one after the other. The unit square is divided into $d^2$ grid squares of side $\frac1d$. A half-open interval of length $\frac1e$ meets at most $\lceil\frac de\rceil+1$ of the $d$ grid intervals of length $\frac1d$. So the squares $Q_e$ with $2\le e\lt d$ meet at most
+*Proof of Theorem 8.* We need squares as in Lemma 9 with $`g(d)=\bigl(\frac{a_d}d,\frac{b_d}d\bigr)`$. We choose them for $`d=2,3,\dots`$ one after the other. The unit square is divided into $`d^2`$ grid squares of side $`\frac1d`$. A half-open interval of length $`\frac1e`$ meets at most $`\lceil\frac de\rceil+1`$ of the $`d`$ grid intervals of length $`\frac1d`$. So the squares $`Q_e`$ with $`2\le e\lt d`$ meet at most
 
 ```math
 R(d)=\sum_{e=2}^{d-1}\Bigl(\Bigl\lceil\frac de\Bigr\rceil+1\Bigr)^2
 ```
 
-grid squares. If $R(d)\lt d^2$, then one of the grid squares is free and can be chosen as $Q_d$. Now
+grid squares. If $`R(d)\lt d^2`$, then one of the grid squares is free and can be chosen as $`Q_d`$. Now
 
 ```math
 R(d)\le\sum_{e=2}^{d-1}\Bigl(\frac de+2\Bigr)^2\le\Bigl(\frac{\pi^2}6-1\Bigr)d^2+4d\ln d+4d\lt0.645d^2+4d\ln d+4d,
 ```
 
-and this is less than $d^2$ if $0.355d\gt4\ln d+4$. That holds for $d=65$, where the two sides are $23.07\dots$ and $20.69\dots$, and then for all $d\ge65$, because $0.355d-4\ln d$ increases for $d\ge12$. For $27\le d\lt65$ the inequality $R(d)\lt d^2$ was checked by computation. For $2\le d\le26$ the following choice of $(d,a_d,b_d)$ gives disjoint squares:
+and this is less than $`d^2`$ if $`0.355d\gt4\ln d+4`$. That holds for $`d=65`$, where the two sides are $`23.07\dots`$ and $`20.69\dots`$, and then for all $`d\ge65`$, because $`0.355d-4\ln d`$ increases for $`d\ge12`$. For $`27\le d\lt65`$ the inequality $`R(d)\lt d^2`$ was checked by computation. For $`2\le d\le26`$ the following choice of $`(d,a_d,b_d)`$ gives disjoint squares:
 
-$(2,0,0)$, $(3,0,2)$, $(4,2,0)$, $(5,2,3)$, $(6,0,3)$, $(7,3,6)$, $(8,2,4)$, $(9,5,3)$, $(10,4,5)$, $(11,6,5)$, $(12,2,6)$, $(13,8,8)$, $(14,5,12)$, $(15,5,10)$, $(16,8,4)$, $(17,3,10)$, $(18,6,14)$, $(19,7,18)$, $(20,8,16)$, $(21,10,17)$, $(22,11,7)$, $(23,13,6)$, $(24,6,15)$, $(25,13,14)$, $(26,13,10)$.
+$`(2,0,0)`$, $`(3,0,2)`$, $`(4,2,0)`$, $`(5,2,3)`$, $`(6,0,3)`$, $`(7,3,6)`$, $`(8,2,4)`$, $`(9,5,3)`$, $`(10,4,5)`$, $`(11,6,5)`$, $`(12,2,6)`$, $`(13,8,8)`$, $`(14,5,12)`$, $`(15,5,10)`$, $`(16,8,4)`$, $`(17,3,10)`$, $`(18,6,14)`$, $`(19,7,18)`$, $`(20,8,16)`$, $`(21,10,17)`$, $`(22,11,7)`$, $`(23,13,6)`$, $`(24,6,15)`$, $`(25,13,14)`$, $`(26,13,10)`$.
 
-This can be checked by hand: for each two of the 25 squares, the intervals in one of the two coordinates are disjoint. $\square$
+This can be checked by hand: for each two of the 25 squares, the intervals in one of the two coordinates are disjoint. $`\square`$
 
-The squares with the sides $\frac12,\frac13,\frac14,\dots$ have the total area $\frac{\pi^2}6-1=0.644\dots$. Meir and Moser [MM] asked how small the area of a rectangle can be into which they can be packed; see the introduction of [Jo]. Theorem 7 only needs the simple known packing into the unit square given above.
+The squares with the sides $`\frac12,\frac13,\frac14,\dots`$ have the total area $`\frac{\pi^2}6-1=0.644\dots`$. Meir and Moser [MM] asked how small the area of a rectangle can be into which they can be packed; see the introduction of [Jo]. Theorem 7 only needs the simple known packing into the unit square given above.
 
 ## 6 Remarks
 
-*A necessary condition for soundness (proof; a consequence of the known theorem).* Theorem 4 says: if $\mathfrak C_{D,f}$ is sound, then for all real $b,c$ the set of all $d\ge2$ for which $f(d)-(d-1)c$ is a rational multiple of $b$ has $\sum\frac1d\le1$. Indeed a finite subset with a larger sum would satisfy the hypotheses of Theorem 4 with $b/N$ for a suitable integer $N$.
+*A necessary condition for soundness (proof; a consequence of the known theorem).* Theorem 4 says: if $`\mathfrak C_{D,f}`$ is sound, then for all real $`b,c`$ the set of all $`d\ge2`$ for which $`f(d)-(d-1)c`$ is a rational multiple of $`b`$ has $`\sum\frac1d\le1`$. Indeed a finite subset with a larger sum would satisfy the hypotheses of Theorem 4 with $`b/N`$ for a suitable integer $`N`$.
 
-*Several rational dimensions.* Let $V$ be the vector space over $\mathbb Q$ generated by the values of $f$. By Theorem 4 with $c=0$ the index is not sound if $\dim V=1$.
+*Several rational dimensions.* Let $`V`$ be the vector space over $`\mathbb Q`$ generated by the values of $`f`$. By Theorem 4 with $`c=0`$ the index is not sound if $`\dim V=1`$.
 
-By Theorem 7 there are sound indices with $\dim V=3$.
+By Theorem 7 there are sound indices with $`\dim V=3`$.
 
-**Question.** *Is there a sound index with $\dim V=2$?*
+**Question.** *Is there a sound index with $`\dim V=2`$?*
 
-We do not know the answer. If $\dim V=2$ and $f(0)$ is not in the space generated by the $f(d)$ with $d\ge2$, then that space has dimension at most 1, and the index is not sound by Theorem 4 with $c=0$. In the other cases the counting argument does not answer the question. The number of all words with $n(w)\le X$ grows like $X^\rho$, where $\rho=1.7286\dots$ is the solution of $\zeta(\rho)=2$; this is a classical result of Kalmár on ordered factorizations, see the introduction of [LL]. If the $f$-sizes had two integer coordinates with values up to a constant times $X$, there would be about $X^2$ possible pairs, more than words. This only explains why the counting gives no contradiction. It is not a bound for every such $f$, because infinitely many weights need not have a common denominator. The construction in Section 5 needs a third dimension to read off $n(w)$ from the $f$-size.
+We do not know the answer. If $`\dim V=2`$ and $`f(0)`$ is not in the space generated by the $`f(d)`$ with $`d\ge2`$, then that space has dimension at most 1, and the index is not sound by Theorem 4 with $`c=0`$. In the other cases the counting argument does not answer the question. The number of all words with $`n(w)\le X`$ grows like $`X^\rho`$, where $`\rho=1.7286\dots`$ is the solution of $`\zeta(\rho)=2`$; this is a classical result of Kalmár on ordered factorizations, see the introduction of [LL]. If the $`f`$-sizes had two integer coordinates with values up to a constant times $`X`$, there would be about $`X^2`$ possible pairs, more than words. This only explains why the counting gives no contradiction. It is not a bound for every such $`f`$, because infinitely many weights need not have a common denominator. The construction in Section 5 needs a third dimension to read off $`n(w)`$ from the $`f`$-size.
 
-*Examples (computation).* The words $(2,2,2,2,3)$ and $(6,2,2,2)$ have 48 leaves each, and the sums $\sum P_id_i^2$ and $\sum P_id_i^3$ are 204 and 552 for both. So the index is not sound if $f(d)=\alpha d^3+\beta d^2+\gamma(d-1)$ for $d\ge2$, for any real $\alpha,\beta,\gamma$ and $f(0)$. In [MRR], Example 11, the words $(2,2,2,7)$ and $(14,4)$ are used for $f(d)=\alpha d^2+\beta d+\gamma$. For all three of $1,d^2,d^3$ at once we found no pair with the same number of leaves up to 3000 leaves.
+*Examples (computation).* The words $`(2,2,2,2,3)`$ and $`(6,2,2,2)`$ have 48 leaves each, and the sums $`\sum P_id_i^2`$ and $`\sum P_id_i^3`$ are 204 and 552 for both. So the index is not sound if $`f(d)=\alpha d^3+\beta d^2+\gamma(d-1)`$ for $`d\ge2`$, for any real $`\alpha,\beta,\gamma`$ and $`f(0)`$. In [MRR], Example 11, the words $`(2,2,2,7)`$ and $`(14,4)`$ are used for $`f(d)=\alpha d^2+\beta d+\gamma`$. For all three of $`1,d^2,d^3`$ at once we found no pair with the same number of leaves up to 3000 leaves.
 
 ## 7 The Lean proof
 
@@ -207,46 +207,46 @@ The file `lean/Sound.lean` contains proofs of Theorems 2 and 4 and Corollary 3 i
 
 | Statement here | Lean (namespace `Sound`) | Remark |
 |---|---|---|
-| Trees, $f$-size, index | `Tree`, `Tree.fsize`, `Tree.index` | ordered trees; `Tree.Iso` is equality up to permutations of the children |
-| Soundness | `Tree.IsSound`, `Tree.SoundOn` | for trees without out-degree 1, and for trees with out-degrees in $S\cup\lbrace0\rbrace$ |
+| Trees, $`f`$-size, index | `Tree`, `Tree.fsize`, `Tree.index` | ordered trees; `Tree.Iso` is equality up to permutations of the children |
+| Soundness | `Tree.IsSound`, `Tree.SoundOn` | for trees without out-degree 1, and for trees with out-degrees in $`S\cup\lbrace0\rbrace`$ |
 | Dissimilarity | `Tree.IsDissim` | a function on multisets, so the order does not matter |
 | Formula (1) | `size`, `Tree.sym_fsize` | |
-| Lemma 1, for out-degrees in $S\cup\lbrace0\rbrace$ | `Tree.sound_of_inj`, `Tree.not_soundOn_of_collision` | |
-| Theorem 4 | `collision_real`, `Tree.not_soundOn` | `Hyp` states the condition on $f$ |
-| Theorem 2 | `Tree.main` | `Small` says that $\sum\frac1d\le1$ over every finite subset of $S$; for $S=\emptyset$ the statement is also true |
-| Construction in Section 3 | `left`, `con`, `con_inj` | with $f(0)=\sqrt2$ |
-| Lemma 9 | `Tree.sound_of_squares` | `Inside` and `Disj` state the conditions on the squares; `wt` is $f$, with another value at 1, which no tree uses |
-| Theorem 7 | `Tree.sound_rank_three` | with $k=\lfloor\log_2d\rfloor$; the statement contains $f(0)=\sqrt3$, $f(1)=0$, the formula for $d\ge2$, $f\ge0$ and the form of the values, but not the upper bound for $f(d)$ |
-| Corollary 3 | `Tree.conjecture_rat`, `Tree.conjecture` | rational values at 2, 3, 4, and $f:\mathbb N\to\mathbb N$ |
+| Lemma 1, for out-degrees in $`S\cup\lbrace0\rbrace`$ | `Tree.sound_of_inj`, `Tree.not_soundOn_of_collision` | |
+| Theorem 4 | `collision_real`, `Tree.not_soundOn` | `Hyp` states the condition on $`f`$ |
+| Theorem 2 | `Tree.main` | `Small` says that $`\sum\frac1d\le1`$ over every finite subset of $`S`$; for $`S=\emptyset`$ the statement is also true |
+| Construction in Section 3 | `left`, `con`, `con_inj` | with $`f(0)=\sqrt2`$ |
+| Lemma 9 | `Tree.sound_of_squares` | `Inside` and `Disj` state the conditions on the squares; `wt` is $`f`$, with another value at 1, which no tree uses |
+| Theorem 7 | `Tree.sound_rank_three` | with $`k=\lfloor\log_2d\rfloor`$; the statement contains $`f(0)=\sqrt3`$, $`f(1)=0`$, the formula for $`d\ge2`$, $`f\ge0`$ and the form of the values, but not the upper bound for $`f(d)`$ |
+| Corollary 3 | `Tree.conjecture_rat`, `Tree.conjecture` | rational values at 2, 3, 4, and $`f:\mathbb N\to\mathbb N`$ |
 
-Corollary 5, Theorems 6 and 8 and Section 6 are not formalized. The upper bound for $f(d)$ in Theorem 7 is not stated in Lean.
+Corollary 5, Theorems 6 and 8 and Section 6 are not formalized. The upper bound for $`f(d)`$ in Theorem 7 is not stated in Lean.
 
 ## 8 Computations
 
-The proof of Theorem 8 uses the table and the inequality $R(d)\lt d^2$ for $27\le d\lt65$. No other proof above depends on a computation, except for the two words in the last remark of Section 6. The programs use exact arithmetic. The first four rows of the table belong to `check_sound.py`, the others to `check_plane.py`.
+The proof of Theorem 8 uses the table and the inequality $`R(d)\lt d^2`$ for $`27\le d\lt65`$. No other proof above depends on a computation, except for the two words in the last remark of Section 6. The programs use exact arithmetic. The first four rows of the table belong to `check_sound.py`, the others to `check_plane.py`.
 
 | Claim | Range |
 |---|---|
-| Two words over $\lbrace2,3,4\rbrace$ with the same number of leaves and the same $f$-size; the tree made from them has index 0 for the mean deviation from the median and for the variance, and is not fully symmetric | $f(n)=1,n,n^2,2^n,n^2+\frac n3$, and 6 choices of random integers from 0 to 20 for $f(0),f(2),f(3),f(4)$ |
-| $W(X)\gt(X/4)^{27/25}$ and the three decimal bounds in Section 4 | $X\le60000$ |
-| The construction in Section 3 gives different pairs $(n(w),x(w))$ | 7 sets $S$, at most 3000 leaves |
+| Two words over $`\lbrace2,3,4\rbrace`$ with the same number of leaves and the same $`f`$-size; the tree made from them has index 0 for the mean deviation from the median and for the variance, and is not fully symmetric | $`f(n)=1,n,n^2,2^n,n^2+\frac n3`$, and 6 choices of random integers from 0 to 20 for $`f(0),f(2),f(3),f(4)`$ |
+| $`W(X)\gt(X/4)^{27/25}`$ and the three decimal bounds in Section 4 | $`X\le60000`$ |
+| The construction in Section 3 gives different pairs $`(n(w),x(w))`$ | 7 sets $`S`$, at most 3000 leaves |
 | Section 6 | at most 3000 leaves |
-| Theorem 7: the squares are disjoint and inside the unit square; different words have different pairs $(n(w),x(w))$ | $d\le400$; all 97985 words with at most 1500 leaves |
-| Theorem 8: the table; different words have different pairs $(n(w),x(w))$ | $d\le26$; all 64682 words with letters at most 26 and at most 1500 leaves |
-| $R(d)\lt d^2$ | $27\le d\le3000$ (for $d=26$ both sides are 676) |
+| Theorem 7: the squares are disjoint and inside the unit square; different words have different pairs $`(n(w),x(w))`$ | $`d\le400`$; all 97985 words with at most 1500 leaves |
+| Theorem 8: the table; different words have different pairs $`(n(w),x(w))`$ | $`d\le26`$; all 64682 words with letters at most 26 and at most 1500 leaves |
+| $`R(d)\lt d^2`$ | $`27\le d\le3000`$ (for $`d=26`$ both sides are 676) |
 
-In these examples the least number of leaves of the two trees is between 6 and 576. For $f=1$, where $\delta_f$ is the number of vertices, it is 48, for $(2,3,2,4)$ and $(4,4,3)$. (With different numbers of leaves there are smaller examples.)
+In these examples the least number of leaves of the two trees is between 6 and 576. For $`f=1`$, where $`\delta_f`$ is the number of vertices, it is 48, for $`(2,3,2,4)`$ and $`(4,4,3)`$. (With different numbers of leaves there are smaller examples.)
 
-Control: `check_sound.py` reports failures if the construction in Section 3 is used for $S=\lbrace2,3,4\rbrace$ or $\lbrace2,3,4,5\rbrace$, if a pair with the same size is claimed for random values with 300 bits up to 3000 leaves, and if the pair for $d^2$ and $d^3$ is claimed below 48 leaves. `check_plane.py` reports failures if all rows of squares in Theorem 7 are put at the same height, if $R(d)\lt d^2$ is claimed for $20\le d\le26$, and if one entry of the table is changed.
+Control: `check_sound.py` reports failures if the construction in Section 3 is used for $`S=\lbrace2,3,4\rbrace`$ or $`\lbrace2,3,4,5\rbrace`$, if a pair with the same size is claimed for random values with 300 bits up to 3000 leaves, and if the pair for $`d^2`$ and $`d^3`$ is claimed below 48 leaves. `check_plane.py` reports failures if all rows of squares in Theorem 7 are put at the same height, if $`R(d)\lt d^2`$ is claimed for $`20\le d\le26`$, and if one entry of the table is changed.
 
 ## 9 Earlier work and searches
 
-- [MRR] introduces the indices, proves Lemma 1 and the soundness for $e^n$ and $\ln(n+e)$, and gives many examples of functions that are not sound: quadratic polynomials, $n^d$, logarithms, $2^n$ and $\sqrt2^{n}$. The conjecture is stated in its conclusions.
-- [KT] contains the theorem from which the conjecture follows, and a sufficient condition for free semigroups. It generalizes results of [Kl]. Its Example 5 shows with the maps $2x+1$, $2x+\sqrt2$, $2x+\sqrt3$ that rational $b_i$ are needed. We did not see the text of [Kl]; the publisher's page did not allow the download.
-- [ST] gives the explicit formula for the intervals in the case $\sum\frac1{a_i}=1$ and the lower bound for the number of words used in Section 4, and relates such maps to a question of Erdős and Graham on the density of orbits.
+- [MRR] introduces the indices, proves Lemma 1 and the soundness for $`e^n`$ and $`\ln(n+e)`$, and gives many examples of functions that are not sound: quadratic polynomials, $`n^d`$, logarithms, $`2^n`$ and $`\sqrt2^{n}`$. The conjecture is stated in its conclusions.
+- [KT] contains the theorem from which the conjecture follows, and a sufficient condition for free semigroups. It generalizes results of [Kl]. Its Example 5 shows with the maps $`2x+1`$, $`2x+\sqrt2`$, $`2x+\sqrt3`$ that rational $`b_i`$ are needed. We did not see the text of [Kl]; the publisher's page did not allow the download.
+- [ST] gives the explicit formula for the intervals in the case $`\sum\frac1{a_i}=1`$ and the lower bound for the number of words used in Section 4, and relates such maps to a question of Erdős and Graham on the density of orbits.
 - W. Hindes [Hi] gives criteria for semigroups of homotheties of a vector space to be free. His Theorem 1.1 is about finitely many homotheties with affinely independent centers, so it does not apply to infinitely many maps in a plane.
 - The survey [FHKKW] repeats the conjecture in its section on Colless-like indices, in the preprint version. We did not see the text of the later book version.
-- The thesis [Rot] also contains the soundness results of [MRR] for $e^n$ and $\ln(n+e)$ and examples of functions that are not sound. We found no mention of the conjecture in it.
+- The thesis [Rot] also contains the soundness results of [MRR] for $`e^n`$ and $`\ln(n+e)`$ and examples of functions that are not sound. We found no mention of the conjecture in it.
 
 On 2026-12-24 we searched for a proof or a counterexample of the conjecture. On arXiv, "Colless-like" finds only [MRR]. On DataCite, "Colless-like" finds [MRR] and a data set on birth–death priors, and "fully symmetric trees" finds nothing. OpenAlex lists 30 works that cite [MRR]. We read the titles of all of them, and we searched the text of two theses among them, [Rot] and a master's thesis on the symmetry of rooted trees, for the conjecture. We also read the 17 titles that we could retrieve from the citation list of OpenCitations, and made three web searches. These searches were made only on the side of the balance indices, and they showed no proof and no counterexample. The theorem in [KT] was found on the same day in a search for free semigroups of affine maps. In the range searched we found no text that connects the two subjects. For Theorems 7 and 8 we searched arXiv and DataCite for free semigroups together with affine maps, homotheties or ping-pong, looked through the titles of the 12 and 10 works that OpenAlex lists as citing [Kl] and [KT], and made two web searches. We found neither these theorems nor another sound index with values in a space of finite dimension. We did not read the full text of the other citing works, and a search in Semantic Scholar failed. The searches are not exhaustive.
 
@@ -254,7 +254,7 @@ On 2026-12-24 we searched for a proof or a counterexample of the conjecture. On 
 
 - Program, Lean proof, the proofs as written here and this text: Claude. The theorems and the proofs of Sections 2 and 3 were found first without knowledge of [Kl], [KT] and [ST]; that the results are essentially known was noticed afterwards. Theorems 7 and 8 were found after that.
 - Review: Codex. Report ANS-526 is about a draft without the references to [Kl], [KT] and [ST] and without Theorems 7 and 8. Report ANS-531 is about the draft before this version, with these references and theorems. Neither review included a run of Lean.
-- Changes after ANS-531, all suggested by it: the attribution of the lower bound in Section 4 to [ST] and of the packing in Section 5 to [Pe], the reference [LL], the explanation of the comparison with $X^2$ in Section 6, and $f(1)=0$ in the statement of `Tree.sound_rank_three`, which its proof already gave. The report has not been followed by another review.
+- Changes after ANS-531, all suggested by it: the attribution of the lower bound in Section 4 to [ST] and of the packing in Section 5 to [Pe], the reference [LL], the explanation of the comparison with $`X^2`$ in Section 6, and $`f(1)=0`$ in the statement of `Tree.sound_rank_three`, which its proof already gave. The report has not been followed by another review.
 
 ## References
 

@@ -9,6 +9,9 @@ checked any proof, computation or citation.** Novelty is not claimed: a statemen
 in the places we searched", and each note lists those places.
 
 **Formulas.** All formulas are displayed correctly only in the version on the site: <https://jacksundaynature.github.io/discrete/>.
+On 2026-12-25 the formulas in the files `paper.md` were written in another form, so that GitHub displays more of them.
+This changes only the display: the content is the same, and no version number changed. The program `tools/formulas.py`
+makes the inverse change; `python3 tools/formulas.py check` confirms that it gives back every file as it was, byte by byte.
 
 ## Notes
 
@@ -89,6 +92,7 @@ Every claim carries one label:
 | `papers/<name>/programs/` | verification programs |
 | `papers/<name>/data/` | input data, certificates and saved outputs |
 | `reviews/` | the AI review reports and the responses to them |
+| `tools/` | the program for the form of the formulas, and its data |
 
 ## How to cite
 
