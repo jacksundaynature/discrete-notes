@@ -1,0 +1,10 @@
+integer bound from the relations: {8: (6, 6), 10: (8, 8), 12: (9, 9), 14: (11, 11), 16: (12, 12), 18: (14, 14), 20: (15, 15), 22: (16, 17), 24: (18, 18), 26: (19, 20), 28: (21, 21), 30: (22, 23), 32: (24, 24), 34: (25, 26), 36: (26, 27), 38: (28, 29), 40: (29, 30), 42: (31, 32), 44: (32, 33), 46: (34, 35), 48: (35, 36), 50: (36, 38)}
+random minimal DET:ICs 1500 violations of a fact 0
+ILP optima 150 {10: (8, 8), 12: (9, 9), 14: (11, 11), 16: (13, 12), 18: (14, 14), 20: (15, 15), 22: (17, 16), 24: (19, 18), 26: (20, 19), 28: (21, 21), 30: (23, 22)}
+extremal example n 22 [True, True, True, True, True, True, True, True, True]
+   cover 2 n 44 simple cubic True connected True DET:IC True 32
+   cover 3 n 66 simple cubic True connected True DET:IC True 48
+extremal example n 50 [True, True, True, True, True, True, True, True, True]
+   cover 2 n 100 simple cubic True connected True DET:IC True 72
+   cover 3 n 150 simple cubic True connected True DET:IC True 108
+control: random 15-subsets of 20 vertices breaking a structural fact 300 of 300

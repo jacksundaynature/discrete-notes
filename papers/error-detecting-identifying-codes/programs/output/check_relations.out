@@ -1,0 +1,22 @@
+8 least |S| 6 ceil(3n/4) 6 
+10 least |S| 8 ceil(3n/4) 8 
+12 least |S| 9 ceil(3n/4) 9 
+14 least |S| 11 ceil(3n/4) 11 
+16 least |S| 12 ceil(3n/4) 12 
+18 least |S| 14 ceil(3n/4) 14 
+20 least |S| 15 ceil(3n/4) 15 
+22 least |S| 16 ceil(3n/4) 17 below 3/4
+24 least |S| 18 ceil(3n/4) 18 
+26 least |S| 19 ceil(3n/4) 20 below 3/4
+28 least |S| 21 ceil(3n/4) 21 
+30 least |S| 22 ceil(3n/4) 23 below 3/4
+32 least |S| 24 ceil(3n/4) 24 
+34 least |S| 25 ceil(3n/4) 26 below 3/4
+36 least |S| 26 ceil(3n/4) 27 below 3/4
+38 least |S| 28 ceil(3n/4) 29 below 3/4
+40 least |S| 29 ceil(3n/4) 30 below 3/4
+42 least |S| 31 ceil(3n/4) 32 below 3/4
+44 least |S| 32 ceil(3n/4) 33 below 3/4
+46 least |S| 34 ceil(3n/4) 35 below 3/4
+48 least |S| 35 ceil(3n/4) 36 below 3/4
+50 least |S| 36 ceil(3n/4) 38 below 3/4

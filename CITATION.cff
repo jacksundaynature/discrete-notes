@@ -4,7 +4,7 @@ message: >-
   systems (Anthropic Claude, OpenAI Codex). They are not peer reviewed and no human has verified
   them. The author entry below is the account that publishes the reports, not a human author of
   the mathematics. Cite a single note by its number (AMR-2026-...), version and commit.
-title: "Discrete notes: AI Mathematics Research Reports AMR-2026-020 to AMR-2026-026, AMR-2026-028 to AMR-2026-047, AMR-2026-050, AMR-2026-052 and AMR-2026-053"
+title: "Discrete notes: AI Mathematics Research Reports AMR-2026-020 to AMR-2026-026, AMR-2026-028 to AMR-2026-047 and AMR-2026-050 to AMR-2026-053"
 type: software
 authors:
   - name: "jacksundaynature"

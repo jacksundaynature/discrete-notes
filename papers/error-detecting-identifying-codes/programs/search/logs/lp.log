@@ -1,0 +1,7 @@
+KNG 5x4 constraints inside 21 patterns 257774 rows 45153 enum t 0.1
+   LP lower bound 0.486111 t 294.0
+TRI 5x4 constraints inside 20 patterns 204488 rows 39928 enum t 0.1
+   LP lower bound 0.533333 t 101.2
+KNG 6x3 constraints inside 9 patterns 108032 rows 21328 enum t 0.0
+   LP lower bound 0.333333 t 31.1
+KNG 6x4 constraints inside 32 patterns 2490467 rows 365807 enum t 0.6

@@ -1,0 +1,2 @@
+n 22 edges 33 detectors 16 cubic, connected, DET:IC, below 3n/4, at least 18n/25: (True, True, True, True, True) | still valid after one deletion: 0 | after one swap: 0
+n 50 edges 75 detectors 36 cubic, connected, DET:IC, below 3n/4, at least 18n/25: (True, True, True, True, True) | still valid after one deletion: 0 | after one swap: 0

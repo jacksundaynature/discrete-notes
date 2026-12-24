@@ -1,0 +1,27 @@
+SQR n 17 lattices 6 timeouts 0 best None t 1.3
+SQR n 18 lattices 13 timeouts 0 best None t 2.7
+SQR n 19 lattices 6 timeouts 0 best None t 1.4
+SQR n 20 lattices 15 timeouts 0 best None t 6.5
+SQR n 21 lattices 10 timeouts 0 best None t 3.7
+SQR n 22 lattices 11 timeouts 0 best None t 5.5
+SQR n 23 lattices 7 timeouts 0 best 14/23 = 0.60870 (23, 7, 1) t 5.8
+RECORD SQR 14/23 (23, 7, 1) [1, 4, 5, 7, 8, 11, 14, 15, 16, 17, 18, 19, 20, 21]
+   . # . . # # . # # . . # . . # # # # # # # # . .
+   # # # # # # . . # . . # # . # # . . # . . # # #
+   . . # . . # # # # # # # # . . # . . # # . # # .
+   . . # # . # # . . # . . # # # # # # # # . . # .
+   # # # # . . # . . # # . # # . . # . . # # # # #
+   # . . # # # # # # # # . . # . . # # . # # . . #
+   # # . # # . . # . . # # # # # # # # . . # . . #
+   # # . . # . . # # . # # . . # . . # # # # # # #
+   . # # # # # # # # . . # . . # # . # # . . # . .
+   . # # . . # . . # # # # # # # # . . # . . # # .
+   . . # . . # # . # # . . # . . # # # # # # # # .
+   # # # # # # # . . # . . # # . # # . . # . . # #
+SQR n 24 lattices 21 timeouts 0 best None t 17.9
+SQR n 25 lattices 10 timeouts 0 best None t 16.5
+SQR n 26 lattices 13 timeouts 0 best None t 11.6
+SQR n 27 lattices 12 timeouts 0 best None t 33.6
+SQR n 28 lattices 18 timeouts 0 best None t 69.0
+SQR n 29 lattices 9 timeouts 0 best None t 23.4
+SQR n 30 lattices 22 timeouts 0 best None t 118.1

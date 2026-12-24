@@ -1,0 +1,24 @@
+HEX 2x2 constraints inside 2 patterns 121 rows 31 enum t 0.0
+   LP lower bound 0.500000 t 0.0
+HEX 3x2 constraints inside 7 patterns 597 rows 159 enum t 0.0
+   LP lower bound 0.666667 t 0.0
+HEX 3x3 constraints inside 23 patterns 4393 rows 837 enum t 0.0
+   LP lower bound 0.750000 t 0.0
+SQR 3x3 constraints inside 1 patterns 416 rows 127 enum t 0.0
+   LP lower bound 0.400000 t 0.0
+SQR 4x3 constraints inside 3 patterns 2304 rows 645 enum t 0.0
+   LP lower bound 0.500000 t 0.0
+SQR 4x4 constraints inside 10 patterns 18432 rows 4265 enum t 0.0
+   LP lower bound 0.600000 t 0.4
+TRI 3x3 constraints inside 1 patterns 480 rows 129 enum t 0.0
+   LP lower bound 0.285714 t 0.0
+TRI 4x3 constraints inside 3 patterns 2816 rows 733 enum t 0.0
+   LP lower bound 0.461538 t 0.1
+TRI 4x4 constraints inside 10 patterns 23120 rows 5633 enum t 0.0
+   LP lower bound 0.526316 t 1.9
+KNG 3x3 constraints inside 1 patterns 502 rows 129 enum t 0.0
+   LP lower bound 0.222222 t 0.0
+KNG 4x3 constraints inside 3 patterns 2992 rows 743 enum t 0.0
+   LP lower bound 0.333333 t 0.0
+KNG 4x4 constraints inside 10 patterns 27200 rows 5985 enum t 0.0
+   LP lower bound 0.477723 t 3.9
