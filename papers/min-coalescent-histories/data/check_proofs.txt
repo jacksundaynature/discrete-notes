@@ -1,0 +1,18 @@
+Lemma 3, lambda=3, H=4, L=27                                   True   control fails: True
+Lemma 3, lambda=7/2, H=7, L=244                                True   control fails: True
+Lemma 3, lambda=19/5, H=12, L=11072                            True   control fails: True
+Lemma 3, lambda=39/10, H=18, L=729351                          True   control fails: True
+Proposition 4, lambda=3, L=27, all shapes with <=12 leaves     True   control fails: True
+cut at depth 1..4, all shapes with <=12 leaves                 True   control fails: True
+(4), at k=1, e<=300 (constant 1/4)                             True   control fails: True
+(6), m<=8, r<=6, k<=8                                          True   control fails: True
+Lemma 5, monotone in k, same range                             True   control fails: True
+Lemma 5, comparison with the free word, same range             True   control fails: True
+Lemma 5, free word >=2/5, m=10000 and 40000, k<=sqrt(m)/100    True   control fails: True
+(10), 100<=p<500, k<=sqrt(p) (constant 1/12)                   True   control fails: True
+Cases 3 and 4, p=10^2,...,10^10, Q=40 (floating point)         True   control fails: True
+Section 3.4, cut at different depths, 3000 random trees        True   control fails: True
+Section 3.4, sum over d, N<=10^60 (floating point)             True   control fails: True
+(N log 4 - log h^-)/(N^.6 (log N)^-.4) (floating point): N=20: 2.099, N=40: 2.213, N=80: 2.260, N=142: 2.246
+Section 4, Step 1                                              True   control fails: True
+Section 4, bound for C(l,k), l,k<=60 (floating point)          True   control fails: True
