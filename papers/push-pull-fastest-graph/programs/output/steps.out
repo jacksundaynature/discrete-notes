@@ -1,0 +1,10 @@
+sum of q = 2n                                        tested      141 failures 0
+Lemma 3.1: A(S) <= 2|S| + eta n                      tested     7670 failures 0
+Theorem 1.1 for the best start                       tested      141 failures 0
+two clocks: frequency = product within 5 s.e.        tested        8 failures 0
+product <= exp(-m)                                   tested        8 failures 0
+scalar inequality for y >= 16.5                      tested     3000 failures 0
+control A(S) <= 2|S|                                 tested     7670 failures 514
+control Theorem 1.1 with 1/2+0.4 in place of 1/2     tested      141 failures 7
+control one clock: frequency = product within 5 s.e. tested        8 failures 6
+control scalar inequality with 1 in place of 11      tested     3000 failures 193

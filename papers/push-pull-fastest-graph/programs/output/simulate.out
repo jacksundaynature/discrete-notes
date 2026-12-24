@@ -1,0 +1,4 @@
+n     101 D   5 one graph, runs  4000 mean 4.448 +- 0.012   0.5 log n + 0.5 log log n = 3.072   difference 1.376   (n-1)/n H_{n-1} = 5.136   vertices that lost 1, 2, more edges: 10 0 0
+n    1001 D   7 one graph, runs   600 mean 5.792 +- 0.030   0.5 log n + 0.5 log log n = 4.421   difference 1.371   (n-1)/n H_{n-1} = 7.478   vertices that lost 1, 2, more edges: 24 0 0
+n   10001 D  10 one graph, runs    60 mean 7.027 +- 0.095   0.5 log n + 0.5 log log n = 5.715   difference 1.311   (n-1)/n H_{n-1} = 9.787   vertices that lost 1, 2, more edges: 38 0 0
+n  100001 D  12 one graph, runs     8 mean 8.188 +- 0.325   0.5 log n + 0.5 log log n = 6.978   difference 1.210   (n-1)/n H_{n-1} = 12.090   vertices that lost 1, 2, more edges: 62 0 0
