@@ -1,0 +1,26 @@
+exhaustive: values 38 different 0
+saved codes: 1261 bad 0 missing 0 extra 0 still a code without the last detector 0
+formula: cases 5590 different 0
+finite: cases 1146 largest n 96 level cap matters 0 not covered 1 [('ID', 'dense', 3, 8, 4)]
+BAD ID 4 8 4 True
+graphs: cases 1102 bad 1 still a code with one detector less 0
+small complement degree: cases 586 bad 0
+ID d=4 n=8 explicit code with 4 detectors valid: True  control, 3 detectors: False
+parity exceptions (d,n,s,true): [(5, 10, 3, 4), (17, 36, 5, 6), (19, 36, 5, 6), (65, 134, 7, 8), (67, 134, 7, 8), (69, 134, 7, 8)]
+large case: cases 7099 (I 2409 , II 4690 ) bad 0 []
+corollary 2: cases 2550 different 0
+lemma 3: cases 6266 violations 0
+----
+ok   exhaustive: values 38 different 0
+ok   saved codes: 1261 bad 0 missing 0 extra 0 still a code without the last detector 0
+ok   formula: cases 5590 different 0
+ok   finite: cases 1146 largest n 96 level cap matters 0 not covered 1 [('ID', 'dense', 3, 8, 4)]
+ok   BAD ID 4 8 4 True
+ok   graphs: cases 1102 bad 1 still a code with one detector less 0
+ok   small complement degree: cases 586 bad 0
+ok   ID d=4 n=8 explicit code with 4 detectors valid: True  control, 3 detectors: False
+ok   parity exceptions (d,n,s,true): [(5, 10, 3, 4), (17, 36, 5, 6), (19, 36, 5, 6), (65, 134, 7, 8), (67, 134, 7, 8), (69, 134, 7, 8)]
+ok   large case: cases 7099 (I 2409 , II 4690 ) bad 0 []
+ok   corollary 2: cases 2550 different 0
+ok   lemma 3: cases 6266 violations 0
+ALL CHECKS PASSED
