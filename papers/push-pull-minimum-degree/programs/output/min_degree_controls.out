@@ -1,0 +1,28 @@
+order: delta 40  eps 33/500  C 16/25  theta 320/467  kappa 5/3
+(5.4): difference of the two sides >= 1.6127161
+P_eps <= 8.5896431, G(eps) <= 23.7411582, G(1-eps) <= 11.6547563
+(5.12): s = 41,...,81, smallest difference 2.6494718
+(5.14): C_s = 0.3337332796, 1-theta-C_s = -0.0189581190, C_h = 0.5401097, theta = 0.6852248
+FAILS: (5.14)
+order: delta 39  eps 8/125  C 6181/10000  theta 6181/9360  kappa 5/3
+(5.4): difference of the two sides >= 0.8278966
+P_eps <= 8.5281432, G(eps) <= 24.1531432, G(1-eps) <= 11.6057676
+(5.12): s = 40,...,79, smallest difference 3.3906602
+(5.14): C_s = 0.3413823307, 1-theta-C_s = -0.0017455785, C_h = 0.5761306, theta = 0.6603632
+FAILS: (5.14)
+mean: delta 28  eps 9/100  C 63/100  theta 9/13  kappa 9/13
+P_eps <= 7.9211985, G(eps) <= 19.0323096, G(1-eps) <= 10.9639548
+(5.12): s = 29,...,57, smallest difference 0.3095708
+(5.14): C_s = 0.4383788562, 1-theta-C_s = -0.1306865485, C_h = 0.4961268, theta = 0.6923077
+FAILS: (5.14)
+mean: delta 27  eps 9/100  C 1/2  theta 50/91  kappa 50/91
+P_eps <= 7.8428551, G(eps) <= 18.9539662, G(1-eps) <= 10.8933369
+(5.12): s = 28,...,55, smallest difference 4.2230790
+(5.14): C_s = 0.4513337061, 1-theta-C_s = -0.0007842556, C_h = 0.5134733, theta = 0.5494505
+FAILS: (5.14)
+mean: delta 27  eps 87/1000  C 1/2  theta 500/913  kappa 500/913
+P_eps <= 7.8308182, G(eps) <= 19.3250710, G(1-eps) <= 10.8933369
+(5.12): s = 28,...,55, smallest difference 4.2874732
+(5.14): C_s = 0.4522130818, 1-theta-C_s = 0.0001417923, C_h = 0.5391014, theta = 0.5476451
+(5.15) holds for s >= s_0 = 96776
+FAILS: (5.13) for s = 112, h0 = 28: difference -0.3558669

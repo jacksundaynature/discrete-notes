@@ -1,0 +1,10 @@
+runs 2700 with an interval of several classes 1031 thin states with two or more Q-edges 277 largest p 4
+Lemma 7.1 (a)                            tested     2470 failures 0
+Lemma 7.1 (b)                            tested     1493 failures 0
+p,q<eps D and (5.5)                      tested     3963 failures 0
+(7.2)                                    tested     3963 failures 0
+(5.10)                                   tested   239117 failures 0
+(5.10), proof                            tested   239117 failures 0
+control (a) with payment y/2             tested     2470 failures 843
+control (b) with 0.45 in place of 1/2    tested     1493 failures 25
+control (5.10), proof: L+2eps            tested   239117 failures 31918

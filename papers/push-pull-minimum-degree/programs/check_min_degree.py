@@ -92,13 +92,10 @@ for _ in range(250):
         if not t:
             continue
         cases += 1
-        where = [i for i in range(len(t) + 1) for _ in range(g[i], g[i + 1])]
-        cand = [set() for _ in g[1:]]
-        for j, k in enumerate(t, 1):
-            u = random.choice([x for x in N[o[k]] if pos[x] < k])
-            cand[j].add(o[k])
-            cand[where[pos[u]]].add(u)
-        X = [max(sorted(c), key=lambda v: d[v]) for c in cand]
+        X = []
+        for lo, hi in zip(g, g[1:]):
+            D = max(d[v] for v in o[lo:hi])
+            X.append(random.choice([v for v in o[lo:hi] if d[v] == D]))
         small = sum(1 / A[k] for k in t)
         con('sum of small numbers <= n/4', small <= F(n, 4))
         paid = budget = saved = 0
@@ -117,12 +114,14 @@ for _ in range(250):
             paid += pb - 1
             for k in range(lo + 1, hi):
                 m = k - lo
-                L1, L2 = (1 - eps) * (m + 1 - h) / (s - h), eps + (1 - 2 * eps) * (s - m - h) / (s - 1 - h)
+                L1 = min((1 - eps) * (2 * (m - h) + 1) / (s - h), eps + 2 * (1 - 2 * eps) * (m - h) / (s - 1 - h))
+                L2 = eps + 2 * (1 - 2 * eps) * (s - m - h) / (s - 1 - h)
                 L = L1 if pos[x] >= k else L2
-                y = F(sum((pos[u] < k) if pos[x] >= k else (pos[u] >= k) for u in N[x]), D)      # part of the neighbours of x on the other side
+                before = pos[x] >= k
+                y = F(sum(2 if lo <= pos[u] < hi else 1 for u in N[x] if (pos[u] < k) == before), D)      # edges at x in the cut, 2/D inside the interval
                 chk('(5.10)', A[k] >= max(eps, min(L1, L2)))
                 chk('(5.10), proof: A_k >= y >= L, or L <= eps', A[k] >= y and (y >= L or L <= eps))
-                con('(5.10), proof: y >= L + 0.03', y >= L + F(3, 100) or L <= eps)
+                con('(5.10), proof: y >= L + 2 eps', y >= L + 2 * eps or L <= eps)
             a = random.randrange(lo + 1, hi)
             b = random.randint(a, min(a + dl, hi - 1))
             x, y = sum(1 / A[k] for k in range(a, b + 1)), window_cost(dl, b - a + 1, min(A[a:b + 1]))

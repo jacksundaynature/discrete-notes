@@ -1,15 +1,15 @@
-cases with small numbers 463  largest p_i 5
+cases with small numbers 464  largest p_i 5
 all orders used are admissible                   tested      250 failures 0
 p < eps D and q < eps D                          tested     1526 failures 0
 (5.5)                                            tested     1526 failures 0
-(5.10)                                           tested    52966 failures 0
-(5.10), proof: A_k >= y >= L, or L <= eps        tested    52966 failures 0
+(5.10)                                           tested    52906 failures 0
+(5.10), proof: A_k >= y >= L, or L <= eps        tested    52906 failures 0
 window: sum <= G_ln(lambda)                      tested     1526 failures 0
-(5.8)                                            tested      463 failures 0
-(5.9)                                            tested      463 failures 0
-(5.7), floating point                            tested   198785 failures 0
-control sum of small numbers <= n/4              tested      463 failures 122
-control (5.5) with eps = 0                       tested     1526 failures 105
-control (5.10), proof: y >= L + 0.03             tested    52966 failures 2730
-control window: sum <= G_ln(lambda)/2            tested     1526 failures 1298
-control (5.7) with beta - 0.05                   tested   198785 failures 5237
+(5.8)                                            tested      464 failures 0
+(5.9)                                            tested      464 failures 0
+(5.7), floating point                            tested   198778 failures 0
+control sum of small numbers <= n/4              tested      464 failures 105
+control (5.5) with eps = 0                       tested     1526 failures 97
+control (5.10), proof: y >= L + 2 eps            tested    52906 failures 13578
+control window: sum <= G_ln(lambda)/2            tested     1526 failures 1315
+control (5.7) with beta - 0.05                   tested   198778 failures 5255

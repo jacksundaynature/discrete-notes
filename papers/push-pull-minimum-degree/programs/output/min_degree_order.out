@@ -1,0 +1,8 @@
+order: delta 40  eps 33/500  C 6181/10000  theta 6181/9340  kappa 5/3
+(5.4): difference of the two sides >= 1.6511701
+P_eps <= 8.5896431, G(eps) <= 23.7411582, G(1-eps) <= 11.6547563
+(5.12): s = 41,...,81, smallest difference 3.6108209
+(5.14): C_s = 0.3337332796, 1-theta-C_s = 0.0044894185, C_h = 0.5401097, theta = 0.6617773
+(5.15) holds for s >= s_0 = 4290
+(5.13): s = 82,...,4290, 3229321 intervals for h, 222534727 windows, smallest difference 1.6068051 (s = 207, h0 = 43)
+all conditions hold

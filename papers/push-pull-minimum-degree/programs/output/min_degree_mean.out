@@ -1,0 +1,7 @@
+mean: delta 28  eps 9/100  C 1/2  theta 50/91  kappa 50/91
+P_eps <= 7.9211985, G(eps) <= 19.0323096, G(1-eps) <= 10.9639548
+(5.12): s = 29,...,57, smallest difference 4.5952850
+(5.14): C_s = 0.4383788562, 1-theta-C_s = 0.0121705944, C_h = 0.4961268, theta = 0.5494505
+(5.15) holds for s >= s_0 = 1107
+(5.13): s = 58,...,1107, 202168 intervals for h, 5006974 windows, smallest difference 2.9996524 (s = 147, h0 = 31)
+all conditions hold

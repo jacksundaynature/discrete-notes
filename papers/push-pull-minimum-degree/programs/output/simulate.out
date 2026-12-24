@@ -1,0 +1,6 @@
+row of 20 cliques of 29            min degree    28 n    580 mean/n 0.5498 +- 0.0080  bound A/n 2.0237  (n-5/3)/n 0.9971
+row of 20 cliques of 100           min degree    99 n   2000 mean/n 0.5093 +- 0.0102  bound A/n 1.1342  (n-5/3)/n 0.9992
+row of 20 cliques of 400           min degree   399 n   8000 mean/n 0.4711 +- 0.0144  bound A/n 0.7364  (n-5/3)/n 0.9998
+row of 20 cliques of 1000          min degree   999 n  20000 mean/n 0.4797 +- 0.0299  bound A/n 0.6251  (n-5/3)/n 0.9999
+hubs of 400 with leaves of 52      min degree    51 n   5824 mean/n 0.4387 +- 0.0190  bound A/n 1.5110  (n-5/3)/n 0.9997
+star: 400 and 12 of 100            min degree    99 n   1600 mean/n 0.1636 +- 0.0111  bound A/n 1.1342  (n-5/3)/n 0.9990
