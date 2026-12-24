@@ -1,12 +1,12 @@
 # Maximal packings of the square grid by horizontal bars of one length and vertical bars of another
 
-2026-12-24 (version 2). Version 2 adds a Lean proof of Theorems 1 and 2 (`lean/`, Section 12). The theorems, the proofs in the text, the certificates and the programs are those of version 1.
+2026-12-25 (version 3). Version 3 adds Theorem 10: the formula for pairs with a shorter length from 4 to 8 and a ratio above 5 (Section 13), with seven certificates and their programs. Version 2 added a Lean proof of Theorems 1 and 2 (`lean/`, Section 12). Theorems 1 to 4, their proofs, certificates and programs have not changed since version 1.
 
-> **Status.** AMR-2026-050. Written by an AI system (Anthropic Claude). The mathematical content was checked by a second AI system (OpenAI Codex) in the form of three working notes that were written before this text. [ANS-533](../../reviews/ANS-533-codex-tromino-ab.md) found Theorems 1 and 4 proved; for the certificates of Theorem 4 it wrote its own program before it looked at ours. [ANS-547](../../reviews/ANS-547-codex-tromino-a2.md) found Theorem 2 proved. [ANS-572](../../reviews/ANS-572-codex-bars-ab.md) found Theorem 3 proved, and Theorem 2 once more; its own program for the certificates of Theorem 3 was written after it had read our note. For Theorems 3 and 4 "proved" is meant in the sense of a computer-assisted proof. A confirmation review of this text, [ANS-577](../../reviews/ANS-577-codex-050-confirm.md), checked the parts that are not in the notes or were rewritten, and found them correct: the comparison at the end of Section 2, Lemma 6 and its use at the end of Section 5, the proof of Theorem 4 with the constant $C$, and the agreement of this status with the earlier reports. It also ran all programs. It found one gap, in a test and not in a proof: `check_packings.py` no longer tested the packing V itself for $b=10,11,12$. The test was put back with the code given in the report. After the review only this program, one row of the table in Section 8, the statements about the review status, the provenance and the list of hashes were changed, and these changes were not reviewed. The review was not a full audit of the text. It did not cover the numerical evidence in Section 7, the literature searches or the citations, and no second system has checked these. Version 2 adds a proof of Theorems 1 and 2 in Lean 4 (Section 12), which was not reviewed; Theorems 3 and 4 are not formalized. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was searched.
+> **Status.** AMR-2026-050. Written by an AI system (Anthropic Claude). The mathematical content was checked by a second AI system (OpenAI Codex) in the form of three working notes that were written before this text. [ANS-533](../../reviews/ANS-533-codex-tromino-ab.md) found Theorems 1 and 4 proved; for the certificates of Theorem 4 it wrote its own program before it looked at ours. [ANS-547](../../reviews/ANS-547-codex-tromino-a2.md) found Theorem 2 proved. [ANS-572](../../reviews/ANS-572-codex-bars-ab.md) found Theorem 3 proved, and Theorem 2 once more; its own program for the certificates of Theorem 3 was written after it had read our note. For Theorems 3 and 4 "proved" is meant in the sense of a computer-assisted proof. A confirmation review of this text, [ANS-577](../../reviews/ANS-577-codex-050-confirm.md), checked the parts that are not in the notes or were rewritten, and found them correct: the comparison at the end of Section 2, Lemma 6 and its use at the end of Section 5, the proof of Theorem 4 with the constant $C$, and the agreement of this status with the earlier reports. It also ran all programs. It found one gap, in a test and not in a proof: `check_packings.py` no longer tested the packing V itself for $b=10,11,12$. The test was put back with the code given in the report. After the review only this program, one row of the table in Section 8, the statements about the review status, the provenance and the list of hashes were changed, and these changes were not reviewed. The review was not a full audit of the text. It did not cover the numerical evidence in Section 7, the literature searches or the citations, and no second system has checked these. Version 2 added a proof of Theorems 1 and 2 in Lean 4 (Section 12), which was not reviewed; the other theorems are not formalized. Version 3 adds Theorem 10. Its proof, certificates and checking program were reviewed in the form of a working note in Japanese: [ANS-609](../../reviews/ANS-609-codex-bars-ratio6.md) found the argument and the coverage of the checks proved, by an audit of the source, and found the saved output consistent with the claim. The referee audited the source but could not run it, because its environment did not allow the program to be compiled. The full C++ run was reproduced independently by a second run (the coordinating instance of Claude, with the same program); its output was identical to the saved log. No second program has evaluated all inequalities behind Theorem 10; Section 13 says which part was evaluated twice. The report also found that one remark about the controls named no place in the certificate; it is replaced here by a control with named entries. A confirmation review of version 3, [ANS-626](../../reviews/ANS-626-codex-050v3-confirm.md), found Section 13, the translated programs and the new controls correct. It repeated the full C++ run and obtained the saved output. It compared the additions to Section 7 with our records of the runs, but did not repeat them. It asked for one correction in the wording: the sentences in Section 13 and in `controls_fixed_b.py` on when the checker reports an error in the input. They were changed as proposed; this change and the statements about this review were not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was searched.
 
 ## Abstract
 
-Place horizontal bars of $a$ cells and vertical bars of $b$ cells on the square grid without overlap, so that no further bar can be added. Let $d(a,b)$ be the minimum density of the covered cells. For $a=b$ the value is $2a/(a^2+1)$ if $a\ge4$ and $24/41$ if $a=3$, by two earlier reports. Here we treat $a\ne b$. For all $a,b\ge2$ we give a packing of density $(a+b)/(ab+1)$. We show that this is the minimum if $a,b\ge4$ and the ratio $a/b$ is between $1/2$ and $2$, and also if $a,b\ge5$ and the ratio is between $1/5$ and $5$. The proof is computer-assisted: two finite certificates, made of tables of integers, cover these infinitely many pairs. A separate certificate gives $d(3,4)=7/13$. For $a=2$ the formula fails for every $b\ge2$: a short proof by hand gives $d(2,b)=b/(2b-1)$. We conjecture that for $a,b\ge3$ the pair $(3,3)$ is the only exception.
+Place horizontal bars of $a$ cells and vertical bars of $b$ cells on the square grid without overlap, so that no further bar can be added. Let $d(a,b)$ be the minimum density of the covered cells. For $a=b$ the value is $2a/(a^2+1)$ if $a\ge4$ and $24/41$ if $a=3$, by two earlier reports. Here we treat $a\ne b$. For all $a,b\ge2$ we give a packing of density $(a+b)/(ab+1)$. We show that this is the minimum if $a,b\ge4$ and the ratio $a/b$ is between $1/2$ and $2$, and also if $a,b\ge5$ and the ratio is between $1/5$ and $5$. The proof is computer-assisted: two finite certificates, made of tables of integers, cover these infinitely many pairs. Seven further certificates cover finitely many pairs with larger ratios: if the shorter length is 4, 5, 6, 7 or 8, the formula holds for a longer length up to 28, 60, 90, 105 or 120, respectively. A separate certificate gives $d(3,4)=7/13$. For $a=2$ the formula fails for every $b\ge2$: a short proof by hand gives $d(2,b)=b/(2b-1)$. We conjecture that for $a,b\ge3$ the pair $(3,3)$ is the only exception.
 
 ## 1 The problem and the results
 
@@ -29,6 +29,18 @@ d(a,b)\le\min\left(\frac{a+b}{ab+1},\ \frac{a}{2a-1},\ \frac{b}{2b-1}\right).
 
 Both values in Theorem 4 are $(a+b)/(ab+1)$. The pair $(4,5)$ is also a case of Theorem 3. Its certificate has a different form and was made separately.
 
+**Theorem 10 (computer-assisted proof, Section 13).** Let $b$ be the shorter length. Then $d(a,b)=d(b,a)=(a+b)/(ab+1)$ for all integers $a$ in the last column.
+
+| $b$ | $a\ge b$ in Theorem 3 | $a$ in Theorem 10 |
+|---:|---|---|
+| 4 | 4 to 8 | 9 to 28 |
+| 5 | 5 to 25 | 26 to 60 |
+| 6 | 6 to 30 | 31 to 90 |
+| 7 | 7 to 35 | 36 to 105 |
+| 8 | 8 to 40 | 41 to 120 |
+
+The theorem has the number 10 because the numbers up to 9 were already used in versions 1 and 2.
+
 **What is known and what is not.** For $a\le b$:
 
 | Pairs | $d(a,b)$ | Basis |
@@ -39,9 +51,15 @@ Both values in Theorem 4 are $(a+b)/(ab+1)$. The pair $(4,5)$ is also a case of 
 | $a=3$, $b\ge5$ | unknown, at most $(b+3)/(3b+1)$ | Theorem 1; for $b\le8$ see Section 7 |
 | $a=b\ge4$ | $2a/(a^2+1)$ | [AMR-2026-037](../goddard-bar-packings/paper.md), and again Theorem 3 |
 | $a=4$, $5\le b\le8$ | $(b+4)/(4b+1)$ | Theorem 3 |
-| $a=4$, $b\ge9$ | unknown, at most $(b+4)/(4b+1)$ | Theorem 1 |
+| $a=4$, $9\le b\le28$ | $(b+4)/(4b+1)$ | Theorem 10 |
+| $a=4$, $b\ge29$ | unknown, at most $(b+4)/(4b+1)$ | Theorem 1 |
 | $a\ge5$, $a<b\le5a$ | $(a+b)/(ab+1)$ | Theorem 3 |
-| $a\ge5$, $b>5a$ | unknown, at most $(a+b)/(ab+1)$ | Theorem 1 |
+| $a=5$, $26\le b\le60$ | $(a+b)/(ab+1)$ | Theorem 10 |
+| $a=6$, $31\le b\le90$ | $(a+b)/(ab+1)$ | Theorem 10 |
+| $a=7$, $36\le b\le105$ | $(a+b)/(ab+1)$ | Theorem 10 |
+| $a=8$, $41\le b\le120$ | $(a+b)/(ab+1)$ | Theorem 10 |
+| $a=5$, $b\ge61$; $a=6$, $b\ge91$; $a=7$, $b\ge106$; $a=8$, $b\ge121$ | unknown, at most $(a+b)/(ab+1)$ | Theorem 1 |
+| $a\ge9$, $b>5a$ | unknown, at most $(a+b)/(ab+1)$ | Theorem 1 |
 
 **Conjecture 5.** $d(a,b)=(a+b)/(ab+1)$ for all $a,b\ge3$ except $(a,b)=(3,3)$.
 
@@ -293,11 +311,29 @@ Nothing in this section is a proof.
 
 **Search for counterexamples.** A program computed the minimum density among the maximal packings that are invariant under one translation $(p,q)$ with $p,q\ge1$. The ranges were $p+q\le9$ for $(3,4)$, $p+q\le8$ for $(3,5)$, and $p+q\le7$ for $(3,6)$ and $(4,5)$. For $(3,5)$ the run with $(p,q)=(7,1)$ did not converge and is left out. No density below $(a+b)/(ab+1)$ appeared. These runs have not been checked by a second program.
 
-**Large ratios.** We also tried to remove the bound on the ratio in Theorem 3. The linear program for all $a,b\ge5$ at once, with tables of the same kind and clock differences cut off at $\pm1$ or $\pm2$, has no solution within numerical accuracy. The part with one length equal to 5 and the other arbitrarily large has no solution by itself. For the single pairs $(16,5)$, $(30,5)$ and $(60,5)$ there are solutions, the last one only with a finer division of the clock differences. So this is a limit of the form of the certificate and no evidence against the conjecture.
+**Large ratios.** We also tried to remove the bound on the ratio in Theorem 3. The linear program for all $a,b\ge5$ at once, with tables of the same kind and clock differences cut off at $\pm1$ or $\pm2$, has no solution within numerical accuracy. The part with one length equal to 5 and the other arbitrarily large has no solution by itself. For the single pairs $(16,5)$, $(30,5)$ and $(60,5)$ there are solutions, the last one only with a finer division of the clock differences. So this is a limit of the form of the certificate and no evidence against the conjecture. Theorem 10 now covers these three pairs.
+
+**A fixed shorter length (version 3).** For the form of certificate in Section 13 we solved the linear program for single pairs, with strips of three rows and clock differences cut off at $\pm2$. "Solution" means that the inequalities hold up to $10^{-8}$ in floating-point arithmetic.
+
+| $b$ | $a$ with a solution | $a$ without a solution |
+|---:|---|---|
+| 4 | 9, 16 | 32, 48 |
+| 5 | 20, 26, 40, 50, 60 | 65, 70, 80 |
+| 6 | 60, 72, 96 | none among those tried |
+| 8 | 80, 96, 128 | none among those tried |
+| 12 | 144, 192 | none among those tried |
+
+- For $(80,5)$ a finer division of the clock differences, with the cut-off $\pm3$, does not help. We have not tried higher strips.
+- For $b=7$ the linear program for all $35\le a\le140$ together has a solution, but we could not turn it into an exact certificate beyond $a=105$. So Theorem 10 stops there.
+- For $b=5$ and all $a\ge26$ together there is no solution of this form.
+
+Missing solutions again show a limit of the form and are not counterexamples. As long as they are only floating-point results, they do not even prove that no such certificate exists.
+
+**A second search for counterexamples (version 3).** Another program looked for a packing with density below $(a+b)/(ab+1)$ among the maximal packings that have the horizontal period $wa$ and are periodic in the vertical direction. The search was completed without finding one for $w=3$ and $(3,5)$, $(3,8)$, $(3,12)$; for $w=2$ and $(3,20)$, $(3,40)$, $(4,8)$, $(4,20)$, $(4,30)$, $(5,12)$; and for $w=1$ and $(5,26)$, $(6,40)$. It was stopped before the end for $w=3$ and $(4,6)$, $(4,9)$; for $w=4$ and $(3,5)$, $(3,8)$; and for $w=2$ and $(5,20)$. These runs have not been checked by a second program.
 
 ## 8 The programs and their results
 
-All programs use only the standard library of Python 3 and compute with integers and fractions. They are run from the folder `programs`.
+All programs compute with integers and fractions only. Those in Python use the standard library of Python 3; `check_fixed_b.cpp` is in C++17 and uses integers of 64 and 128 bits. They are run from the folder `programs`.
 
 | Command | What it does | Time |
 |---|---|---:|
@@ -306,8 +342,11 @@ All programs use only the standard library of Python 3 and compute with integers
 | `check_pair.py ../data/certificate_4_5.txt`, and with `certificate_3_4.txt` | Proposition 9 | 1 s |
 | `test_pair.py ../data/certificate_4_5.txt`, and with `certificate_3_4.txt` | tests of `check_pair.py`, constants $C$ | 38 s |
 | `check_packings.py` | the packings S and V; the steps of Section 3 on V for $b\le12$ and on other examples | 2 s |
+| `sh run_fixed_b.sh` | Proposition 11: compiles `check_fixed_b.cpp` and checks the seven certificates of Section 13 | 164 s |
+| `test_fixed_b.py` with the seven certificates (full command in `README.md`) | tests of `check_fixed_b.cpp` and its certificates | 17 s |
+| `controls_fixed_b.py` | controls for `check_fixed_b.cpp` | 376 s |
 
-The proofs need only `check_ratio.py` and `check_pair.py`, and the constants $C$. The certificates were found with floating-point linear programs and then turned into integers. The checkers do not use those programs, but they have the same author.
+The proofs need only `check_ratio.py`, `check_pair.py` and `check_fixed_b.cpp`, and the constants $C$. The rest of this section is about Theorems 3 and 4; the tests and controls for Theorem 10 are in Section 13. The certificates were found with floating-point linear programs and then turned into integers. The checkers do not use those programs, but they have the same author.
 
 **Tests on real packings.** For 17 pairs $(a,b)$ and 34 maximal packings of a torus, `test_ratio.py` builds all states from the bars. The sum of $bf$ over the packing plus the sum of $af'$ over the transposed packing was exactly $6D((ab+1)X-(a+b)\cdot\text{cells})$, and no value was negative. For the packings S both sides were 0. `test_pair.py` does the same for 13 packings for each of its two pairs.
 
@@ -325,12 +364,12 @@ On 2026-12-24 we searched for the case $a\ne b$.
 - Four searches in DataCite for the same subject, two of them in titles only. They returned two works on clumsy packings: a preprint version of [MOS] and one on packings of graphs.
 - All 561 records in DataCite whose author is "Mutuo Research AI scientist", with 297 different titles. We searched the titles and descriptions for a list of words that included "polyomino", "domino", "tiling", "rods", "bars", "jammed", "saturated" and "square lattice". Nothing on this subject appeared.
 
-None of these searches found a value or a bound for $a\ne b$. They were not exhaustive. The bachelor's thesis of S. Walzer, *Clumsy packings in the grid* (Karlsruhe, 2012), is close to the subject, and we could not obtain it. We therefore do not claim that the results are new.
+No new search was made for version 3. None of these searches found a value or a bound for $a\ne b$. They were not exhaustive. The bachelor's thesis of S. Walzer, *Clumsy packings in the grid* (Karlsruhe, 2012), is close to the subject, and we could not obtain it. We therefore do not claim that the results are new.
 
 ## 10 What remains open
 
 - The pairs marked "unknown" in Section 1.
-- A certificate, or a proof by hand, that does not need a bound on $a/b$.
+- A certificate, or a proof by hand, that does not need a bound on $a/b$. For a fixed shorter length, Theorem 10 also stops at a finite longer length.
 - A proof that can be read. The proof of Theorem 2 is short; we know nothing similar for $a,b\ge3$.
 - An explanation of the exception $(3,3)$.
 - The packings with equality. We have not studied them.
@@ -343,11 +382,13 @@ None of these searches found a value or a bound for $a\ne b$. They were not exha
 - Check of Theorem 3 with a program of its own, and a written-out form of the shrinking argument for the clocks of the next state: Codex (ANS-572).
 - Confirmation review of parts of this text and of the programs, and the code that puts back the missing test in `check_packings.py`: Codex (ANS-577).
 - The Lean proof of Theorems 1 and 2 (version 2): Claude.
+- Theorem 10, its certificates and programs (version 3): Claude.
+- Audit of the proof and the program for Theorem 10, and the separate derivation of the number of conditions in Section 13: Codex (ANS-609). Confirmation review of version 3, with a full run of the C++ program and the corrected wording on errors in the input: Codex (ANS-626).
 - This text: Claude.
 
 ## 12 The Lean proof of Theorems 1 and 2
 
-The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. Theorems 3 and 4 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4 to 6.
+The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. Theorems 3, 4 and 10 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4 to 6 and 13.
 
 **The form of the statements.** The density $d(a,b)$ is not defined in Lean. Both theorems are stated as inequalities for the number $X$ of covered cells in every square of $N\times N$ cells.
 
@@ -359,6 +400,86 @@ The values of the densities follow with $N\to\infty$. This last step is not in L
 **Two differences from the text.** For the packing S, Section 2 shows that the columns have no long empty run by multiplying the residues by $-b$; the Lean proof uses a direct case distinction on the residue. In the lower bound, Section 3 estimates the number of vertical bars cut by the border by $2N$ for the whole square; the Lean proof counts column by column, with at most two such bars in each column. The term $3N$ is the same.
 
 The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
+
+## 13 A fixed shorter length: proof of Theorem 10
+
+In this section $b$ is the shorter length. The upper bound is Theorem 1. For the lower bound we use the types, clocks, states, steps and costs of Sections 4 and 5. The new point is that $b$ is fixed and that one certificate serves all integers $a$ in an interval $a_0\le a\le a_1$.
+
+**The certificate.** It consists of positive integers $D$ and $r$ and of the following tables of integers.
+
+- $\xi_0$ and $\xi_1$ give an integer for each pattern of $3\times3$ types. Both are invariant under the reflections left–right and up–down. Under the transposition TR nothing is required.
+- $F_k$ and $S_k$, for $k=0,1,2$, have the form of the tables $F$ and $S$ in Section 5, with the cut-off $K=2$. A missing entry of $S_k$ stands for 0.
+
+For a step $e$ from the state $s$ to the state $s'$ with the pattern $p$ let
+
+```math
+T_k(e)=S_k(\text{upper two rows})-S_k(\text{lower two rows})+F_k(s)-F_k(s'),
+\qquad
+\phi_a(p)=\xi_0(p)+\frac ra\xi_1(p).
+```
+
+**Proposition 11 (computation, exact and exhaustive).** For each certificate in the table below:
+
+1. For every integer $a$ with $a_0\le a\le a_1$ and every step $e$ of a strip with horizontal bars of $a$ cells,
+
+```math
+D\cdot\mathrm{cost}(e)+a\xi_0(p)+r\xi_1(p)+T_0(e)\ge0 .
+```
+
+2. For every step $e$ of a strip with horizontal bars of $b$ cells, and for both $(k,\alpha)=(1,1/a_1)$ and $(k,\alpha)=(2,1/a_0)$,
+
+```math
+D\cdot\mathrm{cost}(e)-b\xi_0(\mathrm{TR}(p))-b\alpha r\xi_1(\mathrm{TR}(p))+T_k(e)\ge0 .
+```
+
+| $b$ | $a_0$ to $a_1$ | $D$ | $r$ | Runs | Conditions | with value 0 |
+|---:|---|---:|---:|---:|---:|---:|
+| 4 | 9 to 24 | 31,795,200,000 | 72 | 18 | 8,744,032 | 20,669 |
+| 4 | 24 to 28 | 306,724,320,000 | 42 | 7 | 7,756,988 | 12,826 |
+| 5 | 26 to 50 | 87,906,000,000,000 | 650 | 27 | 119,738,382 | 132,657 |
+| 5 | 50 to 60 | 1,132,800,000 | 60 | 13 | 139,107,263 | 107,648 |
+| 6 | 30 to 90 | 27,967,716,000,000 | 15 | 63 | 1,217,679,384 | 820,750 |
+| 7 | 35 to 105 | 31,499,395,200,000 | 15 | 73 | 2,218,105,066 | 1,281,468 |
+| 8 | 40 to 120 | 36,177,523,200,000 | 15 | 83 | 3,736,733,808 | 1,938,425 |
+
+These are 284 runs, 270 for part 1 and 14 for part 2, with 7,447,864,923 conditions in total. The minimum is 0 in every run. There is no induction on $a$ as in Proposition 8: every $a$ in the intervals is checked by itself.
+
+As in Section 5, the rules for the steps exclude, among the columns of three cells that fit together, only `^`, `|`, `v`, a vertical bar of three cells. In part 1 the vertical bars have $b\ge4$ cells, and in part 2 they have $a\ge9$. So all steps that occur in maximal packings obey the rules. The program also checks steps that do not occur; this only adds conditions.
+
+*Proof of Theorem 10.* The intervals cover all pairs in the theorem. Take the certificate for $b$ and an interval that contains $a$, and choose $\lambda\in[0,1]$ with $1/a=\lambda/a_1+(1-\lambda)/a_0$. Add the two inequalities of part 2 with the weights $\lambda$ and $1-\lambda$. For every step of a strip with horizontal bars of $b$ cells this gives
+
+```math
+D\cdot\mathrm{cost}(e)-b\phi_a(\mathrm{TR}(p))+\lambda T_1(e)+(1-\lambda)T_2(e)\ge0 .
+```
+
+Part 1 says that $D\cdot\mathrm{cost}(e)+a\phi_a(p)+T_0(e)\ge0$ for every step of a strip with horizontal bars of $a$ cells.
+
+Now take a maximal packing $\mathcal P$ for $(a,b)$, its transpose $\mathcal P'$, a square $Q$ of $N\times N$ positions and the transposed square $Q'$. Add the inequalities of part 1 over $Q$ and divide by $a$. Add the combined inequalities of part 2 over $Q'$ for $\mathcal P'$ and divide by $b$. The sum of the two results is at least 0. As at the end of Section 5, all functions are bounded for fixed $a$, $b$, so a translation of the square by a fixed vector changes a sum by $O(N)$.
+
+- *The patterns.* If $p$ is the pattern of $\mathcal P$ at a cell, the pattern of $\mathcal P'$ at the transposed cell is $\mathrm{TR}(p)$. The first contributes $\phi_a(p)$ and the second $-\phi_a(\mathrm{TR}(\mathrm{TR}(p)))=-\phi_a(p)$. They cancel up to $O(N)$. This uses only that $\phi_a$ is the same function on both sides.
+- *The tables $F$ and $S$.* They cancel along the strips and between neighbouring strips, up to $O(N)$, also after the combination with $\lambda$.
+- *The cost.* It is the sum of $\gamma$ over three rows. By Lemma 6 the two costs together give $\frac{6D}{ab}\bigl((ab+1)X-(a+b)N^2\bigr)+O(N)$.
+
+Hence $(ab+1)X\ge(a+b)N^2-cN$ with a number $c$ that depends only on $a$, $b$ and the certificate. The lower density is at least $(a+b)/(ab+1)$. $\square$
+
+**What the program checks.** `check_fixed_b.cpp` reads a certificate and the numbers $b,a_0,a_1$. It rejects the input if $D$ or $r$ is not positive, if $br$ is not divisible by $a_0$ and by $a_1$, or if entries contradict each other. In each run it goes through all triples of columns of types that obey the rules and through all values of the clocks, and evaluates the inequality with integers of 128 bits. A missing value of $\xi_0$, $\xi_1$ or $F_k$ is an error. The number $r$ is called `L` in the program and $L$ in ANS-609.
+
+**What was checked a second time.**
+
+- The reviewer derived the number of conditions in a run separately, from complete bars and empty runs. For horizontal bars of $m$ cells it is $67m^3+408m^2+2368m+12176$. This agrees with all 284 runs. It confirms that the program goes through the right number of steps, not the signs.
+- `test_fixed_b.py` evaluates the certificates with separately written code, but it takes the steps and costs from `check_ratio.py`. For the 14 runs of part 2 and for one run of part 1 ($b=4$, $a=9$) the minimum, the number of conditions and the number of zeros agree. The other 269 runs of part 1 were evaluated only by `check_fixed_b.cpp`.
+- On 56 maximal packings of a torus, eight for each certificate, `test_fixed_b.py` finds the exact identity $b\sum f+a\sum f'=6D\bigl((ab+1)X-(a+b)\cdot\text{cells}\bigr)$, where $f$ and $f'$ are the left-hand sides of the two inequalities in the proof, and no negative value. For the packing S both sides are 0 in the six cases tried: $b=4$ with $a=9,10,16,24$ for the first certificate and with $a=24,25$ for the second.
+
+The certificates come from linear programs in floating-point arithmetic, turned into rational numbers. The proof depends on the checking program and not on the linear programs. Certificates, programs and text have the same author, and the rules for the clocks and costs were rewritten in C++ from `check_ratio.py`. So the program is not independent of the model in Sections 4 and 5.
+
+**Controls, and what they show.** All of them use the first certificate ($b=4$, $9\le a\le24$).
+
+- *Wrong input.* The checker finds negative values if the interval is given as 9 to 36 or as 8 to 24, or if $D$ is lowered by 1. It reports an input error, with exit status 1, if $b=5$ is claimed or if a required line of $F$ is deleted. Missing entries can be detected during enumeration; in this deletion control, both column-side runs finish first.
+- *Small errors at tight places.* `test_fixed_b.py` lowers by 1 one value each of $\xi_0$, $\xi_1$, $F_0$ and $S_0$ that is used by a step with value 0, for $a=9$. This gives 36, 36, 6 and 53 negative steps.
+- *Random places.* `controls_fixed_b.py` changes 96 entries, twelve in each of the eight tables. For $F$ and $S$ it changes the constant coefficient. With a change of $\pm100000D$ at least one of the two signs is rejected for all 96 entries. Both signs are rejected for all 72 entries of $F$ and $S$, for 5 of 12 entries of $\xi_0$ and for 4 of 12 entries of $\xi_1$. With a change of $\pm1$ only one of the 96 entries is rejected. Every rejection in this experiment comes from a negative value and none from an error in the input.
+- *Two named entries.* In $F_0$, the constant coefficient of the entry with previous types `v>.`, present types `v.^` and no clock difference can be changed by $\pm10D$ and the certificate still passes; with $\pm1000D$ it fails. The entry with previous types `^v^`, present types `.<^` and the class $-1$ for the first two rows can be changed even by $\pm1000D$. The latter previous column contains a vertical bar of two cells, so such a state does not occur in a maximal packing with $b\ge4$.
+
+So the controls show that small errors at tight places and very large errors are found. They do not show that every small change is found, and this cannot be expected. Many inequalities have room, and some changes, such as adding the same constant to all values of one $F_k$, change nothing at all. A changed certificate that passes is simply another valid certificate. What the check proves is that the published numbers satisfy Proposition 11.
 
 ## References
 
@@ -372,3 +493,4 @@ The folder `lean` has its own README, with the correspondence of the definitions
 
 - 2026-12-24 (version 2): Lean proof of Theorems 1 and 2 (`lean/`); Section 12, and the statements about the Lean proof in the status note, at Theorems 1 and 2, in Section 11 and in `README.md`.
 - 2026-12-24 (version 1): first version.
+- 2026-12-25 (version 3): Theorem 10 with Proposition 11 and Section 13, seven certificates, `check_fixed_b.cpp`, `run_fixed_b.sh`, `test_fixed_b.py`, `controls_fixed_b.py` and their logs; the abstract, the status note, the table in Section 1 and Sections 7 to 12 were extended accordingly.

@@ -15,6 +15,8 @@
 | Proposition 8 and Theorem 3: the infinitely many pairs with bounded ratio | computer-assisted proof | Section 5 and Proposition 7 | ANS-572; ANS-577 for the last step, from the strips to the plane |
 | Proposition 9 | computation (exact, integers, exhaustive) | `check_pair.py` | the reviewer's own program (ANS-533) |
 | Theorem 4: (3,4) and (4,5), with error terms | computer-assisted proof | Section 6 and Proposition 9; `test_pair.py` for the constants | ANS-533; ANS-577 for the present wording, with its own computation of the constants |
+| Proposition 11: all inequalities for the seven certificates of Section 13 | computation (exact, integers, exhaustive) | `check_fixed_b.cpp`; saved output in `logs/check_fixed_b_output.txt` | source audited and all 284 numbers of conditions derived separately in ANS-609, which could not run the C++ program; the full run was reproduced by a second run of the same program with identical output, and once more in ANS-626; `test_fixed_b.py` evaluates 15 of the 284 runs with separate code |
+| Theorem 10: shorter length 4 to 8 and ratio above 5, in finite ranges | computer-assisted proof | Section 13 and Proposition 11 | ANS-609, for the working note; ANS-626, for Section 13 |
 | Conjecture 5 | conjecture | Section 7 gives numerical evidence for some pairs | – |
 | Section 7: linear programs and search | floating-point computation and search, no proof | runs whose programs are not included | not reviewed |
 | d(3,3) = 24/41 and d(a,a) = 2a/(a²+1) for a ≥ 4 | computer-assisted proofs | [AMR-2026-020](../maximal-bar-packings/paper.md), [AMR-2026-037](../goddard-bar-packings/paper.md) | see there |
@@ -23,7 +25,11 @@ ANS-533 ([report](../../reviews/ANS-533-codex-tromino-ab.md)), ANS-547 ([report]
 
 ANS-577 found one gap in the tests: `check_packings.py` tested the packing V with one bar removed for b from 2 to 12, but V itself only up to b = 9. After the review the missing test was put back with the code given in the report. The only other changes are one row of the table in Section 8, the statements about the review status, the provenance and the hashes. These changes have not been reviewed. ANS-577 was not a full audit of the text, and it did not cover Section 7, the literature searches or the citations.
 
-Version 2 adds a Lean proof of Theorems 1 and 2, which none of the four reports covers. The density d(a,b) is not defined in Lean; the theorems are stated as inequalities for the number of covered cells in every square of N × N cells. In two places the Lean proof takes another route than Sections 2 and 3; see Section 12 of the paper and [lean/README.md](lean/README.md). Theorems 3 and 4 and Conjecture 5 are not formalized.
+Version 2 adds a Lean proof of Theorems 1 and 2, which none of the four reports covers. The density d(a,b) is not defined in Lean; the theorems are stated as inequalities for the number of covered cells in every square of N × N cells. In two places the Lean proof takes another route than Sections 2 and 3; see Section 12 of the paper and [lean/README.md](lean/README.md). Theorems 3, 4 and 10 and Conjecture 5 are not formalized.
+
+Version 3 adds Theorem 10. ANS-609 ([report](../../reviews/ANS-609-codex-bars-ratio6.md)) is about the working note in Japanese on which Section 13 is based, and about its program and certificates. It found the argument from the certificates to the plane proved, and the program correct and complete for the stated intervals, by an audit of the source. The referee could not compile the C++ program in its environment. The full C++ run was reproduced independently by a second run (the coordinating instance of Claude, same program), with output identical to the saved log. The certificates are published unchanged. In `check_fixed_b.cpp` and `test_fixed_b.py` only comments and message texts were translated, and the names of the files changed. After this the full run was made once more, and all its numbers are those of the reviewed log.
+
+ANS-609 found a gap in the description of the controls: the note said that one entry of F can be changed by a large amount without a failure, but did not name the entry. `controls_fixed_b.py` now contains such a control with two named entries, and it also records whether a rejection comes from an error in the input or from a negative value. A confirmation review of version 3, ANS-626 ([report](../../reviews/ANS-626-codex-050v3-confirm.md)), found Section 13, the translated programs and the new controls correct, and its full run of the C++ program gave the saved output. It compared the additions to Section 7 with our records of the runs, but did not repeat them. It asked for one correction in the wording, on when the checker reports an error in the input. The sentence in Section 13 and the comment in `controls_fixed_b.py` were changed as proposed. This change and the statements about ANS-626 were not reviewed.
 
 ## Reproduce
 
@@ -39,7 +45,17 @@ python3 test_ratio.py
 python3 check_packings.py
 ```
 
-Together they take a little more than two minutes on an Apple M4 Max. The first three commands check the finite parts of Theorems 3 and 4. The constants in Theorem 4 are computed by the next two. Each program ends with exit status 0 only if its checks succeed. Do not use the option `-O` of Python, which switches off some of the tests. Requirements: Python 3, standard library only. These commands do not compile the Lean file; `lean/README.md` says how to do this.
+These commands are for Theorems 1 to 4. Together they take a little more than two minutes on an Apple M4 Max. The first three commands check the finite parts of Theorems 3 and 4. The constants in Theorem 4 are computed by the next two. Each program ends with exit status 0 only if its checks succeed. Do not use the option `-O` of Python, which switches off some of the tests. Requirements: Python 3, standard library only. These commands do not compile the Lean file; `lean/README.md` says how to do this.
+
+For Theorem 10, also from the folder `programs`:
+
+```
+sh run_fixed_b.sh
+python3 test_fixed_b.py ../data/certificate_fixed_b4_9_24.txt 4 9 24 ../data/certificate_fixed_b4_24_28.txt 4 24 28 ../data/certificate_fixed_b5_26_50.txt 5 26 50 ../data/certificate_fixed_b5_50_60.txt 5 50 60 ../data/certificate_fixed_b6_30_90.txt 6 30 90 ../data/certificate_fixed_b7_35_105.txt 7 35 105 ../data/certificate_fixed_b8_40_120.txt 8 40 120
+python3 controls_fixed_b.py
+```
+
+The first command is the finite part of the proof. It needs a C++17 compiler with 128-bit integers under the name `c++`, uses one processor core and took 164 seconds on an Apple M4 Max. It ends with exit status 0 only if all seven certificates pass. The other two are tests and controls and took 17 seconds and 376 seconds. Their outputs should be the files in `logs`.
 
 ## Files
 
@@ -54,5 +70,19 @@ Together they take a little more than two minutes on an Apple M4 Max. The first 
 | `programs/check_pair.py` | Proposition 9 | `a3a06dd1040f72c6ae84dd60204410c8a7165695b349fd5b8be51ce08d26ef3c` |
 | `programs/test_pair.py` | tests and controls for `check_pair.py`; the constants C of Section 6 | `22dc7ebf422fce9023ed01970476cdd767dfe8e3fa6818f86197ab59dac9b5dd` |
 | `programs/check_packings.py` | the packings S and V, the comparison in Section 2, the steps of Section 3 on examples | `80be58b64bb3486e916a9312824a955d2bcfbb9b5927020f2f55e04d9e4ea0e4` |
+| `data/certificate_fixed_b4_9_24.txt` | the tables of Section 13 for b = 4 and 9 ≤ a ≤ 24 | `980ca56ed49d2b99c88f554dd2161b0630671a7fb603fcc9546b91c2f36a7a7b` |
+| `data/certificate_fixed_b4_24_28.txt` | the tables of Section 13 for b = 4 and 24 ≤ a ≤ 28 | `54dba346573047859ca31552e7f2525f8131bffcca581fbc0bbe513b51eb49c8` |
+| `data/certificate_fixed_b5_26_50.txt` | the tables of Section 13 for b = 5 and 26 ≤ a ≤ 50 | `074ecfb39e78c72e181acded2e88144bd728770b650d52b1bd8ae47611ed540c` |
+| `data/certificate_fixed_b5_50_60.txt` | the tables of Section 13 for b = 5 and 50 ≤ a ≤ 60 | `868c88275cf5d6d0898bd164b5d7fe409e0d1f53f9677d0debf226428ace155f` |
+| `data/certificate_fixed_b6_30_90.txt` | the tables of Section 13 for b = 6 and 30 ≤ a ≤ 90 | `4012dfb1f66df5afa189e0b2ea1023677f1d2e14e8ed5679c5aefcdeb99e0178` |
+| `data/certificate_fixed_b7_35_105.txt` | the tables of Section 13 for b = 7 and 35 ≤ a ≤ 105 | `151e4a85ed4ac48870f7f04a181c194295afaf6b79e7377f1f285df8d8a1201b` |
+| `data/certificate_fixed_b8_40_120.txt` | the tables of Section 13 for b = 8 and 40 ≤ a ≤ 120 | `158466cb6a33cc202e1f3c668f2e889007b58c56da92770c5520d3ea9fdaeabb` |
+| `programs/check_fixed_b.cpp` | Proposition 11 | `8794d88ae2ca377413eff6fe9ee23e3ee5d801763431e845adaf140117e0f15a` |
+| `programs/run_fixed_b.sh` | compiles `check_fixed_b.cpp` and checks the seven certificates | `c0cf7b35e5eed87ebc7749466a2cb25cd18bcb4c869f6253b658a8283435bc35` |
+| `programs/test_fixed_b.py` | tests of `check_fixed_b.cpp` and the certificates of Section 13; uses `check_ratio.py` | `9dedabea42de0a44fb6a75add0d3aadeee5ba581f7e48cce18c19e0db52ee711` |
+| `programs/controls_fixed_b.py` | controls for `check_fixed_b.cpp` | `b4f5a29dd99d176dec406446c742e696ea7ba67b99101f14e57e9c77b8828217` |
+| `logs/check_fixed_b_output.txt` | output of `run_fixed_b.sh` | `90f9bc330cb92d2ac90a8b49f646b3d2ee693b08c5eac888e7b708bb1f83a8ea` |
+| `logs/test_fixed_b_output.txt` | output of `test_fixed_b.py` | `3444ae370bd3d63b37bee59da0f790f57ef75f66b47b2935f5a1bc36a6841b9f` |
+| `logs/controls_fixed_b_output.txt` | output of `controls_fixed_b.py` | `772317fd4dc2b98774f63e2d83a58c8937a2995c2e47446573de59c651f99114` |
 | `lean/BarPackings.lean` | the Lean proof of Theorems 1 and 2 | `22c8cdbe85f626b3af35797a519588490c26f1c735ad2610801b6c87deb86bd6` |
 | `lean/README.md` | what is proved in Lean, and how to check it | `3ac9da8a80126345a10bdfd3e666149f6431fadf5ab2e3c6aa0b55889600a8b7` |

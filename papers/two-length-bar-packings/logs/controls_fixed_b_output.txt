@@ -1,0 +1,19 @@
+unchanged certificate, exit status: 0
+claimed range 9..36: 2
+claimed range 8..24: 2
+claimed b=5: 1
+first F line deleted (F 0 ... ... 01:-1,02:-1,12:0): 1
+D lowered by 1 in the header: 2
+Two named entries of F_0, constant coefficient, changed by -1000D, -10D, +10D, +1000D:
+  F 0 v>. v.^ -: exit status [2, 0, 0, 2]
+  F 0 ^v^ .<^ 01:-1: exit status [0, 0, 0, 0]
+Twelve entries of each table, chosen at random with a fixed seed; "both" means that +q and -q are both rejected:
+  P: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 5)
+  Q: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 4)
+  F 0: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 12)
+  F 1: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 12)
+  F 2: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 12)
+  S 0: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 12)
+  S 1: q=1 rejected 1 (both 1); q=100000D rejected 12 (both 12)
+  S 2: q=1 rejected 0 (both 0); q=100000D rejected 12 (both 12)
+exit statuses of the runs with random entries: {0: 205, 2: 179}

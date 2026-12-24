@@ -1,0 +1,23 @@
+../data/certificate_fixed_b4_9_24.txt b=4 9<=a<=24: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = [9, 10, 16, 24]
+  columns alpha=1/24: conditions 32464 minimum 0 zeros 331 negative 0
+  columns alpha=1/9: conditions 32464 minimum 0 zeros 298 negative 0
+  rows length 9: conditions 115379 minimum 0 zeros 445 negative 0
+  control (number of negative steps after lowering by 1 a value used by steps with equality; all must be positive): [('xi0', 36), ('xi1', 36), ('F', 6), ('S', 53)]
+../data/certificate_fixed_b4_24_28.txt b=4 24<=a<=28: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = [24, 25]
+  columns alpha=1/28: conditions 32464 minimum 0 zeros 319 negative 0
+  columns alpha=1/24: conditions 32464 minimum 0 zeros 313 negative 0
+../data/certificate_fixed_b5_26_50.txt b=5 26<=a<=50: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = []
+  columns alpha=1/50: conditions 42591 minimum 0 zeros 335 negative 0
+  columns alpha=1/26: conditions 42591 minimum 0 zeros 324 negative 0
+../data/certificate_fixed_b5_50_60.txt b=5 50<=a<=60: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = []
+  columns alpha=1/60: conditions 42591 minimum 0 zeros 291 negative 0
+  columns alpha=1/50: conditions 42591 minimum 0 zeros 165 negative 0
+../data/certificate_fixed_b6_30_90.txt b=6 30<=a<=90: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = []
+  columns alpha=1/90: conditions 55544 minimum 0 zeros 419 negative 0
+  columns alpha=1/30: conditions 55544 minimum 0 zeros 375 negative 0
+../data/certificate_fixed_b7_35_105.txt b=7 35<=a<=105: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = []
+  columns alpha=1/105: conditions 71725 minimum 0 zeros 411 negative 0
+  columns alpha=1/35: conditions 71725 minimum 0 zeros 381 negative 0
+../data/certificate_fixed_b8_40_120.txt b=8 40<=a<=120: 8 maximal packings with b*sum(f) + a*sum(f^T) = 6*D*T exactly, no negative step. T=0 for the packing S: a = []
+  columns alpha=1/120: conditions 91536 minimum 0 zeros 424 negative 0
+  columns alpha=1/40: conditions 91536 minimum 0 zeros 406 negative 0
