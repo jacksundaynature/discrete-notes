@@ -1,0 +1,7 @@
+5.2(a) sign - if and only if B<x_0+ta True 822
+control: B<x_0+ta always False 106
+control: B<x_0+ta always True 716
+x is isolated True 822
+x_0 and x_0+r are in K_0 True 822
+first exceptions:
+  control: B<x_0+ta always (4, 15, 1, 2, 3)

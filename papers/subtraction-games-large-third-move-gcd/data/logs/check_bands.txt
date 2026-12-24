@@ -1,0 +1,10 @@
+(1) edges that cross a contour join different values True 7962
+(1),(2) displacements of closed walks are multiples of (ell,sigma) True 1584
+(3) a translate of the contour by a multiple of rho_1 is a contour beside D(Y) True 2861
+all cycles have the same slope True 1584
+control: all displacements are 0 False 834
+control: all displacements are 0 True 750
+control: no translation is needed False 1277
+control: no translation is needed True 1584
+control: so do the other edges beside the same kinks False 7962
+first exceptions: {'control: so do the other edges beside the same kinks': (1, 2, 1), 'control: all displacements are 0': (1, 2, 1), 'control: no translation is needed': (3, 5, 3)}

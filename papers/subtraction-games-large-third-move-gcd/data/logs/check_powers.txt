@@ -1,0 +1,14 @@
+control: k=1 for all rows False 418
+control: k=1 for all rows True 2557
+control: mixed rows have only cycles with at most 3 elements False 1420
+control: mixed rows have only cycles with at most 3 elements True 413
+cycle: ell*r+sigma*a=0 mod h True 5865
+cycle: h/q divides k True 5865
+mixed, not proved: k=1 True 1833
+mixed, rows of Corollary 1.5: k=1 True 496
+mixed: every cycle has both signs True 1833
+mixed: q=h True 1833
+not proved: h/q=k True 2975
+row: all cycles have the same k True 2975
+row: kinks of a class have distance at least 3 True 2975
+first exceptions: {'control: k=1 for all rows': (2, 4, 1), 'control: mixed rows have only cycles with at most 3 elements': (4, 8, 3)}

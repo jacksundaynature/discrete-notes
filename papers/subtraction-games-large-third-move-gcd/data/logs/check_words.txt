@@ -1,0 +1,8 @@
+control, gcd(beta,M)>1 end both signs, not primitive 876
+control, gcd(beta,M)>1 end one sign 5332
+control, gcd(beta,M)>1 state constant 418
+control, gcd(beta,M)>1 state neither 34724
+gcd(beta,M)=1 end both signs, primitive 1848
+gcd(beta,M)=1 end one sign 9608
+gcd(beta,M)=1 state constant 112
+gcd(beta,M)=1 state primitive 70418

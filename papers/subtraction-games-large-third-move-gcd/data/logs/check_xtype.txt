@@ -1,0 +1,6 @@
+triples 48332
+X-type kinks: sign + 4944, sign - 27638
+condition (*): pairs 14355, exceptions 0
+Lemma 5.2(b): sign + 4944, exceptions 0
+rule (not proved): holds 32582, exceptions 0
+control, every sign is -: exceptions 4944
