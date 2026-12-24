@@ -1,0 +1,8 @@
+async R(t)/t                             tested   25017 failures 0
+control async R(t)/t^1.2                 tested   25017 failures 169
+async gst bound                          tested     807 failures 0
+control async gst bound, factor 0.65     tested     807 failures 807
+sync gst bound                           tested     807 failures 0
+control sync gst bound, factor 0.65      tested     807 failures 29
+sync R(t)/t                              tested   10078 failures 0
+control sync R(t)/t^1.2                  tested   10078 failures 963

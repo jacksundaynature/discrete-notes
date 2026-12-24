@@ -1,0 +1,39 @@
+A(S) >= 4/n                                          tested  115148 failures 0
+P(no transmission) <= exp(-A)                        tested  115148 failures 0
+sum of 1/A <= 6(n-1), every order                    tested     994 failures 0
+gst_a <= (log n+1) ast_a                             tested     994 failures 0
+gst_a >= log n-1                                     tested     994 failures 0
+gst_s <= (log n+1) ast_s                             tested     994 failures 0
+(1-1/n)ast_a <= gst_a                                tested     994 failures 0
+ast_s <= max(2,4n/3-2)                               tested     994 failures 0
+control A(S) >= 4.5/n                                tested  115148 failures 28
+control P(no transmission) <= exp(-1.3A)             tested  115148 failures 472
+control sum of 1/A <= 0.7(n-1), every order          tested     994 failures 73
+control gst_a <= (log n-0.25) ast_a                  tested     994 failures 29
+control gst_a >= log n+1                             tested     994 failures 9
+control gst_s <= (log n-0.5) ast_s                   tested     994 failures 34
+('ast_s max', 3) 2.0 Bo
+('ast_s max', 4) 3.33333 Cq
+('ast_s max', 5) 4.66667 DqG
+('ast_s max', 6) 6.0 EqGO
+('ast_s max', 7) 7.33333 FqGOO
+('gst_a max', 3) 1.52619 Bo
+('gst_a max', 4) 3.04728 Cq
+('gst_a max', 5) 4.6059 DqG
+('gst_a max', 6) 6.14845 EqGO
+('gst_a max', 7) 7.66544 FqGOO
+('gst_a min', 3) 1.14464 Bw
+('gst_a min', 4) 1.79678 C~
+('gst_a min', 5) 2.30295 D~{
+('gst_a min', 6) 2.70653 E~~w
+('gst_a min', 7) 3.03837 F~~~w
+('gst_a/ast_a-log n max', 3) 0.04603 Bo
+('gst_a/ast_a-log n max', 4) -0.07828 Cs
+('gst_a/ast_a-log n max', 5) -0.21435 Ds_
+('gst_a/ast_a-log n max', 6) -0.32713 EsPG
+('gst_a/ast_a-log n max', 7) -0.42812 Fs`A?
+('n A(S) min', 3) 4.5 Bo
+('n A(S) min', 4) 4.0 Cq
+('n A(S) min', 5) 4.16667 DsO
+('n A(S) min', 6) 4.0 EsP?
+('n A(S) min', 7) 4.08333 Fs`A?

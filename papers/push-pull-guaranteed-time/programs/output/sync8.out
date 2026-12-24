@@ -1,0 +1,7 @@
+n  3 graphs       2 largest ast_s 2.0000000000  4n/3-2 = 2.0000000000  attained 1 times, only by paths: yes  next 1.500000
+n  4 graphs       6 largest ast_s 3.3333333333  4n/3-2 = 3.3333333333  attained 1 times, only by paths: yes  next 2.636364
+n  5 graphs      21 largest ast_s 4.6666666667  4n/3-2 = 4.6666666667  attained 1 times, only by paths: yes  next 4.136364
+n  6 graphs     112 largest ast_s 6.0000000000  4n/3-2 = 6.0000000000  attained 1 times, only by paths: yes  next 5.469697
+n  7 graphs     853 largest ast_s 7.3333333333  4n/3-2 = 7.3333333333  attained 1 times, only by paths: yes  next 6.803030
+n  8 graphs   11117 largest ast_s 8.6666666667  4n/3-2 = 8.6666666667  attained 1 times, only by paths: yes  next 8.136364
+graphs above (4/3)n-2-0: 0

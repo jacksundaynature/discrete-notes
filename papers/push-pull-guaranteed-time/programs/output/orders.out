@@ -1,0 +1,1 @@
+orders 1596 slow steps 912 failures [0, 0] controls (2 sum d <= n-1, sum 1/A <= 0.7(n-1)) fail [169, 6] largest sum of 1/A over n-1: 0.7900, of d(v) over slow steps over n-1: 0.9036

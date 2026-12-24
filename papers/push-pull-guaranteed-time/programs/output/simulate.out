@@ -1,0 +1,4 @@
+n 101 D 5 start hub   runs 40000 mean 4.442  quantile 6.759 (one s.e. 6.730 to 6.782)  log n 4.615  1.5 log n 6.923  2 log n 9.230
+n 101 D 5 start other runs 40000 mean 5.727  quantile 8.883 (one s.e. 8.852 to 8.909)  log n 4.615  1.5 log n 6.923  2 log n 9.230
+n 401 D 6 start hub   runs 40000 mean 5.263  quantile 8.198 (one s.e. 8.149 to 8.246)  log n 5.994  1.5 log n 8.991  2 log n 11.988
+n 401 D 6 start other runs 40000 mean 6.774  quantile 10.861 (one s.e. 10.809 to 10.914)  log n 5.994  1.5 log n 8.991  2 log n 11.988

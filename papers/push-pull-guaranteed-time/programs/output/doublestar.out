@@ -1,0 +1,5 @@
+n     10 gst from a centre        7.742  over (n/4) log n: 1.3449  gst-(n/4)log n: 1.985
+n    100 gst from a centre      119.552  over (n/4) log n: 1.0384  gst-(n/4)log n: 4.423
+n   1000 gst from a centre     1733.719  over (n/4) log n: 1.0039  gst-(n/4)log n: 6.781
+n  10000 gst from a centre    23034.944  over (n/4) log n: 1.0004  gst-(n/4)log n: 9.093
+n 100000 gst from a centre   287834.533  over (n/4) log n: 1.0000  gst-(n/4)log n: 11.397
