@@ -1,0 +1,13 @@
+Lemma 10: common value (t1+1)(I+beta) | True | 5536
+Lemma 9 (cells) | True | 138096
+control: column (t1+2)(I+beta) | False | 3692
+control: column (t1+2)(I+beta) | True | 1844
+control: other type also in one column | False | 694
+control: other type also in one column | True | 4842
+end (1): no packet of this type left | True | 5536
+end (2): changes only at places of the packets | True | 5536
+end (3): final changes among them, nonempty | True | 5536
+equality rows: phi = 0 mod g | True | 1920
+state S: (i)-(iii) | True | 12862
+state S: numbers in (iv) | True | 12862
+rounds | 12862

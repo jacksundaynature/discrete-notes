@@ -1,0 +1,5 @@
+shift 0 8 data/connected_3_8.g6 {'graphs': 2389, 'steps': 795280, 'violations': 0, 'equalities': 536, 'start_violations': 0, 'wrong_classes': 0}
+shift 0 13 data/trees_9_13.g6 {'graphs': 1426, 'steps': 1230693, 'violations': 0, 'equalities': 6730, 'start_violations': 0, 'wrong_classes': 0}
+shift 0 random 1500 {'graphs': 1500, 'steps': 153609, 'violations': 0, 'equalities': 987, 'start_violations': 0, 'wrong_classes': 0}
+types of steps (class, i, d, states of the neighbours, number of edges between them): met 14816 | listed 35960 | met but not listed 0
+control, list without the types in a class g with i=1, d=3 and one edge: met but not listed 861

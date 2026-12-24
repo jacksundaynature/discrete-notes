@@ -1,0 +1,18 @@
+n=3 graphs 2 target 1.183333 | mean: above 1 equal 0 | orders: above 1 equal 0
+   mean top: Bo 1.333333 Bw 1.000000
+   order top: Bo 1.333333 Bw 1.000000
+n=4 graphs 6 target 2.183333 | mean: above 1 equal 0 | orders: above 1 equal 0
+   mean top: Cq 2.333333 Cu 1.895455 Cs 1.875000 Cv 1.567347 Cr 1.500000
+   order top: Cq 2.333333 Cu 1.895455 Cs 1.875000 Cv 1.628571 Cr 1.500000
+n=5 graphs 21 target 3.183333 | mean: above 1 equal 0 | orders: above 1 equal 0
+   mean top: DqG 3.333333 Dqg 3.012121 DsO 2.991667 Dqo 2.655556 Dqw 2.508284
+   order top: DqG 3.333333 DsO 3.078205 Dqg 3.012121 Dqo 2.833333 Dqw 2.561538
+n=6 graphs 112 target 4.183333 | mean: above 1 equal 0 | orders: above 2 equal 0
+   mean top: EqGO 4.333333 EqHO 4.012121 EsOG 3.991667 EsO_ 3.886048 Eqo_ 3.772222
+   order top: EqGO 4.333333 EsO_ 4.194872 EsOG 4.078205 EqHO 4.012121 Eqo_ 3.950000
+n=7 graphs 853 target 5.183333 | mean: above 1 equal 0 | orders: above 2 equal 0
+   mean top: FqGOO 5.333333 FqGPO 5.012121 FsOGG 4.991667 FsO_O 4.886048 Fqo__ 4.812476
+   order top: FqGOO 5.333333 FsO_O 5.194872 FsP@? 5.078205 FsOGG 5.078205 Fqo__ 5.066667
+n=8 graphs 11117 target 6.183333 | mean: above 1 equal 0 | orders: above 4 equal 0
+   mean top: GqGOOG 6.333333 GqGOOg 6.012121 GsOGGC 5.991667 GsO_OC 5.886048 Gqo__G 5.812476
+   order top: GqGOOG 6.333333 GsP@?O 6.194872 GsO_OG 6.194872 GsO_OC 6.194872 GsP@?C 6.078205

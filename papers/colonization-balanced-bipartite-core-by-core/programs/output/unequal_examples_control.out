@@ -1,0 +1,21 @@
+1. K_{2,14000}, 1641136 leaves, order from unequal_order.txt, j=N; begins [(0, 1638000), (1, 0), (0, 0)]
+    N=1655137  G(y_z) [13994.30764921, 13994.30764922]  net_z [-0.00000001, 0.00000001]  deficits before z [0.00000000, 0.00000000], after z [181.64249920, 181.64249921]
+    payments (A.1)  margin [13812.66515000, 13812.66515001]
+    FALSE the margin of (A.10) is negative
+    FALSE (1.1) for this order and every j; smallest value of ln(product) - ln(j!/N^j) [-2.12673468, -2.12673467] at j=1
+2. K_{2,48}, A(0) B(0)^46 B(1) z=B(0) A(0), j=N=50
+    margin [0.69314718, 0.69314719]
+    FALSE the margin of (A.8) is negative
+    FALSE (1.1) for this order and every j; smallest value [-2.99573228, -2.99573227] at j=1
+3. K_{a,5a^2}, z on side A, j=N/2
+    a=800 N=10239548806400800  G(y_z) [3199991.59173075, 3199991.59173076]  cost_z [3186249.95809567, 3186249.95809568]  Delta_- [227.90500082, 227.90500083]
+    margin [13513.72863426, 13513.72863427]
+    FALSE a=800: the margin of (A.8) is negative
+4. K_{2,30}, A(4) B(0) z=A(4) B(0)^29, j=3, N=39
+    deficits before z [0.00000000, 0.00000001]  margin [0.02407595, 0.02407596]
+    FALSE the margins of (A.7) and (A.9) are negative
+    FALSE (1.1) for this order and every j; smallest value [-6.07740698, -6.07740697] at j=1
+5. K_{2,3}, A(9998) B(0) B(0) z=A(3) B(0), j=5002, N=10005, y_z=10004/3335
+    P(y_z) - cost_z - Delta_+ [0.00085643, 0.00085644]
+    FALSE Proposition A.3 is false with P(y_z) in place of G(y_z)
+8 CLAIMS FALSE

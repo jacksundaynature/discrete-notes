@@ -1,0 +1,54 @@
+family A runs 36 max sum L/(n-1) = 0.08283 = 0.9656*kappa at (n,m,J,fr,losses) (93031, 3000, 30, 0.414, 30)
+    L<=kap*delta-1/2             tested    594 violated      0
+    A: delta<=m_j                tested     36 violated      0
+    A ctrl: delta<=m_j-1         tested     36 violated     36
+    L<=kap*charge                tested    594 violated      0
+    B: delta<=m_{j-1}+m_j        tested    558 violated      0
+    B ctrl: charge m_j only      tested    558 violated    465
+    sum<=1.00*kap*(n-1)          tested     36 violated      0
+    sum<=0.99*kap*(n-1)          tested     36 violated      0
+    sum<=0.97*kap*(n-1)          tested     36 violated      0
+    sum<=0.95*kap*(n-1)          tested     36 violated      6
+    sum<=0.90*kap*(n-1)          tested     36 violated     11
+    sum<=0.80*kap*(n-1)          tested     36 violated     12
+family B runs 36 max sum L/(n-1) = 0.08283 = 0.9656*kappa at (n,m,J,fr,losses) (93031, 3000, 30, 0.414, 30)
+    L<=kap*delta-1/2             tested    594 violated      0
+    A: delta<=m_j                tested     36 violated      0
+    A ctrl: delta<=m_j-1         tested     36 violated     36
+    L<=kap*charge                tested    594 violated      0
+    B: delta<=m_{j-1}+m_j        tested    558 violated      0
+    B ctrl: charge m_j only      tested    558 violated    558
+    sum<=1.00*kap*(n-1)          tested     36 violated      0
+    sum<=0.99*kap*(n-1)          tested     36 violated      0
+    sum<=0.97*kap*(n-1)          tested     36 violated      0
+    sum<=0.95*kap*(n-1)          tested     36 violated      6
+    sum<=0.90*kap*(n-1)          tested     36 violated     11
+    sum<=0.80*kap*(n-1)          tested     36 violated     12
+family C runs 24 max sum L/(n-1) = 0.07797 = 0.9089*kappa at (n,m,J,fr,losses) (13381, 300, 30, 0.45, 30)
+    L<=kap*delta-1/2             tested    396 violated      0
+    C: delta<=1+m_j              tested     24 violated      0
+    C ctrl: delta<=m_j           tested     24 violated     24
+    L<=kap*charge                tested    396 violated      0
+    B: delta<=m_{j-1}+m_j        tested    372 violated      0
+    B ctrl: charge m_j only      tested    372 violated    279
+    sum<=1.00*kap*(n-1)          tested     24 violated      0
+    sum<=0.99*kap*(n-1)          tested     24 violated      0
+    sum<=0.97*kap*(n-1)          tested     24 violated      0
+    sum<=0.95*kap*(n-1)          tested     24 violated      0
+    sum<=0.90*kap*(n-1)          tested     24 violated      1
+    sum<=0.80*kap*(n-1)          tested     24 violated      6
+family M runs 300 max sum L/(n-1) = 0.07200 = 0.8393*kappa at (n,m,J,fr,losses) (1071, 181, 5, 0.5659114553240049, 6)
+    L<=kap*delta-1/2             tested   2750 violated      0
+    A: delta<=m_j                tested    289 violated      0
+    A ctrl: delta<=m_j-1         tested    289 violated    289
+    L<=kap*charge                tested   2750 violated      0
+    B: delta<=m_{j-1}+m_j        tested   1664 violated      0
+    B ctrl: charge m_j only      tested   1664 violated   1235
+    C: delta<=1+m_j              tested    797 violated      0
+    C ctrl: delta<=m_j           tested    797 violated    797
+    sum<=1.00*kap*(n-1)          tested    300 violated      0
+    sum<=0.99*kap*(n-1)          tested    300 violated      0
+    sum<=0.97*kap*(n-1)          tested    300 violated      0
+    sum<=0.95*kap*(n-1)          tested    300 violated      0
+    sum<=0.90*kap*(n-1)          tested    300 violated      0
+    sum<=0.80*kap*(n-1)          tested    300 violated      1

@@ -1,0 +1,17 @@
+Lemma 5: bounds on R_t | True | 1232
+Lemma 5: x=A=u^t on C_t | True | 1232
+Lemma 6: case as in the table | True | 257040
+Lemma 7 (A): fixed window [k0,k2) | True | 444
+Lemma 7 (A): lower barrier z | True | 444
+Lemma 7 (B), Claim 1 | True | 444
+Lemma 7 (B), Claim 2 | True | 444
+Lemma 7 (H) | True | 344
+Lemma 8(a): profiles for M and M+1 equal | True | 1232
+control: u^(t-1) on C_t for 1<=t<=T | False | 756
+Lemma 7 (A): the window is constant from the turn T+1 on | 206
+Lemma 7 (A): the window is constant from the turn T+2 on | 81
+Lemma 7 (A): the window is constant from the turn T+3 on | 72
+Lemma 7 (A): the window is constant from the turn T+4 on | 45
+Lemma 7 (A): the window is constant from the turn T+5 on | 32
+Lemma 7 (A): the window is constant from the turn T+6 on | 8
+largest T for N=1..16, D<=60: [0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29]

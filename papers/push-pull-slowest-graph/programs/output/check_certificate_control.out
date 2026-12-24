@@ -1,0 +1,2 @@
+configurations 20446 | with a class 58208 | minimal (drop, rate) 331017 | violations of (6.2) 70 | equalities 9
+conditions (a)-(d): number, violations, equalities {'a': [69, 0, 9], 'b': [10, 0, 4], 'c': [12, 0, 2], 'd': [282, 0, 1]}

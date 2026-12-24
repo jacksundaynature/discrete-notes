@@ -1,0 +1,9 @@
+control: s=-1, (2) violated | blocks | False | 1140
+remark: solution for -D,-Y | True | 2940
+s=+1 | blocks | True | 9450
+s=+1 | letters 2 on B, 3 on B* | True | 9450
+s=-1 | D<a<2D | letters 3 on B, 2 on B* | False | 600
+s=-1 | D<a<2D | letters 3 on B, 2 on B* | True | 2832
+s=-1 | a>=2D | letters 3 on B, 2 on B* | True | 2520
+s=-1 | blocks | True | 5952
+s=-1, D=a, not used | blocks | True | 1728

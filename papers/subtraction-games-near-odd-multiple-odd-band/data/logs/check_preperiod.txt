@@ -1,0 +1,20 @@
+Lemma 11 | True | 676
+Lemma 11: bounds for a_k | True | 676
+Lemma 11: last statement | True | 676
+Theorem 2 with M=2N, s=+1 | True | 1376
+Theorem 2 with M=2N, s=-1 | True | 612
+Theorem 2, s=+1 | l - formula | 0 | 23538
+Theorem 2, s=+1 | period | True | 23538
+Theorem 2, s=-1, a>=2D | l - formula | 0 | 9378
+Theorem 2, s=-1, a>=2D | period | True | 9378
+W+: Kp, (c), (d) | True | 238
+W-: Kn, (a), (b), and x_Kn final if not Kn<=Kp | True | 238
+control: Psi one step later | False | 445
+control: T+1 for T in l | False | 41637
+equations (20) | True | 676
+last K with (x,A) not final | True | 445
+s=-1, D<a<2D, N=2, I=0, T>=1, a<D+y | l - formula | a | 90
+s=-1, D<a<2D, N=2, I=0, T>=1, a<D+y | period | True | 90
+s=-1, D<a<2D, others | l - formula | 0 | 8631
+s=-1, D<a<2D, others | period | True | 8631
+largest T for N=1..10, D<=13: [0, 1, 3, 5, 7, 9, 11, 13, 15, 17]

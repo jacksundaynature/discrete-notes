@@ -1,0 +1,13 @@
+7 40 242: N=3 sigma=+1 D=5 I=0 y=0 M=5: p=47, T=0, l=0 | direct l,p: 0 47
+7 40 243: N=3 sigma=+1 D=5 I=0 y=1 M=5: p=47, T=2, l=514 | direct l,p: 514 47
+7 40 244: N=3 sigma=+1 D=5 I=0 y=2 M=5: p=251 for large c | direct l,p: 515 251
+7 40 257: N=3 sigma=+1 D=5 I=1 y=1 M=5: p=297 for large c | direct l,p: 882 297
+7 40 258: N=3 sigma=+1 D=5 I=1 y=2 M=5: p=47, T=3, l=883 | direct l,p: 883 47
+7 40 259: N=3 sigma=+1 D=5 I=1 y=3 M=5: p=47, T=3, l=765 | direct l,p: 765 47
+7 40 260: N=3 sigma=+1 D=5 I=1 y=4 M=5: p=267 for large c | direct l,p: 766 267
+7 40 273: N=3 sigma=+1 D=5 I=2 y=3 M=5: p=313 for large c | direct l,p: 616 313
+7 40 274: N=3 sigma=+1 D=5 I=2 y=4 M=5: p=47, T=2, l=617 | direct l,p: 617 47
+7 40 275: N=3 sigma=+1 D=5 I=2 y=5 M=5: p=47, T=0, l=0 | direct l,p: 0 47
+5 28 181: N=3 sigma=+1 D=3 I=1 y=1 M=5: p=11, T=3, l=620 | direct l,p: 620 11
+7 32 215: N=3 sigma=-1 D=3 I=1 y=1 M=5: p=13, T=3, l=730 | direct l,p: 730 13
+3 7 189: not in the odd band | direct l,p: 374 2

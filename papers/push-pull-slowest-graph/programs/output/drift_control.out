@@ -1,0 +1,6 @@
+n=3 graphs 2 states 11 pull: min drift 0.975000 bad 2 | pushpull: min drift 1.500000 bad 0 | E_pull>bound 2, max E_pull-(2n-3) 0.000000, equality graphs 1 Bo | max E_pp-(n-5/3) 0.000000
+n=4 graphs 6 states 69 pull: min drift 0.966667 bad 8 | pushpull: min drift 1.333333 bad 0 | E_pull>bound 3, max E_pull-(2n-3) 0.000000, equality graphs 2 Cq Cu | max E_pp-(n-5/3) 0.000000
+n=5 graphs 21 states 470 pull: min drift 0.962500 bad 26 | pushpull: min drift 1.250000 bad 0 | E_pull>bound 3, max E_pull-(2n-3) 0.000000, equality graphs 2 DqG Dqg | max E_pp-(n-5/3) 0.000000
+n=6 graphs 112 states 4799 pull: min drift 0.960000 bad 123 | pushpull: min drift 1.200000 bad 0 | E_pull>bound 3, max E_pull-(2n-3) 0.000000, equality graphs 2 EqGO EqHO | max E_pp-(n-5/3) 0.000000
+n=7 graphs 853 states 71095 pull: min drift 0.958333 bad 719 | pushpull: min drift 1.166667 bad 0 | E_pull>bound 3, max E_pull-(2n-3) 0.000000, equality graphs 2 FqGOO FqGPO | max E_pp-(n-5/3) 0.000000
+n=8 graphs 11117 states 1864549 pull: min drift 0.957143 bad 6362 | pushpull: min drift 1.142857 bad 0 | E_pull>bound 4, max E_pull-(2n-3) 0.000000, equality graphs 2 GqGOOG GqGOOg | max E_pp-(n-5/3) 0.000000

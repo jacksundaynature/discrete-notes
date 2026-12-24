@@ -1,0 +1,33 @@
+n=3 graphs 2 target 1.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: Bo 1.333333 Bw 1.000000
+   order top: Bo 1.333333 Bw 1.000000
+n=4 graphs 6 target 2.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: Cq 2.333333 Cu 1.895455 Cs 1.875000 Cv 1.567347 Cr 1.500000
+   order top: Cq 2.333333 Cu 1.895455 Cs 1.875000 Cv 1.628571 Cr 1.500000
+n=5 graphs 21 target 3.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: DqG 3.333333 Dqg 3.012121 DsO 2.991667 Dqo 2.655556 Dqw 2.508284
+   order top: DqG 3.333333 DsO 3.078205 Dqg 3.012121 Dqo 2.833333 Dqw 2.561538
+n=6 graphs 112 target 4.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: EqGO 4.333333 EqHO 4.012121 EsOG 3.991667 EsO_ 3.886048 Eqo_ 3.772222
+   order top: EqGO 4.333333 EsO_ 4.194872 EsOG 4.078205 EqHO 4.012121 Eqo_ 3.950000
+n=7 graphs 853 target 5.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: FqGOO 5.333333 FqGPO 5.012121 FsOGG 4.991667 FsO_O 4.886048 Fqo__ 4.812476
+   order top: FqGOO 5.333333 FsO_O 5.194872 FsP@? 5.078205 FsOGG 5.078205 Fqo__ 5.066667
+n=8 graphs 11117 target 6.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: GqGOOG 6.333333 GqGOOg 6.012121 GsOGGC 5.991667 GsO_OC 5.886048 Gqo__G 5.812476
+   order top: GqGOOG 6.333333 GsP@?O 6.194872 GsO_OG 6.194872 GsO_OC 6.194872 GsP@?C 6.078205
+n=9 graphs 47 target 7.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: HqGOOGA 7.333333 HsOGGC@ 6.991667 HsO_OC@ 6.886048 HsO_OGA 6.798783 HsP@?C@ 6.575000
+   order top: HqGOOGA 7.333333 HsP@?OA 7.194872 HsO_OC@ 7.194872 HsO_OGA 7.194872 HsP@@?G 7.078205
+n=10 graphs 106 target 8.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: IqGOOGA?O 8.333333 IsOGGC@?G 7.991667 IsO_OC@?G 7.886048 IsO_OGA?G 7.798783 IsO_OGA?O 7.761383
+   order top: IqGOOGA?O 8.333333 IsP@@?G?_ 8.194872 IsP@?OA?O 8.194872 IsP@?OA?G 8.194872 IsO_OGA?G 8.194872
+n=11 graphs 235 target 9.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: JqGOOGA?O@? 9.333333 JsOGGC@?G?_ 8.991667 JsO_OC@?G?_ 8.886048 JsO_OGA?G?_ 8.798783 JsO_OGA?O@? 8.761383
+   order top: JqGOOGA?O@? 9.333333 JsP@@?G?_@? 9.194872 JsP@?OA?O@? 9.194872 JsP@?OA?G?_ 9.194872 JsO_OGA?O@? 9.194872
+n=12 graphs 551 target 10.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: KqGOOGA?O@?A 10.333333 KsOGGC@?G?_@ 9.991667 KsO_OC@?G?_@ 9.886048 KsO_OGA?G?_@ 9.798783 KsO_OGA?O@?@ 9.761383
+   order top: KqGOOGA?O@?A 10.333333 KsP@@?GA?C?C 10.194872 KsP@@?G?_@?A 10.194872 KsP@@?G?_@?@ 10.194872 KsP@?OA?O@?@ 10.194872
+n=13 graphs 1301 target 11.333333 | mean: above 0 equal 1 | orders: above 0 equal 1
+   mean top: LqGOOGA?O@?A?A 11.333333 LsOGGC@?G?_@?@ 10.991667 LsO_OC@?G?_@?@ 10.886048 LsO_OGA?G?_@?@ 10.798783 LsO_OGA?O@?@?@ 10.761383
+   order top: LqGOOGA?O@?A?A 11.333333 LsP@@?GA?C?C?A 11.194872 LsP@@?G?_@?A?A 11.194872 LsP@@?G?_@?@?@ 11.194872 LsP@?OA?O@?A?A 11.194872

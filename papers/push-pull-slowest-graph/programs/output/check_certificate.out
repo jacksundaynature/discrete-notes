@@ -1,0 +1,13 @@
+configurations 20446 | with a class 58208 | minimal (drop, rate) 331017 | violations of (6.2) 0 | equalities 9
+conditions (a)-(d): number, violations, equalities {'a': [69, 0, 9], 'b': [10, 0, 4], 'c': [12, 0, 2], 'd': [282, 0, 1]}
+equality in (d): degree of v_1, degrees of its neighbours, edges between them [(1, (2,), [])]
+equality in (6.2): class, i, d, informed neighbours (o,e), other neighbours (j,e), number of edges between neighbours
+   ('t', 1, 1) 1 2 ((1, 1),) ((0, 1),) 0 | times 1
+   ('t', 1, 1) 1 2 ((1, 1),) ((0, 2),) 0 | times 1
+   ('t', 1, 2) 1 1 ((1, 2),) () 0 | times 1
+   ('t', 1, 2) 1 2 ((1, 2),) ((0, 1),) 0 | times 1
+   ('t', 1, 2) 1 2 ((1, 2),) ((0, 2),) 0 | times 1
+   ('t', 1, 3) 1 3 ((1, 3),) ((0, 1), (0, 1)) 0 | times 1
+   ('t', 1, 3) 1 3 ((1, 3),) ((0, 1), (0, 3)) 0 | times 1
+   ('t', 1, 3) 1 3 ((1, 3),) ((0, 3), (0, 3)) 0 | times 1
+   ('t', 2, 3) 1 1 ((2, 3),) () 0 | times 1

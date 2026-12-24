@@ -1,0 +1,11 @@
+n=3 graphs 2 states 11 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.500000 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 1 Bo | max E_pp-(n-5/3) 0.000000
+n=4 graphs 6 states 69 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.333333 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 2 Cq Cu | max E_pp-(n-5/3) 0.000000
+n=5 graphs 21 states 470 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.250000 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 2 DqG Dqg | max E_pp-(n-5/3) 0.000000
+n=6 graphs 112 states 4799 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.200000 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 2 EqGO EqHO | max E_pp-(n-5/3) 0.000000
+n=7 graphs 853 states 71095 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.166667 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 2 FqGOO FqGPO | max E_pp-(n-5/3) 0.000000
+n=8 graphs 11117 states 1864549 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.142857 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 2 GqGOOG GqGOOg | max E_pp-(n-5/3) 0.000000
+n=9 graphs 47 states 4517 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.125000 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 1 HqGOOGA | max E_pp-(n-5/3) 0.000000
+n=10 graphs 106 states 15233 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.111111 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 1 IqGOOGA?O | max E_pp-(n-5/3) 0.000000
+n=11 graphs 235 states 50160 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.100000 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 1 JqGOOGA?O@? | max E_pp-(n-5/3) 0.000000
+n=12 graphs 551 states 174424 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.090909 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 1 KqGOOGA?O@?A | max E_pp-(n-5/3) 0.000000
+n=13 graphs 1301 states 608033 pull: min drift 1.000000 bad 0 | pushpull: min drift 1.083333 bad 0 | E_pull>bound 0, max E_pull-(2n-3) 0.000000, equality graphs 1 LqGOOGA?O@?A?A | max E_pp-(n-5/3) 0.000000

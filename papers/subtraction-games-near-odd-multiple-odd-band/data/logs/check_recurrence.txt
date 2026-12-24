@@ -1,0 +1,22 @@
+(4) initial values | True | 3920
+(5) monotone | True | 3920
+Lemma 1 vector -p | True | 3920
+Lemma 1 vector -q | True | 3920
+Lemma 1 vector 0 | True | 3920
+Lemma 1 vector control q-p | False | 96
+Lemma 1 vector control q-p | True | 3824
+Lemma 1 vector p | True | 3920
+Lemma 1 vector p-q | True | 3920
+Lemma 1 vector q | True | 3920
+Lemma 2 (10) | M=1 | False | 144
+Lemma 2 (10) | M=1 | True | 801
+Lemma 2 (10) | M>=2 | True | 2835
+Lemma 2 (8) | M=1 | True | 945
+Lemma 2 (8) | M>=2 | True | 2835
+Lemma 2 (9) | M=1 | True | 945
+Lemma 2 (9) | M>=2 | True | 2835
+N=1: x_K=A_K=KD | True | 140
+control (10) bound lowered by 1 | False | 567
+control (10) bound lowered by 1 | True | 2268
+control (8) bound lowered by 1 | False | 2835
+control (9) bound lowered by 1 | False | 2835

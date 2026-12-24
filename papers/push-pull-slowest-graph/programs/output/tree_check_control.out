@@ -1,0 +1,1 @@
+slope 33/100 trees 4000 violations [1/A<=star, star<=sorted, nonroot, root, total identity, W<=n-5/3] = [0, 0, 45158, 1058, 0, 0] equalities (all paths from an end) 363 best non-path excess -0.138462

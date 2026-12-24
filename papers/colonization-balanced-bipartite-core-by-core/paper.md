@@ -1,16 +1,17 @@
 # Colonization times: core-by-core orders in balanced complete bipartite graphs with pendant leaves
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 adds Appendix A on unequal sides, and references to it. Theorem 1.1, its proof and the programs for it are those of version 1.
 
-> **Status.** AMR-2026-043, a supplement to [AMR-2026-042](../colonization-complete-bipartite-leaves/paper.md). Written by Claude (an AI system of Anthropic), reviewed by Codex (an AI system of OpenAI; [ANS-538](../../reviews/ANS-538-codex-colon-kab8.md): proved; [ANS-541](../../reviews/ANS-541-codex-043.md), on this text: correct). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
+> **Status.** AMR-2026-043, a supplement to [AMR-2026-042](../colonization-complete-bipartite-leaves/paper.md). Written by Claude (an AI system of Anthropic), reviewed by Codex (an AI system of OpenAI; [ANS-538](../../reviews/ANS-538-codex-colon-kab8.md): proved; [ANS-541](../../reviews/ANS-541-codex-043.md), on the text of version 1: correct; for Appendix A see below). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 >
 > - *Reviewed:* the proof was written as a note in Japanese. Report ANS-538 found Theorem 1.1 proved, with no gap.
 > - *Changes after ANS-538:* this English text was written from the note. The points raised in the report are included: the remark on unequal sides now names the estimates that fail there, not Lemma 3.1; the case $q=0$ is treated separately in the proof of Lemma 3.2(b); the proof of Lemma 3.4 says that the latest *time* is chosen; and `finite.py` now returns a nonzero exit status if a check fails. The example for unequal sides in Section 6 is taken from the report. The three examples for overlapping stars in Section 6 are new. In `finite.py` and `steps.py` only comments and this exit status were changed, and their outputs are the same as before.
-> - *This English text* was reviewed in a second report, ANS-541. It found the text correct, asked for no correction, and reproduced the three new examples with an independent exact program. After that report only this status note, one paragraph in Section 7, one entry in Section 8 and the corresponding lines of the README were changed.
+> - *This English text, without Appendix A,* was reviewed in a second report, ANS-541. It found the text correct, asked for no correction, and reproduced the three new examples with an independent exact program. After that report only this status note, one paragraph in Section 7, one entry in Section 8 and the corresponding lines of the README were changed.
+> - *Version 2* adds Appendix A. Its statements were reviewed as notes, in [ANS-550](../../reviews/ANS-550-codex-colon-kab14.md) and [ANS-557](../../reviews/ANS-557-codex-colon-propR.md), and found proved. A third report, [ANS-582](../../reviews/ANS-582-codex-043appendix.md), checked in the English text the arguments that the notes had left out, the third example, the program `unequal_examples.py` and the statements about what is open, and found them correct; it was not a full audit of the text of the appendix. After that report only this status note, the sentences about the reviews, the wording about the table in Section A.4, the sentences about the appendix in the abstract and in Sections 1, 6, 7 and 8, and the README were changed or added. These changes have not been reviewed.
 
 ## Abstract
 
-One vertex of a connected graph is occupied. In each step a uniformly random vertex is chosen, and if it is occupied, it occupies a uniformly random neighbour. In earlier reports we stated a product inequality (II) for the growth rates along every occupation order, which implies that the star with the same number of vertices takes the longest time to be filled. For complete bipartite graphs with pendant leaves it was proved when at most two vertices have leaves. Here all vertices of $K_{s,s}$, $s\ge2$, may have pendant leaves, in any numbers, but the orders are restricted: we prove the inequality in (II) for all *core-by-core* orders, in which all leaves at a vertex of $K_{s,s}$ are occupied before the next vertex of $K_{s,s}$. The proof uses finitely many inequalities that were checked with exact integer enclosures. **The theorem says nothing about other orders, so it does not prove (II), or a bound for the colonization time, for these graphs.** We give three exact examples that show one difficulty of the general case.
+One vertex of a connected graph is occupied. In each step a uniformly random vertex is chosen, and if it is occupied, it occupies a uniformly random neighbour. In earlier reports we stated a product inequality (II) for the growth rates along every occupation order, which implies that the star with the same number of vertices takes the longest time to be filled. For complete bipartite graphs with pendant leaves it was proved when at most two vertices have leaves. Here all vertices of $K_{s,s}$, $s\ge2$, may have pendant leaves, in any numbers, but the orders are restricted: we prove the inequality in (II) for all *core-by-core* orders, in which all leaves at a vertex of $K_{s,s}$ are occupied before the next vertex of $K_{s,s}$. The proof uses finitely many inequalities that were checked with exact integer enclosures. **The theorem says nothing about other orders, so it does not prove (II), or a bound for the colonization time, for these graphs.** We give three exact examples that show one difficulty of the general case. An appendix treats $K_{a,b}$ with $a\ne b$. It proves parts of the argument, and shows by explicit orders that three ways to complete it fail. These orders are not counterexamples to (II), as far as they were tested, and for $a\ne b$ the inequality remains open even for core-by-core orders.
 
 ## 1. Result
 
@@ -29,7 +30,7 @@ Let $G$ be $K_{s,s}$ with pendant leaves. The $2s$ vertices of $K_{s,s}$ are cal
 **What is not covered.**
 
 - *All orders.* In general several stars can be filled at the same time. For such orders nothing is proved here. So Theorem 1.1 implies neither (II) nor the bound for the colonization time for these graphs. If at most two cores have leaves, both are proved in [B].
-- *Unequal sides.* For $K_{a,b}$ with $a\ne b$ the estimates used in Lemma 3.2 fail; see Section 6.
+- *Unequal sides.* For $K_{a,b}$ with $a\ne b$ the estimates used in Lemma 3.2 fail; see Section 6 and Appendix A. For these graphs the statement of the theorem is open.
 - *The table inequality.* For $K_{a,b}$, $a\le b$, with $L$ leaves in total and $D=b+L$, our computations suggest a stronger statement: the product of the $j$ smallest rates is at least the product of the $j$ smallest of the $N$ numbers $i/D$ $(1\le i\le D)$ and $\min(a-1,2g)/a$ $(1\le g\le a-1)$. It is called (P) in our notes and in ANS-538. It is not proved here, not even for core-by-core orders.
 
 ## 2. Notation and three functions
@@ -282,7 +283,7 @@ P(Y-\varepsilon)-G(y_1)-G(y_2)\ge\gamma(n_1,n_2)-\varepsilon-\frac{\varepsilon^2
 
 ## 6. Where the proof stops
 
-**Unequal sides.** The following exact example is from ANS-538. In $K_{2,3}$ without leaves take the order $A_1,B_1,A_2,B_2,B_3$ and $j=3$. Then $N=4$ and $x=\frac34$. With the degree of the side in place of $s$, the natural choice is $w_A=3x=\frac94$ and $w_B=2x=\frac32$, with $\lambda=\max(1,w)$ for the side of the core that receives. When $B_2$ is full, the rate is $\frac23<x$, and $g_{B_2}=1$. So $A_1$ pays $\ln(\frac94/\frac32)=\ln\frac32$. It has no cost and receives nothing, so $\mathrm{net}_{A_1}=\ln\frac32>0$, while Lemma 3.2(b) would give $G(\frac94)-G(\frac94)=0$. So the distribution of the costs fails. This does not contradict (II) for $K_{2,3}$, which has diameter two. Lemma 3.1 is an inequality for numbers and is not affected.
+**Unequal sides.** The following exact example is from ANS-538. In $K_{2,3}$ without leaves take the order $A_1,B_1,A_2,B_2,B_3$ and $j=3$. Then $N=4$ and $x=\frac34$. With the degree of the side in place of $s$, the natural choice is $w_A=3x=\frac94$ and $w_B=2x=\frac32$, with $\lambda=\max(1,w)$ for the side of the core that receives. When $B_2$ is full, the rate is $\frac23<x$, and $g_{B_2}=1$. So $A_1$ pays $\ln(\frac94/\frac32)=\ln\frac32$. It has no cost and receives nothing, so $\mathrm{net}_{A_1}=\ln\frac32>0$, while Lemma 3.2(b) would give $G(\frac94)-G(\frac94)=0$. So the distribution of the costs fails. This does not contradict (II) for $K_{2,3}$, which has diameter two. Lemma 3.1 is an inequality for numbers and is not affected. Appendix A uses other payments and shows how far they lead.
 
 **Overlapping stars.** A way to all orders could be to show that the largest value of $C$ is attained by an order of a simple form. We tried the following form. The order is core by core until, for the first time, a core is occupied while some star, say $p$, has an occupied core and an empty leaf. After this only one thing is required: a star with at least one leaf, other than $p$, is not completed while some core is empty. So stars are filled side by side only near the end, apart from $p$. All core-by-core orders have this form.
 
@@ -297,6 +298,8 @@ P(Y-\varepsilon)-G(y_1)-G(y_2)\ge\gamma(n_1,n_2)-\varepsilon-\frac{\varepsilon^2
 In the orders found for the maximum $C_1$, the star with the most leaves starts first and keeps one empty leaf, other stars are started and completed, and this leaf is occupied after all other vertices. In particular, core-by-core orders do not always give the largest $C$, so Theorem 1.1 does not imply (II). The examples are not counterexamples to (II): in all three, $C_1<G(j)$, so (1.1) holds for every order and this $j$.
 
 ## 7. The computations
+
+The programs for Appendix A are described in Section A.6. No statement outside the appendix uses them.
 
 **Part of the proof.** `finite.py` checks the inequalities in the table. Every logarithm is enclosed between two integer multiples of $2^{-70}$. All other operations are exact or rounded outwards, and no decision about an inequality uses floating point. The margins are rounded down.
 
@@ -318,11 +321,212 @@ With larger requirements (`finite.py 1`) the checks E, B2, B3, H4, and B4 for $s
 
 - Claude: the theorem, the proof, the programs, the examples for overlapping stars, and this text.
 - Codex, report ANS-538: the review of the note in Japanese. It judged every step correct and Theorem 1.1 proved, in exactly the scope of Section 1. Its only correction was that the note named the wrong lemma for the failure with unequal sides. It also supplied the example for $K_{2,3}$.
-- Codex, report ANS-541: the review of this English text, including Section 6. It found no error.
+- Codex, report ANS-541: the review of the English text of version 1, including Section 6. It found no error.
+- Claude: Appendix A with its programs, except as stated next.
+- Codex, reports [ANS-550](../../reviews/ANS-550-codex-colon-kab14.md) and [ANS-557](../../reviews/ANS-557-codex-colon-propR.md): the reviews of the notes on unequal sides. They found Propositions A.1 and A.3 and Lemma A.2 proved, and confirmed the examples of the table in Section A.3 with their own programs. ANS-550 proposed to use one common budget for the deficits before and after $z$, which is (A.8), and corrected a remark of the note that is not in this text. ANS-557 supplied the example against the use of $P(y_z)$ at the end of Section A.3.
+- Codex, report [ANS-582](../../reviews/ANS-582-codex-043appendix.md): the confirmation review of Appendix A, in the scope given at the top. It asked for no correction of the mathematics. It ran the programs of the appendix again with the same output, computed the four margins of Section A.3 once more with its own program, and proposed the wording about its rerun in Section A.4.
 
 The question which graph is slowest is from [KT]. For earlier results see [C, Section 11] and [B, Section 8]. We made no separate search of the literature for Theorem 1.1, and we do not claim novelty.
 
-**Open.** For $K_{a,b}$ with leaves at three or more vertices, (II) is open, also for $a=b$. For $n\le15$ it was checked in [B].
+**Open.** For $K_{a,b}$ with leaves at three or more vertices, (II) is open, also for $a=b$. For $n\le15$ it was checked in [B]. For $a\ne b$ it is open even for core-by-core orders; see Appendix A.
+
+## Appendix A. Unequal sides: partial results and obstructions
+
+**This appendix does not prove (II) for $K_{a,b}$ with $a\ne b$, not even for core-by-core orders, and it contains no counterexample to (II).** It records which parts of the proof of Theorem 1.1 survive for unequal sides, and three natural ways to complete it that fail. Everything here is about core-by-core orders. The notes with Propositions A.1 and A.3 and Lemma A.2 were reviewed in reports ANS-550 and ANS-557, which found them proved. Report ANS-582 checked parts of this English text and `unequal_examples.py`, and found them correct; its scope is given in the status note at the top.
+
+### A.1 A different payment rule
+
+Let $2\le a\le b$, and let $G$ be $K_{a,b}$ with pendant leaves. The side $A$ has $a$ cores, which have degree $b$ without their leaves; the side $B$ has $b$ cores, which have degree $a$ without their leaves. Let $l_k,d_k,c_k,g_k,q_k,\rho_k,\kappa_k,x,y_k,\mathrm{cost}_k,L_m,C$ and $z$ be as in Sections 2 and 3, now with $m=a+b$ cores and $N=a+b-1+\sum l_k$. The side of $k$ now matters: put $w_k=xb$ if $k$ is on side $A$, and $w_k=xa$ if $k$ is on side $B$. So $y_k=w_k+xl_k$, and $c_k+q_k=b$ on side $A$. As in Section 2, $C\le P(j)=G(j)$ implies (1.1) for all sets of $j$ stages. A core $k<m$ is *active* if $\rho_k<x$.
+
+The payments of Section 3 contain a number $\lambda$. The bound (3.2) for the payer $i$ is used with $\lambda\ge w_i$, and the bound (3.3) for the receiver $k$ with $\lambda\le w_k$. If $a\ne b$, both cannot hold in both directions. We therefore change the payments.
+
+**The payments.** Every core $i\ne z$ pays to every later active core $k\ne z,m$ on the opposite side the amount
+
+```math
+\ln^+\frac{y_i}{g_k}-\ln^+\frac{w_i}{g_k}\ge0. \tag{A.1}
+```
+
+Now $z$ neither pays nor receives. Let $\mathrm{net}_k$ be $\mathrm{cost}_k$ plus what $k$ pays minus what it receives. For $k\ne z,m$ let
+
+```math
+B_k=G(y_k)-G(w_k)\ \text{ if }c_k\ge1,\qquad B_k=P(y_k)-P(w_k)\ \text{ if }c_k=0,
+```
+
+but $B_k=0$ if $k$ is not active and pays nothing. These are the bounds of Lemma 3.2. The *deficit* of $k$ is $\max(0,\mathrm{net}_k-B_k)$. Let $\Delta_-$ be the sum of the deficits of the cores before $z$, and $\Delta_+$ the sum of the deficits of the cores after $z$ and before $m$. Then
+
+```math
+C\le\sum_{k\ne z,m}B_k+\Delta_-+\Delta_++\mathrm{cost}_z+L_m. \tag{A.2}
+```
+
+### A.2 What can be proved
+
+**Proposition A.1.** *A core $k$ of the smaller side $A$ that comes before $z$ has no deficit.*
+
+*Proof.* Since $z$ or $m$ is on side $B$ and comes after $k$, we have $c:=c_k\ge1$. Let $y=y_k$ and $w=w_k=xb$. The numbers $g$ of the cores that receive from $k$ are different elements of $\lbrace1,\dots,c-1\rbrace$, so $k$ pays at most $G_{c-1}(y)-G_{c-1}(w)$.
+
+*Case $w\le1$, or $\rho_k\ge x$.* If $\rho_k\ge x$, then $\mathrm{cost}_k=0$, and $\mathrm{net}_k\le G_{c-1}(y)-G_{c-1}(w)\le G(y)-G(w)$. If $k$ is active and $w\le1$, then $\mathrm{cost}_k\le\sum_{r\ge c}\ln^+(y/r)$ gives $\mathrm{net}_k\le G(y)=G(y)-G(w)$.
+
+*Case $w>1$ and $\rho_k<x$.* The cores $i<k$ on side $B$ have $w_i=xa\le w$, and none of them is $z$. The payment of $i$ to $k$ is at least $\ln^+\frac{y_i}{g_kw}$: if $w_i\ge g_k$, it is $\ln\frac{y_i}{w_i}$, and $g_kw\ge w_i$; if $w_i<g_k$, it is $\ln^+\frac{y_i}{g_k}$. So (3.3) holds with $q=q_k$ and $\lambda=w$. As in the proof of Lemma 3.2(b), with $\zeta=y/w$ and $s=b$, it is enough to show (3.4), where now the second term on the left is $G_{c-1}(w\zeta)-[G_{c-1}(w\zeta)-G_{c-1}(w)]=G_{c-1}(w)$. This does not depend on $\zeta$. The other terms do not decrease in $\zeta$, and for $\zeta=1$ the inequality is the same as in Section 3. It is Lemma 3.1 with $s=b$. $\square$
+
+For the rest of this section $z$ may be on either side. Let $\alpha\in\lbrace a,b\rbrace$ be the number of cores on the side of $z$, let $i$ run over these cores, and let $w$ be their common value $w_i$. Put $1/H=\sum_i1/y_i$. The cores $k\ne m$ after $z$ are on the side of $m$. They have $c_k=0$, $w_k=x\alpha$ and $\kappa_k=y_kg_k/H$, so they are active if and only if $g_k<H$. Their numbers $g_k$ are $1,\dots,c_z-1$. For $1\le g<H$ let
+
+```math
+X_g=\ln\frac Hg+G(\alpha)-\sum_{i\ne z}\Bigl[\ln\frac{y_i}g-\ln^+\frac wg\Bigr].
+```
+
+Here $y_i>H>g$. We also use, for integers $\alpha,n\ge1$,
+
+```math
+G(\alpha n)\ge G(n)+nG(\alpha). \tag{A.3}
+```
+
+Indeed $q_\alpha=\frac{(\alpha n)!}{(\alpha!)^nn^{\alpha n}}$ satisfies $\frac{q_{\alpha+1}}{q_\alpha}=\prod_{i=1}^n\frac{\alpha n+i}{(\alpha+1)n}\le1$, so $q_\alpha\le q_1=n!/n^n$, which is (A.3).
+
+**Lemma A.2.** *(i) A core $k\ne m$ after $z$ has deficit at most $\max(0,X_{g_k})$ if it is active, and $0$ otherwise. (ii) $\sum_{1\le g<H}\max(0,X_g)\le G(y_z)$.*
+
+*Proof of (i).* The core $k$ pays nothing, because $c_k=0$. If it is not active, then $\mathrm{net}_k=0$. Let it be active, and let $y=y_k=x(\alpha+l)$ with $l=l_k$, $n=\lfloor y\rfloor$. The term $r=0$ of $\mathrm{cost}_k$ is $\ln(H/g_k)$, and what $k$ receives is the sum in $X_{g_k}$. So it is enough that
+
+```math
+\sum_{r=1}^l\ln^+\frac yr\le P(y)-P(x\alpha)+G(\alpha). \tag{A.4}
+```
+
+*Let $l\le n-1$.* The left side does not contain the term $r=n$ of $G(y)$, so it is at most $G(y)-\ln\frac yn=P(y)+E(y)-\ln\frac yn$. With $t=y-n$ we have $E(y)-\ln\frac yn=(n-1)\ln(1+\frac tn)-t\sigma_n\le t\bigl(1-\frac1n-\sigma_n\bigr)\le0$, since $\sigma_n\ge1-\frac1{2n}$. And $P(x\alpha)\le G(\alpha)$.
+
+*Let $l\ge n$.* The left side is at most $G(y)=P(y)+E(y)$. If $x\alpha\le1$, then $P(x\alpha)=0$ and $E(y)<0.06<\ln2\le G(\alpha)$. Let $x\alpha>1$. Since $l>y-1$, we have $y=x\alpha+xl>x\alpha+x(y-1)$, so $x<1$ and $\frac1y<\frac{1-x}{x(\alpha-1)}$. By Lemma 2.1
+
+```math
+E(y)\le\frac1{8y}<\frac{1-x}{8x(\alpha-1)}<\frac{\alpha(1-x)}{8(\alpha-1)}\le\alpha(1-x)\ln2\le P(\alpha)-P(x\alpha),
+```
+
+because the slope of $P$ is at least $\ln2$ on $(1,\infty)$.
+
+*Proof of (ii), case $H\ge w$.* For $g<H$ the sum in $X_g$ is $\sum_{i\ne z}\ln\frac{y_i}{\max(g,w)}\ge\sum_{i\ne z}\ln\frac{y_i}H$. The inequality of the means, applied to the numbers $H/y_i$ with sum $1$, gives $\sum_i\ln\frac{y_i}H\ge\alpha\ln\alpha$, where $z$ is included. So
+
+```math
+X_g\le\ln\frac Hg+G(\alpha)-\alpha\ln\alpha+\ln\frac{y_z}H=\ln\frac{y_z}g-\ln\alpha!\le\ln\frac{y_z}g, \tag{A.5}
+```
+
+and the sum over $g<H\le y_z$ is at most $G(y_z)$.
+
+*Proof of (ii), case $H<w$.* Now $g<w$, and the sum in $X_g$ is $\sum_{i\ne z}\ln\frac{y_i}w$, which does not depend on $g$. So $X_g>0$ exactly for $g=1,\dots,n$ with some $n<H$. For $n=0$ there is nothing to show. Let $n\ge1$. We need $\Psi\ge0$ for
+
+```math
+\Psi=G(y_z)+n\sum_{i\ne z}\ln\frac{y_i}w-n\ln H+\ln n!-nG(\alpha).
+```
+
+Keep $n$ and $w$ fixed and let the $y_i$ vary with $y_i\ge w$ and $H\ge n$. There $\Psi$ does not decrease in any $\ln y_i$: the slope is $n(1-H/y_i)\ge0$ for $i\ne z$, and $\lfloor y_z\rfloor-nH/y_z\ge0$ for $z$, since $y_z\ge H\ge n$. So we may lower the $y_i$ towards $w$ until all are equal to $w$ or $H=n$.
+
+- *All $y_i=w$.* Then $w=\alpha H\ge\alpha n$ and $\Psi=G(w)-n\ln\frac w\alpha+\ln n!-nG(\alpha)$. This does not decrease in $w$ for $w\ge\alpha n$, and for $w=\alpha n$ it is $G(\alpha n)-G(n)-nG(\alpha)\ge0$ by (A.3).
+- *$H=n$.* Write $y_i=n\nu_i$, $w=n\omega$ and $\nu=\nu_z$. Then $\sum_i1/\nu_i=1$, $\nu>1$, $\omega\le\nu_i$, and $\Psi=\Psi_n$ with
+
+```math
+\Psi_n=G(n\nu)-G(n)+n\sum_{i\ne z}\ln\frac{\nu_i}\omega-nG(\alpha). \tag{A.6}
+```
+
+We show $\Psi_n\ge0$ under these conditions. If $\nu\ge\alpha$, this follows from (A.3), because the sum is not negative. Let $\nu<\alpha$. Since $\sum_{i\ne z}1/\nu_i=1-1/\nu$ and $\omega\le\nu$, the inequality of the means gives $\sum_{i\ne z}\ln\frac{\nu_i}\omega\ge(\alpha-1)\ln\frac{\alpha-1}{\nu-1}$. With this in place of the sum, the right side of (A.6) has in $\nu$ the slope $\frac{\lfloor n\nu\rfloor}\nu-\frac{n(\alpha-1)}{\nu-1}\le n-n=0$ on $(1,\alpha)$, and for $\nu=\alpha$ it is not negative by (A.3). $\square$
+
+**Proposition A.3.** $\mathrm{cost}_z+\Delta_+\le G(y_z)$.
+
+*Proof.* Let $h=c_z\ge1$ and $y=y_z$. Then $\kappa_z=hy/H$. If $h\ge H$, then $z$ is not active, $\mathrm{cost}_z=0$, and Lemma A.2 gives the claim. Let $h<H$. Put $\nu_i=y_i/H$, $\nu=\nu_z>1$ and $\omega=w/H\le\nu_i$, so $\sum_i1/\nu_i=1$, $\kappa_z=h\nu$ and $\mathrm{cost}_z\le\sum_{r\ge0}\ln^+\frac y{r+h\nu}$. The cores that contribute to $\Delta_+$ have $g_k\in\lbrace1,\dots,h-1\rbrace$.
+
+*Case $H\ge w$.* By (A.5) their deficits have sum at most $\sum_{g<h}\ln\frac yg$. Since $h\nu\ge h$, $\mathrm{cost}_z\le\sum_{r\ge h}\ln^+\frac yr$. Together this is at most $G(y)$.
+
+*Case $H<w$.* Let $T=\sum_{i\ne z}\ln(\nu_i/\omega)\ge0$. As before, $X_g>0$ with $g<h$ holds exactly for $g=1,\dots,n$ with some $0\le n\le h-1$. We need $\Phi(H)\ge0$ for
+
+```math
+\Phi(H)=G(H\nu)-\sum_{r\ge0}\ln^+\frac{H\nu}{r+h\nu}+nT-n\ln H+\ln n!-nG(\alpha).
+```
+
+Keep $\nu_i,\omega,h,n$ fixed and lower $H$ to $h$. The function $\Phi$ is continuous, and between its finitely many break points its slope in $\ln H$ is $\lfloor H\nu\rfloor-\lceil H\nu-h\nu\rceil-n$. The integer $\lfloor H\nu\rfloor-\lceil H\nu-h\nu\rceil$ is greater than $h\nu-2$, so it is at least $\lfloor h\nu\rfloor-1\ge h-1\ge n$. Hence $\Phi(H)\ge\Phi(h)$. For $H=h$ the sum over $r$ is $0$, and
+
+```math
+\Phi(h)=G(h\nu)+n\bigl(T-G(\alpha)\bigr)-(n\ln h-\ln n!),\qquad n\ln h-\ln n!\le G(h).
+```
+
+If $T\ge G(\alpha)$, then $\Phi(h)\ge G(h\nu)-G(h)\ge0$. If $T<G(\alpha)$, then $n\le h$ gives $\Phi(h)\ge G(h\nu)-G(h)+h(T-G(\alpha))$. This is $\Psi_h$ in (A.6), so it is not negative. $\square$
+
+### A.3 Three ways to finish, and why they fail
+
+With (A.2) and Proposition A.3, $C\le P(j)$ would follow from
+
+```math
+\sum_{k\ne z,m}B_k+G(y_z)+L_m+\Delta_-\le P(j). \tag{A.7}
+```
+
+It would also follow from the two inequalities
+
+```math
+\mathrm{cost}_z+\Delta_-+\Delta_+\le G(y_z), \tag{A.8}
+```
+
+```math
+\sum_{k\ne z,m}B_k+G(y_z)+L_m\le P(j). \tag{A.9}
+```
+
+A third way is to keep the payments $\ln^+\frac{y_i}{g_k\lambda}$ of Section 3, with $\lambda=\max(1,xb)$ on both sides and with the deficits defined by $\mathrm{net}_k$ for these payments. Then one would need
+
+```math
+\mathrm{net}_z+\Delta_-+\Delta_+\le G(y_z) \tag{A.10}
+```
+
+together with (A.9). **None of (A.7) to (A.10) holds in general.** In the table $A(l)$ and $B(l)$ are cores with $l$ leaves, an exponent means repetition, and the margin is the right side minus the left side.
+
+| Fails | Graph and order | $N$, $j$ | Margin | (II) for this order |
+|---|---|---|---|---|
+| (A.10) | $K_{2,14000}$; begins $A(1638000),B(0),z=A(0)$; the other cores of $B$ have 3,136 leaves; full order in `unequal_order.txt` | $N=j=1655137$ | $-29.7021\dots$ | holds for all $j$ |
+| (A.8), $z$ on side $B$ | $K_{2,48}$; $A(0),B(48000)^{46},B(1),z=B(0),A(0)$ | $N=j=2208050$ | $-0.08568\dots$ | holds for all $j$ |
+| (A.8), $z$ on side $A$ | $K_{800,3200000}$; see below | $j=N/2$ | $-4982.8388\dots$ | $C<P(j)$ for this $j$; other $j$ not tested |
+| (A.7), (A.9) | $K_{2,30}$; $A(4),B(0),z=A(8),B(0)^{29}$ | $N=43$, $j=3$ | $-0.00309\dots$ | holds for all $j$ |
+
+All entries of the last two columns are certified by `unequal_examples.py` (Section A.6), with exact rates and enclosures that are rounded outwards. The reviewer confirmed them with separate programs: the first line in ANS-550, the others in ANS-557, except (II) for $j<N$ in the second line. So no line of the table is a counterexample to (II), with the restriction given in the third line. Each line is about one order and says nothing about other orders of the same graph.
+
+**The fourth example by hand.** Here $x=\frac3{43}$. The cores of $B$ have $y_k=w_k=\frac6{43}<1$, so their $B_k$ are $0$, and $L_m=0$. The core $A(4)$ is not active, but it pays to the active core of $B$ with $g_k=1$ after $z$, and its bound is $G(34x)-G(30x)=2\ln\frac{34}{30}$, since $34x$ and $30x$ are between $2$ and $3$. Further $G(y_z)=G(38x)=\ln\frac{(114/43)^2}2$. The core $B(0)$ before $z$ is not active, because its rate is $\frac12+\frac{29}{34}>x$, and it pays nothing. With Proposition A.1 we get $\Delta_-=0$, so (A.7) and (A.9) are the same here. The exponential of the left side of (A.9) is therefore $\bigl(\frac{34}{30}\bigr)^2\frac{(114/43)^2}2=\frac{208658}{46225}=4.5139\dots$, and that of $P(3)$ is $\frac{27}6=4.5$.
+
+**The second example by hand.** Here $x=1$. The rates when the stars $B(1)$ and $z$ are full are $u=\frac1{48}+\frac{46}{48002}+\frac13$ and $v=\frac{46}{48002}+\frac13+\frac12$. No core of $A$ has leaves, so by (A.1) nobody on side $A$ pays. The core $B(1)$ has $\mathrm{cost}=-\ln\bigl(u(u+\frac13)\bigr)$ and the bound $G(3)-G(2)=\ln\frac94$, and $\mathrm{cost}_z=-\ln v$. So the left side of (A.8) is at least $-\ln\bigl(\frac94u(u+\frac13)v\bigr)>0.778$, while $G(y_z)=G(2)=\ln2<0.694$.
+
+**The third example.** Let $a=800$, $b=3200000$ and $L=1000b$. The order is $A(0)$, $B(L)$, $A(0)^{798}$, $B(L)^{b-142}$, then 140 cores of $B$ with $457-\lfloor269t/139\rfloor$ leaves, $t=0,\dots,139$, then $z=A(b)$ and $m=B(0)$. Then $N=10239548806446018$, $j=\frac N2$ and $x=\frac12$.
+
+- *Only the 140 light cores can have a deficit.* The first two cores have rates at least $\frac{b-1}b$ and the next cores $A(0)$ have rates at least $\frac{2(b-1)}b$, so they are not active. Hence no core of $B$ pays, and the cores $A(0)$ pay nothing because $y_i=w_i$. Each of the other cores $B(L)$ has $g_k\ge141$ and so $\kappa_k\ge(a+L)\,141\,\frac{a-1}b>w_k+1$. With $K=\lfloor\kappa_k\rfloor-1\ge\lfloor w_k\rfloor$ its cost is at most $G(y_k)-G_K(y_k)\le G(y_k)-G(w_k)$.
+- *The margin.* The program computes $\Delta_-=18724.4725\dots$ from the light cores, $G(y_z)=3199991.5917\dots$ and $\mathrm{cost}_z=3186249.9580\dots$, and $\Delta_+=0$ because no core is between $z$ and $m$.
+- *$C<P(j)$.* An active core $k<m$ has $\kappa_k\ge c_k\ge1$, so its cost is at most $G(y_k)\le y_k$. A core $B(L)$ is active only if $g_k<\frac b{2(a-1)}$, so there are few of them. Since $j^j/j!\ge2^{j-1}$, $P(j)>\frac{j-1}2$, which is much larger than the sum of these $y_k$.
+
+For $a=700,600,400$ we take the same form of order with $b=5a^2$ and with 122, 105, 70 light cores; their leaves go from 400 to 165, from 345 to 142 and from 235 to 97, and $m=B(1)$ for $a=400$. The margins of (A.8) are $-2504.88\dots$, $-597.85\dots$ and $+1593.72\dots$, certified by the same program.
+
+**Remarks on the reasons.** These are heuristic, except where a computation is named. In (A.10) a core with many leaves can have a large unused bound and still pay little. In (A.8), if $z$ is on side $B$ and has no leaves, $G(y_z)=G(xa)$ is small, while several cores of $B$ can have deficits. If $z$ is on side $A$ and $x<1$, $\mathrm{cost}_z$ can use almost all of $G(y_z)$, and in the third example what is left grows more slowly with $a$ than $\Delta_-$. In (A.9), if $b$ is large, the values $y_k$ on side $B$ are near $0$ and almost all of $j$ is on the few cores of $A$; then nothing absorbs the differences $G-P$ between integers.
+
+**A strengthening that also fails.** One could try to use $P(y_z)$ in place of $G(y_z)$ in Proposition A.3, and so gain $E(y_z)$ in (A.7). This is false; the example is from ANS-557, and `unequal_examples.py` repeats it. Take $K_{2,3}$ with the order $A(9998),B(0),B(0),z=A(2),m=B(0)$ and $j=\frac N2=5002$. Then $y_z=\frac52$, $\kappa_z=\frac{10006}{10001}$, $\Delta_+=0$, and $e^{\mathrm{cost}_z}=\frac{2500500025}{800760168}>3$, but $P(\frac52)=\ln3$.
+
+### A.4 Computations on (II) for small unequal sides
+
+The table is about (II) itself. It covers all graphs with the given core graph and at most 30 leaves in total, all core-by-core orders and all $j\ge2$; for $j=1$, (1.1) is trivial. The program computes upper and lower bounds with outward rounding after every operation. There was no failure and no undecided case.
+
+| Core graph | Graphs | Pairs (graph, $j$) | Smallest $\ln(j^j/j!)-C$, rounded |
+|---|---|---|---|
+| $K_{2,3}$ | 35,979 | 996,426 | 0.02985 |
+| $K_{2,4}$ | 71,820 | 2,102,237 | 0.02899 |
+| $K_{2,5}$ | 115,701 | 3,547,597 | 0.02817 |
+| $K_{3,4}$ | 163,705 | 5,035,307 | 0.05716 |
+
+The smallest values occur for $j=2$, with all 30 leaves at one core of the smaller side. A second program takes the rates from the definition of $A(S)$ in rational arithmetic. It was run on 156 graphs of these four kinds (6,372 orders); it found no failure, and its smallest values agree with those of the first program in all printed digits. As a control, increasing the degrees by $1$ gave 120 failing or undecided cases for $K_{2,3}$ with at most 12 leaves. The program is `unequal_margin.cpp`, the second program is `unequal_orders.py`. The table was computed by the author. The confirmation review ANS-582 reran the supplied programs and reproduced their outputs; it did not independently reimplement the exhaustive search. It says nothing about large $b$, which is where (A.7) to (A.10) fail.
+
+**A caution.** Three times a search without a failure was followed by a counterexample outside its range: (A.10) had been tested mainly for $b-a\le14$, (A.8) with $z$ on side $A$ for $a\le50$ and $b\le3000$, and (A.9) mainly on random orders with $b-a\le14$.
+
+### A.5 What is open
+
+It is open whether (1.1) holds for all core-by-core orders of $K_{a,b}$, $a\ne b$, with pendant leaves. By (A.2) and Proposition A.3 it is enough to prove $C\le P(j)$ by an estimate that combines the bounds $B_k$, the deficits $\Delta_-$ of the cores of the larger side before $z$, and the differences between $G$ and $P$ at $y_z$ and $y_m$. The examples show that these cannot be treated separately in the ways tried here. For orders that are not core by core nothing is proved in this appendix.
+
+### A.6 The programs
+
+No statement of Section A.2 depends on a program. The table and the last example of Section A.3 do. For the second and the fourth example the margins are also derived by hand there.
+
+| Program | What it checks | Control |
+|---|---|---|
+| `unequal_examples.py` | all margins of Section A.3, (1.1) for every $j$ for the first, second and fourth order, $C<P(j)$ for the third, and the example against $P(y_z)$ | `control`: changed orders, payments or rates; all 8 statements that are tested become false |
+| `unequal_examples.py selftest` | the enclosures against exact fractions (3,000 random products, logarithms compared with floating point); for 400 small random orders the rates against the definition of $A(S)$, the value of $C$, (A.2) for both rules of payment, (1.1) for all $j$ against exact products, and Proposition A.3 | rates changed by $10^{-6}$: 400 of 400 orders are detected |
+| `unequal_margin.cpp` | the table of Section A.4 | degrees increased by $1$: 120 cases |
+| `unequal_orders.py` | the second computation of Section A.4 | – |
+
+In `unequal_examples.py` a sum of logarithms is computed as the logarithm of a product. The product is kept between two integers of 160 bits times a power of $2$, rounded outwards after every multiplication; the logarithm is taken at the end, by a series with a bound for the rest. For (1.1) no logarithm is needed: the products of the $j$ smallest numbers $NA_k/i$, $i=1,\dots,j$, must be at least $1$ for every $j$. No decision uses floating point. The script `run_unequal.sh` runs everything in about 66 seconds with less than 140 MB on a laptop, and stops with an error if a check fails or a control does not fail.
 
 ## References
 

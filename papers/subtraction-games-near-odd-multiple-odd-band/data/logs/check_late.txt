@@ -1,0 +1,15 @@
+(A): no B, g(n-b)<=1 | a<2D | True | 27658
+(A): no B, g(n-b)<=1 | a>=2D | True | 11616
+(A): places with an option >=2 | a<2D | 6
+(A): places with an option >=2 | a>=2D | 0
+(B): (g(n-b),g(n-c)) = (1,0) on B, (0,1) on B* | a<2D | True | 20060
+(B): (g(n-b),g(n-c)) = (1,0) on B, (0,1) on B* | a>=2D | True | 13278
+(H): no B, all options <=1 | a<2D | True | 21765
+(H): no B, all options <=1 | a>=2D | True | 10168
+Lemma 8 (b): g near tMh for M and M+1 | a<2D | True | 93
+Lemma 8 (b): g near tMh for M and M+1 | a>=2D | True | 63
+control g(n)=g(n-p-1) | False | 53531
+control g(n)=g(n-p-1) | True | 51014
+control: shifted by 1 | False | 156
+g(n)=g(n-p) | a<2D | True | 69483
+g(n)=g(n-p) | a>=2D | True | 35062

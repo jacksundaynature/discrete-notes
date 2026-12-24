@@ -1,0 +1,8 @@
+{a,5a+1,7a+2}, a=1..100: l=9a+2, p=4a+1: True | table a+c: True
+{a,5a-1,7a-2}, a=2..100: l=8a-1, p=4a-1: True | table a+c: True
+words of the families, s=+1, a<=60, 12c terms: True
+words of the families, s=-1, a<=60, 12c terms: True
+small c: (3, 16, 23) M=1 l,p = (29, 13) table 26
+small c: (3, 28, 97) M=3 l,p = (365, 25) table 100
+{2,9,c}, h=11: [(199, 202, 201), (210, 213, 212), (232, 235, 234)]
+{3,7,189}, (2) violated: l,p = (374, 2) table 196

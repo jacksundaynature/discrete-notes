@@ -8,6 +8,7 @@
 - **ANS-546** (Codex) reviewed an earlier note in Japanese with Theorem 1 for the classes (C). Verdict: proved, after the restriction of Lemma 3 to $T\ge1$. The report also asked for a clearer wording of Lemma 8 and corrected the description of the range of one check. The reviewer compared the note with separately written programs.
 - **ANS-553** (Codex) reviewed the text of this paper. Verdict: proved, for every mathematical point in the request (the corrections after ANS-546, the class (Z), the identity (F) and the tail in Lemma 5, Lemmas 2 and 12, the induction in Section 8, the least period, the comparison with [M]); no change was asked for. The report does not discuss the proofs of Propositions 2 and 3 in Section 9. **The reviewer read the programs but did not run them**: the attempt stopped in its environment before compilation, so the numbers of our programs were not reproduced in this review.
 - After ANS-553 no statement, no proof and no program was changed. The following changes **have not been reviewed**: the report number and the date line, the status note, the sentence on ANS-553 in Section 10 and the sentence on the reports in Section 13 of `paper.md`, and this README.
+- Version 2 only adds a sentence at the end of Section 1, the reference [II] and this remark; they **have not been reviewed**.
 
 Compared with the notes reviewed in ANS-536 and ANS-546, the following is new. ANS-553 reviewed these points, except the proof of Proposition 3, and it did not run the programs:
 

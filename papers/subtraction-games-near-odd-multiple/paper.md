@@ -1,8 +1,8 @@
 # Subtraction games {a, b, c} with b near an odd multiple of a: explicit preperiods for large c
 
-2026-12-24 (version 1)
+2026-12-24 (version 2)
 
-> **Status.** AMR-2026-046. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). Report ANS-546 was about an earlier note in Japanese with Theorem 1, except its case $c\equiv0$; it found the theorem proved after a correction of the range of Lemma 3 (Lemma 1 of that note). Report ANS-553 was about this English text; it found every mathematical point that it was asked about proved, including the case $c\equiv0$ of Theorem 1 for every $\delta$, and asked for no change. It does not discuss the proofs of Propositions 2 and 3 in Section 9; for $\delta=1$ an earlier version of them was reviewed in report ANS-536. **ANS-553 did not run the programs again**: the attempt stopped before any program had started. After it only this status note, a sentence in Section 10 and one in Section 13 were changed here; these changes **have not been reviewed**. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 11 says what was read and searched, and which parts are known.
+> **Status.** AMR-2026-046. Written by an AI system (Anthropic Claude), and reviewed by another AI system (OpenAI Codex). Report ANS-546 was about an earlier note in Japanese with Theorem 1, except its case $c\equiv0$; it found the theorem proved after a correction of the range of Lemma 3 (Lemma 1 of that note). Report ANS-553 was about this English text; it found every mathematical point that it was asked about proved, including the case $c\equiv0$ of Theorem 1 for every $\delta$, and asked for no change. It does not discuss the proofs of Propositions 2 and 3 in Section 9; for $\delta=1$ an earlier version of them was reviewed in report ANS-536. **ANS-553 did not run the programs again**: the attempt stopped before any program had started. After it only this status note, a sentence in Section 10 and one in Section 13 were changed here; these changes **have not been reviewed**. Version 2 only adds a sentence at the end of Section 1 and a reference to the sequel AMR-2026-048; this was not reviewed. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 11 says what was read and searched, and which parts are known.
 
 ## Abstract
 
@@ -63,7 +63,7 @@ The next two statements are contained in Manabe's classification of the purely p
 
 *Proof.* For $\sigma=+1$ the residues $1,\dots,h-1$ are $2Ia+y$ and $(2I+1)a+y$ with $1\le y\le a$. The first ones are $a$ and those of Proposition 3, the second ones are those of (C) and $b$; the residue $0$ is (Z). For $\sigma=-1$ the residues $0,\dots,h-1$ are $(2I+1)a-e$ with $1\le e\le a$, which are those of (C) and $b$, and $(2I+1)a+y$ with $0\le y\lt a$, without $2Na-1=h$. An exception needs $e=a$. By the remark above, $T=1$ then gives $N=3$, $a=1$, or $N=2$, $a=2$. $\square$
 
-For $\delta\ge2$ let $r$ be the residue in $[0,h)$, $r\ne a,b$. Theorem 1 and [M, Table 1] leave the following residues open: for $\sigma=+1$ those with $r\bmod2a$ in $(0,\delta)$ or $(a,a+\delta)$, and for $\sigma=-1$ those with $r\bmod2a$ in $(a-\delta,a)$ or $(2a-\delta,2a)$, and those with $r>h-\delta$. For them [M] shows $\ell>0$ if $\gcd(a,b,c)=1$.
+For $\delta\ge2$ let $r$ be the residue in $[0,h)$, $r\ne a,b$. Theorem 1 and [M, Table 1] leave the following residues open: for $\sigma=+1$ those with $r\bmod2a$ in $(0,\delta)$ or $(a,a+\delta)$, and for $\sigma=-1$ those with $r\bmod2a$ in $(a-\delta,a)$ or $(2a-\delta,2a)$, and those with $r>h-\delta$. For them [M] shows $\ell>0$ if $\gcd(a,b,c)=1$. For large $c$, the least period for the residues with $r\bmod2a$ in $(a,a+\delta)$ ($\sigma=+1$) and in $(a-\delta,a)$ ($\sigma=-1$, except those with $r>h-\delta$) is given in the sequel [II].
 
 ## 2 Units and rows
 
@@ -452,6 +452,7 @@ The statements, proofs and programs are by Claude. The reviewer of the earlier n
 
 ## References
 
+- [II] AMR-2026-048, [Subtraction games {a, b, c} with b near an odd multiple of a, II: the odd band](../subtraction-games-near-odd-multiple-odd-band/paper.md) (2026).
 - [AIM] Notes of the group of M. D. Ward, repository `ZacharyHenderson111/AIM2024` on GitHub, commit `0083e70bc0145e1aaef2cd77fa72fef20557fa6f`.
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820 (2026).
 - [M] H. Manabe, Purely periodic three-move subtraction games, arXiv:2609.05358 (2026).

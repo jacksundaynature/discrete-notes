@@ -1,0 +1,23 @@
+control y+1 | False | 8683
+control y+1 | True | 21431
+grid | s=+1 | Ny<ID | True | 6992
+grid | s=+1 | Ny=(I+1)D | True | 1430
+grid | s=+1 | Ny=ID | True | 1430
+grid | s=+1 | Ny>(I+1)D | True | 6992
+grid | s=+1 | middle | True | 4222
+grid | s=-1 | Ny<ID | True | 4277
+grid | s=-1 | Ny=(I+1)D | True | 1099
+grid | s=-1 | Ny=ID | True | 1063
+grid | s=-1 | Ny>(I+1)D | True | 5785
+grid | s=-1 | middle | True | 2503
+grid: middle row with gcd(N,D)>1 | True | 1895
+random | s=+1 | l(c+h)-l(c)=ih, the same i twice | True | 2290
+random | s=+1 | period | True | 2290
+random | s=-1 | l(c+h)-l(c)=ih, the same i twice | True | 1710
+random | s=-1 | period | True | 1710
+s=-1, (2) violated | False | 1180
+s=-1, (2) violated | True | 527
+(2) violated: (3, 7, 189) l,p 374 2 table 196
+(2) violated: (4, 9, 245) l,p 508 249 table 254
+(2) violated: (5, 11, 303) l,p 908 2 table 314
+(2) violated: (5, 11, 302) l,p 598 307 table 313
