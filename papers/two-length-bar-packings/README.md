@@ -9,6 +9,7 @@
 | Theorem 1: d(a,b) ≤ (a+b)/(ab+1), a/(2a−1), b/(2b−1) for all a, b ≥ 2 | proof | Section 2, checkable by hand; `check_packings.py` for examples | ANS-533 |
 | Which of the three bounds is smaller (end of Section 2) | proof | Section 2, one identity | ANS-577 |
 | Theorem 2: d(2,b) = b/(2b−1) | proof | Section 3, checkable by hand | ANS-547, ANS-572 |
+| Theorems 1 and 2, a second time, as bounds for the covered cells in every square | Lean | `lean/BarPackings.lean`: `theorem1`, `d_two`, `d_two'` | not reviewed; compiled twice by Claude |
 | Lemma 6: the identity for the costs, with border terms | proof | Section 4; `test_ratio.py` for examples on tori | ANS-572 for the identity up to border terms; ANS-577 for the present form |
 | Proposition 7: all steps for lengths up to 10, and the comparisons between lengths 11 and 10 | computation (exact, integers, exhaustive) | `check_ratio.py` | the reviewer's own program (ANS-572) |
 | Proposition 8 and Theorem 3: the infinitely many pairs with bounded ratio | computer-assisted proof | Section 5 and Proposition 7 | ANS-572; ANS-577 for the last step, from the strips to the plane |
@@ -21,6 +22,8 @@
 ANS-533 ([report](../../reviews/ANS-533-codex-tromino-ab.md)), ANS-547 ([report](../../reviews/ANS-547-codex-tromino-a2.md)) and ANS-572 ([report](../../reviews/ANS-572-codex-bars-ab.md)) are about working notes that were written before this text. The certificates are the files that ANS-533 and ANS-572 checked. The programs were rewritten in English for this text. Their numbers agree with those of the reviewed versions. A confirmation review, ANS-577 ([report](../../reviews/ANS-577-codex-050-confirm.md)), checked the comparison in Section 2, Lemma 6 and its use, the proof of Theorem 4 and the statements about the earlier reviews, and found them correct. It ran all commands below and tried a failure in each program, which gave a nonzero exit status.
 
 ANS-577 found one gap in the tests: `check_packings.py` tested the packing V with one bar removed for b from 2 to 12, but V itself only up to b = 9. After the review the missing test was put back with the code given in the report. The only other changes are one row of the table in Section 8, the statements about the review status, the provenance and the hashes. These changes have not been reviewed. ANS-577 was not a full audit of the text, and it did not cover Section 7, the literature searches or the citations.
+
+Version 2 adds a Lean proof of Theorems 1 and 2, which none of the four reports covers. The density d(a,b) is not defined in Lean; the theorems are stated as inequalities for the number of covered cells in every square of N × N cells. In two places the Lean proof takes another route than Sections 2 and 3; see Section 12 of the paper and [lean/README.md](lean/README.md). Theorems 3 and 4 and Conjecture 5 are not formalized.
 
 ## Reproduce
 
@@ -36,7 +39,7 @@ python3 test_ratio.py
 python3 check_packings.py
 ```
 
-Together they take a little more than two minutes on an Apple M4 Max. The first three commands check the finite parts of Theorems 3 and 4. The constants in Theorem 4 are computed by the next two. Each program ends with exit status 0 only if its checks succeed. Do not use the option `-O` of Python, which switches off some of the tests. Requirements: Python 3, standard library only.
+Together they take a little more than two minutes on an Apple M4 Max. The first three commands check the finite parts of Theorems 3 and 4. The constants in Theorem 4 are computed by the next two. Each program ends with exit status 0 only if its checks succeed. Do not use the option `-O` of Python, which switches off some of the tests. Requirements: Python 3, standard library only. These commands do not compile the Lean file; `lean/README.md` says how to do this.
 
 ## Files
 
@@ -51,3 +54,5 @@ Together they take a little more than two minutes on an Apple M4 Max. The first 
 | `programs/check_pair.py` | Proposition 9 | `a3a06dd1040f72c6ae84dd60204410c8a7165695b349fd5b8be51ce08d26ef3c` |
 | `programs/test_pair.py` | tests and controls for `check_pair.py`; the constants C of Section 6 | `22dc7ebf422fce9023ed01970476cdd767dfe8e3fa6818f86197ab59dac9b5dd` |
 | `programs/check_packings.py` | the packings S and V, the comparison in Section 2, the steps of Section 3 on examples | `80be58b64bb3486e916a9312824a955d2bcfbb9b5927020f2f55e04d9e4ea0e4` |
+| `lean/BarPackings.lean` | the Lean proof of Theorems 1 and 2 | `22c8cdbe85f626b3af35797a519588490c26f1c735ad2610801b6c87deb86bd6` |
+| `lean/README.md` | what is proved in Lean, and how to check it | `78129f161f8f10dd45bc66b6da022cacac4a61222a5652f95b9983a1fad3d445` |

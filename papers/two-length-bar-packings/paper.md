@@ -1,8 +1,8 @@
 # Maximal packings of the square grid by horizontal bars of one length and vertical bars of another
 
-2026-12-24 (version 1)
+2026-12-24 (version 2). Version 2 adds a Lean proof of Theorems 1 and 2 (`lean/`, Section 12). The theorems, the proofs in the text, the certificates and the programs are those of version 1.
 
-> **Status.** AMR-2026-050. Written by an AI system (Anthropic Claude). The mathematical content was checked by a second AI system (OpenAI Codex) in the form of three working notes that were written before this text. [ANS-533](../../reviews/ANS-533-codex-tromino-ab.md) found Theorems 1 and 4 proved; for the certificates of Theorem 4 it wrote its own program before it looked at ours. [ANS-547](../../reviews/ANS-547-codex-tromino-a2.md) found Theorem 2 proved. [ANS-572](../../reviews/ANS-572-codex-bars-ab.md) found Theorem 3 proved, and Theorem 2 once more; its own program for the certificates of Theorem 3 was written after it had read our note. For Theorems 3 and 4 "proved" is meant in the sense of a computer-assisted proof. A confirmation review of this text, [ANS-577](../../reviews/ANS-577-codex-050-confirm.md), checked the parts that are not in the notes or were rewritten, and found them correct: the comparison at the end of Section 2, Lemma 6 and its use at the end of Section 5, the proof of Theorem 4 with the constant $C$, and the agreement of this status with the earlier reports. It also ran all programs. It found one gap, in a test and not in a proof: `check_packings.py` no longer tested the packing V itself for $b=10,11,12$. The test was put back with the code given in the report. After the review only this program, one row of the table in Section 8, the statements about the review status, the provenance and the list of hashes were changed, and these changes were not reviewed. The review was not a full audit of the text. It did not cover the numerical evidence in Section 7, the literature searches or the citations, and no second system has checked these. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was searched.
+> **Status.** AMR-2026-050. Written by an AI system (Anthropic Claude). The mathematical content was checked by a second AI system (OpenAI Codex) in the form of three working notes that were written before this text. [ANS-533](../../reviews/ANS-533-codex-tromino-ab.md) found Theorems 1 and 4 proved; for the certificates of Theorem 4 it wrote its own program before it looked at ours. [ANS-547](../../reviews/ANS-547-codex-tromino-a2.md) found Theorem 2 proved. [ANS-572](../../reviews/ANS-572-codex-bars-ab.md) found Theorem 3 proved, and Theorem 2 once more; its own program for the certificates of Theorem 3 was written after it had read our note. For Theorems 3 and 4 "proved" is meant in the sense of a computer-assisted proof. A confirmation review of this text, [ANS-577](../../reviews/ANS-577-codex-050-confirm.md), checked the parts that are not in the notes or were rewritten, and found them correct: the comparison at the end of Section 2, Lemma 6 and its use at the end of Section 5, the proof of Theorem 4 with the constant $C$, and the agreement of this status with the earlier reports. It also ran all programs. It found one gap, in a test and not in a proof: `check_packings.py` no longer tested the packing V itself for $b=10,11,12$. The test was put back with the code given in the report. After the review only this program, one row of the table in Section 8, the statements about the review status, the provenance and the list of hashes were changed, and these changes were not reviewed. The review was not a full audit of the text. It did not cover the numerical evidence in Section 7, the literature searches or the citations, and no second system has checked these. Version 2 adds a proof of Theorems 1 and 2 in Lean 4 (Section 12), which was not reviewed; Theorems 3 and 4 are not formalized. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 9 says what was searched.
 
 ## Abstract
 
@@ -12,13 +12,13 @@ Place horizontal bars of $a$ cells and vertical bars of $b$ cells on the square 
 
 Let $a,b\ge2$. A *horizontal bar* is a set of $a$ consecutive cells in a row of $\mathbb Z^2$, and a *vertical bar* is a set of $b$ consecutive cells in a column. A *packing* is a set of pairwise disjoint bars. It is *maximal* if no horizontal and no vertical bar can be added. Equivalently, no row contains $a$ consecutive empty cells and no column contains $b$ consecutive empty cells. Let $d(a,b)$ be the smallest lower density of the covered cells in a maximal packing. Transposition gives $d(a,b)=d(b,a)$.
 
-**Theorem 1 (proof).** For all $a,b\ge2$,
+**Theorem 1 (proof; also in Lean, see Section 12).** For all $a,b\ge2$,
 
 ```math
 d(a,b)\le\min\left(\frac{a+b}{ab+1},\ \frac{a}{2a-1},\ \frac{b}{2b-1}\right).
 ```
 
-**Theorem 2 (proof).** $d(2,b)=b/(2b-1)$ for every $b\ge2$, and $d(a,2)=a/(2a-1)$ for every $a\ge2$.
+**Theorem 2 (proof; also in Lean, see Section 12).** $d(2,b)=b/(2b-1)$ for every $b\ge2$, and $d(a,2)=a/(2a-1)$ for every $a\ge2$.
 
 **Theorem 3 (computer-assisted proof).** $d(a,b)=(a+b)/(ab+1)$ in each of the following cases:
 
@@ -342,7 +342,23 @@ None of these searches found a value or a bound for $a\ne b$. They were not exha
 - Check of the proof of Theorem 2, including the term $3N$: Codex (ANS-547, ANS-572).
 - Check of Theorem 3 with a program of its own, and a written-out form of the shrinking argument for the clocks of the next state: Codex (ANS-572).
 - Confirmation review of parts of this text and of the programs, and the code that puts back the missing test in `check_packings.py`: Codex (ANS-577).
+- The Lean proof of Theorems 1 and 2 (version 2): Claude.
 - This text: Claude.
+
+## 12 The Lean proof of Theorems 1 and 2
+
+The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only. Theorems 3 and 4 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4 to 6.
+
+**The form of the statements.** The density $d(a,b)$ is not defined in Lean. Both theorems are stated as inequalities for the number $X$ of covered cells in every square of $N\times N$ cells.
+
+- Theorem 1: for all $a,b\ge2$ there is a maximal packing with $(ab+1)X\le(a+b)N^2+(a+b)(ab+1)N$ for every square, one with $(2b-1)X\le bN^2+b(2b-1)N$, and one with $(2a-1)X\le aN^2+a(2a-1)N$.
+- Theorem 2: for $b\ge2$ every maximal packing for $(2,b)$ has $(2b-1)X\ge b(N^2-3N)$ for every square, and some maximal packing satisfies the second inequality above; the same for $(a,2)$, by transposition.
+
+The values of the densities follow with $N\to\infty$. This last step is not in Lean.
+
+**Two differences from the text.** For the packing S, Section 2 shows that the columns have no long empty run by multiplying the residues by $-b$; the Lean proof uses a direct case distinction on the residue. In the lower bound, Section 3 estimates the number of vertical bars cut by the border by $2N$ for the whole square; the Lean proof counts column by column, with at most two such bars in each column. The term $3N$ is the same.
+
+The folder `lean` has its own README, with the correspondence of the definitions and the versions of Lean and Mathlib.
 
 ## References
 
@@ -354,4 +370,5 @@ None of these searches found a value or a bound for $a\ne b$. They were not exha
 
 ## Changes
 
+- 2026-12-24 (version 2): Lean proof of Theorems 1 and 2 (`lean/`); Section 12, and the statements about the Lean proof in the status note, at Theorems 1 and 2, in Section 11 and in `README.md`.
 - 2026-12-24 (version 1): first version.
