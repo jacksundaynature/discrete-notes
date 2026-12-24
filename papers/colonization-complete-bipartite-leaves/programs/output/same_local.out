@@ -1,0 +1,1 @@
+local cases 306959 failures {'D1': 0, 'i': 0, 'E1': 0, 'E3': 0, 'p': 0, 'fin': 0, 'chain': 0} min of the final estimate 1.0645 at a,b,L2,D1,rho,l,i= (3, 3, 1, 6, 0, 1, 2) control (i bound with +v): 36305

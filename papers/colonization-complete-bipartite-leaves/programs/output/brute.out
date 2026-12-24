@@ -1,0 +1,4 @@
+n=5 graphs=1 orders=44 mismatches with scan.py=0
+n=6 graphs=5 orders=924 mismatches with scan.py=0
+n=7 graphs=12 orders=12156 mismatches with scan.py=0
+star K_{1,6}: margins ['1', '1', '1', '1', '1', '1']

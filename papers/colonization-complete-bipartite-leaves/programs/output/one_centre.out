@@ -1,0 +1,10 @@
+rate bounds: (119511, 0)
+control, extras >= min(alpha,2g)/alpha: (119511, 258)
+control, B-births before c >= 1+1/100: (119511, 891)
+control, star slots (i+1)/D: (119511, 3971)
+(*) : (31755, 0, (1.125, 1, 2, 1, 1))
+(*) control g/(alpha+2): (31755, 1214, (0.5454545454545454, 10, 2, 10, 1))
+(*) control 0.8*y: (31755, 8, (0.9, 1, 2, 1, 1))
+  product comparison fails at alpha,t = 1 1 1/2
+  product comparison fails at alpha,t = 2 2 8/9
+product comparison failures, alpha<200: 2

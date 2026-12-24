@@ -1,0 +1,2 @@
+b in [2, 3, 4, 5] L in [1, 2, 3, 4, 5]: cases=81650 inequality<1: 0 min=(1.2, 2, 5, 1, 5, 0, -4, 0, 0) | local cases=25 with t<a-1: 0 min there=(2.8935, 2, 2, 1, 1, 0, 1, 2, 1)
+b in [2, 3, 4] L in [1, 2, 3, 8, 20, 45]: cases=3901581 inequality<1: 0 min=(2.8935, 2, 2, 1, 1, 0, 1, 2, 1) | local cases=988 with t<a-1: 0 min there=(2.8935, 2, 2, 1, 1, 0, 1, 2, 1)

@@ -1,0 +1,7 @@
+Lemma 5.1 (b>=a): cases 10725 unexpected: 0 exceptions [(1, 'e=0', 'f=1'), (2, 'e=0', 'f=1'), (2, 'e=0', 'f=2', 'a=3')]
+Lemma 6.1 (a>b): cases 62580 bad 0 control (K-b): 1331
+shape of y_g, 6<=a<=60, a>=2b: mismatches 0
+P_t>=1 and cond3, 20<=a<=60, a>=2b: failures 0
+(4,2) bound: max p(t/K)^2 = 0.29375515303997485 (3, 4, 3, 4) <=3/8: True
+end to end b>=a, n<=13: graphs=120 truth<bound=0 bound<j!/N^j=0 control bound*1.25 truth<bound=120
+estimate at a=20: b=2: 4.414  b=10: 0.331; min over 20<=a<=400: 0.331

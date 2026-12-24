@@ -1,0 +1,8 @@
+(G) 3<=D<=26: (128880, 0, 0, 0.78229, (26, 3, 25, 2))
+control y=0.3+1/D1: (46251, 0, 641, 1.2197, (20, 4, 19, 3))
+control D>=2 and t<=D2: (7502, 0, 33, 1.3121, (12, 2, 11, 2))
+Gamma(3,t)<=0.62: tail from t0=83; max for t<t0 = 0.60886; ok=True
+Gamma(5,t)<=0.55: tail from t0=15; max for t<t0 = 0.51030; ok=True
+Gamma(8,t)<=0.5: tail from t0=11; max for t<t0 = 0.46572; ok=True
+m=2, D1=3: max t<=12 = 0.60334 <=0.7: True
+0.62*(5/4)^5/4 = 0.4730224609375
