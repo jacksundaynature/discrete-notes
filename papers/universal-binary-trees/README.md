@@ -2,6 +2,8 @@
 
 *The size of a smallest universal binary tree and the number of ordered factorizations* ([paper.md](paper.md)). Let u(n) be the least number of leaves of a rooted binary tree that contains every rooted binary tree with n leaves. The note connects a known inequality for u(n) with the partial sums F(n) of the numbers of ordered factorizations (A173382), shows that u(n) = F(n) exactly for n ≤ 10 and n = 12, and gives the values of u(n) for 12 ≤ n ≤ 20. Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
+**Change of 2026-12-25, without a new version.** `lean/README.md` updates its mention of the Lean proof for AMR-2026-062, which now proves that an unrooted binary tree is determined by its quartets. The version number, `paper.md` and `lean/UBT.lean` are unchanged.
+
 **Changes in version 3.** Version 3 adds a proof of Theorem 1 and Lemma 2 in the proof assistant Lean (folder `lean`, Section 10 of the paper). The text of the theorems and proofs is unchanged. The Lean proof has not been reviewed.
 
 **Changes in version 2.** Version 1 missed an earlier record, doi:10.5281/zenodo.24567082 (2026-11-26), which treats a more general form of the construction in Proposition 9. Version 2 cites it and adds Proposition 10: the construction of the record has the same number of leaves for n ≤ 32 and fewer for n = 33 (154 instead of 155). The theorems are unchanged. The changes have not been reviewed.
