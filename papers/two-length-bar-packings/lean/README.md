@@ -16,7 +16,7 @@ The density d(a,b) is a lower density and is not defined in the file. Both theor
 | `BarPackings.upper_bound_S` | For a, b ≥ 2, the packing S of Section 2 is maximal, and every square has `(ab + 1) X ≤ (a + b) N² + (a + b)(ab + 1) N`. |
 | `BarPackings.theorem1` | Theorem 1: maximal packings for the three terms (a+b)/(ab+1), b/(2b-1) and a/(2a-1). |
 
-Theorems 3 and 4 (computer-assisted) and Conjecture 5 are not formalized.
+Theorem 3 (computer-assisted) and Conjecture 5 are not formalized. Since version 5 of the report, the bounds of Theorem 4 (computer-assisted) are proved in the folder `Theorem4`, which has its own README, build script and checksums ([`Theorem4/README.md`](Theorem4/README.md)). That proof has not been reviewed either.
 
 ## Definitions
 
