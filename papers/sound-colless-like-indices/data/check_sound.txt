@@ -1,0 +1,23 @@
+f = 1: 48 leaves, (2, 3, 2, 4) and (4, 4, 3), size 69
+f = d: 48 leaves, (2, 3, 2, 4) and (4, 4, 3), size 68
+f = d^2: 24 leaves, (2, 2, 2, 3) and (4, 3, 2), size 100
+f = 2^d: 6 leaves, (2, 3) and (3, 2), size 26
+f = d^2+d/3: 48 leaves, (2, 2, 2, 2, 3) and (3, 4, 2, 2), size 230
+f = f(0),f(2),f(3),f(4)=4,2,8,3: 192 leaves, (2, 4, 2, 3, 4) and (3, 2, 4, 4, 2), size 1064
+f = f(0),f(2),f(3),f(4)=15,15,20,12: 576 leaves, (2, 4, 2, 2, 2, 3, 3) and (3, 2, 2, 2, 3, 4, 2), size 14639
+f = f(0),f(2),f(3),f(4)=6,15,0,12: 144 leaves, (2, 2, 3, 3, 4) and (3, 2, 4, 2, 3), size 1341
+f = f(0),f(2),f(3),f(4)=13,0,14,8: 96 leaves, (2, 2, 4, 3, 2) and (4, 3, 2, 4), size 1504
+f = f(0),f(2),f(3),f(4)=7,3,10,0: 144 leaves, (2, 2, 3, 4, 3) and (3, 2, 2, 2, 3, 2), size 1537
+f = f(0),f(2),f(3),f(4)=0,20,17,0: 192 leaves, (2, 2, 3, 2, 4, 2) and (4, 2, 2, 2, 2, 3), size 2288
+D = (2, 3) sum of 1/d = 5/6 words 815
+D = (2, 3, 6) sum of 1/d = 1 words 3020
+D = (2, 4, 8, 16, 32, 64) sum of 1/d = 63/64 words 1968
+D = (3, 4, 5, 6) sum of 1/d = 19/20 words 1680
+D = (2, 3, 7, 43) sum of 1/d = 1805/1806 words 2623
+D = (3, 4, 6, 7, 10) sum of 1/d = 139/140 words 1860
+D = (12, '...', 30) sum of 1/d = 2271118025257/2329089562800 words 510
+d^2 and d^3 at once: (48, (2, 2, 2, 2, 3), (6, 2, 2, 2))
+1 and d^2 at once: (56, (2, 2, 2, 7), (14, 4))
+1, d^2 and d^3 at once, up to 3000 leaves: None
+ALL OK 60053
+{'collision over {2,3,4} with the same number of leaves': 11, 'same number of leaves, different words': 11, 'index of the tree is 0, not fully symmetric': 11, '2^-s+3^-s+4^-s>1 for s=27/25': 1, 'number of words >= (X/4)^(27/25)': 60000, 'construction for D has no collision': 7, 'sum of 1/d at most 1': 7, 'd^2 and d^3': 1, '1 and d^2': 1, '1, d^2, d^3': 1, '[MRR] example 11': 1, 'r^2=2, degrees 8,10,12': 1}

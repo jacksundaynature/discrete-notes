@@ -1,0 +1,5 @@
+FAIL rows at the same height: disjoint (2, 4)
+FAIL rows at the same height: different words, different (n,x) (4, (4,), (2, 2))
+FAIL R(d)<d^2 already for d>=20 (20, 409, 400)
+FAIL table with a wrong entry: disjoint (2, 7)
+control: {'rows at the same height: disjoint': 99, 'rows at the same height: different words, different (n,x)': 4314, 'R(d)<d^2 already for d>=20': 6, 'table with a wrong entry: disjoint': 1}

@@ -1,0 +1,4 @@
+FAIL construction for D has no collision (2, 3, 4) sum 13/12 (192, (2, 2, 3, 2, 2, 4), (4, 4, 4, 3))
+FAIL collision for 300-bit random values
+FAIL collision for the pair (d^2,d^3) below 48 leaves
+control: {'construction for D has no collision': 2, 'collision for 300-bit random values': 1, 'collision for the pair (d^2,d^3) below 48 leaves': 1}

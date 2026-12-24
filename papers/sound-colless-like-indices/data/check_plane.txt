@@ -1,0 +1,6 @@
+rows: 97985 words with at most 1500 leaves, letters up to 1500
+table (d,a,b): (2,0,0) (3,0,2) (4,2,0) (5,2,3) (6,0,3) (7,3,6) (8,2,4) (9,5,3) (10,4,5) (11,6,5) (12,2,6) (13,8,8) (14,5,12) (15,5,10) (16,8,4) (17,3,10) (18,6,14) (19,7,18) (20,8,16) (21,10,17) (22,11,7) (23,13,6) (24,6,15) (25,13,14) (26,13,10)
+table: 64682 words with at most 1500 leaves, letters up to 26
+R(26) = 676 and 26^2 = 676
+ALL OK 245766
+{'rows: inside the unit square': 399, 'rows: disjoint': 79401, 'rows: different words, different (n,x)': 97985, 'table: inside the unit square': 25, 'table: disjoint': 300, 'table: different words, different (n,x)': 64682, 'R(d)<d^2 for 27<=d<=3000': 2974}
