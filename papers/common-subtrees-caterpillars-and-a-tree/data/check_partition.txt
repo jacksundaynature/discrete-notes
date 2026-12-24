@@ -1,0 +1,8 @@
+tree of Section 3, r 3 leaves 12 (|L|,|M|,|H|) (5, 2, 5) bounds 5 2 5
+tree of Section 3, r 4 leaves 29 (|L|,|M|,|H|) (12, 5, 12) bounds 12 5 12
+tree of Section 3, r 5 leaves 70 (|L|,|M|,|H|) (29, 12, 29) bounds 29 12 29
+tree of Section 3, r 6 leaves 169 (|L|,|M|,|H|) (70, 29, 70) bounds 70 29 70
+tree of Section 3, r 7 leaves 408 (|L|,|M|,|H|) (169, 70, 169) bounds 169 70 169
+random trees by r: [(2, 27), (3, 489), (4, 659), (5, 822), (6, 1037), (7, 1156), (8, 1085), (9, 546), (10, 148), (11, 24), (12, 7)] no exception for r>=3
+all rooted trees with 12 leaves and r=3: 52920 largest |L|,|M|,|H| [5, 2, 5]
+CONTROL: with chains of r instead of r-1 leaves in top and bottom: 107 exceptions in 2000

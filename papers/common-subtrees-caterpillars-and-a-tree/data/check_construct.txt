@@ -1,0 +1,10 @@
+R(a,d): D(a,d) leaves, a and d steps, for 1<=a,d<=5
+m 4 leaves 5 largest agreement set 3 (from the definition: 3)
+m 5 leaves 12 largest agreement set 4 (from the definition: 4)
+m 6 leaves 29 largest agreement set 5 (from the definition: 5)
+m 7 leaves 70 largest agreement set 6 (from the definition: 6)
+m 8 leaves 169 largest agreement set 7 (from the definition: not computed)
+m 9 leaves 408 largest agreement set 8 (from the definition: not computed)
+CONTROL m 5 leaves 12 largest agreement set 6
+CONTROL m 6 leaves 29 largest agreement set 8
+CONTROL m 7 leaves 70 largest agreement set 10

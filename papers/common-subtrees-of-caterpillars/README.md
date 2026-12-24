@@ -11,7 +11,7 @@
 | Theorem 1, lower bound (Proposition 8) | proof | Section 4, by hand; the bound was known (Humphries, 2008) | ANS-587 |
 | Theorems 2, 3, Corollary 4 | proof | Section 5, by hand | ANS-587 |
 | Results of Humphries in Sections 1 and 7 | literature | read by the reviewer only, in ANS-581 and ANS-587 | not read by us |
-| Bounds of Kleinman (2012) for two caterpillars, Sections 1 and 7 (version 3) | literature | Theorem 4.1.8 and the definition of f_C, quoted in review reports on a later note (ANS-616, ANS-622, not yet published) | not read by us |
+| Bounds of Kleinman (2012) for two caterpillars, Sections 1 and 7 (version 3) | literature | Theorem 4.1.8 and the definition of f_C, quoted in review reports on a later note ([ANS-616](../../reviews/ANS-616-codex-onecat-pell.md), [ANS-622](../../reviews/ANS-622-codex-onecat-v3.md), on [AMR-2026-062](../common-subtrees-caterpillars-and-a-tree/paper.md)) | not read by us |
 | Section 6 | computation | the programs below | in part, with a separate program, in ANS-587 |
 | Numbers of common quartets in Section 7 | computation | `compare_quartets.py` | ANS-587 |
 | Lemma 5, Theorem 2, Proposition 8 (lower bound of Theorem 1), Theorem 3, a second time | Lean | `lean/Caterpillars.lean`: `lemma5`, `kappa_upper`, `prop8`, `theorem3` | not reviewed; compiled twice by Claude |

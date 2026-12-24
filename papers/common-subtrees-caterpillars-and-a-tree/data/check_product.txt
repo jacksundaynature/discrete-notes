@@ -1,0 +1,13 @@
+r-2 = 1 orders 2 types 2 leaves 4 largest agreement set 4 <= 4
+  CONTROL without reversals: largest agreement set at least 4
+r-2 = 1 orders 3 types 3 leaves 8 largest agreement set 4 <= 4
+  CONTROL without reversals: largest agreement set at least 5
+r-2 = 1 orders 3 types 4 leaves 16 largest agreement set 4 <= 4
+  CONTROL without reversals: largest agreement set at least 5
+r-2 = 2 orders 2 types 2 leaves 25 largest agreement set 5 <= 5
+  CONTROL without reversals: largest agreement set at least 6
+r-2 = 3 orders 2 types 2 leaves 144 largest agreement set 6 <= 6
+  CONTROL without reversals: largest agreement set at least 7
+r-2 = 2 orders 3 types 3 leaves 125 largest agreement set 5 <= 5
+  CONTROL without reversals: largest agreement set at least 6
+random instances 600 : the levels of all types together separate all leaves, and each chain has at most p_(r+1) leaves

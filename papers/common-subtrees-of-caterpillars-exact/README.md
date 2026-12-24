@@ -14,7 +14,7 @@
 | Section 4 | computation | the programs below | in part, with separate programs, in ANS-599 |
 | Results of Snir and Yuster | literature | Section 5 of arXiv:2602.23096v1, read by us | ANS-599 |
 | Results of Humphries | literature | read by the reviewer only, in ANS-581, ANS-587 and ANS-599 | not read by us |
-| Bounds of Kleinman (2012) for two caterpillars (version 2) | literature | Theorem 4.1.8 and the definition of f_C, quoted in review reports on a later note (ANS-616, ANS-622, not yet published) | not read by us |
+| Bounds of Kleinman (2012) for two caterpillars (version 2) | literature | Theorem 4.1.8 and the definition of f_C, quoted in review reports on a later note ([ANS-616](../../reviews/ANS-616-codex-onecat-pell.md), [ANS-622](../../reviews/ANS-622-codex-onecat-v3.md), on [AMR-2026-062](../common-subtrees-caterpillars-and-a-tree/paper.md)) | not read by us |
 
 [ANS-599](../../reviews/ANS-599-codex-kappa-k.md), [ANS-587](../../reviews/ANS-587-codex-kappa.md) and [ANS-581](../../reviews/ANS-581-codex-multik.md) are by OpenAI Codex. They do not certify priority. None of them covers version 2 of this note.
 

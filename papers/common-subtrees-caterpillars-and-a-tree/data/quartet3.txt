@@ -1,0 +1,19 @@
+n 2 pi2 ranks 0 1 splits
+n 3 pi2 ranks 1 2 0 splits
+n 4 pi2 ranks 2 3 1 0 splits 6
+n 5 pi2 ranks 3 4 2 1 0 splits 9 d
+n 6 pi2 ranks 3 5 2 1 0 4 splits 9 12 1b
+n 7 pi2 ranks 4 6 2 1 0 5 3 splits 36 12 24 3e
+n 8 pi2 ranks 5 7 2 1 0 6 4 3 splits 49 6d 24 41 7d
+n 9 pi2 ranks 5 8 2 1 4 6 3 7 0 splits c9 ed 24 41 88 fd
+n 10 pi2 ranks 1 9 4 6 2 7 3 5 0 8 splits 1b6 92 124 1be 82 104 1fe
+quartet3 11: all sizes up to 11 were tried; largest 10; structures by n: 2:1 3:3 4:32 5:544 6:9632 7:116768 8:563216 9:537712 10:192 11:0
+n 2 pi2 ranks 0 1 splits
+n 3 pi2 ranks 1 2 0 splits
+n 4 pi2 ranks 2 3 1 0 splits 6
+n 5 pi2 ranks 3 4 2 1 0 splits 9 d
+n 6 pi2 ranks 4 5 2 1 0 3 splits 16 12 1e
+n 7 pi2 ranks 5 6 2 1 0 4 3 splits 29 2d 21 3d
+n 8 pi2 ranks 6 7 2 1 4 3 5 0 splits 6d 21 69 29 7d
+n 9 pi2 ranks 7 8 2 1 4 5 3 6 0 splits d9 dd 41 c9 49 fd
+quartet3 10 cat: all sizes up to 10 were tried; largest 9; structures by n: 2:1 3:3 4:32 5:544 6:8224 7:75680 8:259744 9:259744 10:0
