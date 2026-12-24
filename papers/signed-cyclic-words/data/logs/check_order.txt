@@ -1,0 +1,43 @@
+l 3 J <= 8
+  ('(D1) one result, increasing', True) 486
+  ('(D2) = final word; pairs lost 0', True) 486
+  ('(D3)', True) 486
+l 4 J <= 8
+  ('(D1) one result, increasing', True) 7542
+  ('(D2) = final word; pairs lost 0', True) 6022
+  ('(D2) = final word; pairs lost 1', True) 1520
+  ('(D3)', True) 7542
+  ('control: without the second inequality', False) 1072
+  ('control: without the second inequality', True) 448
+l 5 J <= 5
+  ('(D1) one result, increasing', True) 17580
+  ('(D2) = final word; pairs lost 0', True) 10230
+  ('(D2) = final word; pairs lost 1', True) 7350
+  ('(D3)', True) 17580
+  ('control: without the second inequality', False) 3600
+  ('control: without the second inequality', True) 3750
+l 6 J <= 4
+  ('(D1) one result, increasing', True) 47170
+  ('(D2) = final word; pairs lost 0', True) 19936
+  ('(D2) = final word; pairs lost 1', True) 25356
+  ('(D2) = final word; pairs lost 2', True) 1878
+  ('(D3)', True) 47170
+  ('control: without the second inequality', False) 9726
+  ('control: without the second inequality', True) 17508
+l 7 J <= 3
+  ('(D1) one result, increasing', True) 67760
+  ('(D2) = final word; pairs lost 0', True) 23086
+  ('(D2) = final word; pairs lost 1', True) 37898
+  ('(D2) = final word; pairs lost 2', True) 6776
+  ('(D3)', True) 67760
+  ('control: without the second inequality', False) 10094
+  ('control: without the second inequality', True) 34580
+l 8 J <= 2
+  ('(D1) one result, increasing', True) 48222
+  ('(D2) = final word; pairs lost 0', True) 16606
+  ('(D2) = final word; pairs lost 1', True) 25840
+  ('(D2) = final word; pairs lost 2', True) 5680
+  ('(D2) = final word; pairs lost 3', True) 96
+  ('(D3)', True) 48222
+  ('control: without the second inequality', False) 2976
+  ('control: without the second inequality', True) 28640

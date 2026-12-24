@@ -1,0 +1,81 @@
+l 2 J <= 8
+  ('(C2)', True) 2
+  ('(C3) closed form', True) 2
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 2
+  ('(C5) explicit form for rho=1', True) 2
+  ('control (C3): rho in place of rho+1', True) 2
+l 3 J <= 8
+  ('(C2)', True) 6
+  ('(C3) closed form', True) 6
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 6
+  ('(C5) explicit form for rho=1', True) 6
+  ('control (C3): rho in place of rho+1', True) 6
+l 4 J <= 12
+  ('(C1) final boundaries', True) 4536
+  ('(C1) iff, unique', True) 4550
+  ('(C2)', True) 14
+  ('(C3) closed form', True) 14
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 14
+  ('(C5) explicit form for rho=1', True) 12
+  ('control (C1): unique without the second inequality', False) 3576
+  ('control (C1): unique without the second inequality', True) 974
+  ('control (C1): wrong new value', False) 3000
+  ('control (C1): wrong new value', True) 1536
+  ('control (C3): rho in place of rho+1', False) 12
+  ('control (C3): rho in place of rho+1', True) 2
+l 5 J <= 6
+  ('(C1) final boundaries', True) 13440
+  ('(C1) iff, unique', True) 13720
+  ('(C2)', True) 30
+  ('(C3) closed form', True) 30
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 30
+  ('(C5) explicit form for rho=1', True) 20
+  ('control (C1): unique without the second inequality', False) 7350
+  ('control (C1): unique without the second inequality', True) 6370
+  ('control (C1): wrong new value', False) 8440
+  ('control (C1): wrong new value', True) 5000
+  ('control (C3): rho in place of rho+1', False) 20
+  ('control (C3): rho in place of rho+1', True) 10
+l 6 J <= 4
+  ('(C1) final boundaries', True) 25356
+  ('(C1) iff, unique', True) 28960
+  ('(C2)', True) 62
+  ('(C3) closed form', True) 62
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 32
+  ('(C5) explicit form for rho=1', True) 30
+  ('control (C1): unique without the second inequality', False) 8808
+  ('control (C1): unique without the second inequality', True) 20152
+  ('control (C1): wrong new value', False) 13716
+  ('control (C1): wrong new value', True) 11640
+  ('control (C3): rho in place of rho+1', False) 60
+  ('control (C3): rho in place of rho+1', True) 2
+  ('control (C4): the same for l>2rho+3', False) 30
+l 7 J <= 3
+  ('(C1) final boundaries', True) 37898
+  ('(C1) iff, unique', True) 50400
+  ('(C2)', True) 126
+  ('(C3) closed form', True) 126
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 84
+  ('(C5) explicit form for rho=1', True) 42
+  ('control (C1): unique without the second inequality', False) 8218
+  ('control (C1): unique without the second inequality', True) 42182
+  ('control (C1): wrong new value', False) 16436
+  ('control (C1): wrong new value', True) 21462
+  ('control (C3): rho in place of rho+1', False) 112
+  ('control (C3): rho in place of rho+1', True) 14
+  ('control (C4): the same for l>2rho+3', False) 42
+l 8 J <= 2
+  ('(C1) final boundaries', True) 25840
+  ('(C1) iff, unique', True) 39990
+  ('(C2)', True) 254
+  ('(C3) closed form', True) 254
+  ('(C4) all start words = no loss + one loss, l<=2rho+3', True) 58
+  ('(C5) explicit form for rho=1', True) 56
+  ('control (C1): unique without the second inequality', False) 2608
+  ('control (C1): unique without the second inequality', True) 37382
+  ('control (C1): wrong new value', False) 6608
+  ('control (C1): wrong new value', True) 19232
+  ('control (C3): rho in place of rho+1', False) 56
+  ('control (C3): rho in place of rho+1', True) 198
+  ('control (C4): the same for l>2rho+3', False) 180
+  ('control (C4): the same for l>2rho+3', True) 16

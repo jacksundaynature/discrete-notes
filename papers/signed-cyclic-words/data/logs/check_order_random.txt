@@ -1,0 +1,12 @@
+('pairs lost 0', True) 11212
+('pairs lost 1', True) 22225
+('pairs lost 2', True) 22809
+('pairs lost 3', True) 18357
+('pairs lost 4', True) 13492
+('pairs lost 5', True) 9081
+('pairs lost 6', True) 5053
+('pairs lost 7', True) 2282
+('pairs lost 8', True) 795
+('pairs lost 9', True) 174
+('pairs lost 10', True) 20
+('pairs lost 11', True) 2

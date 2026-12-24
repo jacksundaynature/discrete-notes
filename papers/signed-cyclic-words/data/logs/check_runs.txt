@@ -1,0 +1,61 @@
+l 2 J <= 12
+  ('(R1)', True) 26
+  ('(R2)', True) 26
+  ('(R3)', True) 26
+  ('(R4)', True) 2
+  ('control (R2)', True) 26
+  ('control (R4): 1-pq', True) 2
+  ('control (R4): all start words', True) 2
+l 3 J <= 10
+  ('(R1)', True) 726
+  ('(R2)', True) 726
+  ('(R3)', True) 726
+  ('(R4)', True) 6
+  ('control (R2)', False) 330
+  ('control (R2)', True) 396
+  ('control (R4): 1-pq', True) 6
+  ('control (R4): all start words', True) 6
+l 4 J <= 7
+  ('(R1)', True) 5320
+  ('(R2)', True) 4248
+  ('(R3)', True) 5320
+  ('(R4)', True) 14
+  ('control (R2)', False) 2464
+  ('control (R2)', True) 1784
+  ('control (R4): 1-pq', False) 2
+  ('control (R4): 1-pq', True) 12
+  ('control (R4): all start words', False) 12
+  ('control (R4): all start words', True) 2
+l 5 J <= 5
+  ('(R1)', True) 17580
+  ('(R2)', True) 10230
+  ('(R3)', True) 17580
+  ('(R4)', True) 30
+  ('control (R2)', False) 6250
+  ('control (R2)', True) 3980
+  ('control (R4): 1-pq', False) 10
+  ('control (R4): 1-pq', True) 20
+  ('control (R4): all start words', False) 20
+  ('control (R4): all start words', True) 10
+l 6 J <= 4
+  ('(R1)', True) 47170
+  ('(R2)', True) 19936
+  ('(R3)', True) 47170
+  ('(R4)', True) 62
+  ('control (R2)', False) 12294
+  ('control (R2)', True) 7642
+  ('control (R4): 1-pq', False) 32
+  ('control (R4): 1-pq', True) 30
+  ('control (R4): all start words', False) 60
+  ('control (R4): all start words', True) 2
+l 7 J <= 3
+  ('(R1)', True) 67760
+  ('(R2)', True) 23086
+  ('(R3)', True) 67760
+  ('(R4)', True) 126
+  ('control (R2)', False) 14812
+  ('control (R2)', True) 8274
+  ('control (R4): 1-pq', False) 84
+  ('control (R4): 1-pq', True) 42
+  ('control (R4): all start words', False) 112
+  ('control (R4): all start words', True) 14
