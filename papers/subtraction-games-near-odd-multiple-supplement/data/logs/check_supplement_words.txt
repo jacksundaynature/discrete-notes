@@ -1,0 +1,17 @@
+classes: 1984, T=1: 120, T>=2: 1864
+(H), t=0: exactly unit 0 fails | True | 1984
+(H), t>=1 | True | 11348
+(R) from X_T to X_T | True | 1984
+(R) from X_t to X_(t+1) | True | 11348
+Lemma 3 of Part I | True | 13332
+control: (R) from X_t to X_(t+2) | False | 9364
+control: anchor moved by 1 | False | 1984
+control: exchange of u-1 letters | False | 1984
+control: first word without the exchange | False | 1984
+first word | True | 1984
+last difference of X_(T-1) and X_T, T=1 | True | 120
+last difference of X_(T-1) and X_T, T>=2 | True | 1864
+phase, length below (t+2)h | True | 13332
+the gaps smaller than N are consecutive | True | 1984
+the word (3) is X_0 with the exchange | True | 1984
+failures: 0 {}

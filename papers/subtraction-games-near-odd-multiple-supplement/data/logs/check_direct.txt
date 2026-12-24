@@ -1,0 +1,10 @@
+classes for the smallest c: 1071  last wrong M minus T: {-4: 213, -3: 292, -2: 348, -1: 142, 0: 76}
+Proposition B | True | 29640
+Theorem A, a<=16, N<=5 | T=1 | True | 616
+Theorem A, a<=16, N<=5 | T>=2 | True | 3864
+Theorem A, random | T=1 | True | 38
+Theorem A, random | T>=2 | True | 962
+control: Proposition B with f=-1 | False | 2223
+control: l+1 | False | 5480
+control: the general formula for T=1 | False | 654
+differences: 0 []
