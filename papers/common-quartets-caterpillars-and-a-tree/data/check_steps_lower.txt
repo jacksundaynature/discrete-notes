@@ -1,0 +1,44 @@
+m 4 k 3 leaves 7 largest 0 {'sets': 0, 'mixed': 0, 'doubled': 0, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 5 k 3 leaves 26 largest 4 {'sets': 6426, 'mixed': 5940, 'doubled': 5940, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 4 k 4 leaves 11 largest 0 {'sets': 0, 'mixed': 0, 'doubled': 0, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 4 k 5 leaves 19 largest 0 {'sets': 0, 'mixed': 0, 'doubled': 0, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 6 k 3 leaves 147 random 44 of them largest 5 {'sets': 161478, 'mixed': 160960, 'doubled': 160960, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 5 k 4 leaves 110 random 44 of them largest 4 {'sets': 59329, 'mixed': 53130, 'doubled': 53130, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 7 k 3 leaves 842 random 44 of them largest 6 {'sets': 308447, 'mixed': 308433, 'doubled': 266726, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 6 k 3 leaves 147 random 44 of them largest 5 {'sets': 167118, 'mixed': 166672, 'doubled': 164592, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 5 k 4 leaves 110 random 44 of them largest 4 {'sets': 58550, 'mixed': 52440, 'doubled': 52440, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 7 k 3 leaves 842 random 44 of them largest 6 {'sets': 424734, 'mixed': 424693, 'doubled': 387070, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 6 k 3 leaves 147 random 44 of them largest 5 {'sets': 159976, 'mixed': 159372, 'doubled': 159372, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 5 k 4 leaves 110 random 44 of them largest 4 {'sets': 59659, 'mixed': 53361, 'doubled': 53361, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 7 k 3 leaves 842 random 44 of them largest 6 {'sets': 266734, 'mixed': 266713, 'doubled': 225811, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 6 k 3 leaves 147 random 44 of them largest 5 {'sets': 173257, 'mixed': 172023, 'doubled': 167851, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 5 k 4 leaves 110 random 44 of them largest 4 {'sets': 57103, 'mixed': 49725, 'doubled': 49725, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+m 7 k 3 leaves 842 random 44 of them largest 6 {'sets': 323241, 'mixed': 323172, 'doubled': 284351, 'bad1': 0, 'bad2': 0, 'bad3': 0, 'bad4': 0, 'bad5': 0}
+CONTROL same types m 5 k 3 leaves 26 largest 8 {'sets': 51728, 'mixed': 51242, 'doubled': 51242, 'bad1': 0, 'bad2': 45302, 'bad3': 0, 'bad4': 0, 'bad5': 42334}
+CONTROL same types m 4 k 4 leaves 11 largest 6 {'sets': 187, 'mixed': 135, 'doubled': 135, 'bad1': 0, 'bad2': 135, 'bad3': 0, 'bad4': 0, 'bad5': 187}
+
+ m  q=2^(k-2)   new lower bound x_q+1      kappa_k(m)              p_(m-3)^q+1        p_(m-1)^q+1
+ 4   1                            6                      6                      2                        6  larger: equal
+ 4   2                            8                     10                      2                       26  larger: kappa
+ 4   4                           12                     18                      2                      626  larger: kappa
+ 4   8                           20                     34                      2                   390626  larger: kappa
+ 5   1                           13                     13                      3                       13  larger: equal
+ 5   2                           27                     81                      5                      145  larger: kappa
+ 5   4                          111                   2305                     17                    20737  larger: kappa
+ 5   8                         1791                1114113                    257                429981697  larger: kappa
+ 6   1                           30                     22                      6                       30  larger: x
+ 6   2                          148                    298                     26                      842  larger: kappa
+ 6   4                         3688                  41554                    626                   707282  larger: kappa
+ 6   8                      2304688              502211746                 390626             500246412962  larger: kappa
+ 7   1                           71                     33                     13                       71  larger: x
+ 7   2                          843                    769                    145                     4901  larger: x
+ 7   4                       121275                 327681                  20737                 24010001  larger: kappa
+ 7   8                   2514741435            38654705665              429981697          576480100000001  larger: kappa
+ 8   1                          170                     46                     30                      170  larger: x
+ 8   2                         4904                   1626                    842                    28562  larger: x
+ 8   4                      4123484                1640626                 707282                815730722  larger: x
+ 8   8                2916461230244          1129150390626           500246412962       665416609183179842  larger: x
+ 9   1                          409                     61                     71                      409  larger: x
+ 9   2                        28563                   3025                   4901                   166465  larger: x
+ 9   4                    139953943                6158593               24010001              27710263297  larger: x
+ 9   8             3360294148115943         17867029413889        576480100000001    767858691933644783617  larger: x

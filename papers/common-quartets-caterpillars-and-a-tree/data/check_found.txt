@@ -1,0 +1,3 @@
+leaves 18 orders 3 largest common agreement set 3 ; CONTROL after exchanging two leaves of the tree: 141 of 153 have 4 or more
+leaves 18 orders 3 largest common agreement set 3 ; CONTROL after exchanging two leaves of the tree: 135 of 153 have 4 or more
+leaves 18 orders 3 largest common agreement set 3 ; CONTROL after exchanging two leaves of the tree: 141 of 153 have 4 or more

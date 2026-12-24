@@ -1,0 +1,48 @@
+  J 1 n 4 classes 2 2 0 passes
+  J 1 n 4 classes 2 1 1 passes
+J 1 n 4: 2 of 2 class triples pass the necessary condition; states
+  J 1 n 5 classes 2 2 1 passes
+J 1 n 5: 1 of 1 class triples pass the necessary condition; states
+J 1 n 6: 0 of 1 class triples pass the necessary condition; states
+J 1 n 7: 0 of 0 class triples pass the necessary condition; states
+  J 2 n 8 classes 4 4 0 passes
+  J 2 n 8 classes 4 3 1 passes
+  J 2 n 8 classes 4 2 2 passes
+  J 2 n 8 classes 3 3 2 passes
+J 2 n 8: 4 of 4 class triples pass the necessary condition; states 27
+  J 2 n 9 classes 4 4 1 passes
+  J 2 n 9 classes 4 3 2 passes
+  J 2 n 9 classes 3 3 3 passes
+J 2 n 9: 3 of 3 class triples pass the necessary condition; states 47
+  J 2 n 10 classes 4 4 2 passes
+  J 2 n 10 classes 4 3 3 passes
+J 2 n 10: 2 of 2 class triples pass the necessary condition; states 61
+J 2 n 11: 0 of 1 class triples pass the necessary condition; states 66
+J 2 n 12: 0 of 1 class triples pass the necessary condition; states 69
+  J 3 n 17 classes 8 8 1 passes
+  J 3 n 17 classes 8 7 2 passes
+  J 3 n 17 classes 8 6 3 passes
+  J 3 n 17 classes 8 5 4 passes
+  J 3 n 17 classes 7 7 3 passes
+  J 3 n 17 classes 7 6 4 passes
+  J 3 n 17 classes 7 5 5 passes
+  J 3 n 17 classes 6 6 5 passes
+J 3 n 17: 8 of 8 class triples pass the necessary condition; states 855 214
+  J 3 n 18 classes 8 8 2 passes
+  J 3 n 18 classes 8 7 3 passes
+  J 3 n 18 classes 8 6 4 passes
+  J 3 n 18 classes 8 5 5 passes
+  J 3 n 18 classes 7 7 4 passes
+  J 3 n 18 classes 7 6 5 passes
+  J 3 n 18 classes 6 6 6 passes
+J 3 n 18: 7 of 7 class triples pass the necessary condition; states 938 412
+  J 3 n 19 classes 8 8 3 passes
+  J 3 n 19 classes 8 7 4 passes
+  J 3 n 19 classes 8 6 5 passes
+  J 3 n 19 classes 7 7 5 passes
+  J 3 n 19 classes 7 6 6 passes
+J 3 n 19: 5 of 5 class triples pass the necessary condition; states 988 564
+  J 3 n 20 classes 8 8 4 passes
+  J 3 n 20 classes 8 7 5 passes
+  J 3 n 20 classes 8 6 6 passes
+J 3 n 20: 3 of 4 class triples pass the necessary condition; states 1023 681

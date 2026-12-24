@@ -1,0 +1,4 @@
+unchanged proof, steps 9 verified True
+one hint removed: accepted 0 of 48
+empty clause removed: accepted 0 of 1
+satisfiable formula with this proof: accepted 0 of 1
