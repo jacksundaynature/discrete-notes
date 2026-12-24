@@ -23,4 +23,21 @@ RED d 5 n from 250 to 271 built and checked 11 missed [] | slacks met: min 0 max
 DET d 5 n from 390 to 463 built and checked 37 missed [] | slacks met: min 0 max 38 number 37
 ERR d 5 n from 380 to 435 built and checked 28 missed [] | slacks met: min 0 max 26 number 14
 missed in total 0
+small cases 45 codes verified 31
+RED d=4 5:- 6:6 7:7 8:6 9:5 10:6 11:5 12:6
+RED d=5 6:- 8:8 10:5 12:6 14:6 16:6 18:7
+DET d=4 5:- 6:- 7:- 8:- 9:8 10:7 11:7 12:8
+DET d=5 6:- 8:- 10:8 12:7 14:8 16:9 18:10
+ERR d=4 5:- 6:- 7:- 8:- 9:8 10:7 11:8 12:9
+ERR d=5 6:- 8:- 10:8 12:7 14:9 16:9 18:10
+compared with all regular graphs 27 problems 0
+RED codes 71 other codes with slack < 2q 245 violations 0
+cases 1725 failed 0 largest forbidden degree 7
+d 6 - 24 cases 2700 failed 0 still a code with one detector less 0
+d=7, n=24, s=7: True
+d 6 - 9 cases 705 failed 0 still a code with one detector less 0
+d=7, n=24, s=7: True
+d 25 - 45 cases 1653 failed 0 still a code with one detector less 0
+d=7, n=24, s=7: True
+F(d,n)<=d: 22 cases, attained for (d,n) in [(6, 17), (6, 18), (7, 24)]
 ALL CHECKS PASSED

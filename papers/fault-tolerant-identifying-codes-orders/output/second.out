@@ -1,0 +1,20 @@
+control: codes that exist are found 13 of 13
+DET d 4 n 11 s 6 NONE | slack -12 graphs H 0 admissible 0 nodes 0 0.0 s
+DET d 4 n 12 s 7 NONE | slack 1 graphs H 0 admissible 0 nodes 0 0.0 s
+DET d 5 n 12 s 6 NONE | slack 6 graphs H 2 admissible 0 nodes 0 0.0 s
+DET d 5 n 14 s 7 NONE | slack 7 graphs H 2 admissible 1 nodes 865 0.0 s
+DET d 5 n 16 s 8 NONE | slack 8 graphs H 13 admissible 7 nodes 573657 6.0 s
+DET d 5 n 18 s 9 NONE | slack 9 graphs H 10 admissible 7 nodes 79454117 1304.8 s
+ERR d 4 n 11 s 7 NONE | slack -4 graphs H 0 admissible 0 nodes 0 0.0 s
+ERR d 4 n 12 s 8 NONE | slack 4 graphs H 3 admissible 2 nodes 34 0.0 s
+ERR d 5 n 12 s 6 NONE | slack -12 graphs H 0 admissible 0 nodes 0 0.0 s
+ERR d 5 n 14 s 8 NONE | slack 14 graphs H 50 admissible 9 nodes 643 7.8 s
+ERR d 5 n 16 s 8 NONE | slack -16 graphs H 0 admissible 0 nodes 0 0.0 s
+ERR d 5 n 18 s 9 NONE | slack -18 graphs H 0 admissible 0 nodes 0 0.0 s
+RED d 4 n 11 s 4 NONE | slack -8 graphs H 0 admissible 0 nodes 0 0.0 s
+RED d 4 n 12 s 5 NONE | slack -3 graphs H 0 admissible 0 nodes 0 0.0 s
+RED d 5 n 12 s 5 NONE | slack 7 graphs H 8 admissible 3 nodes 3 0.0 s
+RED d 5 n 14 s 5 NONE | slack -1 graphs H 0 admissible 0 nodes 0 0.0 s
+RED d 5 n 16 s 5 NONE | slack -9 graphs H 0 admissible 0 nodes 0 0.0 s
+RED d 5 n 18 s 6 NONE | slack -6 graphs H 0 admissible 0 nodes 0 0.0 s
+problems 0
