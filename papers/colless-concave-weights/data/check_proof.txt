@@ -1,0 +1,4 @@
+Part 1: ALL OK 2243296
+{'Prop2 F>=0': 665445, 'Prop2 strict': 5933, 'X root': 266508, 'X >0': 263310, 'C2 formula': 205458, 'C2c': 41499, 'C2c A+P': 306, 'C2c B+P': 306, 'F>=E': 376475, 'S': 3141, 'G1/b=1': 3198, 'G1 chain': 3198, 'L b=P': 4443, 'C2b': 75051, 'C2a': 88908, 'C3 y<=u': 80163, 'C3 y>=u': 33735, 'C4 shape': 61587, 'C4 r<Q': 27642, 'C4 r>=Q': 33945, 'C2b mid': 651, 'X(iii) b=1,m>=a': 114, 'X(iii) formula': 1245, 'X(ii)b': 515, 'X(ii)a': 520}
+Part 2: ALL OK 16719
+{'hypotheses': 400, 'Lemma 1': 400, 'Theorem E': 7911, 'Theorem E unique': 3609, 'example w': 1, 'example g': 1, 'example concave': 1, 'each hypothesis broken once': 1, 'min(1/10,1/j), n<=60': 1, 'n=5 recursion': 2197, 'n=5': 2197}
