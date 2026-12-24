@@ -7,6 +7,10 @@ folder; Sections 2, 4 and 5).
 * `kappa_upper`: `κ_k(m) ≤ 2^k (m-3)^(2^(k-1)) + 1` for `m ≥ 5`.
 * `prop8`      : `κ_2(m) > (m-1)^2 - 4` for `m ≥ 4` (the grid of Section 4).
 * `theorem3`   : `κ_k(m) > N_{2^(k-1)}` for `k ≥ 2`, `m ≥ 4`.
+* `forces_sq`, `forces_pow` : the recursion `κ_(k+1)(m) - 1 ≤ (κ_k(m) - 1)^2` behind
+  Corollary 4(b), with the theorem of Erdős and Szekeres (`erdos_szekeres`).
+* `amr053_theorem1` : Theorem 1 of the companion report AMR-2026-053, which follows from
+  `theorem3`.
 
 Correspondence with Sections 1 and 2 of the report:
 
@@ -1498,6 +1502,290 @@ theorem theorem3 (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
   obtain ⟨G, hG⟩ := grouped_of_agree hm hπ hS hA
   exact hno S G hG
 
+/-! ### Theorem 1 of AMR-2026-053 -/
+
+lemma Nr_ge {m : ℕ} (hm : 4 ≤ m) : ∀ r, (m - 3) ^ (r + 1) * (m + 1) ≤ Nr m r
+  | 0 => by simp [Nr]
+  | r + 1 => by
+    have := Nr_ge hm r
+    have h : (m - 3) ^ (r + 2) * (m + 1) = (m - 3) * ((m - 3) ^ (r + 1) * (m + 1)) := by ring
+    rw [h]; simp only [Nr]
+    have := Nat.mul_le_mul_left (m - 3) this
+    omega
+
+/-- Restricting caterpillars to a subset of the leaves keeps the property that they agree on
+no `m` leaves. -/
+lemma restrict_noagree {β : Type} [Fintype β] [DecidableEq β] {K m : ℕ}
+    (π : Fin (K + 1) → β → ℕ) (hno : ∀ S : Finset β, S.card = m → ¬ Agree π S)
+    (T : Finset β) (S : Finset ↥T) (hS : S.card = m) :
+    ¬ Agree (fun i (x : ↥T) => π i x.val) S := by
+  intro hA
+  refine hno (S.map (Function.Embedding.subtype _)) (by rw [card_map, hS]) ?_
+  intro i j a ha b hb c hc d hd hab hac had hbc hbd hcd
+  obtain ⟨a', ha', rfl⟩ := mem_map.mp ha
+  obtain ⟨b', hb', rfl⟩ := mem_map.mp hb
+  obtain ⟨c', hc', rfl⟩ := mem_map.mp hc
+  obtain ⟨d', hd', rfl⟩ := mem_map.mp hd
+  have n : ∀ {x y : ↥T}, (Function.Embedding.subtype _ x : β) ≠ Function.Embedding.subtype _ y →
+      x ≠ y := fun h e => h (by rw [e])
+  exact hA i j a' ha' b' hb' c' hc' d' hd' (n hab) (n hac) (n had) (n hbc) (n hbd) (n hcd)
+
+/-- **Theorem 1 of AMR-2026-053.** For `k = K + 1 ≥ 2` and `m ≥ 4` there are `k` caterpillars on
+`(m-3)^(2^(k-1))` leaves that agree on no set of `m` leaves. So `M_k(m) > (m-3)^(2^(k-1))`
+(the report states it for `m ≥ 5`). Here it follows from Theorem 3 of AMR-2026-055, since
+`N_{2^(k-1)} ≥ (m-3)^(2^(k-1))`. -/
+theorem amr053_theorem1 (K m : ℕ) (hK : 1 ≤ K) (hm : 4 ≤ m) :
+    ∃ (β : Type) (_ : Fintype β) (_ : DecidableEq β) (π : Fin (K + 1) → β → ℕ),
+      (∀ i, Function.Injective (π i)) ∧ Fintype.card β = (m - 3) ^ (2 ^ K) ∧
+      ∀ S : Finset β, S.card = m → ¬ Agree π S := by
+  obtain ⟨β, _, _, π, hπ, hcard, hno⟩ := theorem3 K m hK hm
+  have h2 : 2 ≤ 2 ^ K := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ K := Nat.pow_le_pow_right (by norm_num) hK
+  have hle : (m - 3) ^ (2 ^ K) ≤ (univ : Finset β).card := by
+    rw [card_univ, hcard]
+    refine le_trans ?_ (Nr_ge hm (2 ^ K - 2))
+    rw [show 2 ^ K - 2 + 1 = 2 ^ K - 1 by omega]
+    have e : (m - 3) ^ (2 ^ K) = (m - 3) ^ (2 ^ K - 1) * (m - 3) := by
+      rw [← pow_succ]; congr 1; omega
+    rw [e]
+    exact Nat.mul_le_mul_left _ (by omega)
+  obtain ⟨T, -, hT⟩ := exists_subset_card_eq hle
+  refine ⟨↥T, inferInstance, inferInstance, fun i x => π i x.val, fun i x y e =>
+    Subtype.val_injective (hπ i e), by rw [Fintype.card_coe, hT], fun S hS =>
+    restrict_noagree π hno T S hS⟩
+
+/-! ### Corollary 4(b): the recursion `f_{k+1} ≤ f_k^2` -/
+
+section ES
+
+variable {β : Type*} [DecidableEq β]
+
+/-- `C` is increasing for `g` along `f`. -/
+def IncCh (f g : β → ℕ) (C : Finset β) : Prop := ∀ x ∈ C, ∀ y ∈ C, f x < f y → g x < g y
+
+/-- `C` is decreasing for `g` along `f`. -/
+def DecCh (f g : β → ℕ) (C : Finset β) : Prop := ∀ x ∈ C, ∀ y ∈ C, f x < f y → g y < g x
+
+/-- The largest increasing chain in `T` that ends at `x`. -/
+noncomputable def chA (T : Finset β) (f g : β → ℕ) (x : β) : ℕ :=
+  (T.powerset.filter (fun C => IncCh f g C ∧ x ∈ C ∧ ∀ y ∈ C, f y ≤ f x)).sup card
+
+/-- The largest decreasing chain in `T` that ends at `x`. -/
+noncomputable def chD (T : Finset β) (f g : β → ℕ) (x : β) : ℕ :=
+  (T.powerset.filter (fun C => DecCh f g C ∧ x ∈ C ∧ ∀ y ∈ C, f y ≤ f x)).sup card
+
+lemma chA_ge {T : Finset β} {f g : β → ℕ} {x : β} {C : Finset β} (hC : C ⊆ T)
+    (hI : IncCh f g C) (hxC : x ∈ C) (hmax : ∀ y ∈ C, f y ≤ f x) : C.card ≤ chA T f g x :=
+  le_sup (f := card) (mem_filter.mpr ⟨mem_powerset.mpr hC, hI, hxC, hmax⟩)
+
+lemma chD_ge {T : Finset β} {f g : β → ℕ} {x : β} {C : Finset β} (hC : C ⊆ T)
+    (hI : DecCh f g C) (hxC : x ∈ C) (hmax : ∀ y ∈ C, f y ≤ f x) : C.card ≤ chD T f g x :=
+  le_sup (f := card) (mem_filter.mpr ⟨mem_powerset.mpr hC, hI, hxC, hmax⟩)
+
+lemma chA_spec (T : Finset β) (f g : β → ℕ) {x : β} (hx : x ∈ T) :
+    ∃ C ⊆ T, IncCh f g C ∧ x ∈ C ∧ (∀ y ∈ C, f y ≤ f x) ∧ C.card = chA T f g x := by
+  set F := T.powerset.filter (fun C => IncCh f g C ∧ x ∈ C ∧ ∀ y ∈ C, f y ≤ f x)
+  have hne : F.Nonempty := ⟨{x}, mem_filter.mpr ⟨mem_powerset.mpr (by simpa using hx),
+    fun a ha b hb hab => by simp at ha hb; subst ha hb; omega, mem_singleton_self x,
+    fun y hy => by simp at hy; subst hy; exact le_rfl⟩⟩
+  obtain ⟨C, hC, hmax⟩ := exists_max_image F card hne
+  obtain ⟨hCT, hI, hxC, hCm⟩ := mem_filter.mp hC
+  exact ⟨C, mem_powerset.mp hCT, hI, hxC, hCm,
+    le_antisymm (le_sup (f := card) hC) (Finset.sup_le fun D hD => hmax D hD)⟩
+
+lemma chD_spec (T : Finset β) (f g : β → ℕ) {x : β} (hx : x ∈ T) :
+    ∃ C ⊆ T, DecCh f g C ∧ x ∈ C ∧ (∀ y ∈ C, f y ≤ f x) ∧ C.card = chD T f g x := by
+  set F := T.powerset.filter (fun C => DecCh f g C ∧ x ∈ C ∧ ∀ y ∈ C, f y ≤ f x)
+  have hne : F.Nonempty := ⟨{x}, mem_filter.mpr ⟨mem_powerset.mpr (by simpa using hx),
+    fun a ha b hb hab => by simp at ha hb; subst ha hb; omega, mem_singleton_self x,
+    fun y hy => by simp at hy; subst hy; exact le_rfl⟩⟩
+  obtain ⟨C, hC, hmax⟩ := exists_max_image F card hne
+  obtain ⟨hCT, hI, hxC, hCm⟩ := mem_filter.mp hC
+  exact ⟨C, mem_powerset.mp hCT, hI, hxC, hCm,
+    le_antisymm (le_sup (f := card) hC) (Finset.sup_le fun D hD => hmax D hD)⟩
+
+lemma chA_pos {T : Finset β} {f g : β → ℕ} {x : β} (hx : x ∈ T) : 1 ≤ chA T f g x :=
+  chA_ge (C := {x}) (by simpa using hx) (fun a ha b hb hab => by
+    simp at ha hb; subst ha hb; omega) (mem_singleton_self x) (fun y hy => by
+    simp at hy; subst hy; exact le_rfl)
+
+lemma chD_pos {T : Finset β} {f g : β → ℕ} {x : β} (hx : x ∈ T) : 1 ≤ chD T f g x :=
+  chD_ge (C := {x}) (by simpa using hx) (fun a ha b hb hab => by
+    simp at ha hb; subst ha hb; omega) (mem_singleton_self x) (fun y hy => by
+    simp at hy; subst hy; exact le_rfl)
+
+/-- The theorem of Erdős and Szekeres: among more than `r s` points with two injective orders
+there are `r + 1` on which the orders agree or `s + 1` on which they are reverse. -/
+theorem erdos_szekeres (T : Finset β) (f g : β → ℕ) (hf : Set.InjOn f T) (hg : Set.InjOn g T)
+    (r s : ℕ) (h : r * s < T.card) :
+    (∃ C ⊆ T, C.card = r + 1 ∧ IncCh f g C) ∨ (∃ C ⊆ T, C.card = s + 1 ∧ DecCh f g C) := by
+  by_contra hno
+  have hI : ∀ C ⊆ T, C.card = r + 1 → ¬ IncCh f g C := fun C hC hc hi => hno (Or.inl ⟨C, hC, hc, hi⟩)
+  have hD : ∀ C ⊆ T, C.card = s + 1 → ¬ DecCh f g C := fun C hC hc hi => hno (Or.inr ⟨C, hC, hc, hi⟩)
+  have bA : ∀ x ∈ T, chA T f g x ≤ r := by
+    intro x hx
+    obtain ⟨C, hCT, hC, -, -, hcard⟩ := chA_spec T f g hx
+    by_contra hlt
+    obtain ⟨D, hDC, hDcard⟩ := exists_subset_card_eq (s := C) (n := r + 1) (by omega)
+    exact hI D (hDC.trans hCT) hDcard fun a ha b hb => hC a (hDC ha) b (hDC hb)
+  have bD : ∀ x ∈ T, chD T f g x ≤ s := by
+    intro x hx
+    obtain ⟨C, hCT, hC, -, -, hcard⟩ := chD_spec T f g hx
+    by_contra hlt
+    obtain ⟨D, hDC, hDcard⟩ := exists_subset_card_eq (s := C) (n := s + 1) (by omega)
+    exact hD D (hDC.trans hCT) hDcard fun a ha b hb => hC a (hDC ha) b (hDC hb)
+  have key : ∀ x ∈ T, ∀ y ∈ T, f x < f y → chA T f g x = chA T f g y →
+      chD T f g x = chD T f g y → False := by
+    intro x hx y hy hlt ea ed
+    have hxy : x ≠ y := fun e => by rw [e] at hlt; exact lt_irrefl _ hlt
+    rcases lt_or_gt_of_ne (fun e => hxy (hg hx hy e)) with hg' | hg'
+    · obtain ⟨C, hCT, hC, hxC, hCmax, hcard⟩ := chA_spec T f g hx
+      have hyC : y ∉ C := fun hyC => by have := hCmax y hyC; omega
+      have hI' : IncCh f g (insert y C) := by
+        intro a ha b hb hab
+        rcases mem_insert.mp ha with ha' | ha' <;> rcases mem_insert.mp hb with hb' | hb'
+        · rw [ha', hb'] at hab; exact absurd hab (lt_irrefl _)
+        · rw [ha'] at hab; have := hCmax b hb'; omega
+        · rw [hb']
+          by_cases hax : a = x
+          · rw [hax]; exact hg'
+          · have h1 := hCmax a ha'
+            have h2 : f a ≠ f x := fun e => hax (hf (hCT ha') hx e)
+            exact (hC a ha' x hxC (lt_of_le_of_ne h1 h2)).trans hg'
+        · exact hC a ha' b hb' hab
+      have := chA_ge (T := T) (insert_subset hy hCT) hI' (mem_insert_self y C) (by
+        intro z hz
+        rcases mem_insert.mp hz with hz' | hz'
+        · rw [hz']
+        · have := hCmax z hz'; omega)
+      rw [card_insert_of_notMem hyC] at this; omega
+    · obtain ⟨C, hCT, hC, hxC, hCmax, hcard⟩ := chD_spec T f g hx
+      have hyC : y ∉ C := fun hyC => by have := hCmax y hyC; omega
+      have hI' : DecCh f g (insert y C) := by
+        intro a ha b hb hab
+        rcases mem_insert.mp ha with ha' | ha' <;> rcases mem_insert.mp hb with hb' | hb'
+        · rw [ha', hb'] at hab; exact absurd hab (lt_irrefl _)
+        · rw [ha'] at hab; have := hCmax b hb'; omega
+        · rw [hb']
+          by_cases hax : a = x
+          · rw [hax]; exact hg'
+          · have h1 := hCmax a ha'
+            have h2 : f a ≠ f x := fun e => hax (hf (hCT ha') hx e)
+            exact hg'.trans (hC a ha' x hxC (lt_of_le_of_ne h1 h2))
+        · exact hC a ha' b hb' hab
+      have := chD_ge (T := T) (insert_subset hy hCT) hI' (mem_insert_self y C) (by
+        intro z hz
+        rcases mem_insert.mp hz with hz' | hz'
+        · rw [hz']
+        · have := hCmax z hz'; omega)
+      rw [card_insert_of_notMem hyC] at this; omega
+  have hinj : Set.InjOn (fun x => (chA T f g x, chD T f g x)) T := by
+    intro x hx y hy e
+    simp only [Prod.mk.injEq] at e
+    by_contra hne
+    rcases lt_or_gt_of_ne (fun e' => hne (hf hx hy e')) with h1 | h1
+    · exact key x hx y hy h1 e.1 e.2
+    · exact key y hy x hx h1 e.1.symm e.2.symm
+  have := card_le_card_of_injOn (fun x => (chA T f g x, chD T f g x))
+    (t := Icc 1 r ×ˢ Icc 1 s) (fun x hx => by
+      simp only [coe_product, coe_Icc, Set.mem_prod, Set.mem_Icc]
+      exact ⟨⟨chA_pos hx, bA x hx⟩, ⟨chD_pos hx, bD x hx⟩⟩) hinj
+  rw [card_product, Nat.card_Icc, Nat.card_Icc] at this
+  simp only [Nat.add_sub_cancel] at this
+  omega
+
+end ES
+
+/-- `Forces K m B`: any `K + 1` caterpillars on more than `B` leaves agree on some `m` leaves,
+that is, `κ_(K+1)(m) ≤ B + 1`. -/
+def Forces (K m B : ℕ) : Prop :=
+  ∀ (β : Type) [Fintype β] [DecidableEq β] (π : Fin (K + 1) → β → ℕ),
+    (∀ i, Function.Injective (π i)) → B < Fintype.card β → ∃ S : Finset β, S.card = m ∧ Agree π S
+
+/-- **Corollary 4(b) of AMR-2026-055, the recursion.** If `κ_k(m) ≤ B + 1`, then
+`κ_(k+1)(m) ≤ B^2 + 1` (for `m ≥ 4`). -/
+theorem forces_sq {K m B : ℕ} (hm : 4 ≤ m) (h : Forces K m B) : Forces (K + 1) m (B * B) := by
+  intro β _ _ π hπ hcard
+  have hU := erdos_szekeres (univ : Finset β) (π 0) (π (Fin.last _)) (hπ 0).injOn
+    (hπ _).injOn B B (by rw [card_univ]; exact hcard)
+  obtain ⟨U, hUc, hrel⟩ : ∃ U : Finset β, U.card = B + 1 ∧
+      (IncCh (π 0) (π (Fin.last _)) U ∨ DecCh (π 0) (π (Fin.last _)) U) := by
+    rcases hU with ⟨C, -, hc, hI⟩ | ⟨C, -, hc, hD⟩
+    · exact ⟨C, hc, Or.inl hI⟩
+    · exact ⟨C, hc, Or.inr hD⟩
+  let π' : Fin (K + 1) → ↥U → ℕ := fun i x => π i.castSucc x.val
+  have hπ' : ∀ i, Function.Injective (π' i) := fun i x y e => Subtype.val_injective (hπ _ e)
+  have e0 : ∀ y : ↥U, π' 0 y = π 0 y.val := fun y => rfl
+  obtain ⟨S', hS', hA'⟩ := h ↥U π' hπ' (by rw [Fintype.card_coe]; omega)
+  obtain ⟨G', hG'⟩ := grouped_of_agree hm hπ' hS' hA'
+  let G : β → ℤ := fun x => if hx : x ∈ U then G' ⟨x, hx⟩ else 0
+  have hGv : ∀ y : ↥U, G y.val = G' y := fun y => by simp [G, y.2]
+  have memS : ∀ x ∈ S'.map (Function.Embedding.subtype _), ∃ y ∈ S', y.val = x :=
+    fun x hx => by obtain ⟨y, hy, rfl⟩ := mem_map.mp hx; exact ⟨y, hy, rfl⟩
+  have vne : ∀ {y z : ↥U}, y.val ≠ z.val → y ≠ z := fun h e => h (by rw [e])
+  refine ⟨S'.map (Function.Embedding.subtype _), by rw [card_map, hS'],
+    agree_of_grouped (m := m) (G := G) ⟨by rw [card_map, hS'], ?_, ?_, ?_, ?_⟩⟩
+  · intro x hx
+    obtain ⟨y, hy, rfl⟩ := memS x hx
+    rw [hGv]; exact hG'.2.1 y hy
+  · intro x hx x' hx' hxx e
+    obtain ⟨y, hy, rfl⟩ := memS x hx
+    obtain ⟨y', hy', rfl⟩ := memS x' hx'
+    simp only [hGv] at e ⊢
+    exact hG'.2.2.1 y hy y' hy' (vne hxx) e
+  · intro x hx x' hx' x'' hx'' h1 h2 h3 e1 e2
+    obtain ⟨y, hy, rfl⟩ := memS x hx
+    obtain ⟨y', hy', rfl⟩ := memS x' hx'
+    obtain ⟨y'', hy'', rfl⟩ := memS x'' hx''
+    rw [hGv, hGv] at e1; rw [hGv, hGv] at e2
+    exact hG'.2.2.2.1 y hy y' hy' y'' hy'' (vne h1) (vne h2) (vne h3) e1 e2
+  · intro l
+    rcases Fin.eq_castSucc_or_eq_last l with ⟨i, rfl⟩ | rfl
+    · rcases hG'.2.2.2.2 i with h1 | h1
+      · refine Or.inl fun x hx x' hx' hlt => ?_
+        obtain ⟨y, hy, rfl⟩ := memS x hx
+        obtain ⟨y', hy', rfl⟩ := memS x' hx'
+        rw [hGv, hGv] at hlt
+        exact h1 y hy y' hy' hlt
+      · refine Or.inr fun x hx x' hx' hlt => ?_
+        obtain ⟨y, hy, rfl⟩ := memS x hx
+        obtain ⟨y', hy', rfl⟩ := memS x' hx'
+        rw [hGv, hGv] at hlt
+        exact h1 y hy y' hy' hlt
+    · rcases hG'.2.2.2.2 0 with h0 | h0 <;> rcases hrel with hr | hr
+      · refine Or.inl fun x hx x' hx' hlt => ?_
+        obtain ⟨y, hy, rfl⟩ := memS x hx
+        obtain ⟨y', hy', rfl⟩ := memS x' hx'
+        rw [hGv, hGv] at hlt
+        exact hr _ y.2 _ y'.2 (h0 y hy y' hy' hlt)
+      · refine Or.inr fun x hx x' hx' hlt => ?_
+        obtain ⟨y, hy, rfl⟩ := memS x hx
+        obtain ⟨y', hy', rfl⟩ := memS x' hx'
+        rw [hGv, hGv] at hlt
+        exact hr _ y.2 _ y'.2 (h0 y hy y' hy' hlt)
+      · refine Or.inr fun x hx x' hx' hlt => ?_
+        obtain ⟨y, hy, rfl⟩ := memS x hx
+        obtain ⟨y', hy', rfl⟩ := memS x' hx'
+        rw [hGv, hGv] at hlt
+        exact hr _ y'.2 _ y.2 (h0 y hy y' hy' hlt)
+      · refine Or.inl fun x hx x' hx' hlt => ?_
+        obtain ⟨y, hy, rfl⟩ := memS x hx
+        obtain ⟨y', hy', rfl⟩ := memS x' hx'
+        rw [hGv, hGv] at hlt
+        exact hr _ y'.2 _ y.2 (h0 y hy y' hy' hlt)
+
+/-- Corollary 4(b) of AMR-2026-055 from a bound for two caterpillars: if `κ_2(m) ≤ B + 1`, then
+`κ_k(m) ≤ B^(2^(k-2)) + 1` for all `k ≥ 2`. With `B = (m-3)(m+1)`, which is the upper bound of
+Theorem 1 (not formalized here), this is Corollary 4(b). -/
+theorem forces_pow {m B : ℕ} (hm : 4 ≤ m) (h : Forces 1 m B) :
+    ∀ j, Forces (j + 1) m (B ^ (2 ^ j))
+  | 0 => by simpa using h
+  | j + 1 => by
+    have := forces_sq hm (forces_pow hm h j)
+    rw [show B ^ 2 ^ (j + 1) = B ^ 2 ^ j * B ^ 2 ^ j by rw [pow_succ, pow_mul, sq]]
+    exact this
+
 /-! ### Sanity checks of the definitions -/
 
 /-- Two caterpillars on four leaves that do not agree: `01|23` holds in the first, `02|13` in the
@@ -1519,3 +1807,6 @@ end Caterpillars
 #print axioms Caterpillars.lemma5
 #print axioms Caterpillars.prop8
 #print axioms Caterpillars.theorem3
+#print axioms Caterpillars.amr053_theorem1
+#print axioms Caterpillars.forces_sq
+#print axioms Caterpillars.forces_pow

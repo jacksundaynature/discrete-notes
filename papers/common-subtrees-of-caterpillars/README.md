@@ -11,16 +11,18 @@
 | Theorem 1, lower bound (Proposition 8) | proof | Section 4, by hand; the bound was known (Humphries, 2008) | ANS-587 |
 | Theorems 2, 3, Corollary 4 | proof | Section 5, by hand | ANS-587 |
 | Results of Humphries in Sections 1 and 7 | literature | read by the reviewer only, in ANS-581 and ANS-587 | not read by us |
+| Bounds of Kleinman (2012) for two caterpillars, Sections 1 and 7 (version 3) | literature | Theorem 4.1.8 and the definition of f_C, quoted in review reports on a later note (ANS-616, ANS-622, not yet published) | not read by us |
 | Section 6 | computation | the programs below | in part, with a separate program, in ANS-587 |
 | Numbers of common quartets in Section 7 | computation | `compare_quartets.py` | ANS-587 |
 | Lemma 5, Theorem 2, Proposition 8 (lower bound of Theorem 1), Theorem 3, a second time | Lean | `lean/Caterpillars.lean`: `lemma5`, `kappa_upper`, `prop8`, `theorem3` | not reviewed; compiled twice by Claude |
+| The recursion behind Corollary 4(b), a second time (version 3) | Lean | `lean/Caterpillars.lean`: `erdos_szekeres`, `forces_sq`, `forces_pow` | not reviewed; compiled twice by Claude |
 | Exact value of κ_k(m), quoted in Sections 1 and 6 (version 2) | literature | AMR-2026-060 | ANS-599, on that note |
 
-[ANS-587](../../reviews/ANS-587-codex-kappa.md), [ANS-581](../../reviews/ANS-581-codex-multik.md) and [ANS-599](../../reviews/ANS-599-codex-kappa-k.md) are by OpenAI Codex. They do not certify priority. None of them covers version 2 of this note.
+[ANS-587](../../reviews/ANS-587-codex-kappa.md), [ANS-581](../../reviews/ANS-581-codex-multik.md) and [ANS-599](../../reviews/ANS-599-codex-kappa-k.md) are by OpenAI Codex. They do not certify priority. None of them covers versions 2 and 3 of this note.
 
 ## Lean
 
-Version 2 adds a Lean 4 proof of Lemma 5, Theorems 2 and 3 and Proposition 8, without `sorry` and with the standard axioms only. The upper bound of Theorem 1 (Lemma 6 and Proposition 7, with Greene's theorem) and Corollary 4 are not formalized. The number κ_k(m) is not defined in Lean; the theorems are stated as the existence of a set on which the caterpillars agree, or of caterpillars without such a set. In Lemma 5 and Proposition 8 the Lean proof takes another route than the text; see Section 9 of the paper. [lean/README.md](lean/README.md) has the correspondence of the definitions, the versions of Lean and Mathlib, and how to check the file.
+Version 2 added a Lean 4 proof of Lemma 5, Theorems 2 and 3 and Proposition 8, and version 3 adds the recursion behind Corollary 4(b), without `sorry` and with the standard axioms only. The upper bound of Theorem 1 (Lemma 6 and Proposition 7, with Greene's theorem) and Corollary 4(a) are not formalized in this file; Corollary 4(b) is proved only up to its input, the upper bound of Theorem 1. The Lean file of AMR-2026-060, version 2, proves the value of κ_k(m) for all k ≥ 2, m ≥ 4 in another way, which includes Theorem 1. The number κ_k(m) is not defined in Lean; the theorems are stated as the existence of a set on which the caterpillars agree, or of caterpillars without such a set. In Lemma 5 and Proposition 8 the Lean proof takes another route than the text; see Section 9 of the paper. [lean/README.md](lean/README.md) has the correspondence of the definitions, the versions of Lean and Mathlib, and how to check the file.
 
 ## Reproduce
 

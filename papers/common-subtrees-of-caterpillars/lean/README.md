@@ -1,11 +1,12 @@
-# Lean proof of Lemma 5, Theorems 2 and 3, and the lower bound of Theorem 1
+# Lean proof of Lemma 5, Theorems 2 and 3, the lower bound of Theorem 1, and the recursion of Corollary 4(b)
 
 `Caterpillars.lean` is a Lean 4 proof of the following results of the report (`../paper.md`):
 
 - Lemma 5;
 - the upper bound of Theorem 2;
 - Proposition 8, which is the lower bound of Theorem 1;
-- the lower bound of Theorem 3.
+- the lower bound of Theorem 3;
+- the recursion behind Corollary 4(b).
 
 It has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
@@ -16,6 +17,7 @@ It has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice
 | `Caterpillars.lemma5` | Lemma 5: for m ≥ 4 and a set `S` of m points, `Agree π S` holds if and only if `S` is an m-configuration (`∃ G, Grouped π m S G`). The two directions are `agree_of_grouped` and `grouped_of_agree`. |
 | `Caterpillars.kappa_upper` | Theorem 2: let k = K + 1 caterpillars be given by injective position functions `π i` on a finite set of more than `2^(K+1) (m-3)^(2^K)` points, with m ≥ 5. Then there is a set `S` of m points on which they agree (`Agree π S`). `kappa_upper_config` states the same with an m-configuration as the conclusion. |
 | `Caterpillars.prop8` | Proposition 8: for t ≥ 3, the two caterpillars of Section 4 live on the t² − 4 cells of the t × t grid without its corners and agree on no set of t + 1 cells. So κ_2(m) > (m − 1)² − 4 for m ≥ 4, the lower bound of Theorem 1. |
+| `Caterpillars.forces_sq` | The recursion of Corollary 4(b): suppose any K + 1 caterpillars on more than B leaves agree on some m ≥ 4 leaves (`Forces K m B`). Then any K + 2 caterpillars on more than B² leaves agree on some m leaves. `forces_pow` iterates it: from `Forces 1 m B` it gives `Forces (j+1) m (B^(2^j))`. `erdos_szekeres` is the finite theorem of Erdős and Szekeres used in the proof. |
 | `Caterpillars.theorem3` | Theorem 3: for k = K + 1 ≥ 2 and m ≥ 4 there are k caterpillars on `Nr m (2^K - 2)` points that agree on no set of m points. `Nr m r` is N_(2+r) of the report: N_2 = (m − 3)(m + 1), N_(j+1) = (m − 3) N_j + 2. |
 
 How the bounds are stated:
@@ -25,7 +27,7 @@ How the bounds are stated:
 
 Theorem 2 is proved for all k ≥ 1, while the report states it for k ≥ 2. All bounds are statements about natural numbers. The subtractions m − 3, t² − 4 and 2^K − 2 are not truncated under the hypotheses.
 
-The upper bound of Theorem 1 (Section 3, which uses Greene's theorem) and Corollary 4 are not formalized.
+The upper bound of Theorem 1 (Section 3, which uses Greene's theorem) is not formalized. So Corollary 4(b) itself, κ_k(m) ≤ ((m − 3)(m + 1))^(2^(k−2)) + 1, is proved only up to this input: `forces_pow` gives it from `Forces 1 m ((m-3)*(m+1))`, which is the upper bound of Theorem 1. Corollary 4(a) is not formalized.
 
 ## Definitions
 
@@ -85,6 +87,10 @@ The report uses the symmetry a ↦ t + 1 − a (or b ↦ t + 1 − b) to assume 
 - Pairs in different blocks have the new type ε (`lt'_diff`), and pairs in the same copy keep their old type (`lt'_copy`).
 - Suppose there is an m-configuration. If its type is not ε, all its points lie in one block. That block must be a copy, and the configuration then gives one in the old example. If its type is ε, the block numbers increase from group to group, and the count of the report gives a contradiction (`core_blocks`).
 - The induction (`induct`) starts from Proposition 8 with π_1 and π_k as in the report. The types that do not occur at the start are those with ε_i = −1 for some i ≥ 2. There are 2^(k−1) − 2 of them (`card_M0`), and each step uses one.
+
+**Corollary 4(b), the recursion** follows the proof in Section 5. Among more than B² points there are B + 1 on which the last order is equal or reverse to the first one (`erdos_szekeres`, proved here by the usual pigeonhole argument with the longest increasing and decreasing chains). On these points the other K + 1 orders have an m-configuration, and the last order is monotone in its groups as well.
+
+The file also contains Theorem 1 of the companion report AMR-2026-053 (`amr053_theorem1`, `Nr_ge`, `restrict_noagree`), which follows from Theorem 3 here.
 
 ## Versions and how to check
 

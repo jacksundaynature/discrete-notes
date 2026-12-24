@@ -10,11 +10,17 @@
 | Theorem 1 for m = 4 | literature; proof | Snir and Yuster, Section 5; upper bound also in Section 2, lower bound in AMR-2026-055, Theorem 3 | ANS-599 |
 | Lemma 2 | proof | Section 2, by hand | ANS-599 |
 | Proposition 3 | proof | Section 3, by hand; uses Lemma 5 of AMR-2026-055 | ANS-599 |
+| Theorem 1 for all k ≥ 2, m ≥ 4, and Lemma 2, a second time (version 2) | Lean | `lean/Kappa060.lean`: `kappa_eq`, `kappa060`, `lemma2_upper`, `lemma2_lower` | not reviewed; compiled twice by Claude |
 | Section 4 | computation | the programs below | in part, with separate programs, in ANS-599 |
 | Results of Snir and Yuster | literature | Section 5 of arXiv:2602.23096v1, read by us | ANS-599 |
 | Results of Humphries | literature | read by the reviewer only, in ANS-581, ANS-587 and ANS-599 | not read by us |
+| Bounds of Kleinman (2012) for two caterpillars (version 2) | literature | Theorem 4.1.8 and the definition of f_C, quoted in review reports on a later note (ANS-616, ANS-622, not yet published) | not read by us |
 
-[ANS-599](../../reviews/ANS-599-codex-kappa-k.md), [ANS-587](../../reviews/ANS-587-codex-kappa.md) and [ANS-581](../../reviews/ANS-581-codex-multik.md) are by OpenAI Codex. They do not certify priority.
+[ANS-599](../../reviews/ANS-599-codex-kappa-k.md), [ANS-587](../../reviews/ANS-587-codex-kappa.md) and [ANS-581](../../reviews/ANS-581-codex-multik.md) are by OpenAI Codex. They do not certify priority. None of them covers version 2 of this note.
+
+## Lean
+
+Version 2 adds a Lean 4 proof of Theorem 1 for all k ≥ 2 and m ≥ 4, without `sorry` and with the standard axioms only. κ_k(m) is defined there as an infimum (`kappa`), and both bounds are proved, also for m = 4. The file also contains proofs of Lemma 2 and of the two results of AMR-2026-055 that are used (Lemma 5 and Theorem 3). Agreement of caterpillars is stated with quartets; that a binary tree is determined by its quartets is not proved in Lean. The Lean proof differs from the text in four places, see Section 8 of the paper. [lean/README.md](lean/README.md) has the correspondence of the definitions, the versions of Lean and Mathlib, and how to check the file.
 
 ## Reproduce
 
@@ -27,4 +33,4 @@ cc -O2 -o check_classes programs/check_classes.c
 ./check_classes                       # must agree with data/check_classes.txt
 ```
 
-On an Apple M4 Max they took about 10 seconds, 1 second and less than 1 second. `check_blocks.py` uses `check_kappa.py` and `check_kappa_k.py`, which are the programs of AMR-2026-055. No program is used in a proof. The SHA-256 values of the other files in this folder are in `SHA256SUMS`.
+On an Apple M4 Max they took about 10 seconds, 1 second and less than 1 second. `check_blocks.py` uses `check_kappa.py` and `check_kappa_k.py`, which are the programs of AMR-2026-055. No program is used in a proof. These commands do not compile the Lean file; `lean/README.md` says how to do this. The SHA-256 values of the other files in this folder are in `SHA256SUMS`.

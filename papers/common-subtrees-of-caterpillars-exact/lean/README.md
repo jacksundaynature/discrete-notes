@@ -1,0 +1,86 @@
+# Lean proof of Theorem 1 of AMR-2026-060: the exact value of κ_k(m)
+
+`Kappa060.lean` is a Lean 4 proof of the main result of the report AMR-2026-060 (*The number of leaves that force a common subtree of caterpillars*):
+
+```
+κ_k(m) = (m-3)^(2^(k-1) - 1) (m - 3 + 2^k) + 1     for all k ≥ 2 and m ≥ 4.
+```
+
+Both bounds are proved, for m ≥ 5 and for m = 4. The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
+
+## What is proved
+
+The number of caterpillars is k = K + 1. `Bnd K m` is (m-3)^(2^K - 1) (m - 3 + 2^(K+1)), that is κ_k(m) − 1.
+
+| Theorem | Statement |
+|---|---|
+| `Caterpillars.kappa_eq` | For K ≥ 1 and m ≥ 4: `kappa K m = (m - 3) ^ (2 ^ K - 1) * (m - 3 + 2 ^ (K + 1)) + 1`. Here `kappa K m` is defined as the `sInf` of the numbers n such that any K + 1 caterpillars on n leaves (injective position functions on a finite type with n elements) agree on some set of m leaves. |
+| `Caterpillars.kappa060` | For K ≥ 1 and m ≥ 4: `Forces K m (Bnd K m)` (any K + 1 caterpillars on more than `Bnd K m` leaves agree on some m leaves), and there are K + 1 caterpillars on exactly `Bnd K m` leaves that agree on no m leaves. |
+| `Caterpillars.upper060` | Upper bound for m ≥ 5 (Proposition 3 with Lemma 2). Holds for all K ≥ 0. |
+| `Caterpillars.lower060` | Lower bound for m ≥ 5: an example on `Bnd K m` leaves. Holds for all K ≥ 0. |
+| `Caterpillars.upper4_config` | Upper bound for m = 4: K + 1 orders on more than 2^(K+1) + 1 points have a 4-configuration (the remark at the end of Section 2 of the report). |
+| `Caterpillars.lemma2_upper` | Lemma 2, upper bound: if the orders on a set C satisfy the pattern σ, then \|C\| ≤ 1 + j(σ). |
+| `Caterpillars.lemma2_lower` | Lemma 2, lower bound: for every pattern σ there are orders on 1 + j(σ) points that satisfy σ. |
+
+The lower bound for m = 4 is Theorem 3 of AMR-2026-055 (`Caterpillars.theorem3`, contained in the file), whose example has N_(2^(k−1)) = 2^k + 1 points for m = 4 (`Nr4`).
+
+Examples at the end of the file check the formula against the values quoted in the report (κ_3(5) = 81, κ_3(6) = 298, κ_4(5) = 2305) and against κ_2(m) = m² − 2m − 2.
+
+### Natural numbers
+
+All statements are about natural numbers. The subtractions are not truncated under the hypotheses:
+
+- m − 3 ≥ 1 for m ≥ 4, and m − 3 ≥ 2 for m ≥ 5 (where the construction needs at least two blocks);
+- 2^K − 1 ≥ 0 is exact, since 2^K ≥ 1;
+- in the count of the construction, q^r (1 + j) + 2 r q^(r−1) (with q = m − 3), the term q^(r−1) is multiplied by 2r, so the value of r − 1 at r = 0 does not matter;
+- the number of middle blocks q − 2 is exact for q ≥ 2;
+- the label values m − 4 and m − 5 of the upper bound are used only for m ≥ 5.
+
+## Definitions
+
+| Report | Lean |
+|---|---|
+| caterpillars given by linear orders π_1, …, π_k of the same n points | `π : Fin (K + 1) → α → ℕ`, each `π i` injective, `α` a finite type with n elements |
+| reference order π_k | `π 0` |
+| quartet x_p x_q \| x_r x_s for p < q < r < s | `Q (π i) a b c d`: a and b are both before or both after c and d |
+| the caterpillars agree on S | `Agree π S`: every quartet of four distinct points of S is the same in all caterpillars |
+| type ε ∈ {1, −1}^(k−1) and x <_ε y | `ε : Fin K → Bool` and `lt' π ε x y` |
+| m-configuration with groups K_1, …, K_(m−2) | `Grouped π m S G`: \|S\| = m, the values of `G` on S lie in 1, …, m − 2, no three points share a value, two points share a value only if it is 1 or m − 2, and each `π i` is increasing or decreasing in `G` on S |
+| pattern σ : E → {L, H, M} | `σ : (Fin K → Bool) → Pat` |
+| the orders on C satisfy σ | `∀ ε, SatOn π C ε (σ ε)` |
+| j(σ) | `jc σ` |
+| the labels A_ε(x) of Section 3 | `Lv π ε j x` (there are u ≠ u′ and a chain u, u′ <_ε c_3 <_ε … <_ε c_(j+3) = x) and the class value `cv π m ε x`, the number of j < m − 4 with `Lv π ε j x` |
+| κ_k(m) | `kappa K m` (an `sInf`, see above) |
+
+`Agree` uses quartets in place of the equality of the restricted trees. This rests on the standard fact that a binary tree is determined by its quartets, so two restrictions to S are equal exactly when they have the same quartets. Lemma 5 of AMR-2026-055 (`lemma5`: for m ≥ 4, agreement on m points is the same as an m-configuration) is proved in the file from this definition.
+
+## The proofs, and where they differ from the report
+
+**Lemma 2, upper bound** (`wclaim`, `lemma2_upper`). The claim of Section 2 is proved with arbitrary weights: for weights wl, wh on the types, if at every full type no set A with wl(δ) + 1 points is δ-below a set B with wh(δ) + 1 points, then no A →_δ B exists for any prefix δ whose sizes exceed the summed weights. The induction is on the length of the prefix, downwards. The four sets A⁺, A⁻, B⁺, B⁻ are the first or last points of A and B in the order π_(i+1) (by rank). Instead of the points a, a′, b, b′ of the report the proof asks whether all of A⁺ precede all of B⁺; if not, a point of B⁺ precedes a point of A⁺, and the ranks give B⁻ before A⁻. With wl = [σ = L] and wh = [σ = H] this is Lemma 2. With wl = wh = 1 it is the upper bound for m = 4 (`upper4_config`), as in the remark of the report.
+
+**Proposition 3, upper bound** (`upper060_config`). The classes are those of the formalization of AMR-2026-055: the class value `cv` counts the labels below m − 4, so the value 0 is A_ε = 1, the value m − 4 is "top" (A_ε = m − 2 or m − 1), and the values in between are the labels 3, …, m − 3. Each class satisfies its pattern (L by property 1, M by property 2, H by properties 2–4 of the report), so Lemma 2 bounds it by 1 + j. The total is computed by double counting, Σ_v (1 + #{ε : v_ε is 0 or m − 4}) = q^N + 2N q^(N−1) with N = 2^(k−1), and not by the sum over patterns with binomial coefficients.
+
+**Lemma 2, lower bound** (`lemma2_lower`). The points are p_0, …, p_j as in the report, with explicit positions: p_0 in the middle, and p_t at distance t above or below it in each order, according to the letter of the type ε_t and the direction of the order.
+
+**Proposition 3, lower bound** (`compose_good`, `lower_induct`, `lower060`). The lexicographic construction of the report is built one position of the words at a time. The invariant (`Good`) is stated for partial patterns ρ, with `none` at the types not yet used: injective orders that satisfy ρ at the used types and have no m-configuration. One step takes an unused type e and q = m − 3 blocks ordered in the type e: block 0 is an example for ρ with e ↦ L, block q − 1 for e ↦ H, and the q − 2 blocks in between for e ↦ M. A configuration of a type other than e lies in one block. For a configuration of type e the block numbers increase from group to group, strictly because of the obstructions at the end blocks (L in block 0, H in block q − 1, no pair of type e in the middle blocks), and q + 1 groups do not fit into q blocks (`core_strict`). This is the endpoint argument of the report. The start (all types used) is Lemma 2, lower bound, with the fact that orders satisfying a letter at every type have no m-configuration (`noconf_full`). The number of points satisfies N(r + 1) = 2 N_L(r) + (q − 2) N_M(r), which gives q^r (1 + j) + 2 r q^(r−1) for r unused types, and Bnd K m for r = 2^K.
+
+**m = 4.** The report takes this case from the literature (Snir and Yuster) and notes how both bounds follow from the present argument and from Theorem 3 of AMR-2026-055. Here the upper bound is `upper4_config` and the lower bound is `theorem3`.
+
+## Versions and how to check
+
+- Lean `v4.33.1` (`leanprover/lean4:v4.33.1`).
+- Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474` (tag `v4.33.1`).
+
+The file is a single module that only imports `Mathlib`. No Lake project is included. To check it:
+
+1. Build Mathlib at the commit above, for example with `lake exe cache get` in a Mathlib checkout.
+2. Set `LEAN_PATH` to the directories with the compiled `.olean` files of Mathlib and its dependencies: `.lake/build/lib/lean` of Mathlib and of each package in `.lake/packages`.
+3. Run:
+
+```
+lean Kappa060.lean
+```
+
+It should print no errors, only warnings (unused simp arguments, deprecated names, linter suggestions) and the output of `#print axioms`. On an Apple M4 Max this took about 24 seconds and 7 GB of memory, most of it for loading Mathlib.
+
+`SHA256SUMS` lists the checksums of the files in this folder.
