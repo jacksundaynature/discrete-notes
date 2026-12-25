@@ -1,4 +1,4 @@
-"""Checks for paper.md: Theorem 1 (start words and words in t,D,E with marks), Lemma 2, Theorem 3, Corollaries 4 and 5."""
+"""Checks for paper.md, version 2: Theorem 1 (start words and words in t,D,E with marks), Lemma 2, Theorem 3, Corollaries 4 and 5, Lemma 6, Corollary 7."""
 import itertools
 from collections import Counter, defaultdict
 from math import comb, factorial
@@ -184,45 +184,60 @@ def encode(s, e):
     return runs - 1, good
 
 
-# ---------- the statistic
-def order(x, ties=False):
-    "o(x): the indices by increasing x_i, equal values by decreasing index (ties: control, increasing index)"
-    return tuple(sorted(range(len(x)), key=lambda i: (x[i], i if ties else -i)))
+# ---------- the parking rule and the statistic
+def park(pi0, x, right=False, order=None):
+    "the place of T in the circular word E pi0; x: labels of the letters D from left to right (right: control, order: order of the D)"
+    c = 'E' + pi0
+    n, free = len(c), {i for i in range(len(c)) if c[i] == 'E'}
+    Ds = [i for i in range(n) if c[i] == 'D']
+    for i in order or range(len(Ds)):
+        k, p = x[i] % len(free), Ds[i]
+        while True:
+            p = (p + (1 if right else -1)) % n
+            if p in free:
+                if k == 0:
+                    break
+                k -= 1
+        free.remove(p)
+    return free.pop()
 
 
-def wt(o):
-    return sum(len(o) - 1 - i for i in range(len(o) - 1) if o[i] < o[i + 1])
+def read(pi0, T):
+    "the circular word E pi0, read after its letter with the place T"
+    c = 'E' + pi0
+    return (c[T:] + c[:T])[1:]
 
 
-TAU = {}
-
-
-def tau(m):
-    "one map tau_m, chosen degree by degree"
-    if m not in TAU:
-        cells = defaultdict(list)
-        for o in itertools.permutations(range(m + 1)):
-            for b in ballot(m):
-                cells[wt(o)].append((b, o))
-        tab = {}
-        for pi in sorted(words(m), reverse=True):
-            for a, c in enumerate(N(pi)):
-                for _ in range(c):
-                    tab[cells[a].pop(0)] = pi
-        assert not any(cells.values())
-        TAU[m] = tab
-    return TAU[m]
-
-
-def statistic(W, m, ties=False):
-    g = [0]
+def gaps(W):
+    "the letters without t, and the numbers of letters t before, between and after them"
+    g, let = [0], []
     for c in W:
         if c == 't':
             g[-1] += 1
         else:
+            let.append(c)
             g.append(0)
-    pi = iter(tau(m)[''.join(c[0] for c in W if c[-1] == '*'), order(g[:m + 1], ties)])
-    return ''.join(next(pi) if c[-1] == '*' else c for c in W if c != 't')
+    return let, g
+
+
+def put(let, pi):
+    "the marked letters replaced by pi"
+    it = iter(pi)
+    return ''.join(next(it) if c[-1] == '*' else c for c in let)
+
+
+def statistic(W, m, first=False, right=False):
+    "x: the gaps directly before the marked D (first: the first m gaps)"
+    let, g = gaps(W)
+    pi0 = ''.join(c[0] for c in let if c[-1] == '*')
+    x = g[:m] if first else [g[i] for i, c in enumerate(let) if c == 'D*']
+    return put(let, read(pi0, park(pi0, x, right)))
+
+
+def comparison(W, m):
+    "the comparison statistic of version 1, m<=1"
+    let, g = gaps(W)
+    return put(let, ('DE' if g[0] < g[1] else 'ED') if m else '')
 
 
 def rule4(s, e):
@@ -268,14 +283,48 @@ if __name__ == '__main__':
                     r[k] += r[k - i]
             ok &= r == s
     print('  the series of Lemma 2 up to t^%d, m<=4: %s' % (K, ok))
-    print('2 Theorems 1 and 3, start words by the rule. A case is a triple (d,j,m); each l separately')
+    print('2 Lemma 6 and Corollary 7')
+    for m, K in ((1, 12), (2, 12), (3, 10), (4, 7)):
+        res = []
+        for kw in ({}, {'order': range(m - 1, -1, -1)}, {'right': True}):
+            G = {pi: [0] * (K + 1) for pi in words(m)}
+            for pi0 in ballot(m):
+                for s in range(K + 1):
+                    for x in compositions(s, m):
+                        G[read(pi0, park(pi0, x, **kw))][s] += 1
+            good = 0
+            for pi in G:
+                r = [0] * (K + 1)
+                for n in range(K + 1):
+                    for i, y in enumerate(product(pi, n)):
+                        if n + i <= K:
+                            r[n + i] += y
+                good += G[pi] == [r[i] - (r[i - 1] if i else 0) for i in range(K + 1)]
+            res.append(good)
+        print('  Lemma 6, m=%d up to t^%d, words %d: right %d, in the reversed order of the D %d, control (walk to the right) %d' % (m, K, len(G), *res))
+    for m in range(1, 7):
+        G, one, sums = {pi: [0] * (m * (m + 1) // 2 + 1) for pi in words(m)}, True, True
+        for pi0 in ballot(m):
+            c = 'E' + pi0
+            cl = [read(pi0, T) for T in range(2 * m + 1) if c[T] == 'E']
+            one &= len(set(cl)) == m + 1 and sum(p in set(ballot(m)) for p in cl) == 1
+            for x in itertools.product(*[range(m + 1 - i) for i in range(m)]):
+                G[read(pi0, park(pi0, x))][sum(x)] += 1
+            tot, q = [0], [1]
+            for p in cl:
+                tot = add(tot, N(p))
+            for i in range(1, m + 2):
+                q = mul(q, [1] * i)
+            sums &= strip(tot) == strip(q)
+        print('  Corollary 7, m=%d: N_pi right for %d of %d words, m+1 different words with one ballot word in each class: %s, sums [m+1]!: %s' % (m, sum(strip(G[p]) == strip(N(p)) for p in G), len(G), one, sums))
+    print('3 Theorems 1 and 3, start words by the rule. A case is a triple (d,j,m); each l separately. For l=8 only d=3')
     total = Counter()
-    for l, J in ((3, 6), (4, 7), (5, 5), (6, 4), (7, 2)):
+    for l, J in ((3, 6), (4, 7), (5, 5), (6, 4), (7, 2), (8, 4)):
         r, L = Counter(), l - 2
-        for d in range(L + 1):
+        for d in range(L + 1) if l < 8 else (3,):
             ref = {c: weights(c, J) for c in map(''.join, itertools.product('DE', repeat=L)) if c.count('D') == d}
             for j in range(J + 1):
-                seen, cnt, ctl = defaultdict(set), Counter(), Counter()
+                seen, cnt, fst, ctl = defaultdict(set), Counter(), Counter(), Counter()
                 n = 0
                 for s, e in start_words(l, d, j):
                     m, g = encode(s, e)
@@ -284,33 +333,45 @@ if __name__ == '__main__':
                     r['not injective'] += g[0] in seen[m]
                     seen[m].add(g[0])
                     cnt[statistic(g[0], m), m] += 1
-                    ctl[statistic(g[0], m, True), m] += 1
+                    fst[statistic(g[0], m, first=True), m] += 1
+                    ctl[statistic(g[0], m, right=True), m] += 1
                 r['start words'] += n
                 r['total number wrong'] += n * (L + 1) != comb(L + 1, d) * comb(L + 1, d + 1) * comb(j + L, L)
                 for m in range(min(d, L - d) + 1):
                     r['cases'] += 1
                     r['cases with m>0'] += m > 0
+                    r['cases with m=%d' % m] += 1
                     r['number wrong'] += len(seen[m]) * (m + 1) != comb(d, m) * comb(L - d, m) * comb(L, d) * comb(j + L, L)
                     want = lambda c: ref[c].get(m, [0] * (J + 1))[j]
                     r['statistic wrong'] += any(cnt[c, m] != want(c) for c in ref)
+                    r['statistic with the first m gaps wrong'] += any(fst[c, m] != want(c) for c in ref)
                     r['control wrong, m>0'] += m > 0 and any(ctl[c, m] != want(c) for c in ref)
         total += r
         print('  l=%d j<=%d' % (l, J), {k: r[k] for k in r})
-    print('  sum over l', {k: total[k] for k in ('start words', 'cases', 'cases with m>0', 'control wrong, m>0')})
-    print('3 Corollary 4, l=4, j<=11')
-    ok, n, DE = True, 0, []
+    print('  sum over l', {k: total[k] for k in ('start words', 'cases', 'cases with m>0', 'cases with m=1', 'cases with m=2', 'cases with m=3', 'control wrong, m>0')})
+    print('4 Corollary 4, l=4, j<=11')
+    ok, par, n, DE, PE = True, True, 0, [], []
     for j in range(12):
-        k = 0
+        k = h = 0
         for s, e in start_words(4, 1, j):
             m, g = encode(s, e)
             v = rule4(s, e)
-            ok &= v == statistic(g[0], m)
+            ok &= v == comparison(g[0], m)
+            p = statistic(g[0], m)
+            if m:
+                e1 = [f[0] for f in (e[b:] + e[:b] for b in range(4) if s[b] < 0) if f[1] > f[0]]
+                par &= len(e1) == 1 and p == ('DE' if e1[0] % 2 else 'ED')
+            else:
+                par &= p == v
             k += v == 'DE'
+            h += p == 'DE'
             n += 1
         DE.append(k)
+        PE.append(h)
     W = weights('DE', 11)
-    print('  start words', n, 'the rule agrees with the statistic:', ok, ' number of DE', DE, ' weights agree:', DE == [a + b for a, b in zip(W[0], W[1])])
-    print('4 Corollary 5, sum of tr(Op(c)T) (1-t) up to t^8, u=1')
+    print('  start words', n, 'the rule agrees with the comparison statistic:', ok, ' number of DE', DE, ' weights agree:', DE == [a + b for a, b in zip(W[0], W[1])])
+    print('  the statistic of Section 4 by the parity of e_1:', par, ' the same numbers of DE:', PE == DE)
+    print('5 Corollary 5, sum of tr(Op(c)T) (1-t) up to t^8, u=1')
     ok = True
     for L in range(1, 7):
         for d in range(L + 1):
@@ -324,4 +385,4 @@ if __name__ == '__main__':
             ok &= s == [comb(L + 1, d) * comb(L + 1, d + 1) // (L + 1)] + [0] * 8
     print('  L<=6:', ok)
     s, e = (-1, 1, 1, -1, -1, 1, 1), (1, 3, 0, 0, 2, 0, 2)
-    print('5 example', s, e, 'rotations with one -:', final_tokens(s, e), encode(s, e), statistic(encode(s, e)[1][0], 1))
+    print('6 example', s, e, 'rotations with one -:', final_tokens(s, e), encode(s, e), statistic(encode(s, e)[1][0], 1))

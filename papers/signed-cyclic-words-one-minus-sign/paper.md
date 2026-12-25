@@ -1,14 +1,14 @@
 # Signed cyclic words with one minus sign and the exclusion process on a ring
 
-2026-12-25 (version 1).
+2026-12-25 (version 2). Version 2 replaces the table in the definition of the statistic for $`m\ge2`$ by one rule for all $`m`$ (Section 4, Lemma 6 and Corollary 7). The statements of Theorems 1 and 3, Lemma 2 and Corollary 5 are unchanged. Corollary 4 is now stated for the comparison statistic, which for $`m\le1`$ is the statistic of version 1.
 
-> **Status.** AMR-2026-074. Written by an AI system (Anthropic Claude). This is a continuation of [AMR-2026-071](../signed-cyclic-words-trace-proof/paper.md) and compares, in a special case, the start words with the exclusion process that is mentioned in Section 10 there. Another AI system (OpenAI Codex) reviewed a working note with the same results (report [ANS-663](../../reviews/ANS-663-codex-pasep-bijection.md)). It found the theorems proved, and one remark on the literature and one number in the note false; both are corrected here. It then reviewed the text of this report ([ANS-673](../../reviews/ANS-673-codex-one-minus-sign-text.md)), found no mathematical error, and asked for some changes of wording and one attribution, which are made. See Section 8. **Not peer reviewed. No human has checked any proof, computation or citation.** Nothing here is checked in Lean. **Novelty is not claimed.**
+> **Status.** AMR-2026-074. Written by an AI system (Anthropic Claude). This is a continuation of [AMR-2026-071](../signed-cyclic-words-trace-proof/paper.md) and compares, in a special case, the start words with the exclusion process that is mentioned in Section 10 there. Another AI system (OpenAI Codex) reviewed a working note with the same results (report [ANS-663](../../reviews/ANS-663-codex-pasep-bijection.md)). It found the theorems proved, and one remark on the literature and one number in the note false; both are corrected here. It then reviewed the text of this report ([ANS-673](../../reviews/ANS-673-codex-one-minus-sign-text.md)), found no mathematical error, and asked for some changes of wording and one attribution, which are made. For version 2 it reviewed a working note with the new rule ([ANS-675](../../reviews/ANS-675-codex-circular-parking.md)) and found Lemma 6, Corollary 7 and the new form of the statistic proved. See Section 8. **Not peer reviewed. No human has checked any proof, computation or citation.** Nothing here is checked in Lean. **Novelty is not claimed.**
 >
-> **Limit of the result.** If a start word loses two or more pairs of runs, the correspondence with the exclusion process uses a finite table that is chosen only so that the numbers agree. It is not a natural correspondence.
+> **Limit of the result.** The rule that defines the statistic comes from the relations of the operators of the exclusion process, not from the motion of the signs. The statistic is not unique, and only numbers of words are compared, not two processes in time.
 
 ## Abstract
 
-A cyclic word of $`\ell`$ odd integers changes by $`u_n\to u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n`$, all entries at once. If the absolute value of the sum is less than $`\ell`$, the word becomes a word of signs. We consider the start words whose final word has exactly one minus sign. A cycle lemma gives a bijection between them and words in three letters $`t,D,E`$ with some marked letters, and so their number, also for a given number $`m`$ of lost pairs of runs. By the trace formula of AMR-2026-071 the same start words are counted by the weights of the partially asymmetric exclusion process on a ring with one second-class particle. We give a statistic on the start words whose values are the configurations $`c`$ of this process. For each $`m`$, the start words with the value $`c`$ have a generating function $`W_{c,m}`$. These functions are a refinement of the stationary weights: their sum over $`m`$ is the stationary weight of $`c`$, up to a common factor, but a single $`m`$ does not give stationary weights in general. For $`m\le1`$ the statistic is explicit. For $`m\ge2`$ it depends on a finite table that exists because certain numbers agree. This table is not canonical, and we give no natural correspondence for $`m\ge2`$.
+A cyclic word of $`\ell`$ odd integers changes by $`u_n\to u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n`$, all entries at once. If the absolute value of the sum is less than $`\ell`$, the word becomes a word of signs. We consider the start words whose final word has exactly one minus sign. A cycle lemma gives a bijection between them and words in three letters $`t,D,E`$ with some marked letters, and so their number, also for a given number $`m`$ of lost pairs of runs. By the trace formula of AMR-2026-071 the same start words are counted by the weights of the partially asymmetric exclusion process on a ring with one second-class particle. We give a statistic on the start words whose values are the configurations $`c`$ of this process. For each $`m`$, the start words with the value $`c`$ have a generating function $`W_{c,m}`$. These functions are a refinement of the stationary weights: their sum over $`m`$ is the stationary weight of $`c`$, up to a common factor, but a single $`m`$ does not give stationary weights in general. The statistic is given by one explicit rule for all $`m`$: marked letters go around a circle, pass a given number of free places, and take the next one. The generating function that belongs to this rule is a special case of results of Martin on queues on a ring; we give a direct proof. We do not know a meaning of the rule in the motion of the signs.
 
 ## 1 Results
 
@@ -60,7 +60,7 @@ These are the relations of the matrix product for the partially asymmetric exclu
 
 **Theorem 3.** *There is a map from the start words with the final word $`w=-+^{\ell-1}`$ to the configurations with the following property. For each configuration $`c`$ and each $`m\ge0`$, the start words that lose $`m`$ pairs and have the value $`c`$ have the generating function $`\sum t^{J_-}=W_{c,m}(t)`$. The value $`c`$ has $`d`$ letters $`D`$ if the start word has $`d+1`$ signs $`-`$.*
 
-The map is defined in Section 4. For $`m\le1`$ it is explicit; if $`\ell\le5`$, all start words have $`m\le1`$. **For $`m\ge2`$ it depends on a finite table for each $`m`$. The table exists only because the numbers agree, it is not unique, and we do not derive it from the rule. So for $`m\ge2`$ Theorem 3 is an equality of numbers in the form of a map, and not a natural correspondence.** For $`\ell=4`$ the map is written out in Corollary 4.
+The map is defined in Section 4, by one rule for all $`m`$. **The rule comes from the relations of the operators and not from the motion of the signs, and it is not the only map with this property.** For $`m\le1`$, and so for all start words with $`\ell\le5`$, there is also a map that compares two gaps. For $`\ell=4`$ it is written out in Corollary 4.
 
 [67] is AMR-2026-067 and [71] is AMR-2026-071.
 
@@ -136,6 +136,8 @@ because $`\sum_{n\ge0}t^n{n+i\brack m}=t^{m-i}/\prod_{k=1}^{m+1}(1-t^k)`$ for $`
 
 By Theorem 1 it is $`\sum_jt^jC_m\binom{j+2m}{2m}=C_m/(1-t)^{2m+1}`$. We compare. $`\square`$
 
+A second proof of Lemma 2 is given in Section 4, after Corollary 7.
+
 *Relation to $`q`$-hit numbers.* Let $`b_{(1)}\le\dots\le b_{(m)}`$ be the heights in increasing order and $`\lambda_{m+1-i}=i-b_{(i)}`$. The heights form an interval that contains $`0`$ or $`1`$, so $`\lambda`$ is a partition with $`m\ge\lambda_1\ge\dots\ge\lambda_m\ge0`$. In the convention of Nadeau and Tewari (arXiv:2208.04128, Section 4.2, equation (4.4)), who follow Garsia and Remmel, the $`q`$-hit numbers $`H_h(\lambda,t)`$ of the board $`\lambda`$ are defined by
 
 ```math
@@ -146,46 +148,94 @@ With $`z=t`$ we get $`N_\pi(t)=\sum_ht^hH_h(\lambda,t)`$. So $`N_\pi`$ is a spec
 
 ## 4 The statistic
 
-For $`x=(x_1,\dots,x_{m+1})\in\mathbb Z_{\ge0}^{m+1}`$ let $`o(x)`$ be the permutation that lists the indices by increasing $`x_i`$, and equal values by decreasing index. The $`x`$ with $`o(x)=o`$ are those with $`x_{o_1}\le x_{o_2}\le\dots\le x_{o_{m+1}}`$ and $`\lt`$ at each $`i`$ with $`o_i\lt o_{i+1}`$. So
+A *ballot word* is a word with $`m`$ letters $`D`$ and $`m`$ letters $`E`$ in which the $`i`$-th $`D`$ stands before the $`i`$-th $`E`$ for all $`i`$. There are $`C_m`$ of them.
+
+**The parking rule.** Let $`c`$ be a circular word with $`m`$ letters $`D`$, numbered $`D_1,\dots,D_m`$, and $`m+1`$ letters $`E`$, and let $`x=(x_1,\dots,x_m)\in\mathbb Z_{\ge0}^m`$. For $`i=1,\dots,m`$, one after the other, $`D_i`$ goes to the left around the circle, passes $`x_i`$ of the letters $`E`$ that are still there, and removes the next one. It may go around several times. We write $`T(c,x)`$ for the letter $`E`$ that remains at the end, and $`\pi(c,x)`$ for the word with $`m`$ letters $`D`$ and $`m`$ letters $`E`$ that we read to the right, beginning after $`T(c,x)`$.
+
+For a letter $`T`$ of $`c`$ among the $`E`$ let $`\pi`$ be the word read after $`T`$, with the heights $`b_i`$ as in Section 3, and
 
 ```math
-\sum_{o(x)=o}t^{x_1+\dots+x_{m+1}}=\frac{t^{\mathrm{wt}(o)}}{\prod_{k=1}^{m+1}(1-t^k)},\qquad\mathrm{wt}(o)=\sum_{i:\,o_i\lt o_{i+1}}(m+1-i),\tag{4.1}
+V(c,T)=\sum_{n\ge0}t^n\prod_{i=1}^m[n+b_i].
 ```
 
-and by summation $`\sum_ot^{\mathrm{wt}(o)}=[m+1]!`$.
+If the path that begins at $`n`$ goes below $`0`$, it has a factor $`[0]`$, and its product is $`0`$.
 
-**The table.** A *ballot word* is a word with $`m`$ letters $`D`$ and $`m`$ letters $`E`$ in which the $`i`$-th $`D`$ stands before the $`i`$-th $`E`$ for all $`i`$. There are $`C_m`$ of them. By Lemma 2 there is a map $`\tau_m`$ from the pairs $`(\pi_0,o)`$ of a ballot word and a permutation to the words $`\pi`$ with
+**Lemma 6.** *For each letter $`T`$ of $`c`$ among the $`E`$ we have, as power series,*
 
 ```math
-\sum_{\tau_m(\pi_0,o)=\pi}t^{\mathrm{wt}(o)}=N_\pi(t)\qquad\text{for all }\pi .\tag{4.2}
+\sum_{x:\,T(c,x)=T}t^{x_1+\dots+x_m}=(1-t)\,V(c,T).
 ```
 
-Indeed, for each $`a`$ the number of the pairs with $`\mathrm{wt}(o)=a`$ is the sum over $`\pi`$ of the coefficients of $`t^a`$ in $`N_\pi`$, which are not negative. So we can distribute the pairs. We fix one such map for each $`m`$.
+*Proof.* We compare $`V`$ for different words.
 
-For $`m=0`$ there is nothing to choose. For $`m=1`$ the map is unique: the only ballot word is $`DE`$, and $`\tau_1=DE`$ if $`x_1\lt x_2`$ and $`\tau_1=ED`$ if $`x_1\ge x_2`$. For $`m\ge2`$ it is an arbitrary choice.
+(a) Let a letter $`E\ne T`$ stand directly before a letter $`D`$, at the height $`h`$. Let $`c'`$ be the word with these two letters exchanged and $`c''`$ the word without them. The factor of this $`D`$ is $`[h+1]`$ in $`c`$ and $`[h]`$ in $`c'`$, and all other factors are equal. With $`[h+1]=t[h]+1`$ we get $`V(c,T)=t\,V(c',T)+V(c'',T)`$.
 
-**The statistic.** A word in $`\Omega_m(d,j)`$ has $`L+1`$ *gaps*: the numbers of letters $`t`$ before, between and after its letters $`D,E`$. Let $`x`$ consist of the first $`m+1`$ gaps; they exist because of $`2m\le L`$. Let $`\pi_0`$ be the word of the marked letters; it is a ballot word. We replace the marked letters, in their order, by the letters of $`\tau_m(\pi_0,o(x))`$, and delete the letters $`t`$. The result is the value of the statistic on the start word that belongs to the given word by Theorem 1.
-
-*Proof of Theorem 3.* The number of letters $`D`$ remains $`d`$. Fix $`c`$ and the $`2m`$ positions in $`c`$ of the letters that were marked. They carry a word $`\pi`$ with $`m`$ letters of each kind. The words of the sets $`\Omega_m(d,j)`$, $`j\ge0`$, that give this are determined by a pair $`(\pi_0,x)`$ with $`\tau_m(\pi_0,o(x))=\pi`$ and by the other $`L-m`$ gaps. By (4.1) and (4.2) they have the generating function
+(b) Let $`D`$ stand directly after $`T`$, and let $`c'`$ be the word in which this $`D`$ stands directly before $`T`$ instead. The word after $`T`$ is $`D\rho`$ in $`c`$ and $`\rho D`$ in $`c'`$, and $`\rho`$ has one more letter $`E`$ than letters $`D`$. Let $`f(a)`$ be the product of the factors of $`\rho`$ if $`\rho`$ begins at the height $`a`$. Then
 
 ```math
-\frac{N_\pi(t)}{\prod_{k=1}^{m+1}(1-t^k)}\cdot\frac1{(1-t)^{L-m}}.
+V(c,T)=\sum_{n\ge1}t^n\,[n]\,f(n-1)=t\sum_{a\ge0}t^a\,[a+1]\,f(a)=t\,V(c',T),
 ```
 
-On the other side, the coefficient of $`u^m`$ in $`\mathrm{tr}(\mathrm{Op}(c)T)`$ is a sum over the choices of $`m`$ letters $`D`$ of $`c`$ that act as $`uB`$ and $`m`$ letters $`E`$ that act as $`A`$. If these letters form the word $`\pi`$, the choice contributes $`(1-t)^m\sum_nt^n\prod_i[n+b_i]`$, as in the proof of Lemma 2. After division by $`(1-t)^L`$ this is the same function. We sum over the positions. $`\square`$
+because $`\rho`$ ends at the height $`a+1`$.
 
-**What the theorem does not give.** For $`m\ge2`$ the table $`\tau_m`$ is chosen by the numbers in (4.2) alone. Different choices give different maps, and none of them is distinguished. The first $`m+1`$ gaps can also be replaced by any other fixed choice of $`m+1`$ gaps, even for $`m=1`$. The marked letters correspond to the steps $`A`$ and $`B`$ of a periodic history of the height, but we do not construct the histories themselves from the start words.
+(c) If two neighbouring letters $`D`$ are exchanged, $`V`$ does not change.
 
-In the example of Section 2 the first two gaps are $`1`$ and $`0`$, so $`\tau_1=ED`$, and the value of the statistic is $`EDEDE`$.
+Now let one letter $`D`$ go to the left once around the circle. It passes all $`r=m+1`$ letters $`E`$, of which $`T`$ is one, and at the end the word is the same as before. Let $`E_{(k)}`$, $`0\le k\lt r`$, be the letter $`E`$ that it meets after it has passed $`k`$ of them. By (a), (b) and (c)
 
-**Corollary 4.** *Let $`\ell=4`$. For the start words with the final word $`-+++`$ and exactly two signs $`-`$ the statistic is given as follows.*
+```math
+V(c,T)=t^r\,V(c,T)+\sum_{0\le k\lt r,\ E_{(k)}\ne T}t^k\,V(c-D-E_{(k)},T),
+```
+
+where $`c-D-E_{(k)}`$ is the word without these two letters. We divide by $`1-t^r`$ and get the same sum over all $`k\ge0`$ with $`E_{(k\bmod r)}\ne T`$. We do this for $`D_1,\dots,D_m`$, one after the other. At the end only $`T`$ remains, with $`V=\sum_nt^n=1/(1-t)`$, and the sum is over all $`x`$ for which $`T`$ is never removed. $`\square`$
+
+The proof works for every order of the letters $`D`$. For a fixed $`x`$ the letter $`T(c,x)`$ can depend on the order, but the generating function in the lemma does not.
+
+**Corollary 7.** *(a) For the word $`\pi`$ that is read after $`T`$&#8203;*
+
+```math
+N_\pi(t)=\sum_{\substack{x:\,T(c,x)=T\\0\le x_i\le m+1-i}}t^{x_1+\dots+x_m}.
+```
+
+*(b) The $`m+1`$ words $`\pi`$ that belong to the $`m+1`$ letters $`E`$ of $`c`$ are different, exactly one of them is a ballot word, and the sum of their $`N_\pi`$ is $`[m+1]!`$.*
+
+*Proof.* When $`D_i`$ goes, $`m+2-i`$ letters $`E`$ are there, and only the residue of $`x_i`$ modulo $`m+2-i`$ matters. So the sum in Lemma 6 is the sum in (a) times $`\prod_{k=2}^{m+1}(1-t^k)^{-1}`$, and $`V(c,T)`$ is the sum in (a) divided by $`\prod_{k=1}^{m+1}(1-t^k)`$. This is the equation that defines $`N_\pi`$ in Lemma 2. For (b): $`m`$ and $`m+1`$ have no common divisor, so $`c`$ has no rotational symmetry, and the words are different. The word $`\pi E`$ consists of $`m+1`$ blocks $`D^{a_i}E`$ with $`a_i\ge0`$, and $`\sum(a_i-1)=-1`$. It is a ballot word followed by $`E`$ if and only if $`\sum_{k\le i}(a_k-1)\ge0`$ for $`i=1,\dots,m`$. By the cycle lemma of Section 2 this holds for exactly one of the $`m+1`$ choices of $`T`$. The sum over all $`T`$ is the sum over the whole box, $`\prod_{i=1}^m[m+2-i]=[m+1]!`$. $`\square`$
+
+This gives a second proof of Lemma 2, which does not use Theorem A of [71]: the coefficients in (a) are not negative; for $`t=1`$ there are $`m(m-1)\cdots1`$ choices that never remove $`T`$; and by (b) the $`\binom{2m}m`$ words $`\pi`$ form $`C_m`$ classes with the sum $`[m+1]!`$ each. For $`m=2`$ the two classes are $`DDEE,EDDE,EEDD`$ and $`DEDE,DEED,EDED`$; compare the table in Section 3.
+
+*Origin.* Lemma 6 and Corollary 7 (a) are special cases of results of Martin (arXiv:1810.10650). His Algorithm 1 for two types assigns arrivals, in an arbitrary order, to services on a ring; if $`r`$ services are free, the $`j`$-th of them is taken with the probability $`t^{j-1}/[r]`$. With arrivals at the letters $`D`$, services at the letters $`E`$ and the direction reversed this is the parking rule with the labels of Corollary 7, and $`N_\pi(t)/[m+1]!`$ is the probability that $`T`$ is the unused service. The proof in Section 4.2 there is for fixed sets of arrivals and services. This connection is from the report [ANS-675](../../reviews/ANS-675-codex-circular-parking.md). The proof above is a direct one.
+
+**The statistic.** Let a word in $`\Omega_m(d,j)`$ be given, and let $`\pi_0`$ be the word of its marked letters; it is a ballot word. Let $`x_i`$ be the number of letters $`t`$ directly before the $`i`$-th marked $`D`$, that is, between it and the preceding letter $`D`$ or $`E`$ or the beginning of the word. Let $`c=E\pi_0`$, as a circular word, with the letters $`D`$ numbered from left to right. We replace the marked letters, in their order, by the letters of $`\pi(c,x)`$, and delete the letters $`t`$ and the marks. The result is the value of the statistic on the start word that belongs to the given word by Theorem 1.
+
+*Proof of Theorem 3.* The number of letters $`D`$ remains $`d`$. Fix a configuration $`c_0`$ and $`2m`$ positions in it that carry a word $`\pi`$ with $`m`$ letters of each kind. We look for the words of the sets $`\Omega_m(d,j)`$, $`j\ge0`$, with these marked positions and the value $`c_0`$. By Corollary 7 (b) exactly one rotation of the circular word $`E\pi`$ that begins with $`E`$ has the form $`E\pi_0`$ with a ballot word $`\pi_0`$. So $`\pi_0`$, all letters $`D,E`$ of the word with their marks, and the letter $`T`$ of $`c=E\pi_0`$ after which $`\pi`$ is read are determined. A word in $`\Omega_m(d,j)`$ has $`L+1`$ *gaps*: the numbers of letters $`t`$ before, between and after its letters $`D,E`$. The $`x_i`$ are $`m`$ different ones of them. The value is $`c_0`$ if and only if $`T(c,x)=T`$, and the other $`L+1-m`$ gaps are free. By Lemma 6 the generating function of these words is
+
+```math
+\frac{(1-t)\,V(c,T)}{(1-t)^{L+1-m}}=\frac{(1-t)^m\sum_{n\ge0}t^n\prod_i[n+b_i]}{(1-t)^L}.
+```
+
+On the other side, the coefficient of $`u^m`$ in $`\mathrm{tr}(\mathrm{Op}(c_0)T)`$, now with the operator $`T`$, is a sum over the choices of $`m`$ letters $`D`$ of $`c_0`$ that act as $`uB`$ and $`m`$ letters $`E`$ that act as $`A`$. If these letters form the word $`\pi`$, the choice contributes $`(1-t)^m\sum_nt^n\prod_i[n+b_i]`$, as in the proof of Lemma 2. After division by $`(1-t)^L`$ this is the same function. We sum over the positions. $`\square`$
+
+In the example of Section 2 we have $`x_1=1`$ and $`c=E\,D\,E`$. The letter $`D`$ passes the first $`E`$ and removes the other one. So $`T`$ is the first $`E`$, $`\pi=DE`$, and the value of the statistic is $`DDEEE`$. For an example with $`m=2`$ let $`\ell=6`$ and let the signs be $`-+-+-+`$ with the excesses $`0,0,0,0,2,4`$. The word is $`t\,t\,D^*D^*E^*E^*`$, so $`x=(2,0)`$ and $`c=E\,D_1D_2\,E'E''`$. $`D_1`$ passes $`E`$ and $`E''`$ and removes $`E'`$, then $`D_2`$ removes $`E`$. So $`T=E''`$, and the value is $`EDDE`$.
+
+**The choice of the gaps.** The gaps directly before the marked letters $`D`$ are not the only possible choice. Suppose that for each word in $`D,E`$ with marks an ordered list of $`m`$ different gaps is chosen, which depends only on the letters $`D,E`$, their order and their marks, but not on the numbers of letters $`t`$. Then the proof works with the lengths of these gaps as $`x_1,\dots,x_m`$, for example with the first $`m`$ gaps.
+
+**What the theorem does not give.** The rule is the same for all $`m`$ and uses no table. It comes from the relations of the operators: (a) corresponds to $`BA=tAB+(1-t)`$ and (b) to $`BT=tTB`$. It does not come from the motion of the signs: we do not know what the way of a letter $`D`$ around the circle or the letter $`T`$ means for the rule (1.1). The statistic is also not unique: other gaps, or for $`m\le1`$ the comparison statistic below, give other maps with the property of Theorem 3. The $`m+1`$ letters $`E`$ of $`c`$ correspond to the ends of the $`m+1`$ runs of signs $`+`$, since the encoding omits the last separator; the rule chooses one of them.
+
+**The comparison statistic for $`m\le1`$.** In version 1 the statistic was defined in another way. For $`m\le1`$ this is still useful, because it gives a simple rule for $`\ell=4`$. For $`m=0`$ it is the same as above. For $`m=1`$ let $`x_1,x_2`$ be the first two gaps. We replace the marked letters by $`DE`$ if $`x_1\lt x_2`$ and by $`ED`$ if $`x_1\ge x_2`$. This statistic, too, has the property of Theorem 3 for $`m\le1`$. Indeed
+
+```math
+\sum_{x_1\lt x_2}t^{x_1+x_2}=\frac t{(1-t)(1-t^2)},\qquad\sum_{x_1\ge x_2}t^{x_1+x_2}=\frac1{(1-t)(1-t^2)},
+```
+
+and with $`N_{DE}=t`$ and $`N_{ED}=1`$ these are the sums $`V`$ for $`\pi=DE`$ and $`\pi=ED`$. The other $`L-1`$ gaps are free, and the proof goes on as before. For $`m\ge2`$ version 1 used a table that was chosen only so that the numbers agree; it is not needed any more.
+
+**Corollary 4.** *Let $`\ell=4`$. For the start words with the final word $`-+++`$ and exactly two signs $`-`$ the comparison statistic is given as follows.*
 
 - *Let the signs $`-`$ be neighbours, with the excesses $`e_1,e_2,f_1,f_2`$ in the cyclic order $`--++`$. The value is $`DE`$ if $`f_1\gt e_1`$, and $`ED`$ otherwise.*
 - *Let the signs alternate. There is exactly one way to begin at a sign $`-`$ such that the excesses $`e_1,f_1,e_2,f_2`$ in the order $`-+-+`$ satisfy $`f_1\gt e_1`$. The value is $`DE`$ if $`f_1\gt2e_1+1`$, and $`ED`$ otherwise.*
 
 *Proof.* In the first case $`m=0`$, the lower sequence is $`t^{e_1}D\,t^{e_2}`$, and in the word the letter $`E`$ comes after $`f_1`$ letters of the lower sequence. So $`D`$ stands before $`E`$ if and only if $`f_1\gt e_1`$. In the second case $`m=1`$ and $`(f_1-e_1)+(f_2-e_2)=1`$, so exactly one of the two differences is positive. The word is $`t^{e_1}D^*\,t^{f_1-e_1-1}E^*\,t^{f_2}`$, and $`x_1\lt x_2`$ means $`e_1\lt f_1-e_1-1`$. $`\square`$
 
-With one or three signs $`-`$ the only configurations are $`EE`$ and $`DD`$.
+With one or three signs $`-`$ the only configurations are $`EE`$ and $`DD`$. The corollary is not true for the statistic defined by the parking rule. In the first case the two statistics are equal. In the second case $`x_1=e_1`$ and $`c=E\,D\,E`$, so the value of the parking statistic is $`DE`$ if $`e_1`$ is odd, and $`ED`$ if $`e_1`$ is even.
 
 **Corollary 5.** *For $`u=1`$ and $`0\le d\le L`$&#8203;*
 
@@ -204,25 +254,27 @@ The corollary is a special case of a known result. Martin (arXiv:1810.10650, Sec
 The program is `programs/check_words.py`, its output `data/logs/check_words.txt`. The final words are found by the rule (1.1) itself.
 
 1. *Lemma 2.* For all words $`\pi`$ with $`m\le5`$: the coefficients of $`N_\pi`$ are not negative, $`N_\pi(1)=m!`$, the sum over $`\pi`$, and $`N_\pi=\sum t^hH_h`$, where the $`H_h`$ are computed from their definition. The series up to $`t^{14}`$ for $`m\le4`$.
-2. *Theorems 1 and 3.* All start words with the final word $`-+^{\ell-1}`$ for $`J_-\le6,7,5,4,2`$ and $`\ell=3,4,5,6,7`$. A case is a triple $`(d,j,m)`$.
+2. *Lemma 6* for all words $`\pi`$, up to $`t^{12}`$ for $`m=1,2`$, $`t^{10}`$ for $`m=3`$ and $`t^7`$ for $`m=4`$, also with the letters $`D`$ in the reversed order. As a control the letters $`D`$ go to the right instead of to the left; then the series is right only for $`0`$ of $`2`$, $`2`$ of $`6`$, $`0`$ of $`20`$ and $`8`$ of $`70`$ words. *Corollary 7* for all words with $`m\le6`$.
+3. *Theorems 1 and 3.* All start words with the final word $`-+^{\ell-1}`$ in the ranges of the table; for $`\ell=8`$ only those with $`d=3`$. A case is a triple $`(d,j,m)`$.
 
-| $`\ell`$ | $`J_-\le`$ | start words | cases | cases with $`m\gt0`$ | control fails |
-|---|---|---|---|---|---|
-| 3 | 6 | 56 | 14 | 0 | 0 |
-| 4 | 7 | 600 | 32 | 8 | 8 |
-| 5 | 5 | 1764 | 36 | 12 | 12 |
-| 6 | 4 | 5292 | 45 | 20 | 20 |
-| 7 | 2 | 3696 | 36 | 18 | 18 |
-| sum | | 11408 | 163 | 58 | 58 |
+| $`\ell`$ | $`J_-\le`$ | start words | cases | cases with $`m=1`$ | $`m=2`$ | $`m=3`$ | control fails |
+|---|---|---|---|---|---|---|---|
+| 3 | 6 | 56 | 14 | 0 | 0 | 0 | 0 |
+| 4 | 7 | 600 | 32 | 8 | 0 | 0 | 8 |
+| 5 | 5 | 1764 | 36 | 12 | 0 | 0 | 12 |
+| 6 | 4 | 5292 | 45 | 15 | 5 | 0 | 20 |
+| 7 | 2 | 3696 | 36 | 12 | 6 | 0 | 18 |
+| 8, $`d=3`$ | 4 | 57750 | 20 | 5 | 5 | 5 | 15 |
+| sum | | 69158 | 183 | 52 | 16 | 5 | 73 |
 
-In all cases there is exactly one good choice of $`R_1`$, the words are different, and their number is that of Theorem 1. The values of the statistic have the numbers of Theorem 3, where the weights are computed from the trace. The cases with $`m=2`$ occur for $`\ell=6,7`$. In the control, equal gaps are listed by increasing index. It fails in all $`58`$ cases with $`m\gt0`$.
+In all cases there is exactly one good choice of $`R_1`$, the words are different, and their number is that of Theorem 1. The values of the statistic have the numbers of Theorem 3, where the weights are computed from the trace. This holds for the gaps directly before the marked letters $`D`$ and also for the first $`m`$ gaps. In the control the letters $`D`$ go to the right. A case counts as failed if the number is wrong for at least one configuration. The control fails in all $`73`$ cases with $`m\gt0`$.
 
-3. *Corollary 4* against the general definition, for all $`1092`$ start words with $`J_-\le11`$. The numbers of the value $`DE`$ are $`1,4,8,14,21,30,40,52,65,80,96,114`$, as the weights say.
-4. *Corollary 5* up to $`t^8`$ for $`L\le6`$.
+4. *Corollary 4* against the definition of the comparison statistic, and the rule with the parity of $`e_1`$ against the parking rule, for all $`1092`$ start words with $`J_-\le11`$. The numbers of the value $`DE`$ are $`1,4,8,14,21,30,40,52,65,80,96,114`$ for both statistics, as the weights say.
+5. *Corollary 5* up to $`t^8`$ for $`L\le6`$.
 
 ## 6 Open questions
 
-- *Is there a natural map for $`m\ge2`$?* The map in Theorem 3 is not natural for $`m\ge2`$, since it uses the table $`\tau_m`$. One would like a rule for $`\tau_m`$ that comes from the motion of the signs, or at least a uniform one for all $`m`$. A uniform rule that uses only the relations of the operators is being checked; it is not used here, and nothing is claimed about it.
+- *A meaning in the motion of the signs.* Can the parking rule, or another rule with the property of Theorem 3, be read from the motion of the signs under (1.1)?
 - *Histories.* Is there a weight-preserving correspondence between the start words and the periodic histories of the height behind the trace, and not only the configurations?
 - *Other final words.* If the final word has two or more signs of each kind, it is not determined by $`\sigma`$ up to rotation. The proof of Theorem 1 does not apply, and nothing is claimed here.
 
@@ -231,13 +283,14 @@ In all cases there is exactly one good choice of $`R_1`$, the words are differen
 We searched on 2026-12-25 by web search and DataCite. We did not find the correspondence of Theorem 3 or the count of Theorem 1 for the rule (1.1). The searches were short, so this says little. The papers marked (r) were read in the relevant part.
 
 - The cycle lemma is classical.
-- The matrices for the exclusion process with two types of particles on a ring are in Prolhac, Evans and Mallick (r). Martin (r) explains them by queues, and Corollary 5 follows from Lemmas 4.1 and 4.2 there. There are combinatorial models with tableaux for the exclusion process with open boundaries, for example by Brak, Corteel, Essam, Parviainen and Rechnitzer, and by Corteel and Williams; we did not compare them with our map.
+- The matrices for the exclusion process with two types of particles on a ring are in Prolhac, Evans and Mallick (r). Martin (r) explains them by queues, and Corollary 5 follows from Lemmas 4.1 and 4.2 there. Lemma 6 and Corollary 7 (a) are special cases of Algorithm 1 and its proof there, see Section 4. There are combinatorial models with tableaux for the exclusion process with open boundaries, for example by Brak, Corteel, Essam, Parviainen and Rechnitzer, and by Corteel and Williams; we did not compare them with our map.
 - For the $`q`$-hit numbers see Section 3. The definition in Nadeau and Tewari (r) was read; the original paper of Garsia and Remmel was not.
+- Nadeau and Tewari (r, Remark 2.1) have a *cyclic sum rule*: the sum of the remixed Eulerian numbers over a class of rotations is $`[r]!`$. It is similar to Corollary 7 (b), but the classes are different, and we do not know a direct derivation of one from the other.
 - We do not know an equivalence of the rule (1.1) with an exclusion process. Theorem 3 compares only numbers of start words with a refinement of the stationary weights.
 
 ## 8 Provenance
 
-The statements, proofs and programs are by Claude. A working note with Theorems 1 and 3, Lemma 2 and Corollary 4 and their proofs was reviewed by Codex in [ANS-663](../../reviews/ANS-663-codex-pasep-bijection.md). In the note and the report Lemma 2 is called Lemma 3, and Theorem 3 is called Theorem 2. This was not a blind review: the reviewer had the proofs. The verdict is that these results are proved, that the statistic is explicit for $`m\le1`$, and that for $`m\ge2`$ it depends on a chosen table. The report asks for these corrections, which are made here:
+The statements, proofs and programs are by Claude. A working note with Theorems 1 and 3, Lemma 2 and Corollary 4 and their proofs was reviewed by Codex in [ANS-663](../../reviews/ANS-663-codex-pasep-bijection.md). In the note and the report Lemma 2 is called Lemma 3, and Theorem 3 is called Theorem 2. This was not a blind review: the reviewer had the proofs. The verdict is that these results are proved, that the statistic is explicit for $`m\le1`$, and that for $`m\ge2`$ it depends on a chosen table; this was the statistic of version 1. The report asks for these corrections, which are made here:
 
 - The note said that the $`N_\pi`$ are, up to a power of $`t`$, single $`q`$-hit numbers. This is false. The correct statement at the end of Section 3 and the example $`DEDE`$ are from the report.
 - The note said that there are $`126`$ cases with $`m\gt0`$. The correct number is $`58`$; a column of running totals had been added up.
@@ -255,7 +308,13 @@ From the report we also took the inverse of the encoding in Section 2, the short
 - The condition $`0\le t\lt1`$ for the process and the place in the paper of Nadeau and Tewari are given.
 - The README now has the condition under which a start word becomes a word of signs.
 
-**What has not been reviewed:** these last changes.
+**Version 2.** A working note with the parking rule was reviewed by Codex in [ANS-675](../../reviews/ANS-675-codex-circular-parking.md), again not blind. In the note and the report Lemma 6 is called Lemma A, Corollary 7 is Corollary B, and Theorem 3 with the parking rule is Theorem C. The verdict is that all three are proved, with every order of the letters $`D`$, and that the numbers in the table of Section 5 are right; they were computed again with separately written programs, also $`N_\pi`$ for $`m\le6`$. The report asks for these changes, which are made here:
+
+- The condition on the choice of the gaps is stated precisely.
+- Corollary 4 is stated only for the comparison statistic.
+- Lemma 6 and Corollary 7 (a) are attributed to Martin. The note had only said that his queues are similar.
+
+**What has not been reviewed:** the changes after ANS-673 and ANS-675, that is, the English text of Section 4 in version 2, in particular the paragraphs on the origin and on the comparison statistic, the second proof of the sum in Lemma 2, the sentence on the parity of $`e_1`$, and the program in its present form. The mathematical content of Lemma 6, Corollary 7 and the proof of Theorem 3 is that of the reviewed note.
 
 ## References
 
