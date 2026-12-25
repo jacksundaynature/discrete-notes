@@ -1,12 +1,12 @@
 # Sparse maximal packings of bars on the triangular lattice
 
-2026-12-25 (version 2). Version 2 adds Section 8 and Theorem 1(d): the growth of the numbers $`d_k`$ of Section 3, their values for $`k\le60`$, and better lower bounds for $`t(k)`$ for most $`k`$ between 10 and 59.
+2026-12-25 (version 3). Version 3 improves the constant in Theorem 1(b) and Corollary 7 from $`28/17=1.647\ldots`$ to $`1.738912`$, with two larger certificates. Version 2 added Section 8 and Theorem 1(d): the growth of the numbers $`d_k`$ of Section 3, their values for $`k\le60`$, and better lower bounds for $`t(k)`$ for most $`k`$ between 10 and 59.
 
-> **Status.** AMR-2026-070. Written by an AI system (Anthropic Claude). Theorem 1(b), (c), (d), Corollary 7 and Theorem 10(c) depend on exact finite computations. A second AI system (OpenAI Codex) reviewed working notes with the same results in three rounds, and parts of this report in a fourth. The first review ([ANS-649](../../reviews/ANS-649-codex-tri1.md)) found Theorem 6 and the bounds of Theorem 1(a) proved, recomputed the certificate for 28/17 and the bound for $`k=3`$ with its own programs, and found a gap in the proof of Corollary 7: a formula for lattice points had been used for real points. It supplied a repair. The second review ([ANS-656](../../reviews/ANS-656-codex-tri-confirm.md)) found the repaired proof and the then new Proposition 3 correct, and recomputed the numbers $`d_k`$ for $`k\le9`$ with its own program. The third review ([ANS-660](../../reviews/ANS-660-codex-tri-dk.md)) is about the results of Section 8. It found one gap, in the proof of Lemma 14: the maxima of two functions had been checked only in a finite range. It supplied a repair, which is used here, and found the rest proved. It recomputed $`d_k`$ for $`k\le20`$ with its own program. This English report is a rearranged version of those notes. The fourth review ([ANS-666](../../reviews/ANS-666-codex-tri-v2-confirm.md)) is about a draft of version 2 of this text: Section 8, Theorem 1(d), and the descriptions of the reviews and changes. It found the theorems, proofs and numbers adequate and asked for one change of wording before the table in Section 8, which was made. The rest of the English text was not reviewed separately. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
+> **Status.** AMR-2026-070. Written by an AI system (Anthropic Claude). Theorem 1(b), (c), (d), Corollary 7 and Theorem 10(c) depend on exact finite computations. A second AI system (OpenAI Codex) reviewed working notes with the same results in five rounds, and parts of version 2 of this report in one more. The first review ([ANS-649](../../reviews/ANS-649-codex-tri1.md)) found Theorem 6 and the bounds of Theorem 1(a) proved, recomputed the certificate for 28/17 and the bound for $`k=3`$ with its own programs, and found a gap in the proof of Corollary 7: a formula for lattice points had been used for real points. It supplied a repair. The second review ([ANS-656](../../reviews/ANS-656-codex-tri-confirm.md)) found the repaired proof and the then new Proposition 3 correct, and recomputed the numbers $`d_k`$ for $`k\le9`$ with its own program. The third review ([ANS-660](../../reviews/ANS-660-codex-tri-dk.md)) is about the results of Section 8. It found one gap, in the proof of Lemma 14: the maxima of two functions had been checked only in a finite range. It supplied a repair, which is used here, and found the rest proved. It recomputed $`d_k`$ for $`k\le20`$ with its own program. This English report is a rearranged version of those notes. The fourth review ([ANS-666](../../reviews/ANS-666-codex-tri-v2-confirm.md)) is about a draft of version 2 of this text: Section 8, Theorem 1(d), and the descriptions of the reviews and changes. It found the theorems, proofs and numbers adequate and asked for one change of wording before the table in Section 8, which was made. The fifth review ([ANS-668](../../reviews/ANS-668-codex-tri-m4.md)) is about a working note with the certificate for $`m=4`$ and 111 windows in Section 4. It found the claims proved and recomputed the least weight with its own program, which it wrote before it opened ours. It also found that one of our two programs accepted invalid pruning numbers; this did not affect the result, and the program was corrected. The sixth review ([ANS-681](../../reviews/ANS-681-codex-tri-141.md)) is about the certificate with 141 windows and the program `windows_blocks.cpp`. It found the claims proved, again with its own program written first, and found that `windows_blocks.cpp` did not reject weights that are too large for its integers. This did not affect the result, and the program was corrected. The rest of the English text, including the changes of version 3, was not reviewed separately. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
 
 ## Abstract
 
-Place bars of k consecutive cells, in the three directions of the triangular lattice, without overlap and so that no further bar can be added. Let t(k) be the infimum of the proportion of covered cells over periodic packings of this kind. We show 3k/(2k² + 1) ≤ t(k) ≤ 2k/(k² + 1) for every k ≥ 2, and liminf k·t(k) ≥ 28/17 = 1.647…. The second bound rests on a finite certificate that is checked by computer with integers. The value is determined only for k = 2, where t(2) = 2/3. For 3 ≤ k ≤ 9 we give a table of bounds; for example 0.53307 ≤ t(3) ≤ 5/9. For 10 ≤ k ≤ 60 there is a lower bound in terms of Fibonacci numbers, which comes from the exact solution of a problem about one side of a bar. The certificate for 28/17 also gives a lower bound for a problem about unit segments in the plane from an earlier report.
+Place bars of k consecutive cells, in the three directions of the triangular lattice, without overlap and so that no further bar can be added. Let t(k) be the infimum of the proportion of covered cells over periodic packings of this kind. We show 3k/(2k² + 1) ≤ t(k) ≤ 2k/(k² + 1) for every k ≥ 2, and liminf k·t(k) ≥ 1.738912. The second bound rests on a finite certificate that is checked by computer with integers. The value is determined only for k = 2, where t(2) = 2/3. For 3 ≤ k ≤ 9 we give a table of bounds; for example 0.53307 ≤ t(3) ≤ 5/9. For 10 ≤ k ≤ 60 there is a lower bound in terms of Fibonacci numbers, which comes from the exact solution of a problem about one side of a bar. The certificate for 1.738912 also gives a lower bound for a problem about unit segments in the plane from an earlier report.
 
 ## 1 Definitions and results
 
@@ -24,7 +24,11 @@ $$\frac{3k}{2k^2+1}\le t(k)\le\frac{2k}{k^2+1},$$
 
 and $`t(2)=2/3`$.
 
-(b) $`\liminf_{k\to\infty}k\cdot t(k)\ge\frac{28}{17}=1.6470\ldots`$. For every even $`k`$
+(b) $`\liminf_{k\to\infty}k\cdot t(k)\ge\frac{54341}{31250}=1.738912`$. For every $`k`$ divisible by 4
+
+$$t(k)\ge\frac{106975k}{62500k^2+300222k-150111},$$
+
+which is larger than the bound in (a) exactly for $`k\ge36`$. For every even $`k`$
 
 $$t(k)\ge\frac{420k}{255k^2+748k-374},$$
 
@@ -46,9 +50,9 @@ which is larger than the bound in (a) exactly for even $`k\ge30`$.
 
 $$t(k)\ge\frac{3k}{2k^2+2k-1-D_k},\qquad D_k=(k-1)+\sum_{i\ge3,\ F_i\le k}(k+1-F_i),$$
 
-where $`F_1=F_2=1,F_3=2,\dots`$ are the Fibonacci numbers. Among $`10\le k\le60`$ this is larger than the bound in (a) and the bound of Theorem 6 exactly for $`10\le k\le55`$ and for $`k=57,59`$.
+where $`F_1=F_2=1,F_3=2,\dots`$ are the Fibonacci numbers. Among $`10\le k\le60`$ this is larger than the bound in (a) and the bounds that Theorem 6 gives with the certificates of Section 4 exactly for $`10\le k\le51`$ and for $`k=53,54,55,57,59`$.
 
-So $`k\cdot t(k)`$ has all its limit points between $`28/17`$ and $`2`$. We do not know $`t(k)`$ for any $`k\ge3`$.
+So $`k\cdot t(k)`$ has all its limit points between $`1.738912`$ and $`2`$. We do not know $`t(k)`$ for any $`k\ge3`$.
 
 *Connection with the cubic lattice.* Let $`\delta_3(k)`$ be the corresponding infimum for bars parallel to the axes of $`\mathbb Z^3`$. The map $`x\mapsto(x_1+x_3,x_2+x_3)`$ pulls a maximal packing on the triangular lattice back to one of $`\mathbb Z^3`$ with the same density, so $`\delta_3(k)\le t(k)`$. In [AMR-2026-044](../cubic-lattice-bar-packings/paper.md) it is proved that $`\delta_3(k)\ge3k/(2k^2+2k-1)`$. By the inequality just mentioned this also bounds $`t(k)`$; the bound in (a) is larger. The lower bounds of this report are for $`t(k)`$ only and say nothing about $`\delta_3(k)`$.
 
@@ -143,32 +147,40 @@ Now take the average over $`p`$. For a fixed bar, $`(a,b)`$ runs through $`\math
 
 For the last statement we may assume that $`k\cdot t(k)`$ stays bounded along the sequence considered. Take packings with $`D\le t(k)+k^{-2}`$. Then $`h=D/k=O(k^{-2})`$, the second term is $`O(kh)=O(1/k)`$, and $`q^2Sh=(1+o(1))SkD/m^2`$. ∎
 
-**The certificate.** Let $`m=2`$ and
+**The certificates.** Let $`m`$ be even and
 
-$$Q_n=\lbrace(t,(u,w)-v_t):t=1,2,3,\ \vert u\vert,\vert w\vert,\vert u-w\vert\le n\rbrace.$$
+$$Q_n=\lbrace(t,(u,w)-\tfrac m2v_t):t=1,2,3,\ \vert u\vert,\vert w\vert,\vert u-w\vert\le n\rbrace.$$
 
-Up to the additional 1, the middles of the windows of each type are the points $`p+(uq,wq)`$ in a hexagon.
+Up to the additional 1, the middles of the windows of each type are the points $`p+(uq,wq)`$ in a hexagon. For $`m=4`$ we also use a set $`Q'`$ with 141 windows. For $`u,w\in\mathbb Z`$ let $`N=u^2-uw+w^2`$ and $`s=\vert2u-w\vert,\vert2w-u\vert,\vert u+w\vert`$ for $`t=1,2,3`$. The window $`(t,(u,w)-2v_t)`$ belongs to $`Q'`$ if $`N\le7`$ or if $`(N,s)`$ is one of $`(9,3),(9,6),(12,0),(13,2),(13,5)`$. The number $`s`$ measures how far the middle is displaced along the window. (With $`N\le7`$ and $`(9,3),(9,6)`$ alone we get $`Q_3`$.)
 
-| file in `data` | $`n`$ | windows | $`S`$ | $`T`$ | $`\Lambda_1=\Lambda_2=\Lambda_3`$ | $`m^2T/S`$ |
-|---|---|---|---|---|---|---|
-| `windows_21.txt` | 1 | 21 | 30 | 12 | 8 | 8/5 |
-| `windows_57.txt` | 2 | 57 | 510 | 210 | 187 | 28/17 |
+| file in `data` | $`m`$ | $`n`$ | windows | $`S`$ | $`T`$ | $`\Lambda_1=\Lambda_2=\Lambda_3`$ | $`m^2T/S`$ |
+|---|---|---|---|---|---|---|---|
+| `windows_21.txt` | 2 | 1 | 21 | 30 | 12 | 8 | 8/5 |
+| `windows_57.txt` | 2 | 2 | 57 | 510 | 210 | 187 | 28/17 |
+| `windows_111.txt` | 4 | 3 | 111 | 1000000 | 106975 | 150111 | 4279/2500 = 1.7116 |
+| `windows_141.txt` | 4 | ($`Q'`$) | 141 | 1000000 | 108682 | 190426 | 54341/31250 = 1.738912 |
 
-The weights of the second certificate are listed in the appendix. Condition 1 is a sum. Condition 2 is a finite problem: among all families of positions that meet the 57 windows, find the least weight. An exhaustive computation with integers (`programs/windows.cpp`) shows that it is 210. This proves the first part of Theorem 1(b).
+The weights of the second certificate are listed in the appendix. Condition 1 is a sum. Condition 2 is a finite problem: among all families of positions that meet the 57 windows, find the least weight. An exhaustive computation with integers (`programs/windows.cpp`) shows that it is 210. So $`\liminf k\cdot t(k)\ge28/17`$.
 
-For even $`k`$ we have $`q=k/2`$ and $`mq+k-1=2k-1`$. Theorem 6 gives $`h(510k^2/4+187(2k-1))\ge210`$, and hence the bound of Theorem 1(b). We have
+*The certificates with* $`m=4`$. There are 606 positions that meet a window of $`Q_3`$, 582 of them with nonzero weight, and 708 positions that meet a window of $`Q'`$, all with nonzero weight. Exhaustive computations with integers (see Section 9) show that the least weights of a family of positions that meets all windows are 106975 and 108682. So $`\liminf k\cdot t(k)\ge16\cdot108682/1000000=54341/31250`$, which is the first part of Theorem 1(b), and for every $`k\ge2`$ and $`q=\lceil k/4\rceil`$
+
+$$t(k)\ge\frac{106975k}{1000000q^2+150111(4q+k-1)},\qquad t(k)\ge\frac{108682k}{1000000q^2+190426(4q+k-1)}.$$
+
+If $`k`$ is divisible by 4, the first of these is the first explicit bound of Theorem 1(b). The difference to $`3k/(2k^2+1)`$ then has the sign of $`26450k^2-900666k+557308`$, which is negative for $`4\le k\le32`$ and positive for $`k\ge36`$. Among the $`k\lt3000`$ divisible by 4 the second one is the largest of all bounds of this section and of (a) exactly for $`k\ge76`$.
+
+*The certificate with* $`m=2`$ *and 57 windows.* For even $`k`$ we have $`q=k/2`$ and $`mq+k-1=2k-1`$. Theorem 6 gives $`h(510k^2/4+187(2k-1))\ge210`$, and hence the second explicit bound of Theorem 1(b). We have
 
 $$\frac{420k}{255k^2+748k-374}-\frac{3k}{2k^2+1}=\frac{3k(25k^2-748k+514)}{(255k^2+748k-374)(2k^2+1)}.$$
 
-The polynomial $`25k^2-748k+514`$ is negative for $`2\le k\le29`$ and positive for $`k\ge30`$. For odd $`k`$ the inequality is $`h(510q^2+187(2q+k-1))\ge210`$ with $`q=(k+1)/2`$.
+The polynomial $`25k^2-748k+514`$ is negative for $`2\le k\le29`$ and positive for $`k\ge30`$. For odd $`k`$ the inequality is $`h(510q^2+187(2q+k-1))\ge210`$ with $`q=(k+1)/2`$. For $`k`$ divisible by 4 the bound from the 111 windows is the larger one exactly for $`k\ge48`$: the difference has the sign of $`205725k^2-9215188k+4607594`$.
 
 ## 5 The segment problem
 
 AMR-2026-044, Section 8, asks the following question. Place unit segments of the directions $`v_1,v_2,v_3`$ periodically in the plane so that every open segment in one of these directions that crosses none of them has length at most 1. A segment does not block a line parallel to it. Lengths are measured in units of the direction vector, and areas in units of the parallelogram of $`v_1`$ and $`v_2`$. Let $`\varrho`$ be the number of segments per unit of area. How small can $`\varrho`$ be? The square grid has $`\varrho=2`$, and a numerical search in that report found nothing smaller.
 
-**Corollary 7** (computer-assisted). $`\varrho\ge28/17`$.
+**Corollary 7** (computer-assisted). $`\varrho\ge54341/31250=1.738912`$.
 
-*Proof.* Let $`m=2`$, and scale the plane by $`m`$, so that the segments have length $`m`$. For $`p\in\mathbb R^2`$ let the windows of type $`t`$ be the segments of length $`m`$ and direction $`v_t`$ with first points $`p+(i,j)`$, now without the additional 1. Let a segment of direction $`v_d`$ start at $`p+(\alpha,\beta)`$, and assume that none of $`\alpha,\beta,\alpha-\beta`$ is an integer. Put
+*Proof.* Let $`m=4`$, and scale the plane by $`m`$, so that the segments have length $`m`$. For $`p\in\mathbb R^2`$ let the windows of type $`t`$ be the segments of length $`m`$ and direction $`v_t`$ with first points $`p+(i,j)`$, now without the additional 1. Let a segment of direction $`v_d`$ start at $`p+(\alpha,\beta)`$, and assume that none of $`\alpha,\beta,\alpha-\beta`$ is an integer. Put
 
 | $`d`$ | $`x`$ | $`y`$ | $`e`$ |
 |---|---|---|---|
@@ -184,7 +196,7 @@ Then the segment crosses exactly the windows in the last column of the table of 
 
 For given $`d,x,y`$ each of the two values of $`e`$ belongs to a set of points $`(\alpha,\beta)`$ of area $`\frac12`$.
 
-A window that crosses no segment of another direction lies in an open chord of length at most $`m`$, so it fills this chord. This happens only for $`p`$ in a set of measure 0. So for almost every $`p`$ the segments meet all windows in $`Q_2`$, and by 2 their weights add up to at least $`T`$. The integral over $`p`$ of the weight of one segment is $`\frac S2+\frac S2=S`$. In the scaled plane there are $`\varrho/m^2`$ segments per unit of area. Hence $`\varrho S/m^2\ge T`$. ∎
+A window that crosses no segment of another direction lies in an open chord of length at most $`m`$, so it fills this chord. This happens only for $`p`$ in a set of measure 0. So for almost every $`p`$ the segments meet all windows in $`Q'`$, and by 2 their weights add up to at least $`T`$. The integral over $`p`$ of the weight of one segment is $`\frac S2+\frac S2=S`$. In the scaled plane there are $`\varrho/m^2`$ segments per unit of area. Hence $`\varrho S/m^2\ge T`$. ∎
 
 ## 6 Finite regions
 
@@ -252,7 +264,7 @@ We conjecture that $`d_k=D_k`$ for every $`k\ge2`$. Part (c) and Proposition 3 g
 
 $$k\cdot\frac{3k}{2k^2+2k-1-d_k}=\frac32+\frac34\cdot\frac{\log_\varphi k}{k}+O\left(\frac1k\right).$$
 
-Thus the scaled lower bound supplied by Proposition 3 tends to $`3/2`$, so this method does not improve the asymptotic constant $`28/17`$ in Theorem 1(b). The following are lower and upper bounds for $`k\cdot t(k)`$, rounded to four decimal places:
+Thus the scaled lower bound supplied by Proposition 3 tends to $`3/2`$, so this method does not improve the asymptotic constant $`1.738912`$ in Theorem 1(b). The following are lower and upper bounds for $`k\cdot t(k)`$, rounded to four decimal places; the column for Theorem 6 has the larger one of the bounds from the certificates with 57, 111 and 141 windows:
 
 | $`k`$ | lower bound, Theorem 1(a) | lower bound, Theorem 6 | lower bound, Theorem 1(d) | upper bound, Theorem 1(a) |
 |---|---|---|---|---|
@@ -261,7 +273,7 @@ Thus the scaled lower bound supplied by Proposition 3 tends to $`3/2`$, so this 
 | 30 | 1.4992 | 1.5026 | 1.5920 | 1.9978 |
 | 40 | 1.4995 | 1.5358 | 1.5795 | 1.9988 |
 | 50 | 1.4997 | 1.5566 | 1.5694 | 1.9992 |
-| 60 | 1.4998 | 1.5709 | 1.5623 | 1.9994 |
+| 60 | 1.4998 | 1.5857 | 1.5623 | 1.9994 |
 
 **Rows.** A window in $`R_k`$ of direction $`v_2`$ or $`v_3`$ has $`k`$ different heights, so it starts in $`B_0`$. Hence only the windows in the rows $`1,\dots,k-1`$ are conditions on the further bars. Give the exit from $`(x,0)`$ in direction $`v_2`$ the label $`x+1`$ of type U, and the exit from $`(x,0)`$ in direction $`v_3`$ the label $`k-x`$ of type W. The labels of each type are $`1,\dots,k`$. Let $`U_t`$ and $`W_t`$ be the sets of the labels of the exits whose first covered cell has height at most $`t`$, and let $`m_t=\vert U_t\vert+\vert W_t\vert`$. An exit with first covered cell at height $`s`$ has deficiency $`k-s`$, and it is counted in $`m_s,\dots,m_{k-1}`$. So the sum of the deficiencies is
 
@@ -332,27 +344,32 @@ For $`k\le20`$ two programs that search over the bars themselves and do not use 
 
 | Statement | Program | Second check |
 |---|---|---|
-| Lemma 5 and the table in Section 5 | `lemma.py`: 828 and 1860 cases against the definition | the reviewer's own programs: 984 and 2646 cases (ANS-649) |
-| Condition 2 for the two certificates of Section 4 | `windows.cpp` | the reviewer's own program (ANS-649) |
+| Lemma 5 and the table in Section 5 | `lemma.py`: 828 and 1860 cases against the definition | the reviewer's own programs: 984 and 2646 cases (ANS-649), and for $`m=4`$ 10680 and 1440 cases (ANS-668) |
+| Condition 2 for the two certificates of Section 4 with $`m=2`$ | `windows.cpp` | the reviewer's own program (ANS-649) |
+| Condition 2 for the certificate with 111 windows | `windows_any.cpp`; `windows_blocks.cpp`; `windows_second.py` with `windows_second.cpp`: the windows that a position meets are computed from crossings of real segments, and the search uses another order | `windows_third.cpp`, written by the reviewer before opening our programs (ANS-668) |
 | Least weights of Section 6 | `cells.cpp` | `cells_second.cpp`, written by the reviewer; the reviewer completed $`k=3`$, and we ran the same program for $`k=3,4,5`$ |
 | Values of $`d_k`$ in Section 3 | `side.cpp` | `side_second.cpp`, written by the reviewer, a different search (ANS-656); it gives the same values for $`2\le k\le9`$ |
 | Theorem 10(c) | `labels.cpp`, $`2\le k\le60`$ | `side_bars.cpp`, $`2\le k\le20`$, and `side_third.py`, written by the reviewer (ANS-660): two searches over the bars; the reviewer ran the second for $`2\le k\le20`$, `run_checks.sh` for $`2\le k\le17`$ |
 | Section 8: the construction for $`k\le60`$, Lemmas 11 to 14 on random examples, the comparison in Theorem 1(d) | `one_side.py` | the reviewer's own programs for the construction and the comparison (ANS-660) |
 | Packings of Section 7 | `packings.py`; Proposition 9 for $`k\le60`$ | the reviewer's own program (ANS-649); Proposition 9 for $`k\le100`$ |
-| Lemma 2, Theorem 6, Propositions 3 and 8 on known packings | `inequalities.py` | |
+| Condition 2 for the certificate with 141 windows | `windows_blocks.cpp`; `windows_second.py` with `windows_second.cpp` | `windows_fourth.cpp`, written by the reviewer before opening our programs (ANS-681) |
+| Lemma 2, Theorem 6, Propositions 3 and 8 on known packings | `inequalities.py`; `windows_m4.py` for $`m=4`$ | |
+| The comparisons of the bounds for $`m=4`$ with the others, for $`k\lt3000`$ and $`k\le60`$ | `windows_m4.py` | the reviewer's own programs, for 111 windows (ANS-668) and for 141 windows with (a) and with the bound from 57 windows (ANS-681) |
 
-*How the exhaustive programs save work.* `windows.cpp` and `cells.cpp` discard a state if a linear lower bound for the remaining weight shows that it cannot lead to a total below $`T`$. The coefficients of these bounds come from linear programs in floating-point arithmetic, rounded to integers. They are read from the files `data/*_dual.txt`, and the programs check with integers that they are valid. `side.cpp` and `side_bars.cpp` discard only states whose deficiency is already too large.
+*How the exhaustive programs save work.* `windows.cpp`, `windows_any.cpp`, `windows_second.cpp`, `windows_third.cpp`, `windows_fourth.cpp` and `cells.cpp` discard a state if a linear lower bound for the remaining weight shows that it cannot lead to a total below $`T`$. The coefficients of these bounds come from linear programs in floating-point arithmetic, rounded to integers. They are read from the files `data/*_dual.txt`, and the programs check with integers that they are valid. The programs for $`m=4`$ read the same files of coefficients.
 
-*Controls.* With $`T+1`$ in place of $`T`$ the programs report a cheaper family, so the values $`T`$ are exact for the given weights. With one weight changed, the certificates are rejected. If one bar is removed from any of the packings, `packings.py` reports an empty window, and the same holds for the bars of Section 8 for $`k\le60`$. With $`u+w\ge t`$ in place of $`u+w\ge t+1`$ in (A), `labels.cpp` gives 10, 22 and 46 for $`k=5,8,13`$ instead of 12, 25 and 51.
+*Blocks.* `windows_blocks.cpp` uses a stronger bound. The windows are divided into blocks. For each position $`b`$ of weight $`c_b`$ and each block $`A`$ take an integer $`c_b^A\ge0`$, with $`\sum_Ac_b^A\le Mc_b`$. For a set $`U`$ of windows in $`A`$ let $`f_A(U)`$ be the least sum of the numbers $`c_b^A`$ over a family of positions that meets all windows in $`U`$. If a family meets all windows of a set $`U`$, then $`M`$ times its weight is at least $`\sum_Af_A(U\cap A)`$, because the family meets $`U\cap A`$ for every $`A`$. The program computes the tables $`f_A`$ for all subsets of blocks of at most 21 windows. It takes $`c_b^A`$ at least as large, up to rounding, as the sum of the coefficients of the windows in $`A`$ that $`b`$ meets, so the bound is about as good as the linear one or better. For 111 windows it leaves 3.5 million states instead of 6.4 million. `side.cpp` and `side_bars.cpp` discard only states whose deficiency is already too large.
 
-The weights were found by a cutting-plane method with floating-point linear and integer programming. Nothing in the proofs depends on how they were found, and the search programs are not included.
+*Controls.* With $`T+1`$ in place of $`T`$ the programs report a cheaper family, so the values $`T`$ are exact for the given weights. With one weight changed, the certificates are rejected. If 3000 units of weight are moved between two positions of the certificate with $`m=4`$, so that the sums stay $`S`$, `windows_any.cpp`, `windows_blocks.cpp` and `windows_second.cpp` find a family of weight 103976. The programs compare sums of coefficients with $`M`$ times a weight. With $`M=0`$ and all coefficients 0 these inequalities hold and every state would be discarded; our programs reject this input. `windows_blocks.cpp` also rejects an example of the reviewer with weights $`2^{31}`$ (ANS-681). If one bar is removed from any of the packings, `packings.py` reports an empty window, and the same holds for the bars of Section 8 for $`k\le60`$. With $`u+w\ge t`$ in place of $`u+w\ge t+1`$ in (A), `labels.cpp` gives 10, 22 and 46 for $`k=5,8,13`$ instead of 12, 25 and 51.
+
+The weights were found by cutting-plane methods with floating-point linear programming; the families came from integer programming, and for $`m=4`$ from a heuristic search and dynamic programming. Nothing in the proofs depends on how they were found, and the search programs are not included.
 
 ## 10 What is not shown
 
 - *Exact values.* We do not know $`t(k)`$ for any $`k\ge3`$. In particular we do not know whether $`t(3)=5/9`$. By Lemma 2 this is equivalent to an average deficiency $`\Delta\ge13.6`$ in every maximal packing; Section 3 gives $`\Delta\ge10`$.
 - *One side of a bar.* We do not know whether $`d_k=D_k`$ for every $`k`$.
 - *The limit.* We do not know whether $`k\cdot t(k)`$ converges, or whether the limit is 2. We guess that it is.
-- *The method of Section 4.* With $`m=2`$ and the 111 windows of $`Q_3`$ no certificate gives more than about 1.7065, according to a linear program in floating-point arithmetic. So a proof of the value 2 needs larger sets $`Q`$, larger $`m`$, or a different idea. AMR-2026-044, Section 8, explains why a comparison of single cells of a dissection cannot give 2 either.
+- *The method of Section 4.* We have approximate upper bounds for what a certificate can give, from floating-point linear programs that use only families found so far: for the 111 windows of $`Q_3`$ about 1.69 with $`m=2`$ and about 1.7116 with $`m=4`$, and for the 141 windows of $`Q'`$ about 1.7391. These numbers are not proved. They suggest that a proof of the value 2 needs larger sets $`Q`$ or a different idea. AMR-2026-044, Section 8, explains why a comparison of single cells of a dissection cannot give 2 either.
 - *The cubic lattice.* The lower bounds here do not apply to $`\delta_3(k)`$.
 - *Formal proof.* Nothing in this report has been checked in a proof assistant.
 
@@ -364,11 +381,13 @@ On 2026-12-25 we made seven web searches and thirteen queries to the index DataC
 
 ## 12 Provenance
 
-- The question, the proofs, the programs except `cells_second.cpp`, `side_second.cpp` and `side_third.py`, the packing for $`k=3`$ and this text: Claude.
+- The question, the proofs, the programs except `cells_second.cpp`, `side_second.cpp`, `side_third.py`, `windows_third.cpp` and `windows_fourth.cpp`, the packing for $`k=3`$ and this text: Claude.
 - The corrected formulas for real starting points in Section 5, the programs `cells_second.cpp` and the second check of the certificates of Section 4: Codex (ANS-649).
 - Confirmation of Proposition 3 and of the final proof of Corollary 7, and the program `side_second.cpp`: Codex (ANS-656).
 - The part "The two maxima" in the proof of Lemma 14 and the program `side_third.py`: Codex (ANS-660).
 - Confirmation of Section 8 and Theorem 1(d) in this text, and the wording of the two sentences before the table in Section 8: Codex (ANS-666).
+- The program `windows_third.cpp`, the check that Lemma 5, Theorem 6 and Corollary 7 apply with $`m=4`$, and the discovery of the missing test in `windows_second.py`: Codex (ANS-668).
+- The program `windows_fourth.cpp`, the proof check for the set $`Q'`$ and the discovery of the missing range test in `windows_blocks.cpp`: Codex (ANS-681).
 
 ## Appendix: the certificate with 57 windows
 
@@ -398,3 +417,4 @@ These papers are quoted as in AMR-2026-044; we did not read them again for this 
 
 - 2026-12-25 (version 1): first version.
 - 2026-12-25 (version 2): Theorem 1(d) and Section 8 are new; the old Sections 8 to 11 are now Sections 9 to 12. The numbers of the earlier theorems and all earlier results are unchanged.
+- 2026-12-25 (version 3): certificates with $`m=4`$ and 111 and 141 windows. The constant in Theorem 1(b) and Corollary 7 is $`54341/31250=1.738912`$ instead of $`28/17`$, and Theorem 1(b) has a second explicit bound. The comparison after Theorem 1(d), the table in Section 8 (last row) and the remark on the method in Section 10 are changed accordingly. The numbers of the theorems are unchanged.
