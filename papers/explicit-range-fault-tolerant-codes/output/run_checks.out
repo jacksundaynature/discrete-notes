@@ -1,0 +1,145 @@
+== bbg.py
+sequences checked, 2<=D<=120, 2D-1<=m<2D+200: 6069 failures 0
+control, one wrong entry accepted: False
+sizes of the proof, D in 191,192,269,270,323,324, m<6D: 1575 failures so far 0
+parity condition: m mod 4 in {0,1} for D odd, {0,3} for D even; failures 0
+== conditions.py
+margins of the hand inequalities: LD [112, 79, 10] DET:IC [240, 210, 144] ERR:IC [273, 237, 165]
+margins of the hand inequalities: LD [274, 295, 280, 229, 142, 19] DET:IC [408, 414, 384, 318, 216, 78] ERR:IC [411, 405, 363, 285, 171, 21]
+Langford sequences, 2<=D<=5, t<=2D+4: 44 complete searches, 44 cases excluded by parity; disagreements with the conditions 0
+main DET:LD d 829 - 840 cases 3120 largest residual degrees [3, 4, 5] longest block 134 bound 138 | forbidden pairs: distance <= 4 | X-d <= 3 | least margin in (3): 15
+main ERR:LD d 830 - 841 cases 3120 largest residual degrees [3, 4, 5] longest block 134 bound 138 | forbidden pairs: distance <= 2 | X-d <= 0 | least margin in (3): 15
+main DET:IC d 1672 - 1683 cases 1296 largest residual degrees [6, 7, 8] longest block 278 bound 278 | forbidden pairs: distance <= 9 | X-d <= 1 | least margin in (3): 144
+main ERR:IC d 1438 - 1449 cases 1080 largest residual degrees [5, 6, 7] longest block 239 bound 239 | forbidden pairs: distance <= 5 | X-d <= 0 | least margin in (3): 168
+alternative DET:LD d 1153 - 1164 cases 4416 largest residual degrees [3, 4, 5, 6, 7, 8] longest block 191 bound 191 | forbidden pairs: distance <= 4 | X-d <= 3 | least margin in (3): 24
+alternative ERR:LD d 1154 - 1165 cases 4416 largest residual degrees [3, 4, 5, 6, 7, 8] longest block 191 bound 191 | forbidden pairs: distance <= 2 | X-d <= 0 | least margin in (3): 24
+alternative DET:IC d 1948 - 1959 cases 1464 largest residual degrees [6, 7, 8, 9, 10, 11] longest block 323 bound 323 | forbidden pairs: distance <= 9 | X-d <= 1 | least margin in (3): 78
+alternative ERR:IC d 1624 - 1635 cases 1224 largest residual degrees [5, 6, 7, 8, 9, 10] longest block 269 bound 269 | forbidden pairs: distance <= 5 | X-d <= 0 | least margin in (3): 24
+conditions: failures 0
+== cycles.py
+ID matrix power: from n,period,increase = (13, 2, 1) | agrees with exhaustive search 7..14
+    3:- 4:3 5:3 6:3 7:5 8:4 9:6 10:5 11:7 12:6 13:8 14:7 15:9 16:8 17:10 18:9 19:11 20:10 21:12 22:11 23:13 24:12 25:14 26:13 27:15 28:14 29:16 30:15 31:17 32:16 33:18 34:17 35:19 36:18 37:20 38:19 39:21 40:20
+LD matrix power: from n,period,increase = (6, 5, 2) | agrees with exhaustive search 7..14
+    3:2 4:2 5:2 6:3 7:3 8:4 9:4 10:4 11:5 12:5 13:6 14:6 15:6 16:7 17:7 18:8 19:8 20:8 21:9 22:9 23:10 24:10 25:10 26:11 27:11 28:12 29:12 30:12 31:13 32:13 33:14 34:14 35:14 36:15 37:15 38:16 39:16 40:16
+RED:IC matrix power: from n,period,increase = (3, 1, 1) | agrees with exhaustive search 7..14
+    3:- 4:4 5:5 6:6 7:7 8:8 9:9 10:10 11:11 12:12 13:13 14:14 15:15 16:16 17:17 18:18 19:19 20:20 21:21 22:22 23:23 24:24 25:25 26:26 27:27 28:28 29:29 30:30 31:31 32:32 33:33 34:34 35:35 36:36 37:37 38:38 39:39 40:40
+DET:IC matrix power: from n,period,increase = (1, 1, 0) | agrees with exhaustive search 7..14
+    3:- 4:- 5:- 6:- 7:- 8:- 9:- 10:- 11:- 12:- 13:- 14:- 15:- 16:- 17:- 18:- 19:- 20:- 21:- 22:- 23:- 24:- 25:- 26:- 27:- 28:- 29:- 30:- 31:- 32:- 33:- 34:- 35:- 36:- 37:- 38:- 39:- 40:-
+ERR:IC matrix power: from n,period,increase = (1, 1, 0) | agrees with exhaustive search 7..14
+    3:- 4:- 5:- 6:- 7:- 8:- 9:- 10:- 11:- 12:- 13:- 14:- 15:- 16:- 17:- 18:- 19:- 20:- 21:- 22:- 23:- 24:- 25:- 26:- 27:- 28:- 29:- 30:- 31:- 32:- 33:- 34:- 35:- 36:- 37:- 38:- 39:- 40:-
+RED:LD matrix power: from n,period,increase = (6, 3, 2) | agrees with exhaustive search 7..14
+    3:3 4:4 5:4 6:4 7:5 8:6 9:6 10:7 11:8 12:8 13:9 14:10 15:10 16:11 17:12 18:12 19:13 20:14 21:14 22:15 23:16 24:16 25:17 26:18 27:18 28:19 29:20 30:20 31:21 32:22 33:22 34:23 35:24 36:24 37:25 38:26 39:26 40:27
+DET:LD matrix power: from n,period,increase = (8, 5, 4) | agrees with exhaustive search 7..14
+    3:3 4:- 5:4 6:5 7:6 8:7 9:8 10:8 11:9 12:10 13:11 14:12 15:12 16:13 17:14 18:15 19:16 20:16 21:17 22:18 23:19 24:20 25:20 26:21 27:22 28:23 29:24 30:24 31:25 32:26 33:27 34:28 35:28 36:29 37:30 38:31 39:32 40:32
+ERR:LD matrix power: from n,period,increase = (2, 1, 1) | agrees with exhaustive search 7..14
+    3:- 4:- 5:5 6:6 7:7 8:8 9:9 10:10 11:11 12:12 13:13 14:14 15:15 16:16 17:17 18:18 19:19 20:20 21:21 22:22 23:23 24:24 25:25 26:26 27:27 28:28 29:29 30:30 31:31 32:32 33:33 34:34 35:35 36:36 37:37 38:38 39:39 40:40
+== merge2.py
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (13, 2, 1)
+   n<=60 where a union is smaller than C_n: [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59]
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 468, not joinable by one exchange: 5 ('00111', '010101')
+LD word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (6, 5, 2)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 2182, not joinable by one exchange: 0 
+RED:IC word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (3, 1, 1)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 21, not joinable by one exchange: 0 
+DET:IC word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (1, 1, 0)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 0, not joinable by one exchange: 0 
+ERR:IC word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (1, 1, 0)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 0, not joinable by one exchange: 0 
+RED:LD word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (6, 3, 2)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 213, not joinable by one exchange: 0 
+DET:LD word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (8, 5, 4)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 71, not joinable by one exchange: 0 
+ERR:LD word characterisation agrees on 16376 pairs (n,S), n<=13
+   formula agrees for 3<=n<=60; matrix period (n0,p,q)= (2, 1, 1)
+   n<=60 where a union is smaller than C_n: []
+   pairs of codes on C_a,C_b (3<=a<=b<=9, up to symmetry): 15, not joinable by one exchange: 0 
+words for LD and ID, n<=80: ok
+cycles: failures 0
+== traces.py main
+DET:LD d 829 n 533596 s 1927 =2d+269 t 275 D 138 blocks (126, 130) 4-sets 547 exchanges 1589 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+DET:LD d 829 n 533872 s 1928 =2d+270 t 275 D 138 blocks (126, 131) 4-sets 552 exchanges 1647 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 830 n 534883 s 1929 =2d+269 t 275 D 138 blocks (126, 129) 4-sets 277 exchanges 2483 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 830 n 535161 s 1930 =2d+270 t 275 D 138 blocks (126, 130) 4-sets 277 exchanges 2466 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 831 n 535898 s 1931 =2d+269 t 275 D 138 blocks (126, 131) 4-sets 827 exchanges 3317 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 831 n 536176 s 1932 =2d+270 t 275 D 138 blocks (126, 129) 4-sets 828 exchanges 3288 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 841 n 548044 s 1951 =2d+269 t 279 D 138 blocks (129, 133) 4-sets 559 exchanges 1759 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 830 n 533687 s 1927 =2d+267 t 275 D 138 blocks (126, 130) 4-sets 276 exchanges 1636 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+ERR:LD d 830 n 533964 s 1928 =2d+268 t 275 D 138 blocks (126, 131) 4-sets 276 exchanges 1658 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 831 n 534700 s 1929 =2d+267 t 275 D 138 blocks (126, 129) 4-sets 828 exchanges 2408 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 831 n 534978 s 1930 =2d+268 t 275 D 138 blocks (126, 130) 4-sets 826 exchanges 2419 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 832 n 535989 s 1931 =2d+267 t 275 D 138 blocks (126, 131) 4-sets 556 exchanges 3327 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 832 n 536267 s 1932 =2d+268 t 275 D 138 blocks (126, 129) 4-sets 555 exchanges 3283 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 842 n 548138 s 1951 =2d+267 t 279 D 138 blocks (129, 133) 4-sets 279 exchanges 1704 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1672 n 2167494 s 3887 =2d+543 t 555 D 278 blocks (252, 269) 4-sets 1116 exchanges 6191 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+DET:IC d 1672 n 2168052 s 3888 =2d+544 t 555 D 278 blocks (252, 261) 4-sets 1116 exchanges 6180 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1673 n 2170094 s 3889 =2d+543 t 555 D 278 blocks (252, 262) 4-sets 551 exchanges 7955 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1673 n 2170652 s 3890 =2d+544 t 555 D 278 blocks (252, 263) 4-sets 552 exchanges 7904 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1674 n 2172133 s 3891 =2d+543 t 555 D 278 blocks (252, 264) 4-sets 1674 exchanges 9605 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1674 n 2172692 s 3892 =2d+544 t 555 D 278 blocks (252, 265) 4-sets 1672 exchanges 9774 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1684 n 2196521 s 3911 =2d+543 t 559 D 278 blocks (252, 266) 4-sets 1123 exchanges 6189 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1438 n 1601801 s 3341 =2d+465 t 477 D 239 blocks (210, 236) 4-sets 958 exchanges 5190 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+ERR:IC d 1438 n 1602280 s 3342 =2d+466 t 477 D 239 blocks (210, 237) 4-sets 960 exchanges 5166 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1439 n 1604034 s 3343 =2d+465 t 477 D 239 blocks (210, 238) 4-sets 480 exchanges 6706 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1439 n 1604514 s 3344 =2d+466 t 477 D 239 blocks (210, 239) 4-sets 480 exchanges 6701 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1440 n 1605789 s 3345 =2d+465 t 477 D 239 blocks (210, 225) 4-sets 1440 exchanges 8189 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1440 n 1606270 s 3346 =2d+466 t 477 D 239 blocks (210, 226) 4-sets 1436 exchanges 8180 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1450 n 1626768 s 3365 =2d+465 t 481 D 239 blocks (210, 215) 4-sets 965 exchanges 5247 | (3) holds True | traces ok | controls rejected: repeated pair
+large main cases 28 failures 0
+== traces.py alternative
+DET:LD d 1153 n 1031930 s 2681 =2d+375 t 383 D 192 blocks (177, 182) 4-sets 763 exchanges 2435 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+DET:LD d 1153 n 1032314 s 2682 =2d+376 t 383 D 192 blocks (177, 180) 4-sets 768 exchanges 2430 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 1154 n 1033721 s 2683 =2d+375 t 383 D 192 blocks (177, 181) 4-sets 383 exchanges 3571 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 1154 n 1034106 s 2684 =2d+376 t 383 D 192 blocks (177, 182) 4-sets 386 exchanges 3520 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 1155 n 1035130 s 2685 =2d+375 t 383 D 192 blocks (177, 180) 4-sets 1153 exchanges 4845 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 1155 n 1035516 s 2686 =2d+376 t 383 D 192 blocks (177, 181) 4-sets 1154 exchanges 4819 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:LD d 1159 n 1041934 s 2693 =2d+375 t 385 D 191 blocks (177, 182) 4-sets 769 exchanges 2389 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 1154 n 1032057 s 2681 =2d+373 t 383 D 192 blocks (177, 182) 4-sets 384 exchanges 2313 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+ERR:LD d 1154 n 1032442 s 2682 =2d+374 t 383 D 192 blocks (177, 180) 4-sets 384 exchanges 2365 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 1155 n 1033466 s 2683 =2d+373 t 383 D 192 blocks (177, 181) 4-sets 1150 exchanges 3605 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 1155 n 1033850 s 2684 =2d+374 t 383 D 192 blocks (177, 182) 4-sets 1154 exchanges 3617 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 1156 n 1035258 s 2685 =2d+373 t 383 D 192 blocks (177, 180) 4-sets 771 exchanges 4762 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 1156 n 1035644 s 2686 =2d+374 t 383 D 192 blocks (177, 181) 4-sets 770 exchanges 4705 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:LD d 1160 n 1042063 s 2693 =2d+373 t 385 D 191 blocks (177, 182) 4-sets 384 exchanges 2366 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1948 n 2942159 s 4529 =2d+633 t 647 D 324 blocks (297, 308) 4-sets 1298 exchanges 7289 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+DET:IC d 1948 n 2942808 s 4530 =2d+634 t 647 D 324 blocks (297, 309) 4-sets 1301 exchanges 7228 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1949 n 2945186 s 4531 =2d+633 t 647 D 324 blocks (297, 310) 4-sets 646 exchanges 9223 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1949 n 2945836 s 4532 =2d+634 t 647 D 324 blocks (297, 311) 4-sets 647 exchanges 9210 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1950 n 2947563 s 4533 =2d+633 t 647 D 324 blocks (297, 312) 4-sets 1949 exchanges 11320 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1950 n 2948213 s 4534 =2d+634 t 647 D 324 blocks (297, 313) 4-sets 1950 exchanges 11275 | (3) holds True | traces ok | controls rejected: repeated pair
+DET:IC d 1954 n 2959036 s 4541 =2d+633 t 649 D 323 blocks (297, 311) 4-sets 1303 exchanges 7314 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1624 n 2042844 s 3773 =2d+525 t 539 D 270 blocks (240, 263) 4-sets 1083 exchanges 5936 | (3) holds True | traces ok | controls rejected: repeated pair, forbidden pair, size, number, degrees
+ERR:IC d 1624 n 2043386 s 3774 =2d+526 t 539 D 270 blocks (240, 264) 4-sets 1082 exchanges 5968 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1625 n 2045366 s 3775 =2d+525 t 539 D 270 blocks (240, 265) 4-sets 542 exchanges 7549 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1625 n 2045908 s 3776 =2d+526 t 539 D 270 blocks (240, 266) 4-sets 540 exchanges 7606 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1626 n 2047348 s 3777 =2d+525 t 539 D 270 blocks (240, 267) 4-sets 1623 exchanges 9272 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1626 n 2047890 s 3778 =2d+526 t 539 D 270 blocks (240, 268) 4-sets 1624 exchanges 9290 | (3) holds True | traces ok | controls rejected: repeated pair
+ERR:IC d 1630 n 2056912 s 3785 =2d+525 t 541 D 269 blocks (240, 260) 4-sets 1085 exchanges 6011 | (3) holds True | traces ok | controls rejected: repeated pair
+large alternative cases 28 failures 0
+== traces.py small
+DET:LD d 145 cases 12 n 16074 - 16268 | traces, code and connectedness ok; without the last detector invalid
+ERR:LD d 146 cases 12 n 16073 - 16268 | traces, code and connectedness ok; without the last detector invalid
+DET:IC d 244 cases 3 n 45111 - 45192 | traces, code and connectedness ok; without the last detector invalid
+ERR:IC d 268 cases 6 n 54437 - 54615 | traces, code and connectedness ok; without the last detector invalid
+small cases 33 failures 0
+----
+ok   sequences checked, 2<=D<=120, 2D-1<=m<2D+200: 6069 failures 0
+ok   control, one wrong entry accepted: False
+ok   excluded by parity; disagreements with the conditions 0
+ok   conditions: failures 0
+ok   cycles: failures 0
+ok   large main cases 28 failures 0
+ok   large alternative cases 28 failures 0
+ok   small cases 33 failures 0
+ALL CHECKS PASSED
