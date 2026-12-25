@@ -2,7 +2,7 @@
 
 This folder checks the lower bounds of Theorem 4 of AMR-2026-050 ([`../../paper.md`](../../paper.md), Section 6) for the pairs `(4,5)` and `(3,4)` in Lean 4 with Mathlib. It uses the certificates [`../../data/certificate_4_5.txt`](../../data/certificate_4_5.txt) and [`../../data/certificate_3_4.txt`](../../data/certificate_3_4.txt) of the paper.
 
-**Review status.** Not reviewed. The formalizing agent built all files with the commands below. No human has checked anything here. Novelty is not claimed.
+**Review status.** A confirmation review, [ANS-655](../../../../reviews/ANS-655-codex-lean050-thm4.md), compared the definitions and the statements with the paper and checked that all states are checked, that the columns of a maximal packing are legal and that the labels of empty runs are right; it found these correct. It did not build Lean; it ran `check_tables.py` and `check_tables34.py` and counted the states and steps with its own program. It found one wrong number, the size of the largest blocks of kind 1 for `(3,4)`, which is corrected below (3,025, not 3,000). Nothing else was changed after the review. The formalizing agent built all files with the commands below. No human has checked anything here. Novelty is not claimed.
 
 ## What is proved
 
@@ -33,7 +33,7 @@ In words: in every maximal packing of the plane by horizontal bars of 4 cells an
 | `Bars050T4/Theorem45.lean` | `bound45`, `theorem4_45`, and `#print axioms` |
 | `Bars050T4/Cert34Data.lean` | `(3,4)`: the tables `F1`, `F2`, `φ`, `S` as search trees, the states allowed by the rules, the check of a step with the terms of `S`, and the checks of the tables and of the rules |
 | `Bars050T4/Cert34A.lean` | `(3,4)`: the states allowed by the rules are exactly the listed states, checked in 4 blocks of columns for each kind |
-| `Bars050T4/Cert34K0.lean` … `Cert34K4.lean` | `(3,4)`: the checks of all steps, in blocks of at most 3,000 (kind 1) and 1,000 (kind 2) steps |
+| `Bars050T4/Cert34K0.lean` … `Cert34K4.lean` | `(3,4)`: the checks of all steps, in blocks of at most 3,025 (kind 1) and 1,000 (kind 2) steps |
 | `Bars050T4/Cert34.lean` | `(3,4)`: collects the blocks (Proposition 9) |
 | `Bars050T4/Theorem34.lean` | Strips of 4 rows, `bound34`, `theorem4_34`, and `#print axioms` |
 | `build.sh` | Compiles all files in order |
