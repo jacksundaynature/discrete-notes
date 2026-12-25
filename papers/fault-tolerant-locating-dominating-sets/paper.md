@@ -1,12 +1,12 @@
 # The minimum size of fault-tolerant locating-dominating sets in regular graphs
 
-2026-12-25 (version 1).
+2026-12-25 (version 2). The changes are listed at the end.
 
-> **Status.** AMR-2026-072. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in Japanese with the same results. The first review ([ANS-637](../../reviews/ANS-637-codex-ftld-regular.md)) found Theorem 1 proved, asked for a correction of an attribution, and proposed some clarifications. The second review ([ANS-652](../../reviews/ANS-652-codex-ftld-confirm.md)) found the resulting changes adequate. A third review ([ANS-671](../../reviews/ANS-671-codex-072-english.md)) compared this English text with the note. It found the mathematics correct and asked for corrections of wording and of citations, which were made afterwards and were not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed. **We could not read the paper of Slater (2002), which introduced error-detecting locating-dominating sets. It may contain the general lower bound for them that is proved here** (Section 6).
+> **Status.** AMR-2026-072. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed working notes in Japanese with the same results. The first review ([ANS-637](../../reviews/ANS-637-codex-ftld-regular.md)) found Theorem 1 proved, asked for a correction of an attribution, and proposed some clarifications. The second review ([ANS-652](../../reviews/ANS-652-codex-ftld-confirm.md)) found the resulting changes adequate. A third review ([ANS-671](../../reviews/ANS-671-codex-072-english.md)) compared the English text of version 1 with the note. It found the mathematics correct and asked for corrections of wording and of citations, which were made afterwards and were not reviewed again. Theorems 2, 3 and 4 are new in version 2. A fourth review ([ANS-674](../../reviews/ANS-674-codex-072-next.md)) found them proved in a working note, asked for one clarification of a definition, and contributed two arguments that are used here (Section 11). A fifth review ([ANS-679](../../reviews/ANS-679-codex-072-v2-english.md)) compared the English text of version 2 with the note. It found the mathematics correct and asked for three small corrections, two in Sections 8 and 11 and one in a test program. They were made afterwards and were not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed. **We could not read the paper of Slater (2002), which introduced error-detecting locating-dominating sets. It may contain the general lower bound for them that is proved here** (Section 9).
 
 ## Abstract
 
-A locating-dominating set of a graph is a set of vertices, the detectors, from whose signals the position of an intruder can be found. There are three standard variants that tolerate one fault: redundant, error-detecting and error-correcting sets. In a graph with n vertices and maximum degree at most d they have at least 2n/(d+1), 3n/(d+2) and 3n/(d+1) elements, respectively. The first and the third bound follow from known domination arguments. For every d ≥ 3 and every n ≥ 6(d+2)² with nd even, we determine the minimum size over all d-regular graphs with n vertices: it is the bound rounded up to an integer, except that for the first two kinds it is larger by one in certain cases, which are due to parity and are listed exactly.
+A locating-dominating set of a graph is a set of vertices, the detectors, from whose signals the position of an intruder can be found. There are three standard variants that tolerate one fault: redundant, error-detecting and error-correcting sets. In a graph with n vertices and maximum degree at most d they have at least 2n/(d+1), 3n/(d+2) and 3n/(d+1) elements, respectively. The first and the third bound follow from known domination arguments. For every d ≥ 3 and every n ≥ 6(d+2)² with nd even, we determine the minimum size over all d-regular graphs with n vertices: it is the bound rounded up to an integer, except that for the first two kinds it is larger by one in certain cases, which are due to parity and are listed exactly. For the first kind we determine the number from which on this holds: it is the least even $`n\ge d(d+1)/2`$ if $`d`$ is odd, and $`d(d+2)/2+1`$ if $`d`$ is even. For the other two kinds it is $`\frac23d^2+O(d)`$. In the range $`n\ge6(d+2)^2`$, and for the first kind in its whole range, the minimum is attained by a connected graph.
 
 ## 1 Definitions and results
 
@@ -39,7 +39,22 @@ Thus, whenever $`n\ge6(d+2)^2`$ and $`nd`$ is even, the minimum over all $`d`$-r
 | DET:LD | $`\lceil3n/5\rceil`$, but larger by one if $`n\equiv8\pmod{10}`$ |
 | ERR:LD | $`\lceil3n/4\rceil`$ |
 
-The formula can fail for small $`n`$: for $`d=3`$ and $`n=8`$ the minimum for ERR:LD is 7, while $`F(3,8)=6`$ (Section 5). We did not try to find the best bound on $`n`$ in (b).
+The formula can fail for small $`n`$: for $`d=3`$ and $`n=8`$ the minimum for ERR:LD is 7, while $`F(3,8)=6`$ (Section 8). For RED:LD the first row of the table holds for all even $`n\ge6`$, by Theorem 2 below.
+
+For each kind let $`n_0(d)`$ be the least number such that for every $`n\ge n_0(d)`$ with $`nd`$ even some $`d`$-regular graph with $`n`$ vertices has a set of this kind with $`F(d,n)`$ elements. If $`d`$ is odd, we also require that $`n_0(d)`$ itself is even; without this convention the values for odd $`d`$ would be smaller by one. By Theorem 1, $`n_0(d)`$ exists and is at most the least $`n\ge6(d+2)^2`$ with $`nd`$ even, and for $`n\ge n_0(d)`$ the minimum is $`F(d,n)`$.
+
+**Theorem 2** (RED:LD). Let $`d\ge3`$.
+
+- If $`d`$ is odd, then $`n_0(d)`$ is the least even number $`n\ge d(d+1)/2`$.
+- If $`d`$ is even, then $`n_0(d)=d(d+2)/2+1`$. The minimum is $`F(d,n)`$ also for $`d(d+1)/2\lt n\lt d(d+2)/2`$, and for $`n=d(d+2)/2`$ it is $`F(d,n)+1=d+2`$.
+
+For all these $`n`$ the minimum is attained by a connected graph.
+
+**Theorem 3** (DET:LD and ERR:LD). For both kinds $`n_0(d)=\frac23d^2+O(d)`$. The lower bounds are explicit: for $`d\ge4`$ we have $`n_0(d)\gt(d+2)(2d-6)/3`$ for DET:LD and $`n_0(d)\gt(d+1)(2d-6)/3`$ for ERR:LD.
+
+The upper bound in Theorem 3 uses a theorem of Glock, Kühn, Lo and Osthus on decompositions of graphs into triangles [GKLO], and its constant is not explicit. The other proofs are elementary.
+
+**Theorem 4.** In Theorem 1 (b) the graph can be chosen connected, for each of the three kinds.
 
 ## 2 The lower bounds
 
@@ -175,20 +190,161 @@ At least $`N\ge d+9`$ of the degrees are not 0, except for DET:LD with $`d=4`$. 
 
 The edges added in this step do not change any trace. The result is a $`d`$-regular graph with $`n`$ vertices in which $`S`$ is a set of the required kind with $`F(d,n)`$ elements. This proves (b). ∎
 
-## 5 Computations
+## 5 Connected graphs
 
-None of the computations is used in the proof. They use only the standard library of Python 3 and a C++17 compiler.
+We prove Theorem 4. Let $`G`$ be a graph from Sections 3 and 4 that is not connected. A *cross edge* is an edge between a detector and a vertex outside $`S`$. Every component contains detectors, since $`x_v\ge2`$ for all $`v`$. Let $`w`$ be the vertex whose trace is the special pair, if there is one.
+
+*(i) Every component has a cross edge that is not a bridge.* Delete all cross edges of the component and contract each remaining connected piece to a point. If all cross edges were bridges, the result would be a tree, so there would be a piece with exactly one cross edge. But a vertex outside $`S`$ has at least 2 cross edges. For RED:LD and DET:LD a component of $`H`$ is a path $`P_2`$, $`P_3`$, $`P_4`$ or $`P_5`$, and each of its two ends has $`d-1\ge2`$ cross edges. For ERR:LD the graph $`H`$ is connected and every vertex outside $`S`$ has a neighbour in $`S`$, so $`G`$ is connected from the beginning.
+
+*(ii) The exchange.* Take two components $`K_1`$ and $`K_2`$ such that $`w`$ is not in $`K_1`$. Let $`uv`$ be a cross edge of $`K_1`$ that is not a bridge, with $`u\in S`$, and let $`u'v'`$ be a cross edge of $`K_2`$ with $`u'\in S`$ and $`v'\ne w`$. The latter exists: if $`w`$ is in $`K_2`$, then $`d\ge4`$, and the end $`a`$ of $`P_5`$ has $`d-2\ge2`$ cross edges that do not lead to $`w`$. Replace $`uv`$ and $`u'v'`$ by $`uv'`$ and $`u'v`$. The degrees do not change. The graph $`K_1-uv`$ is connected, and each of the at most two parts of $`K_2-u'v'`$ contains $`u'`$ or $`v'`$ and so is joined to $`K_1`$. So the number of components decreases by 1.
+
+*(iii) The properties 1 to 4 of Section 3.2 still hold.* The sizes of the traces and the number of traces that contain a given detector are the same. Each pair that is new in a trace consists of a detector in $`K_1`$ and one in $`K_2`$. It was in no trace before, its elements have infinite distance in $`H`$, and it is not the special pair. The new pairs in the traces of $`v`$ and $`v'`$ are different from each other, because the first contain $`u'`$ and a detector of $`K_1`$ other than $`u`$, and the second contain $`u`$ and a detector of $`K_2`$ other than $`u'`$. The graph $`H`$ and the trace of $`w`$ are not changed. So Section 3.3 applies.
+
+After finitely many exchanges the graph is connected. ∎
+
+## 6 The exact range for RED:LD
+
+We prove Theorem 2. In this section $`\delta=(d+1)s-2n`$.
+
+### 6.1 A reformulation
+
+Let $`Q`$ be a simple graph on $`S`$ and $`H`$ a subgraph of $`Q`$ that contains all vertices of $`S`$. For each edge $`xy`$ of $`Q`$ that is not in $`H`$ take one vertex outside $`S`$ with the trace $`\lbrace x,y\rbrace`$. The edges between detectors are those of $`H`$. The conditions for RED:LD hold if
+
+- every vertex has degree at least 1 in $`H`$, and
+- $`(*)`$ if $`u`$ has degree 2 in $`H`$ and its neighbours in $`H`$ are $`x`$ and $`y`$, then $`xy`$ is not an edge of $`Q`$ outside $`H`$.
+
+Indeed, two different pairs have a symmetric difference of at least 2. If $`A\triangle B_u\subseteq\lbrace u\rbrace`$ for a pair $`A`$ and a detector $`u`$, then $`A=B_u`$, which $`(*)`$ excludes, or $`A=B_u\cup\lbrace u\rbrace`$, and then $`A`$ is an edge of $`H`$.
+
+If $`Q`$ is $`d`$-regular, then the detectors have degree $`d`$, and $`2|E(H)|-s=\sum_u(\deg_Hu-1)`$. If this number is $`\delta`$, then the number of vertices outside $`S`$ is $`(ds-s-\delta)/2=n-s`$. We write $`N=n-s`$.
+
+### 6.2 The construction
+
+For $`n`$ as in Theorem 2 let $`s=F(d,n)`$, but $`s=d+2`$ if $`d`$ is even and $`n=d(d+2)/2`$. We construct a graph with a RED:LD of size $`s`$. We have $`s\ge d+1`$: this holds if $`2n/(d+1)\gt d`$, and if $`d`$ is odd and $`n=d(d+1)/2`$ is even, then $`2n/(d+1)=d`$ is odd, $`n`$ is exceptional and $`s=d+1`$. Moreover $`0\le\delta\le d+1`$, and $`\delta=d+2`$ in the special case $`n=d(d+2)/2`$, $`s=d+2`$. If $`\delta=0`$, then $`s`$ is even, since otherwise $`n`$ would be exceptional.
+
+**The case d = 3.** Here $`n`$ is even, so $`\delta=4s-2n`$ is divisible by 4 and $`\delta\in\lbrace0,4\rbrace`$. If $`s_0`$ is odd, then $`\delta_0=0`$, $`n`$ is exceptional and $`s=s_0+1`$. So $`s`$ is always even. By the *prism* with $`2m\ge6`$ vertices we mean two cycles of length $`m`$ and a perfect matching between corresponding vertices, the *rungs*.
+
+- $`\delta=0`$: let $`Q`$ be $`K_4`$ or the prism with $`s`$ vertices, and $`H`$ a perfect matching.
+- $`\delta=4`$, $`s=4`$: let $`Q=K_4`$ and let $`H`$ consist of the edges $`01,02,03,12`$.
+- $`\delta=4`$, $`s=6`$: let $`Q`$ be the prism with the triangles $`012`$ and $`345`$ and the rungs $`03,14,25`$, and let $`H`$ consist of $`01,02,12,03,45`$.
+- $`\delta=4`$, $`s\ge8`$: let $`Q`$ consist of $`K_4`$ and a disjoint cubic graph with $`s-4`$ vertices, $`K_4`$ or a prism. Let $`H`$ be as for $`s=4`$ on the first part and a perfect matching on the second.
+
+In each case $`H`$ has the right number of edges, and $`(*)`$ holds, because the neighbours of a vertex of degree 2 are adjacent in $`H`$. The vertices outside $`S`$ need one further edge each. Their number $`N=n-s`$ is even, since $`n`$ and $`s`$ are even. So we add a perfect matching.
+
+**The case that d ≥ 4 and d or s is even.** Then $`s+\delta=(d+2)s-2n`$ is even. Let $`h=\lfloor d/2\rfloor\ge2`$. Let $`S=\mathbb Z_s`$, and let $`Q`$ have the edges $`xy`$ with $`x-y\in\lbrace\pm1,\dots,\pm h\rbrace`$. If $`d`$ is odd, then $`s`$ is even, and we add the edges $`xy`$ with $`x-y=s/2`$. Since $`s\ge d+1`$, the graph $`Q`$ is $`d`$-regular. Two different elements of a block of $`h+1`$ consecutive elements are adjacent.
+
+We choose the graph $`H`$ as follows. The first column contains all possible values of $`\delta`$. The elements that are not used in the second column form a block of consecutive elements of even size, except for $`\delta=1`$. We match them in consecutive pairs. A star has centre 0; its leaves are the other elements of the block in the third column.
+
+| $`\delta`$ | Part of $`H`$ | Block |
+|---|---|---|
+| 0 | nothing; $`s`$ is even | |
+| 1, with $`d`$ even, $`s`$ odd and $`s\ge d+3`$ | the path with the edges $`\lbrace-1,0\rbrace`$ and $`\lbrace0,h\rbrace`$ | see below |
+| $`2\le\delta\le2h-1`$ | a star with $`\delta+1`$ leaves | from $`-\lfloor(\delta+1)/2\rfloor`$ to $`\lceil(\delta+1)/2\rceil`$ |
+| $`\delta=2h`$ | a star with $`2h-1`$ leaves, and the edge $`\lbrace1,2\rbrace`$ | from $`-h+1`$ to $`h`$ |
+| $`\delta=d+1`$, with $`d`$ odd | a star with $`d-2`$ leaves, and the edges $`\lbrace1,2\rbrace`$ and $`\lbrace-1,-2\rbrace`$ | from $`-h+1`$ to $`h`$ |
+| $`\delta=d+2`$, with $`d\ge6`$ even | a star with $`d-1`$ leaves, and the edges $`\lbrace1,2\rbrace`$ and $`\lbrace-1,-2\rbrace`$ | from $`-h+1`$ to $`h`$ |
+| $`\delta=6`$, with $`d=4`$ and $`s=6`$ | the triangles $`\lbrace0,1,2\rbrace`$ and $`\lbrace3,4,5\rbrace`$ | all elements |
+
+- *The table is complete.* If $`d`$ is even, then $`d=2h`$, and $`\delta=d+1`$ does not occur: it would need $`s=s_0+1`$ and $`(d+1)s_0=2n`$ with $`s_0`$ odd, so $`d`$ would be odd. If $`d`$ is odd, then $`s`$ is even in this case, so $`\delta`$ is even, and $`\delta\le d-1=2h`$ or $`\delta=d+1`$. If $`\delta=1`$, then $`s`$ is odd and $`d`$ is even. If then $`s=d+1`$, we have $`2n=(d+1)^2-1`$, that is $`n=d(d+2)/2`$, and for this $`n`$ we use $`s=d+2`$. So $`s\ge d+3`$.
+- *$`\delta=1`$.* The remaining elements are $`1,\dots,h-1`$ and $`h+1,\dots,s-2`$. If $`h`$ is odd, both blocks have even size. If $`h`$ is even, we match $`h-1`$ with $`h+1`$, and two blocks of even size remain. The ends $`-1`$ and $`h`$ of the path are not adjacent in $`Q`$, because $`h\lt h+1`$ and $`s-h-1\gt h`$. So $`(*)`$ holds.
+- *$`\delta=d+1`$.* Here $`s=s_0+1`$ and $`n=(d+1)s_0/2`$ is even with $`s_0`$ odd. So $`d\equiv3\pmod4`$, $`d\ge7`$ and $`h\ge3`$, and $`2`$ and $`-2`$ are leaves. For $`\delta=d+2`$ and $`d\ge6`$ we also have $`h\ge3`$.
+- *The number of edges.* A star with $`m`$ leaves contributes $`m-1`$ to $`\sum_u(\deg_Hu-1)`$, the path contributes 1, an edge between two leaves contributes 2, a matched pair contributes 0, and a triangle contributes 3. In each row the sum is $`\delta`$.
+- *$`(*)`$ for stars.* The centre has degree at least 3. If a leaf $`x`$ is joined to a leaf $`y`$, then $`x`$ has the neighbours 0 and $`y`$, and $`0y`$ is an edge of $`H`$. The triangles are treated in the same way.
+
+The vertices outside $`S`$ need the degree $`d-2`$ among themselves. A $`(d-2)`$-regular graph with $`N`$ vertices exists if $`N\ge d-1`$ and $`N(d-2)`$ is even. The second condition holds because $`N(d-2)=dn-2ds+(s+\delta)`$. For the first, $`s\le2n/(d+1)+2`$ gives
+
+$$N\ge\frac{d-1}{d+1}n-2\ge\frac{d(d-1)}2-2\ge d-1.$$
+
+For $`n=d(d+2)/2`$ and $`s=d+2`$ we have $`N=(d+2)(d-2)/2\ge d-1`$.
+
+**The case that d and s are odd.** Here $`d\ge5`$ and $`n`$ is even, so $`\delta`$ is even. Since $`s`$ is odd, $`\delta\ne0`$, and $`s=s_0`$. So $`2\le\delta\le d-1`$ and $`s\ge d+2`$. Let $`d=2h+1`$ and $`s=2t+1`$; so $`t\ge h+1`$.
+
+Take the graph on $`\mathbb Z_s`$ with the differences $`\pm1,\dots,\pm h`$. The edges with difference $`t`$ form a cycle $`0,t,2t=-1,3t,\dots`$ of length $`s`$. Without its first three vertices it is a path with $`s-3`$ vertices, an even number. Add the perfect matching of this path. Since $`t\gt h`$, its edges are new. The result is $`Q`$; its vertices have degree $`d`$, except that $`0,t,-1`$ have degree $`d-1`$. One vertex $`w`$ outside $`S`$ gets the trace $`A=\lbrace0,t,-1\rbrace`$. For the edges of $`Q`$ outside $`H`$ we proceed as before.
+
+If $`\delta=2`$, let $`H`$ consist of the path from the case $`\delta=1`$ and matched pairs. If $`\delta\ge4`$, let $`H`$ consist of the star with centre 0 and the leaves $`-\delta/2,\dots,\delta/2`$ other than 0, and matched consecutive pairs. Here $`\delta/2\le h`$. Now $`\sum_u(\deg_Hu-1)=\delta-1`$, and the number of vertices outside $`S`$ is $`1+((ds-3)-(s+\delta-1))/2=n-s`$.
+
+- $`(*)`$ holds for the path as before, because the added matching does not contain $`-1`$. In a star no vertex has degree 2.
+- No edge of $`Q`$ outside $`H`$ is contained in $`A`$: the pair $`\lbrace-1,0\rbrace`$ is an edge of $`H`$, and $`\lbrace0,t\rbrace`$ and $`\lbrace-1,t\rbrace`$ have difference $`t`$ and are not in the matching. So the symmetric difference of $`A`$ and another trace has at least 3 elements.
+- Suppose that $`A\triangle B_u\subseteq\lbrace u\rbrace`$ for a detector $`u`$. Then $`A=B_u`$ or $`A=B_u\cup\lbrace u\rbrace`$, so $`u`$ has degree 3 or 2 in $`H`$. No vertex has degree 3, since the centre of a star has degree $`\delta\ge4`$. Only the centre of the path has degree 2, and $`B_0\cup\lbrace0\rbrace=\lbrace-1,0,h\rbrace\ne A`$, since $`t\ne h`$.
+
+The vertices outside $`S`$ need the degree $`d-3`$ (for $`w`$) and $`d-2`$ (for the others) among themselves. The sum is even, as in Section 4. Since $`(d-2)^2/(d-3)=d-1+1/(d-3)\le d`$ and $`N\ge d(d-1)/2-2\ge d`$, Lemma 3 applies.
+
+**Connected graphs.** If $`d\ge4`$, then $`Q`$ contains the edges with difference 1 and is connected. Each edge of $`Q`$ is an edge of $`H`$ or corresponds to a path of length 2 through a vertex outside $`S`$. So all detectors are in one component, and every other vertex has a neighbour in $`S`$. The same holds for $`d=3`$, except for $`\delta=4`$ and $`s\ge8`$. There the parts of $`Q`$ with 4 and with $`s-4`$ vertices have $`6-4=2`$ and $`3(s-4)/2-(s-4)/2=s-4\ge4`$ edges outside $`H`$. These are the numbers of the corresponding vertices outside $`S`$, and both are even. We choose the perfect matching of these vertices such that it contains two edges between the two parts. ∎
+
+### 6.3 Smaller numbers of vertices
+
+It remains to show that there is no set of size $`F(d,n)`$ for $`n=d(d+2)/2`$ if $`d`$ is even, and for the largest even $`n\lt d(d+1)/2`$ if $`d`$ is odd.
+
+Let $`S`$ be a RED:LD of size $`s`$ in a $`d`$-regular graph with $`n`$ vertices, and $`N=n-s`$. Then
+
+$$\delta=(d+1)s-2n=X+Y,\qquad X=\sum_{u\in S}(\deg_Hu-1),\qquad Y=\sum_{v\notin S}(|B_v|-2),$$
+
+and all terms are nonnegative. The traces with two elements are different from each other. If $`xy`$ is an edge of $`H`$ and $`x`$ is a leaf of $`H`$, then $`\lbrace x,y\rbrace`$ is not a trace, since $`\lbrace x,y\rbrace\triangle B_x=\lbrace x\rbrace`$. Let $`e_1`$ be the number of these edges. At most $`Y`$ traces have more than two elements. So
+
+$$N-Y\le\binom s2-e_1.\qquad(2)$$
+
+**Lemma 4.** If $`s`$ is odd, then $`X+e_1\ge(s+3)/2`$.
+
+*Proof.* Let $`t`$ be the number of vertices of $`H`$ that are not leaves. Then $`X\ge t`$ and $`e_1\ge(s-t)/2`$. For $`t\ge3`$ the sum is at least $`(s+t)/2\ge(s+3)/2`$. The case $`t=0`$ is impossible, since $`s`$ is odd. If $`t=1`$, the vertex that is not a leaf has $`k\ge2`$ neighbours, all of them leaves, and $`X+e_1=(k-1)+k+(s-1-k)/2=(s+3k-3)/2\ge(s+3)/2`$. If $`t=2`$, the number $`s-2`$ of leaves is odd, so $`e_1\ge(s-1)/2`$, and $`X\ge2`$. ∎
+
+**d even, n = d(d+2)/2.** Since $`2n/(d+1)=d+1-1/(d+1)`$, we have $`F(d,n)=s_0=d+1`$ and $`\delta_0=1`$. Suppose that $`s=d+1`$. This is odd, and $`X\equiv s\pmod2`$. So $`X=1`$ and $`Y=0`$. Hence $`H`$ consists of a path $`P_3`$ and single edges, every edge contains a leaf, and $`e_1=(d+2)/2`$. Now $`N=(d^2-2)/2=\binom{d+1}2-e_1`$. So there is equality in (2), and all pairs that are not edges of $`H`$ are traces. One of them is $`B_u`$ for the middle vertex $`u`$ of $`P_3`$, a contradiction. By Section 6.2 the minimum is $`d+2`$.
+
+**d odd.** For $`d=3`$ and $`n=4`$ the graph is $`K_4`$ and $`F(3,4)=2`$, but for a set of two vertices the other two have the same trace. Let $`d\ge5`$. Then $`n\ge d(d+1)/2-2\gt(d^2-1)/2`$ and $`n\lt d(d+1)/2`$. So $`s_0=d`$, $`\delta_0\gt0`$ and $`F(d,n)=d`$. Suppose that $`s=d`$. By (2) and Lemma 4,
+
+$$d(d+1)-2n=X+Y\ge X+e_1+n-d-\binom d2\ge\frac{d+3}2+n-d-\binom d2,$$
+
+that is $`n\le d^2/2+d/3-1/2`$. If $`d\equiv1\pmod4`$, then $`n=d(d+1)/2-1`$ and $`d\le3`$, a contradiction. If $`d\equiv3\pmod4`$, then $`n=d(d+1)/2-2`$ and $`d\le9`$, so $`d=7`$ and $`n=26`$.
+
+*The case $`d=7`$, $`n=26`$&#8203;* (this argument is by the reviewer). Here $`s=7`$, $`N=19`$ and $`X+Y=4`$. Since $`s`$ is odd, $`X`$ is odd. We call a pair of detectors *excluded* if it is an edge of $`H`$ with a leaf or if it is $`B_u`$ for a detector $`u`$. Excluded pairs are not traces. There are 21 pairs.
+
+- $`X=1`$, $`Y=3`$. Then $`H`$ consists of a path $`P_3`$ and two edges. The excluded pairs are the four edges of $`H`$ and the two ends of $`P_3`$. So at most 16 pairs are traces, and at least three traces have more than two elements. Since $`Y=3`$, these are exactly three traces with three elements each, and all 16 pairs that are not excluded are traces. Let $`A`$ be a trace with three elements. A pair contained in $`A`$ is not a trace, so all three pairs in $`A`$ are excluded. The excluded pairs form a triangle on the vertices of $`P_3`$ and two disjoint edges. So $`A`$ is the set of vertices of $`P_3`$, and $`A\triangle B_u=\lbrace u\rbrace`$ for its middle vertex $`u`$, a contradiction.
+- $`X=3`$, $`Y=1`$. Then $`H`$ has 5 edges, one trace has three elements, and 18 pairs are traces. So at most 3 pairs are excluded. Let $`t`$ be the number of vertices that are not leaves; so $`1\le t\le3`$. At least 2 edges of $`H`$ join two vertices that are not leaves, so $`t=3`$, and these three vertices have degree 2. If they are joined by two edges, then $`H`$ consists of paths $`P_5`$ and $`P_2`$. Three edges contain a leaf, and the neighbourhoods of the three vertices of degree 2 are three further excluded pairs. If they are joined by three edges, then $`H`$ consists of a triangle and two edges. The two edges and the three pairs in the triangle are excluded. Both are contradictions.
+
+This proves Theorem 2. ∎
+
+## 7 The range for DET:LD and ERR:LD
+
+We prove Theorem 3.
+
+**The lower bounds.** Let $`d\ge4`$, and let $`s`$ be a multiple of 6 with $`2d-6\le s\le2d-2`$. It exists, since the remainder of $`2d-2`$ modulo 6 is 0, 2 or 4, and $`s\ge6`$. Let $`n=(d+2)s/3`$ for DET:LD and $`n=(d+1)s/3`$ for ERR:LD. Then $`n`$ is even, $`s_0=s`$, $`\delta_0=0`$, and $`F(d,n)=s`$, since $`s`$ is even. We show that a set of this size needs $`s\ge2d-1`$. So $`n_0(d)\gt n`$, and this gives the bounds in the theorem.
+
+- *DET:LD.* There is equality everywhere in the proof in Section 2. So all vertices of $`H`$ are leaves, and all vertices outside $`S`$ have traces with exactly 3 elements. Their number is $`(d-1)s/3`$. For two of these traces, one difference has at least 2 elements, so they have at most one common element. Counting pairs gives $`(d-1)s\le s(s-1)/2`$.
+- *ERR:LD.* All $`x_v`$ are 3. So $`H`$ is 2-regular, and there are $`(d-2)s/3`$ traces with exactly 3 elements. Two of them have a symmetric difference of at least 3, so they have at most one common element. $`H`$ has no cycle of length 3 or 4, since there two detectors would have the same closed or the same open neighbourhood in $`H`$. So there are exactly $`s`$ pairs of detectors with distance 2 in $`H`$, the pairs $`B_u`$. No trace $`A`$ contains such a pair, since otherwise $`|A\triangle B_u|=1`$. Counting pairs gives $`(d-2)s\le s(s-1)/2-s`$.
+
+In both cases $`s\ge2d-1`$.
+
+**The upper bound.** We follow the proof of the corresponding statement in AMR-2026-058, Section 8, and use its Lemmas 12 and 13. We show that there is a constant $`C`$ such that a set of size $`s=F(d,n)`$ exists whenever $`s\ge2d+C`$. Since $`s\ge pn/q`$ and $`q/p=d/3+O(1)`$, this gives $`n_0(d)\le\frac23d^2+O(d)`$.
+
+Suppose that there is no such $`C`$. Then there are $`d`$ and $`n`$ without such a set for which $`s-2d`$ is arbitrarily large. By Theorem 1, $`n\lt6(d+2)^2`$, so $`s=O(d)`$ and $`d\to\infty`$. We pass to a sequence for which $`2d/s`$ converges to a number $`P`$. Then $`0\lt P\le1`$. We take $`H`$, the special pair and the forbidden pairs from Section 3; each detector is in at most 4 forbidden pairs. We look for traces with the properties 1 to 4 of Section 3.2. Let $`X`$ of them have 4 elements and the others 3; so $`X\le q+1\le d+3`$.
+
+*The traces with 4 elements.* We choose them one after the other, such that two of them have at most one common element, none contains a forbidden pair, and every detector is in at most 8 of them. At each step at most $`4X/8\le(d+3)/2`$ detectors are already in 8 of them. For each of the four elements a bounded number of further detectors is excluded: those that form a forbidden pair with an element already chosen, or are together with it in an earlier trace. Since $`s-(d+3)/2\to\infty`$, the choice is possible.
+
+*The graph to be decomposed.* Let $`\Phi`$ be the graph on $`S`$ whose edges are the forbidden pairs and the pairs contained in the chosen traces. Its degrees are at most $`4+8\cdot3=28`$. Let $`g'(u)`$ be $`g(u)`$ minus the number of chosen traces that contain $`u`$. Then $`d-11\le g'(u)\le d-1`$, and $`\sum_ug'(u)`$ is three times the number of traces with 3 elements that we still need. We want a graph $`\Gamma`$ on $`S`$ with the degrees $`2g'(u)`$ and without edges of $`\Phi`$, such that for a fixed number $`k`$ every set $`A`$ of at most $`k`$ detectors has $`(1+o(1))P^{|A|}s`$ common neighbours.
+
+- If $`P\lt1`$, Lemma 12 of AMR-2026-058 gives $`\Gamma`$. It needs a graph $`\Phi`$ of bounded degree and prescribed degrees that have an even sum, differ from each other by a bounded amount and are $`(P+o(1))s`$.
+- If $`P=1`$, let $`m(u)=s-1-2g'(u)-\deg_\Phi(u)`$. These numbers are at least $`s-2d-27\ge1`$, they are $`o(s)`$, they differ by a bounded amount, and their sum $`s(s-1)-2\sum_ug'(u)-2|E(\Phi)|`$ is even. Lemma 13 of AMR-2026-058 gives a graph $`M'`$ with these degrees and without edges of $`\Phi`$. Let $`\Gamma`$ consist of all pairs that are in neither $`\Phi`$ nor $`M'`$. Every detector is adjacent in $`\Gamma`$ to all but $`o(s)`$ others.
+
+*Triangles.* The degrees of $`\Gamma`$ are even, and the number $`\sum_ug'(u)`$ of its edges is divisible by 3. By [GKLO, Theorem 1.1], with a suitable $`k`$ that depends only on $`P`$, the graph $`\Gamma`$ has a decomposition into triangles if $`s`$ is large enough. The triangles are the traces with 3 elements. Each detector $`u`$ is in $`g'(u)`$ of them. Two of them have at most one common element, they have at most one common element with each trace with 4 elements, and they contain no forbidden pair. So the properties 1 to 4 hold.
+
+*The remaining edges.* Section 4 uses only that the number of vertices outside $`S`$ without the special pair is at least $`d+9`$. This holds for large $`d`$, because $`s\ge2d`$ implies that $`n`$ is at least a constant times $`d^2`$, and $`s=O(d)`$. So the required set exists, a contradiction. ∎
+
+## 8 Computations
+
+None of the computations is used in the proofs. They use only the standard library of Python 3 and a C++17 compiler.
 
 - `brute.cpp` finds the three minima for 14 pairs $`(d,n)`$ with $`3\le d\le6`$ and $`n\le10`$ from all $`d`$-regular graphs. No value is below $`F(d,n)`$, and ten are equal to it. For $`d=3`$ these are RED:LD for $`n=6,8,10`$, DET:LD for $`n=8,10`$ and ERR:LD for $`n=6,10`$. For ERR:LD with $`d=3`$ and $`n=8`$ the minimum is 7.
 - `known_values.py` compares our form of the definitions with values in the literature. For the Petersen graph the least sizes of RED:LD, DET:LD and ERR:LD are 6, 6 and 9, as in [JS2]. For the cycle with 8 vertices RED:LD and DET:LD have 6 and 7 elements, as in [SS].
 - `construct.py` carries out the construction of Sections 3 and 4 and checks the result from the definitions. A case consists of a kind, $`d`$ and $`n`$ with $`nd`$ even. All 168 cases with $`3\le d\le7`$ and $`6(d+2)^2\le n\le6(d+2)^2+2d+5`$ succeed, and so do all 2058 cases with $`3\le d\le6`$ and $`2(d+2)^2\le n\lt7(d+2)^2`$. The last range contains many $`n`$ that are smaller than Theorem 1 requires.
 - `saved.py` checks 183 sets in `data/found.txt` from the definitions. They have $`F(d,n)`$ elements and were found with simulated annealing (`find.cpp`, `sweep.py`), which does not use the construction. The search covered $`3\le d\le5`$ and $`6\le n\le40`$. It found no set of size $`F(d,n)`$ in some cases with $`n\le14`$ for RED:LD and DET:LD and $`n\le16`$ for ERR:LD. For the exceptional $`n`$ it also looked for sets with $`s_0`$ elements and found none, as Theorem 1 (a) predicts.
 
-As a control, the last detector is removed from every set that `construct.py` and `saved.py` check. The result never satisfied the definitions. This is not a test of minimality, which follows from Section 2.
+- `red.py` carries out the construction of Section 6.2 for $`3\le d\le14`$ and all $`n`$ of Theorem 2 with $`n\le d(d+1)/2+160`$. In all 1443 cases the set satisfies the definition and the graph is connected. Six of them are the cases $`n=d(d+2)/2`$ with $`d`$ even.
+- `below.py` confirms Section 6.3 for $`(d,n)=(4,10)`$, $`(4,12)`$, $`(5,14)`$, $`(6,24)`$ and $`(7,26)`$. It runs through all graphs $`H`$, up to isomorphism, and all choices of the traces with at least 3 elements, and finds that too few pairs remain for the other traces. For $`(7,26)`$ these are 7258 configurations. As a control, $`(4,11)`$ and $`(5,16)`$ are not excluded. It also confirms Lemma 4 for $`s=3,5,7`$.
+- `connect.py` tests Section 5. It starts from 69 disjoint unions of three graphs of `construct.py`. After 139 exchanges all are connected, and the sets satisfy the definitions.
 
-The reviewer ran our programs, tested several steps of the proof with separately written programs (ANS-637, Section 6), and checked the 183 sets with a separately written program (ANS-671). The unsuccessful searches were not repeated.
+As a control, the last detector is removed from every set that `construct.py`, `red.py` and `saved.py` check. The result never satisfied the definitions. These deletion checks are controls, not proofs of minimality. Minimality follows from Section 2, together with Section 6.3 for RED:LD when $`d`$ is even and $`n=d(d+2)/2`$.
 
-## 6 Earlier work and searches
+The reviewer ran our programs, tested several steps of the proof with separately written programs (ANS-637, Section 6), and checked the 183 sets with a separately written program (ANS-671). For Theorem 2 the reviewer checked the 1443 graphs of `red.py` and the case $`d=7`$, $`n=26`$ with separately written programs (ANS-674, Section 7). The unsuccessful searches were not repeated.
+
+## 9 Earlier work and searches
 
 **The notions.** Slater [Sl] introduced fault-tolerant locating-dominating sets, which are now called error-detecting (DET:LD). Jean and Seo introduced RED:LD and ERR:LD and characterized all three kinds; see [JS3, Section 2 and Theorems 1.2 to 1.4].
 
@@ -201,30 +357,37 @@ The reviewer ran our programs, tested several steps of the proof with separately
 **What we did not find.** In the sources listed below we did not find
 
 - the lower bound $`3n/(d+2)`$ for DET:LD with $`d\ge4`$, or that it is best possible;
-- the exact minimum over finite $`d`$-regular graphs for every large $`n`$, with the exceptional cases, for any of the three kinds.
+- the exact minimum over finite $`d`$-regular graphs for every large $`n`$, with the exceptional cases, for any of the three kinds;
+- the range of $`n`$ in which it is attained (Theorems 2 and 3), or the statement about connected graphs (Theorem 4).
 
 This does not show that they are new. Neither we nor the reviewer could read the full text of [Sl]. According to [AG], that paper states the lower bound $`2/(d+3)`$ for the density of ordinary locating-dominating sets in infinite $`d`$-regular graphs. So it may also contain a general lower bound for DET:LD. Its abstract mentions only the square grid. The full texts of [JS4] and [JS5] may contain results for other degrees or for individual $`n`$.
 
 On 2026-12-25 we searched arXiv, Crossref, DataCite (which covers Zenodo), the web, issues, pull requests and code on GitHub, the passages in which later papers cite [Sl] (from Semantic Scholar), and the earlier reports of this series. The reviewer made a separate search. We read the relevant parts of [AG], [JS1], [JS2], [JS3] and [SS].
 
+**Double domination.** The lower bound for RED:LD is the one for double domination, where only $`x_v\ge2`$ is required. A theorem on double domination in regular graphs could contain a part of Theorem 2, but not the case $`n=d(d+2)/2`$ with $`d`$ even. The reviewer noted that there the double domination number can be $`d+1`$: in Section 6.1 take $`Q=K_{d+1}`$ and for $`H`$ a path $`P_3`$ and single edges (ANS-674, Section 6.2). We did not find such a theorem. The paper [HM] is about the related notion of 2-domination, in which the condition is required only for the vertices outside the set; neither we nor the reviewer could read its full text.
+
 **Infinite graphs.** Theorem 1 is about finite graphs. For infinite graphs, statements about densities need care: according to [AG], the bound $`2/(d+3)`$ fails for the infinite 3-regular tree with the usual definition of density by balls. We did not examine whether this matters for the statements about infinite trees quoted above.
 
 **This series.** AMR-2026-054 and 058 treat the same questions for fault-tolerant identifying codes, and AMR-2026-064 treats identifying codes and ordinary locating-dominating sets without fault tolerance. Lemma 3 is also used there.
 
-## 7 What is not shown
+## 10 What is not shown
 
-- *Small n.* We do not determine the minimum for $`n\lt6(d+2)^2`$, nor the number from which on the formula holds.
-- *Connected graphs.* We do not show here that the minimum is attained by a connected graph.
+- *Small n.* For RED:LD we do not determine the minimum below the range of Theorem 2, except for single values. For DET:LD and ERR:LD we do not know $`n_0(d)`$ exactly, and the constant in the upper bound is not explicit.
+- *Connected graphs.* For DET:LD and ERR:LD and $`n\lt6(d+2)^2`$ we do not show here that the minimum is attained by a connected graph.
 - *A formal proof.* Nothing in this report has been checked in a proof assistant.
 
-## 8 Provenance
+## 11 Provenance
 
-- The choice of the problem, the proofs except that of Lemma 3, the programs and this text: Claude.
+- The choice of the problem, the programs and this text, and the proofs apart from the contributions credited below: Claude.
 - The proof of Lemma 3 given here, the explicit chord in Section 3.1, the direct estimate of $`N`$ in Section 3.2, and the count of the nonzero degrees for DET:LD with $`d=4`$ in Section 4: Codex (ANS-637).
+- The argument for $`d=7`$ and $`n=26`$ in Section 6.3, which replaces a computation, the statement about connected graphs in Theorem 2, and the convention for $`n_0(d)`$ with odd $`d`$: Codex (ANS-674).
+- The method for the upper bound in Section 7: AMR-2026-058 and the theorem of Glock, Kühn, Lo and Osthus [GKLO].
 
 ## References
 
 - [AG] R. M. Sampaio, Identifying codes of Archimedean grids, arXiv:2610.32192 (2026).
+- [GKLO] S. Glock, D. Kühn, A. Lo, D. Osthus, The existence of designs via iterative absorption: hypergraph F-designs for arbitrary F, arXiv:1611.06827.
+- [HM] C. Hoppen, G. Mansan, Minimum 2-dominating sets in regular graphs, *Discrete Applied Mathematics* (2022), <https://doi.org/10.1016/j.dam.2022.01.002>. Full text not seen by us.
 - [JS1] D. C. Jean, S. J. Seo, On redundant locating-dominating sets, *Discrete Applied Mathematics* 329 (2023), 106–125, <https://doi.org/10.1016/j.dam.2023.01.023>, arXiv:2209.04500. We used the arXiv version.
 - [JS2] D. C. Jean, S. J. Seo, Fault-tolerant locating-dominating sets with error-correction, arXiv:2212.08193. We have not seen the journal version, <https://doi.org/10.1142/S1793830925500491>.
 - [JS3] D. C. Jean, S. J. Seo, Fault-tolerant locating-dominating sets on the infinite king grid, arXiv:2201.09399.
@@ -238,3 +401,4 @@ On 2026-12-25 we searched arXiv, Crossref, DataCite (which covers Zenodo), the w
 ## Changes
 
 - 2026-12-25 (version 1): first version.
+- 2026-12-25 (version 2): Theorems 2, 3 and 4 with Sections 5 to 7, three programs, and the paragraph on double domination are new. The old Sections 5 to 8 are now Sections 8 to 11. Theorem 1 and its proof are not changed.

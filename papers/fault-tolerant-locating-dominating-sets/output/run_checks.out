@@ -17,10 +17,34 @@ Petersen [6, 6, 9] C8 [6, 7, 8]
 saved sets: cases 183 bad 0 still valid with one detector less 0
 d 3 - 7 from n = 6.0 (d+2)^2 : cases 168 (exceptional 12 ) failed {} ; still valid with one detector less 0
 d 3 - 6 from n = 2.0 (d+2)^2 to 7 (d+2)^2 : cases 2058 (exceptional 147 ) failed {} ; still valid with one detector less 0
+RED d 3 - 14 n up to d(d+1)/2 + 160 : cases 1443 (n = d(d+2)/2: 6 ) connected 1443 bad 0 [] ; valid with one detector less 0
+d 4 n 12 s 5 slack 1 configurations 1 not excluded 0 []
+d 4 n 10 s 4 slack 0 configurations 1 not excluded 0 []
+d 5 n 14 s 5 slack 2 configurations 9 not excluded 0 []
+d 6 n 24 s 7 slack 1 configurations 1 not excluded 0 []
+d 7 n 26 s 7 slack 4 configurations 7258 not excluded 0 []
+inequality s 3 least value 3 claimed 3
+inequality s 5 least value 4 claimed 4
+inequality s 7 least value 5 claimed 5
+control d 4 n 11 s 5: not excluded 8
+control d 5 n 16 s 6: not excluded 2754
+connect: unions of 3 constructions 69 disconnected before 69 exchanges 139 bad 0
 ----
 ok   exhaustive: values 42 below the bound 0 equal 10 [('RED', 3, 6), ('ERR', 3, 6), ('RED', 3, 8), ('DET', 3, 8), ('RED', 3, 10), ('DET', 3, 10), ('ERR', 3, 10), ('RED', 4, 8), ('RED', 4, 9), ('ERR', 4, 9)]
 ok   Petersen [6, 6, 9] C8 [6, 7, 8]
 ok   saved sets: cases 183 bad 0 still valid with one detector less 0
 ok   d 3 - 7 from n = 6.0 (d+2)^2 : cases 168 (exceptional 12 ) failed {} ; still valid with one detector less 0
 ok   d 3 - 6 from n = 2.0 (d+2)^2 to 7 (d+2)^2 : cases 2058 (exceptional 147 ) failed {} ; still valid with one detector less 0
+ok   RED d 3 - 14 n up to d(d+1)/2 + 160 : cases 1443 (n = d(d+2)/2: 6 ) connected 1443 bad 0 [] ; valid with one detector less 0
+ok   below: d 4 n 12 s 5 slack 1
+ok   below: d 4 n 10 s 4 slack 0
+ok   below: d 5 n 14 s 5 slack 2
+ok   below: d 6 n 24 s 7 slack 1
+ok   below: d 7 n 26 s 7 slack 4
+ok   inequality s 3 least value 3 claimed 3
+ok   inequality s 5 least value 4 claimed 4
+ok   inequality s 7 least value 5 claimed 5
+ok   control d 4 n 11 s 5: not excluded 8
+ok   control d 5 n 16 s 6: not excluded 2754
+ok   connect: unions of 3 constructions 69 disconnected before 69 exchanges 139 bad 0
 ALL CHECKS PASSED
