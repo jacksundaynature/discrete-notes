@@ -11,7 +11,7 @@
 
 The report states Theorem 1 for m ≥ 5; the proof here also covers m = 4. The bound M_k(m) > N follows because a common induced subtree of the caterpillars would be one for these k trees. The subtraction m − 3 is a subtraction of natural numbers and is not truncated for m ≥ 4.
 
-Theorem 2 (the upper bound) and Corollary 3 are not formalized.
+Theorem 1 for the number M_k(m) itself and the lower bounds of Corollary 3 (version 5 of the report), and Lemma 6, Proposition 7, Theorem 2 and the upper bound of Corollary 3(b) (version 6), are proved in the folder `Mk`, with its own README; `Caterpillars.lean` is unchanged in versions 5 and 6.
 
 ## Definitions
 
