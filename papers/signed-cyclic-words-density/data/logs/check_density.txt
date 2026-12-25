@@ -1,0 +1,26 @@
+1 eigenvector, exact, n<16, five triples (P,Q,Y): [True, True, True, True, True]  control: False
+2 symbolic: Lemma 2(i) True True  share True  (4.2) True  control with 1-PQ False
+3 Lemma 3, both sides: ['1.6339068225 1.6339068225', '2.6425411152 2.6425411152']
+4 largest eigenvalue, 400 basis vectors for each sign:
+  a 0.5000 P 0.30 Q 0.30 mu +0.0000 |g-top|<1e-12 True second/g 0.9213 D 0.224770642 formula 0.224770642 share 0.500000000 rho 0.500000000
+  a 0.5714 P 0.20 Q 0.40 mu -0.1429 |g-top|<1e-12 True second/g 0.9496 D 0.217687075 formula 0.217687075 share 0.428571429 rho 0.428571429
+  a 0.4286 P 0.20 Q 0.40 mu -0.6905 |g-top|<1e-12 True second/g 0.9931 D 0.116276140 formula 0.116276140 share 0.154761905 rho 0.154761905
+  a 0.6000 P 0.10 Q 0.20 mu +0.1333 |g-top|<1e-12 True second/g 0.8519 D 0.346666667 formula 0.346666667 share 0.566666667 rho 0.566666667
+  a 0.3000 P 0.50 Q 0.30 mu -0.4000 |g-top|<1e-12 True second/g 0.9788 D 0.127826087 formula 0.127826087 share 0.300000000 rho 0.300000000
+  a 0.7000 P 0.05 Q 0.60 mu -0.4263 |g-top|<1e-12 True second/g 0.9862 D 0.150940215 formula 0.150940215 share 0.286842105 rho 0.286842105
+  a 0.3500 P 0.60 Q 0.20 mu +0.4250 |g-top|<1e-12 True second/g 0.9886 D 0.117053571 formula 0.117053571 share 0.712500000 rho 0.712500000
+  a=3/7, P=1/5, Q=2/5: D = 923/7938 = 0.116276140086
+  N  40 top 2.9166665906 (g 2.9166666667) D 0.1162787532
+  N  80 top 2.9166666667 (g 2.9166666667) D 0.1162761401
+  N 160 top 2.9166666667 (g 2.9166666667) D 0.1162761401
+  N 320 top 2.9166666667 (g 2.9166666667) D 0.1162761401
+5 finite length: rule (all start words with excess sum <= K) [probability left out], trace, D
+  l=3 (0.6, 0.1, 0.2) rule 0.35985006 [8.7e-07] trace 0.35985006 D 0.34666667  0<=trace-rule<=left out: True
+  l=4 (0.4, 0.15, 0.1) rule 0.37470242 [7.7e-06] trace 0.37470282 D 0.36293248  0<=trace-rule<=left out: True
+  l=5 (0.55, 0.1, 0.1) rule 0.40104764 [2.3e-05] trace 0.40104975 D 0.39500000  0<=trace-rule<=left out: True
+6 random cyclic words by the rule, l=3000, 40 words each: mean of ch/l, standard error, D, z; control 1-PQ
+  a 0.500 P 0.30 Q 0.30 words 40 mean 0.22713 se 0.00172 D 0.22477 z +1.4 control z -24.5
+  a 0.571 P 0.20 Q 0.40 words 40 mean 0.21948 se 0.00192 D 0.21769 z +0.9 control z -18.8
+  a 0.600 P 0.10 Q 0.20 words 40 mean 0.34732 se 0.00177 D 0.34667 z +0.4 control z -7.6
+  a 0.450 P 0.40 Q 0.20 words 40 mean 0.21100 se 0.00200 D 0.21097 z +0.0 control z -18.3
+  a 0.300 P 0.50 Q 0.30 words 40 mean 0.12828 se 0.00182 D 0.12783 z +0.3 control z -24.5
