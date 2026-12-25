@@ -1,0 +1,10 @@
+m=3 r=1: E T_s = 3.546875, bound 3.546875, equal
+m=4 r=1: E T_s = 3.783274, bound 3.783274, equal
+m=5 r=1: E T_s = 4.010387, bound 4.010387, equal
+m=6 r=1: E T_s = 4.214724, bound 4.214724, equal
+m=7 r=1: E T_s = 4.393937, bound 4.393937, equal
+m=8 r=1: E T_s = 4.551473, bound 4.551473, equal
+m=3 r=2: E T_s = 6.893750, bound 6.893750, equal
+m=4 r=2: E T_s = 7.798161, bound 7.825150, smaller
+m=3 r=3: E T_s = 10.240625, bound 10.240625, equal
+failures: 0

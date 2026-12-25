@@ -27,9 +27,15 @@ must_fail python3 -B degree6_courses.py data/connected_3_8.g6 3 7 0.47 > "$O/deg
 python3 -B degree6_charge.py file data/connected_3_8.g6 3 7 > "$O/degree6_charge_3_7.out"
 python3 -B degree6_charge.py tight 6 > "$O/degree6_charge_tight.out"
 must_fail python3 -B degree6_charge.py limit 7 > "$O/degree6_charge_limit.out"
+python3 -B degree8_chain.py > "$O/degree8_chain.out"                   # Section 6
+python3 -B degree8_chain.py 8 34 >> "$O/degree8_chain.out"
+python3 -B degree8_chain.py 7 3 >> "$O/degree8_chain.out"
+python3 -B degree8_mean.py > "$O/degree8_mean.out"
+python3 -B degree8_mean.py test > "$O/degree8_mean_test.out"
+must_fail python3 -B degree8_mean.py control > "$O/degree8_mean_control.out"
 echo "all checks passed, all controls failed as they should"
 if [ "$O" != output ]; then
-  d=0; for f in exact_3_7 exact_control local region treesum charge drift_7 pull_equality states losses_3_7 charge_half degree6_bounds degree6_bounds_control degree6_local degree6_local_control degree6_courses_3_7 degree6_courses_control degree6_charge_3_7 degree6_charge_tight degree6_charge_limit; do cmp -s "output/$f.out" "$O/$f.out" || { echo "different from the saved output: $f.out"; d=1; }; done
+  d=0; for f in exact_3_7 exact_control local region treesum charge drift_7 pull_equality states losses_3_7 charge_half degree6_bounds degree6_bounds_control degree6_local degree6_local_control degree6_courses_3_7 degree6_courses_control degree6_charge_3_7 degree6_charge_tight degree6_charge_limit degree8_chain degree8_mean degree8_mean_test degree8_mean_control; do cmp -s "output/$f.out" "$O/$f.out" || { echo "different from the saved output: $f.out"; d=1; }; done
   [ $d = 0 ] || exit 1
   echo "all outputs are the same as the saved ones"
 fi

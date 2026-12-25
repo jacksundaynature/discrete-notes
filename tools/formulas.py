@@ -7,6 +7,7 @@ The files in the old form are those of commit 2cba872.  All changes:
   \\operatorname{name}    ->  \\mathop{\\mathrm{name}}\\nolimits   (GitHub does not allow the first command; the two are displayed alike)
   $...$* and $...$](     ->  $`...`$&#8203;* and $`...`$&#8203;](   (a space of width zero; without it GitHub shows the source)
   <x                     ->  <{}x                            (in ```math blocks, before a letter; GitHub reads <x as an HTML tag and drops the rest of the formula)
+Formulas $$...$$ are not changed.
 Some formulas had the form $`...`$ before.  formulas.json lists them (by their numbers in the paper, from 0), and the
 SHA-256 value of each paper.md before and after the change.  The number of lines is the same.
 
@@ -19,7 +20,7 @@ import hashlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = r'(`+)(?!`)(?:.*?[^`])\1(?!`)'                     # `code` in the running text
 NEW = re.compile(r'\$`([^`]+)`\$(?:&#8203;)?|' + CODE)
-OLD = re.compile(r'\$`([^`]+)`\$|' + CODE + r'|(?<!\\)\$([^$`]+)\$')
+OLD = re.compile(r'\$`([^`]+)`\$|' + CODE + r'|\$\$[^$]+\$\$|(?<!\\)\$([^$`]+)\$')    # $$...$$ is not changed
 OP, MATHOP = re.compile(r'\\operatorname\{([A-Za-z]+)\}'), re.compile(r'\\mathop\{\\mathrm\{([A-Za-z]+)\}\}\\nolimits')
 
 
@@ -48,7 +49,7 @@ def forward(text):
             def sub(m):
                 nonlocal n
                 if m[1] is None and m[3] is None:
-                    return m[0]                           # code
+                    return m[0]                           # code, or $$...$$
                 if m[1] is not None:
                     kept.append(n)
                 n += 1

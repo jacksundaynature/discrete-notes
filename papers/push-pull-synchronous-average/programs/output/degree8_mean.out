@@ -1,0 +1,15 @@
+m= 3: sigma   3.3469  last   2.5469  (4/3)m   4.0000  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 0.375
+m= 4: sigma   4.0419  last   2.7833  (4/3)m   5.3333  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 0.0833
+m= 5: sigma   4.7100  last   3.0104  (4/3)m   6.6667  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 0.0121
+m= 6: sigma   5.3515  last   3.2147  (4/3)m   8.0000  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 0.00127
+m= 7: sigma   5.9719  last   3.3939  (4/3)m   9.3333  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 0.000105
+m= 8: sigma   6.5762  last   3.5515  (4/3)m  10.6667  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 7.08e-06 = 51/7202944
+m= 9: sigma   7.1685  last   3.6921  (4/3)m  12.0000  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 4.04e-07
+m=10: sigma   7.7512  last   3.8194  (4/3)m  13.3333  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 2e-08
+m=11: sigma   8.3263  last   3.9360  (4/3)m  14.6667  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 8.71e-10
+m=12: sigma   8.8949  last   4.0433  (4/3)m  16.0000  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 3.39e-11
+m=13: sigma   9.4581  last   4.1422  (4/3)m  17.3333  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 1.2e-12
+m=14: sigma  10.0166  last   4.2338  (4/3)m  18.6667  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 3.84e-14
+m=15: sigma  10.5711  last   4.3188  (4/3)m  20.0000  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 1.14e-15
+m=16: sigma  11.1221  last   4.3982  (4/3)m  21.3333  mean <= (4/3)n-2 for all r: True   all others together after the entrance: 3.11e-17
+failures: 0
