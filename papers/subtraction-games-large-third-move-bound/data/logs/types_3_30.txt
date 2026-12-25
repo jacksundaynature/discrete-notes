@@ -1,0 +1,17 @@
+a=1 b=29: last exception c=0 (p=0); h(w-1)/2=405.0, Theorem 2 812.0, Theorem 1 1681
+a=2 b=28: last exception c=180 (p=26), also c=a+b; h(w-1)/2=375.0, Theorem 2 -1.0, Theorem 1 1562
+a=3 b=27: last exception c=0 (p=0); h(w-1)/2=345.0, Theorem 2 -1.0, Theorem 1 1443
+a=4 b=26: last exception c=150 (p=22), also c=a+b; h(w-1)/2=315.0, Theorem 2 -1.0, Theorem 1 1324
+a=5 b=25: last exception c=0 (p=0); h(w-1)/2=285.0, Theorem 2 -1.0, Theorem 1 1205
+a=6 b=24: last exception c=32 (p=30), also c=a+b; h(w-1)/2=255.0, Theorem 2 -1.0, Theorem 1 1086
+a=7 b=23: last exception c=90 (p=113), also c=a+b; h(w-1)/2=225.0, Theorem 2 464.0, Theorem 1 967
+a=8 b=22: last exception c=90 (p=14), also c=a+b; h(w-1)/2=195.0, Theorem 2 -1.0, Theorem 1 848
+a=9 b=21: last exception c=31 (p=2), also c=a+b; h(w-1)/2=165.0, Theorem 2 -1.0, Theorem 1 729
+a=10 b=20: last exception c=0 (p=0); h(w-1)/2=135.0, Theorem 2 -1.0, Theorem 1 610
+a=11 b=19: last exception c=0 (p=0); h(w-1)/2=105.0, Theorem 2 232.0, Theorem 1 491
+a=12 b=18: last exception c=0 (p=0); h(w-1)/2=75.0, Theorem 2 -1.0, Theorem 1 372
+a=13 b=17: last exception c=0 (p=0); h(w-1)/2=45.0, Theorem 2 116.0, Theorem 1 253
+a=14 b=16: last exception c=0 (p=0); h(w-1)/2=15.0, Theorem 2 -1.0, Theorem 1 134
+a+b=3..30: pairs 210, games 114135, exceptions 1909, p divides none of a+b, a+c, b+c: 105, of them with c=a+b: 105, reference pairs that differ 0
+exceptions c!=a+b: with c>=2hw+a 0; coprime with c>=max(N1,w(h-1)) 0; with c>h(w-1)/2 0; pairs whose last exception is h(w-1)/2: 41
+least period found without a list of candidates: 105 games, largest value 378; unresolved games: 0

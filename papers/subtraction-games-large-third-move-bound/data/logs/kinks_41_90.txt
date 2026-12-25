@@ -1,0 +1,44 @@
+a+b=41..90
+  triples: 68095
+  case (H): 12798
+  case (+): 31767
+  case (-): 22705
+  case (0): 825
+  laps: 5334986
+  Lemma 5.1 fails: 0
+  (5) fails: 0
+  Lemma 5.2 fails: 0
+  final states with overlaps: 8118
+  control: 5.2 with the kink v itself as end, fails: 8118
+  step inside an interval drops by more than w: 0
+  inequalities (6) tested: 1510360
+  (6) fails: 0
+  control: (6) with bounds one step better, fails: 684687
+  case (i): 20085
+  case (ii): 34387
+  (i) fails: 0
+  (ii), (7) fails: 0
+  (ii), bound for S fails: 0
+  (ii), bound for the drops fails: 0
+  case (0), bound fails: 0
+  control: (7) less w+1 fails: 241
+  control: (7) without w*Delta fails: 59
+  G>max(b,drop): 0
+  final states with G>b: 41
+  S+G>=N1: 0
+  Delta>0: 7665
+  Delta>Lambda: 0
+  final states with (K): 44790
+  ... of them with Delta>0: 3222
+  final states without (K) and with Delta>0: 4443
+  (K): not the same rotation in all laps: 0
+  (K): rule for d and s fails: 0
+  (K): orbit without a kink of constant sign: 0
+  (K): states with two or more orbits and Delta>0: 464
+  (K): Lemma 5.6 fails: 0
+  (K): P>Lambda: 0
+  (K): Delta>P: 0
+  control, (K): Delta<=P-1 fails for P>0: 1598
+  control, (K): Lemma 5.6 with 2mu+2 fails: 5505
+  triples compared with the rule: 0
+  problems of the recursion, or differences from the rule: 0

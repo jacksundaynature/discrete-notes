@@ -1,0 +1,16 @@
+a+b=21..36: no assertion failed
+  Lemma 4.1: 146755
+  Lemma 4.2: 181428
+  Lemma 4.3(a): 45700
+  Lemma 4.3(b): 23597
+  Lemma 4.4: 25097
+  S<=S_0 (proof of Theorem 1): 25097
+  c-points: 628
+  control: 4.1 with L-5: 12047
+  control: 4.2 with L: 671
+  control: slope bound less h/2: 2005797
+  max of S/S_0, in 1/1000: 221
+  max of spread of E, in 1/1000 of h: 444
+  slopes: 10909780
+  times: 554531
+  triples (a,b,r): 5280

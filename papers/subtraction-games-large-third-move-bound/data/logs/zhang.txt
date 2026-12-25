@@ -1,0 +1,2 @@
+k=3..30: failures 0
+control b=4, c=5: least period 8 (b-1=3)

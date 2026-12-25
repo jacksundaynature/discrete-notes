@@ -1,0 +1,32 @@
+a=1 b=59: last exception c=0 (p=0); h(w-1)/2=1710.0, Theorem 2 3422.0, Theorem 1 6961
+a=2 b=58: last exception c=0 (p=0); h(w-1)/2=1650.0, Theorem 2 -1.0, Theorem 1 6722
+a=3 b=57: last exception c=0 (p=0); h(w-1)/2=1590.0, Theorem 2 -1.0, Theorem 1 6483
+a=4 b=56: last exception c=360 (p=52), also c=a+b; h(w-1)/2=1530.0, Theorem 2 -1.0, Theorem 1 6244
+a=5 b=55: last exception c=0 (p=0); h(w-1)/2=1470.0, Theorem 2 -1.0, Theorem 1 6005
+a=6 b=54: last exception c=0 (p=0); h(w-1)/2=1410.0, Theorem 2 -1.0, Theorem 1 5766
+a=7 b=53: last exception c=361 (p=46), also c=a+b; h(w-1)/2=1350.0, Theorem 2 2714.0, Theorem 1 5527
+a=8 b=52: last exception c=300 (p=44), also c=a+b; h(w-1)/2=1290.0, Theorem 2 -1.0, Theorem 1 5288
+a=9 b=51: last exception c=180 (p=21), also c=a+b; h(w-1)/2=1230.0, Theorem 2 -1.0, Theorem 1 5049
+a=10 b=50: last exception c=0 (p=0); h(w-1)/2=1170.0, Theorem 2 -1.0, Theorem 1 4810
+a=11 b=49: last exception c=179 (p=38), also c=a+b; h(w-1)/2=1110.0, Theorem 2 2242.0, Theorem 1 4571
+a=12 b=48: last exception c=65 (p=60), also c=a+b; h(w-1)/2=1050.0, Theorem 2 -1.0, Theorem 1 4332
+a=13 b=47: last exception c=242 (p=17), also c=a+b; h(w-1)/2=990.0, Theorem 2 2006.0, Theorem 1 4093
+a=14 b=46: last exception c=180 (p=226), also c=a+b; h(w-1)/2=930.0, Theorem 2 -1.0, Theorem 1 3854
+a=15 b=45: last exception c=0 (p=0); h(w-1)/2=870.0, Theorem 2 -1.0, Theorem 1 3615
+a=16 b=44: last exception c=180 (p=28), also c=a+b; h(w-1)/2=810.0, Theorem 2 -1.0, Theorem 1 3376
+a=17 b=43: last exception c=64 (p=107), also c=a+b; h(w-1)/2=750.0, Theorem 2 1534.0, Theorem 1 3137
+a=18 b=42: last exception c=62 (p=4), also c=a+b; h(w-1)/2=690.0, Theorem 2 -1.0, Theorem 1 2898
+a=19 b=41: last exception c=61 (p=2), also c=a+b; h(w-1)/2=630.0, Theorem 2 1298.0, Theorem 1 2659
+a=20 b=40: last exception c=0 (p=0); h(w-1)/2=570.0, Theorem 2 -1.0, Theorem 1 2420
+a=21 b=39: last exception c=0 (p=0); h(w-1)/2=510.0, Theorem 2 -1.0, Theorem 1 2181
+a=22 b=38: last exception c=0 (p=0); h(w-1)/2=450.0, Theorem 2 -1.0, Theorem 1 1942
+a=23 b=37: last exception c=0 (p=0); h(w-1)/2=390.0, Theorem 2 826.0, Theorem 1 1703
+a=24 b=36: last exception c=0 (p=0); h(w-1)/2=330.0, Theorem 2 -1.0, Theorem 1 1464
+a=25 b=35: last exception c=0 (p=0); h(w-1)/2=270.0, Theorem 2 -1.0, Theorem 1 1225
+a=26 b=34: last exception c=0 (p=0); h(w-1)/2=210.0, Theorem 2 -1.0, Theorem 1 986
+a=27 b=33: last exception c=0 (p=0); h(w-1)/2=150.0, Theorem 2 -1.0, Theorem 1 747
+a=28 b=32: last exception c=0 (p=0); h(w-1)/2=90.0, Theorem 2 -1.0, Theorem 1 508
+a=29 b=31: last exception c=0 (p=0); h(w-1)/2=30.0, Theorem 2 121.0, Theorem 1 269
+a+b=46..60: pairs 386, games 1168792, exceptions 18035, p divides none of a+b, a+c, b+c: 226, of them with c=a+b: 226, reference pairs that differ 0
+exceptions c!=a+b: with c>=2hw+a 0; coprime with c>=max(N1,w(h-1)) 0; with c>h(w-1)/2 0; pairs whose last exception is h(w-1)/2: 43
+least period found without a list of candidates: 226 games, largest value 1615; unresolved games: 0

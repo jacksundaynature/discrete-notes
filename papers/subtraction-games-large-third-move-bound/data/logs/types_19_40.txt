@@ -1,0 +1,4 @@
+a=19 b=40: last exception c=107 (p=21), also c=a+b; h(w-1)/2=590.0, Theorem 2 1218.0, Theorem 1 2497
+a+b=59..59: pairs 1, games 2693, exceptions 5, p divides none of a+b, a+c, b+c: 1, of them with c=a+b: 1, reference pairs that differ 0
+exceptions c!=a+b: with c>=2hw+a 0; coprime with c>=max(N1,w(h-1)) 0; with c>h(w-1)/2 0; pairs whose last exception is h(w-1)/2: 0
+least period found without a list of candidates: 1 games, largest value 1558; unresolved games: 0

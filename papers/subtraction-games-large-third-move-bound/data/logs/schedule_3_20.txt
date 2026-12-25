@@ -1,0 +1,19 @@
+a+b=3..20: no assertion failed
+  Lemma 4.1: 4814
+  Lemma 4.2: 7510
+  Lemma 4.3(a): 4678
+  Lemma 4.3(b): 3057
+  Lemma 4.4: 2610
+  S<=S_0 (proof of Theorem 1): 2610
+  c-points: 59
+  control: 4.1 with L-5: 1111
+  control: 4.2 with L: 58
+  control: games below the bound that differ: 245
+  control: slope bound less h/2: 125537
+  games with c>=bound: 3339
+  games with the order conditions: 8617
+  max of S/S_0, in 1/1000: 198
+  max of spread of E, in 1/1000 of h: 400
+  slopes: 545294
+  times: 41658
+  triples (a,b,r): 1092
