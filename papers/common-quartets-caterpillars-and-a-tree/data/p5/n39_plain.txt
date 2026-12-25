@@ -1,0 +1,15 @@
+(16, 16, 7) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3598731 added 6070463 deleted 8096590 hints 23969512 | 12 s | KB 2996960 348752 | 972f4f6c738bf7a36954425e6acea5230d4aeb8322475e5150ee4087f5ab2ec5
+(16, 15, 8) case plain  forbidden [] solver no answer (memory) checker - | 12 s | KB 3009280 342944 | 6af24c9a33b1eb12bbc0fc1254b1fa63b877ab7c5ac31fb0cb3985521e23e593
+(16, 14, 9) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3705867 added 7132290 deleted 8776188 hints 46027014 | 25 s | KB 2932256 358560 | 4ba4e5482ea956b6ca666fb605bb95abb443afaad619ee061c9496b14dcb023e
+(16, 13, 10) case plain  forbidden [] solver no answer (memory) checker - | 17 s | KB 3003664 379264 | 5ea635d0d655e5cab7a47ab97a9c7cab7634e97ef82ae0558466e007db64903c
+(15, 15, 9) case plain  forbidden [] solver no answer (memory) checker - | 12 s | KB 3061120 377328 | 58eb79979a32102aabf7d02bd412794db298865382c40687a960d0b23595e907
+(15, 14, 10) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3738387 added 8189516 deleted 10586695 hints 61476204 | 24 s | KB 2982288 312608 | 45f913ce61df02bc997df55efb197b518071ec8e8f9067a5bfad6225c45fdf9c
+(14, 14, 11) case plain  forbidden [] solver no answer (memory) checker - | 9 s | KB 3025936 322240 | 213283598a5462ae49d384387324311d7eabe3b3ce36c90f23d667b099c576e8
+(14, 13, 12) case plain  forbidden [] solver no answer (memory) checker - | 9 s | KB 3006960 320992 | 61f69e12176acce5cc3a5d2955b8ad66c80f282e8a61d48c1c1113e77a228d46
+(13, 13, 13) case plain  forbidden [] solver no answer (memory) checker - | 9 s | KB 3041936 322400 | 3dc98ee3303ff1cb9c87142bea759f9e1ae344929df4878cb6ca49552d535a1f
+(16, 15, 8) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3295723 added 5303092 deleted 7567054 hints 12056032 | 11 s | KB 2709136 326656 | 11bb7e02bcdd1e5c3efe673c90fe979c46ff723aed519f0ae5db18744f11ab71
+(16, 13, 10) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3387995 added 6785588 deleted 8812215 hints 41497150 | 19 s | KB 2918160 327424 | 68337bfefbc327267ce1498db522aa246fc61871003ea27954def0c786cb601b
+(15, 15, 9) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3371987 added 5551175 deleted 7770744 hints 12496382 | 12 s | KB 2775600 336368 | e502e5771e6f314025128268b18d241c8dcba8d3ce20bec45e9a6395d15ed0d9
+(14, 14, 11) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3420947 added 6037207 deleted 7963973 hints 21623343 | 13 s | KB 2924512 347440 | 9df29596e742c8a0e7f927c4217a414cbef228c72cffac620388952ec6b69a6f
+(14, 13, 12) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3431979 added 6096120 deleted 8012375 hints 21851613 | 13 s | KB 2931904 346112 | 46b82c9cf5f54b77c7f968ea22a40ce1b6640bb74fe2772c6bf502d1b6ce8b45
+(13, 13, 13) case plain  forbidden [] solver UNSAT checker VERIFIED clauses 3437531 added 5177958 deleted 7089090 hints 11095003 | 10 s | KB 2823856 334160 | 078acc86cb6a9da92d38d8282c5da61c5018abe7f979f7f602da0292e4ab24cb

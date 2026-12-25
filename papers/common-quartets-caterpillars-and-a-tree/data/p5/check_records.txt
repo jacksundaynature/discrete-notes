@@ -1,0 +1,13 @@
+(16, 16, 7) one formula
+(16, 15, 8) one formula
+(16, 14, 9) one formula
+(16, 13, 10) one formula
+(16, 12, 11) types 26 classes 14 verified 14 left [] multisets of these verified - cover True forbidden only after verification True -> True
+(15, 15, 9) one formula
+(15, 14, 10) one formula
+(15, 13, 11) types 74 classes 37 verified 35 left [9, 14] multisets of these verified True cover True forbidden only after verification True -> True
+(15, 12, 12) types 86 classes 24 verified 24 left [] multisets of these verified - cover True forbidden only after verification True -> True
+(14, 14, 11) one formula
+(14, 13, 12) one formula
+(13, 13, 13) one formula
+no configuration with 39 leaves: True

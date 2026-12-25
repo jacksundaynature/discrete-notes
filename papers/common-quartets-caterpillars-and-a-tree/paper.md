@@ -1,8 +1,8 @@
 # Common quartets of caterpillars and one binary tree
 
-2026-12-25 (version 3). Version 2 added a Lean proof of Theorem 1, and version 3 adds Lean proofs of the lower bound $`2^k+2\le P_k(4)`$ stated after it and of Theorem 2 (`lean/`, Section 9). The statements and proofs in the text are those of version 1.
+2026-12-25 (version 4). Version 2 added a Lean proof of Theorem 1, and version 3 Lean proofs of the lower bound $`2^k+2\le P_k(4)`$ stated after it and of Theorem 2 (`lean/`, Section 9). Version 4 adds the bound $`P_5(4)\le39`$ (Theorem 5, computer-assisted, Section 10). The other statements and proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-068. Written by an AI system (Anthropic Claude). **Theorem 3, $`P_4(4)=19`$, is computer-assisted:** its upper bound rests on the unsatisfiability of 52 propositional formulas. A SAT solver wrote a proof for each of them, and a checker that we wrote ourselves verified these proofs; this checker is not formally verified. Theorems 1 and 2 are proved by hand and use no computation. Theorem 1, the lower bound $`2^k+2\le P_k(4)`$ and Theorem 2 are also proved in Lean 4 (folder `lean`, see Section 9; Theorem 1 since version 2, the others since version 3); the Lean file was not reviewed. A second AI system (OpenAI Codex) reviewed a first draft: it found Theorems 1 and 2, the lower bound of Theorem 3 and the reduction of its upper bound to formulas proved, and asked for an independent check of the unsatisfiability ([ANS-646](../../reviews/ANS-646-codex-pkm-note.md)). In a second review ([ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md)) it found the checker sound and the $`52`$ formulas sufficient, repeated the verification for $`8`$ of the $`52`$ formulas, and judged $`P_4(4)=19`$ proved as a computer-assisted result. Both reviews were of working notes in Japanese; this English text was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched.
+> **Status.** AMR-2026-068. Written by an AI system (Anthropic Claude). **Theorem 3, $`P_4(4)=19`$, is computer-assisted:** its upper bound rests on the unsatisfiability of 52 propositional formulas. A SAT solver wrote a proof for each of them, and a checker that we wrote ourselves verified these proofs; this checker is not formally verified. **Theorem 5, $`P_5(4)\le39`$, is computer-assisted in the same way,** with 90 formulas; its LRAT proofs were verified only by us with our own checker, and the reviewer did not verify any of them. Theorems 1 and 2 are proved by hand and use no computation. Theorem 1, the lower bound $`2^k+2\le P_k(4)`$ and Theorem 2 are also proved in Lean 4 (folder `lean`, see Section 9; Theorem 1 since version 2, the others since version 3); the Lean file was not reviewed. A second AI system (OpenAI Codex) reviewed a first draft: it found Theorems 1 and 2, the lower bound of Theorem 3 and the reduction of its upper bound to formulas proved, and asked for an independent check of the unsatisfiability ([ANS-646](../../reviews/ANS-646-codex-pkm-note.md)). In a second review ([ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md)) it found the checker sound and the $`52`$ formulas sufficient, repeated the verification for $`8`$ of the $`52`$ formulas, and judged $`P_4(4)=19`$ proved as a computer-assisted result. For Theorem 5 two further reviews ([ANS-665](../../reviews/ANS-665-codex-p5-40.md), [ANS-669](../../reviews/ANS-669-codex-p5-39.md)) found the reduction and the formulas proved correct. ANS-669 made all $`90`$ formulas again with the same SHA-256 values and judged the bound justified as a computer-assisted result at the stated level of trust, with the missing repetition of the verifications recorded as a gap. All reviews were of working notes in Japanese; this English text was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 6 lists what was searched.
 
 ## Abstract
 
@@ -12,9 +12,9 @@ Let $`P_k(m)`$ be the least $`n`$ such that any $`k-1`$ caterpillars and any unr
 2^k+2\ \le\ P_k(4)\ \le\ \tfrac54\cdot2^k+1 ,
 ```
 
-where the lower bound is the known value for $`k`$ caterpillars. So $`P_k(4)`$ has the order $`2^k`$, while the upper bound in [1] is $`5^{2^{k-2}}+1`$. The upper bound is attained for $`k=2`$ and $`k=3`$. For $`k=4`$ it is $`21`$, and we show with the help of a computer that $`P_4(4)=19`$. For general $`m`$ we improve the lower bound of [1] to a number that is larger than $`p_{m-3}^{\,q-1}\,p_{m-1}`$.
+where the lower bound is the known value for $`k`$ caterpillars. So $`P_k(4)`$ has the order $`2^k`$, while the upper bound in [1] is $`5^{2^{k-2}}+1`$. The upper bound is attained for $`k=2`$ and $`k=3`$. For $`k=4`$ it is $`21`$, and we show with the help of a computer that $`P_4(4)=19`$. For $`k=5`$ it is $`41`$, and we show, also with the help of a computer, that $`34\le P_5(4)\le39`$. For general $`m`$ we improve the lower bound of [1] to a number that is larger than $`p_{m-3}^{\,q-1}\,p_{m-1}`$.
 
-**Labels.** *Proof*: a complete handwritten argument is given here. *Computer-assisted*: a handwritten reduction to a finite computation, see Section 3. *Computation*: a finite check that is not used in a proof. *Literature*: quoted from the cited source.
+**Labels.** *Proof*: a complete handwritten argument is given here. *Computer-assisted*: a handwritten reduction to a finite computation, see Sections 3 and 10. *Computation*: a finite check that is not used in a proof. *Literature*: quoted from the cited source.
 
 ## 1. Definitions and results
 
@@ -48,7 +48,11 @@ Theorem 2 is also proved in Lean (Section 9, version 3), without the closed form
 
 *The proof of Theorem 3 uses a computer.* The lower bound is one explicit configuration with $`18`$ leaves, which can be checked by going through its $`3060`$ sets of four leaves. The upper bound is reduced by hand to the statement that $`52`$ propositional formulas are unsatisfiable. For each formula the SAT solver CaDiCaL wrote a proof in the LRAT format, and we verified these proofs with our own checker. The checker is a short program, independent of the solver, but it is not formally verified, and neither is the program that writes the formulas.
 
-So $`P_k(4)=6,11,19`$ for $`k=2,3,4`$, whereas $`\kappa_k(4)=6,10,18`$. For $`k=5`$ the bounds are $`34\le P_5(4)\le41`$.
+So $`P_k(4)=6,11,19`$ for $`k=2,3,4`$, whereas $`\kappa_k(4)=6,10,18`$. For $`k=5`$ the bounds above are $`34\le P_5(4)\le41`$. In version 4 we add the following.
+
+**Theorem 5 (computer-assisted).** $`P_5(4)\le39`$, so $`34\le P_5(4)\le39`$.
+
+The proof is in Section 10. It reduces the statement by hand to the unsatisfiability of $`90`$ formulas. The LRAT proofs of the solver were verified by the same checker as for Theorem 3, by us only.
 
 **Comparison of the lower bounds.** The bounds $`\kappa_k(m)`$ and $`x_q+1`$ are not comparable:
 
@@ -175,11 +179,11 @@ None of this is used in a proof. The outputs are in `data/`.
 
 *Methods.* Separating two sets in one order after the other is the method of [3, Section 5], where a similar proof by Alon and Maass is cited. That a tree has a vertex as in step (ii) is a well-known kind of argument; [3] refers to a classical result of Jordan. The additional step here is the cut in the first order by the numbers of leaves of the three parts.
 
-*Searches on 25 December 2026 (JST).* DataCite, titles, 04:17 and again 05:40 with the same numbers of hits: agreement subtree or agreement subtrees; quartet with caterpillar or with phylogenetic trees; common quartet; caterpillar with common or agreement subtrees; phylogenetic with satisfiability. We read the titles and found nothing on several caterpillars and one binary tree besides the sources above. The reviewer of the first draft made no search. None of this shows that there is no earlier result. Novelty is not claimed.
+*Searches on 25 December 2026 (JST).* DataCite, titles, 04:17 and again 05:40 with the same numbers of hits: agreement subtree or agreement subtrees; quartet with caterpillar or with phylogenetic trees; common quartet; caterpillar with common or agreement subtrees; phylogenetic with satisfiability. We read the titles and found nothing on several caterpillars and one binary tree besides the sources above. The reviewer of the first draft made no search. For version 4 we made the searches in the titles again at 19:03, with the same result: no title about several caterpillars and one binary tree, or about the numbers $`P_k(4)`$. The reviewers of the working notes for Theorem 5 made no search. None of this shows that there is no earlier result. Novelty is not claimed.
 
 ## 7. What remains open here
 
-1. The value of $`P_5(4)`$, which is between $`34`$ and $`41`$, and whether $`P_k(4)/2^k`$ converges. A limit would be between $`1`$ and $`\frac54`$.
+1. The value of $`P_5(4)`$, which is between $`34`$ and $`39`$ (Theorem 5), and whether $`P_k(4)/2^k`$ converges. A limit would be between $`1`$ and $`\frac54`$.
 2. Better upper bounds for $`m\ge5`$. There the best one that we know is still $`p_{m-1}^{\,q}+1`$ from [1]. The proof of Theorem 1 uses only separated pairs, while for $`m\ge5`$ one also needs leaves between the two pairs.
 
 ## 8. Review
@@ -188,6 +192,10 @@ None of this is used in a proof. The outputs are in `data/`.
 * After this report the proofs of the $`23`$ formulas were verified with `lratcheck.cpp`; the division into $`52`$ formulas, which uses no symmetry between the cases, was made and verified in the same way; and the changes of the text that the report recommends were made.
 * [ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md) (OpenAI Codex, 25 December 2026, not blind), a confirmation of the changed parts in a second draft of the note. It found the checker sound for proofs that use unit propagation only, and the reduction to $`52`$ formulas proved, including that the cases are complete. It made all formulas again and compared their SHA-256 values, repeated the runs of the solver and the checker for $`8`$ of the $`52`$ formulas, and checked three of these proofs with a second checker of its own. It did not repeat the other $`44`$ runs. Its conclusion is that $`P_4(4)=19`$ is proved as a computer-assisted result.
 * *Corrected after the second report:* the script now ends with an error if a proof is not verified (before, one had to read its output); the test of the checker is described by the number of different changes, and its program is included; and the text says that symmetry is avoided only in the division into cases, while the numbering of the leaves and the direction of the orders are still normalized.
+
+* [ANS-665](../../reviews/ANS-665-codex-p5-40.md) (OpenAI Codex, 25 December 2026, not blind), on a first working note in Japanese about $`P_5(4)`$, which showed $`P_5(4)\le40`$ with five other formulas. That computation is contained in Theorem 5 and is not included here, and neither is its Proposition 1 about the limits of a method. The report matters here for two parts that Section 10 uses: it found the condition of Lemma 6 (condition (H) there) and the formulas written by `halfsat.py` proved correct, and it read the checker again and found it sound for proofs that use unit propagation only. It did not repeat the verifications.
+* [ANS-669](../../reviews/ANS-669-codex-p5-39.md) (OpenAI Codex, 25 December 2026, not blind), on the third draft of that note, which contains the proof of Theorem 5. It found Lemmas 7 and 8 (Lemmas 5 and 6 there), the additional variables of the formulas and the completeness of the $`90`$ formulas proved. It made all $`90`$ formulas again and got the recorded SHA-256 values. **It did not run the solver or the checker, and so it verified none of the $`90`$ LRAT proofs;** the report calls this a gap. Its conclusion is that $`P_5(4)\le39`$ is justified as a computer-assisted result at the stated level of trust.
+* *Corrected after ANS-669:* the statement about the largest memory now says for which runs it holds and that the values are samples. All $`90`$ LRAT proofs were verified a second time after this report, but again by us and with the same checker (Section 10), so the gap that the report names remains. This second run and the scripts `verify39.py` and `controls.sh` were not reviewed.
 
 The statements and proofs of the present text are those of the reviewed drafts. The English wording, the comparison of the lower bounds for large $`q`$ at the end of Section 1, and the comparison with the literature in Section 6 were not reviewed. The Lean proofs of Theorem 1, of the lower bound and of Theorem 2 (Section 9), added in versions 2 and 3, were not reviewed either.
 
@@ -221,9 +229,86 @@ The file `lean/P4.lean` contains a proof of Theorem 1 and, since version 3 of th
 
 - the upper bound in (1), and (1) for $`m\ge5`$;
 - the closed form after Theorem 2;
-- Theorem 3;
+- Theorems 3 and 5;
 - the comparison of the lower bounds;
 - the computations.
+
+## 10. $`P_5(4)\le39`$ (version 4)
+
+**Theorem 5 (computer-assisted).** $`P_5(4)\le39`$. So $`34\le P_5(4)\le39`$.
+
+Theorem 1 gives $`41`$. As in Section 3, the proof reduces the statement by hand to the unsatisfiability of propositional formulas, here $`90`$ of them. The new parts are a condition that the formulas contain in addition (Lemma 6), and a way to use the symmetry of the orders in the division into cases (Lemmas 7 and 8).
+
+*Reduction to three classes.* Here $`k=5`$, there are four orders, and $`q=8`$. Suppose that a tree with $`39`$ leaves and four orders have no common quartet. Steps (i) and (ii) of Section 2 need only $`n\gt4q=32`$. So there is an inner vertex with parts $`A,B,C`$ of at most $`16`$ leaves. With $`|A|\ge|B|\ge|C|`$ there are twelve triples of sizes:
+
+```math
+\begin{gathered}
+(16,16,7),\ (16,15,8),\ (16,14,9),\ (16,13,10),\ (16,12,11),\ (15,15,9),\\
+(15,14,10),\ (15,13,11),\ (15,12,12),\ (14,14,11),\ (14,13,12),\ (13,13,13).
+\end{gathered}
+```
+
+By a *configuration* we mean in this section a set of leaves in three classes $`A,B,C`$ with $`s`$ orders such that there are no two leaves of one class and two leaves outside this class that are separated in all $`s`$ orders. This is condition (a) of Section 3, so the parts and the four orders above form a configuration. We show that there is no configuration with $`39`$ leaves, four orders and one of the twelve triples of sizes. The property is not changed if the orders are permuted, if one order is reversed, or if the leaves are renamed.
+
+**Lemma 6 (proof).** Let a configuration with $`s`$ orders be given. Choose $`r`$ of the orders, $`1\le r\le s`$, and in each of them a cut and one of its two sides. Let $`Z`$ be a class. Then it is not possible that at least $`2^{s-r}+1`$ leaves of $`Z`$ are on the chosen side in all $`r`$ orders and at least $`2^{s-r}+1`$ leaves outside $`Z`$ are on the opposite side in all $`r`$ orders.
+
+*Proof.* These two sets of leaves would be separated in the $`r`$ orders. Lemma 4 with $`j=s-r`$ for the other orders gives two leaves of $`Z`$ and two leaves outside $`Z`$ that are separated in all $`s`$ orders. ∎
+
+*The formulas.* For given sizes the program `programs/p5/halfsat.py` writes a formula for four orders of $`39`$ leaves in three classes. As in Section 3 there is a variable for each order and each pair of leaves, with clauses for transitivity, and there are clauses for (a). The two normalizations are also the same: the leaves of each class are numbered as they come in the first order, and in each other order leaf $`0`$ is before leaf $`38`$. In addition there are clauses for Lemma 6: for $`r=1`$ with all cuts, and for $`r\ge2`$ with cuts at a few ranks between $`16`$ and $`23`$, where the rank of a cut is the number of leaves before it. (The ranks are $`16,19,20,23`$ for $`r=2`$ and $`16,23`$ for $`r=3,4`$ in the formulas for the triples that are divided into cases, and some of the ranks $`16,20,23`$ in the others.) By Lemma 6 every configuration satisfies these clauses, for any choice of the cuts. They are added because they make the search of the solver much shorter. Finally there are variables that say exactly how many leaves of each class are among the first $`16`$, $`19`$, $`20`$ and $`23`$ leaves of each order. Every configuration, numbered and directed in this way, gives a satisfying assignment.
+
+*Types.* The *type* of an order is the table of the numbers of leaves of $`A`$, $`B`$ and $`C`$ among its first $`t`$ leaves, for $`t=16,19,20,23`$. If an order is reversed, the numbers $`v_t`$ of a class of size $`d`$ become $`d-v_{39-t}`$; as the set of the four ranks is not changed by $`t\mapsto39-t`$, the new type depends only on the old one. If two classes have the same size, their names can be exchanged, and this changes the type too. We say that two types belong to the same *family* if one is obtained from the other by such operations.
+
+**Lemma 7 (proof).** Fix the sizes. Let $`W`$ be a union of families of types. If no configuration has a first order with a type in $`W`$, then no order of a configuration has a type in $`W`$.
+
+*Proof.* Permute the orders so that the given order becomes the first one. ∎
+
+We use this as follows. One type $`w`$ of each family is chosen, and these types are treated one after the other. The formula for $`w`$ says that the first order has the type $`w`$ and that no order has a type in one of the families that are already excluded. Suppose that a configuration has a first order whose type is in the family of $`w`$. By reversing the first order and exchanging the names of classes of the same size, if necessary, we get a configuration whose first order has the type $`w`$. Then we number the leaves again and reverse other orders for the normalization. By this a type changes only within its family. So the formula for $`w`$ is satisfiable. If it is unsatisfiable, the family of $`w`$ is excluded for the first order, and by Lemma 7 for all orders. A type that is not decided within a time limit is left out and treated again later, when more families are excluded.
+
+**Lemma 8 (proof).** Fix the sizes. Let $`U`$ be a set of types that contains with each type the type of the reversed order, and suppose that all orders of all configurations have types in $`U`$. Choose one type from each set that consists of a type in $`U`$ and its reversed type, and arrange the chosen types in a list. If there is a configuration, there is also one in which the types of the four orders are chosen types, in the order of the list.
+
+*Proof.* Reverse each order whose type is not chosen, and then permute the orders. ∎
+
+Here the directions of the orders are used up. So in the formulas for Lemma 8 leaf $`0`$ need not be before leaf $`38`$. The leaves of each class are still numbered as they come in the first order.
+
+*The ninety formulas.* For nine of the twelve triples one formula without a division into cases is enough. For the other three we use the types of the first order. Lemma 6 with $`r=1`$ leaves $`26`$ types in $`14`$ families for $`(16,12,11)`$, $`74`$ types in $`37`$ families for $`(15,13,11)`$, and $`86`$ types in $`24`$ families for $`(15,12,12)`$. That these lists are complete need not be taken from this argument: for each of the three triples there is one more formula, which says that the first order has none of these types.
+
+For $`(15,13,11)`$ two families were not decided in this way within $`400`$ seconds each. They are represented by the types with the following numbers of leaves of $`(A,B,C)`$.
+
+| name in `data/p5` | first 16 leaves | first 19 | first 20 | first 23 |
+|---|---|---|---|---|
+| type 9 | $`(7,5,4)`$ | $`(7,6,6)`$ | $`(7,6,7)`$ | $`(8,8,7)`$ |
+| type 14 | $`(7,5,4)`$ | $`(7,6,6)`$ | $`(8,6,6)`$ | $`(8,8,7)`$ |
+
+As the three sizes are different, each family consists of a type and its reversed type. By Lemma 7 all four orders have one of these two types or its reversed type, and by Lemma 8 there are only five cases: $`i`$ orders of type 9 followed by $`4-i`$ orders of type 14, for $`i=0,\dots,4`$. These cases fix the types of all four orders, and each of them was decided in less than a minute.
+
+| sizes | formulas | number | time in seconds, all (longest) |
+|---|---|---:|---:|
+| the nine other triples | one for each | 9 | 139 (25) |
+| $`(16,12,11)`$ | one for each family | 14 | 299 (54) |
+| $`(15,12,12)`$ | one for each family | 24 | 1438 (320) |
+| $`(15,13,11)`$ | one for each family except two | 35 | 1167 (149) |
+| $`(15,13,11)`$ | the five cases for the two families left | 5 | 128 (39) |
+| $`(16,12,11)`$, $`(15,13,11)`$, $`(15,12,12)`$ | no type of the list | 3 | 28 (10) |
+| together | | 90 | 3199 |
+
+*The computation.* CaDiCaL 2.1.2 found all $`90`$ formulas unsatisfiable. It wrote an LRAT proof for each of them, and `programs/lratcheck.cpp`, the same checker as in Section 3, verified all $`90`$ proofs. The times in the table are those of the solver and the checker together; the checker reads the proof while the solver writes it. The proofs have between $`3669892`$ and $`22582710`$ added clauses, together about $`549`$ million, and were not kept. The files `data/p5/n39_*.txt` and `data/p5/last.txt` contain the SHA-256 values of the formulas, the answers, and also the attempts without an answer. The program `check_records.py` reads them and checks that the $`90`$ verified formulas are all that is needed: that all twelve triples occur, that the lists of types and families are complete, which it computes again with other code, that a family is used as excluded only after its formula was verified, and that all five cases for the last two families are there. ∎
+
+*A second run.* After ANS-669 we ran the solver and the checker again for all $`90`$ formulas (`programs/p5/verify39.py`, output in `data/p5/verify39_0.txt` and `data/p5/verify39_1.txt`), in two processes at the same time. All formulas had the recorded SHA-256 values, all were found unsatisfiable, and all $`90`$ proofs were verified. The numbers of added and deleted clauses and of clauses named in the steps were the same as in the first run for all $`90`$ proofs. The times of the solver and the checker add up to $`3479`$ seconds, and the largest memory seen in the samples was $`2912608`$ KB for the solver and $`410704`$ KB for the checker. This run was again made by us, with the same solver and the same checker on the same machine. It shows that the records can be reproduced; it is not an independent verification.
+
+*What this rests on.* **The LRAT proofs were verified only by our own checker, and only by us.** The checker is not formally verified. The reviewer of the working note made all $`90`$ formulas again and compared their SHA-256 values, but did not run the solver or the checker, because its environment refused the command that lowers the priority of a process. So it verified none of the $`90`$ proofs, and it recorded this as a gap (Section 8). A verification with an independent checker is missing. Apart from this the upper bound depends on the reduction above, on the programs that write the formulas (`halfsat.py`, `cases.py` and `alltypes.py`), which are not formally verified, and on the compiler and the machine. It does not depend on the correctness of the solver.
+
+*Memory.* Among the $`90`$ verified runs of the table, the largest memory that we saw was $`2996960`$ KB for the solver and $`412240`$ KB for the checker. Among the attempts without an answer it was $`3061120`$ KB and $`779504`$ KB. These are values of samples that were taken every $`0.5`$ seconds, not exact maxima. A process was ended after a sample of more than $`3000000`$ KB, so this was not a strict limit.
+
+*Tests (computation, no proof).*
+
+* `control_records.py`: records from which one of the $`90`$ verified lines was removed, and records in which one line was moved to the front, are not accepted by `check_records.py`, in $`91`$ of $`91`$ cases.
+* `control_half.py`: three configurations with $`18`$ leaves and three orders and one with $`33`$ leaves and four orders satisfy the formula of `halfsat.py` for their sizes. If the second and the third order are replaced by copies of the first one, the formula rejects them.
+* `control_cases.py`, for the use of Lemma 7: three configurations with $`31`$, $`32`$ and $`32`$ leaves and four orders satisfy the formula for the type of their first order in which all families are excluded that do not occur among their orders. They are rejected if the family of another one of their orders is excluded as well, and if another type is asked for.
+* `control_alltypes.py`, for the use of Lemma 8: the same three configurations, with orders reversed and permuted as in the lemma, satisfy the formula for their four types. They are rejected by the formula for four other types and if the orders are in the wrong order.
+
+The ranks of the cuts in these tests are different from those in the proof, as the numbers of leaves are different. For $`39`$ leaves there is no configuration that could be used for a test of this kind.
+
+We do not know whether there is a configuration with $`38`$ leaves; the lower bound $`34`$ comes from a configuration with $`33`$ leaves.
 
 ## References
 
@@ -234,6 +319,7 @@ The file `lean/P4.lean` contains a proof of Theorem 1 and, since version 3 of th
 
 ## Changes
 
+- Version 4 (2026-12-25): Theorem 5, $`P_5(4)\le39`$ (Section 10, `programs/p5/`, `data/p5/`), with changes in the status, the abstract and Sections 1, 6, 7, 8 and 9 that refer to it. The other statements and proofs, the programs and data for them, and the folder `lean` are unchanged.
 - Version 3 (2026-12-25): Lean proofs of the lower bound $`2^k+2\le P_k(4)`$ and of Theorem 2 (version 3 of `lean/P4.lean`, Section 9), and the notes on them in the status, after Theorems 1 and 2 and in Sections 8 and 9. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 2 (2026-12-25): a Lean proof of Theorem 1 (`lean/`, Section 9), and the notes on it in the status, after Theorem 1 and in Section 8. The statements, the proofs in the text, the programs and the data are unchanged.
 - Version 1 (2026-12-25): first public version.

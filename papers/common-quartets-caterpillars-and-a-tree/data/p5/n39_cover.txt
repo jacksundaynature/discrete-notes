@@ -1,0 +1,3 @@
+(16, 12, 11) case cover  forbidden [] solver UNSAT checker VERIFIED clauses 3606485 added 5284948 deleted 7470905 hints 11401892 | 9 s | KB 2928832 366960 | a0bcc07841698e0e3042d1f5964d3ce1279c3e73a01729c76280a8b291fe28e1
+(15, 13, 11) case cover  forbidden [] solver UNSAT checker VERIFIED clauses 3623117 added 5429443 deleted 7576491 hints 11731040 | 9 s | KB 2918016 358272 | 551392789ba48a3ec04cc46b13f089c60fc4b4746c927a486564267d687294e7
+(15, 12, 12) case cover  forbidden [] solver UNSAT checker VERIFIED clauses 3628609 added 5538390 deleted 7655158 hints 11758546 | 10 s | KB 2914192 346032 | f45a034af17b17f2fe90d76cc9902bb6086643deddc90a84899d375fc722bcbe

@@ -1,0 +1,12 @@
+leaves 32 types of the orders [100, 164, 166, 167]
+ its own multiset: SAT
+ multiset [100, 100, 100, 167] : UNSAT
+ orders in the wrong order: UNSAT
+leaves 31 types of the orders [416, 1364, 1368, 1372]
+ its own multiset: SAT
+ multiset [416, 416, 416, 1372] : UNSAT
+ orders in the wrong order: UNSAT
+leaves 32 types of the orders [29, 29, 39, 39]
+ its own multiset: SAT
+ multiset [29, 29, 29, 39] : UNSAT
+ orders in the wrong order: UNSAT

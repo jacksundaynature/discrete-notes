@@ -1,0 +1,16 @@
+leaves 32 classes of cases 386 cases of the four orders [164, 188, 166, 252] classes [100, 164, 166, 167]
+ case of order 1, all absent classes forbidden: SAT
+ class 100 of another order forbidden too: UNSAT
+ class 166 of another order forbidden too: UNSAT
+ class 167 of another order forbidden too: UNSAT
+ another case for order 1: UNSAT
+leaves 31 classes of cases 815 cases of the four orders [1368, 2049, 1413, 1372] classes [416, 1356, 1368, 1372]
+ case of order 1, all absent classes forbidden: SAT
+ class 416 of another order forbidden too: UNSAT
+ class 1356 of another order forbidden too: UNSAT
+ class 1372 of another order forbidden too: UNSAT
+ another case for order 1: UNSAT
+leaves 32 classes of cases 169 cases of the four orders [49, 39, 49, 39] classes [29, 39]
+ case of order 1, all absent classes forbidden: SAT
+ class 39 of another order forbidden too: UNSAT
+ another case for order 1: UNSAT

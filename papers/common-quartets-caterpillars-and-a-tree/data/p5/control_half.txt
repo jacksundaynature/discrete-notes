@@ -1,0 +1,12 @@
+configuration leaves 18 orders 3 common quartets 0
+ sizes (7, 6, 5) real SAT
+ sizes (7, 6, 5) control UNSAT
+configuration leaves 18 orders 3 common quartets 0
+ sizes (8, 5, 5) real SAT
+ sizes (8, 5, 5) control UNSAT
+configuration leaves 18 orders 3 common quartets 0
+ sizes (8, 6, 4) real SAT
+ sizes (8, 6, 4) control UNSAT
+configuration leaves 33 orders 4 common quartets 0
+ sizes (16, 16, 1) real SAT
+ sizes (16, 16, 1) control UNSAT
