@@ -1,0 +1,154 @@
+== test_small.py
+d 3 ID codes 5277 pairs 6000 random
+d 3 LD codes 10460 pairs 6000 random
+d 3 RED:IC codes 750 pairs 6000 random
+d 3 DET:IC codes 98 pairs 6000 random
+d 3 ERR:IC codes 73 pairs 5329 all
+d 3 RED:LD codes 2115 pairs 6000 random
+d 3 DET:LD codes 875 pairs 6000 random
+d 3 ERR:LD codes 194 pairs 6000 random
+d 4 ID codes 299 pairs 6000 random
+d 4 LD codes 981 pairs 6000 random
+d 4 RED:IC codes 10 pairs 100 all
+4 DET:IC no codes
+4 ERR:IC no codes
+d 4 RED:LD codes 291 pairs 6000 random
+d 4 DET:LD codes 101 pairs 6000 random
+d 4 ERR:LD codes 41 pairs 1681 all
+d 5 ID codes 109 pairs 6000 random
+d 5 LD codes 347 pairs 6000 random
+d 5 RED:IC codes 2 pairs 4 all
+5 DET:IC no codes
+5 ERR:IC no codes
+d 5 RED:LD codes 73 pairs 5329 all
+d 5 DET:LD codes 15 pairs 225 all
+d 5 ERR:LD codes 9 pairs 81 all
+small: graphs 41 pairs 90749 bad 0
+[('DET:IC A1', 3295), ('DET:IC B', 2705), ('DET:LD A1', 3136), ('DET:LD A3 repairs 0', 7), ('DET:LD A3 repairs 1', 12), ('DET:LD A3 repairs 2', 1), ('DET:LD B', 9069), ('ERR:IC A', 973), ('ERR:IC B', 4356), ('ERR:LD A', 1309), ('ERR:LD B', 6453), ('ID A1', 551), ('ID B', 17231), ('ID B1', 126), ('ID B2', 7), ('ID Bw', 85), ('LD A1', 261), ('LD A2', 1), ('LD B', 17576), ('LD Bw', 162), ('RED:IC A', 427), ('RED:IC B', 5677), ('RED:LD A', 1120), ('RED:LD B', 16209)]
+== test_cases.py
+random larger codes: pairs 48000 bad 0
+ID special pairs: independent codes 27 pairs so far 62700 bad 0
+all pairs 75951 bad 0
+   d3 DET:IC A1 1257
+   d3 DET:IC B 243
+   d3 DET:LD A1 1498
+   d3 DET:LD A2 480
+   d3 DET:LD A3 repairs 0 29
+   d3 DET:LD A3 repairs 1 70
+   d3 DET:LD A3 repairs 2 189
+   d3 DET:LD B 322
+   d3 ERR:IC A 513
+   d3 ERR:IC B 987
+   d3 ERR:LD A 604
+   d3 ERR:LD B 1093
+   d3 ID A1 739
+   d3 ID A2 10494
+   d3 ID A2q 125
+   d3 ID B 786
+   d3 ID B1 69
+   d3 ID B2 14
+   d3 ID B3 900
+   d3 ID B4 720
+   d3 ID Bw 57
+   d3 LD A1 954
+   d3 LD A2 7375
+   d3 LD B 2359
+   d3 LD Bw 102
+   d3 RED:IC A 604
+   d3 RED:IC B 1084
+   d3 RED:LD A 734
+   d3 RED:LD B 1086
+   d4 DET:IC A1 276
+   d4 DET:IC B 1224
+   d4 DET:LD A1 333
+   d4 DET:LD A3 repairs 0 12
+   d4 DET:LD A3 repairs 1 51
+   d4 DET:LD A3 repairs 2 225
+   d4 DET:LD B 1167
+   d4 ERR:IC A 597
+   d4 ERR:IC B 903
+   d4 ERR:LD A 538
+   d4 ERR:LD B 962
+   d4 ID A1 492
+   d4 ID B 946
+   d4 ID B1 10
+   d4 ID B3 900
+   d4 ID B4 900
+   d4 ID Bw 52
+   d4 LD A1 331
+   d4 LD A2 9
+   d4 LD B 2841
+   d4 LD Bw 119
+   d4 RED:IC A 567
+   d4 RED:IC B 933
+   d4 RED:LD A 689
+   d4 RED:LD B 811
+   d5 DET:IC A1 629
+   d5 DET:IC B 871
+   d5 DET:LD A1 633
+   d5 DET:LD A3 repairs 0 6
+   d5 DET:LD A3 repairs 1 55
+   d5 DET:LD A3 repairs 2 227
+   d5 DET:LD B 867
+   d5 ERR:IC A 703
+   d5 ERR:IC B 797
+   d5 ERR:LD A 769
+   d5 ERR:LD B 731
+   d5 ID A1 369
+   d5 ID B 1095
+   d5 ID B1 4
+   d5 ID Bw 32
+   d5 LD A1 345
+   d5 LD B 1067
+   d5 LD Bw 88
+   d5 RED:IC A 538
+   d5 RED:IC B 962
+   d5 RED:LD A 700
+   d5 RED:LD B 800
+   d6 DET:IC A1 859
+   d6 DET:IC B 641
+   d6 DET:LD A1 690
+   d6 DET:LD A3 repairs 0 1
+   d6 DET:LD A3 repairs 1 53
+   d6 DET:LD A3 repairs 2 234
+   d6 DET:LD B 810
+   d6 ERR:IC A 377
+   d6 ERR:IC B 1123
+   d6 ERR:LD A 475
+   d6 ERR:LD B 1025
+   d6 ID A1 651
+   d6 ID B 845
+   d6 ID B1 3
+   d6 ID Bw 1
+   d6 LD A1 701
+   d6 LD B 744
+   d6 LD Bw 55
+   d6 RED:IC A 627
+   d6 RED:IC B 873
+   d6 RED:LD A 97
+   d6 RED:LD B 1403
+pairs with all H-degrees 2 in K1: 25 ; pairs where one exchange is enough: 0
+control ID pairs 1023 codes destroyed 108
+control LD pairs 826 codes destroyed 105
+control DET:IC pairs 748 codes destroyed 37
+control DET:LD pairs 821 codes destroyed 142
+cases of the proof without a test: []
+== regression.py
+regression: input correct True ; the wrong exchange destroys the code True ; seeds 200 failures 0 ['ID A2']
+== two.py
+ID C_n: {3: None, 4: 3, 5: 3, 6: 3, 7: 5, 8: 4, 9: 6, 10: 5, 11: 7, 12: 6, 13: 8} smaller by a union: [(11, 'cycle', 7, 'union', (6, (5, 6), True)), (13, 'cycle', 8, 'union', (7, (5, 8), True))]
+LD C_n: {3: 2, 4: 2, 5: 2, 6: 3, 7: 3, 8: 4, 9: 4, 10: 4, 11: 5, 12: 5, 13: 6} smaller by a union: []
+RED:IC C_n: {3: None, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13} smaller by a union: []
+DET:IC C_n: {3: None, 4: None, 5: None, 6: None, 7: None, 8: None, 9: None, 10: None, 11: None, 12: None, 13: None} smaller by a union: []
+ERR:IC C_n: {3: None, 4: None, 5: None, 6: None, 7: None, 8: None, 9: None, 10: None, 11: None, 12: None, 13: None} smaller by a union: []
+RED:LD C_n: {3: 3, 4: 4, 5: 4, 6: 4, 7: 5, 8: 6, 9: 6, 10: 7, 11: 8, 12: 8, 13: 9} smaller by a union: []
+DET:LD C_n: {3: 3, 4: None, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 8, 11: 9, 12: 10, 13: 11} smaller by a union: []
+ERR:LD C_n: {3: None, 4: None, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13} smaller by a union: []
+----
+ok   small: graphs 41 pairs 90749 bad 0
+ok   all pairs 75951 bad 0
+ok   cases of the proof without a test: []
+ok   ; pairs where one exchange is enough: 0
+ok   regression: input correct True ; the wrong exchange destroys the code True ; seeds 200 failures 0
+ok   smaller by a union: [(11, 'cycle', 7, 'union', (6, (5, 6), True)), (13, 'cycle', 8, 'union', (7, (5, 8), True))]
+ALL CHECKS PASSED
