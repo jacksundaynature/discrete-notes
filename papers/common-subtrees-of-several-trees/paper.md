@@ -1,8 +1,8 @@
 # Common subtrees of several leaf-labelled binary trees
 
-2026-12-25 (version 3). Version 2 replaced the statements that Chapter 7 of the thesis of Humphries could not be read by a comparison with it, and added the answer to a question of Section 8. Version 3 adds a Lean proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (`lean/`, Section 12). The theorems and proofs in the text are those of version 1. The changes of versions 2 and 3 have not been reviewed.
+2026-12-25 (version 5). Version 2 replaced the statements that Chapter 7 of the thesis of Humphries could not be read by a comparison with it, and added the answer to a question of Section 8. Version 3 added a Lean proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (`lean/`, Section 12). Version 4 added Lean proofs of Propositions 6 and 7 and Theorems 2 and 3, except the last sentence of each of the two theorems. Version 5 adds a Lean proof of most of Section 7. The theorems and proofs in the text are those of version 1. The changes of versions 2 to 5 have not been reviewed, except that the definitions and statements of the Lean file of version 4 were compared with the text (Section 10).
 
-> **Status.** AMR-2026-052. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed an earlier draft and found Sections 2 to 4 and Theorem 1 proved, and Theorems 2 and 3 in a weaker form, with a gap of a power of $`\log\log n`$ (report [ANS-568](../../reviews/ANS-568-codex-mast-k.md)). Section 5 is new since then, and so are the present forms of Theorems 2 and 3 and Section 7. The same system reviewed these parts in a second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), and found them proved. The programs have not been run by the reviewer; no proof uses them. Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 are also proved in Lean 4 (folder `lean`, see Section 12, since version 3); the Lean file was not reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 11 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from a later review report; we have not read that chapter ourselves.
+> **Status.** AMR-2026-052. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed an earlier draft and found Sections 2 to 4 and Theorem 1 proved, and Theorems 2 and 3 in a weaker form, with a gap of a power of $`\log\log n`$ (report [ANS-568](../../reviews/ANS-568-codex-mast-k.md)). Section 5 is new since then, and so are the present forms of Theorems 2 and 3 and Section 7. The same system reviewed these parts in a second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md), and found them proved. The programs have not been run by the reviewer; no proof uses them. Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (since version 3), and Propositions 6 and 7 and Theorems 2 and 3 except their last sentences (since version 4), are also proved in Lean 4 (folder `lean`, see Section 12); so are, since version 5, the upper bound of Section 7, the description of its trees $`A`$ and $`B`$, its remark on two trees and its statements for $`k=3`$, but not the four cases of its proof of the upper bound. A third report of the same system, [ANS-670](../../reviews/ANS-670-codex-mast-lean-faithfulness.md), compared the definitions and statements of version 4 in the Lean file with the text and found them faithful; it did not compile the file, and the proofs of version 3 were not reviewed. The Lean proof of Section 7, added in version 5, was written after that report and has not been reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed: Section 11 lists what was searched. What is said there about Chapter 7 of the thesis of Humphries is taken from a later review report; we have not read that chapter ourselves.
 
 ## Abstract
 
@@ -34,6 +34,8 @@ The case $`G_1(n)=\Theta(\log n)`$ is known (*literature*): the lower bound is d
 
 **Theorem 2 (proof).** For every fixed $`k\ge2`$ we have $`\mathrm{mast}_k(n)=\Theta_k(G_{k-1}(n))`$. That is, $`\mathrm{mast}_k(n)=\Theta_k(L^{2/k})`$ for even $`k`$ and $`\mathrm{mast}_k(n)=\Theta_k((L/\log L)^{2/(k-1)})`$ for odd $`k\ge3`$. Equivalently, $`\log M_k(m)`$ has the order $`m^{k/2}`$ for even $`k`$ and $`m^{(k-1)/2}\log m`$ for odd $`k\ge3`$.
 
+Theorem 2 is also proved in Lean (Section 12, version 4), in the form of inequalities as for Theorem 1, and in the form $`cG_{k-1}(n)\le\mathrm{mast}_k(n)\le G_{k-1}(n)`$ for $`n\ge n_k`$, with $`c\gt0`$ and $`n_k`$ that exist. The last sentence (the order of $`\log M_k(m)`$) is not in Lean. The Lean statement was compared with the text in ANS-670 (Section 10); the reviewer did not compile the file.
+
 **Theorem 3 (proof).** Define $`a_0(m)=\log m`$, $`a_1(m)=2m`$ and, for $`r\ge 2`$,
 
 ```math
@@ -47,6 +49,8 @@ Then for all $`k\ge 2`$ and $`m\ge 2`$
 ```
 
 In particular $`\log\log M_k(m)=O(k\log (km))`$, uniformly in $`k`$ and $`m`$.
+
+The displayed bound of Theorem 3 is also proved in Lean (Section 12, version 4); the last sentence is not in Lean. The Lean statement was compared with the text in ANS-670 (Section 10); the reviewer did not compile the file.
 
 For comparison (*literature*): $`M_k(m)\le \mathrm{tw}_3\big(2^k(k-1)m+O(\log k)\big)`$ with $`\mathrm{tw}_3(x)=2^{2^{2^x}}`$, for $`k\ge3`$ and $`m\ge6`$ [1, Theorem 2]; $`M_k(m)\le M_2(M_{k-1}(m))`$ [1, (1.5)]; and $`M_2(m)=2^{\Theta(m)}`$ [2]. So for fixed $`k`$ the first bound is triply exponential in $`m`$. The abstract of [1] calls it a four-times iterated exponential; the function $`\mathrm{tw}_3`$ has three exponentiations, and a fourth one appears only in the dependence on $`k`$, through the factor $`2^k`$. We therefore quote the formula. For $`k=3`$ the recursion gives the doubly exponential bound $`M_3(m)\le 2^{2^{O(m)}}`$, which is better; for $`k=4`$ it gives a triply exponential bound, and for $`k\ge5`$ a higher tower. We found no other bound for general $`m`$ in [1]. The case $`m=4`$ (a common quartet) has been treated separately, with bounds that are exponential in $`k`$ [3, 4]; nothing here improves them.
 
@@ -134,6 +138,8 @@ s_{l+1}=s_l+\lambda_l,\qquad \lambda_l=a_{k-1}(\lceil m/2^{l-1}\rceil)+11+4\log 
 
 Let $`k`$ plane trees with the same leaf order be given which do not agree, as unrooted trees, on any set of $`m`$ leaves. Let $`0\le j\le\lceil\log m\rceil`$. Then every set $`X`$ of at least $`2^{s_j}`$ leaves contains a set of $`2^j`$ leaves on which the $`k`$ trees agree as rooted trees.
 
+Proposition 6 is also proved in Lean (Section 12, version 4), with the rooted agreement written as the equality of all rooted triples. The Lean statement was compared with the text in ANS-670 (Section 10); the reviewer did not compile the file.
+
 *Proof.* Induction on $`j`$; $`j=0`$ is trivial. Let $`0\le j\lt\lceil\log m\rceil`$, let the statement hold for $`0,\dots,j`$, and let $`|X|\ge2^{s_{j+1}}`$. We say that a class has level $`0`$ if it has fewer than $`4k2^{s_1}`$ leaves, and level $`i\ge1`$ if its number of leaves is at least $`4k2^{s_i}`$ and less than $`4k2^{s_{i+1}}`$.
 
 *Start.* Consider the $`\tau`$-classes of all $`k`$ trees for $`\tau=|X|/(4k)\ge1`$. If $`j\ge1`$, call a class tiny if it has fewer than $`4k2^{s_j}`$ leaves; if $`j=0`$, no class is tiny.
@@ -168,6 +174,8 @@ leaves. This is situation $`(S_{i'})`$ for the tree $`u`$, with $`i_0=i`$. The l
 Take one leaf from each $`Y_c`$. On these $`q`$ leaves $`t`$ is, as an unrooted tree, the caterpillar with the given leaf order, because the leaves lie in different classes of one group. By (1) $`\log q\gt a_{k-1}(m')`$ with $`m'=\lceil m/2^i\rceil`$, and $`m'\ge2`$ because $`2^i\lt2^j\lt m`$. By Proposition 5 the $`k`$ trees agree on $`m'`$ of these leaves. By induction each of the corresponding cells $`Y_c`$, with at least $`2^{s_i}`$ leaves, contains a set $`S_c`$ of $`2^i`$ leaves on which the trees agree as rooted trees. In every tree the sets $`S_c`$ lie in disjoint clades, so the induced tree on their union arises from the tree on the $`m'`$ leaves by replacing the leaf in $`Y_c`$ by the rooted tree on $`S_c`$. So the $`k`$ trees agree, as unrooted trees, on $`2^im'\ge m`$ leaves. This contradicts the assumption, so (d) does not occur, and the proof is complete. ∎
 
 **Proposition 7 (proof).** Let $`k,m\ge2`$. If $`k`$ plane trees with the same leaf order have $`N`$ leaves and $`\log N\ge3a_{k-1}(m)+(11+4\log k)\lceil\log m\rceil+2+\log k`$, then they agree on $`m`$ leaves.
+
+Proposition 7 is also proved in Lean (Section 12, version 4). The Lean statement was compared with the text in ANS-670 (Section 10); the reviewer did not compile the file.
 
 *Proof.* Let $`J=\lceil\log m\rceil`$. Suppose they do not. The function $`a_{k-1}(x)/x`$ is non-decreasing for $`x\ge1`$, by the definition of $`a_r`$. For $`l\ge2`$ and $`2^{l-1}\le m`$ we have $`\lceil m/2^{l-1}\rceil\le m/2^{l-2}`$, so $`a_{k-1}(\lceil m/2^{l-1}\rceil)\le2^{-(l-2)}a_{k-1}(m)`$. Hence
 
@@ -214,6 +222,8 @@ So the three trees agree on at most $`3(h+1)`$ leaves, while $`\log n=h\log h`$.
 * Suppose that one of the three trees is a caterpillar. Lemma 4 with $`r=2`$ and $`M`$ slightly larger than $`m`$ splits off one leaf at the cost of a factor of order $`m`$, or finds that the two other trees are opposite combs on more than $`m`$ leaves, so that all three trees are the same caterpillar there. After $`2m`$ leaves have been split off, $`m`$ of them lie on the same side. This needs $`m^{O(m)}`$ leaves, and by the upper bound this is the right order in the exponent.
 * In general, Proposition 6 doubles a rooted common subtree again and again. If it has $`2^j`$ leaves, doubling it costs a factor of about $`2^{a_2(m/2^{j-1})}`$: if the doubling fails, one tree is a caterpillar on many separated sets, each with a common subtree of $`2^i`$ leaves for some $`i\lt j`$, and then $`m/2^i`$ of these sets are enough. The exponents $`a_2(m),a_2(m/2),a_2(m/4),\dots`$ have a sum of order $`a_2(m)`$, so nothing is lost against the case with a caterpillar.
 
+Most of this section is also proved in Lean (Section 12, version 5): the displayed bound, in the form of inequalities as for Theorem 2; the upper bound $`\mathrm{mast}_3(n)\le3(h+1)`$ for $`n\le h^h`$, through Proposition 3 instead of the four cases above; the description of $`A`$ and $`B`$ by $`\delta`$; the common subtree of $`A`$ and $`B`$ with $`2^h`$ leaves; and, for the lower bound, the case with a caterpillar ($`G_2(n)`$) and $`\log M_3(m)=O(m\log m)`$. The Lean proof has not been reviewed.
+
 ## 8. What remains open here
 
 1. The constants. For $`k=2p`$ the ratio $`\log M_k(m)/m^p`$ is bounded from both sides for fixed $`k`$; does it converge as $`m\to\infty`$? The same question for odd $`k`$ with $`m^p\log m`$.
@@ -249,7 +259,7 @@ The second report, [ANS-575](../../reviews/ANS-575-codex-mast-k-v5.md) (24 Decem
 
 After the second report we changed only the status, one sentence of the abstract on earlier bounds, the place of the output files in Section 9, this section, and Section 11. These changes have not been reviewed.
 
-The Lean proof of Section 12, added in version 3, was not reviewed either.
+A third report, [ANS-670](../../reviews/ANS-670-codex-mast-lean-faithfulness.md), compared the Lean file of version 4 with the text. It found the definitions and the statements of Propositions 6 and 7 and Theorems 2 and 3 faithful, and no definition that makes a statement trivial. It asked for two changes of wording, which are made: the list of what is not in Lean (Section 12) now includes the results quoted in Section 8, and two sentences that named Theorems 2 and 3 without their exceptions now state them. The reviewer did not compile the file, because the check for other Lean processes failed on its machine, and it did not review the proofs of version 3. Apart from this report, the Lean proof of Section 12, added in versions 3 to 5, was not reviewed; the part of version 5 was written after it.
 
 ## 11. Earlier work and searches
 
@@ -261,9 +271,9 @@ The Lean proof of Section 12, added in version 3, was not reviewed either.
 
 The proof of Section 5 replaces the pieces along one path in [2] by a decomposition of all trees at several scales. The use of the Erdős–Szekeres theorem to give all trees one leaf order, and the idea of adding one leaf while the rest shrinks by a bounded factor, are taken from [2]; see also [6].
 
-## 12. The Lean proof (version 3)
+## 12. The Lean proof (versions 3 to 5)
 
-The file `lean/SeveralTrees.lean` contains a proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The Lean proof was written by Claude and compiled twice by Claude. It was not reviewed. `lean/README.md` has the details, the versions of Lean and Mathlib, and how to check the file.
+The file `lean/SeveralTrees.lean` contains a proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (version 3) and of Propositions 6 and 7, Theorem 2 except its last sentence, and the displayed bound of Theorem 3 (version 4) and most of Section 7 (version 5) in Lean 4 with Mathlib, without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The parts of versions 4 and 5 are added at the end of the file; the earlier parts are unchanged. The Lean proof was written by Claude; the file of version 5 was compiled twice by Claude. ANS-670 compared its definitions and statements of version 4 with the text (Section 10); the reviewer did not compile it. `lean/README.md` has the details, the versions of Lean and Mathlib, and how to check the file.
 
 *The definitions.* The first part of the file is the Lean file of [7], unchanged (its version 7). The definitions are taken from there or follow Sections 1 to 4.
 
@@ -273,6 +283,10 @@ The file `lean/SeveralTrees.lean` contains a proof of Lemmas 1, 2 and 4, Proposi
 - Agreement with the caterpillar is defined as in the text: the tree and the caterpillar of the order of the natural numbers induce the same unrooted tree on the set (`AgreeT`). [7] proves in Lean that this is equivalent to the agreement of all quartets.
 - The product $`\mathbf t\otimes\mathbf t'`$, the tuples $`V_r(h)`$ and the numbers $`a_r(m)`$, with logarithms to base 2, follow Sections 3 and 4.
 - $`G_r(n)`$ is `Gc r n`, defined as in Section 1: the largest $`m\le n`$ such that any caterpillar and any $`r`$ trees, all with the leaves $`0,\dots,n-1`$, agree on some set of $`m`$ leaves, that is, each of the $`r`$ trees induces on it the same unrooted tree as the caterpillar. The caterpillar may have any order of the leaves (`IsCatOrd`). The proof uses the number `G r n`, in which the caterpillar has the order of the natural numbers, and `Gc_eq` proves `Gc r n = G r n` by renaming the leaves by their rank in the order of the caterpillar.
+- (Version 4.) $`k`$ trees agree on a set as unrooted trees if every quartet of four leaves of the set is the same in all trees (`UAg`); this is equivalent to the equality of the induced unrooted trees (`agreeTT_iff`). They agree as rooted trees if every rooted triple is the same in all trees (`RAg`); this form is used in Proposition 6. A separate lemma stating its equivalence with the isomorphism of the induced rooted trees is not in the file; it follows from `prune_some`, `determ` and `iso_trip` of the file (ANS-670).
+- (Version 4.) $`\mathrm{mast}_k(n)`$ is `mast k n`, the largest $`m\le n`$ such that any $`k`$ trees with the leaves $`0,\dots,n-1`$ agree on some set of $`m`$ leaves; $`M_k(m)`$ is `Mk k m`, the least $`n\ge1`$ with this property for $`m`$.
+- (Version 4.) The $`\tau`$-classes, the groups and the cells of Section 5 are defined by recursion on the tree (`cls`, `gr`) and as intersections of classes (`cell`). The numbers $`s_l`$ are `sq k m l`, with $`\lceil m/2^i\rceil=(m+2^i-1)/2^i`$ and $`\lceil\log m\rceil`$ given by `Nat.clog 2 m`.
+- (Version 5.) The leaves $`0,\dots,h^h-1`$ of $`V_2(h)`$ are read as words of length $`h`$: the digits in base $`h`$, the most significant first, so the letters are $`0,\dots,h-1`$ instead of $`1,\dots,h`$. $`\delta(a,b)`$ is `fd h h a b`, defined by recursion on the length; `fd_spec` proves that it is the first position in which the digits differ. The trees $`A`$ and $`B`$ are `V h 2 0` and `V h 2 1`, the powers of left combs and of right combs.
 
 *The statements.*
 
@@ -284,7 +298,21 @@ The file `lean/SeveralTrees.lean` contains a proof of Lemmas 1, 2 and 4, Proposi
 cL^{1/p}\le G_{2p-1}(n)\le CL^{1/p},\qquad c\,(L/\log L)^{1/p}\le G_{2p}(n)\le C\,(L/\log L)^{1/p}.
 ```
 
-The subtractions of natural numbers in the statements are listed in `lean/README.md`; `2 * p - 1` in Theorem 1 is exact since $`p\ge1`$.
+- `prop6` is Proposition 6: under the hypotheses `P6Hyp k m t X0` (plane trees containing a set $`X_0`$ of leaves, with no set of $`m`$ leaves of $`X_0`$ on which they agree as unrooted trees), every $`X\subseteq X_0`$ with $`|X|\ge2^{s_j}`$, $`j\le\lceil\log m\rceil`$, contains $`2^j`$ leaves on which they agree as rooted trees.
+- `prop7` is Proposition 7, and `prop7_on` is the same for trees that are plane on the set only.
+- `thm3_main` is the main step of Theorem 3: for $`k,m\ge2`$ and $`\log n\ge R=2^{k-1}(3a_{k-1}(m)+(11+4\log k)\lceil\log m\rceil+2+\log k)`$, any $`k`$ trees with the leaves $`0,\dots,n-1`$ agree on some set of $`m`$ leaves. `thm3` is the displayed bound $`\log M_k(m)\le1+R`$.
+- `thm2_even` and `thm2_odd` are Theorem 2: for $`p\ge1`$ there are $`c,C\gt0`$ and $`n_0`$ such that for all $`n\ge n_0`$
+
+```math
+cL^{1/p}\le \mathrm{mast}_{2p}(n)\le CL^{1/p},\qquad c\,(L/\log L)^{1/p}\le \mathrm{mast}_{2p+1}(n)\le C\,(L/\log L)^{1/p}.
+```
+
+- `thm2_theta` is the first form: for $`k\ge2`$ there are $`c\gt0`$ and $`n_0`$ with $`cG_{k-1}(n)\le\mathrm{mast}_k(n)\le G_{k-1}(n)`$ for $`n\ge n_0`$.
+- (Version 5.) `sec7_upper`: $`\mathrm{mast}_3(n)\le3(h+1)`$ for $`h\ge1`$ and $`n\le h^h`$. `sec7_order` is the displayed bound of Section 7 in the form of inequalities: there are $`c,C\gt0`$ and $`n_0`$ with $`c\,L/\log L\le\mathrm{mast}_3(n)\le C\,L/\log L`$ for $`n\ge n_0`$ (`thm2_odd` for $`p=1`$).
+- (Version 5.) `sec7_A` and `sec7_B`: for $`a\lt b\lt c\lt h^h`$, $`A`$ has the triple $`a|bc`$ if $`\delta(a,b)\le\delta(b,c)`$ and $`ab|c`$ otherwise, and $`B`$ the same with $`\lt`$ in place of $`\le`$. `sec7_two_trees`: for $`h\ge2`$, $`A`$ and $`B`$ agree on the $`2^h`$ words over two letters (`sec7_two_trip`: they have the same rooted triples there).
+- (Version 5.) `sec7_cat` is Theorem 1 for $`r=2`$ (the case with a caterpillar), and `sec7_Mk` is $`\log M_3(m)\le1+Dm\log m`$ for $`m\ge2`$, with a constant $`D\gt0`$ that exists, from Theorem 3 and $`B_3(m)=O(m\log m)`$ (`sec7_B7`).
+
+The subtractions of natural numbers in the statements are listed in `lean/README.md`; `2 * p - 1` in Theorems 1 and 2 and `k - 1` in Theorems 2 and 3 are exact since $`p\ge1`$ and $`k\ge2`$.
 
 *Differences from the text.*
 
@@ -298,13 +326,20 @@ The subtractions of natural numbers in the statements are listed in `lean/README
 - The proof of Theorem 1 works with `G r n`, in which the caterpillar has the order of the natural numbers. The definition `Gc` of Section 1, with a caterpillar of any order, is also in the Lean file, and `Gc_eq` proves that the two numbers are equal; `thm1_odd` and `thm1_even` are Theorem 1 for `G`.
 - The Erdős–Szekeres theorem is in the Archive of Mathlib, which is not compiled into the Mathlib library. The Lean file therefore contains a copy of the Mathlib file `Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean` at commit `0df444a360eaa60ab8c11dca51a86af692955474`, unchanged except that its `import` lines were moved to the top of the file. That file is Copyright (c) 2020 Bhavik Mehta and is released under the Apache 2.0 license; its copyright notice is kept in the copy.
 
+- (Version 4.) Proposition 6 is stated for plane trees that contain the set $`X_0`$, as Lemma 4. The groups of Section 5 are counted by induction on the tree, which gives (number of groups)$`\cdot\tau+2\tau\le4|X|`$, instead of through the number $`b`$. The cells are counted through their least leaves: the least leaf of a cell is the least leaf of one of its classes. In (a) the two cells are chosen by the same greedy choice as the cells in (d). The descent is a strong induction on the level $`i`$.
+- (Version 4.) Proposition 7 is also proved for trees that are plane on the set only: the tree is restricted to the set and its children are swapped so that it becomes a plane tree.
+- (Version 4.) In Theorem 3 the trees are already rooted (see *The definitions*), so the rooting step is not needed. For one leaf order the leaves are renamed by their positions in the first tree, and the Erdős–Szekeres step is applied to the other $`k-1`$ trees, as in the text. The integer $`n`$ with $`R\le\log n\le R+1`$ is $`\lceil2^R\rceil`$.
+- (Version 4.) Theorem 2 is stated as inequalities with constants that exist, as Theorem 1. The lower bounds use `thm3_main` and the bounds $`a_{2p-1}(m)\le Am^p`$ and $`a_{2p}(m)\le Am^p\log m`$; the upper bounds use $`\mathrm{mast}_k(n)\le G_{k-1}(n)`$ and Theorem 1.
+- (Version 5.) The upper bound of Section 7 is proved through Proposition 3 for $`r=2`$ ($`\mathrm{mast}_3(n)\le G_2(n)`$ and $`G_2(n)\le3(h+1)`$ for $`n\le|V_2(h)|=h^h`$), not by the four cases of the text. It holds for $`h\ge1`$ and directly for every $`n\le h^h`$, so the monotonicity step is not needed. The description of $`A`$ and $`B`$ and the remark on two trees are proved by induction on the number of factors of the product.
+
 *Not in Lean.* The following are not in the file:
 
-- Section 5 (Propositions 6 and 7);
-- Theorems 2 and 3;
-- Section 7;
+- the last sentence of Theorem 2 (the order of $`\log M_k(m)`$);
+- the last sentence of Theorem 3 ($`\log\log M_k(m)=O(k\log(km))`$);
+- in Section 7, the four cases of the proof of the upper bound (the bound itself is in Lean, see above), and the paragraph on the lower bound as it is written: it is an explanation with approximate quantities, and its exact content is Propositions 6 and 7, Theorem 3 and Theorem 1 for $`r=2`$;
 - the earlier bounds quoted in Section 1;
-- the computations of Section 9.
+- the computations of Section 9;
+- the results of AMR-2026-053 quoted in Section 8: $`M_k(m)\gt(m-3)^{2^{k-1}}`$ for $`m\ge5`$, and the order $`k\log(2+m/k)`$ of $`\log\log M_k(m)`$.
 
 ## References
 
@@ -318,6 +353,8 @@ The subtractions of natural numbers in the statements are listed in `lean/README
 
 ## Changes
 
+- Version 5 (2026-12-25): a Lean proof of most of Section 7 (the upper bound through Proposition 3, the description of $`A`$ and $`B`$, the remark on two trees and the statements for $`k=3`$), added to the Lean file of version 4 (`lean/`, Section 12), and the notes on it in the status, after Section 7 and in Sections 10 and 12. The statements, the proofs in the text, the programs and the data are unchanged. Not reviewed.
+- Version 4 (2026-12-25; not published separately, its changes are part of version 5): a Lean proof of Propositions 6 and 7 and Theorems 2 and 3, except the last sentence of each theorem, added to the Lean file of version 3 (`lean/`, Section 12), and the notes on it in the status, after these results and in Section 10. The statements, the proofs in the text, the programs and the data are unchanged. The definitions and statements of the Lean file were compared with the text in ANS-670 (Section 10), and two sentences on what is in Lean were corrected after it; the other changes were not reviewed.
 - Version 3 (2026-12-25): a Lean proof of Lemmas 1, 2 and 4, Propositions 3 and 5 and Theorem 1 (`lean/`, Section 12, reference [7]), and the notes on it in the status, after these results and in Section 10. The statements, the proofs in the text, the programs and the data are unchanged. Not reviewed.
 - Version 2 (2026-12-24): Section 11 compares with Chapter 7 of [5]; the status and Section 10 are changed accordingly; Section 8 refers to AMR-2026-053 for the dependence on $`k`$. Not reviewed.
 - Version 1 (2026-12-24): first public version.
