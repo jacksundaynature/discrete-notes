@@ -14,6 +14,7 @@ want 1 'all cubic graphs n 6 labelled 7 ERR:LD least size 5 F 5 attained'
 want 1 'all cubic graphs n 8 labelled 553 DET:LD least size 6 F 6 attained'
 want 1 'all cubic graphs n 8 labelled 553 ERR:LD least size 7 F 6 not attained'
 c=$(grep -cE '^witness (DET|ERR) n [0-9]+ ok True control rejected True$' "$T"); [ "$c" = 16 ] && echo "ok   16 witnesses" || { echo "FAIL witnesses $c"; f=1; }
+want 1 'witness graphs connected 16 of 16'; want 1 'control: disconnected cubic graph K4+K4 found disconnected True'
 want 1 'F identities True True'; want 1 'ALL OK'
 # control: one detector of the DET:LD set for n=12 exchanged with a vertex outside it (same size); verify.py must exit 1 and print FAILED
 python3 -c "

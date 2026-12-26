@@ -1,0 +1,13 @@
+admissible 2099 of 4096 tight 48
+minimum slack by (k,diagonals) [((0, 0), 2), ((1, 0), 0), ((2, 0), 0), ((2, 1), 0), ((3, 1), 1), ((4, 2), 2)]
+rejected raise floor 48
+rejected omit triple credit 16
+rejected drop transfers 109
+rejected reverse transfers 515
+unit mutations rejected 6 of 12
+admissible 25322 of 65536 tight 73
+plane 14 of 32, all phases and local deletions passed
+rejected removed phases 14 of 14
+tile on torus 8 4 valid False
+tile on torus 8 8 valid True
+torus witnesses passed 20

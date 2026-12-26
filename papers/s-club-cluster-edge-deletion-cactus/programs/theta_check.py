@@ -38,7 +38,7 @@ def bfs_all(n, edges):
 def run(rnd):
     while True:
         Ls = [rnd.randint(1, 4) for _ in range(3)]
-        if sorted(Ls)[1] >= 2 and sum(Ls) - 1 <= 6: break   # simple graph, <= 7 core vertices
+        if sorted(Ls)[1] >= 2 and sum(Ls) - 1 <= 6: break   # simple graph, <= 6 core vertices
     n, edges, paths = build(Ls)
     s = rnd.randint(2, 5)
     D = bfs_all(n, edges)

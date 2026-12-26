@@ -20,6 +20,8 @@ witness DET n 20 ok True control rejected True
 witness ERR n 20 ok True control rejected True
 witness DET n 22 ok True control rejected True
 witness ERR n 22 ok True control rejected True
+witness graphs connected 16 of 16
+control: disconnected cubic graph K4+K4 found disconnected True
 DET base witnesses missing []
 ERR base witnesses missing []
 F identities True True
@@ -33,6 +35,8 @@ ok   1 x all cubic graphs n 6 labelled 7 ERR:LD least size 5 F 5 attained
 ok   1 x all cubic graphs n 8 labelled 553 DET:LD least size 6 F 6 attained
 ok   1 x all cubic graphs n 8 labelled 553 ERR:LD least size 7 F 6 not attained
 ok   16 witnesses
+ok   1 x witness graphs connected 16 of 16
+ok   1 x control: disconnected cubic graph K4+K4 found disconnected True
 ok   1 x F identities True True
 ok   1 x ALL OK
 control: damaged witness (DET n=12, one detector exchanged with a non-detector, same size) rejected with exit 1
