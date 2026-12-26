@@ -1,0 +1,9 @@
+mode: same-sign
+planar  d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=4 hyperplanes=66 max_colours_bisected=2 max_points_on_one=3 FAIL
+generic d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=4 hyperplanes=66 max_colours_bisected=2 max_points_on_one=3 FAIL
+planar  d=2 k=3 n=5 set_size=[7] points=35 tuples_not_bisected=9 hyperplanes=595 max_colours_bisected=3 max_points_on_one=3 FAIL
+generic d=2 k=3 n=5 set_size=[7] points=35 tuples_not_bisected=9 hyperplanes=595 max_colours_bisected=3 max_points_on_one=3 FAIL
+planar  d=2 k=3 n=6 set_size=[11] points=66 tuples_not_bisected=20 hyperplanes=2145 max_colours_bisected=2 max_points_on_one=3 FAIL
+generic d=2 k=3 n=6 set_size=[11] points=66 tuples_not_bisected=20 hyperplanes=2145 max_colours_bisected=2 max_points_on_one=3 FAIL
+generic d=3 k=4 n=5 set_size=[5] points=25 tuples_not_bisected=5 hyperplanes=2300 max_colours_bisected=3 max_points_on_one=4 FAIL
+generic d=3 k=4 n=6 set_size=[11] points=66 tuples_not_bisected=15 hyperplanes=45760 max_colours_bisected=3 max_points_on_one=4 FAIL

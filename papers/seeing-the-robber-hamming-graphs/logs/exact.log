@@ -1,0 +1,18 @@
+## n k = 3 1
+EXHAUSTED n=3 k=1: robber wins; states 2, smallest unseen set 4
+## n k = 4 2
+COPS WIN
+## n k = 5 2
+COPS WIN
+## n k = 6 2
+EXHAUSTED n=6 k=2: robber wins; states 90, smallest unseen set 27
+## n k = 8 3
+COPS WIN
+## certificate n=6, k=2
+CERTIFICATE ACCEPTED: n=6, k=2 cops cannot guarantee to see the robber; 90 members, 21200 witnesses checked
+## damaged certificate A (positions added to a member)
+REJECTED: member contains a seen position
+## damaged certificate B (a cop of a member moved)
+REJECTED: member contains a seen position
+## damaged certificate C (a witness points elsewhere)
+REJECTED: cops do not match

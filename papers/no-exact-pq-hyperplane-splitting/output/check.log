@@ -1,0 +1,26 @@
+mode: none
+planar  d=2 k=3 n=3 set_size=[1] points=3 tuples_not_bisected=0 hyperplanes=3 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=0 hyperplanes=66 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=5 set_size=[7] points=35 tuples_not_bisected=0 hyperplanes=595 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=2145 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=7 set_size=[15] points=105 tuples_not_bisected=0 hyperplanes=5460 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=8 set_size=[21] points=168 tuples_not_bisected=0 hyperplanes=14028 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=9 set_size=[29] points=261 tuples_not_bisected=0 hyperplanes=33930 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=3 set_size=[1] points=3 tuples_not_bisected=0 hyperplanes=3 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=0 hyperplanes=66 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=5 set_size=[7] points=35 tuples_not_bisected=0 hyperplanes=595 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=2145 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=7 set_size=[15] points=105 tuples_not_bisected=0 hyperplanes=5460 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=8 set_size=[21] points=168 tuples_not_bisected=0 hyperplanes=14028 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=3 k=4 n=4 set_size=[1] points=4 tuples_not_bisected=0 hyperplanes=4 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=3 k=4 n=5 set_size=[5] points=25 tuples_not_bisected=0 hyperplanes=2300 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=3 k=4 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=45760 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=3 k=4 n=7 set_size=[21] points=147 tuples_not_bisected=0 hyperplanes=518665 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=4 k=5 n=5 set_size=[1] points=5 tuples_not_bisected=0 hyperplanes=5 max_colours_bisected=5 max_points_on_one=5 OK
+generic d=4 k=5 n=6 set_size=[5] points=30 tuples_not_bisected=0 hyperplanes=27405 max_colours_bisected=5 max_points_on_one=5 OK
+generic d=2 k=4 n=4 set_size=[1] points=4 tuples_not_bisected=0 hyperplanes=6 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=2 k=4 n=5 set_size=[5] points=25 tuples_not_bisected=0 hyperplanes=300 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=2 k=4 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=2145 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=2 k=4 n=7 set_size=[21] points=147 tuples_not_bisected=0 hyperplanes=10731 max_colours_bisected=4 max_points_on_one=4 OK
+generic d=3 k=5 n=5 set_size=[1] points=5 tuples_not_bisected=0 hyperplanes=10 max_colours_bisected=5 max_points_on_one=5 OK
+generic d=3 k=5 n=6 set_size=[5] points=30 tuples_not_bisected=0 hyperplanes=4060 max_colours_bisected=5 max_points_on_one=5 OK

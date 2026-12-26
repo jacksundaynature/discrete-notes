@@ -1,0 +1,9 @@
+mode: flat
+planar  d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=0 hyperplanes=66 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=0 hyperplanes=66 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=5 set_size=[7] points=35 tuples_not_bisected=0 hyperplanes=595 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=5 set_size=[7] points=35 tuples_not_bisected=0 hyperplanes=595 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=2145 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=2145 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=3 k=4 n=5 set_size=[5] points=25 tuples_not_bisected=0 hyperplanes=2280 max_colours_bisected=5 max_points_on_one=25 FAIL
+generic d=3 k=4 n=6 set_size=[11] points=66 tuples_not_bisected=0 hyperplanes=45700 max_colours_bisected=6 max_points_on_one=66 FAIL

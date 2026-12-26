@@ -1,0 +1,2 @@
+remark: 3000 random cores (32 <= c <= 80, m <= 865): inequality failures 0, halving failures 0
+control: preferred child = fewest cycles breaks the halving on 2997 cores

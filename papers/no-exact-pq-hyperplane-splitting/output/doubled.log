@@ -1,0 +1,10 @@
+mode: none
+d=2 k=3 n=4 set_size=[6] points=24 tuples_not_split=0 max_classes_split=3 max_points_on_a_hyperplane=2 OK
+d=2 k=3 n=5 set_size=[14] points=70 tuples_not_split=0 max_classes_split=3 max_points_on_a_hyperplane=2 OK
+d=2 k=3 n=6 set_size=[22] points=132 tuples_not_split=0 max_classes_split=3 max_points_on_a_hyperplane=2 OK
+d=2 k=3 n=7 set_size=[30] points=210 tuples_not_split=0 max_classes_split=3 max_points_on_a_hyperplane=2 OK
+d=2 k=4 n=6 set_size=[22] points=132 tuples_not_split=0 max_classes_split=4 max_points_on_a_hyperplane=2 OK
+d=3 k=4 n=5 set_size=[10] points=50 tuples_not_split=0 max_classes_split=4 max_points_on_a_hyperplane=3 OK
+d=3 k=4 n=6 set_size=[22] points=132 tuples_not_split=0 max_classes_split=4 max_points_on_a_hyperplane=3 OK
+d=3 k=5 n=6 set_size=[10] points=60 tuples_not_split=0 max_classes_split=5 max_points_on_a_hyperplane=3 OK
+d=4 k=5 n=6 set_size=[10] points=60 tuples_not_split=0 max_classes_split=5 max_points_on_a_hyperplane=4 OK

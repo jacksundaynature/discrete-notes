@@ -1,0 +1,2 @@
+# conic_milp.py q=13 with Lemma 4 (fix=1), time limit 1500 s; the run without Lemma 4 was stopped by hand
+q=13 fix=True status=1 (Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)) time=1500.0s

@@ -1,0 +1,5 @@
+chi: direct minimum = number of supermaximal extensions of w$, words: 511
+cut lemma checked on 141377 word/cut cases; largest group per short length 2 ; per block 2
+near-periodic words: 4175 cases; largest group per short length 2 ; per block 4
+isolated letter: s(D) <= s(D0)+2 in 12291 cases
+control: on a|ab one short length gives 2 new supermaximal extensions ['aa', 'ab']

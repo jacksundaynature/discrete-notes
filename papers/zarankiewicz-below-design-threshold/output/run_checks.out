@@ -1,0 +1,67 @@
+3-(8,4,1) design: 14 blocks; after deleting 8, 24 ones
+3-(16,4,1) design: 140 blocks; after deleting 8, 528 ones
+3-(32,4,1) design: 1240 blocks; after deleting 8, 4928 ones
+control m=12: 47 columns, 192 = 4n+4 ones, no triple twice
+8 x 6: 25 ones, no triple twice
+7 x 12: 60 ones, no 4-set three times
+4-(11,5,1) design: 66 blocks; doubled, two deleted: 650 ones
+3-(5,5,1) design: 1 blocks
+3-(17,5,1) design: 68 blocks
+family z(m,T-8;3,2) <= 4(T-8)+3
+  z(8,6;3,2): claimed <= 27; Roman both ways 26; with deletions 26; ALREADY KNOWN
+  z(10,22;3,2): claimed <= 91; Roman both ways 93; with deletions 93; not from these
+  z(14,83;3,2): claimed <= 335; Roman both ways 337; with deletions 337; not from these
+  z(16,132;3,2): claimed <= 531; Roman both ways 533; with deletions 533; not from these
+  z(20,277;3,2): claimed <= 1111; Roman both ways 1113; with deletions 1113; not from these
+  z(22,377;3,2): claimed <= 1511; Roman both ways 1513; with deletions 1513; not from these
+  z(26,642;3,2): claimed <= 2571; Roman both ways 2573; with deletions 2573; not from these
+  z(28,811;3,2): claimed <= 3247; Roman both ways 3249; with deletions 3249; not from these
+  z(32,1232;3,2): claimed <= 4931; Roman both ways 4933; with deletions 4933; not from these
+  z(34,1488;3,2): claimed <= 5955; Roman both ways 5957; with deletions 5957; not from these
+  z(38,2101;3,2): claimed <= 8407; Roman both ways 8409; with deletions 8409; not from these
+  z(40,2462;3,2): claimed <= 9851; Roman both ways 9853; with deletions 9853; not from these
+  z(44,3303;3,2): claimed <= 13215; Roman both ways 13217; with deletions 13217; not from these
+  z(46,3787;3,2): claimed <= 15151; Roman both ways 15153; with deletions 15153; not from these
+  z(50,4892;3,2): claimed <= 19571; Roman both ways 19573; with deletions 19573; not from these
+  z(52,5517;3,2): claimed <= 22071; Roman both ways 22073; with deletions 22073; not from these
+  z(56,6922;3,2): claimed <= 27691; Roman both ways 27693; with deletions 27693; not from these
+  z(58,7706;3,2): claimed <= 30827; Roman both ways 30829; with deletions 30829; not from these
+  z(62,9447;3,2): claimed <= 37791; Roman both ways 37793; with deletions 37793; not from these
+  z(64,10408;3,2): claimed <= 41635; Roman both ways 41637; with deletions 41637; not from these
+s=4, t=3, m = 1 mod 3: z(m,T-c;4,3) <= 5n+c/2-1
+  z(7,12;4,3): claimed <= 60; Roman both ways 61; with deletions 60; ALREADY KNOWN
+  z(7,10;4,3): claimed <= 51; Roman both ways 52; with deletions 52; not from these
+  z(7,8;4,3): claimed <= 42; Roman both ways 43; with deletions 42; ALREADY KNOWN
+  z(7,6;4,3): claimed <= 33; Roman both ways 33; with deletions 32; ALREADY KNOWN
+  z(10,82;4,3): claimed <= 410; Roman both ways 411; with deletions 411; not from these
+  z(10,80;4,3): claimed <= 401; Roman both ways 402; with deletions 402; not from these
+  z(10,78;4,3): claimed <= 392; Roman both ways 393; with deletions 393; not from these
+  z(10,28;4,3): claimed <= 167; Roman both ways 168; with deletions 167; ALREADY KNOWN
+  z(13,284;4,3): claimed <= 1420; Roman both ways 1421; with deletions 1421; not from these
+  z(13,282;4,3): claimed <= 1411; Roman both ways 1412; with deletions 1412; not from these
+  z(13,280;4,3): claimed <= 1402; Roman both ways 1403; with deletions 1403; not from these
+  z(13,96;4,3): claimed <= 574; Roman both ways 575; with deletions 574; ALREADY KNOWN
+  z(16,726;4,3): claimed <= 3630; Roman both ways 3631; with deletions 3631; not from these
+  z(16,724;4,3): claimed <= 3621; Roman both ways 3622; with deletions 3622; not from these
+  z(16,722;4,3): claimed <= 3612; Roman both ways 3613; with deletions 3613; not from these
+  z(16,244;4,3): claimed <= 1461; Roman both ways 1462; with deletions 1462; not from these
+point z(7,12;4,3): claimed <= 60; Roman both ways 61; with deletions 60; ALREADY KNOWN
+point z(11,130;4,3): claimed <= 650; Roman both ways 651; with deletions 651; not from these
+c=3   z(8,25;3,3): claimed <= 101; Roman both ways 102; with deletions 102; not from these
+t=2, c=3: z(m,T-3;3,2) <= 4(T-3)+1
+  z(8,11;3,2): claimed <= 45; Roman both ways 46; with deletions 45; ALREADY KNOWN
+  z(10,27;3,2): claimed <= 109; Roman both ways 110; with deletions 110; not from these
+  z(14,88;3,2): claimed <= 353; Roman both ways 354; with deletions 354; not from these
+  z(16,137;3,2): claimed <= 549; Roman both ways 550; with deletions 550; not from these
+  z(20,282;3,2): claimed <= 1129; Roman both ways 1130; with deletions 1130; not from these
+family, 10<=m<=400: profile (n-4 columns of size 4, 4 of size 5), 4n+4 ones; rejected for m in [] (0 values)
+s=4, t=3, m=7: the program rejects 5n+c/2 ones for 1 of 4 even c: [8]; 2m(m-1)/45 = 1.87
+s=4, t=3, m=10: the program rejects 5n+c/2 ones for 5 of 28 even c: [2, 50, 52, 54, 56]; 2m(m-1)/45 = 4.00
+s=4, t=3, m=13: the program rejects 5n+c/2 ones for 13 of 95 even c: [2, 4, 6, 172] ... [186, 188, 190]; 2m(m-1)/45 = 6.93
+s=4, t=3, m=16: the program rejects 5n+c/2 ones for 23 of 242 even c: [2, 4, 6, 8] ... [480, 482, 484]; 2m(m-1)/45 = 10.67
+s=4, t=3, m=22: the program rejects 5n+c/2 ones for 61 of 975 even c: [2, 4, 6, 8] ... [1946, 1948, 1950]; 2m(m-1)/45 = 20.53
+s=4, t=3, m=25: the program rejects 5n+c/2 ones for 89 of 1686 even c: [2, 4, 6, 8] ... [3368, 3370, 3372]; 2m(m-1)/45 = 26.67
+s=4, t=3, m=31: the program rejects 5n+c/2 ones for 170 of 4195 even c: [2, 4, 6, 8] ... [8386, 8388, 8390]; 2m(m-1)/45 = 41.33
+z(11,130;4,3), profile with 651 ones: []
+z(8,25;3,3), c=3, profile with 4n+2 = 102 ones: []
+t=2, c=3, profile with 4n+2 ones: rejected for m in [36, 42, 48, 54, 60, 66, 72, 78, 84, 90] (28 values)

@@ -1,0 +1,3 @@
+'SwapNotSP.not_strategy_proof' depends on axioms: [propext]
+'SwapNotSP.lie_only_e' depends on axioms: [propext]
+'SwapNotSP.control_truth_stops' depends on axioms: [propext]

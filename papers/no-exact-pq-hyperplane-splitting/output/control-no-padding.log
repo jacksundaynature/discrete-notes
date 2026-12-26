@@ -1,0 +1,9 @@
+mode: no-padding
+planar  d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=0 hyperplanes=66 max_colours_bisected=3 max_points_on_one=3 OK
+generic d=2 k=3 n=4 set_size=[3] points=12 tuples_not_bisected=0 hyperplanes=66 max_colours_bisected=3 max_points_on_one=3 OK
+planar  d=2 k=3 n=5 set_size=[6] points=30 tuples_not_bisected=0 hyperplanes=435 max_colours_bisected=5 max_points_on_one=3 FAIL
+generic d=2 k=3 n=5 set_size=[6] points=30 tuples_not_bisected=0 hyperplanes=435 max_colours_bisected=5 max_points_on_one=3 FAIL
+planar  d=2 k=3 n=6 set_size=[10] points=60 tuples_not_bisected=0 hyperplanes=1770 max_colours_bisected=6 max_points_on_one=3 FAIL
+generic d=2 k=3 n=6 set_size=[10] points=60 tuples_not_bisected=0 hyperplanes=1770 max_colours_bisected=6 max_points_on_one=3 FAIL
+generic d=3 k=4 n=5 set_size=[4] points=20 tuples_not_bisected=0 hyperplanes=1140 max_colours_bisected=5 max_points_on_one=4 FAIL
+generic d=3 k=4 n=6 set_size=[10] points=60 tuples_not_bisected=0 hyperplanes=34220 max_colours_bisected=6 max_points_on_one=4 FAIL

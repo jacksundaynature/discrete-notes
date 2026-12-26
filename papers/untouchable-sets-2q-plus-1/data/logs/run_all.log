@@ -1,0 +1,59 @@
+full run of run_all.sh, 2026-12-26
+== Theorem 1 against direct counting, and Theorem 3 (criterion) ==
+q=13: parameter sets passing the criterion and untouchable: 0; brute-force tests 160; disagreements 0; first: []
+q=17: parameter sets passing the criterion and untouchable: 16; brute-force tests 448; disagreements 0; first: [((1, 2, 15), (1, -1, 1)), ((1, 2, 15), (-1, 1, -1))]
+q=29: parameter sets passing the criterion and untouchable: 28; brute-force tests 2912; disagreements 0; first: [((1, 7, 16), (1, -1, -1)), ((1, 7, 16), (-1, 1, 1))]
+q=37: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=41: parameter sets passing the criterion and untouchable: 40; brute-force tests 40; disagreements 0; first: [((1, 5, 9), (1, -1, 1)), ((1, 5, 9), (-1, 1, -1))]
+q=53: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=61: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=73: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=89: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=97: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=101: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=109: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=113: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=137: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=149: parameter sets passing the criterion and untouchable: 0; brute-force tests 0; disagreements 0; first: []
+q=9 (p=3,k=2,modulus coeffs [1, 0, 1]): parameter sets that work: 0; direct tests 32; disagreements 0; first []
+q=25 (p=5,k=2,modulus coeffs [1, 1, 1]): parameter sets that work: 0; direct tests 1760; disagreements 0; first []
+q=49 (p=7,k=2,modulus coeffs [1, 0, 1]): parameter sets that work: 96; direct tests 96; disagreements 0; first [((1, 2, 6), (1, 1, -1))]
+q=81 (p=3,k=4,modulus coeffs [1, 0, 1, 1, 1]): parameter sets that work: 0; direct tests 0; disagreements 0; first []
+q=121 (p=11,k=2,modulus coeffs [1, 0, 1]): parameter sets that work: 0; direct tests 0; disagreements 0; first []
+q=125 (p=5,k=3,modulus coeffs [1, 0, 1, 1]): parameter sets that work: 0; direct tests 0; disagreements 0; first []
+== explicit sets ==
+{13: 27, 17: 35, 29: 59, 41: 83}
+q=13 size=27 (2q+1=27) distinct=True tangent_lines=0 distribution=[(0, 30), (2, 108), (3, 36), (6, 9)] control_every_point_removal_creates_tangent=True
+q=17 size=35 (2q+1=35) distinct=True tangent_lines=0 distribution=[(0, 64), (2, 138), (3, 76), (4, 24), (5, 4), (10, 1)] control_every_point_removal_creates_tangent=True
+q=29 size=59 (2q+1=59) distinct=True tangent_lines=0 distribution=[(0, 182), (2, 436), (3, 147), (4, 84), (5, 21), (16, 1)] control_every_point_removal_creates_tangent=True
+q=41 size=83 (2q+1=83) distinct=True tangent_lines=0 distribution=[(0, 380), (2, 802), (3, 330), (4, 180), (5, 30), (22, 1)] control_every_point_removal_creates_tangent=True
+q=13 n=27 distinct=27 dist: 0:30 2:108 3:36 6:9
+stabilizer order 54; element orders: 1:1 2:9 3:26 6:18
+q=17 n=35 distinct=35 dist: 0:64 2:138 3:76 4:24 5:4 10:1
+stabilizer order 16; element orders: 1:1 2:9 4:2 8:4
+q=29 n=59 distinct=59 dist: 0:182 2:436 3:147 4:84 5:21 16:1
+stabilizer order 28; element orders: 1:1 2:15 7:6 14:6
+q=41 n=83 distinct=83 dist: 0:380 2:802 3:330 4:180 5:30 22:1
+stabilizer order 40; element orders: 1:1 2:21 4:2 5:4 10:4 20:8
+q=49 size 99 tangent lines 0
+control e=(1,1,1): size 99 tangent lines 60
+== Theorem 5, small cases and controls ==
+q=5 |X|=5 NONE nodes=364 :
+q=5 |X|=6 FOUND nodes=130 : 0,1,0 1,0,2 1,2,3 0,1,2 1,0,1 0,1,3
+q=7 |X|=6 NONE nodes=1839 :
+q=7 |X|=7 FOUND nodes=1250 : 0,1,0 1,0,6 1,2,3 1,1,6 0,1,4 1,5,0 1,4,5
+q=11 |X|=11 FOUND nodes=162925 : 0,1,0 1,0,10 1,0,7 1,1,8 1,6,2 1,3,6 1,5,2 0,1,2 1,9,1 1,7,4 1,1,0
+q=9 |X|=8 NONE nodes=80457 :
+q=9 |X|=9 NONE nodes=620227 :
+q=9 |X|=10 FOUND nodes=34711 : 0,1,0 1,0,7 1,0,8 1,3,4 1,7,6 1,8,8 1,8,3 1,2,2 1,2,7 1,4,5
+q=5 fix=False status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)) time=0.0s
+q=7 fix=False status=0 (Optimization terminated successfully. (HiGHS Status 7: Optimal)) time=0.0s
+solution: [(0, 1, 4), (1, 0, 6), (1, 1, 6), (1, 3, 0), (1, 4, 1), (1, 5, 0), (1, 6, 4)]
+q=9 fix=False status=2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)) time=9.3s
+q=11 fix=False status=0 (Optimization terminated successfully. (HiGHS Status 7: Optimal)) time=14.7s
+solution: [(0, 1, 0), (0, 1, 10), (1, 2, 6), (1, 3, 0), (1, 6, 9), (1, 6, 10), (1, 7, 2), (1, 8, 8), (1, 9, 1), (1, 10, 7), (1, 10, 8)]
+== q = 5 (all subsets) and the q = 9 example of ANS-910 ==
+PG(2,5): subsets of size 11 tested 84672315, untouchable 0
+PG(2,5): subsets of size 10 tested 44352165, untouchable 3565
+PG(2,5): subsets of size 12 tested 141120525, untouchable 111600
+q=9: |H|= 4 size 19 (2q+1=19) distribution [(0, 15), (2, 52), (3, 15), (4, 4), (5, 5)] tangent lines 0

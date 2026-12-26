@@ -1,0 +1,29 @@
+== check.py
+three tests for acyclic cuts agree on all labelled tournaments with 2 to 5 vertices
+Lemma 1, Q=3: all cuts examined; the acyclic ones are the empty cut and the 3 cuts with a single vertex (at most 4 partial cuts at a time)
+Lemma 1, the prime 7: all cuts examined; the acyclic ones are the empty cut and the 7 cuts with a single vertex (at most 11 partial cuts at a time)
+Lemma 1, the prime 11: all cuts examined; the acyclic ones are the empty cut and the 11 cuts with a single vertex (at most 18 partial cuts at a time)
+Lemma 1, the prime 19: all cuts examined; the acyclic ones are the empty cut and the 19 cuts with a single vertex (at most 27 partial cuts at a time)
+Lemma 1, Q=27: all cuts examined; the acyclic ones are the empty cut and the 27 cuts with a single vertex (at most 28 partial cuts at a time)
+Lemma 1, Q=243: 3000 random cuts with at least two vertices on each side have a directed cycle
+Lemma 1, Q=243: all cuts examined; the acyclic ones are the empty cut and the 243 cuts with a single vertex (at most 244 partial cuts at a time)
+control: in a transitive tournament a cut with two vertices on one side is acyclic; in a random tournament with 27 vertices 1 such cuts are
+sizes: only the majorities R, S, R are compatible with 9q <= |S| <= 9q+W; 3168 cases
+reduction, one vertex for each of X, Y, Z: 116 graphs, the acyclic cuts are exactly those of the independent sets
+controls: without the arcs b_e -> u_e, or without the arcs from Z to the auxiliary vertices, there are more (8 and 8 graphs)
+full tournament with 301 vertices, graph with 1 vertices and 0 edges: largest |S| is 9q + D*1 + 2, 1568 cuts
+full tournament with 305 vertices, graph with 2 vertices and 0 edges: largest |S| is 9q + D*2 + 2, 3136 cuts
+full tournament with 311 vertices, graph with 2 vertices and 1 edges: largest |S| is 9q + D*1 + 1, 2352 cuts
+full tournament with 309 vertices, graph with 3 vertices and 0 edges: largest |S| is 9q + D*3 + 2, 6272 cuts
+full tournament with 317 vertices, graph with 3 vertices and 1 edges: largest |S| is 9q + D*2 + 1, 4704 cuts
+full tournament with 313 vertices, graph with 4 vertices and 0 edges: largest |S| is 9q + D*4 + 2, 12544 cuts
+ALL ASSERTIONS HOLD
+== check_bipartite.py
+matrix criterion agrees with the definition for 2x2, 2x3, 3x3 and 60 random 4x4 cases; 192 of the 65536 labelled 4x4 cases need more than two colours
+n=3: 7 rows, 8 columns, no 2-colouring; without any one principal row there is one; a minimal example inside has 4 rows and 4 columns
+n=5: 9 rows, 12 columns, no 2-colouring; without any one principal row there is one; a minimal example inside has 7 rows and 8 columns
+n=7: 11 rows, 16 columns, no 2-colouring; without any one principal row there is one; a minimal example inside has 9 rows and 12 columns
+n=9: 13 rows, 20 columns, no 2-colouring; without any one principal row there is one; a minimal example inside has 11 rows and 16 columns
+control: with row 1 replaced by a copy of row 0 the cycle is broken and a 2-colouring exists
+ALL ASSERTIONS HOLD
+ALL CHECKS PASSED

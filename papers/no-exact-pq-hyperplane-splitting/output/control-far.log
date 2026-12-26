@@ -1,0 +1,4 @@
+mode: far
+d=2 k=3 n=4 set_size=[6] points=24 tuples_not_split=0 max_classes_split=4 max_points_on_a_hyperplane=2 FAIL
+d=2 k=3 n=5 set_size=[14] points=70 tuples_not_split=2 max_classes_split=5 max_points_on_a_hyperplane=2 FAIL
+d=3 k=4 n=5 set_size=[10] points=50 tuples_not_split=0 max_classes_split=5 max_points_on_a_hyperplane=3 FAIL

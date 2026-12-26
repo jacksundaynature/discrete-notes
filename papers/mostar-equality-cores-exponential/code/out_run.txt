@@ -1,0 +1,10 @@
+formula = breadth-first difference on 1500 random cores at t=m, m+1 (c up to 6)
+inequalities on 60000 random cores (c up to 80, m up to 1290): failures {}
+control: preferred child = smallest breaks the charging bound on 28848 cores
+control: bouquet c=3, m=15, difference at t=m,m+1: 0 0
+control: bouquet c=5, m=39, difference at t=m,m+1: 0 0
+control: bouquet c=7, m=63, difference at t=m,m+1: 0 0
+control: bouquet c=41 has m=471; 2^(7c/32-3/2)=177 (the bound needs maximum degree 3)
+control: bouquet c=101 has m=1191; 2^(7c/32-3/2)=1.58e+06 (the bound needs maximum degree 3)
+control: bouquet c=201 has m=2391; 2^(7c/32-3/2)=6.09e+12 (the bound needs maximum degree 3)
+control: difference 2, formula 2, formula without depth term 12

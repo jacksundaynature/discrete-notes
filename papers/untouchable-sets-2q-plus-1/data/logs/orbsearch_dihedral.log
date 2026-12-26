@@ -1,0 +1,25 @@
+2026年 12月26日 土曜日 14時04分45秒 JST
+q=13 n=27 G=dih:6 point orbits 25 line orbits 25
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 0.2s
+q=17 n=35 G=dih:8 point orbits 31 line orbits 31
+status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 0.0s
+FOUND size 35 tangent lines 0
+q=29 n=59 G=dih:14 point orbits 49 line orbits 49
+status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 0.8s
+FOUND size 59 tangent lines 0
+q=37 n=75 G=dih:18 point orbits 61 line orbits 61
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 1.2s
+q=41 n=83 G=dih:20 point orbits 67 line orbits 67
+status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 0.6s
+FOUND size 83 tangent lines 0
+q=53 n=107 G=dih:26 point orbits 85 line orbits 85
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 1.8s
+q=61 n=123 G=dih:30 point orbits 97 line orbits 97
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 3.6s
+q=73 n=147 G=dih:36 point orbits 115 line orbits 115
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 2.7s
+q=89 n=179 G=dih:44 point orbits 139 line orbits 139
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 8.1s
+q=97 n=195 G=dih:48 point orbits 151 line orbits 151
+status 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound) 7.4s
+2026年 12月26日 土曜日 14時08分58秒 JST

@@ -1,0 +1,38 @@
+exhaustive n=2: prime profiles 8, min N 5, totals [3], bound violations 0, equality-criterion violations 0
+exhaustive n=3: prime profiles 20736, min N 11, totals [5, 6, 7], bound violations 0, equality-criterion violations 0
+sample n=4: prime 35470/60000, equality cases 16751, bound violations 0, criterion violations 0
+sample n=5: prime 12622/20000, equality cases 5674, bound violations 0, criterion violations 0
+sample n=6: prime 3889/6000, equality cases 1789, bound violations 0, criterion violations 0
+sample n=7: prime 1343/2000, equality cases 641, bound violations 0, criterion violations 0
+minimiser n=2: N=5 expected 5, total 3, prime True
+minimiser n=3: N=11 expected 11, total 5, prime True
+minimiser n=4: N=23 expected 23, total 7, prime True
+minimiser n=5: N=47 expected 47, total 9, prime True
+minimiser n=6: N=95 expected 95, total 11, prime True
+minimiser n=7: N=191 expected 191, total 13, prime True
+minimiser n=8: N=383 expected 383, total 15, prime True
+minimiser n=9: N=767 expected 767, total 17, prime True
+cyclic n=2: 1 totals checked 3..3, all prime with total n+k: True
+cyclic n=3: 3 totals checked 5..7, all prime with total n+k: True
+cyclic n=4: 7 totals checked 7..13, all prime with total n+k: True
+cyclic n=5: 13 totals checked 9..21, all prime with total n+k: True
+cyclic n=6: 21 totals checked 11..31, all prime with total n+k: True
+cyclic n=7: 31 totals checked 13..43, all prime with total n+k: True
+cyclic n=8: 5 totals checked 15..57, all prime with total n+k: True
+cyclic n=9: 5 totals checked 17..73, all prime with total n+k: True
+control k=n-2 n=3: prime False (expected False)
+control reserved receiver first n=3: N=8 prime False (expected 2^n, False)
+control k=n-2 n=4: prime False (expected False)
+control reserved receiver first n=4: N=16 prime False (expected 2^n, False)
+control k=n-2 n=5: prime False (expected False)
+control reserved receiver first n=5: N=32 prime False (expected 2^n, False)
+control k=n-2 n=6: prime False (expected False)
+control reserved receiver first n=6: N=64 prime False (expected 2^n, False)
+control k=n-2 n=7: prime False (expected False)
+control reserved receiver first n=7: N=128 prime False (expected 2^n, False)
+converse n=3: total 5 (2n-1=5), prime True, N=14 > 11: True
+converse n=4: total 7 (2n-1=7), prime True, N=41 > 23: True
+converse n=5: total 9 (2n-1=9), prime True, N=122 > 47: True
+converse n=6: total 11 (2n-1=11), prime True, N=365 > 95: True
+converse n=7: total 13 (2n-1=13), prime True, N=1094 > 191: True
+converse n=8: total 15 (2n-1=15), prime True, N=3281 > 383: True

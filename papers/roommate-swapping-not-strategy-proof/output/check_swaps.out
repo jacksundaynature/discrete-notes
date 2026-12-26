@@ -1,0 +1,7 @@
+six agents truth ab|cd|ef u=[0, 0, 1, 1, 2, 1] moves=['bf']; af|cd|be u=[1, 1, 1, 1, 1, 2] moves=[] true utility of e: 1
+six agents e lies ab|cd|ef u=[0, 0, 1, 1, 1, 1] moves=['bf']; af|cd|be u=[1, 1, 1, 1, 0, 2] moves=['de']; af|ce|bd u=[1, 2, 0, 2, 1, 2] moves=['ae']; ef|ac|bd u=[2, 2, 1, 2, 2, 2] moves=[] true utility of e: 2
+padded to eight truth ab|cd|ef|gh u=[0, 0, 1, 1, 2, 1, 0, 0] moves=['bf']; af|cd|be|gh u=[1, 1, 1, 1, 1, 2, 0, 0] moves=[] true utility of e: 1
+padded to eight e lies ab|cd|ef|gh u=[0, 0, 1, 1, 1, 1, 0, 0] moves=['bf']; af|cd|be|gh u=[1, 1, 1, 1, 0, 2, 0, 0] moves=['de']; af|ce|bd|gh u=[1, 2, 0, 2, 1, 2, 0, 0] moves=['ae']; ef|ac|bd|gh u=[2, 2, 1, 2, 2, 2, 0, 0] moves=[] true utility of e: 2
+padded to ten truth ab|cd|ef|gh|ij u=[0, 0, 1, 1, 2, 1, 0, 0, 0, 0] moves=['bf']; af|cd|be|gh|ij u=[1, 1, 1, 1, 1, 2, 0, 0, 0, 0] moves=[] true utility of e: 1
+padded to ten e lies ab|cd|ef|gh|ij u=[0, 0, 1, 1, 1, 1, 0, 0, 0, 0] moves=['bf']; af|cd|be|gh|ij u=[1, 1, 1, 1, 0, 2, 0, 0, 0, 0] moves=['de']; af|ce|bd|gh|ij u=[1, 2, 0, 2, 1, 2, 0, 0, 0, 0] moves=['ae']; ef|ac|bd|gh|ij u=[2, 2, 1, 2, 2, 2, 0, 0, 0, 0] moves=[] true utility of e: 2
+control truthful from af|cd|be: [] (expected no move)

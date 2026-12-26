@@ -1,0 +1,28 @@
+Covers from the definitions, 400 stars: mismatches with r+s-M: half-open 0, closed 0
+  (stars with M=0: 135; stars where the two conventions give different M: 39)
+Maximum flow against enumeration, 6000 stars: mismatches 0; sweep: mismatches 0
+Control (a = b allowed): the network fails: True
+  (control mismatches: 1684)
+Weights, travel times 0..3, capacities 0..2, 1500 stars: best weight for every number of merges, mismatches 0
+Remark 3: the matrix [[1, 1, 0], [0, 1, 1], [1, 0, 1]] has determinant 2
+Closed intervals, reserving the common labels, 1000 stars: mismatches 0
+Reduction, 162 formulas: mismatches 0, at most 2 labels per arc
+  (satisfiable 151, unsatisfiable 11; with half-open intervals the equivalence fails for 11)
+One-sided reduction, 534 formulas, 257 unsatisfiable: mismatches 0, single outgoing labels: True
+  (with half-open intervals the equivalence fails for 257)
+Reduction of Theorem 3, 522 formulas, 251 unsatisfiable: mismatches 0
+One label on both sides, closed, 3000 stars: greedy mismatches 0
+ALL OK
+----
+ok   Covers from the definitions, 400 stars: mismatches with r+s-M: half-open 0, closed 0
+ok   Maximum flow against enumeration, 6000 stars: mismatches 0; sweep: mismatches 0
+ok   Control (a = b allowed): the network fails: True
+ok   Weights, travel times 0..3, capacities 0..2, 1500 stars: best weight for every number of merges, mismatches 0
+ok   Remark 3: the matrix [[1, 1, 0], [0, 1, 1], [1, 0, 1]] has determinant 2
+ok   Closed intervals, reserving the common labels, 1000 stars: mismatches 0
+ok   Reduction, 162 formulas: mismatches 0, at most 2 labels per arc
+ok   One-sided reduction, 534 formulas, 257 unsatisfiable: mismatches 0, single outgoing labels: True
+ok   Reduction of Theorem 3, 522 formulas, 251 unsatisfiable: mismatches 0
+ok   One label on both sides, closed, 3000 stars: greedy mismatches 0
+ok   ALL OK
+ALL CHECKS PASSED

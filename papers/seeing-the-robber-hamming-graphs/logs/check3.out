@@ -1,0 +1,21 @@
+k=1: 4 counter states, 16 transitions, max <= 1 and sum <= 1 always
+k=2: 32 counter states, 320 transitions, max <= 3 and sum <= 4 always
+k=3: 107 counter states, 2140 transitions, max <= 5 and sum <= 7 always
+k=4: 252 counter states, 8820 transitions, max <= 7 and sum <= 10 always
+k=5: 490 counter states, 27440 transitions, max <= 9 and sum <= 13 always
+k=6: 844 counter states, 70896 transitions, max <= 11 and sum <= 16 always
+k=7: 1337 counter states, 160440 transitions, max <= 13 and sum <= 19 always
+k=8: 1992 counter states, 328680 transitions, max <= 15 and sum <= 22 always
+k=9: 2832 counter states, 623040 transitions, max <= 17 and sum <= 25 always
+k=10: 3880 counter states, 1109680 transitions, max <= 19 and sum <= 28 always
+k=11: 5159 counter states, 1877876 transitions, max <= 21 and sum <= 31 always
+k=12: 6692 counter states, 3044860 transitions, max <= 23 and sum <= 34 always
+k=1 n=3: 1500 cop walks of length 60, robber never seen
+k=2 n=6: 1500 cop walks of length 60, robber never seen
+k=3 n=9: 1500 cop walks of length 60, robber never seen
+k=5 n=15: 1500 cop walks of length 60, robber never seen
+k=8 n=24: 1500 cop walks of length 60, robber never seen
+control k=4 n=12: largest-counter rule fails at time 6; rule of Section 3: None
+control k=6 n=18: largest-counter rule fails at time 7; rule of Section 3: None
+control k=8 n=24: largest-counter rule fails at time 8; rule of Section 3: None
+all checks passed

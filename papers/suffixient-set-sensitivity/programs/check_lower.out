@@ -1,0 +1,16 @@
+m= 3  sre(W_m)=14 (6m-4=14)  chi(W_m)=14  ins:10 sub:10 dele:14 rot:12
+m= 4  sre(W_m)=20 (6m-4=20)  chi(W_m)=20  ins:14 sub:14 dele:18 rot:16
+m= 5  sre(W_m)=26 (6m-4=26)  chi(W_m)=26  ins:18 sub:18 dele:22 rot:20
+m= 6  sre(W_m)=32 (6m-4=32)  chi(W_m)=32  ins:22 sub:22 dele:26 rot:24
+m= 7  sre(W_m)=38 (6m-4=38)  chi(W_m)=38  ins:26 sub:26 dele:30 rot:28
+m= 8  sre(W_m)=44 (6m-4=44)  chi(W_m)=44  ins:30 sub:30 dele:34 rot:32
+m= 9  sre(W_m)=50 (6m-4=50)  chi(W_m)=50  ins:34 sub:34 dele:38 rot:36
+m=10  sre(W_m)=56 (6m-4=56)  chi(W_m)=56  ins:38 sub:38 dele:42 rot:40
+m=11  sre(W_m)=62 (6m-4=62)  chi(W_m)=62  ins:42 sub:42 dele:46 rot:44
+m=12  sre(W_m)=68 (6m-4=68)  chi(W_m)=68  ins:46 sub:46 dele:50 rot:48
+m=13  sre(W_m)=74 (6m-4=74)  chi(W_m)=74  ins:50 sub:50 dele:54 rot:52
+m=14  sre(W_m)=80 (6m-4=80)  chi(W_m)=80  ins:54 sub:54 dele:58 rot:56
+m=15  sre(W_m)=86 (6m-4=86)  chi(W_m)=86  ins:58 sub:58 dele:62 rot:60
+m=16  sre(W_m)=92 (6m-4=92)  chi(W_m)=92  ins:62 sub:62 dele:66 rot:64
+operation cases: 448 ; largest |L(V)|-2m: 1
+control: the bound |L(V)| <= 2m fails

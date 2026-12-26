@@ -1,0 +1,15 @@
+n=3 d=2: B=1, 2 values of i verified
+n=3 d=3: B=10, 11 values of i verified
+n=3 d=4: B=76, 77 values of i verified
+n=3 d=5: B=520, 521 values of i verified
+n=4 d=2: B=2, 3 values of i verified
+n=4 d=3: B=44, 45 values of i verified
+n=4 d=4: B=744, 108 values of i verified
+n=5 d=2: B=6, 7 values of i verified
+n=5 d=3: B=456, 457 values of i verified
+n=6 d=2: B=24, 25 values of i verified
+cycles verified: 1256
+control, one entry changed: accepted = False
+control n=4 d=3: tie at the join ignored -> rejected in 20 of 20 runs
+control n=3 d=4: tie at the join ignored -> rejected in 20 of 20 runs
+all checks passed

@@ -1,0 +1,10 @@
+control P2xP2 realisable
+control C3xP2 realisable
+control C3xC3 realisable
+control: 1000 connected Gallai graphs of random graphs, all found
+degree formula checked 251085 times; induced squares: common end 11580, commuting 93132
+grids P_m x P_n, 3<=m<=n<=7: none realisable
+cylinders C_m x P_n, 5<=m<=8, 3<=n<=8: none realisable
+tori C_m x C_n, 5<=m<=n<=8: none realisable
+cases credited to earlier work, C3 and C4 factors up to 8: none realisable
+targets rejected: 71

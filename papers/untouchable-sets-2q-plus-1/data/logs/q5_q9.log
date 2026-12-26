@@ -1,0 +1,5 @@
+2026年 12月26日 土曜日 14時14分23秒 JST
+PG(2,5): subsets of size 11 tested 84672315, untouchable 0
+PG(2,5): subsets of size 10 tested 44352165, untouchable 3565
+PG(2,5): subsets of size 12 tested 141120525, untouchable 111600
+q=9: |H|= 4 size 19 (2q+1=19) distribution [(0, 15), (2, 52), (3, 15), (4, 4), (5, 5)] tangent lines 0
