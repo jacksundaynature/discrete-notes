@@ -1,0 +1,9 @@
+constraints span 9 layers; used: 7
+layers 2 words 64
+layers 3 words 512
+layers 4 words 4096
+layers 5 words 25194
+layers 6 words 121015
+layers 7 words 759944
+KING period (-3, 3) states 120983 edges 759944 no cycle below 22/51: True rounds 25 max potential 174
+control with a target slightly above: rejected: True

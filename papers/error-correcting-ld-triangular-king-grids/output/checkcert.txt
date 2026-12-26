@@ -1,0 +1,4 @@
+KING window 26 cells, symmetries 4, constraints 80, admissible patterns 22731533
+density >= 523900000 / 1216800000 = 0.4305555556
+TRI window 27 cells, symmetries 6, constraints 184, admissible patterns 21645292
+density >= 1355940000 / 2770200000 = 0.4894736842

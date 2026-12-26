@@ -1,0 +1,4 @@
+KING cells 26 sym 4 admissible 22731533 min 31/72 0.4305555555555556 tight 190 gap 1523/1462500
+stacks of 6 windows: 272
+row lengths [272, 154, 140, 126, 112, 98, 84, 70, 56, 44, 36, 30] ... 0 EMPTY at 17 windows
+strict bound 8028706/18646875 0.43056576504105915
