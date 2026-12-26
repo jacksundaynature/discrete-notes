@@ -14,15 +14,17 @@ segments: cases 1860 wrong 0, discrete bit out of range 64 of 560
 sides: packings 14 wrong 0
 windows_21.txt: packings 7 wrong 0, Lambda [8, 8, 8]
 windows_57.txt: packings 7 wrong 0, Lambda [187, 187, 187]
-cells k 3: packings 2 wrong 0
-cells k 4: packings 3 wrong 0
-cells k 5: packings 2 wrong 0
+strip k 3: packings 2 wrong 0
+strip k 4: packings 3 wrong 0
+strip k 5: packings 2 wrong 0
 controls: removed bars detected 41 of 41
+ceiling m 2: D 36 n 16 value 16/9, windows missed [0, 0], one position left out: missed 4 to 7
+ceiling m 4: D 98 n 12 value 96/49, windows missed [0, 0], one position left out: missed 14 to 20
+ceiling m 6: D 289 n 16 value 576/289, windows missed [0, 0], one position left out: missed 30 to 42
 windows 21 patterns 90 S 30: minimum weight >= 12 proved, states 1051
 cover of weight 12 < 13
 windows 57 patterns 192 S 510: minimum weight >= 210 proved, states 188844
 cover of weight 210 < 211
-direction 1 has sum 100001, not 100000
 windows_111.txt: Lambda [150111, 150111, 150111]
 windows_111.txt: packings 12 wrong 0
 control for 111: one weight larger by 1, average correct: False
@@ -181,28 +183,43 @@ construction: k 2 to 60 wrong 0, removed bars detected 347 of 347
 lemma 11: blocked rows 4350 wrong 0
 lemmas 12 to 14: label sets 65647 wrong 0 0 0
 closed form: k 2 to 2999 wrong 0
-comparison: larger for 10 to 55, 57, 59: True
-k 10: 1.4925 1.2881 1.6304 1.9802
-k 20: 1.4981 1.4410 1.6086 1.9950
-k 30: 1.4992 1.5026 1.5920 1.9978
-k 40: 1.4995 1.5358 1.5795 1.9988
-k 50: 1.4997 1.5566 1.5694 1.9992
-k 60: 1.4998 1.5709 1.5623 1.9994
+comparison with the certificate of 57 windows only: larger for 10 to 55, 57, 59: True
+57 windows only, k 10: 1.4925 1.2881 1.6304 1.9802
+57 windows only, k 20: 1.4981 1.4410 1.6086 1.9950
+57 windows only, k 30: 1.4992 1.5026 1.5920 1.9978
+57 windows only, k 40: 1.4995 1.5358 1.5795 1.9988
+57 windows only, k 50: 1.4997 1.5566 1.5694 1.9992
+57 windows only, k 60: 1.4998 1.5709 1.5623 1.9994
 labels: k 2 to 60, r_k = D_k in 59 of 59 cases
 side_bars: k 2 to 20, d_k = D_k in 19 of 19 cases
 side_third: k 2 to 17, nothing below D_k in 16 of 16 cases
 k 5 r 10 D 12 DIFFERENT
 k 8 r 22 D 25 DIFFERENT
 k 13 r 46 D 51 DIFFERENT
-k 3 cells 61 S 100000: minimum weight >= 17769 proved, t(3) >= 53307/100000, largest layer 622894
-k 3: configuration of weight 17769 < 17770
-second program, k 3: EXACT_MIN 17769
-k 4 cells 61 S 100000: minimum weight >= 10184 proved, t(4) >= 1273/3125, largest layer 2733683
-k 4: configuration of weight 10184 < 10185
-second program, k 4: EXACT_MIN 10184
-k 5 cells 61 S 100000: minimum weight >= 6440 proved, t(5) >= 161/500, largest layer 2781727
-k 5: configuration of weight 6440 < 6441
-second program, k 5: EXACT_MIN 6440
+small k 3 H 3: states 416, value 37879.000 to 37879.000, accepted at 37878: True, refused at 37880: True
+small k 3 H 3: states 416, value 38716.976 to 38748.845, accepted at 38715: True, refused at 38749: True
+small k 3 H 3: states 416, value 32304.000 to 32304.000, accepted at 32303: True, refused at 32305: True
+small k 3 H 4: states 3122, value 63497.833 to 63497.833, accepted at 63496: True, refused at 63498: True
+small k 3 H 4: states 3122, value 16647.667 to 16647.667, accepted at 16646: True, refused at 16648: True
+small k 3 H 4: states 3122, value 63077.333 to 63077.333, accepted at 63076: True, refused at 63078: True
+small k 4 H 4: states 62140, value 23777.600 to 23777.600, accepted at 23776: True, refused at 23778: True
+strips from the definition: 7 of 7 as expected
+strip controls: 35 of 35 as expected
+built k 3 h 9 states 5714007 edges 358108612 bytes 359081497 states in all layers 182015623 largest 24508725
+k 3 h 9 states 5714007 largest 24508725
+gain over 60 columns 10859234 needed 10859220 ; live potentials 0..526847 ; states without infinite path 573507 depth 2
+k 3 h 9 states 5714007 transitions 1820168772 least slack 0 mu 180987 S 1000000 : OK, t(k) >= k*mu/S
+k 3 h 9 states 5714007 transitions 1820168772 least slack -1 mu 180988 S 1000000 : FAILS
+built k 4 h 8 states 16491494 edges 1005130937 bytes 1038958188 states in all layers 476856505 largest 82799070
+k 4 h 8 states 16491494 largest 82799070
+gain over 60 columns 6153840 needed 6153840 ; live potentials 0..649715 ; states without infinite path 2219479 depth 3
+k 4 h 8 states 16491494 transitions 3786594256 least slack 0 mu 102564 S 1000000 : OK, t(k) >= k*mu/S
+k 4 h 8 states 16491494 transitions 3786594256 least slack -1 mu 102565 S 1000000 : FAILS
+built k 5 h 7 states 10917116 edges 564700393 bytes 587427923 states in all layers 253062412 largest 59096277
+k 5 h 7 states 10917116 largest 59096277
+gain over 60 columns 3975890 needed 3975840 ; live potentials 0..731354 ; states without infinite path 1277921 depth 3
+k 5 h 7 states 10917116 transitions 1888568976 least slack 0 mu 66264 S 1000000 : OK, t(k) >= k*mu/S
+k 5 h 7 states 10917116 transitions 1888568976 least slack -1 mu 66265 S 1000000 : FAILS
 ----
 ok   packings: invalid 0, controls detected 140 of 140
 ok   lemma 5: cases 828 wrong 0, reversed bit detected 828
@@ -210,9 +227,12 @@ ok   segments: cases 1860 wrong 0, discrete bit out of range 64 of 560
 ok   sides: packings 14 wrong 0
 ok   windows_21.txt: packings 7 wrong 0, Lambda [8, 8, 8]
 ok   windows_57.txt: packings 7 wrong 0, Lambda [187, 187, 187]
-ok   cells k 3: packings 2 wrong 0
-ok   cells k 4: packings 3 wrong 0
-ok   cells k 5: packings 2 wrong 0
+ok   strip k 3: packings 2 wrong 0
+ok   strip k 4: packings 3 wrong 0
+ok   strip k 5: packings 2 wrong 0
+ok   ceiling m 2: D 36 n 16 value 16/9, windows missed [0, 0], one position left out: missed 4 to 7
+ok   ceiling m 4: D 98 n 12 value 96/49, windows missed [0, 0], one position left out: missed 14 to 20
+ok   ceiling m 6: D 289 n 16 value 576/289, windows missed [0, 0], one position left out: missed 30 to 42
 ok   controls: removed bars detected 41 of 41
 ok   windows 21 patterns 90 S 30: minimum weight >= 12 proved
 ok   cover of weight 12 < 13
@@ -251,12 +271,11 @@ ok   CANDIDATES 606 ZERO_POSITIONS 24 PATTERNS 552
 ok   THRESHOLD 106975 found=0
 ok   WITNESS cost=106975
 ok   M = 0: AssertionError: invalid pruning numbers
-ok   direction 1 has sum 100001, not 100000
 ok   construction: k 2 to 60 wrong 0, removed bars detected 347 of 347
 ok   lemma 11: blocked rows 4350 wrong 0
 ok   lemmas 12 to 14: label sets 65647 wrong 0 0 0
 ok   closed form: k 2 to 2999 wrong 0
-ok   comparison: larger for 10 to 55, 57, 59: True
+ok   comparison with the certificate of 57 windows only: larger for 10 to 55, 57, 59: True
 ok   labels: k 2 to 60, r_k = D_k in 59 of 59 cases
 ok   side_bars: k 2 to 20, d_k = D_k in 19 of 19 cases
 ok   side_third: k 2 to 17, nothing below D_k in 16 of 16 cases
@@ -287,13 +306,12 @@ ok   k=8 status=EXACT minimum=25
 ok   side k 9: no configuration of deficiency <= 29
 ok   side k 9: least deficiency 30
 ok   k=9 status=EXACT minimum=30
-ok   k 3 cells 61 S 100000: minimum weight >= 17769 proved
-ok   k 3: configuration of weight 17769 < 17770
-ok   second program, k 3: EXACT_MIN 17769
-ok   k 4 cells 61 S 100000: minimum weight >= 10184 proved
-ok   k 4: configuration of weight 10184 < 10185
-ok   second program, k 4: EXACT_MIN 10184
-ok   k 5 cells 61 S 100000: minimum weight >= 6440 proved
-ok   k 5: configuration of weight 6440 < 6441
-ok   second program, k 5: EXACT_MIN 6440
+ok   strips from the definition: 7 of 7 as expected
+ok   strip controls: 35 of 35 as expected
+ok   k 3 h 9 states 5714007 transitions 1820168772 least slack 0 mu 180987 S 1000000 : OK, t(k) >= k*mu/S
+ok   k 3 h 9 states 5714007 transitions 1820168772 least slack -1 mu 180988 S 1000000 : FAILS
+ok   k 4 h 8 states 16491494 transitions 3786594256 least slack 0 mu 102564 S 1000000 : OK, t(k) >= k*mu/S
+ok   k 4 h 8 states 16491494 transitions 3786594256 least slack -1 mu 102565 S 1000000 : FAILS
+ok   k 5 h 7 states 10917116 transitions 1888568976 least slack 0 mu 66264 S 1000000 : OK, t(k) >= k*mu/S
+ok   k 5 h 7 states 10917116 transitions 1888568976 least slack -1 mu 66265 S 1000000 : FAILS
 ALL CHECKS PASSED

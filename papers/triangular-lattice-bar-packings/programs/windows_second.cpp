@@ -1,4 +1,4 @@
-// Version of second.cpp for up to 192 windows: forward lists, linear pruning only.
+// Second program for Condition 2, called by windows_second.py, up to 192 windows: forward lists, linear pruning only.
 #include <iostream>
 #include <vector>
 #include <algorithm>

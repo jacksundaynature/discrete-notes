@@ -1,7 +1,8 @@
 """Checks for Section 8 (integers and fractions only).
 1. The bars of the construction are disjoint, block every window of R_k and have deficiency D_k (k <= 60). Control: leave out one bar.
 2. Lemma 11 on random sets of bars.  3. Lemmas 12-14 on random sets of labels (for Lemma 14 the stronger bound 12 F_{n+1}).
-4. Closed form of D_k.  5. The bound of Theorem 1(d) against Theorem 1(a) and Theorem 6."""
+4. Closed form of D_k.  5. The bound of Theorem 1(d) against Theorem 1(a) and Theorem 6 with the certificate of 57 windows only;
+   the comparison in the text, with all certificates, is in windows_m4.py."""
 import random
 from fractions import Fraction as Q
 F = [0, 1]
@@ -74,5 +75,5 @@ def six(k): q = (k+1)//2; return Q(210*k, 510*q*q+187*(2*q+k-1))
 def new(k): return Q(3*k, 2*k*k+2*k-1-D(k))
 assert all(six(k) == Q(420*k, 255*k*k+748*k-374) for k in range(2, 100, 2))
 G = [k for k in range(10, 61) if new(k) > max(a(k), six(k))]
-print('comparison: larger for 10 to 55, 57, 59:', G == list(range(10, 56))+[57, 59])
-for k in (10, 20, 30, 40, 50, 60): print('k %d:' % k, *['%.4f' % float(k*z) for z in (a(k), six(k), new(k), Q(2*k, k*k+1))])
+print('comparison with the certificate of 57 windows only: larger for 10 to 55, 57, 59:', G == list(range(10, 56))+[57, 59])
+for k in (10, 20, 30, 40, 50, 60): print('57 windows only, k %d:' % k, *['%.4f' % float(k*z) for z in (a(k), six(k), new(k), Q(2*k, k*k+1))])

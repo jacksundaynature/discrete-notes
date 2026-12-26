@@ -1,12 +1,12 @@
 # Sparse maximal packings of bars on the triangular lattice
 
-2026-12-25 (version 3). Version 3 improves the constant in Theorem 1(b) and Corollary 7 from $`28/17=1.647\ldots`$ to $`1.738912`$, with two larger certificates. Version 2 added Section 8 and Theorem 1(d): the growth of the numbers $`d_k`$ of Section 3, their values for $`k\le60`$, and better lower bounds for $`t(k)`$ for most $`k`$ between 10 and 59.
+2026-12-26 (version 4). Version 4 improves the lower bounds for $`t(3)`$, $`t(4)`$ and $`t(5)`$ with infinite strips in place of finite regions (Section 6), and shows a limit of the method of Section 4 (Proposition 15). Version 3 improved the constant in Theorem 1(b) and Corollary 7 from $`28/17=1.647\ldots`$ to $`1.738912`$, with two larger certificates. Version 2 added Section 8 and Theorem 1(d): the growth of the numbers $`d_k`$ of Section 3, their values for $`k\le60`$, and better lower bounds for $`t(k)`$ for most $`k`$ between 10 and 59.
 
-> **Status.** AMR-2026-070. Written by an AI system (Anthropic Claude). Theorem 1(b), (c), (d), Corollary 7 and Theorem 10(c) depend on exact finite computations. A second AI system (OpenAI Codex) reviewed working notes with the same results in five rounds, and parts of version 2 of this report in one more. The first review ([ANS-649](../../reviews/ANS-649-codex-tri1.md)) found Theorem 6 and the bounds of Theorem 1(a) proved, recomputed the certificate for 28/17 and the bound for $`k=3`$ with its own programs, and found a gap in the proof of Corollary 7: a formula for lattice points had been used for real points. It supplied a repair. The second review ([ANS-656](../../reviews/ANS-656-codex-tri-confirm.md)) found the repaired proof and the then new Proposition 3 correct, and recomputed the numbers $`d_k`$ for $`k\le9`$ with its own program. The third review ([ANS-660](../../reviews/ANS-660-codex-tri-dk.md)) is about the results of Section 8. It found one gap, in the proof of Lemma 14: the maxima of two functions had been checked only in a finite range. It supplied a repair, which is used here, and found the rest proved. It recomputed $`d_k`$ for $`k\le20`$ with its own program. This English report is a rearranged version of those notes. The fourth review ([ANS-666](../../reviews/ANS-666-codex-tri-v2-confirm.md)) is about a draft of version 2 of this text: Section 8, Theorem 1(d), and the descriptions of the reviews and changes. It found the theorems, proofs and numbers adequate and asked for one change of wording before the table in Section 8, which was made. The fifth review ([ANS-668](../../reviews/ANS-668-codex-tri-m4.md)) is about a working note with the certificate for $`m=4`$ and 111 windows in Section 4. It found the claims proved and recomputed the least weight with its own program, which it wrote before it opened ours. It also found that one of our two programs accepted invalid pruning numbers; this did not affect the result, and the program was corrected. The sixth review ([ANS-681](../../reviews/ANS-681-codex-tri-141.md)) is about the certificate with 141 windows and the program `windows_blocks.cpp`. It found the claims proved, again with its own program written first, and found that `windows_blocks.cpp` did not reject weights that are too large for its integers. This did not affect the result, and the program was corrected. The rest of the English text, including the changes of version 3, was not reviewed separately. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
+> **Status.** AMR-2026-070. Written by an AI system (Anthropic Claude). Theorem 1(b), (c), (d), Corollary 7, Theorem 10(c) and the numbers in Proposition 15 depend on exact finite computations. A second AI system (OpenAI Codex) reviewed working notes with the same results in several rounds, and parts of version 2 of this report in one more. The first review ([ANS-649](../../reviews/ANS-649-codex-tri1.md)) found Theorem 6 and the bounds of Theorem 1(a) proved, recomputed the certificate for 28/17 and the bound 0.53307 for $`k=3`$ of versions 1 to 3 with its own programs, and found a gap in the proof of Corollary 7: a formula for lattice points had been used for real points. It supplied a repair. The second review ([ANS-656](../../reviews/ANS-656-codex-tri-confirm.md)) found the repaired proof and the then new Proposition 3 correct, and recomputed the numbers $`d_k`$ for $`k\le9`$ with its own program. The third review ([ANS-660](../../reviews/ANS-660-codex-tri-dk.md)) is about the results of Section 8. It found one gap, in the proof of Lemma 14: the maxima of two functions had been checked only in a finite range. It supplied a repair, which is used here, and found the rest proved. It recomputed $`d_k`$ for $`k\le20`$ with its own program. This English report is a rearranged version of those notes. The fourth review ([ANS-666](../../reviews/ANS-666-codex-tri-v2-confirm.md)) is about a draft of version 2 of this text: Section 8, Theorem 1(d), and the descriptions of the reviews and changes. It found the theorems, proofs and numbers adequate and asked for one change of wording before the table in Section 8, which was made. The fifth review ([ANS-668](../../reviews/ANS-668-codex-tri-m4.md)) is about a working note with the certificate for $`m=4`$ and 111 windows in Section 4. It found the claims proved and recomputed the least weight with its own program, which it wrote before it opened ours. It also found that one of our two programs accepted invalid pruning numbers; this did not affect the result, and the program was corrected. The sixth review ([ANS-681](../../reviews/ANS-681-codex-tri-141.md)) is about the certificate with 141 windows and the program `windows_blocks.cpp`. It found the claims proved, again with its own program written first, and found that `windows_blocks.cpp` did not reject weights that are too large for its integers. This did not affect the result, and the program was corrected. The seventh review ([ANS-692](../../reviews/ANS-692-codex-tri-t3-ceiling.md)) is about two working notes, with the strip for $`k=3`$ in Section 6 and with Proposition 15. It found the reduction to the strip, the argument with potentials and Proposition 15 proved, the last with its own program. It could not run the computation for the strip of height 9, so the number for $`k=3`$ in Section 6 was not confirmed by it, and it found that the program that tests the potentials did not limit the number $`\mu`$. The program was corrected. The eighth review ([ANS-701](../../reviews/ANS-701-codex-strip-bounds.md)) is about Section 6 and Proposition 15 in this English text. It found both proved. It read the corrected program that tests the potentials and ran it on our three files of potentials for $`k=3,4,5`$, and all three were accepted, so the numbers of Section 6 are confirmed in this sense. It did not write a second program for these three computations, and it did not run the program that makes the files. For Proposition 15 it used a program of its own. Theorem 1(a), $`t(3)\ge1/2`$ and the upper bounds in Theorem 1(c) for $`k=3,4,5,6`$ are also proved in Lean, see Section 10; Theorem 1(b) and (d), the certificates and all lower bounds in the table of Theorem 1(c), Corollary 7, Section 8 and Proposition 15 are not. The ninth review ([ANS-711](../../reviews/ANS-711-codex-070-lean.md)) compared the definitions and the main theorems of the Lean file with this text and found them adequate; it did not run Lean. Some programs were changed after the reviews; Section 9 lists them. The rest of the English text of the changes of versions 3 and 4 was not reviewed separately. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
 
 ## Abstract
 
-Place bars of k consecutive cells, in the three directions of the triangular lattice, without overlap and so that no further bar can be added. Let t(k) be the infimum of the proportion of covered cells over periodic packings of this kind. We show 3k/(2k² + 1) ≤ t(k) ≤ 2k/(k² + 1) for every k ≥ 2, and liminf k·t(k) ≥ 1.738912. The second bound rests on a finite certificate that is checked by computer with integers. The value is determined only for k = 2, where t(2) = 2/3. For 3 ≤ k ≤ 9 we give a table of bounds; for example 0.53307 ≤ t(3) ≤ 5/9. For 10 ≤ k ≤ 60 there is a lower bound in terms of Fibonacci numbers, which comes from the exact solution of a problem about one side of a bar. The certificate for 1.738912 also gives a lower bound for a problem about unit segments in the plane from an earlier report.
+Place bars of k consecutive cells, in the three directions of the triangular lattice, without overlap and so that no further bar can be added. Let t(k) be the infimum of the proportion of covered cells over periodic packings of this kind. We show 3k/(2k² + 1) ≤ t(k) ≤ 2k/(k² + 1) for every k ≥ 2, and liminf k·t(k) ≥ 1.738912. The second bound rests on a finite certificate that is checked by computer with integers. The value is determined only for k = 2, where t(2) = 2/3. For 3 ≤ k ≤ 9 we give a table of bounds; for example 0.542961 ≤ t(3) ≤ 5/9. For 10 ≤ k ≤ 60 there is a lower bound in terms of Fibonacci numbers, which comes from the exact solution of a problem about one side of a bar. The certificate for 1.738912 also gives a lower bound for a problem about unit segments in the plane from an earlier report.
 
 ## 1 Definitions and results
 
@@ -38,9 +38,9 @@ which is larger than the bound in (a) exactly for even $`k\ge30`$.
 
 | $`k`$ | lower bound | from | upper bound | from |
 |---|---|---|---|---|
-| 3 | 0.53307 | Section 6 | 5/9 = 0.5556 | Section 7 |
-| 4 | 0.40736 | Section 6 | 4/9 = 0.4444 | Section 7 |
-| 5 | 0.3220 | Section 6 | 25/67 = 0.3731 | Section 7 |
+| 3 | 0.542961 | Section 6 | 5/9 = 0.5556 | Section 7 |
+| 4 | 0.410256 | Section 6 | 4/9 = 0.4444 | Section 7 |
+| 5 | 0.331320 | Section 6 | 25/67 = 0.3731 | Section 7 |
 | 6 | 18/67 = 0.2687 | Section 3 | 10/31 = 0.3226 | Section 7 |
 | 7 | 3/13 = 0.2308 | Section 3 | 7/25 = 0.2800 | (a) |
 | 8 | 12/59 = 0.2034 | Section 3 | 16/65 = 0.2462 | (a) |
@@ -198,23 +198,58 @@ For given $`d,x,y`$ each of the two values of $`e`$ belongs to a set of points $
 
 A window that crosses no segment of another direction lies in an open chord of length at most $`m`$, so it fills this chord. This happens only for $`p`$ in a set of measure 0. So for almost every $`p`$ the segments meet all windows in $`Q'`$, and by 2 their weights add up to at least $`T`$. The integral over $`p`$ of the weight of one segment is $`\frac S2+\frac S2=S`$. In the scaled plane there are $`\varrho/m^2`$ segments per unit of area. Hence $`\varrho S/m^2\ge T`$. ∎
 
-## 6 Finite regions
+## 6 Strips
 
-For $`k=3,4,5`$ the best lower bounds come from weights for bars in a fixed region, where we also use that the bars are disjoint. Let $`R`$ be a finite set of cells. A *configuration* in $`R`$ is a set of windows, each meeting $`R`$, that are disjoint inside $`R`$ and meet every window contained in $`R`$.
+For $`k=3,4,5`$ the best lower bounds come from weights for bars in an infinite strip, where we also use that the bars are disjoint. Let $`H\ge1`$ and
 
-**Proposition 8.** Let $`c(b)\ge0`$ be integers for the windows $`b`$ that meet $`R`$, with sum $`S\gt0`$ for each of the three directions, and let every configuration have weight at least $`T`$. Then $`t(k)\ge kT/S`$.
+$$\Sigma=\lbrace(x,y)\in\mathbb Z^2:0\le y\le H-1\rbrace.$$
 
-*Proof.* For every $`p\in\mathbb Z^2`$ the bars of a maximal packing that meet $`p+R`$ form a configuration, translated by $`p`$. The average of its weight over $`p`$ is $`S(h_1+h_2+h_3)`$. ∎
+A *configuration* in $`\Sigma`$ is a set of windows, each meeting $`\Sigma`$, that are disjoint inside $`\Sigma`$ and meet every window contained in $`\Sigma`$. A window of direction $`v_1`$ in the row $`y`$ gets the weight $`a(y)`$. A window of direction $`v_2`$ or $`v_3`$ whose lowest cell is in the row $`s`$ gets the weight $`b(s)`$; if it meets $`\Sigma`$, then $`-(k-1)\le s\le H-1`$. The numbers $`a(y)`$ and $`b(s)`$ are nonnegative integers with
 
-**Computation.** Let $`R`$ be the hexagon $`\vert x\vert,\vert y\vert,\vert x-y\vert\le4`$ with 61 cells, and $`S=100000`$. For the weights in the files `data/cells_k3.txt`, `cells_k4.txt` and `cells_k5.txt` the least weight of a configuration is as follows (`programs/cells.cpp`, exhaustive, with integers).
+$$\sum_{y=0}^{H-1}a(y)=\sum_{s=-(k-1)}^{H-1}b(s)=S\gt0.$$
 
-| $`k`$ | $`T`$ | $`kT/S`$ |
-|---|---|---|
-| 3 | 17769 | 0.53307 |
-| 4 | 10184 | 0.40736 |
-| 5 | 6440 | 0.32200 |
+The *first column* of a window is the least $`x`$ of its cells in $`\Sigma`$.
 
-For $`k=6`$ the same region gave 0.2574, which is less than the bound of Section 3. A linear program in floating-point arithmetic suggests that other weights on the same region would improve these bounds by at most about 0.0002. So a substantial improvement would probably need a larger region or another method.
+**States.** We fill the columns $`x=0,1,2,\dots`$ one after another with the windows whose first column is $`x`$. The *state* before the column $`x`$ consists of
+
+- the cells of $`\Sigma`$ in the columns $`\ge x`$ that are covered by windows with first column $`\lt x`$, and
+- for each row $`y`$ the number of consecutive uncovered cells $`(x-1,y),(x-2,y),\dots`$ and the number of consecutive uncovered cells $`(x-1,y-1),(x-2,y-2),\dots`$ in $`\Sigma`$, counted only in the columns $`\ge0`$.
+
+The position $`x`$ itself is not part of the state. A *transition* of weight $`c`$ leads from a state to the next one. It consists of a choice of windows with first column $`x`$, of total weight $`c`$, that are disjoint inside $`\Sigma`$ from each other and from the cells covered before, such that afterwards every window that is contained in $`\Sigma`$, lies in the columns $`\ge0`$ and has its last cell in the column $`x`$ contains a covered cell. Then all the numbers are at most $`k-1`$, so there are finitely many states. Let $`s_0`$ be the state before the column 0, with no covered cells and all numbers 0, and let $`\mathcal S`$ be the set of all states that can be reached from $`s_0`$.
+
+**Proposition 8.** Let $`\mu`$ be a positive integer and $`p:\mathcal S\to\mathbb Z`$ a function with
+
+$$p(s)+\mu\le c+p(t)$$
+
+for every transition of weight $`c`$ from a state $`s\in\mathcal S`$ to a state $`t`$. Then $`t(k)\ge k\mu/S`$.
+
+*Proof.* Take a periodic maximal packing with density $`D=kh`$, and $`L,M\ge1`$ such that $`(L,0)`$ and $`(0,M)`$ are periods. For $`0\le v\lt M`$ the bars that meet $`\Sigma+(0,v)`$ form, after a translation, a configuration in $`\Sigma`$ with the period $`(L,0)`$. Consider its average weight per column, where a bar is counted in its first column. The average of these numbers over $`v`$ is $`S(h_1+h_2+h_3)=Sh`$. So it is enough to show that every configuration $`C`$ with period $`(L,0)`$ has average weight at least $`\mu`$ per column.
+
+*Reaching the states of* $`C`$. Remove from $`C`$ all windows with first column $`\lt0`$. They cover cells only in the columns $`\le k-2`$. If a window that is contained in $`\Sigma`$ and lies in the columns $`\ge0`$ meets no window any more, then it met one of the removed windows, so it lies in the columns $`\le2k-3`$. As long as there is such a window, add it to the set. This ends after finitely many steps. The result is a filling of the columns $`\ge0`$ that starts with $`s_0`$, and it has the same windows as $`C`$ from the first column $`2k-2`$ on. A state depends only on the cells and windows in the preceding $`k-1`$ columns, so from the column $`3k`$ on the states are those of $`C`$. Hence these states are in $`\mathcal S`$.
+
+*Average.* Add the inequalities for $`N`$ consecutive columns of $`C`$, from a state $`s`$ to a state $`t`$. The weight of these columns is at least $`N\mu+p(s)-p(t)`$. Since $`p`$ takes finitely many values, the average weight is at least $`\mu`$. ∎
+
+This is the usual way to bound the least mean weight of a cycle in a finite directed graph from below, see [K].
+
+**Computation.** We use the following weights, with $`S=1000000`$. They are symmetric: $`a(y)=a(H-1-y)`$ and $`b(s)=b(H-k-s)`$.
+
+| $`k`$ | $`H`$ | $`a(0),a(1),\dots`$ (first half) | $`b(-k+1),b(-k+2),\dots`$ (first half) |
+|---|---|---|---|
+| 3 | 9 | 33540, 75418, 124906, 176359, 179554 | 16001, 40791, 75688, 122317, 158337, 173732 |
+| 4 | 8 | 74558, 61016, 196023, 168403 | 25641, 41751, 87123, 115385, 143646, 172908 |
+| 5 | 7 | 65079, 129449, 191140, 228664 | 24096, 51205, 84337, 117470, 147590, 150604 |
+
+The program `strip.cpp` computes a function $`p`$, and `strip_check.cpp` tests the inequality of Proposition 8 for all states and all transitions, with integers. The numbers of states and transitions are those of the program, which uses the smaller states described below and counts a few transitions twice.
+
+| $`k`$ | $`H`$ | states | transitions | $`\mu`$ | $`t(k)\ge k\mu/S`$ |
+|---|---|---|---|---|---|
+| 3 | 9 | 5714007 | 1820168772 | 180987 | 0.542961 |
+| 4 | 8 | 16491494 | 3786594256 | 102564 | 0.410256 |
+| 5 | 7 | 10917116 | 1888568976 | 66264 | 0.331320 |
+
+*Smaller states.* The programs store for each row $`y`$ whether the cell $`(x,y)`$ is already covered. If it is, they store only the direction of its window and the number of cells of this window in later columns; if not, they store the two numbers of uncovered cells. They replace the number of uncovered cells $`(x-1,y-1),(x-2,y-2),\dots`$ by 0 if no window of direction $`v_3`$ that starts in one of them and contains $`(x,y)`$ is contained in $`\Sigma`$, because then it is not needed for any condition. Every transition between states gives a transition of the same weight between the smaller states. So a function on the smaller states with the inequality of Proposition 8 gives one on $`\mathcal S`$.
+
+*Comparison with finite regions.* Versions 1 to 3 of this report used weights for the windows that meet a finite set $`R`$, the hexagon $`\vert x\vert,\vert y\vert,\vert x-y\vert\le4`$ with 61 cells, and gave 0.53307, 0.40736 and 0.32200 for $`k=3,4,5`$. A strip is never weaker than a finite set of the same height. Indeed, let $`R\subset\Sigma`$, let $`c`$ be nonnegative integer weights with sum $`S`$ for each direction, and let the windows of every configuration that meet $`R`$ have total weight at least $`T`$. Apply this to all translates of $`R`$ by $`(u,0)`$ and add. The sums of $`c`$ over horizontal translates are weights for the strip, possibly with different $`b_2`$ and $`b_3`$ for the directions $`v_2`$ and $`v_3`$, for which the average weight per column is at least $`T`$. The map $`(x,y)\mapsto(y-x,y)`$ preserves $`\Sigma`$ and the lowest rows, and it exchanges the directions $`v_2`$ and $`v_3`$ up to sign. So the weights $`2a`$ and $`b_2+b_3`$, with the sum $`2S`$, give at least $`2T`$. The hexagon has height 9.
 
 ## 7 Upper bounds
 
@@ -347,7 +382,9 @@ For $`k\le20`$ two programs that search over the bars themselves and do not use 
 | Lemma 5 and the table in Section 5 | `lemma.py`: 828 and 1860 cases against the definition | the reviewer's own programs: 984 and 2646 cases (ANS-649), and for $`m=4`$ 10680 and 1440 cases (ANS-668) |
 | Condition 2 for the two certificates of Section 4 with $`m=2`$ | `windows.cpp` | the reviewer's own program (ANS-649) |
 | Condition 2 for the certificate with 111 windows | `windows_any.cpp`; `windows_blocks.cpp`; `windows_second.py` with `windows_second.cpp`: the windows that a position meets are computed from crossings of real segments, and the search uses another order | `windows_third.cpp`, written by the reviewer before opening our programs (ANS-668) |
-| Least weights of Section 6 | `cells.cpp` | `cells_second.cpp`, written by the reviewer; the reviewer completed $`k=3`$, and we ran the same program for $`k=3,4,5`$ |
+| The inequalities of Proposition 8 for $`k=3,4,5`$ | `strip_check.cpp`, with the functions $`p`$ from `strip.cpp` | no second program; the reviewer read `strip_check.cpp` and ran it on our three files, with the same numbers of states and transitions (ANS-701) |
+| The transitions in Section 6 for small heights | `strip_small.py`: the least average weight for $`(k,H)=(3,3),(3,4),(4,4)`$ and random weights, with states taken directly from the definition | the reviewer's own program, all transitions for $`k=3`$ and $`H=3,4`$ (ANS-692) |
+| The families in Proposition 15 | `ceilings.py`, with cells, for $`q=3,4`$ | the reviewer's own programs, $`q=4`$ (ANS-692) and $`q=2,3,4`$ (ANS-701) |
 | Values of $`d_k`$ in Section 3 | `side.cpp` | `side_second.cpp`, written by the reviewer, a different search (ANS-656); it gives the same values for $`2\le k\le9`$ |
 | Theorem 10(c) | `labels.cpp`, $`2\le k\le60`$ | `side_bars.cpp`, $`2\le k\le20`$, and `side_third.py`, written by the reviewer (ANS-660): two searches over the bars; the reviewer ran the second for $`2\le k\le20`$, `run_checks.sh` for $`2\le k\le17`$ |
 | Section 8: the construction for $`k\le60`$, Lemmas 11 to 14 on random examples, the comparison in Theorem 1(d) | `one_side.py` | the reviewer's own programs for the construction and the comparison (ANS-660) |
@@ -356,38 +393,66 @@ For $`k\le20`$ two programs that search over the bars themselves and do not use 
 | Lemma 2, Theorem 6, Propositions 3 and 8 on known packings | `inequalities.py`; `windows_m4.py` for $`m=4`$ | |
 | The comparisons of the bounds for $`m=4`$ with the others, for $`k\lt3000`$ and $`k\le60`$ | `windows_m4.py` | the reviewer's own programs, for 111 windows (ANS-668) and for 141 windows with (a) and with the bound from 57 windows (ANS-681) |
 
-*How the exhaustive programs save work.* `windows.cpp`, `windows_any.cpp`, `windows_second.cpp`, `windows_third.cpp`, `windows_fourth.cpp` and `cells.cpp` discard a state if a linear lower bound for the remaining weight shows that it cannot lead to a total below $`T`$. The coefficients of these bounds come from linear programs in floating-point arithmetic, rounded to integers. They are read from the files `data/*_dual.txt`, and the programs check with integers that they are valid. The programs for $`m=4`$ read the same files of coefficients.
+*How the exhaustive programs save work.* `windows.cpp`, `windows_any.cpp`, `windows_second.cpp`, `windows_third.cpp` and `windows_fourth.cpp` discard a state if a linear lower bound for the remaining weight shows that it cannot lead to a total below $`T`$. The coefficients of these bounds come from linear programs in floating-point arithmetic, rounded to integers. They are read from the files `data/*_dual.txt`, and the programs check with integers that they are valid. The programs for $`m=4`$ read the same files of coefficients.
 
 *Blocks.* `windows_blocks.cpp` uses a stronger bound. The windows are divided into blocks. For each position $`b`$ of weight $`c_b`$ and each block $`A`$ take an integer $`c_b^A\ge0`$, with $`\sum_Ac_b^A\le Mc_b`$. For a set $`U`$ of windows in $`A`$ let $`f_A(U)`$ be the least sum of the numbers $`c_b^A`$ over a family of positions that meets all windows in $`U`$. If a family meets all windows of a set $`U`$, then $`M`$ times its weight is at least $`\sum_Af_A(U\cap A)`$, because the family meets $`U\cap A`$ for every $`A`$. The program computes the tables $`f_A`$ for all subsets of blocks of at most 21 windows. It takes $`c_b^A`$ at least as large, up to rounding, as the sum of the coefficients of the windows in $`A`$ that $`b`$ meets, so the bound is about as good as the linear one or better. For 111 windows it leaves 3.5 million states instead of 6.4 million. `side.cpp` and `side_bars.cpp` discard only states whose deficiency is already too large.
 
-*Controls.* With $`T+1`$ in place of $`T`$ the programs report a cheaper family, so the values $`T`$ are exact for the given weights. With one weight changed, the certificates are rejected. If 3000 units of weight are moved between two positions of the certificate with $`m=4`$, so that the sums stay $`S`$, `windows_any.cpp`, `windows_blocks.cpp` and `windows_second.cpp` find a family of weight 103976. The programs compare sums of coefficients with $`M`$ times a weight. With $`M=0`$ and all coefficients 0 these inequalities hold and every state would be discarded; our programs reject this input. `windows_blocks.cpp` also rejects an example of the reviewer with weights $`2^{31}`$ (ANS-681). If one bar is removed from any of the packings, `packings.py` reports an empty window, and the same holds for the bars of Section 8 for $`k\le60`$. With $`u+w\ge t`$ in place of $`u+w\ge t+1`$ in (A), `labels.cpp` gives 10, 22 and 46 for $`k=5,8,13`$ instead of 12, 25 and 51.
+*Programs changed after a review.* The following programs are not exactly the ones that the reviewers saw.
 
-The weights were found by cutting-plane methods with floating-point linear programming; the families came from integer programming, and for $`m=4`$ from a heuristic search and dynamic programming. Nothing in the proofs depends on how they were found, and the search programs are not included.
+- `windows_blocks.cpp` and `windows_second.cpp`: tests of the ranges of the input were added after ANS-681.
+- `windows_blocks.py`: rewritten after ANS-681, without NumPy.
+- `windows_second.py`: corrected after ANS-668. ANS-681 saw the same correction in a program with another description at the beginning.
+- `windows_m4.py`: the present form was not given to a reviewer.
+- `strip_check.cpp`: ANS-692 saw an earlier program for $`k=3`$ only, with another encoding of the states and without the limit $`\mu\le HS`$. ANS-701 saw the present program under the name `checkk.cpp`; only this name, in a comment and in a message, is different.
+
+*Strips.* `strip_check.cpp` does not use the graph of `strip.cpp`. It reads the list of states with the values of $`p`$, produces all transitions from each state itself, column by column, and stops with an error if $`s_0`$ or the end of a transition is not in the list. Both programs are ours. It accepts only $`1\le\mu\le HS`$; with the other limits for the input no integer can overflow. The proof needs only `strip_check.cpp`: it does not matter how the files with the functions $`p`$ were made. These files are not included, because they have 69, 198 and 131 MB (57 MB together when compressed). `run_checks.sh` makes such files again, tests them and deletes them; for $`k=5`$ its file is not the one that the reviewer tested, because it uses another number of sweeps. `README.md` has the SHA-256 values of the files that the reviewer tested and the commands to make the same files.
+
+*Controls.* With $`T+1`$ in place of $`T`$ the programs report a cheaper family, so the values $`T`$ are exact for the given weights. With $`\mu+1`$ in place of $`\mu`$ and the same function $`p`$, `strip_check.cpp` reports a failure. The program `strip_controls.py` gives it 34 wrong inputs for a smaller certificate, and all of them are refused. With one weight changed, the certificates are rejected. If 3000 units of weight are moved between two positions of the certificate with $`m=4`$, so that the sums stay $`S`$, `windows_any.cpp`, `windows_blocks.cpp` and `windows_second.cpp` find a family of weight 103976. The programs compare sums of coefficients with $`M`$ times a weight. With $`M=0`$ and all coefficients 0 these inequalities hold and every state would be discarded; our programs reject this input. `windows_blocks.cpp` also rejects an example of the reviewer with weights $`2^{31}`$ (ANS-681). If one bar is removed from any of the packings, `packings.py` reports an empty window, and the same holds for the bars of Section 8 for $`k\le60`$. If one position is left out of a family in Proposition 15, some windows are missed. With $`u+w\ge t`$ in place of $`u+w\ge t+1`$ in (A), `labels.cpp` gives 10, 22 and 46 for $`k=5,8,13`$ instead of 12, 25 and 51.
+
+The weights were found by cutting-plane methods with floating-point linear programming; the families came from integer programming, and for $`m=4`$ from a heuristic search and dynamic programming. For Section 6 the cutting planes came from cycles of the graph of states. Nothing in the proofs depends on how they were found, and the search programs are not included.
 
 ## 10 What is not shown
 
 - *Exact values.* We do not know $`t(k)`$ for any $`k\ge3`$. In particular we do not know whether $`t(3)=5/9`$. By Lemma 2 this is equivalent to an average deficiency $`\Delta\ge13.6`$ in every maximal packing; Section 3 gives $`\Delta\ge10`$.
 - *One side of a bar.* We do not know whether $`d_k=D_k`$ for every $`k`$.
 - *The limit.* We do not know whether $`k\cdot t(k)`$ converges, or whether the limit is 2. We guess that it is.
-- *The method of Section 4.* We have approximate upper bounds for what a certificate can give, from floating-point linear programs that use only families found so far: for the 111 windows of $`Q_3`$ about 1.69 with $`m=2`$ and about 1.7116 with $`m=4`$, and for the 141 windows of $`Q'`$ about 1.7391. These numbers are not proved. They suggest that a proof of the value 2 needs larger sets $`Q`$ or a different idea. AMR-2026-044, Section 8, explains why a comparison of single cells of a dissection cannot give 2 either.
+- *The method of Section 4.* For fixed $`m`$ it cannot give 2 if $`m\in\lbrace2,4,6\rbrace`$, see Proposition 15 below. The certificates found are further away. We have approximate upper bounds for what a certificate can give, from floating-point linear programs that use only families found so far: for the 111 windows of $`Q_3`$ about 1.69 with $`m=2`$ and about 1.7116 with $`m=4`$, for the 141 windows of $`Q'`$ about 1.7391, and for the 183 windows of $`Q_4`$ with $`m=4`$ about 1.749. These numbers are not proved. AMR-2026-044, Section 8, explains why a comparison of single cells of a dissection cannot give 2 either.
+- *The method of Section 6.* Linear programs of the same kind suggest that other weights for the same heights cannot give more than about 0.5433, 0.4103 and 0.3313 for $`k=3,4,5`$. We did not compute larger heights, because they need more memory than we allowed (3 GB).
 - *The cubic lattice.* The lower bounds here do not apply to $`\delta_3(k)`$.
-- *Formal proof.* Nothing in this report has been checked in a proof assistant.
+- *Formal proof.* Theorem 1(a), $`t(3)\ge1/2`$ (Corollary 4), Proposition 9 and the upper bounds for $`k=3,4,5,6`$ in the table of Theorem 1(c) are also proved in Lean 4 with Mathlib ([lean/README.md](lean/README.md)). The two lower bounds, $`3k/(2k^2+1)`$ for $`k\ge2`$ and $`1/2`$ for $`k=3`$, are proved there for every maximal packing, periodic or not. The rest has not been checked in a proof assistant, in particular Theorem 1(b) and (d), the certificates and all lower bounds in the table of Theorem 1(c), Corollary 7, Section 8 and Proposition 15. So the better bounds $`0.542961`$, $`0.410256`$ and $`0.331320`$ for $`k=3,4,5`$ are not in Lean.
+
+**A limit for certificates.** For $`z=(u,v)\in\mathbb Z^2`$ let $`\tau_z`$ be the translation $`W_t(i,j)\mapsto W_t(i+u,j+v)`$. By the table of Lemma 5 it acts on the positions by
+
+$$(1,e,x,y)\mapsto(1,e,x+u,y+v),\quad(2,e,x,y)\mapsto(2,e,x+v,y+u),\quad(3,e,x,y)\mapsto(3,e,x+u-v,y+v).$$
+
+**Proposition 15** (computer-assisted). Let $`\Gamma\subset\mathbb Z^2`$ be a lattice of index $`D`$, and let $`p_1,\dots,p_n`$ be positions such that every window $`W_t(i,j)`$ meets one of the positions $`\tau_zp_j`$ with $`z\in\Gamma`$. Then $`m^2T/S\le m^2n/D`$ for every certificate with this $`m`$, for every finite set $`Q`$. In particular
+
+$$\frac{m^2T}S\le\frac{16}9\ (m=2),\qquad\frac{m^2T}S\le\frac{96}{49}\ (m=4),\qquad\frac{m^2T}S\le\frac{576}{289}\ (m=6).$$
+
+*Proof.* Let $`F`$ be the family of all $`\tau_zp_j`$ with $`z\in\Gamma`$ and $`1\le j\le n`$. For every $`r\in\mathbb Z^2`$ the family $`\tau_rF`$ meets all windows, in particular those in $`Q`$, so its weights add up to at least $`T`$. Add these inequalities for $`D`$ representatives $`r`$ of $`\mathbb Z^2/\Gamma`$. For fixed $`j`$ the positions $`\tau_{r+z}p_j`$ run through all positions with the same $`(d,e)`$ exactly once, and their weights add up to $`S`$. Hence $`nS\ge DT`$.
+
+The file `data/ceilings.json` has such families with $`(m,D,n)=(2,36,16),(4,98,12),(6,289,16)`$. The program `ceilings.py` checks them. ∎
+
+The bars of such a family may overlap, so Proposition 15 says nothing about $`t(k)`$. The families were found by a random search, and smaller values of $`n/D`$ may exist.
 
 ## 11 Earlier work and searches
 
 Maximal packings of small density are also called *clumsy packings*. Gyárfás, Lehel and Tuza [GLT] studied dominoes in the plane, Goddard [G] bars in the plane, and Walzer, Axenovich and Ueckerdt [WAU] sets of polyominoes. After a linear map, bars in three directions are sets of cells in the square lattice, but the bars of direction $`v_3`$ are not connected there. Random deposition of rods on the triangular lattice has been studied in physics, for example in arXiv:1703.07680; as far as we could see from search results, it asks for typical and not for smallest densities.
 
-On 2026-12-25 we made seven web searches and thirteen queries to the index DataCite, with combinations of "clumsy packing", "maximal packing", "bars", "k-mers", "triangular lattice", "jammed", "minimum density" and "line segments". None of them found a bound for $`t(k)`$. The searches were not exhaustive, and we read only the summaries that they returned. For version 2 we made two more web searches and eight more queries, also with "Fibonacci" and "golden ratio"; none of them found a bound of the kind of Section 8. We do not claim that the results are new.
+On 2026-12-25 we made seven web searches and thirteen queries to the index DataCite, with combinations of "clumsy packing", "maximal packing", "bars", "k-mers", "triangular lattice", "jammed", "minimum density" and "line segments". None of them found a bound for $`t(k)`$. The searches were not exhaustive, and we read only the summaries that they returned. For version 2 we made two more web searches and eight more queries, also with "Fibonacci" and "golden ratio"; none of them found a bound of the kind of Section 8. For version 4 we made four more queries to DataCite, and the reviewer searched the web (ANS-692); no bound for $`t(3)`$, $`t(4)`$ or $`t(5)`$ was found. We do not claim that the results are new.
 
 ## 12 Provenance
 
-- The question, the proofs, the programs except `cells_second.cpp`, `side_second.cpp`, `side_third.py`, `windows_third.cpp` and `windows_fourth.cpp`, the packing for $`k=3`$ and this text: Claude.
-- The corrected formulas for real starting points in Section 5, the programs `cells_second.cpp` and the second check of the certificates of Section 4: Codex (ANS-649).
+- The question, the proofs, the programs except `side_second.cpp`, `side_third.py`, `windows_third.cpp` and `windows_fourth.cpp`, the packing for $`k=3`$ and this text: Claude.
+- The corrected formulas for real starting points in Section 5, and the second check of the certificates of Section 4 with $`m=2`$: Codex (ANS-649).
 - Confirmation of Proposition 3 and of the final proof of Corollary 7, and the program `side_second.cpp`: Codex (ANS-656).
 - The part "The two maxima" in the proof of Lemma 14 and the program `side_third.py`: Codex (ANS-660).
 - Confirmation of Section 8 and Theorem 1(d) in this text, and the wording of the two sentences before the table in Section 8: Codex (ANS-666).
 - The program `windows_third.cpp`, the check that Lemma 5, Theorem 6 and Corollary 7 apply with $`m=4`$, and the discovery of the missing test in `windows_second.py`: Codex (ANS-668).
 - The program `windows_fourth.cpp`, the proof check for the set $`Q'`$ and the discovery of the missing range test in `windows_blocks.cpp`: Codex (ANS-681).
+- The proof check for Proposition 8 with $`k=3`$ and for Proposition 15, the averaging over $`v_2`$ and $`v_3`$ in the comparison with finite regions, the formulas for $`\tau_z`$, the check of the families with its own program, and the discovery of the missing limit for $`\mu`$: Codex (ANS-692).
+- The confirmation of Section 6 and Proposition 15 in this text, the check that no integer in `strip_check.cpp` can overflow, and the second run of this program for $`k=3,4,5`$: Codex (ANS-701).
+- The Lean file: Claude. The comparison of its definitions and main theorems with this text: Codex (ANS-711).
 
 ## Appendix: the certificate with 57 windows
 
@@ -409,12 +474,14 @@ The set $`Q_2`$ and the weights are invariant under the 12 symmetries of the lat
 
 - [G] W. Goddard, Mistilings with dominoes, *Discrete Mathematics* 137 (1995), 361–365.
 - [GLT] A. Gyárfás, J. Lehel, Zs. Tuza, Clumsy packing of dominoes, *Discrete Mathematics* 71 (1988), 33–46.
+- [K] R. M. Karp, A characterization of the minimum cycle mean in a digraph, *Discrete Mathematics* 23 (1978), 309–311.
 - [WAU] S. Walzer, M. Axenovich, T. Ueckerdt, Packing polyominoes clumsily, *Computational Geometry* 47 (2014), 52–60. <https://doi.org/10.1016/j.comgeo.2013.08.011>.
 
-These papers are quoted as in AMR-2026-044; we did not read them again for this report.
+The papers [G], [GLT] and [WAU] are quoted as in AMR-2026-044, and [K] as in ANS-692; we did not read them for this report.
 
 ## Changes
 
 - 2026-12-25 (version 1): first version.
 - 2026-12-25 (version 2): Theorem 1(d) and Section 8 are new; the old Sections 8 to 11 are now Sections 9 to 12. The numbers of the earlier theorems and all earlier results are unchanged.
 - 2026-12-25 (version 3): certificates with $`m=4`$ and 111 and 141 windows. The constant in Theorem 1(b) and Corollary 7 is $`54341/31250=1.738912`$ instead of $`28/17`$, and Theorem 1(b) has a second explicit bound. The comparison after Theorem 1(d), the table in Section 8 (last row) and the remark on the method in Section 10 are changed accordingly. The numbers of the theorems are unchanged.
+- 2026-12-26 (version 4): Section 6 uses strips instead of a finite region. The lower bounds for $`k=3,4,5`$ are 0.542961, 0.410256 and 0.331320 instead of 0.53307, 0.40736 and 0.32200. Proposition 8 is a new statement; the old one, its programs `cells.cpp` and `cells_second.cpp` and its data are only in the earlier versions. Proposition 15 is new. The folder `lean/` is new, with Lean proofs of Theorem 1(a), $`t(3)\ge1/2`$, Proposition 9 and four upper bounds of Theorem 1(c). Section 9 lists the programs that were changed after a review. The output of `one_side.py` now says that its comparison uses only the certificate with 57 windows, and a comment in `windows_second.cpp` was corrected. All other results are unchanged.

@@ -2,7 +2,7 @@
 1. Lemma 2 (the identity) and the deficiency of each side >= d_k.
 2. Theorem 6: for every translate p the weights of the bars that meet windows of Q, plus the weights for the missed windows, are >= T;
    the average of the first part is q^2 S per bar.
-3. Proposition 8: for every translate the weight is >= T; the average is S per bar.
+3. Proposition 8: the average weight per column of the strip, counted over one period and all heights, is S per bar, and at least mu in each strip.
 Control: with one bar removed the packing is no longer maximal."""
 import os
 from fractions import Fraction as F
@@ -66,15 +66,18 @@ def windows(name, T):
         n += 1; bad += not (low >= T and tot == q*q*S*len(B))
     print('%s: packings %d wrong %d, Lambda %s' % (name, n, bad, [sum(v for w, v in lam.items() if w[0] == t) for t in V]))
 
-def cells(k, T):
-    L = [tuple(map(int, l.split())) for l in open(os.path.join(HERE, '..', 'data', 'cells_k%d.txt' % k))]; S = L[0][2]; n = bad = 0
-    for K, N, a, B in P:
-        if K != k: continue
-        v = [sum(c for d, x, y, c in L[1:] if (d, (p+x+a*y) % N) in B) for p in range(N)]
-        n += 1; bad += not (min(v) >= T and sum(v) == S*len(B))
-    print('cells k %d: packings %d wrong %d' % (k, n, bad))
+def strip(k):
+    L = [list(map(int, l.split())) for l in open(os.path.join(HERE, '..', 'data', 'strip_k%d.txt' % k))]; (K, H, S, mu), A, W = L; n = bad = 0
+    assert K == k and len(A) == H and len(W) == H+k-1
+    for kk, N, a, B in P:
+        if kk != k: continue
+        # the strip 0 <= y < H shifted by p: bars of direction 1 in row y, bars of directions 2, 3 with lowest row s, first cells in the columns 0..N-1
+        v = [sum(A[y]*((1, (p+x+a*y) % N) in B) for x in range(N) for y in range(H))
+             + sum(W[s+k-1]*((d, (p+x+a*s) % N) in B) for x in range(N) for s in range(1-k, H) for d in (2, 3)) for p in range(0, N*a, a)]
+        n += 1; bad += not (all(c >= mu*N for c in v) and sum(v) == N*S*len(B))
+    print('strip k %d: packings %d wrong %d' % (k, n, bad))
 
 windows('windows_21.txt', 12); windows('windows_57.txt', 210)
-cells(3, 17769); cells(4, 10184); cells(5, 6440)
+strip(3); strip(4); strip(5)
 c = [not maximal(k, n, a, B[:j]+B[j+1:]) for k, n, a, B in P for j in range(len(B))]
 print('controls: removed bars detected %d of %d' % (sum(c), len(c)))
