@@ -1,0 +1,45 @@
+a+b = 141..160
+example F1+E>L0: (32,109,2) sigma -1 L0 4 F1+E 6 kappa 3 Delta 24 Lambda 66
+example F1+E>L0: (49,92,10) sigma -1 L0 10 F1+E 19 kappa 3 Delta 4 Lambda 63
+example F1+E>L0: (52,89,9) sigma -1 L0 9 F1+E 11 kappa 5 Delta 10 Lambda 66
+  Delta>0                                              21223
+  Delta>0, not (K)                                     12649
+  Delta>0, not (K): Corollary 3, not Theorem 1         4638
+  Delta>0, not (K): Theorem 1                          4810
+  Delta>0, not (K): not covered                        48
+  Delta>0, not (K): only Corollary 6(i)                3047
+  Delta>0, not (K): only Corollary 6(ii)               106
+  Delta>0, overlap                                     7839
+  Delta>0, overlap, F1+E>L0                            154
+  Delta>0, overlap, F1+E>L0+kappa/2+1                  48
+  Delta>0, overlap, F1+E>L0, final +                   89
+  Delta>0, overlap, F1+E>L0, final -                   65
+  all triples                                          135997
+  case (H)                                             22851
+  cycles with a reversed P                             3637
+  cycles with survivors                                219642
+  final +                                              65407
+  final -                                              46984
+  histories                                            112391
+  kappa=0                                              755
+  laps                                                 360303
+  ledgers                                              118210
+  mergers of P                                         15
+  nested pairs                                         1368
+  no overlap in lap 0                                  86362
+  pairs removed by (c2)                                33753
+  reversed P in lap 0                                  5224
+  reversed P, zeros end at F                           4491
+  reversed P, zeros end at F, 5 or more zeros          2503
+  reversed P, zeros end at F, later reach [v,v]        119
+  segments, 2.3                                        2939857
+  vanishing cycles                                     42225
+  control: (1) with weight 0 on the left                fails 25782 times
+  observation: (not proved) 4.2 waiting with 2c             fails 0 times
+  observation: (not proved) Delta<=Lambda                   fails 0 times
+  observation: (not proved) Theorem 2 with a reversed P     fails 0 times
+  control: 2.2(c) without overlaps                      fails 20026 times
+  control: 2.5(b) without the extra 1                   fails 18710 times
+  control: 4.2 with b instead of min(b,w)               fails 182 times
+  control: Theorem 4 with 2 less, U>0                   fails 4126 times
+RESULT ok
