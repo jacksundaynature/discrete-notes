@@ -1,0 +1,8 @@
+control: none
+counterexample: target in full closure True | with all unary operations first False
+n=1 all knowledge sets {'cases': 8, 'A_fail': 0, 'blocks_fail': 0, 'B_fail': 0, 'strictH': 0}
+n=2 all knowledge sets {'cases': 1024, 'A_fail': 0, 'blocks_fail': 0, 'B_fail': 0, 'strictH': 176}
+n=3 all knowledge sets of size<=3 {'cases': 26424, 'A_fail': 0, 'blocks_fail': 0, 'B_fail': 0, 'strictH': 10579}
+n=3 random (400 per DAG, size<=8) {'cases': 3200, 'A_fail': 0, 'blocks_fail': 0, 'B_fail': 0, 'strictH': 1359}
+n=4 random (300 per DAG, size<=6) {'cases': 19200, 'A_fail': 0, 'blocks_fail': 0, 'B_fail': 0, 'strictH': 11814}
+n=5 random (3 per DAG, size<=6) {'cases': 3072, 'A_fail': 0, 'blocks_fail': 0, 'B_fail': 0, 'strictH': 2324}

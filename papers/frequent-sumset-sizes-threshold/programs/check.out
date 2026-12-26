@@ -1,0 +1,33 @@
+A. |hA| = M_h - M_{h-s} for sets with at most one relation
+  h 2 k 3 q 14 sets 364
+  h 4 k 3 q 16 sets 560
+  h 2 k 4 q 14 sets 939
+  h 3 k 4 q 16 sets 1343
+  h 5 k 4 q 18 sets 732
+  h 2 k 5 q 16 sets 2312
+B. k=3: holds(q) is false at q=h+1 and true for h+2<=q<=45
+  h 2 ok
+  h 3 ok
+  h 4 ok
+  h 5 ok
+  h 6 ok
+  h 7 ok
+  h 8 ok
+  h 9 ok
+  h 10 ok
+C. k=4,5: last failing q up to the tested bound (observation only; says nothing beyond it)
+  h 2 k 4 tested to 60 last failure 7
+  h 3 k 4 tested to 60 last failure 15
+  h 4 k 4 tested to 60 last failure 23
+  h 5 k 4 tested to 60 last failure 35
+  h 2 k 5 tested to 30 last failure 20
+  h 3 k 5 tested to 30 last failure 30
+D. relations (s,-i,-j,i+j-s): count >= s^2/36
+  s=2..600 ok
+E. multiple-relation sum, exact, against h^(2k-4) q^(k-2)
+  h 2 k 4 q 40 sum 137664 ratio 5.378 B_k 18662400
+  h 3 k 4 q 40 sum 530896 ratio 4.096 B_k 18662400
+  h 4 k 4 q 40 sum 1245568 ratio 3.041 B_k 18662400
+  h 5 k 4 q 40 sum 2797672 ratio 2.798 B_k 18662400
+F. control: a wrong size formula (s replaced by s+1) must fail
+  rejected on 154 sets

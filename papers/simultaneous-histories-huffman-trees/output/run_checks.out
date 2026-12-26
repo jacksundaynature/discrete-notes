@@ -1,0 +1,35 @@
+== check.py
+all shapes: r = 2 up to 15 leaves, 7544 vectors, all dominated by the Huffman shape
+all shapes: r = 3 up to 25 leaves, 3698 vectors, all dominated by the Huffman shape
+all shapes: r = 4 up to 34 leaves, 1979 vectors, all dominated by the Huffman shape
+all shapes: r = 5 up to 41 leaves, 873 vectors, all dominated by the Huffman shape
+recursion compared with direct counting: 60 trees
+H_w is the Huffman shape (w < 120, r = 2..5) and the shape U*_n (n < 400)
+Proposition 6 and the steps (a)-(c) of its proof: 1237 cases
+Lemma 3: 400 random pairs, neither containing the other, 16 of them not linked
+Lemma A.2: 400 random linked pairs, 68 of them incomparable
+Lemma 5 and Proposition 4: 1829 pairs of sizes
+ALL ASSERTIONS HOLD
+== check_strict.py
+r=2, a+b<=45: Proposition 14 in 862 cases, Lemma 13 in 91; equality at z=k+1 in 7 of these
+r=3, a+b<=55: Proposition 14 in 840 cases, Lemma 13 in 246; equality at z=k+1 in 33 of these
+r=4, a+b<=60: Proposition 14 in 933 cases, Lemma 13 in 207; equality at z=k+1 in 38 of these
+r=5, a+b<=70: Proposition 14 in 1182 cases, Lemma 13 in 326; equality at z=k+1 in 96 of these
+Lemma 12: r=2, k=1: 1 of 1 pairs of sets
+Lemma 12: r=3, k=1: 9 of 9 pairs of sets
+Lemma 12: r=4, k=1: 55 of 55 pairs of sets
+Lemma 12: r=2, k=2: 55 of 55 pairs of sets
+Lemma 12: r=2, k=3: 6000 of 26335 pairs of sets
+Lemma 12: r=3, k=2: 6000 of 111645 pairs of sets
+ALL ASSERTIONS HOLD
+== check_unique.py
+digit criterion agrees with the number of placements
+r=2: all 2761396 shapes with at most 22 leaves, 173 pairs (n,z) agree; ties (n,z,max,number): [(13, 4, 2, 2), (21, 5, 52, 2)]
+r=3: all 1357242 shapes with at most 37 leaves, 135 pairs (n,z) agree; ties (n,z,max,number): [(17, 3, 2, 2), (23, 3, 1, 2), (35, 4, 162, 2)]
+r=4: all 822414 shapes with at most 52 leaves, 125 pairs (n,z) agree; ties (n,z,max,number): [(31, 3, 4, 2), (34, 3, 4, 2), (43, 3, 2, 3), (46, 3, 2, 2)]
+r=5: all 943994 shapes with at most 69 leaves, 126 pairs (n,z) agree; ties (n,z,max,number): [(49, 3, 8, 3), (53, 3, 8, 2), (57, 3, 8, 2), (69, 3, 4, 4)]
+control: the weakened digit criterion fails
+Corollary 8: r=2, 2141 forests of at most 5 trees with at most 9 internal vertices (trees with equal numbers of histories counted once); control: one large tree is beaten in 32 cases
+Corollary 8: r=3, 636 forests of at most 5 trees with at most 7 internal vertices (trees with equal numbers of histories counted once); control: one large tree is beaten in 24 cases
+ALL ASSERTIONS HOLD
+ALL CHECKS PASSED

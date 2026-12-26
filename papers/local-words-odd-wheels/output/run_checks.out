@@ -1,0 +1,22 @@
+cycles C_s, 3<=s<=300: words represent and are 2-local
+fans K1+P_r, 1<=r<=300: words represent and are 2-local
+control swapped letters rejected: True
+control without hub rejected: True
+control extra edge rejected: True
+control bad marking order rejected: True
+n=1: |R^2_n|=1 of 1 graphs; words 1; n^(2n)=1; perfect matchings 0
+n=2: |R^2_n|=2 of 2 graphs; words 6; n^(2n)=16; perfect matchings 1
+n=3: |R^2_n|=8 of 8 graphs; words 90; n^(2n)=729; perfect matchings 0
+n=4: |R^2_n|=64 of 64 graphs; words 2520; n^(2n)=65536; perfect matchings 3
+n=5: |R^2_n|=1024 of 1024 graphs; words 113400; n^(2n)=9765625; perfect matchings 0
+n=6: |R^2_n|=32636 of 32768 graphs; words 7484400; n^(2n)=2176782336; perfect matchings 15
+L^1 n=1: 1 labelled members, disagreements with threshold graphs 0
+L^1 n=2: 2 labelled members, disagreements with threshold graphs 0
+L^1 n=3: 8 labelled members, disagreements with threshold graphs 0
+L^1 n=4: 46 labelled members, disagreements with threshold graphs 0
+L^1 n=5: 332 labelled members, disagreements with threshold graphs 0
+W5: in L^2: False; all 6 deletions in L^2: True
+W7: in L^2: False; all 8 deletions in L^2: True
+W5: in L^3: False; all 6 deletions in L^2: True
+W4: in L^2: True; all 5 deletions in L^2: True
+W6: in L^2: False; all 7 deletions in L^2: True

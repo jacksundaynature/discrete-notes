@@ -1,0 +1,4 @@
+control splits only: first non-simple n=3 (2 classes, 3 positions)
+control merges only: first non-simple n=2 (1 classes, 2 positions)
+control planted twin, n=15: detected
+control lex-greatest instead of lex-least, n=15: 145 positions reconstructed wrongly

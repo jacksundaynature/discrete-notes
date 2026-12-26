@@ -1,0 +1,49 @@
+n= 1 positions=     1 moves=       0 classes=     1 steps=ok
+n= 2 positions=     2 moves=       1 classes=     2 steps=ok
+n= 3 positions=     3 moves=       3 classes=     3 steps=ok
+n= 4 positions=     5 moves=       7 classes=     5 steps=ok
+n= 5 positions=     7 moves=      13 classes=     7 steps=ok
+n= 6 positions=    11 moves=      25 classes=    11 steps=ok
+n= 7 positions=    15 moves=      41 classes=    15 steps=ok
+n= 8 positions=    22 moves=      69 classes=    22 steps=ok
+n= 9 positions=    30 moves=     108 classes=    30 steps=ok
+n=10 positions=    42 moves=     168 classes=    42 steps=ok
+n=11 positions=    56 moves=     250 classes=    56 steps=ok
+n=12 positions=    77 moves=     374 classes=    77 steps=ok
+n=13 positions=   101 moves=     537 classes=   101 steps=ok
+n=14 positions=   135 moves=     772 classes=   135 steps=ok
+n=15 positions=   176 moves=    1085 classes=   176 steps=ok
+n=16 positions=   231 moves=    1517 classes=   231 steps=ok
+n=17 positions=   297 moves=    2083 classes=   297 steps=ok
+n=18 positions=   385 moves=    2854 classes=   385 steps=ok
+n=19 positions=   490 moves=    3849 classes=   490 steps=ok
+n=20 positions=   627 moves=    5177 classes=   627 steps=ok
+n=21 positions=   792 moves=    6883 classes=   792 steps=ok
+n=22 positions=  1002 moves=    9114 classes=  1002 steps=ok
+n=23 positions=  1255 moves=   11957 classes=  1255 steps=ok
+n=24 positions=  1575 moves=   15638 classes=  1575 steps=ok
+n=25 positions=  1958 moves=   20280 classes=  1958 steps=ok
+n=26 positions=  2436 moves=   26216 classes=  2436 steps=ok
+n=27 positions=  3010 moves=   33667 classes=  3010 steps=ok
+n=28 positions=  3718 moves=   43089 classes=  3718 steps=ok
+n=29 positions=  4565 moves=   54830 classes=  4565 steps=ok
+n=30 positions=  5604 moves=   69566 classes=  5604 steps=ok
+n=31 positions=  6842 moves=   87803 classes=  6842 steps=ok
+n=32 positions=  8349 moves=  110509 classes=  8349 steps=ok
+n=33 positions= 10143 moves=  138472 classes= 10143 steps=ok
+n=34 positions= 12310 moves=  173023 classes= 12310 steps=ok
+n=35 positions= 14883 moves=  215349 classes= 14883 steps=ok
+n=36 positions= 17977 moves=  267345 classes= 17977 steps=ok
+n=37 positions= 21637 moves=  330698 classes= 21637 steps=ok
+n=38 positions= 26015 moves=  408074 classes= 26015 steps=ok
+n=39 positions= 31185 moves=  501954 classes= 31185 steps=ok
+n=40 positions= 37338 moves=  615989 classes= 37338 steps=ok
+n=41 positions= 44583 moves=  753733 classes= 44583 steps=ok
+n=42 positions= 53174 moves=  920283 classes= 53174 steps=ok
+n=43 positions= 63261 moves= 1120617 classes= 63261 steps=ok
+n=44 positions= 75175 moves= 1361760 classes= 75175 steps=ok
+n=45 positions= 89134 moves= 1650754 classes= 89134 steps=ok
+n=46 positions=105558 moves= 1997138 classes=105558 steps=ok
+n=47 positions=124754 moves= 2410754 classes=124754 steps=ok
+n=48 positions=147273 moves= 2904667 classes=147273 steps=ok
+total n=1..48: positions=918219 moves=16279095

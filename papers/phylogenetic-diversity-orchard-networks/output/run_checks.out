@@ -1,0 +1,13 @@
+triangle reticulations 10 taxa 8 APD 89/108 switchings and sweep
+path4 reticulations 9 taxa 9 APD 91/108 switchings and sweep
+C4 reticulations 13 taxa 10 APD 1135/1296 switchings and sweep
+K4 reticulations 21 taxa 12 APD 144839/157464 sweep
+C4 perfect matchings from 5 APD values: 2
+K4 perfect matchings from 7 APD values: 3
+K3,3 perfect matchings from 10 APD values: 6
+prism perfect matchings from 10 APD values: 4
+triangle APD from 24 integer thresholds: 89/108
+path4 APD from 22 integer thresholds: 91/108
+padding: 60 random networks, 25 of them not orchard, 324 values compared
+ALL ASSERTIONS HOLD
+ALL CHECKS PASSED
