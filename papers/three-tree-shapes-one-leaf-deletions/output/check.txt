@@ -1,0 +1,9 @@
+4 2 classes 1 disjoint_pairs 1 max_common 4
+5 3 classes 1 disjoint_pairs 1 max_common 4
+6 6 classes 9 disjoint_pairs 3 max_common 4
+7 11 classes 12 disjoint_pairs 1 max_common 5
+8 23 classes 23 disjoint_pairs 0 max_common 5
+9 46 classes 0 disjoint_pairs 0 max_common 6
+10 98 classes 0 disjoint_pairs 0 max_common 6
+11 207 classes 0 disjoint_pairs 0 max_common 7
+12 451 classes 0 disjoint_pairs 0 max_common 7

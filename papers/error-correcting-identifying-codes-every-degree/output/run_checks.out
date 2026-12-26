@@ -1,0 +1,52 @@
+== python3 check_cert.py
+cells checked 70 failed 0 largest cycle 152 complete R: [6, 7, 8, 9, 11, 13]
+d = 0 mod 3, t = 0 mod 4: R = 9, d >= 87
+d = 0 mod 3, t = 1 mod 4: R = 6, d >= 66
+d = 0 mod 3, t = 2 mod 4: R = 6, d >= 66
+d = 0 mod 3, t = 3 mod 4: R = 9, d >= 87
+d = 1 mod 3, t = 0 mod 4: R = 13, d >= 115
+d = 1 mod 3, t = 1 mod 4: R = 13, d >= 115
+d = 1 mod 3, t = 2 mod 4: R = 7, d >= 73
+d = 1 mod 3, t = 3 mod 4: R = 7, d >= 73
+d = 2 mod 3, t = 0 mod 4: R = 11, d >= 101
+d = 2 mod 3, t = 1 mod 4: R = 8, d >= 80
+d = 2 mod 3, t = 2 mod 4: R = 8, d >= 80
+d = 2 mod 3, t = 3 mod 4: R = 11, d >= 101
+ALL COVERED for d >= 115
+== python3 controls.py
+original accepted: True
+pattern triple removed: rejected | FAILED (13, 4, 1) degrees
+pattern triple moved: rejected | FAILED (13, 4, 1) degrees
+patch triple removed: rejected | FAILED (8, 4, 0) degrees
+4-set removed: rejected | FAILED (6, 1, 0) degrees
+4-set moved: rejected | FAILED (11, 3, 1) sizes
+wrong e: rejected | FAILED (9, 2, 0) arc
+cell missing: rejected | NOT COVERED: d = 1 mod 3, t = 2 mod 4
+two triples exchange an element (degrees unchanged): rejected | FAILED (7, 3, 0) arc
+wrong R: rejected | FAILED (9, 0, 0) degrees
+ALL CONTROLS OK
+== python3 formula.py
+closed form agrees for 24 <= d < 5000: True
+values 24:394 59:2346 120:9649 121:9810 126:10635 200:26747 1000:667067
+== python3 graphs.py 121 121 1
+121 9810 R 7 s 243 slack 594 X 118 e 2 ok
+121 9848 R 7 s 243 slack 24 X 4 e 2 ok
+121 9850 R 7 s 244 slack 602 X 120 e 1 ok
+121 9890 R 7 s 244 slack 2 X 0 e 1 ok
+121 9892 R 7 s 245 slack 580 X 116 e 0 ok
+121 9930 R 7 s 245 slack 10 X 2 e 0 ok
+121 9932 R 7 s 246 slack 588 X 116 e 4 ok
+121 9970 R 7 s 246 slack 18 X 2 e 4 ok
+121 9972 R 7 s 247 slack 596 X 118 e 3 ok
+121 10010 R 7 s 247 slack 26 X 4 e 3 ok
+121 10012 R 7 s 248 slack 604 X 120 e 2 ok
+121 10052 R 7 s 248 slack 4 X 0 e 2 ok
+121 10134 R 7 s 251 slack 598 X 118 e 4 ok
+121 10172 R 7 s 251 slack 28 X 4 e 4 ok
+121 10338 R 7 s 256 slack 578 X 114 e 4 ok
+121 10376 R 7 s 256 slack 8 X 0 e 4 ok
+121 10500 R 7 s 260 slack 580 X 116 e 0 ok
+121 10538 R 7 s 260 slack 10 X 2 e 0 ok
+graphs checked 18 (R,e) seen 5
+ok   equal to output/graphs.txt
+ALL CHECKS PASSED

@@ -1,0 +1,15 @@
+n=5 trees=3 max_common=4 min_l1_distance=2 pairs=1
+n=6 trees=6 max_common=4 min_l1_distance=4 pairs=5
+n=7 trees=11 max_common=5 min_l1_distance=4 pairs=1
+n=8 trees=23 max_common=5 min_l1_distance=6 pairs=6
+n=9 trees=46 max_common=6 min_l1_distance=6 pairs=3
+n=10 trees=98 max_common=6 min_l1_distance=8 pairs=9
+n=11 trees=207 max_common=7 min_l1_distance=8 pairs=1
+n=12 trees=451 max_common=7 min_l1_distance=10 pairs=8
+n=13 trees=983 max_common=8 min_l1_distance=10 pairs=1
+n=14 trees=2179 max_common=8 min_l1_distance=12 pairs=11
+n=15 trees=4850 max_common=9 min_l1_distance=12 pairs=1
+n=16 trees=10905 max_common=9 min_l1_distance=14 pairs=12
+n=17 trees=24631 max_common=10 min_l1_distance=14 pairs=1
+n=18 trees=56011 max_common=10 min_l1_distance=16 pairs=16
+n=19 trees=127912 max_common=11 min_l1_distance=16 pairs=1

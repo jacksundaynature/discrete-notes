@@ -1,0 +1,1 @@
+n=15 trees=4850 repeated_hash_values=10 disjoint_pairs=0 pairs_sharing_a_tree=0 hash_only=10

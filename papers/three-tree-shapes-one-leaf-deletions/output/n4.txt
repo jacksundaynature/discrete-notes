@@ -1,0 +1,2 @@
+PRIM (((..).).) (((..).).) (((..).).)  =   ((..)(..)) ((..)(..)) ((..)(..))
+n=4 trees=2 repeated_hash_values=1 disjoint_pairs=1 pairs_sharing_a_tree=5 hash_only=0

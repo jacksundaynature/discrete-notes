@@ -1,0 +1,4 @@
+marker words: 85, lengths 2177 to 2266 , every residue modulo 85 once
+base: words in G for all lengths 105 to 2780 except [113, 116, 126, 137]
+every length 2781 to 238651 is covered; for larger n the length m =(n-ell_r)/85 is larger than 2780
+cover: ok

@@ -1,0 +1,18 @@
+certificates
+ok   accepted 499 rejected 0 distinct residues 499
+ok   residues are 2..500
+ok   form of the certificates (499, 499, r; letters 0 and 1)
+damaged certificates (control)
+ok   accepted 1 rejected 59 distinct residues 1
+base words, all periods
+ok   1997 ok ok
+ok   lengths are 1..1997
+base words, Python program
+ok   range 1 300 failures []
+exhaustive search, length 8
+ok   n=8 good=0
+ok   n=8 good=64
+direct tests of sigma(w)x and sigma(w)x0
+ok   w good -> ok ok : 499
+ok   w=000000 -> BAD BAD : 6
+run_checks: ALL CHECKS PASSED

@@ -1,0 +1,20 @@
+|det M| 43435, words X1: 85, |X2| 945
+set 0: 333
+set 1: 322
+set 2: 1489
+set 3: 2539
+set 4: 1387
+set 5: 0
+set 6: 0
+set 7: 4633
+set 8: 1
+largest coordinate sum (absolute value): 28
+tables ready
+closure, lifted state 0: lifts 662819, outside 0
+closure, lifted state 1: lifts 1304732, outside 0
+closure, lifted state 2: contributions 74829, lifts 53243593, outside 0
+closure, lifted state 3: contributions 172935, lifts 87880104, outside 0
+closure, lifted state 4: contributions 74241, lifts 129623365, outside 0
+closure, full circle: lifts 403009477, outside 0
+propagation: instances found 5525, different 65, not in the list 0, linear squares 0
+closure: ALL CHECKS PASSED
