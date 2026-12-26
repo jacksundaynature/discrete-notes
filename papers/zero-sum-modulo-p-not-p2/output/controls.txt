@@ -1,0 +1,52 @@
+p=2 r=2 k=1 classes_tested=1 bad=1  example: (10)  t=0.0
+p=2 r=2 k=2 classes_tested=2 bad=2  example: (10) (10)  t=0.0
+p=2 r=2 k=3 classes_tested=3 bad=2  example: (10) (10) (01)  t=0.0
+p=2 r=2 k=4 classes_tested=3 bad=1  example: (10) (10) (01) (01)  t=0.0
+p=2 r=2 k=5 classes_tested=2 bad=0  t=0.0
+p=2 r=3 k=1 classes_tested=1 bad=1  example: (100)  t=0.0
+p=2 r=3 k=2 classes_tested=2 bad=2  example: (100) (100)  t=0.0
+p=2 r=3 k=3 classes_tested=4 bad=3  example: (100) (100) (010)  t=0.0
+p=2 r=3 k=4 classes_tested=6 bad=4  example: (100) (100) (010) (010)  t=0.0
+p=2 r=3 k=5 classes_tested=8 bad=2  example: (100) (100) (010) (010) (001)  t=0.0
+p=2 r=3 k=6 classes_tested=7 bad=1  example: (100) (100) (010) (010) (001) (001)  t=0.0
+p=2 r=3 k=7 classes_tested=3 bad=0  t=0.0
+p=3 r=1 k=1 classes_tested=1 bad=1  example: (1)  t=0.0
+p=3 r=1 k=2 classes_tested=2 bad=2  example: (1) (1)  t=0.0
+p=3 r=1 k=3 classes_tested=2 bad=2  example: (1) (1) (1)  t=0.0
+p=3 r=1 k=4 classes_tested=3 bad=1  example: (1) (1) (2) (2)  t=0.0
+p=3 r=1 k=5 classes_tested=1 bad=0  t=0.0
+p=3 r=2 k=1 classes_tested=1 bad=1  example: (10)  t=0.0
+p=3 r=2 k=2 classes_tested=3 bad=3  example: (10) (10)  t=0.0
+p=3 r=2 k=3 classes_tested=6 bad=6  example: (10) (10) (10)  t=0.0
+p=3 r=2 k=4 classes_tested=14 bad=12  example: (10) (10) (10) (01)  t=0.0
+p=3 r=2 k=5 classes_tested=24 bad=18  example: (10) (10) (10) (01) (01)  t=0.0
+p=3 r=2 k=6 classes_tested=43 bad=14  example: (10) (10) (10) (01) (01) (01)  t=0.0
+p=3 r=2 k=7 classes_tested=47 bad=4  example: (10) (10) (10) (01) (01) (02) (02)  t=0.0
+p=3 r=2 k=8 classes_tested=16 bad=1  example: (10) (10) (20) (20) (01) (01) (02) (02)  t=0.0
+p=3 r=2 k=9 classes_tested=2 bad=0  t=0.0
+p=5 r=1 k=1 classes_tested=1 bad=1  example: (1)  t=0.0
+p=5 r=1 k=2 classes_tested=3 bad=3  example: (1) (1)  t=0.0
+p=5 r=1 k=3 classes_tested=5 bad=5  example: (1) (1) (1)  t=0.0
+p=5 r=1 k=4 classes_tested=10 bad=10  example: (1) (1) (1) (1)  t=0.0
+p=5 r=1 k=5 classes_tested=14 bad=11  example: (1) (1) (1) (1) (1)  t=0.0
+p=5 r=1 k=6 classes_tested=21 bad=7  example: (1) (1) (1) (1) (2) (4)  t=0.0
+p=5 r=1 k=7 classes_tested=16 bad=2  example: (1) (1) (1) (1) (3) (4) (4)  t=0.0
+p=5 r=1 k=8 classes_tested=7 bad=1  example: (1) (1) (1) (1) (4) (4) (4) (4)  t=0.0
+p=5 r=1 k=9 classes_tested=2 bad=0  t=0.0
+p=5 r=2 k=1 classes_tested=1 bad=1  example: (10)  t=0.0
+p=5 r=2 k=2 classes_tested=4 bad=4  example: (10) (10)  t=0.0
+p=5 r=2 k=3 classes_tested=13 bad=13  example: (10) (10) (10)  t=0.0
+p=5 r=2 k=4 classes_tested=57 bad=57  example: (10) (10) (10) (10)  t=0.0
+p=5 r=2 k=5 classes_tested=247 bad=244  example: (10) (10) (10) (10) (10)  t=0.0
+p=5 r=2 k=6 classes_tested=1090 bad=1065  example: (10) (10) (10) (10) (10) (01)  t=0.0
+p=5 r=2 k=7 classes_tested=4425 bad=4133  example: (10) (10) (10) (10) (10) (01) (01)  t=0.1
+p=5 r=2 k=8 classes_tested=16692 bad=10288  example: (10) (10) (10) (10) (10) (01) (01) (01)  t=0.6
+p=5 r=2 k=9 classes_tested=55699 bad=10435  example: (10) (10) (10) (10) (10) (01) (01) (01) (01)  t=2.1
+p=5 r=2 k=10 classes_tested=106491 bad=4986  example: (10) (10) (10) (10) (10) (01) (01) (01) (01) (01)  t=3.9
+p=5 r=2 k=11 classes_tested=74403 bad=1623  example: (10) (10) (10) (10) (10) (01) (01) (01) (01) (02) (04)  t=4.9
+p=5 r=2 k=12 classes_tested=27546 bad=424  example: (10) (10) (10) (10) (10) (01) (01) (01) (01) (03) (04) (04)  t=5.3
+p=5 r=2 k=13 classes_tested=7494 bad=89  example: (10) (10) (10) (10) (10) (01) (01) (01) (01) (04) (04) (04) (04)  t=5.5
+p=5 r=2 k=14 classes_tested=1538 bad=18  example: (10) (10) (10) (10) (20) (40) (01) (01) (01) (01) (04) (04) (04) (04)  t=5.5
+p=5 r=2 k=15 classes_tested=263 bad=3  example: (10) (10) (10) (10) (30) (40) (40) (01) (01) (01) (01) (04) (04) (04) (04)  t=5.5
+p=5 r=2 k=16 classes_tested=40 bad=1  example: (10) (10) (10) (10) (40) (40) (40) (40) (01) (01) (01) (01) (04) (04) (04) (04)  t=5.5
+p=5 r=2 k=17 classes_tested=5 bad=0  t=5.5

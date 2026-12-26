@@ -1,0 +1,17 @@
+sample space: any 5 bits are independent for n = 5, 7, 12
+n=2: 1 graphs; worst ratio of the algorithm 1.0000; worst average partition 1.000; least P(untied pair separated) -; least E(min side)/(n-s) -
+n=3: 2 graphs; worst ratio of the algorithm 1.0000; worst average partition 1.000; least P(untied pair separated) -; least E(min side)/(n-s) -
+n=4: 7 graphs; worst ratio of the algorithm 1.0000; worst average partition 1.510; least P(untied pair separated) 0.125; least E(min side)/(n-s) 0.125
+n=5: 23 graphs; worst ratio of the algorithm 1.0000; worst average partition 1.834; least P(untied pair separated) 0.125; least E(min side)/(n-s) 0.1562
+n=6: 122 graphs; worst ratio of the algorithm 1.3104; worst average partition 2.009; least P(untied pair separated) 0.125; least E(min side)/(n-s) 0.1719
+n=7: 888 graphs; worst ratio of the algorithm 1.2120; worst average partition 2.090; least P(untied pair separated) 0.125; least E(min side)/(n-s) 0.2062
+upper bound / best of 40 random trials, clique n=20,60,180,540: [1.05, 1.02, 1.01, 1.0]
+upper bound / best of 40 random trials, hubs2 n=20,60,180,540: [1.01, 1.0, 1.0, 1.0]
+upper bound / best of 40 random trials, hubs3 n=20,60,180,540: [1.39, 1.51, 1.56, 1.58]
+upper bound / best of 40 random trials, hubs10 n=20,60,180,540: [1.53, 1.63, 1.73, 1.78]
+upper bound / best of 40 random trials, K2,m n=20,60,180,540: [1.73, 1.9, 1.96, 1.99]
+upper bound / best of 40 random trials, bigstar+clique n=20,60,180,540: [1.08, 1.37, 1.59, 1.68]
+upper bound / best of 40 random trials, geometric n=20,60,180,540: [1.19, 1.23, 1.27, 1.28]
+upper bound / best of 40 random trials, sparse n=20,60,180,540: [1.67, 1.76, 1.79, 1.97]
+max of the tail bound over d: 0.0393  3+31*max = 4.218
+max of (q/n)log2(n/q): 0.5307  sum of exponents 9.749  2^sum 860.4

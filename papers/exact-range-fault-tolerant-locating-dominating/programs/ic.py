@@ -3,7 +3,7 @@ import json,random,sys
 from itertools import combinations
 from bbg import triples
 from setup import F
-KIND={'DET:IC':(18,27,162,49,9),'ERR:IC':(15,30,180,55,15)}   # smallest block A, defect D, d0, C, unit
+KIND={'DET:IC':(27,13,78,21,9),'ERR:IC':(15,12,72,19,15)}   # A, D, d0=6D, C=2D-5, unit; first block one unit longer (J=1)   # smallest block A, defect D, d0, C, unit
 def graph(k,s,delta):
     """order as in AMR-2026-077; for ERR:IC the kept rungs are 0,...,e-1 (in 077 they were 0,2,4,6)"""
     E=[];SP=[];p=0
@@ -27,12 +27,12 @@ def graph(k,s,delta):
             q.append(p);p+=2
         for i in range(w):j=(i+1)%w;E+=[(a[i],q[i]),(q[i],a[j]),(b[i],q[i]+1),(q[i]+1,b[j])]
     assert p==s;return E,SP,e,single
-CERT={k:{tuple(T[1:]):(B,W) for T,B,W in json.load(open('blocks_%s.json'%k.replace(':','_')))} for k in KIND}
+CERT={k:{tuple(T[1:]):(B,W) for T,B,W in json.load(open('blocks_%s.json'%k[:3]))} for k in KIND}
 def build(k,d,n,R):
     A,D,d0,C,u=KIND[k];s,delta=F(k,d,n);assert d>=d0 and s>=2*d+C
     E,SP,e,single=graph(k,s,delta);t=(d-3)//3;r=(d-3)%3;assert t>=2*D-1 and s>2*(D+3*t)
     T=[[i,(i+x)%s,(i+z)%s] for x,y,z in triples(D,t) for i in range(s)]
-    f=A+1+(s-A-1)%u;w=(s-f)//u;b=A//u;x=w%b;y=(w-x*(b+1))//b;assert x*(b+1)+y*b==w and y>=0 and x>=0   # first block, x long and y short ones
+    f=A+u+1+(s-A-u-1)%u;w=(s-f)//u;b=A//u;x=w%b;y=(w-x*(b+1))//b;assert x*(b+1)+y*b==w and y>=0 and x>=0   # first block, x long and y short ones
     p=0;miss=[]
     for L,first in [(f,1)]+[(A+u,0)]*x+[(A,0)]*y:
         B,W=CERT[k][(r,1,L,e,single) if first else (r,0,L,0,0)];T+=[[p+a for a in q] for q in B];miss+=[p+a for a in W];p+=L

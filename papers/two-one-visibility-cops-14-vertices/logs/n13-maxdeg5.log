@@ -1,0 +1,73 @@
+H=25 leaves=3046866 fixedFail=1931064 keptFail=0 time=38
+H=63 leaves=23556176 fixedFail=16378066 keptFail=0 time=321
+H=90 leaves=8712359 fixedFail=5488991 keptFail=0 time=100
+H=96 leaves=1198557 fixedFail=448359 keptFail=0 time=10
+H=97 leaves=20041018 fixedFail=13636514 keptFail=0 time=348
+H=152 leaves=8578099 fixedFail=5488991 keptFail=0 time=124
+H=191 leaves=9767281 fixedFail=7956671 keptFail=0 time=137
+H=224 leaves=17371408 fixedFail=14199081 keptFail=0 time=442
+H=239 leaves=17755927 fixedFail=14607477 keptFail=0 time=414
+H=268 leaves=12341963 fixedFail=10022496 keptFail=0 time=199
+H=276 leaves=2559390 fixedFail=2135521 keptFail=0 time=48
+H=277 leaves=30245426 fixedFail=25258336 keptFail=0 time=822
+H=279 leaves=13522147 fixedFail=11254603 keptFail=0 time=589
+H=286 leaves=11079681 fixedFail=8996177 keptFail=0 time=166
+H=308 leaves=11049837 fixedFail=8996177 keptFail=0 time=627
+H=337 leaves=29131543 fixedFail=23741023 keptFail=0 time=1265
+H=340 leaves=12325431 fixedFail=10588325 keptFail=0 time=442
+H=384 leaves=15880702 fixedFail=14136485 keptFail=0 time=364
+H=405 leaves=12035312 fixedFail=10022496 keptFail=0 time=230
+H=407 leaves=12215156 fixedFail=10588325 keptFail=0 time=617
+H=439 leaves=19668987 fixedFail=16977009 keptFail=0 time=354
+H=465 leaves=1864506 fixedFail=1493339 keptFail=0 time=263
+H=474 leaves=1503991 fixedFail=1261936 keptFail=0 time=126
+H=477 leaves=690406 fixedFail=595489 keptFail=0 time=276
+H=478 leaves=7323423 fixedFail=6110081 keptFail=0 time=275
+H=479 leaves=8408550 fixedFail=7090152 keptFail=0 time=741
+H=501 leaves=4272426 fixedFail=3470863 keptFail=0 time=346
+H=507 leaves=3007547 fixedFail=2519187 keptFail=0 time=644
+H=527 leaves=9493920 fixedFail=7870251 keptFail=0 time=883
+H=530 leaves=12354739 fixedFail=10230307 keptFail=0 time=197
+H=532 leaves=20966321 fixedFail=17321918 keptFail=0 time=809
+H=536 leaves=5658570 fixedFail=4613905 keptFail=0 time=755
+H=544 leaves=111152 fixedFail=111152 keptFail=0 time=811
+H=545 leaves=1771451 fixedFail=1539956 keptFail=0 time=26
+H=546 leaves=11746840 fixedFail=9979682 keptFail=0 time=374
+H=549 leaves=6927541 fixedFail=5622227 keptFail=0 time=460
+H=552 leaves=10763280 fixedFail=9012538 keptFail=0 time=539
+H=580 leaves=13187823 fixedFail=11238512 keptFail=0 time=1012
+H=582 leaves=8334847 fixedFail=7090152 keptFail=0 time=544
+H=617 leaves=28908267 fixedFail=25021902 keptFail=0 time=493
+H=636 leaves=2000378 fixedFail=1638942 keptFail=0 time=572
+H=641 leaves=3474456 fixedFail=2836950 keptFail=0 time=554
+H=646 leaves=4207035 fixedFail=3470863 keptFail=0 time=344
+H=665 leaves=4813719 fixedFail=3995729 keptFail=0 time=652
+H=668 leaves=23130228 fixedFail=19623503 keptFail=0 time=1198
+H=669 leaves=20457382 fixedFail=17321918 keptFail=0 time=886
+H=675 leaves=5868078 fixedFail=5158845 keptFail=0 time=758
+H=676 leaves=5868078 fixedFail=5158845 keptFail=0 time=1120
+H=725 leaves=15836016 fixedFail=13433420 keptFail=0 time=975
+H=898 leaves=1499819 fixedFail=1261936 keptFail=0 time=367
+H=908 leaves=3696935 fixedFail=3274593 keptFail=0 time=1270
+H=909 leaves=6421312 fixedFail=5622227 keptFail=0 time=1013
+H=964 leaves=663375 fixedFail=595489 keptFail=0 time=1130
+H=965 leaves=6990555 fixedFail=6110081 keptFail=0 time=1102
+H=981 leaves=2460677 fixedFail=2065973 keptFail=0 time=1057
+H=1006 leaves=10903674 fixedFail=9249164 keptFail=0 time=550
+H=1008 leaves=4755438 fixedFail=3995729 keptFail=0 time=658
+H=1013 leaves=1772258 fixedFail=1493339 keptFail=0 time=1138
+H=1020 leaves=10658899 fixedFail=9249164 keptFail=0 time=828
+H=1022 leaves=11285248 fixedFail=9816962 keptFail=0 time=384
+H=1040 leaves=1796886 fixedFail=1638942 keptFail=0 time=1306
+DONE n=13 d=5 hardH=7 shapes=47816644 fixedFail=40616738 keptFail=0 fullSearched=0 uncleanable=0 time=828s
+DONE n=13 d=5 hardH=4 shapes=82464853 fixedFail=64566937 keptFail=0 fullSearched=0 uncleanable=0 time=1265s
+DONE n=13 d=5 hardH=2 shapes=23639987 fixedFail=20047269 keptFail=0 fullSearched=0 uncleanable=0 time=384s
+DONE n=13 d=5 hardH=4 shapes=45953948 fixedFail=35310701 keptFail=0 fullSearched=0 uncleanable=0 time=758s
+DONE n=13 d=5 hardH=7 shapes=65464143 fixedFail=55036737 keptFail=0 fullSearched=0 uncleanable=0 time=1130s
+DONE n=13 d=5 hardH=7 shapes=63566722 fixedFail=54431377 keptFail=0 fullSearched=0 uncleanable=0 time=1138s
+DONE n=13 d=5 hardH=4 shapes=30298037 fixedFail=23820761 keptFail=0 fullSearched=0 uncleanable=0 time=544s
+DONE n=13 d=5 hardH=1 shapes=19668987 fixedFail=16977009 keptFail=0 fullSearched=0 uncleanable=0 time=354s
+DONE n=13 d=5 hardH=7 shapes=71281963 fixedFail=57835192 keptFail=0 fullSearched=0 uncleanable=0 time=1306s
+DONE n=13 d=5 hardH=8 shapes=55129562 fixedFail=46214532 keptFail=0 fullSearched=0 uncleanable=0 time=1057s
+DONE n=13 d=5 hardH=5 shapes=35013632 fixedFail=29088221 keptFail=0 fullSearched=0 uncleanable=0 time=550s
+DONE n=13 d=5 hardH=5 shapes=57640834 fixedFail=48112876 keptFail=0 fullSearched=0 uncleanable=0 time=883s

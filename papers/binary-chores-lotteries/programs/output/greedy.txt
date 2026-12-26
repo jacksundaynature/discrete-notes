@@ -1,0 +1,1 @@
+instances 155 all with own cost 1 and every bundle >=1 for everybody

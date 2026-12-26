@@ -1,0 +1,2 @@
+X 7 7 7 7 11 11 11 11
+n 4 r 1 min 4 total 829 without 1 nodes 4625

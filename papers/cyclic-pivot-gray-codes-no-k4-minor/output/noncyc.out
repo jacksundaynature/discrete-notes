@@ -1,0 +1,4 @@
+K4 {('K4', True): 4096}
+K33 {('K4', True): 4096, ('K33', True): 512}
+prism {('K4', True): 4096, ('K33', True): 512, ('prism', True): 512}
+{('K4', True): 4096, ('K33', True): 512, ('prism', True): 512, ('rand', True): 222974}

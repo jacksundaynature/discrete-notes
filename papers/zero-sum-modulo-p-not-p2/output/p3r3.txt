@@ -1,0 +1,13 @@
+p=3 r=3 k=1 classes_tested=1 bad=1  example: (100)  t=0.0
+p=3 r=3 k=2 classes_tested=3 bad=3  example: (100) (100)  t=0.0
+p=3 r=3 k=3 classes_tested=7 bad=7  example: (100) (100) (100)  t=0.0
+p=3 r=3 k=4 classes_tested=21 bad=19  example: (100) (100) (100) (010)  t=0.0
+p=3 r=3 k=5 classes_tested=55 bad=49  example: (100) (100) (100) (010) (010)  t=0.0
+p=3 r=3 k=6 classes_tested=172 bad=132  example: (100) (100) (100) (010) (010) (010)  t=0.0
+p=3 r=3 k=7 classes_tested=512 bad=308  example: (100) (100) (100) (010) (010) (010) (001)  t=0.1
+p=3 r=3 k=8 classes_tested=1518 bad=268  example: (100) (100) (100) (010) (010) (010) (001) (001)  t=0.2
+p=3 r=3 k=9 classes_tested=2688 bad=116  example: (100) (100) (100) (010) (010) (010) (001) (001) (001)  t=0.4
+p=3 r=3 k=10 classes_tested=1328 bad=30  example: (100) (100) (100) (010) (010) (010) (001) (001) (002) (002)  t=0.4
+p=3 r=3 k=11 classes_tested=305 bad=5  example: (100) (100) (100) (010) (010) (020) (020) (001) (001) (002) (002)  t=0.5
+p=3 r=3 k=12 classes_tested=39 bad=1  example: (100) (100) (200) (200) (010) (010) (020) (020) (001) (001) (002) (002)  t=0.5
+p=3 r=3 k=13 classes_tested=3 bad=0  t=0.5

@@ -1,0 +1,1 @@
+n 5 r 3 min 3 total 5778 without 0

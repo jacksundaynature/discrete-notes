@@ -1,0 +1,17 @@
+small done 1
+small done 2
+small done 3
+small done 4
+small done 5
+small done 6
+small done 7
+random verified 952 max edges 20 max trees 1500 skipped 37407
+Fpath lines never run: []
+Tcycle lines never run: []
+glue lines never run: [(197, "else: raise AssertionError('no pair of cross edges')")]
+theta lines never run: []
+cyl lines never run: [(92, "raise AssertionError('no ring edge')")]
+intact code accepted, 28 trees
+control rejected: one tree missing count
+control rejected: two trees swapped exchange
+control rejected: repeated tree count

@@ -1,0 +1,7 @@
+'EnvyCycle.isOutput_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvyCycle.best_responseS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvyCycle.best_responseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvyCycle.no_guaranteeS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvyCycle.no_guaranteeP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvyCycle.best_responseF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EnvyCycle.no_guaranteeF' depends on axioms: [propext, Classical.choice, Quot.sound]

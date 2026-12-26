@@ -1,0 +1,10 @@
+3_1_3 total 13 without flat allocation 0 : both lists agree
+3_2_2 total 7 without flat allocation 0 : both lists agree
+4_1_4 total 829 without flat allocation 1 : both lists agree
+4_2_3 total 214 without flat allocation 0 : both lists agree
+4_3_2 total 46 without flat allocation 0 : both lists agree
+5_1_5 total 724420 without flat allocation 232 : both lists agree
+5_2_4 total 72480 without flat allocation 2 : both lists agree
+5_3_3 total 5778 without flat allocation 0 : both lists agree
+5_4_2 total 368 without flat allocation 0 : both lists agree
+control: a changed multiset is noticed in 235 of 235

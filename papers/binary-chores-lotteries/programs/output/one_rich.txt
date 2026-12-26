@@ -1,0 +1,7 @@
+n 3 instances 3000 infeasible 0 | infeasible if all q_l=1/n: 1270
+n 4 instances 3000 infeasible 0 | infeasible if all q_l=1/n: 879
+n 5 instances 3000 infeasible 0 | infeasible if all q_l=1/n: 680
+n 6 instances 2000 infeasible 0 | infeasible if all q_l=1/n: 279
+n 7 instances 1500 infeasible 0 | infeasible if all q_l=1/n: 175
+n 8 instances 1000 infeasible 0 | infeasible if all q_l=1/n: 71
+n 9 instances 400 infeasible 0 | infeasible if all q_l=1/n: 23

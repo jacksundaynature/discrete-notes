@@ -38,7 +38,8 @@ def local(k,L,e,r,single):
         for y in range(x):
             if x-y<=3:fb[mids[x]].add(mids[y]);fb[mids[y]].add(mids[x])
     return need,fb
-def solve(need,fb,R,steps):
+def solve(need,fb,R,steps,D=10**9):
+    fb=[set(f)|{y for y in range(len(need)) if abs(x-y)>=D} for x,f in enumerate(fb)]
     s=len(need);V=range(s);rho=sum(need)%3;W=[]
     while len(W)<rho:
         x=R.choice([v for v in V if need[v]]);W.append(x);need=need[:];need[x]-=1

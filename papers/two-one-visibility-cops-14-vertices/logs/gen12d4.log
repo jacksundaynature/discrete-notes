@@ -1,0 +1,11 @@
+n=2 D=4 graphs=1 uncleanable=0 cleaned<10=0 time=0s
+n=3 D=4 graphs=2 uncleanable=0 cleaned<10=0 time=0s
+n=4 D=4 graphs=6 uncleanable=0 cleaned<10=0 time=0s
+n=5 D=4 graphs=21 uncleanable=0 cleaned<10=0 time=0s
+n=6 D=4 graphs=78 uncleanable=0 cleaned<10=0 time=0s
+n=7 D=4 graphs=353 uncleanable=0 cleaned<10=0 time=0s
+n=8 D=4 graphs=1929 uncleanable=0 cleaned<10=0 time=0s
+n=9 D=4 graphs=12207 uncleanable=0 cleaned<10=0 time=0s
+n=10 D=4 graphs=89402 uncleanable=0 cleaned<10=0 time=2s
+n=11 D=4 graphs=739335 uncleanable=0 cleaned<10=0 time=26s
+n=12 D=4 graphs=6800637 uncleanable=0 cleaned<10=0 time=338s

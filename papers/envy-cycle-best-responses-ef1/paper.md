@@ -1,12 +1,14 @@
 # Envy-cycle elimination: best responses need not be approximately EF1
 
-2026-12-26 (version 1).
+2026-12-26 (version 2)
 
-> **Status.** AMR-2026-188. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) first answered the questions and found the two instances (run ANS-943, [excerpt](../../reviews/ANS-943-codex-hunt-learninggames.md)). Claude wrote its own program, which searches every choice of the strategic agent and every choice of envy cycle, and checked the answer with it. One point of the first answer is corrected: its displayed reports reach the best value only for some orders of the envy cycles. Codex then reviewed this report ([ANS-1014](../../reviews/ANS-1014-codex-review-ece-188.md)), found the theorem correct, withdrew that point and the bounds of its earlier proof, and asked for repairs; they are made here. The review also gave the direct proof of Section 4 and the remark on further agents; Claude checked both, corrected one sentence of the proof, and the changed text has not been reviewed again. Not peer reviewed; no human has checked the proofs. We claim no novelty: Section 6 says where we looked for earlier work.
+> **Status.** AMR-2026-188. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) first answered the questions and found the two instances S and P (run ANS-943, [excerpt](../../reviews/ANS-943-codex-hunt-learninggames.md)). Claude wrote its own program, which searches every choice of the strategic agent and every choice of envy cycle, and checked the answer with it. One point of the first answer is corrected: its displayed reports reach the best value only for some orders of the envy cycles. Codex then reviewed a draft of version 1 ([ANS-1014](../../reviews/ANS-1014-codex-review-ece-188.md)), found the theorem correct, withdrew that point and the bounds of its earlier proof, and asked for repairs; they are made here. The review also gave the direct proof of Section 4 and the remark on further agents; Claude checked both, corrected one sentence of the proof, and the changed text has not been reviewed again. *Added in version 2:* Claude found the instance F of Section 7. Codex reviewed the text of that section ([ANS-1046](../../reviews/ANS-1046-codex-review-ece4-188add.md)) and found the theorem correct for both variants; it asked to separate the counts of the search from those of legal reports and to support the controls by fixed reports, which was done and not reviewed again. The theorems for S, P and F, for all numbers of agents given in Sections 5 and 7, have a Lean proof (folder [lean/](lean/README.md)), which follows the search of Section 3. Another instance of Claude compiled the file again, and Codex found the Lean statements faithful to this text and to the source ([ANS-1041](../../reviews/ANS-1041-codex-lean-fidelity-188.md) for S and P, [ANS-1050](../../reviews/ANS-1050-codex-lean-fidelity-188F.md) for F). Not peer reviewed; no human has checked the proofs. We claim no novelty: Section 6 says where we looked for earlier work.
+
+Version 2 adds an instance with four agents for Priority and Preferred-Item (Section 7) and a Lean formalization (`lean/`). The theorem and the proofs of version 1 are unchanged; the abstract and the remarks of Section 5 are adapted.
 
 ## Abstract
 
-Amanatidis, Birmpas and Reiffenhäuser study the envy-cycle-elimination algorithm with agents who may misreport (arXiv:2605.31253v2). They ask whether, with four or more agents, every agent always has some best response that is approximately EF1 from her perspective, or whether a positive best-response value already suffices for such a guarantee. For the variants Standard (an instance with four agents and five items), Priority and Preferred-Item (five agents, six items) the answer to both is no: there is an agent with positive best-response value none of whose best responses is α-EF1 from her perspective, for any given α > 0. There is a direct proof, and an exhaustive search gives the same facts. The same holds for every number of agents from four (Standard) and from five (Priority, Preferred-Item). The variant Best-Item is not settled here.
+Amanatidis, Birmpas and Reiffenhäuser study the envy-cycle-elimination algorithm with agents who may misreport (arXiv:2605.31253v2). They ask whether, with four or more agents, every agent always has some best response that is approximately EF1 from her perspective, or whether a positive best-response value already suffices for such a guarantee. For the variants Standard (an instance with four agents and five items), Priority and Preferred-Item (five agents and six items, and in Section 7 four agents and five items) the answer to both is no: there is an agent with positive best-response value none of whose best responses is α-EF1 from her perspective, for any given α > 0. There are direct proofs, and exhaustive searches give the same facts. The same holds for every number of agents from four on, for each of the three variants. The variant Best-Item is not settled here.
 
 ## 1 The questions
 
@@ -91,19 +93,57 @@ So X can only end with ∅, p, t, s or ts, worth 0, 3, 1, 1, 2 to her, and whene
 
 ## 5 Remarks, computations and controls
 
-**More agents.** (Remark from the review.) Append agents who report zero for everything after the agents of an instance, the strategic agent keeping her number. They have no edges, are never selected while an original agent is a source, and are never envied because they stay empty. Hence every run is unchanged. So the theorem holds for every n ≥ 4 under Standard and every n ≥ 5 under Priority and Preferred-Item.
+**More agents.** (Remark from the review.) Append agents who report zero for everything after the agents of an instance, the strategic agent keeping her number. They have no edges, are never selected while an original agent is a source, and are never envied because they stay empty. Hence every run is unchanged. So the theorem holds for every n ≥ 4 under Standard and every n ≥ 5 under Priority and Preferred-Item. For these two variants Section 7 gives the same conclusion for every n ≥ 4.
 
 **Dependence on the order of cycles.** The first answer used the reports (1, 0, 0, 1, 0) in S and (1, 1, 0, 0, 1, 0) in P. For these the search finds two final allocations each: she receives p or t, depending on which cycle is rotated first. They therefore prove that 3 is attained for some orders only. The reports of Section 3 do not have this dependence.
 
 **Controls.** Each of the following changes of a single entry destroys the conclusion that the value is 3. In S, let agent 3 report 0 for p; then the last agent can obtain r, for instance with the report (1, 1, 2, 1, 0). In P, let agent 4 report 0 for p; then the last agent can obtain r under Priority and under Preferred-Item with (0, 0, 1, 0, 0, 0) and the list d, p, q, r, t, s.
 
-**What is not settled.** Best-Item: we give no instance and no guarantee. Our instance for Priority and Preferred-Item has five agents; we have not treated four agents for these two variants. The reports of instance P contain zeros; this is in line with the source, which proves a guarantee for Preferred-Item and Best-Item when all other agents report positive values on every item.
+**What is not settled.** Best-Item: we give no instance and no guarantee. The reports of the instances P and F contain zeros; this is in line with the source, which proves a guarantee for Preferred-Item and Best-Item when all other agents report positive values on every item.
 
-**Programs.** `python3 code/ece.py` (standard library only, under a second).
+**Programs.** `python3 code/ece.py` (standard library only, under a second); for Section 7 see there.
 
 ## 6 Earlier work
 
 We looked on 2026-12-26 for an answer to these questions and did not find one in: DataCite (title and description searches for envy-cycle elimination with strategic agents and best responses), an arXiv search, the list of citing papers in Semantic Scholar, and GitHub issue search for the arXiv number. The citing works seen there are arXiv:2611.24167 (running time of envy-cycle elimination), arXiv:2606.02233 (welfare heuristics) and a preprint of Aziz and Guo, "Computational Complexity of Manipulating Envy Cycle Elimination" (SSRN 7810739), whose abstracts concern other questions; we did not read the full text of the last one. Such a search can miss work.
+
+## 7 Priority and Preferred-Item with four agents
+
+This section was added in version 2. Its instance has fewer agents and items than instance P.
+
+**Instance F** (four agents, items a, b, c, d, e in this order; under Preferred-Item agents 1 to 3 report the preference list a, b, c, d, e).
+
+| agent | a | b | c | d | e |
+|---|---|---|---|---|---|
+| 1 (reported) | 0 | 1 | 1 | 0 | 0 |
+| 2 (reported) | 0 | 1 | 0 | 0 | 0 |
+| 3 (reported) | 1 | 1 | 2 | 0 | 2 |
+| 4 (true values) | H | 3 | H | 1 | 1 |
+
+**Theorem (four agents).** Run Priority or Preferred-Item on instance F, H > max{3, 3/α}, with any fixed order over the envy cycles. The best-response value of agent 4 is 3, and every best response produces the allocation (ac, d, e, b). Hence none is α-EF1 from her perspective.
+
+**Proof.** Write X for agent 4; her report may be any admissible one. An agent with an empty bundle is envied by nobody, so she is on no cycle.
+
+Agent 1 takes a. Agent 3 now envies a and is the first envious source, so she takes b. Agents 1 and 2 envy b. So c goes to agent 1 unless X envies a, and then to agent 2.
+
+*X envies a.* The holdings are (a, c, b, ∅). The only cycle exchanges agents 2 and 3, giving (a, b, c, ∅). Agent 2 values only b and never envies again. Agent 1 envies b and c. The only agents who can receive d and e are agent 1 and X, since agents 2 and 3 are envied by agent 1. X's items are among d, e; nobody envies a bundle made of such items (agent 3 values it at most 2, the value of c), so she is on no cycle. So she ends with ∅, d, e or de.
+
+*X does not envy a.* The holdings are (ac, ∅, b, ∅). Agent 2 is the first envious source and takes d; this gives (ac, d, b, ∅), where agent 2 envies b, agent 3 envies ac, and agent 1 envies nobody. The last item e goes to agent 2 or X.
+
+* If agent 2 takes e, agents 2 and 3 exchange de and b, and X gets nothing.
+* If X takes e, then agent 3 envies her. The only possible cycles are X → 3 → X and X → 2 → 3 → X. Without a rotation X keeps e. The first gives (ac, d, e, b); after it only agent 2 envies X, and if X now ranks d above b one further rotation between X and agent 2 gives (ac, b, e, d). The second gives (ac, b, e, d), after which nobody envies X.
+
+So X can only end with ∅, b, d, e or de, worth 0, 3, 1, 1, 2, and whenever she ends with b the allocation is (ac, d, e, b).
+
+**Attainment.** Let X report (0, 2, 0, 1, 1) (and, under Preferred-Item, the list a, b, c, d, e). She does not envy a. When e is assigned she envies d, so she is the only source with an outgoing edge that is not envied, and takes e. Then she envies b (2 against 1) and not d (1 against 1). Only the two-cycle with agent 3 is present, and after it she envies nobody. ∎
+
+Removing a or c from the bundle ac leaves true value H to X, and α·H > 3. Adding agents who report zero (as in Section 5) gives the same conclusion for every n ≥ 4.
+
+**Checks.** `code/verify4.py` (standard library only) runs a *relaxed* search: at every step agent 4 may envy any set of the other nonempty bundles, under Preferred-Item she may take any available item, and every cycle is tried. It covers every legal run, so it gives upper bounds; it allows more than legal reports do. It ends in 8 final allocations in both variants, one of them with b for agent 4. Of these 8, fixed reports produce exactly 6 under Priority and 7 under Preferred-Item (not produced: (c, b, ade, ∅) in both, and (ad, b, c, e) under Priority). Attainment of the value 3 rests on the fixed report above, not on the relaxed search.
+
+**Controls.** A relaxed search alone does not show that a deviation is legal, so the controls use a fixed report. If agent 2 reports 0 for b, or agent 3 reports 0 for a, then agent 4, reporting (1, 0, 0, 0, 0) with the list a, b, c, d, e, obtains a under both variants and every choice of cycles.
+
+The instance was found by Anthropic Claude with a random search (`code/n4.cpp`), followed by lowering the entries one at a time.
 
 ## Reference
 

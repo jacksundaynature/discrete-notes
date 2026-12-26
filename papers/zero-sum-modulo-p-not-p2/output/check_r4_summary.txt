@@ -1,0 +1,10 @@
+length 5 tested 72 bad 72
+length 6 tested 2520 bad 2520
+length 7 tested 57120 bad 57070
+length 8 tested 941688 bad 899889
+length 9 tested 11546020 bad 6445016
+length 10 tested 69204834 bad 2390533
+length 11 tested 24057758 bad 258722
+length 12 tested 2769551 bad 11998
+length 13 tested 141282 bad 0
+branches checked 80 ok longest 12

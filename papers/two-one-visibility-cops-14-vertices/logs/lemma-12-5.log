@@ -1,0 +1,7 @@
+H done: hardH=1 shapes=1023247 fixedFail=134909 keptFail=0 fullSearched=0 uncleanable=0 time=4s
+H done: hardH=2 shapes=6255254 fixedFail=733847 keptFail=0 fullSearched=0 uncleanable=0 time=18s
+H done: hardH=3 shapes=8992379 fixedFail=939686 keptFail=0 fullSearched=0 uncleanable=0 time=25s
+H done: hardH=4 shapes=9873540 fixedFail=957279 keptFail=0 fullSearched=0 uncleanable=0 time=26s
+H done: hardH=5 shapes=15105547 fixedFail=1457245 keptFail=0 fullSearched=0 uncleanable=0 time=42s
+H done: hardH=6 shapes=17842672 fixedFail=1663084 keptFail=0 fullSearched=0 uncleanable=0 time=51s
+DONE n=12 d=5 hardH=6 shapes=17842672 fixedFail=1663084 keptFail=0 fullSearched=0 uncleanable=0 time=51s

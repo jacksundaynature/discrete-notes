@@ -1,0 +1,3 @@
+length 12 bad: True
+control (one extra e1): False
+control (one term changed to 4e1): False

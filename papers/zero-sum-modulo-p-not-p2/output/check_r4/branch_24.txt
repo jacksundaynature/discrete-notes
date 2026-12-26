@@ -1,0 +1,10 @@
+length 5: tested 1 bad 1
+length 6: tested 54 bad 54
+length 7: tested 1405 bad 1404
+length 8: tested 23450 bad 22070
+length 9: tested 266572 bad 133286
+length 10: tested 1186661 bad 44491
+length 11: tested 305551 bad 4355
+length 12: tested 23962 bad 144
+length 13: tested 634 bad 0
+longest bad containing a basis: 12 : (1000) (0100) (0010) (0001) (0220) (1001) (0101) (0111) (1002) (0102) (0112) (0212)

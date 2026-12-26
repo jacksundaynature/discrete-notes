@@ -1,0 +1,11 @@
+ERR d 111 N 8258 n with F<2d+19 up to 8928 systems 335 missing [] 137
+ERR d 112 N 8407 n with F<2d+19 up to 9082 systems 675 missing [] 309
+ERR d 113 N 8556 n with F<2d+19 up to 9239 systems 341 missing [] 158
+ERR d 114 N 8709 n with F<2d+19 up to 9396 systems 687 missing [] 383
+ERR d 115 N 8862 n with F<2d+19 up to 9556 systems 347 missing [] 179
+ERR d 116 N 9016 n with F<2d+19 up to 9716 systems 700 missing [] 421
+ERR d 117 N 9172 n with F<2d+19 up to 9878 systems 353 missing [] 213
+ERR d 118 N 9329 n with F<2d+19 up to 10041 systems 712 missing [] 318
+ERR d 119 N 9488 n with F<2d+19 up to 10205 systems 358 missing [] 226
+ERR d 120 N 9648 n with F<2d+19 up to 10371 systems 723 missing [] 601
+done

@@ -1,0 +1,14 @@
+ERR 59 N 2344 slack-0 graph (2384, 120) systems 1192 missing [] 123
+ERR 60 N 2424 slack-0 graph (2525, 125) systems 2525 missing [] 255
+ERR 61 N 2504 slack-0 graph (2772, 135) systems 1386 missing [] 137
+ERR 62 N 2587 slack-0 graph (2817, 135) systems 2817 missing [] 280
+ERR 63 N 2670 slack-0 graph (2756, 130) systems 1378 missing [] 145
+ERR 64 N 2756 slack-0 graph (2907, 135) systems 2907 missing [] 381
+ERR 65 N 2842 slack-0 graph (2952, 135) systems 1476 missing [] 176
+ERR 66 N 2930 slack-0 graph (2997, 135) systems 2997 missing [] 407
+ERR 67 N 3018 slack-0 graph (3042, 135) systems 1521 missing [] 208
+ERR 68 N 3109 slack-0 graph (3430, 150) systems 3430 missing [] 451
+ERR 69 N 3200 slack-0 graph (3248, 140) systems 1624 missing [] 220
+ERR 70 N 3294 slack-0 graph (3530, 150) systems 3530 missing [] 540
+ERR 71 N 3388 slack-0 graph (3580, 150) systems 1790 missing [] 261
+done

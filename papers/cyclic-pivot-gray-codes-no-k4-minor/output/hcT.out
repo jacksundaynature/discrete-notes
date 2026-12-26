@@ -1,0 +1,8 @@
+3 {'cycle': 1}
+4 {'cycle': 4}
+5 {'cycle': 10, 'ok': 2}
+6 {'cycle': 21, 'ok': 12}
+7 {'cycle': 38, 'ok': 48}
+8 {'cycle': 64, 'ok': 152, 'lace': 3}
+9 {'cycle': 100, 'ok': 358, 'lace': 10}
+10 {'cycle': 150, 'ok': 725, 'lace': 30}

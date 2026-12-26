@@ -1,0 +1,22 @@
+DET 57 N 2190 slack-0 graph (2792, 144) systems 1396 missing [] 165
+DET 58 N 2267 slack-0 graph (2485, 126) systems 2485 missing [] 266
+DET 59 N 2346 slack-0 graph (2888, 144) systems 1444 missing [] 159
+DET 60 N 2426 slack-0 graph (2569, 126) systems 2569 missing [] 264
+DET 61 N 2506 slack-0 graph (2984, 144) systems 1492 missing [] 207
+DET 62 N 2589 slack-0 graph (2653, 126) systems 2653 missing [] 347
+DET 63 N 2672 slack-0 graph (3080, 144) systems 1540 missing [] 206
+DET 64 N 2758 slack-0 graph (3128, 144) systems 3128 missing [] 482
+DET 65 N 2844 slack-0 graph (3176, 144) systems 1588 missing [] 221
+DET 66 N 2932 slack-0 graph (3224, 144) systems 3224 missing [] 460
+DET 67 N 3020 slack-0 graph (3272, 144) systems 1636 missing [] 252
+DET 68 N 3112 slack-0 graph (3320, 144) systems 3320 missing [] 533
+DET 69 N 3204 slack-0 graph (3368, 144) systems 1684 missing [] 266
+DET 70 N 3297 slack-0 graph (3416, 144) systems 3416 missing [] 607
+DET 71 N 3390 slack-0 graph (3464, 144) systems 1732 missing [] 312
+DET 72 N 3487 slack-0 graph (3512, 144) systems 3512 missing [] 652
+DET 73 N 3584 slack-0 graph (4450, 180) systems 2225 missing [] 510
+DET 74 N 3683 slack-0 graph (4059, 162) systems 4059 missing [] 866
+DET 75 N 3782 slack-0 graph (4570, 180) systems 2285 missing [] 579
+DET 76 N 3883 slack-0 graph (4167, 162) systems 4167 missing [] 1031
+DET 77 N 3986 slack-0 graph (4690, 180) systems 2345 missing [] 567
+done

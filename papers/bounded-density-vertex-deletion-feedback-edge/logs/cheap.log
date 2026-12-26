@@ -1,0 +1,6 @@
+## c=8 d=2
+c=8 d=2 exhaustive (rows with <=3 interior boundaries): max cheap options 2; histogram [(0, 1205), (1, 6284), (2, 975)]; example (([0, 1, 9], [0, 5, 9]), [(0, 4), (1, 0)])
+## c=6 d=2
+c=6 d=2 exhaustive (rows with <=3 interior boundaries): max cheap options 2; histogram [(0, 269), (1, 1241), (2, 171)]; example (([0, 1, 7], [0, 4, 7]), [(0, 3), (1, 0)])
+## c=6 d=3
+c=6 d=3 exhaustive (rows with <=3 interior boundaries): max cheap options 3; histogram [(0, 2430), (1, 50554), (2, 15836), (3, 101)]; example (([0, 1, 2, 7], [0, 1, 5, 7], [0, 4, 5, 7]), [(0, 3), (1, 2), (2, 0)])

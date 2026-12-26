@@ -1,0 +1,22 @@
+== check.py
+search for non-transitive st-orientations agrees with brute force on 400 random instances
+Lemma 5, Corollary 2 (d = 5): all 1 graphs G0 on 1 labelled vertices (1 cover graphs): answers agree, diameters exactly 4 and 5
+Lemma 5, Corollary 2 (d = 5): all 2 graphs G0 on 2 labelled vertices (2 cover graphs): answers agree, diameters exactly 4 and 5
+Lemma 5, Corollary 2 (d = 5): all 8 graphs G0 on 3 labelled vertices (7 cover graphs): answers agree, diameters exactly 4 and 5
+Lemma 5, Corollary 2 (d = 5): all 64 graphs G0 on 4 labelled vertices (41 cover graphs): answers agree, diameters exactly 4 and 5
+control: without the p-vertices the answers differ for 7 graphs on 2 or 3 vertices
+control: without the q-vertices the answers differ for 7 graphs on 2 or 3 vertices
+Lemma 6: all 1 graphs on 1 labelled vertices: answers agree, diameter of H+ = max(3, min(diam G0, 4))
+Lemma 6: all 2 graphs on 2 labelled vertices: answers agree, diameter of H+ = max(3, min(diam G0, 4))
+Lemma 6: all 8 graphs on 3 labelled vertices: answers agree, diameter of H+ = max(3, min(diam G0, 4))
+Lemma 6: all 64 graphs on 4 labelled vertices: answers agree, diameter of H+ = max(3, min(diam G0, 4))
+Lemma 7: graphs G1 on 2 vertices: 3 non-transitive acyclic orientations extended, all acyclic and non-transitive; diameter of G0' is 3
+Lemma 7: graphs G1 on 3 vertices: 19 non-transitive acyclic orientations extended, all acyclic and non-transitive; diameter of G0' is 3
+Lemma 7: graphs G1 on 4 vertices: 219 non-transitive acyclic orientations extended, all acyclic and non-transitive; diameter of G0' is 3
+Lemma 7: graphs G1 on 5 vertices: 4231 non-transitive acyclic orientations extended, all acyclic and non-transitive; diameter of G0' is 3
+control: with every middle edge oriented a -> b the extension fails whenever G1 has a directed path (checked for 3 vertices)
+Theorem 3, composed: graphs G1 on 2 vertices: 3 orientations carried through C and H+ (diameter 3), all non-transitive st-orientations
+Theorem 3, composed: graphs G1 on 3 vertices: 19 orientations carried through C and H+ (diameter 3), all non-transitive st-orientations
+Theorem 3, composed: graphs G1 on 4 vertices: 219 orientations carried through C and H+ (diameter 3), all non-transitive st-orientations
+ALL ASSERTIONS HOLD
+ALL CHECKS PASSED

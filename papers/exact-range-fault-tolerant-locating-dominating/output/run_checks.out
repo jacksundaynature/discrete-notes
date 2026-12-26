@@ -67,18 +67,18 @@ control, one wrong entry accepted: False
 sizes of the proof, D in 191,192,269,270,323,324, m<6D: 1575 failures so far 0
 parity condition: m mod 4 in {0,1} for D odd, {0,3} for D even; failures 0
 == verify_blocks.py
-blocks DET:IC types 60 ok 60 controls rejected 60
-blocks ERR:IC types 51 ok 51 controls rejected 51
+blocks DET:IC D 13 largest cyclic distance of a forbidden pair 9 types 60 ok 60 controls rejected 60
+blocks ERR:IC D 12 largest cyclic distance of a forbidden pair 5 types 51 ok 51 controls rejected 51
 == ic.py DET:IC 60
-DET:IC d 162 cases 60 s-2d >= 49 X 0 - 158 results {'ok': 60} control separated
-DET:IC d 163 cases 60 s-2d >= 49 X 0 - 161 results {'ok': 60} control separated
-DET:IC d 164 cases 60 s-2d >= 49 X 2 - 162 results {'ok': 60} control separated
-DET:IC d 174 cases 60 s-2d >= 49 X 3 - 171 results {'ok': 60} control separated
+DET:IC d 78 cases 60 s-2d >= 21 X 1 - 78 results {'ok': 60} control separated
+DET:IC d 79 cases 60 s-2d >= 21 X 3 - 80 results {'ok': 60} control separated
+DET:IC d 80 cases 60 s-2d >= 21 X 0 - 79 results {'ok': 60} control separated
+DET:IC d 90 cases 60 s-2d >= 21 X 1 - 91 results {'ok': 60} control separated
 == ic.py ERR:IC 60
-ERR:IC d 180 cases 60 s-2d >= 55 X 0 - 177 results {'ok': 60} control separated
-ERR:IC d 181 cases 60 s-2d >= 55 X 4 - 178 results {'ok': 60} control separated
-ERR:IC d 182 cases 60 s-2d >= 55 X 4 - 180 results {'ok': 60} control separated
-ERR:IC d 192 cases 60 s-2d >= 55 X 2 - 192 results {'ok': 60} control separated
+ERR:IC d 72 cases 60 s-2d >= 19 X 0 - 72 results {'ok': 60} control separated
+ERR:IC d 73 cases 60 s-2d >= 19 X 0 - 70 results {'ok': 60} control separated
+ERR:IC d 74 cases 60 s-2d >= 19 X 0 - 74 results {'ok': 60} control separated
+ERR:IC d 84 cases 60 s-2d >= 19 X 0 - 84 results {'ok': 60} control separated
 == finite.py 4 40
 ERR:LD d 4 s 7 - 15 systems 15 missing []
 ERR:LD d 5 s 9 - 19 systems 22 missing []
@@ -117,6 +117,29 @@ ERR:LD d 37 s 73 - 147 systems 75 missing []
 ERR:LD d 38 s 75 - 151 systems 77 missing []
 ERR:LD d 39 s 77 - 155 systems 79 missing []
 ERR:LD d 40 s 79 - 159 systems 81 missing []
+== sys.cpp
+== window.py SYS DET 57 58 99999
+DET 57 N 2190 slack-0 graph (2792, 144) systems 1396 missing [] 196
+== window.py SYS ERR 59 60 99999
+ERR 59 N 2344 slack-0 graph (2384, 120) systems 1192 missing [] 139
+== gap.py SYS DET 78 79
+DET d 78 N 4090 n with F<2d+21 up to 4644 systems 554 missing [] 153
+== gap.py SYS ERR 72 73
+ERR d 72 N 3484 n with F<2d+19 up to 3920 systems 436 missing [] 65
+== table.py ../output/logs
+DET n0(d)=L(d) for 57 <= d <= 110 True 
+DET [(57, 2192), (58, 2268), (59, 2348), (60, 2427), (61, 2508), (62, 2590), (63, 2674), (64, 2759), (65, 2846), (66, 2933), (67, 3022), (68, 3113), (69, 3206), (70, 3298), (71, 3392), (72, 3488), (73, 3586), (74, 3684), (75, 3784), (76, 3884), (77, 3988), (78, 4091), (79, 4196), (80, 4302), (81, 4410), (82, 4519), (83, 4630), (84, 4741), (85, 4854), (86, 4969), (87, 5086), (88, 5202), (89, 5320), (90, 5440), (91, 5562), (92, 5684), (93, 5808), (94, 5932), (95, 6060), (96, 6187), (97, 6316), (98, 6446), (99, 6578), (100, 6711), (101, 6846), (102, 6981), (103, 7118), (104, 7257), (105, 7398), (106, 7538), (107, 7680), (108, 7824), (109, 7970), (110, 8116)]
+ERR n0(d)=L(d) for 59 <= d <= 120 True 
+ERR [(59, 2346), (60, 2425), (61, 2506), (62, 2588), (63, 2672), (64, 2757), (65, 2844), (66, 2931), (67, 3020), (68, 3110), (69, 3202), (70, 3295), (71, 3390), (72, 3485), (73, 3582), (74, 3681), (75, 3782), (76, 3881), (77, 3984), (78, 4087), (79, 4194), (80, 4299), (81, 4408), (82, 4516), (83, 4626), (84, 4738), (85, 4852), (86, 4965), (87, 5082), (88, 5198), (89, 5318), (90, 5437), (91, 5558), (92, 5680), (93, 5804), (94, 5929), (95, 6056), (96, 6183), (97, 6312), (98, 6442), (99, 6574), (100, 6707), (101, 6842), (102, 6977), (103, 7114), (104, 7253), (105, 7394), (106, 7533), (107, 7676), (108, 7819), (109, 7966), (110, 8111), (111, 8260), (112, 8408), (113, 8558), (114, 8710), (115, 8864), (116, 9017), (117, 9174), (118, 9330), (119, 9490), (120, 9649)]
+== table_ctl.py ../output/logs
+table.py control: none exit 0 as expected
+table.py control: last ERR gap row deleted (d=120) exit 1 as expected
+table.py control: DET d=110 system count set to 0 exit 1 as expected
+table.py control: DET d=80 missing list nonempty exit 1 as expected
+table.py control: ERR d=90 gap end changed by 1 exit 1 as expected
+table.py control: DET d=75 window row duplicated exit 1 as expected
+table.py control: ERR d=65 window row deleted exit 1 as expected
+table.py control: ERR d=71 window period changed exit 1 as expected
 ----
 ok   0 x FAILED|Error|Traceback
 ok   1 x ^DET:LD d 4 n 12 s 6: none
@@ -134,8 +157,16 @@ ok   1 x ^bases 117 cover ok$
 ok   1 x ^compositions 105 failed \[\] .* possible: 79$
 ok   4 x results \{'ok': [0-9]+\} .* control: traces$
 ok   1 x ^sequences checked, .* failures 0$
-ok   1 x ^blocks DET:IC types 60 ok 60 controls rejected 60$
-ok   1 x ^blocks ERR:IC types 51 ok 51 controls rejected 51$
+ok   1 x ^blocks DET:IC D 13 largest cyclic distance of a forbidden pair 9 types 60 ok 60 controls rejected 60$
+ok   1 x ^blocks ERR:IC D 12 largest cyclic distance of a forbidden pair 5 types 51 ok 51 controls rejected 51$
 ok   8 x cases 60 .* results \{'ok': 60\} control separated$
 ok   37 x ^ERR:LD d [0-9]+ s .* missing \[\]$
+ok   1 x ^DET 57 N 2190 slack-0 graph \(2792, 144\) systems 1396 missing \[\] 
+ok   1 x ^ERR 59 N 2344 slack-0 graph \(2384, 120\) systems 1192 missing \[\] 
+ok   1 x ^DET d 78 N 4090 n with F<2d\+21 up to 4644 systems 554 missing \[\] 
+ok   1 x ^ERR d 72 N 3484 n with F<2d\+19 up to 3920 systems 436 missing \[\] 
+ok   1 x ^DET n0\(d\)=L\(d\) for 57 <= d <= 110 True
+ok   1 x ^ERR n0\(d\)=L\(d\) for 59 <= d <= 120 True
+ok   1 x ^table.py control: none exit 0 as expected$
+ok   7 x ^table.py control: .* exit 1 as expected$
 ALL CHECKS PASSED

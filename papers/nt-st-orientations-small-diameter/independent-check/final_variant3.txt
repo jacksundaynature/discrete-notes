@@ -1,0 +1,8 @@
+n=1 connected graphs 1  triangle-free 1  triangle-free non-cover 0  cover graphs 1  mismatches 0  diam(H) in [0,0]
+n=2 connected graphs 1  triangle-free 1  triangle-free non-cover 0  cover graphs 1  mismatches 0  diam(H) in [3,3]
+n=3 connected graphs 2  triangle-free 1  triangle-free non-cover 0  cover graphs 1  mismatches 0  diam(H) in [3,3]
+n=4 connected graphs 6  triangle-free 3  triangle-free non-cover 0  cover graphs 3  mismatches 0  diam(H) in [3,3]
+n=5 connected graphs 21  triangle-free 6  triangle-free non-cover 0  cover graphs 6  mismatches 0  diam(H) in [3,3]
+n=6 connected graphs 112  triangle-free 19  triangle-free non-cover 0  cover graphs 19  mismatches 0  diam(H) in [3,3]
+n=7 connected graphs 853  triangle-free 59  triangle-free non-cover 0  cover graphs 59  mismatches 0  diam(H) in [3,3]
+variant 3: total 996 mismatches 0 diam range [0,3]

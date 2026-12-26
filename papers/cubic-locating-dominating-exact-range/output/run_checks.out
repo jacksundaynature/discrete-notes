@@ -1,0 +1,56 @@
+all cubic graphs n 4 labelled 1 DET:LD least size 4 F 3 not attained
+all cubic graphs n 4 labelled 1 ERR:LD least size none F 3 not attained
+all cubic graphs n 6 labelled 7 DET:LD least size 5 F 4 not attained
+all cubic graphs n 6 labelled 7 ERR:LD least size 5 F 5 attained
+all cubic graphs n 8 labelled 553 DET:LD least size 6 F 6 attained
+all cubic graphs n 8 labelled 553 ERR:LD least size 7 F 6 not attained
+witness ERR n 6 ok True control rejected True
+witness DET n 8 ok True control rejected True
+witness DET n 10 ok True control rejected True
+witness ERR n 10 ok True control rejected True
+witness DET n 12 ok True control rejected True
+witness ERR n 12 ok True control rejected True
+witness DET n 14 ok True control rejected True
+witness ERR n 14 ok True control rejected True
+witness DET n 16 ok True control rejected True
+witness ERR n 16 ok True control rejected True
+witness DET n 18 ok True control rejected True
+witness ERR n 18 ok True control rejected True
+witness DET n 20 ok True control rejected True
+witness ERR n 20 ok True control rejected True
+witness DET n 22 ok True control rejected True
+witness ERR n 22 ok True control rejected True
+DET base witnesses missing []
+ERR base witnesses missing []
+F identities True True
+DET disjoint unions checked for 18 <= n <= 60, failures []
+ERR disjoint unions checked for 22 <= n <= 60, failures []
+ALL OK
+ok   1 x all cubic graphs n 4 labelled 1 DET:LD least size 4 F 3 not attained
+ok   1 x all cubic graphs n 4 labelled 1 ERR:LD least size none F 3 not attained
+ok   1 x all cubic graphs n 6 labelled 7 DET:LD least size 5 F 4 not attained
+ok   1 x all cubic graphs n 6 labelled 7 ERR:LD least size 5 F 5 attained
+ok   1 x all cubic graphs n 8 labelled 553 DET:LD least size 6 F 6 attained
+ok   1 x all cubic graphs n 8 labelled 553 ERR:LD least size 7 F 6 not attained
+ok   16 witnesses
+ok   1 x F identities True True
+ok   1 x ALL OK
+control: damaged witness (DET n=12, one detector exchanged with a non-detector, same size) rejected with exit 1
+DET:LD n 4 F 3 graphs 1 with_F 0
+ERR:LD n 4 F 3 graphs 1 with_F 0
+DET:LD n 6 F 4 graphs 2 with_F 0
+ERR:LD n 6 F 5 graphs 2 with_F 1
+DET:LD n 8 F 6 graphs 5 with_F 4
+ERR:LD n 8 F 6 graphs 5 with_F 0
+DET:LD n 10 F 6 graphs 19 with_F 3
+ERR:LD n 10 F 8 graphs 19 with_F 7
+DET:LD n 12 F 8 graphs 85 with_F 40
+ERR:LD n 12 F 9 graphs 85 with_F 4
+DET:LD n 14 F 9 graphs 509 with_F 58
+ERR:LD n 14 F 11 graphs 509 with_F 167
+DET:LD n 16 F 10 graphs 4060 with_F 268
+ERR:LD n 16 F 12 graphs 4060 with_F 82
+DET:LD n 18 F 12 graphs 41301 with_F 24951
+ERR:LD n 18 F 14 graphs 41301 with_F 12178
+ok   counts equal to output/exhaustive.txt
+ALL CHECKS PASSED

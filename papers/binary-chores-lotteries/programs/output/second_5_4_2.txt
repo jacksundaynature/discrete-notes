@@ -1,0 +1,1 @@
+n 5 r 4 min 2 total 368 without 0 nodes 921

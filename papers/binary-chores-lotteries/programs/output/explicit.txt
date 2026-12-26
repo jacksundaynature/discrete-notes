@@ -1,0 +1,2 @@
+B: instances 1500 (hypothesis false, skipped: 1923 ) sampled allocations fair 1500 control unfair 681
+n=2 explicit: 30

@@ -1,0 +1,5 @@
+start 232
+ray (1, 1, 1, 1, 1, 6, 14, 22, 26, 26, 28, 28) [1]
+level 1 nodes 37 cut 194 rays 1 normalized so far {5: 36}
+level 2 nodes 0 cut 231 rays 1 normalized so far {5: 36}
+finished; rays 1 ; normalized instances without a single allocation, by k: {5: 36}

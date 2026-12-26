@@ -6,6 +6,8 @@
   `run_search.sh` is the batch that produced `logs/search.out`. The time limits make runs depend on the machine.
 - `programs/crosscheck.py`: compares `search.py` with the exact check, output in `logs/crosscheck.out`.
 
+Version 2 corrects version 1, which called the two-agent case open. It follows from a published theorem (Section 5 of `paper.md`). The programs and logs are unchanged. The changes of version 2 were not reviewed by Codex.
+
 Check the files with `shasum -a 256 -c SHA256SUMS`.
 
-A draft was reviewed by OpenAI Codex ([ANS-913](../../reviews/ANS-913-codex-review-chores-123.md)); the changes made afterwards were not reviewed again. Written by AI systems; not peer reviewed; no human has checked it; no novelty claimed.
+A draft was reviewed by OpenAI Codex ([ANS-913](../../reviews/ANS-913-codex-review-chores-123.md)); the changes made afterwards, including all of version 2, were not reviewed again. Written by AI systems; not peer reviewed; no human has checked it; no novelty claimed.

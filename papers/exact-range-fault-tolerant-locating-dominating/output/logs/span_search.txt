@@ -1,0 +1,7 @@
+# span.py runs, 2026-12-26 (hill climber; "unsolved" means not found, not proved impossible).  Columns: kind, A (regular length), D, J (first block J units longer), result
+DET:IC A 18 D 14 unsolved 10 | D 12 unsolved 33 | D 11 unsolved 38 | D 10 unsolved 49   (J=0)
+DET:IC A 18 D 15 J0 unsolved 6 | D 16 J0 unsolved 1 | D 14 J1 unsolved 1 | D 16 J1 unsolved 0 | D 14 J2 unsolved 0 | D 13 J2 unsolved 1
+DET:IC A 27 D 13 J1 unsolved 0 (used) | A 27 D 12 J1 unsolved 14
+ERR:IC A 15 D 14 J0 unsolved 0 | D 12 J0 unsolved 10 | D 10 J0 40 | D 9 J0 50 | D 8 J0 51 | D 13 J0 1 | D 13 J1 0 | D 12 J1 0 (used) | D 12 J2 0
+ERR:IC A 15 D 11 J1 unsolved 4, J2 4 | A 30 D 11 J1 3, J2 3   (always r=0 first blocks with e in {0,3})
+# span2.py (s=2d+k, j fewer Langford classes), A 15 J 1, 20000 steps, 8 seeds: ERR:IC k=1 j=0 (D=4), k=1 j=1 (D=7), k=9 j=0 (D=8), k=9 j=1 (D=11): all 51 types unsolved

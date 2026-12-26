@@ -1,0 +1,10 @@
+length 5: tested 0 bad 0
+length 6: tested 0 bad 0
+length 7: tested 0 bad 0
+length 8: tested 0 bad 0
+length 9: tested 0 bad 0
+length 10: tested 0 bad 0
+length 11: tested 0 bad 0
+length 12: tested 0 bad 0
+length 13: tested 0 bad 0
+longest bad containing a basis: 0 :

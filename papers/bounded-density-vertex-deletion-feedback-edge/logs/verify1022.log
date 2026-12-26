@@ -1,0 +1,11 @@
+## seed 1, 400 instances, <=4 items of size <=3
+instances 400 {'yes': 127, 'no': 273, 'mismatch': 0} with a cycle (no, yes): [4, 12] largest graph 2702 opt-k by answer: [((False, 1), 268), ((False, 2), 5), ((True, 0), 127)]
+## seed 2, 150 instances, <=6 items of size <=5
+instances 150 {'yes': 43, 'no': 107, 'mismatch': 0} with a cycle (no, yes): [11, 2] largest graph 31346 opt-k by answer: [((False, 1), 107), ((True, 0), 43)]
+## seed 3, 300 cyclic instances (triangle or 4-cycle of pairs, every pair used), <=6 items of size <=3
+instances 300 {'yes': 128, 'no': 172, 'mismatch': 0} with a cycle (no, yes): [172, 128] largest graph 9860 opt-k by answer: [((False, 1), 169), ((False, 2), 3), ((True, 0), 128)]
+## control: seed 3 again, intermediate rows dropped (first and last row only); budget = number of rows kept
+instances 300 {'yes': 128, 'no': 172, 'mismatch': 99} with a cycle (no, yes): [172, 128] largest graph 436 opt-k by answer: [((False, 1), 165), ((False, 2), 7), ((True, 0), 29), ((True, 1), 98), ((True, 2), 1)]
+(MISMATCH lines suppressed)
+## solver vs brute force (xp.brute) on random forests and unicyclic graphs
+graphs 3000 with a cycle 1270 mismatches 0

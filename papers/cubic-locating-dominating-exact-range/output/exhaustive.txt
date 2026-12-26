@@ -1,0 +1,16 @@
+DET:LD n 4 F 3 graphs 1 with_F 0
+ERR:LD n 4 F 3 graphs 1 with_F 0
+DET:LD n 6 F 4 graphs 2 with_F 0
+ERR:LD n 6 F 5 graphs 2 with_F 1
+DET:LD n 8 F 6 graphs 5 with_F 4
+ERR:LD n 8 F 6 graphs 5 with_F 0
+DET:LD n 10 F 6 graphs 19 with_F 3
+ERR:LD n 10 F 8 graphs 19 with_F 7
+DET:LD n 12 F 8 graphs 85 with_F 40
+ERR:LD n 12 F 9 graphs 85 with_F 4
+DET:LD n 14 F 9 graphs 509 with_F 58
+ERR:LD n 14 F 11 graphs 509 with_F 167
+DET:LD n 16 F 10 graphs 4060 with_F 268
+ERR:LD n 16 F 12 graphs 4060 with_F 82
+DET:LD n 18 F 12 graphs 41301 with_F 24951
+ERR:LD n 18 F 14 graphs 41301 with_F 12178

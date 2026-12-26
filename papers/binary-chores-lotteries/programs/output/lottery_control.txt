@@ -1,0 +1,1 @@
+3:1:1 instances 2 without lottery 0 largest support 3 1

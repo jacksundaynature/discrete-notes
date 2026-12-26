@@ -1,0 +1,23 @@
+priority | final allocations: 8 | bundles of agent 4: ['-', 'b', 'd', 'de', 'e']
+   with b: [('ac', 'd', 'e', 'b')] | a and c together elsewhere: True
+   under report (0, 2, 0, 1, 1) : [('ac', 'd', 'e', 'b')]
+preferred | final allocations: 8 | bundles of agent 4: ['-', 'b', 'd', 'de', 'e']
+   with b: [('ac', 'd', 'e', 'b')] | a and c together elsewhere: True
+   under report (0, 2, 0, 1, 1) : [('ac', 'd', 'e', 'b')]
+allocations of the relaxed search that some fixed report (values 0..2, any list) produces
+  priority: 6 of 8, not produced: [('ad', 'b', 'c', 'e'), ('c', 'b', 'ade', '')]
+  preferred: 7 of 8, not produced: [('c', 'b', 'ade', '')]
+controls (the conclusion must fail)
+  agent 1 bids 0 on c, priority: a or c reachable: False | bundles: ['-', 'd', 'de', 'e']
+  agent 1 bids 0 on c, preferred: a or c reachable: False | bundles: ['-', 'd', 'de', 'e']
+  agent 2 bids 0 on b, priority: a or c reachable: True | bundles: ['-', 'a', 'ad', 'ade', 'ae', 'b', 'bd', 'c', 'd', 'de', 'e']
+      fixed report (1,0,0,0,0) gives agent 4: ['a', 'a'] under every choice of cycles
+  agent 2 bids 0 on b, preferred: a or c reachable: True | bundles: ['-', 'a', 'ac', 'acd', 'ad', 'ade', 'ae', 'b', 'bd', 'c', 'cd', 'd', 'de', 'e']
+      fixed report (1,0,0,0,0) gives agent 4: ['a', 'a'] under every choice of cycles
+  agent 3 bids 0 on a, priority: a or c reachable: True | bundles: ['-', 'a', 'ae', 'b', 'd', 'de', 'e']
+      fixed report (1,0,0,0,0) gives agent 4: ['a'] under every choice of cycles
+  agent 3 bids 0 on a, preferred: a or c reachable: True | bundles: ['-', 'a', 'ad', 'ae', 'b', 'bd', 'c', 'cd', 'd', 'de', 'e']
+      fixed report (1,0,0,0,0) gives agent 4: ['a'] under every choice of cycles
+  agent 3 bids 0 on e, priority: a or c reachable: False | bundles: ['-', 'd', 'de', 'e']
+  agent 3 bids 0 on e, preferred: a or c reachable: False | bundles: ['-', 'd', 'de', 'e']
+standard (not claimed): ['-', 'd', 'de', 'e']

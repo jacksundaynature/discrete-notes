@@ -1,0 +1,9 @@
+Lemma 3 (any block): all 27476 connected labelled graphs with at most 6 vertices agree
+cacti: 4000 random graphs with at most 13 vertices agree; 1031 with two or more blocks that are not edges; block game solved by search for 0; second player wins 901
+blocks edge, cycle, complete: 3000 random graphs with at most 13 vertices agree; 1010 with two or more blocks that are not edges; block game solved by search for 0; second player wins 775
+blocks with chords: 1500 random graphs with at most 13 vertices agree; 587 with two or more blocks that are not edges; block game solved by search for 281; second player wins 330
+trees: 3000 random trees with at most 14 vertices agree with the perfect matching condition; second player wins 722
+graphs with one cycle: 12000 random graphs with at most 14 vertices agree with Theorem 7; second player wins 3685
+cycles of length 3 to 9 with a leaf at any set of vertices: Theorem 7 agrees; second player wins with 0, 1, more leaves: [5, 7, 162]
+control, wrong rule (2 instead of 3) for paths without poison: 149 of 500 cacti differ
+ALL OK
