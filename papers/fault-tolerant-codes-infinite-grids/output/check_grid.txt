@@ -1,0 +1,20 @@
+HEX IC D window 18 admissible 3180 symmetries 2 bound 3/4 target 3/4 OK
+HEX IC R window 16 admissible 4553 symmetries 2 bound 28/45 target 28/45 OK
+HEX LD D window 18 admissible 23120 symmetries 2 bound 5/8 target 5/8 OK
+K IC D window 20 admissible 257774 symmetries 4 bound 35/72 target 35/72 OK
+K IC R window 16 admissible 44579 symmetries 8 bound 1/3 target 1/3 OK
+K LD D window 16 admissible 49732 symmetries 8 bound 3/8 target 3/8 OK
+SQ IC D window 21 admissible 170963 symmetries 8 bound 14/23 target 14/23 OK
+SQ LD R window 16 admissible 25322 symmetries 4 bound 7/16 target 7/16 OK
+SQ OLD E window 20 admissible 2704 symmetries 4 bound 7/8 target 7/8 OK
+TRI IC D window 20 admissible 204488 symmetries 2 bound 8/15 target 8/15 OK
+SQ LD R periodic set density 7/16 confusable pairs 0 OK
+TRI IC D periodic set density 8/15 confusable pairs 0 OK
+HEX IC D periodic set density 3/4 confusable pairs 0 OK
+HEX LD D periodic set density 5/8 confusable pairs 0 OK
+SQ OLD E periodic set density 7/8 confusable pairs 0 OK
+K IC R periodic set density 1/3 confusable pairs 0 OK
+K LD D periodic set density 3/8 confusable pairs 0 OK
+SQ IC D periodic set density 14/23 confusable pairs 0 OK
+HEX IC R periodic set density 17/27 confusable pairs 0 OK
+ALL CHECKS PASSED
