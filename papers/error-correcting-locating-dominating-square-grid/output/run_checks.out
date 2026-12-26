@@ -1,0 +1,41 @@
+window cells 16 | admissible patterns 5188 | certificate entries 62 | max |value| 1
+max of the left side 2 | patterns with equality 1707
+PASS inequality  left side <= 2  on every admissible pattern
+single changes by +-1 that violate the inequality: 122 of 124
+PASS control: changing the first entry by +1 or -1 is detected
+PASS control: the stronger claim  left side <= 1  fails
+PASS control: the certificate fails if the pair conditions are dropped
+PASS control: with f = g = 0 the inequality fails
+max of the left side with the signs of f and g reversed 6
+PASS control: the certificate with reversed signs fails
+PASS the periodic set without detectors at x mod 3 != 2, y even, is ERR:LD
+PASS (x-y) mod 3 in {0,1} is ERR:LD on C_m x C_n for m, n in {3,6,9,12}
+PASS the second set is ERR:LD on C_m x C_n for m in {6,9,12}, n in {6,8,10,12}
+PASS the periodic set (x-y) mod 3 in {0,1}, of density 2/3, is ERR:LD
+diagonal codes of density 2/3 with period <= 6 (period 3 or 6): [{0, 1}, {0, 2}, {1, 2}, {0, 1, 3, 4}, {0, 2, 3, 5}, {1, 2, 4, 5}]
+PASS control: the set (x-y) mod 2 = 0 (density 1/2) is rejected
+FAILURES: 0
+C3 x C3: minimum 6, ceil(2mn/3) 6; maximal D containing (0,0): 2, of them diagonal 2
+C3 x C4: minimum 9, ceil(2mn/3) 8; maximal D containing (0,0): 27, of them diagonal 0
+C3 x C5: minimum 11, ceil(2mn/3) 10; maximal D containing (0,0): 60, of them diagonal 0
+C3 x C6: minimum 12, ceil(2mn/3) 12; maximal D containing (0,0): 6, of them diagonal 2
+C3 x C7: minimum 15, ceil(2mn/3) 14; maximal D containing (0,0): 216, of them diagonal 0
+C3 x C8: minimum 16, ceil(2mn/3) 16; maximal D containing (0,0): 12, of them diagonal 0
+C3 x C9: minimum 18, ceil(2mn/3) 18; maximal D containing (0,0): 2, of them diagonal 2
+C3 x C10: minimum 20, ceil(2mn/3) 20; maximal D containing (0,0): 20, of them diagonal 0
+C3 x C11: minimum 23, ceil(2mn/3) 22; maximal D containing (0,0): 1560, of them diagonal 0
+C3 x C12: minimum 24, ceil(2mn/3) 24; maximal D containing (0,0): 46, of them diagonal 2
+C4 x C4: minimum 12, ceil(2mn/3) 11; maximal D containing (0,0): 58, of them diagonal 0
+C4 x C5: minimum 14, ceil(2mn/3) 14; maximal D containing (0,0): 36, of them diagonal 0
+C4 x C6: minimum 16, ceil(2mn/3) 16; maximal D containing (0,0): 8, of them diagonal 0
+C4 x C7: minimum 19, ceil(2mn/3) 19; maximal D containing (0,0): 18, of them diagonal 0
+C4 x C8: minimum 22, ceil(2mn/3) 22; maximal D containing (0,0): 110, of them diagonal 0
+C4 x C9: minimum 25, ceil(2mn/3) 24; maximal D containing (0,0): 616, of them diagonal 0
+C5 x C5: minimum 17, ceil(2mn/3) 17; maximal D containing (0,0): 16, of them diagonal 0
+C5 x C6: minimum 20, ceil(2mn/3) 20; maximal D containing (0,0): 10, of them diagonal 0
+C5 x C7: minimum 24, ceil(2mn/3) 24; maximal D containing (0,0): 286, of them diagonal 0
+C6 x C6: minimum 24, ceil(2mn/3) 24; maximal D containing (0,0): 66, of them diagonal 2
+FAILURES: 0
+ok   equal to output/torus.txt
+ok   paper.md prints data/certificate.txt
+ALL CHECKS PASSED

@@ -1,0 +1,21 @@
+C3 x C3: minimum 6, ceil(2mn/3) 6; maximal D containing (0,0): 2, of them diagonal 2
+C3 x C4: minimum 9, ceil(2mn/3) 8; maximal D containing (0,0): 27, of them diagonal 0
+C3 x C5: minimum 11, ceil(2mn/3) 10; maximal D containing (0,0): 60, of them diagonal 0
+C3 x C6: minimum 12, ceil(2mn/3) 12; maximal D containing (0,0): 6, of them diagonal 2
+C3 x C7: minimum 15, ceil(2mn/3) 14; maximal D containing (0,0): 216, of them diagonal 0
+C3 x C8: minimum 16, ceil(2mn/3) 16; maximal D containing (0,0): 12, of them diagonal 0
+C3 x C9: minimum 18, ceil(2mn/3) 18; maximal D containing (0,0): 2, of them diagonal 2
+C3 x C10: minimum 20, ceil(2mn/3) 20; maximal D containing (0,0): 20, of them diagonal 0
+C3 x C11: minimum 23, ceil(2mn/3) 22; maximal D containing (0,0): 1560, of them diagonal 0
+C3 x C12: minimum 24, ceil(2mn/3) 24; maximal D containing (0,0): 46, of them diagonal 2
+C4 x C4: minimum 12, ceil(2mn/3) 11; maximal D containing (0,0): 58, of them diagonal 0
+C4 x C5: minimum 14, ceil(2mn/3) 14; maximal D containing (0,0): 36, of them diagonal 0
+C4 x C6: minimum 16, ceil(2mn/3) 16; maximal D containing (0,0): 8, of them diagonal 0
+C4 x C7: minimum 19, ceil(2mn/3) 19; maximal D containing (0,0): 18, of them diagonal 0
+C4 x C8: minimum 22, ceil(2mn/3) 22; maximal D containing (0,0): 110, of them diagonal 0
+C4 x C9: minimum 25, ceil(2mn/3) 24; maximal D containing (0,0): 616, of them diagonal 0
+C5 x C5: minimum 17, ceil(2mn/3) 17; maximal D containing (0,0): 16, of them diagonal 0
+C5 x C6: minimum 20, ceil(2mn/3) 20; maximal D containing (0,0): 10, of them diagonal 0
+C5 x C7: minimum 24, ceil(2mn/3) 24; maximal D containing (0,0): 286, of them diagonal 0
+C6 x C6: minimum 24, ceil(2mn/3) 24; maximal D containing (0,0): 66, of them diagonal 2
+FAILURES: 0
