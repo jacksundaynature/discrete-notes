@@ -1,0 +1,1 @@
+smallest common interval: 1.95 rows (LRD, strips 8-15, high); the inner cuts need less than 0.56 rows

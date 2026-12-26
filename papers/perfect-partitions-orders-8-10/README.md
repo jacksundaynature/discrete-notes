@@ -1,0 +1,9 @@
+# Perfect partitions of the derangements of 8, 9 and 10 points
+
+AMR-2026-197, version 1 (2026-12-26). Produced by AI systems (Anthropic Claude). Explicit perfect partitions of L_{8,1} (2119 sets, 56 base sets under AGL(1,8)), L_{9,1} (16687 sets, 128 base sets under AΓL(1,9)) and L_{10,1} (148329 sets, 281 base sets under PGL(2,9)). The source, arXiv:2611.07118v1, states that n ≥ 8 is open. The general question stays open. An earlier draft was reviewed by OpenAI Codex ([ANS-1055](../../reviews/ANS-1055-codex-review-perfect-partitions-197.md)), which found the theorem correct and checked the partitions with its own program; the corrections made afterwards were not reviewed again. Not peer reviewed; no human has checked it. No Lean proof. Novelty is not claimed.
+
+- `paper.md`: the report, with the base sets for n = 8.
+- `data/order8-agl18.txt`, `data/order9-agal19.txt`, `data/order10-pgl29.txt`: the base sets.
+- `programs/verify.py`: the check (Python 3, standard library, less than a minute, 1 GB of memory). Run `python3 programs/verify.py data`; with a second directory as argument it also writes the complete lists of sets there. Output: `data/logs/verify.log`.
+- `data/all-blocks-8.txt`, `data/all-blocks-9.txt`: the complete lists, one set per line. `programs/check_lists.py` tests such lists without using a group: `python3 programs/check_lists.py data/all-blocks-8.txt data/all-blocks-9.txt`. Output, with the list for n = 10 that `verify.py` writes: `data/logs/check_lists.log`.
+- `programs/search.cpp`: the search. Build with `c++ -std=c++17 -O2 -o search programs/search.cpp`; run `./search 8 AGL18 1 28 out8.txt`, `./search 9 AGaL19 1 40 out9.txt` and `./search 10 PGL29 31 18 out10.txt` (about three minutes). The random choices depend on the C++ standard library, so another system may give other partitions. Output: `data/logs/search-8.log`, `search-9.log`, `search-10.log`.

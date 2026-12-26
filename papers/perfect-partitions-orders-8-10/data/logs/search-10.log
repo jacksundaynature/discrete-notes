@@ -1,0 +1,5 @@
+n=10 group PGL29 order 720, derangements 1334961, orbits 2000; stabiliser order: number of orbits: 1:1730 2:237 4:11 5:6 8:6 10:8 16:1 20:1
+weights are invariant modulo 8; sum over a block 0
+attempt 1: short orbits done, 1314 orbits left, weight condition holds
+  final 18 orbits, 698 orbit sets of blocks, exact cover: FOUND
+base blocks 281, orbits 2000

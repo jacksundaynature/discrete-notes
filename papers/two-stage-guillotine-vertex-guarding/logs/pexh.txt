@@ -1,0 +1,5 @@
+grid 3x3: checked 4 subgraphs, failures 0, 0 s
+grid 3x4: checked 54 subgraphs, failures 0, 14 s
+grid 4x3: checked 54 subgraphs, failures 0, 16 s
+grid 3x5: checked 423 subgraphs, failures 0, 139 s
+grid 4x4: checked 1782 subgraphs, failures 0, 632 s

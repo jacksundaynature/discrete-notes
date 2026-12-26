@@ -1,0 +1,13 @@
+n=8: OK, 2119 blocks, 14833 derangements, each exactly once
+   control, two permutations exchanged: n=8: not a Latin square: 10325674 23761045 37640251 46157320 54016732 62573104 75402613
+   control, one line removed: n=8: 14826 of 14833 derangements
+   control, one line repeated: n=8: 7 repetitions
+n=9: OK, 16687 blocks, 133496 derangements, each exactly once
+   control, two permutations exchanged: n=9: not a Latin square: 103254867 278413065 361728540 485630127 520176834 647081352 756802413 834567201
+   control, one line removed: n=9: 133488 of 133496 derangements
+   control, one line repeated: n=9: 8 repetitions
+n=10: OK, 148329 blocks, 1334961 derangements, each exactly once
+   control, two permutations exchanged: n=10: not a Latin square: 1032547896 2891765430 3704698251 4958173026 5619230847 6245801973 7486319502 8370924165 9567082314
+   control, one line removed: n=10: 1334952 of 1334961 derangements
+   control, one line repeated: n=10: 9 repetitions
+ALL CHECKS PASSED

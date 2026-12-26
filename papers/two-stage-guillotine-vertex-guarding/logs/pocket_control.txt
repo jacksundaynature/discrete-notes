@@ -1,0 +1,4 @@
+detected: ('optimum', 912, 964)
+detected: ('optimum', 851, 898)
+detected: ('optimum', 912, 964)
+control (damaged width-8 pocket): detected 6 of 6

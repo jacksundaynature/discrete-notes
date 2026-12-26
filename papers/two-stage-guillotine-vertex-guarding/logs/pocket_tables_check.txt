@@ -1,0 +1,3 @@
+width 7: independent set of 10 core rectangles and 10 vertices covering all 30 block rectangles: verified
+width 8: independent set of 12 core rectangles and 12 vertices covering all 35 block rectangles: verified
+width 9: independent set of 11 core rectangles and 11 vertices covering all 33 block rectangles: verified

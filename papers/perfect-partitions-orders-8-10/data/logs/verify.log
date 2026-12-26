@@ -1,0 +1,16 @@
+n=8: group order 56, base blocks 56, blocks 2119 (needed 2119), derangements 14833: OK
+   orbit length: number of base blocks: {7: 1, 8: 5, 14: 8, 28: 14, 56: 28}
+   conjugate by the transposition (0 1): OK - blocks in common: 0
+   control, two permutations exchanged between two blocks: ['2 blocks are not reduced Latin squares']
+   control, one block left out: ['7 derangements missing']
+n=9: group order 144, base blocks 128, blocks 16687 (needed 16687), derangements 133496: OK
+   orbit length: number of base blocks: {4: 1, 9: 1, 12: 1, 18: 5, 24: 3, 36: 1, 48: 1, 72: 2, 144: 113}
+   conjugate by the transposition (0 1): OK - blocks in common: 0
+   control, two permutations exchanged between two blocks: ['2 blocks are not reduced Latin squares']
+   control, one block left out: ['8 derangements missing']
+n=10: group order 720, base blocks 281, blocks 148329 (needed 148329), derangements 1334961: OK
+   orbit length: number of base blocks: {36: 3, 45: 1, 72: 3, 90: 6, 180: 9, 360: 113, 720: 146}
+   conjugate by the transposition (0 1): OK - blocks in common: 0
+   control, two permutations exchanged between two blocks: ['2 blocks are not reduced Latin squares']
+   control, one block left out: ['9 derangements missing']
+ALL CHECKS PASSED

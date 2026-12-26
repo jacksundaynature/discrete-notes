@@ -1,0 +1,12 @@
+args 1 100000 15
+games 100000 Adam wins 61803 cases {'I': 4180, 'I p': 804, 'I q': 1142, 'I q p': 3929, 'II': 5488, 'II p': 1050, 'II q': 1074, 'II q p': 4436, 'a_r not early or a color with fewer than two vertices': 39700}
+ALL OK
+args 2 1000000 13
+games 1000000 Adam wins 603834 cases {'I': 38872, 'I p': 7513, 'I q': 10937, 'I q p': 36515, 'II': 53884, 'II p': 9450, 'II q': 11227, 'II q p': 41831, 'a_r not early or a color with fewer than two vertices': 393605}
+ALL OK
+args 3 700000 18
+games 700000 Adam wins 447358 cases {'I': 30520, 'I p': 6212, 'I q': 8391, 'I q p': 30239, 'II': 40886, 'II p': 7531, 'II q': 8334, 'II q p': 32967, 'a_r not early or a color with fewer than two vertices': 282278}
+ALL OK
+args 4 200000 24
+games 200000 Adam wins 133043 cases {'I': 9533, 'I p': 2053, 'I q': 2676, 'I q p': 9878, 'II': 12309, 'II p': 2336, 'II q': 2452, 'II q p': 10364, 'a_r not early or a color with fewer than two vertices': 81442}
+ALL OK

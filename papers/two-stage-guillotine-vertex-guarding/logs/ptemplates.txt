@@ -1,0 +1,25 @@
+LR targets 16 ports L:0 R:15 arms {'LR': 16}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:5-7 9:6.05-8.05 10:5-7 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+LR* targets 17 ports L:0 R:16 arms {'LR': 17}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:3-5.5 8:5.5-7 9:4.05-5.35 10:5-7 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+UD targets 2 ports D:0 U:1 arms {'UD': 2}
+   targets (column: bottom-top in rows): 8:0-6 8:6-12
+UD* targets 3 ports D:0 U:2 arms {'UD': 3}
+   targets (column: bottom-top in rows): 8:0-4 8:4-8 8:8-12
+LU targets 9 ports L:0 U:8 arms {'LU': 9}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:5-12
+LD targets 9 ports D:8 L:0 arms {'LD': 9}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:0-7
+RU targets 8 ports R:7 U:0 arms {'RU': 8}
+   targets (column: bottom-top in rows): 8:5-12 9:6.05-8.05 10:5-7 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+RD targets 8 ports D:0 R:7 arms {'RD': 8}
+   targets (column: bottom-top in rows): 8:0-7 9:6.05-8.05 10:5-7 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+LRU targets 17 ports L:0 R:16 U:9 arms {'R': 8, 'U': 1, 'L': 8}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:5-7 8:7-12 9:4.05-6.05 10:5-7 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+LRD targets 17 ports D:8 L:0 R:16 arms {'D': 1, 'R': 8, 'L': 8}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:0-7 8:7-9 9:7.55-10.05 10:5-8 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+LUD targets 10 ports D:8 L:0 U:9 arms {'D': 1, 'U': 1, 'L': 8}
+   targets (column: bottom-top in rows): 0:5-7 1:6.05-8.05 2:5-7 3:6.05-8.05 4:5-7 5:6.05-8.05 6:5-7 7:6.05-8.05 8:0-7 8:7-12
+RUD targets 9 ports D:0 R:8 U:1 arms {'D': 1, 'U': 1, 'R': 7}
+   targets (column: bottom-top in rows): 8:0-7 8:7-12 9:6.05-8.05 10:5-7 11:6.05-8.05 12:5-7 13:6.05-8.05 14:5-7 15:6.05-8.05
+all 12 types: path between the ports, or triangle with three paths to the ports; the starred types have one more target

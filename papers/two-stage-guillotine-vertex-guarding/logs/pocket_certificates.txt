@@ -1,0 +1,45 @@
+width 7: block rectangles 30, core 16, A=10, B*=10, independent core rectangles 10  ->  universal pocket with K=10: yes
+   rectangles are named column.position (position counted from the bottom of the block, from 0)
+   independent core rectangles: 1.1 1.3 2.1 2.3 3.1 3.3 4.1 4.4 5.1 5.3
+   10 internal vertices covering all block rectangles (each vertex lists the rectangles it touches):
+      3.2 4.1 4.2
+      4.4 4.5 5.2
+      5.3 5.4 6.1
+      3.0 3.1 4.0
+      1.0 1.1 2.0
+      1.4 2.3 2.4
+      3.3 3.4 4.3
+      0.0 0.1 1.3
+      1.2 2.1 2.2
+      5.0 5.1 6.0
+width 8: block rectangles 35, core 19, A=12, B*=12, independent core rectangles 12  ->  universal pocket with K=12: yes
+   rectangles are named column.position (position counted from the bottom of the block, from 0)
+   independent core rectangles: 1.1 1.3 2.1 2.3 3.1 3.4 4.1 4.3 5.1 5.3 6.1 6.3
+   12 internal vertices covering all block rectangles (each vertex lists the rectangles it touches):
+      1.2 2.0 2.1
+      4.2 4.3 5.0
+      2.2 3.3 3.4
+      3.2 4.0 4.1
+      6.2 6.3 7.1
+      5.3 5.4 6.4
+      0.0 1.0 1.1
+      6.0 6.1 7.0
+      0.1 1.3 1.4
+      2.3 2.4 3.5
+      4.4 5.1 5.2
+      3.0 3.1 4.0
+width 9: block rectangles 33, core 15, A=11, B*=11, independent core rectangles 11  ->  universal pocket with K=11: yes
+   rectangles are named column.position (position counted from the bottom of the block, from 0)
+   independent core rectangles: 1.1 1.3 2.1 2.3 3.1 4.1 5.1 5.3 6.1 7.1 7.3
+   11 internal vertices covering all block rectangles (each vertex lists the rectangles it touches):
+      1.2 2.1 2.2
+      2.3 2.4 3.2
+      0.1 1.3 1.4
+      7.1 7.2 8.0
+      4.1 4.2 5.4
+      2.0 3.0 3.1
+      6.0 6.1 7.0
+      7.3 7.4 8.1
+      0.0 1.0 1.1
+      4.0 5.0 5.1
+      5.2 5.3 6.2

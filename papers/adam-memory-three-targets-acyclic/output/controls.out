@@ -1,0 +1,6 @@
+Neider Example 2.7 (k=3, acyclic): Adam wins yes, memory 2 (expected 2)
+Neider G3 (k=5, acyclic): Adam wins yes, memory 3 (expected 3)
+Neider G5 (k=5, cyclic): Adam wins yes, memory 5 (expected 5)
+Neider G6 (k=6, cyclic): Adam wins yes, memory 6 (expected 6)
+shape of Bose et al. Fig. 12, reconstructed (k=4, cyclic): Adam wins yes, memory 4 (expected 4)
+CONTROLS OK
