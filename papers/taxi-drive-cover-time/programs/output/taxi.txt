@@ -1,0 +1,7 @@
+2 trees 1 path mean,var 1 0 bad 0
+3 trees 1 path mean,var 3 2 bad 0
+4 trees 2 path mean,var 6 12 bad 0
+5 trees 3 path mean,var 10 982/25 bad 0
+6 trees 6 path mean,var 15 868/9 bad 0
+7 trees 11 path mean,var 21 1396/7 bad 0
+8 trees 23 path mean,var 28 735/2 bad 0

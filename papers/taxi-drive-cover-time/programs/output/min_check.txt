@@ -1,0 +1,4 @@
+n<=15 minimum: path for n<=9, star for 10..15; bad 0
+16<=n<=401: pairs 79323 bad 0
+control n=9 (must fail): 4
+analytic inequalities, bad 0

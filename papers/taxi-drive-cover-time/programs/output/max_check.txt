@@ -1,0 +1,6 @@
+trees 5444 bad 0
+100 best l 29 max/(n^2) ~ 1.1701 minus (ln n - .5 ln ln n)/3 = -0.1105
+1000 best l 240 max/(n^2) ~ 1.8594 minus (ln n - .5 ln ln n)/3 = -0.1211
+10000 best l 2064 max/(n^2) ~ 2.5738 minus (ln n - .5 ln ln n)/3 = -0.1263
+100000 best l 18342 max/(n^2) ~ 3.3006 minus (ln n - .5 ln ln n)/3 = -0.1298
+1000000 best l 166602 max/(n^2) ~ 4.035 minus (ln n - .5 ln ln n)/3 = -0.1325

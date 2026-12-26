@@ -668,16 +668,16 @@ As $`\varphi(v-Y)+J=\varphi(v-y)+I`$, the lemma for $`t-1`$ says how the last te
 *$`t\ge1`$, $`c\gt0`$.* Then $`b^t(v)=1`$, $`c_{\mathrm{in}}=c+1-\beta\gt0`$, $`\mathrm{new}=\mathrm{in}'+I+1`$. Let $`\bar a_k`$, $`\bar a'_k`$ be the numbers of the lemma for the input, $`1\le k\le c_{\mathrm{in}}`$. We call $`\mathrm{old}-\Psi(v)`$ the drop of $`\Psi(v)`$, and so on; for the input it is $`\mathrm{in}-S`$, $`\mathrm{in}-F`$. By (20),
 
 ```math
-\mathop{\mathrm{drop}}\nolimits\Psi(v)=\max\bigl(\mathop{\mathrm{drop}}\nolimits\Phi_{i-1},\ \mathop{\mathrm{drop}}\nolimitsF-(1-\beta)\bigr).
+\mathop{\mathrm{drop}}\nolimits\Psi(v)=\max\bigl(\mathop{\mathrm{drop}}\nolimits\Phi_{i-1},\ \mathop{\mathrm{drop}}\nolimits{}F-(1-\beta)\bigr).
 ```
 
-We claim that this is $`\max(0,\mathop{\mathrm{drop}}\nolimitsF-(1-\beta))`$. For $`i=0`$ we have $`\Phi_{-1}=\mathrm{old}`$. For $`i\ge1`$, $`\Phi_{i-1}\ge\Psi_{i-1}`$, so the drop of $`\Phi_{i-1}`$ is at most that of $`\Psi_{i-1}`$, and by induction this is the claimed number for $`i-1`$, which is not larger than that for $`i`$, because the drop of $`F`$ does not decrease with $`i`$. So the lemma holds for $`\Psi`$ with $`a_k=\bar a'_{k+1-\beta}`$. For $`\Phi`$, (20) gives
+We claim that this is $`\max(0,\mathop{\mathrm{drop}}\nolimits{}F-(1-\beta))`$. For $`i=0`$ we have $`\Phi_{-1}=\mathrm{old}`$. For $`i\ge1`$, $`\Phi_{i-1}\ge\Psi_{i-1}`$, so the drop of $`\Phi_{i-1}`$ is at most that of $`\Psi_{i-1}`$, and by induction this is the claimed number for $`i-1`$, which is not larger than that for $`i`$, because the drop of $`F`$ does not decrease with $`i`$. So the lemma holds for $`\Psi`$ with $`a_k=\bar a'_{k+1-\beta}`$. For $`\Phi`$, (20) gives
 
 ```math
-\mathop{\mathrm{drop}}\nolimits\Phi(v)=\min\bigl(\mathop{\mathrm{drop}}\nolimits\Psi(v),\ \mathop{\mathrm{drop}}\nolimits\Psi_{i-1}+1,\ \mathop{\mathrm{drop}}\nolimitsS+\beta\bigr).
+\mathop{\mathrm{drop}}\nolimits\Phi(v)=\min\bigl(\mathop{\mathrm{drop}}\nolimits\Psi(v),\ \mathop{\mathrm{drop}}\nolimits\Psi_{i-1}+1,\ \mathop{\mathrm{drop}}\nolimits{}S+\beta\bigr).
 ```
 
-The third number can be left out: as $`S\le F`$, $`\mathop{\mathrm{drop}}\nolimitsS+\beta\ge\max(0,\mathop{\mathrm{drop}}\nolimitsF-(1-\beta))`$. So $`\mathop{\mathrm{drop}}\nolimits\Phi(v)\ge k`$ means $`i\ge a_k`$ and, for $`k\ge2`$, $`i-1\ge a_{k-1}`$. This is the statement on $`\Phi`$.
+The third number can be left out: as $`S\le F`$, $`\mathop{\mathrm{drop}}\nolimits{}S+\beta\ge\max(0,\mathop{\mathrm{drop}}\nolimits{}F-(1-\beta))`$. So $`\mathop{\mathrm{drop}}\nolimits\Phi(v)\ge k`$ means $`i\ge a_k`$ and, for $`k\ge2`$, $`i-1\ge a_{k-1}`$. This is the statement on $`\Phi`$.
 
 *Bounds.* Let $`\bar\Lambda=N-I-1-c_{\mathrm{in}}`$. From $`\bar\Lambda\le\bar a_k\le\bar\Lambda+k-1`$ we get $`\bar a'_1=\bar\Lambda`$ and $`\bar\Lambda+1\le\bar a'_k\le\bar\Lambda+k-1`$ for $`k\ge2`$. If $`\beta=1`$, then $`\Lambda=\bar\Lambda`$ and $`a_k=\bar a'_k`$. If $`\beta=0`$, then $`\Lambda=\bar\Lambda+1`$ and $`a_k=\bar a'_{k+1}`$ is between $`\bar\Lambda+1`$ and $`\bar\Lambda+k`$. In both cases $`\Lambda\le a_k\le\Lambda+k-1`$.
 

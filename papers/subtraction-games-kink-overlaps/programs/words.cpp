@@ -174,6 +174,15 @@ static void state(int a,int b,int r){
   if(c4)chk(De<=La,"Corollary 4");
   if(t5){st["Theorem 5"]++;bool all=true;for(auto&D:H)all&=(int)D.alive.size()==nk;chk(all&&sg>0&&kap==nk&&De<=La,"Theorem 5");if(c1||r<=be)chk(De==0,"Theorem 5, Delta=0");}
   if(r==0)chk(De==0,"r=0");
+  {int P=0;for(int x:H[0].s)P+=x>0;int s=h-r,m=min(s,be);                                        // Theorem 7, Corollaries 8 and 9
+    bool all=2*qq+4>=nk;                                           // q>=ceil(delta/2)-2
+    if(ov0&&open){st["families (iii), (iv)"]++;chk(L0==(be>=a?(qq+1)*r:qq*s+m),"Lemma 4.1, L0");chk(P==(be>=a?nk-r:nk-m),"Lemma 4.1, P");chk(L0>=qq+1,"L0>=q+1");control("Lemma 4.1, P without the last non-overlaps",P==(be>=a?nk-r:nk-s));}
+    if(sg<0){int B2=min(2*P,nk+kap);chk(HF<=P&&2*HF<=nk+kap,"Theorem 7, F1");chk(2*De<=2*(La-L0)+B2,"Theorem 7");if(HF)control("F1<=P-1 for F1>0",HF<=P-1);}
+    if(ov0&&open&&sg<0&&kap>1){bool i8=be>=a?(qq+2)*r>=nk:qq*s+2*m>=nk,ii8=2*L0>=nk-2;string f=be>=a?" (iii)":" (iv)";
+      if(i8)chk(P<=L0&&De<=La,"Corollary 8(i)");if(ii8)chk(2*min(2*P,nk+kap)<=4*L0+2*kap+4&&2*De<=2*La+kap+2,"Corollary 8(ii)");if(all)chk(ii8,"Corollary 9");
+      if(b>=a*(a-4))chk(all,"Corollary 9, b>=a(a-4)");
+      st["open after Corollary 6"+f]++;st["   of them Corollary 8(i)"+f]+=i8;st["   of them Corollary 8(ii)"+f]+=ii8;st["   of them Corollary 8(i) or (ii)"+f]+=i8||ii8;st["   of them Corollary 9"+f]+=all;st["   of them b>=a(a-4)"+f]+=b>=a*(a-4);}
+  }
   bool c6=ov0&&open&&sg<0&&kap>1;if(!c6)chk(De<=La,"Corollary 6");
   chk(De<=La,"(not proved in general) Delta<=Lambda");
   st["no overlap in the first row"]+=!ov0;st["Delta>0"]+=De>0;st["Delta>0, not (K)"]+=De>0&&!K;
@@ -183,7 +192,9 @@ static void state(int a,int b,int r){
 }
 int main(int c,char**v){
   if(c<3)return 2;int H0=atoi(v[1]),H1=atoi(v[2]);printf("a+b = %d..%d\n",H0,H1);
-  for(int hh=H0;hh<=H1;hh++)for(int a=1;2*a<hh;a++)if(gcd(a,hh)==1)for(int r=0;r<hh;r++)state(a,hh-a,r);
+  for(int hh=H0;hh<=H1;hh++)for(int a=1;2*a<hh;a++)if(gcd(a,hh)==1){int b=hh-a,q=b/(2*a),de=abs(b%(2*a)-a);
+    st["pairs (a,b)"]++;st["pairs, delta=1"]+=de==1;st["pairs of Corollary 9"]+=2*q+4>=de;st["pairs, b>=a(a-4)"]+=b>=a*(a-4);if(b>=a*(a-4)||(a%2&&b>=a*(a-5)))chk(2*q+4>=de,"Corollary 9, pairs");
+    for(int r=0;r<hh;r++)state(a,b,r);}
   for(auto&x:st)printf("  %-52s %lld\n",x.first.c_str(),x.second);
   bool f=!bad.empty();
   for(auto&x:ctl){bool np=x.first[0]=='(' && x.first[1]=='n';printf("  %s: %-44s fails %lld times\n",np?"observation":"control",x.first.c_str(),x.second);if(!np&&!x.second&&H1>=80){f=true;printf("control without effect\n");}if(np&&x.second)printf("OBSERVATION FAILS\n");}

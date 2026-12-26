@@ -310,7 +310,7 @@ We show $`\sum_CH_C=0`$. Let $`\rho^d=\sigma^k`$ with $`1\le k\lt N/d`$, $`G(i)=
 **Words.** Let $`u_n^t`$ be the value of $`D_t`$ on $`B_{n\beta}`$, for $`n`$ modulo $`M`$. By (2),
 
 ```math
-u_n^{t+1}=u_n^t+\mathop{\mathrm{sgn}}\nolimitsu_{n+1}^t-\mathop{\mathrm{sgn}}\nolimitsu_n^t. \tag{5}
+u_n^{t+1}=u_n^t+\mathop{\mathrm{sgn}}\nolimits{}u_{n+1}^t-\mathop{\mathrm{sgn}}\nolimits{}u_n^t. \tag{5}
 ```
 
 By 6.3 there are odd numbers $`A,B`$ such that $`u_n^0=A`$ if $`n\beta\bmod M\lt M-\beta`$, and $`u_n^0=B`$ otherwise. All $`u_n^t`$ are odd, so they are not $`0`$.

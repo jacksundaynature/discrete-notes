@@ -4,7 +4,8 @@
 On 2026-12-25 the formulas were written in another form, so that GitHub displays more of them.  The content is the same.
 The files in the old form are those of commit 2cba872.  All changes:
   $...$                  ->  $`...`$                         (formulas in the running text)
-  \\operatorname{name}    ->  \\mathop{\\mathrm{name}}\\nolimits   (GitHub does not allow the first command; the two are displayed alike)
+  \\operatorname{name}    ->  \\mathop{\\mathrm{name}}\\nolimits   (GitHub does not allow the first command; the two are displayed alike;
+                                                              before a letter \\nolimits{}, since 2026-12-26)
   $...$* and $...$](     ->  $`...`$&#8203;* and $`...`$&#8203;](   (a space of width zero; without it GitHub shows the source)
   <x                     ->  <{}x                            (in ```math blocks, before a letter; GitHub reads <x as an HTML tag and drops the rest of the formula)
 Formulas $$...$$ are not changed.
@@ -21,11 +22,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = r'(`+)(?!`)(?:.*?[^`])\1(?!`)'                     # `code` in the running text
 NEW = re.compile(r'\$`([^`]+)`\$(?:&#8203;)?|' + CODE)
 OLD = re.compile(r'\$`([^`]+)`\$|' + CODE + r'|\$\$[^$]+\$\$|(?<!\\)\$([^$`]+)\$')    # $$...$$ is not changed
-OP, MATHOP = re.compile(r'\\operatorname\{([A-Za-z]+)\}'), re.compile(r'\\mathop\{\\mathrm\{([A-Za-z]+)\}\}\\nolimits')
+OP, MATHOP = re.compile(r'\\operatorname\{([A-Za-z]+)\}'), re.compile(r'\\mathop\{\\mathrm\{([A-Za-z]+)\}\}\\nolimits(?:\{\}(?=[A-Za-z]))?')
 
 
 LT, LTB = re.compile(r'<(?=[A-Za-z])'), re.compile(r'<\{\}(?=[A-Za-z])')
 END = re.compile(r'(\$`[^`]+`\$)(?=\*(?!\*)|\]\()')        # a formula at the end of *...* or of the text of a link
+
+
+def op(l):
+    return re.sub(r'(\\nolimits)(?=[A-Za-z])', r'\1{}', OP.sub(r'\\mathop{\\mathrm{\1}}\\nolimits', l))
 
 
 def lines(text):
@@ -44,7 +49,7 @@ def forward(text):
     out, kept, n = [], [], 0
     for kind, l in lines(text):
         if kind == 'm':
-            l = LT.sub('<{}', OP.sub(r'\\mathop{\\mathrm{\1}}\\nolimits', l))
+            l = LT.sub('<{}', op(l))
         if kind == 't':
             def sub(m):
                 nonlocal n
@@ -53,7 +58,7 @@ def forward(text):
                 if m[1] is not None:
                     kept.append(n)
                 n += 1
-                return '$`' + OP.sub(r'\\mathop{\\mathrm{\1}}\\nolimits', m[1] or m[3]) + '`$'
+                return '$`' + op(m[1] or m[3]) + '`$'
             l = END.sub(r'\1&#8203;', OLD.sub(sub, l))
         out.append(l)
     return '\n'.join(out), kept

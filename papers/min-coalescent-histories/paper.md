@@ -168,7 +168,7 @@ $`2r`$ letters are drawn from $`M=2n+k-1`$ letters, of which $`n`$ are up-steps 
 *The hypergeometric estimate.* We have $`0\le r-EJ=\frac{r(k-1)}M\le\frac k2`$. Since $`2r\le M-1`$,
 
 ```math
-\mathop{\mathrm{Var}}\nolimitsJ=2r\cdot\frac{n(n+k-1)}{M^2}\cdot\frac{M-2r}{M-1}\ \le\ \frac{M-2r}4=\frac{2m+k-1}4\ \le\ m .
+\mathop{\mathrm{Var}}\nolimits{}J=2r\cdot\frac{n(n+k-1)}{M^2}\cdot\frac{M-2r}{M-1}\ \le\ \frac{M-2r}4=\frac{2m+k-1}4\ \le\ m .
 ```
 
 As $`k\le\sqrt m/100`$, Chebyshev's inequality gives $`P(|J-r|>5\sqrt m)\le\frac1{24}`$. For $`1\le x\le5\sqrt m`$ with $`r-x\ge0`$,

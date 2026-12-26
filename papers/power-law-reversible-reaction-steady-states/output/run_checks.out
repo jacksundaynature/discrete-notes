@@ -27,4 +27,11 @@ ok   case (i) 6000 systems; largest number of monotone pieces 2
 ok   case (ii) 6000 systems; largest number of monotone pieces 2 
 ok   control, bad side 1500 systems; largest number of monotone pieces 4 (4 or more expected)
 RESULT all checks passed
+== bounds.py
+ok   identity for phi' at 300 points, degree at most 3n-2 in 60 systems, equal to 3n-2 in 60
+ok   formula for G' in 400 systems; G, G' >= 0 in all 212 systems with the condition; control: not in 79 of the others
+ok   Theorem 6, with the condition: 400 systems, zeros of phi' in Z: {1: 400}
+ok   Theorem 6, control, without it: 400 systems, zeros of phi' in Z: {1: 373, 3: 27}
+ok   E1-E5: zeros of phi' in Z [3, 3, 3, 3, 3]; control with gaps 1: [1, 1, 1, 1, 1]
+RESULT all checks passed
 ALL CHECKS PASSED

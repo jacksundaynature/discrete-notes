@@ -1,4 +1,14 @@
 a+b = 3..80
+     of them Corollary 8(i) (iii)                      478
+     of them Corollary 8(i) (iv)                       150
+     of them Corollary 8(i) or (ii) (iii)              498
+     of them Corollary 8(i) or (ii) (iv)               163
+     of them Corollary 8(ii) (iii)                     498
+     of them Corollary 8(ii) (iv)                      163
+     of them Corollary 9 (iii)                         40
+     of them Corollary 9 (iv)                          44
+     of them b>=a(a-4) (iii)                           10
+     of them b>=a(a-4) (iv)                            10
   Delta>0                                              5284
   Delta>0, not (K)                                     3030
   Theorem 5                                            4786
@@ -10,6 +20,7 @@ a+b = 3..80
   cases left open by Corollary 6, condition of Corollary 4 fails 0
   cycles with a reversed P                             630
   cycles with survivors                                65717
+  families (iii), (iv)                                 3758
   final +                                              24243
   final -                                              17286
   heights compared, 3.2                                1263316
@@ -17,8 +28,14 @@ a+b = 3..80
   kappa=0                                              819
   laps                                                 85225
   no overlap in the first row                          32042
+  open after Corollary 6 (iii)                         574
+  open after Corollary 6 (iv)                          170
+  pairs (a,b)                                          982
   pairs (survivor, lap)                                167244
+  pairs of Corollary 9                                 603
   pairs removed by (c2)                                4976
+  pairs, b>=a(a-4)                                     366
+  pairs, delta=1                                       229
   segments, 2.3                                        274976
   sigma=-1, overlap, kappa=1                           521
   sigma=-1, overlap, kappa=1, M>L0+I                   61
@@ -34,6 +51,8 @@ a+b = 3..80
   control: 3.2 without g                                fails 124123 times
   control: 3.4 with 4f                                  fails 33213 times
   control: F1<=L0 for sigma=-1                          fails 78 times
+  control: F1<=P-1 for F1>0                             fails 1074 times
+  control: Lemma 4.1, P without the last non-overlaps   fails 729 times
   control: Theorem 2 with 2 less, U>0                   fails 2408 times
   control: Theorem 5 with r larger by 1/(q+1)           fails 27 times
 RESULT ok
