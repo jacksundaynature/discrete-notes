@@ -1,0 +1,7 @@
+targets on a rational line through g, quadratic, upper arm, segment leaves L: 107 - every degree<=2 rational polynomial vanishing at g and t vanishes on the whole line
+example t = (3/2 - 2 sqrt2/3, 1/2 + sqrt2): nullspace dim 3 ; all on line 6X+4Y=11: True
+  x(t) in (0,1): True  y(t) in (1,2): True
+  point g + (2/3)(direction) = (Fraction(19, 18), Fraction(7, 6)) inside L: False
+control: the paper's conic vanishes at g and at t(1/2): True
+  nullspace dim 3 ; the conic is not zero on the line through g and the rational part of t (which is not the carrier of the sight arc): True
+  so the check 'every F vanishes on the line' really fails where a conic exists: True

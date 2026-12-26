@@ -1,0 +1,33 @@
+all Builder orders, k=4, n=2: boards 2, violations 0
+all Builder orders, k=4, n=3: boards 10, violations 0
+all Builder orders, k=4, n=4: boards 167, violations 0
+all Builder orders, k=4, n=5: boards 6961, violations 0
+all Builder orders, k=5, n=2: boards 2, violations 0
+all Builder orders, k=5, n=3: boards 8, violations 0
+all Builder orders, k=5, n=4: boards 132, violations 0
+all Builder orders, k=5, n=5: boards 5373, violations 0
+all Builder orders, k=6, n=2: boards 2, violations 0
+all Builder orders, k=6, n=3: boards 8, violations 0
+all Builder orders, k=6, n=4: boards 64, violations 0
+all Builder orders, k=6, n=5: boards 2388, violations 0
+all Builder orders, k=7, n=2: boards 2, violations 0
+all Builder orders, k=7, n=3: boards 8, violations 0
+all Builder orders, k=7, n=4: boards 64, violations 0
+all Builder orders, k=7, n=5: boards 1024, violations 0
+random games, k=4, 10 vertices: positions 3661, violations 0
+random games, k=5, 10 vertices: positions 4259, violations 0
+random games, k=6, 10 vertices: positions 4867, violations 0
+control 1 (internal weight raised by 16 units), k=4, n=5: violations 450
+control 2 (looser colouring rule), k=4, n=5: violations 335
+k=4, random: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-68.0, -258.0, -697.0]
+k=4, always red while legal: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-46.0, -196.0, -496.0]
+k=4, mostly red: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-34.0, -150.0, -384.0]
+k=4, mostly blue: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-156.0, -639.0, -1643.0]
+k=5, random: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-132.5, -544.5, -1401.0]
+k=5, always red while legal: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-95.0, -395.0, -995.0]
+k=5, mostly red: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-75.5, -319.5, -801.5]
+k=5, mostly blue: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-250.5, -1037.5, -2643.0]
+k=6, random: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-215.0, -877.0, -2224.0]
+k=6, always red while legal: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-124.0, -574.0, -1474.0]
+k=6, mostly red: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-113.0, -488.0, -1227.0]
+k=6, mostly blue: moves - [(M-1)+(k-2)(M+1)/2] for n=200,800,2000: [-360.0, -1435.0, -3647.0]

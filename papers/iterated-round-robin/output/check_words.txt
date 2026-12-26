@@ -1,0 +1,2 @@
+21844 words, 264876 moves: all go up
+control, moves next to an equal number allowed: 1876 moves that can be undone

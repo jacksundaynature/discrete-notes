@@ -1,0 +1,6 @@
+n=  100 uniform      seeds=   7 mean time=   16.96 bound=   46.07 seeds+time=   23.96 sqrt(n ln n)=  21.46
+n=  100 preferential seeds=  11 mean time=   10.28 bound=   37.28 seeds+time=   21.27 sqrt(n ln n)=  21.46
+n=  400 uniform      seeds=  11 mean time=   29.10 bound=   87.90 seeds+time=   40.10 sqrt(n ln n)=  48.95
+n=  400 preferential seeds=  14 mean time=   24.24 bound=   82.03 seeds+time=   38.24 sqrt(n ln n)=  48.95
+n= 1600 uniform      seeds=  26 mean time=   47.12 bound=  159.42 seeds+time=   73.12 sqrt(n ln n)= 108.65
+n= 1600 preferential seeds=  23 mean time=   54.63 bound=  181.24 seeds+time=   77.63 sqrt(n ln n)= 108.65

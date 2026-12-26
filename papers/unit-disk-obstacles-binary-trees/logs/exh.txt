@@ -1,0 +1,16 @@
+n=1 trees=1 maxdisks=0 maxwidth=0 errors=0
+n=2 trees=1 maxdisks=10 maxwidth=1020 errors=0
+n=3 trees=2 maxdisks=21 maxwidth=4080 errors=0
+n=4 trees=3 maxdisks=32 maxwidth=5100 errors=0
+n=5 trees=6 maxdisks=45 maxwidth=13320 errors=0
+n=6 trees=11 maxdisks=56 maxwidth=14340 errors=0
+n=7 trees=24 maxdisks=68 maxwidth=17400 errors=0
+n=8 trees=47 maxdisks=83 maxwidth=34920 errors=0
+n=9 trees=103 maxdisks=96 maxwidth=41100 errors=0
+n=10 trees=214 maxdisks=107 maxwidth=42120 errors=0
+n=11 trees=481 maxdisks=119 maxwidth=45180 errors=0
+n=12 trees=1030 maxdisks=135 maxwidth=93360 errors=0
+n=13 trees=2337 maxdisks=148 maxwidth=105720 errors=0
+n=14 trees=5131 maxdisks=161 maxwidth=111900 errors=0
+{"disks_touch": 0, "vertex_in_disk": 0, "edge_blocked": 0, "nonedge_visible": 0, "not_upward": 0, "crossing": 0, "vertex_on_edge": 0, "dup_vertex": 0}
+seconds 8

@@ -1,0 +1,5 @@
+m=2, adjacent swaps, all sequences, all bids: 8 cases, 0 with a cycle
+m=3, adjacent swaps, all sequences, all bids: 48 cases, 0 with a cycle
+m=4, adjacent swaps, all sequences, all bids: 384 cases, 0 with a cycle
+control, m=4, arbitrary swaps, round robin, all bids: 21 of 24 cases with a cycle
+control, three agents, the example of Proposition 3.16 of the source: cycle True

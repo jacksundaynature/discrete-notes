@@ -1,0 +1,7 @@
+n=8  max width old=68040 new=34920  log_n old=5.35 new=5.03
+n=12  max width old=1749420 new=93360  log_n old=5.78 new=4.61
+n=14  max width old=3523120 new=111900  log_n old=5.71 new=4.41
+n=16  max width old=4324440 new=149760  log_n old=5.51 new=4.30
+n=19  max width old=35391820 new=275160  log_n old=5.90 new=4.25
+old fitted exponent between n=10 and n=19: 5.69
+new fitted exponent between n=10 and n=19: 2.92

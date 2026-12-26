@@ -1,0 +1,11 @@
+Run inside programs/ (Python 3.9+, standard library only); each command takes under two minutes.
+python3 run_all.py exh 14          > exh.txt
+python3 run_all.py family          > family.txt
+python3 run_all.py rand 1 1500 120 > rand1.txt
+python3 run_all.py control         > control.txt
+python3 cert.py exh 13             > cert_exh.txt
+python3 cert.py family             > cert_family.txt
+python3 cert.py rand 2 2000 120    > cert_rand.txt
+python3 sweep_case3.py             > sweep_case3.txt
+python3 widths.py                  > widths.txt
+python3 widths_full.py             > widths_full.txt

@@ -1,0 +1,1 @@
+{"cases": {"inc": 3881416, "anc-row": 650897, "anc-beyond": 640875, "anc-childrow-q": 6899, "anc-child-beyond": 8753, "anc-childrow-center": 4}, "fail": {}, "trees": 2000}

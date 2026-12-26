@@ -1,0 +1,12 @@
+k=3 N=22 colour(1)!=R: colourings=9 with_green_k_sum=0 nodes=142
+k=3 N=23 colour(1)!=R: colourings=0 with_green_k_sum=0 nodes=129
+k=4 N=31 colour(1)!=R: colourings=27 with_green_k_sum=0 nodes=284
+k=4 N=32 colour(1)!=R: colourings=0 with_green_k_sum=0 nodes=207
+k=5 N=40 colour(1)!=R: colourings=81 with_green_k_sum=0 nodes=640
+k=5 N=41 colour(1)!=R: colourings=0 with_green_k_sum=0 nodes=517
+k=10 N=85 colour(1)!=R: colourings=19683 with_green_k_sum=0 nodes=591606
+k=10 N=86 colour(1)!=R: colourings=0 with_green_k_sum=0 nodes=562077
+k=11 N=93 colour(1)!=R: colourings=78732 with_green_k_sum=0 nodes=3753834
+k=11 N=94 colour(1)!=R: colourings=0 with_green_k_sum=0 nodes=3635682
+k=12 N=103 colour(1)!=R: colourings=178171 with_green_k_sum=1024 nodes=11239110
+k=12 N=104 colour(1)!=R: colourings=0 with_green_k_sum=0 nodes=10971327

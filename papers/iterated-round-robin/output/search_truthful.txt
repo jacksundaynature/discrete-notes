@@ -1,0 +1,6 @@
+m=4 truthful starts 24 truths, cycles 0, longest 4, max reachable states 5
+m=5 truthful starts 120 truths, cycles 0, longest 6, max reachable states 11
+m=6 truthful starts 720 truths, cycles 0, longest 11, max reachable states 30
+m=7 truthful starts 5040 truths, cycles 0, longest 18, max reachable states 94
+m=8 truthful starts 40320 truths, cycles 0, longest 26, max reachable states 278
+m=9 truthful starts 9072 truths, cycles 0, longest 33, max reachable states 570

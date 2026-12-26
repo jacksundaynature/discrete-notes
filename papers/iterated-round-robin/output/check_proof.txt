@@ -1,0 +1,8 @@
+m=2: 16 (bids, sequence) states, 8 bundle-changing swaps, no violation
+m=3: 288 (bids, sequence) states, 240 bundle-changing swaps, no violation
+m=4: 9216 (bids, sequence) states, 9984 bundle-changing swaps, no violation
+m=5: 20000 (bids, sequence) states, 25789 bundle-changing swaps, no violation
+m=6: 6000 (bids, sequence) states, 8679 bundle-changing swaps, no violation
+m=7: 3000 (bids, sequence) states, 4817 bundle-changing swaps, no violation
+m=9: 800 (bids, sequence) states, 1506 bundle-changing swaps, no violation
+m=12: 200 (bids, sequence) states, 387 bundle-changing swaps, no violation

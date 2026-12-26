@@ -1,0 +1,7 @@
+path50 50 disks 514 width 98940 errors 0
+path200 200 disks 2089 width 404940 errors 0
+complete5 63 disks 740 width 249160 errors 0
+complete7 255 disks 3098 width 2251440 errors 0
+skinny150 150 disks 1653 width 353880 errors 0
+{"disks_touch": 0, "vertex_in_disk": 0, "edge_blocked": 0, "nonedge_visible": 0, "not_upward": 0, "crossing": 0, "vertex_on_edge": 0, "dup_vertex": 0}
+seconds 0

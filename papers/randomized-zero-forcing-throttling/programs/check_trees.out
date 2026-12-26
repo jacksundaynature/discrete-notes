@@ -1,0 +1,13 @@
+source values for P4..P7 reproduced
+inequality (5): 26382 cases hold; largest E/bound = 0.608; a bound 0.3 times as large fails 3859 times
+hub lower bound: 6441 (tree, seed set) cases hold; control with twice the bound fails 5375 times
+n= 3 th(P_n)=2.0000 th(C_n)=3.0000
+n= 4 th(P_n)=3.0000 th(C_n)=3.0000
+n= 5 th(P_n)=3.0000 th(C_n)=4.0000
+n= 6 th(P_n)=4.0000 th(C_n)=4.0000
+n= 7 th(P_n)=4.0000 th(C_n)=5.0000
+n= 8 th(P_n)=5.0000 th(C_n)=5.0000
+n= 9 th(P_n)=5.0000 th(C_n)=5.6286
+n=10 th(P_n)=6.0000 th(C_n)=6.0000
+n=11 th(P_n)=6.0000 th(C_n)=6.6049
+all checks passed

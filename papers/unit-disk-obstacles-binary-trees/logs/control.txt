@@ -1,0 +1,5 @@
+{'factor': 1} {'nonedge_visible': 1985}
+{'factor': 2} {'nonedge_visible': 706}
+{'no_row': True} {'nonedge_visible': 4043}
+{'no_beyond': True} {'nonedge_visible': 2189}
+{'no_contour': True} {}

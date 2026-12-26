@@ -1,0 +1,9 @@
+rank,kernel (5, 5) classes among codes with these invariants: 1
+   class 0 size 12 {'Z8xZ4 h=(4,0)        [Z8^4]': 4, 'Z8xZ2xZ2 h=(4,0,0)   [Z8^4]': 8}
+rank,kernel (6, 3) classes among codes with these invariants: 1
+   class 0 size 20 {'Z8xZ4 h=(4,0)        [Z8^4]': 8, 'Z8xZ2xZ2 h=(4,0,0)   [Z8^4]': 8, 'Z8xZ4 h=(0,2)        [Z4^4 Z8^2]': 2, 'Z8xZ4 h=(4,2)        [Z4^4 Z8^2]': 2}
+rank,kernel (7, 2) classes among codes with these invariants: 1
+   class 0 size 8 {'Z8xZ4 h=(4,0)        [Z8^4]': 4, 'Z8xZ4 h=(0,2)        [Z4^4 Z8^2]': 2, 'Z8xZ4 h=(4,2)        [Z4^4 Z8^2]': 2}
+codes 40 time 8.5s
+control permuted+translated copy equivalent: True
+control: codes with different (rank,kernel) are inequivalent by invariants; the test is not run on them

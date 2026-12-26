@@ -1,0 +1,9 @@
+example additive True size 32 binary words 32 length 16 distances [(0, 32), (8, 960), (16, 32)] Hadamard True rank 7 kernel 2
+control (one octary entry 3->2) additive True size 32 binary words 32 length 16 distances [(0, 32), (4, 32), (6, 256), (8, 384), (10, 256), (12, 32), (16, 32)] Hadamard False rank 6 kernel 3
+control (one quaternary entry 3->2) additive True size 32 binary words 32 length 16 distances [(0, 32), (6, 64), (7, 256), (8, 320), (9, 256), (10, 64), (16, 32)] Hadamard False rank 7 kernel 2
+s 1 Gray distance = w(u-v) failures: 0
+s 2 Gray distance = w(u-v) failures: 0
+s 3 Gray distance = w(u-v) failures: 0
+s 4 Gray distance = w(u-v) failures: 0
+s 5 Gray distance = w(u-v) failures: 0
+s 6 Gray distance = w(u-v) failures: 0

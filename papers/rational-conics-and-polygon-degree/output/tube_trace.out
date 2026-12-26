@@ -1,0 +1,10 @@
+interior target (Q(sqrt2) point)   eps=1e-06: reached t, steps=11400, outside<=0.0e+00, min|grad|=1.49e-04 | reached t, steps=14203, outside<=0.0e+00, min|grad|=8.51e-05   => SIGHT ARC INSIDE P
+target = vertex (0,2)              eps=1e-06: reached t, steps=12465, outside<=0.0e+00, min|grad|=1.83e-04 | reached t, steps=15455, outside<=4.8e-04, min|grad|=6.00e-05   => SIGHT ARC INSIDE P
+target = boundary point (0.3,2)    eps=1e-06: reached t, steps=12001, outside<=0.0e+00, min|grad|=1.61e-04 | reached t, steps=16004, outside<=0.0e+00, min|grad|=5.27e-05   => SIGHT ARC INSIDE P
+target = vertex (1,2)              eps=1e-06: reached t, steps=11405, outside<=1.4e-04, min|grad|=1.20e-04 | reached t, steps=16117, outside<=0.0e+00, min|grad|=5.37e-05   => SIGHT ARC INSIDE P
+controls (these must fail):
+no circle (degree 4)               eps=1e-06: no: closed loop without t (steps 9395) | no: closed loop without t (steps 9395)   => no arc inside P
+no circle (degree 4), smaller eps  eps=1e-10: no: closed loop without t (steps 9368) | no: closed loop without t (steps 9368)   => no arc inside P
+eps too large                      eps=10: no: closed loop without t (steps 109) | no: closed loop without t (steps 109)   => no arc inside P
+eps negative sign                  eps=-1e-06: no: closed loop without t (steps 8568) | no: closed loop without t (steps 8568)   => no arc inside P
+all constructions found: True ; no-circle control fails for small eps: True ; large-eps and wrong-sign controls fail: True

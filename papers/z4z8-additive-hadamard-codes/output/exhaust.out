@@ -1,0 +1,22 @@
+G [2, 2] N 2 classes 4 nodes 25 solutions 3 involutions 3
+   types [(2,)] one solution per involution, types as predicted: True
+G [4, 2] N 4 classes 6 nodes 115 solutions 3 involutions 3
+   types [(0, 2), (2, 1)] one solution per involution, types as predicted: True
+G [4, 4] N 8 classes 10 nodes 2315 solutions 3 involutions 3
+   types [(0, 4)] one solution per involution, types as predicted: True
+G [8, 2] N 8 classes 8 nodes 775 solutions 3 involutions 3
+   types [(0, 0, 2), (2, 1, 1)] one solution per involution, types as predicted: True
+G [8, 4] N 16 classes 14 nodes 86103 solutions 3 involutions 3
+   types [(0, 0, 4), (0, 4, 2)] one solution per involution, types as predicted: True
+G [16, 2] N 16 classes 10 nodes 10583 solutions 3 involutions 3
+   types [(0, 0, 0, 2), (2, 1, 1, 1)] one solution per involution, types as predicted: True
+G [4, 2, 2] N 8 classes 12 nodes 10163 solutions 7 involutions 7
+   types [(0, 4), (4, 2)] one solution per involution, types as predicted: True
+G [8, 2, 2] N 16 classes 16 nodes 570523 solutions 7 involutions 7
+   types [(0, 0, 4), (4, 2, 2)] one solution per involution, types as predicted: True
+G [16, 4] N 32 classes 18 nodes 9438655 solutions 3 involutions 3
+   types [(0, 0, 0, 4), (0, 4, 2, 2)] one solution per involution, types as predicted: True
+G [8, 8] N 32 classes 22 nodes 77333780 solutions 3 involutions 3
+   types [(0, 0, 8)] one solution per involution, types as predicted: True
+G [4, 4, 2] N 16 classes 20 nodes 5549099 solutions 7 involutions 7
+   types [(0, 8), (4, 6)] one solution per involution, types as predicted: True

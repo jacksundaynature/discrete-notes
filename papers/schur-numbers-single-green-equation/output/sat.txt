@@ -1,0 +1,30 @@
+k=3: no colouring of [23] (proof checked)
+k=3: colourings of [22] with colour(1)!=R: 9 in 1 disjoint cubes (proof checked)
+k=3: cubes containing a colouring with a green k-sum: 0, sizes []
+k=3: SAT query for such a colouring: none (proof checked)
+  time 0s
+k=4: no colouring of [32] (proof checked)
+k=4: colourings of [31] with colour(1)!=R: 27 in 1 disjoint cubes (proof checked)
+k=4: cubes containing a colouring with a green k-sum: 0, sizes []
+k=4: SAT query for such a colouring: none (proof checked)
+  time 0s
+k=5: no colouring of [41] (proof checked)
+k=5: colourings of [40] with colour(1)!=R: 81 in 1 disjoint cubes (proof checked)
+k=5: cubes containing a colouring with a green k-sum: 0, sizes []
+k=5: SAT query for such a colouring: none (proof checked)
+  time 0s
+k=10: no colouring of [86] (proof checked)
+k=10: colourings of [85] with colour(1)!=R: 19683 in 1 disjoint cubes (proof checked)
+k=10: cubes containing a colouring with a green k-sum: 0, sizes []
+k=10: SAT query for such a colouring: none (proof checked)
+  time 0s
+k=11: no colouring of [94] (proof checked)
+k=11: colourings of [93] with colour(1)!=R: 78732 in 1 disjoint cubes (proof checked)
+k=11: cubes containing a colouring with a green k-sum: 0, sizes []
+k=11: SAT query for such a colouring: none (proof checked)
+  time 1s
+k=12: no colouring of [104] (proof checked)
+k=12: colourings of [103] with colour(1)!=R: 178171 in 2 disjoint cubes (proof checked)
+k=12: cubes containing a colouring with a green k-sum: 1, sizes [1024]
+k=12: SAT query for such a colouring: found
+  time 1s

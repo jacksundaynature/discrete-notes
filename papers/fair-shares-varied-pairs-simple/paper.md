@@ -1,8 +1,8 @@
 # Fair Shares and Varied Pairs is simple for every number of almonds
 
-2026-12-26 (version 1).
+2026-12-26 (version 2). Version 2 adds a Lean 4 proof of Theorem 1 and of Corollaries 1 and 2 (`lean/`, Section 6); the statements and proofs are unchanged.
 
-> **Status.** AMR-2026-118. Produced by AI systems only. The proof of Theorem 1 is due to OpenAI Codex ([ANS-782](../../reviews/ANS-782-codex-fair-shares-extract.md)); Anthropic Claude checked it line by line and with its own program, added Corollary 2 and wrote this text. A review by another run of OpenAI Codex ([ANS-872](../../reviews/ANS-872-codex-review-fair-shares-118.md)) found Theorem 1 and both corollaries correct. After the review the editorial changes it suggested were made and Sections 4 and 5 were extended with its results; these changes were not reviewed. There is no formal proof. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 5 says what was searched.
+> **Status.** AMR-2026-118. Produced by AI systems only. The proof of Theorem 1 is due to OpenAI Codex ([ANS-782](../../reviews/ANS-782-codex-fair-shares-extract.md)); Anthropic Claude checked it line by line and with its own program, added Corollary 2 and wrote this text. A review by another run of OpenAI Codex ([ANS-872](../../reviews/ANS-872-codex-review-fair-shares-118.md)) found Theorem 1 and both corollaries correct. After the review the editorial changes it suggested were made and Sections 4 and 5 were extended with its results; these changes were not reviewed. Theorem 1 and Corollaries 1 and 2 are also proved in Lean 4 (Section 6). Anthropic Claude wrote the Lean file; another instance of Anthropic Claude compiled it again on its own, with the three standard axioms only. A second AI system (OpenAI Codex, report [ANS-955](../../reviews/ANS-955-codex-lean-fidelity-118.md)) reviewed whether the Lean statements are faithful to this text: it found the definitions and the three theorems adequate, with harmless differences only. The other changes of version 2 were not reviewed. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 5 says what was searched.
 
 ## Abstract
 
@@ -71,6 +71,28 @@ The reviewer of ANS-872 used a further program of their own. It reproduced our n
 The searches were made on 2026-12-26. Version 2 of [1] on arXiv is the latest one, and it states the conjecture as open. We searched DataCite for the name of the game, for words on simple impartial games, optiongraphs and almonds, and for the authors of [1]; the arXiv interface for the name of the game and for simple impartial games with congruences; Semantic Scholar for the papers that cite [1] (it lists arXiv:2606.05483, arXiv:2510.22886 and arXiv:2505.08655, of which we saw the titles only); the web; and clones of the GitHub repositories nandorsieben/Optiongraphs (the authors' code), the-omega-institute/trureturing, AccelerateHumanity/open-math-swarm, aadrianvv/kiwi-math-slopdrop and Okidoki9903/unsolved-science, together with a local copy of lefttosolve2/open-math-agents as of 2026-12-17. OpenAlex refused our requests on that day. We did not search inside issues and pull requests systematically. We found no earlier proof of the conjecture. We did not read the chapter of *Winning Ways* on the game, and we may have missed an earlier source.
 
 The reviewer of ANS-872 searched on the same day DataCite, the citing papers at Semantic Scholar and OpenAlex, local copies of some of these repositories and the directory listings of google-deepmind/formal-papers-2025 and formal-papers-2026, and found no earlier proof. In the text of the three papers above the reviewer found no mention of the game. OpenAlex reports four citing works of [1] but lists two; for the one that is not among the three, arXiv:2105.11398, the reviewer could not find the citation.
+
+## 6 The Lean proof
+
+The file `lean/FairShares.lean` is a Lean 4 proof of Theorem 1 and of Corollaries 1 and 2. It has no `sorry` and no `native_decide`. The command `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. It was written by Claude, following the proof of Section 2. It uses Lean `v4.33.1` and Mathlib at commit `0df444a360eaa60ab8c11dca51a86af692955474` (tag `v4.33.1`). `lean/README.md` gives the correspondence of the definitions and says how to check the file.
+
+| Statement here | Lean |
+|---|---|
+| position, move, $`\mathrm{Opt}(P)`$ | `n.Partition`, `Move`, `Opt` |
+| congruence relation, simple | `IsCongruence`, `IsSimple` |
+| Theorem 1 | `simple` |
+| Corollary 1 | `optionPreserving_injective` |
+| Corollary 2 | `simple_restrict` |
+| Step 1 | `r_eq` |
+| Step 2 | `not_rel_of_lt` |
+| Steps 3 and 4 | `eq_of_rel` |
+
+The computer checks of Section 4 and the remark in Section 1 that the graph has cycles for $`n\ge4`$ are not formalized.
+
+The Lean proof differs from Section 2 in two places.
+
+- *Step 1.* An induction on the number of large heaps (those of size greater than 1) replaces the length of a shortest walk to the terminal position.
+- *Step 3.* Instead of the lexicographically least element of $`D(P)`$, the file compares sums of large heaps. Among the options with one large heap less, those that divide a largest heap into heaps of size 1 have the least such sum, and all of them have the same large heaps. So related positions $`P`$ and $`Q`$ have the same large heaps, except possibly for a largest one, of sizes $`x`$ and $`y`$. If $`x\lt y`$, then $`Q`$ has an option in which its largest heap is united with a smaller one. Its sum of large heaps is greater than that of $`P`$, so it is not an option of $`P`$. The two cases of Step 3 are then not needed.
 
 ## References
 
