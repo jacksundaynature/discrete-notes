@@ -1,0 +1,127 @@
+== verify.py 7 18
+K_1, K_2, P_3 and stars with 2 to 6 leaves: as stated
+5-vertex graph, corona of P_3, C_6 by all orders and all maps: (3, 4), (3, 4), (4, 4)
+trees with 2 to 10 vertices: well-covered exactly if each vertex that is not a leaf has exactly one leaf
+n = 3: 2 rooted trees, Gamma - chi: {1: 2}
+n = 4: 4 rooted trees, Gamma - chi: {1: 2, 2: 2}
+n = 5: 9 rooted trees, Gamma - chi: {2: 7, 3: 2}
+n = 6: 20 rooted trees, Gamma - chi: {2: 3, 3: 15, 4: 2}
+n = 7: 48 rooted trees, Gamma - chi: {3: 17, 4: 29, 5: 2}
+all trees with at most 8 vertices with random choices: construction correct
+400 pseudorandom trees with random choices: construction correct
+the main step for random sets R that need not be critical, cases: {'1': 18282, '2a': 2699, '2b': 4224, '2c': 883}
+trees with 14 and 10 vertices that reach the cases 2a and 2c with critical sets: correct
+cases of the proof: {'1': 576, '2a': 1, '2b': 82, 'q=2': 22}
+control, two vertices of color 2 at distance 2 are rejected: True
+== radius.py 5 20000
+n = 3: 3 labeled graphs, 6 choices of s: correct
+n = 4: 37 labeled graphs, 120 choices of s: correct
+n = 5: 727 labeled graphs, 3320 choices of s: correct
+pseudorandom graphs, number of correct runs by the eccentricity of s: {2: 202, 3: 1274, 4: 2350, 5: 2770, 6: 2298, 7: 1892, 8: 1652, 9: 1358, 10: 1128, 11: 983, 12: 785, 13: 635, 14: 530, 15: 382, 16: 290, 17: 225, 18: 147, 19: 108, 20: 69, 21: 37, 22: 33, 23: 27, 24: 20, 25: 6, 26: 4, 27: 8, 28: 5, 29: 2, 31: 1, 32: 1}
+runs in which s cannot be kept, only possible from eccentricity 7 on: {7: 2, 8: 7, 9: 7, 10: 21, 11: 21, 12: 27, 13: 35, 14: 38, 15: 45, 16: 49, 17: 55, 18: 63, 19: 69, 20: 61, 21: 50, 22: 42, 23: 26, 24: 27, 25: 22, 26: 25, 27: 18, 28: 11, 29: 12, 30: 7, 31: 10, 32: 9, 33: 4, 34: 4, 35: 5, 36: 5, 37: 1}
+== cycles.py
+cycles with 12 to 300 vertices: 6 colors suffice for the corona and the greedy algorithm reaches 7
+control, a changed color is rejected: True
+== orders.py
+cycles with 14 to 40 vertices: 27 of 27 graphs have two values
+second and third powers of cycles: 6 of 6 graphs have two values
+grids 8x8, 3x14, 2x14: 3 of 3 graphs have two values
+tori 8x8, 3x14: 2 of 2 graphs have two values
+cycle with 14 vertices, each replaced by K_2, K_3, K_4: 3 of 3 graphs have two values
+pseudorandom cubic graphs of radius at least 7: 12 of 12 graphs have two values
+control, K_6 has one value: True
+== graphs
+n = 1, coronas: 1 connected graphs
+  Gamma - chi = 0: 1
+  H alone with colors 2, 3, ...: one value, diameter 0: 1
+n = 2, coronas: 1 connected graphs
+  Gamma - chi = 0: 1
+  H alone with colors 2, 3, ...: one value, diameter 1: 1
+n = 3, coronas: 2 connected graphs
+  Gamma - chi = 0: 1
+  Gamma - chi = 1: 1
+  H alone with colors 2, 3, ...: one value, diameter 1: 1
+  H alone with colors 2, 3, ...: one value, diameter 2: 1
+n = 4, coronas: 6 connected graphs
+  Gamma - chi = 0: 1
+  Gamma - chi = 1: 4
+  Gamma - chi = 2: 1
+  H alone with colors 2, 3, ...: one value, diameter 1: 1
+  H alone with colors 2, 3, ...: one value, diameter 2: 4
+n = 5, coronas: 21 connected graphs
+  Gamma - chi = 0: 1
+  Gamma - chi = 1: 10
+  Gamma - chi = 2: 9
+  Gamma - chi = 3: 1
+  H alone with colors 2, 3, ...: one value, diameter 1: 1
+  H alone with colors 2, 3, ...: one value, diameter 2: 14
+n = 6, coronas: 112 connected graphs
+  Gamma - chi = 0: 1
+  Gamma - chi = 1: 29
+  Gamma - chi = 2: 60
+  Gamma - chi = 3: 21
+  Gamma - chi = 4: 1
+  H alone with colors 2, 3, ...: one value, diameter 1: 1
+  H alone with colors 2, 3, ...: one value, diameter 2: 59
+  H alone with colors 2, 3, ...: one value, diameter 3: 1
+n = 7, coronas: 853 connected graphs
+  Gamma - chi = 0: 1
+  Gamma - chi = 1: 89
+  Gamma - chi = 2: 409
+  Gamma - chi = 3: 308
+  Gamma - chi = 4: 45
+  Gamma - chi = 5: 1
+  H alone with colors 2, 3, ...: one value, diameter 1: 1
+  H alone with colors 2, 3, ...: one value, diameter 2: 373
+  H alone with colors 2, 3, ...: one value, diameter 3: 4
+n = 2, the graphs themselves: 1 connected graphs
+  well-covered, diameter 1, equal: 1
+n = 3, the graphs themselves: 2 connected graphs
+  not well-covered, diameter 2, not equal: 1
+  well-covered, diameter 1, equal: 1
+n = 4, the graphs themselves: 6 connected graphs
+  not well-covered, diameter 2, not equal: 3
+  well-covered, diameter 1, equal: 1
+  well-covered, diameter 2, equal: 1
+  well-covered, diameter 3, equal: 1
+  well-covered, not equal, chi 3, Gamma 4, edges 01 02 03 14 23
+n = 5, the graphs themselves: 21 connected graphs
+  not well-covered, diameter 2, not equal: 11
+  not well-covered, diameter 3, not equal: 3
+  not well-covered, diameter 4, not equal: 1
+  well-covered, diameter 1, equal: 1
+  well-covered, diameter 2, equal: 3
+  well-covered, diameter 3, equal: 1
+  well-covered, diameter 3, not equal: 1
+  well-covered, not equal, chi 3, Gamma 4, edges 01 02 05 14 23
+  not well-covered, equal, chi 4, Gamma 4, edges 04 05 13 15 23 24
+  well-covered, not equal, chi 4, Gamma 5, edges 01 03 05 12 15 23 24 34
+  well-covered, not equal, chi 4, Gamma 5, edges 01 02 05 13 14 25 34
+  well-covered, not equal, chi 4, Gamma 5, edges 01 02 03 04 12 13 14 25 34
+  well-covered, not equal, chi 4, Gamma 5, edges 01 02 03 05 12 13 14 25 34
+  well-covered, not equal, chi 4, Gamma 5, edges 01 02 03 04 12 15 25 34
+  well-covered, not equal, chi 4, Gamma 5, edges 01 02 03 04 12 13 23 45
+n = 6, the graphs themselves: 112 connected graphs
+  not well-covered, diameter 2, not equal: 45
+  not well-covered, diameter 3, equal: 1
+  not well-covered, diameter 3, not equal: 31
+  not well-covered, diameter 4, not equal: 7
+  not well-covered, diameter 5, not equal: 1
+  well-covered, diameter 1, equal: 1
+  well-covered, diameter 2, equal: 14
+  well-covered, diameter 3, equal: 5
+  well-covered, diameter 3, not equal: 6
+  well-covered, diameter 4, not equal: 1
+n = 7, the graphs themselves: 853 connected graphs
+  not well-covered, diameter 2, not equal: 321
+  not well-covered, diameter 3, not equal: 342
+  not well-covered, diameter 4, not equal: 73
+  not well-covered, diameter 5, not equal: 8
+  not well-covered, diameter 6, not equal: 1
+  well-covered, diameter 1, equal: 1
+  well-covered, diameter 2, equal: 52
+  well-covered, diameter 3, equal: 15
+  well-covered, diameter 3, not equal: 30
+  well-covered, diameter 4, not equal: 9
+  well-covered, diameter 5, not equal: 1
+ALL CHECKS PASSED

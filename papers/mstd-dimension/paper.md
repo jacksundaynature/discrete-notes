@@ -232,4 +232,5 @@ where `classes k` is the set of classes of sets of $`k`$ integers with $`|A-A|\l
 
 ## Changes
 
+- 2026-12-26 (correction, no new version): the first line of `programs/lower.py`, a comment, claimed more than the program checks; found in the audit [ANS-790](../../reviews/ANS-790-codex-audit-029.md). The program itself and the text are unchanged.
 - Version 1 (2026-12-24): first version.

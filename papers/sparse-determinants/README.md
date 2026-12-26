@@ -37,7 +37,7 @@ python3 check_small.py       # reads exhaustive.out; compare with check_small.ou
 
 In `check_paper.out` the line "table control" must end with `False`: it tests a deliberately wrong table entry. Each program takes less than 10 seconds.
 
-To make `exhaustive.out` again (a C compiler; about 20 seconds):
+To make `exhaustive.out` again (a C compiler; about 20 seconds). Run these commands in a POSIX shell (`sh`); zsh does not split `$a` into words. (Sentence added on 2026-12-26, after the audit [ANS-789](../../reviews/ANS-789-codex-audit-022.md).)
 
 ```
 mkdir -p ../../../build

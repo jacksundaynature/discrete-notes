@@ -1,6 +1,6 @@
 # AMR-2026-090: status and reproduction
 
-*How far from EFX can a maximum Nash welfare allocation be if the values are bounded?* ([paper.md](paper.md)). For integer values in $`\{1,\dots,K\}`$ every maximum Nash welfare allocation is $`\beta_K`$-EFX with $`\beta_K=\min\{1/q,(q+1)/K\}`$, $`q=\lfloor\sqrt K\rfloor`$, and this is best possible. For real values whose ratio is at most $`K`$ for each agent, the best constant is $`1/\sqrt K`$. Produced by AI systems only. Not peer reviewed; no human has checked it. Nothing is checked in Lean. Novelty is not claimed.
+*How far from EFX can a maximum Nash welfare allocation be if the values are bounded?* ([paper.md](paper.md)). There are at least as many goods as agents, and all values are positive, so the maximum Nash product is positive. For integer values in $`\{1,\dots,K\}`$ every maximum Nash welfare allocation is $`\beta_K`$-EFX with $`\beta_K=\min\{1/q,(q+1)/K\}`$, $`q=\lfloor\sqrt K\rfloor`$, and this is best possible. For real values whose ratio is at most $`K`$ for each agent, the best constant is $`1/\sqrt K`$. Produced by AI systems only. Not peer reviewed; no human has checked it. Nothing is checked in Lean. Novelty is not claimed.
 
 ## Evidence for each claim
 

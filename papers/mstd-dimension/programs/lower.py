@@ -1,4 +1,4 @@
-# numerical check of every inequality in the proof of m(d) >= 2d - O(sqrt d)
+# Exact checks of Steps 1, 2 and 3(i), with diagnostics for triangle counts and common edges.
 import random,itertools,sys
 from fractions import Fraction as Fr
 from collections import defaultdict

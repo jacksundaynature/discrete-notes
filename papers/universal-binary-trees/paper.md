@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Let $`u(n)`$ be the least number of leaves of a rooted binary tree that contains every rooted binary tree with $`n`$ leaves as an induced binary subtree. Clifton, Czabarka, Liu, Loeb, Okur, Székely and Wicke computed $`u(n)`$ for $`n\le11`$ and noticed that the values agree for $`n\le10`$ with the partial sums $`F(n)`$ of the numbers of ordered factorizations (A173382). They had no explanation. We point out that an inequality of Gawrychowski and Łopuszański for the same quantity gives $`u(n)\ge F(n)`$ for all $`n`$, because $`F`$ satisfies the corresponding recursion with equality. With a finite computation we show that $`u(n)=F(n)`$ exactly for $`n\le10`$ and $`n=12`$. We also compute $`u(n)`$ for $`12\le n\le20`$; all values for $`n\le20`$ are attained by a construction of Gawrychowski and Łopuszański with the best parameters. For larger $`n`$ that construction is not always the best one: for $`n=33`$ a more general construction published on 2026-11-26 [M] has fewer leaves. We show that $`u(n)\ge1.0179 F(n)`$ for all large $`n`$.
+Let $`u(n)`$ be the least number of leaves of a rooted binary tree that contains every rooted binary tree with $`n`$ leaves as an induced binary subtree. Clifton, Czabarka, Liu, Loeb, Okur, Székely and Wicke computed $`u(n)`$ for $`n\le11`$ and noticed that the values agree for $`n\le10`$ with the partial sums $`F(n)`$ of the numbers of ordered factorizations (A173382). They had no explanation. We point out that an inequality of Gawrychowski and Łopuszański for the same quantity gives $`u(n)\ge F(n)`$ for all $`n`$, because $`F`$ satisfies the corresponding recursion with equality. With a finite computation we show that $`u(n)=F(n)`$ exactly for $`n\le10`$ and $`n=12`$. We also compute $`u(n)`$ for $`12\le n\le20`$; the values for $`n=12,13,14`$, the bound $`u(15)\le36`$ and the number 535 of smallest trees for $`n=12`$ were published earlier, on 2026-12-01 [V1, V2], which we learned after version 3, and our computation is an independent one; all values for $`n\le20`$ are attained by a construction of Gawrychowski and Łopuszański with the best parameters. For larger $`n`$ that construction is not always the best one: for $`n=33`$ a more general construction published on 2026-11-26 [M] has fewer leaves. We show that $`u(n)\ge1.0179 F(n)`$ for all large $`n`$.
 
 The labels in brackets say how each statement is supported.
 
@@ -28,7 +28,9 @@ Clifton, Czabarka, Liu, Loeb, Okur, Székely and Wicke [C1, Section 1 and Table 
 
 **Theorem 3.** [computation] $`u(12)=28`$, $`u(13)=30`$, $`u(14)=34`$, $`u(15)=36`$, $`u(16)=44`$, $`u(17)=47`$.
 
-The recursion explains why $`F`$ is a natural lower bound for $`u`$: $`F`$ satisfies it with equality, and $`u`$ with an inequality. The finite computation determines exactly when equality holds. The inequality in Theorem 1 is not new. Gawrychowski and Łopuszański [GL, Lemma 4] prove $`b(n)\ge 1+\sum_{s\ge 2}b(\lfloor n/s\rfloor)`$ for the number $`b(n)`$ defined in Section 2, and [C2] cites the later joint paper [GKLPS] for the exponent. What we add is the connection of this inequality with A173382, the exact set of equality, the values in Theorems 3 and 7, and the constant in Corollary 5.
+The values for $`n=12`$ and $`n=13`$ are already in [V1], and the value for $`n=14`$ and a 15-universal tree with 36 leaves in [V2]; see Section 9.
+
+The recursion explains why $`F`$ is a natural lower bound for $`u`$: $`F`$ satisfies it with equality, and $`u`$ with an inequality. The finite computation determines exactly when equality holds. The inequality in Theorem 1 is not new. Gawrychowski and Łopuszański [GL, Lemma 4] prove $`b(n)\ge 1+\sum_{s\ge 2}b(\lfloor n/s\rfloor)`$ for the number $`b(n)`$ defined in Section 2, and [C2] cites the later joint paper [GKLPS] for the exponent. What we add is the connection of this inequality with A173382, the exact set of equality, the values $`u(15)`$, $`u(16)`$ and $`u(17)`$ in Theorem 3 (for $`u(15)`$ the lower bound), the values in Theorem 7, and the constant in Corollary 5.
 
 ## 2. The two definitions agree
 
@@ -81,7 +83,7 @@ Write $`\ell_h=u(\lfloor n/(h+1)\rfloor)`$ for $`1\le h\le n-1`$ and $`\ell_h=0`
 | $`u(n)`$ | 21 | 28 | 30 | 34 | 36 | 44 | 47 |
 | number of smallest trees | 1 | 535 | 51 | 4 | 1 | 64 | 48 |
 
-For $`n\le 11`$ the values of $`u(n)`$ agree with [C1].
+For $`n\le 11`$ the values of $`u(n)`$ agree with [C1]. The values for $`n=12,13,14`$ and the number 535 agree with the earlier ones of [V1] and [V2].
 
 **Proposition 8.** [computation] $`u(18)\ge 54`$, $`u(19)\ge 56`$, $`u(20)\ge 64`$, $`u(21)\ge 66`$, $`u(22)\ge 71`$, $`u(23)\ge 73`$, $`u(24)\ge 89`$, $`u(25)\ge 92`$.
 
@@ -125,7 +127,7 @@ The values of $`f`$ and $`v`$ are computed by `programs/fv.py`; for $`n=33`$ it 
 
 So for $`n\le20`$ the numbers $`f(n)`$, $`v(n)`$ and $`u(n)`$ agree. We do not know whether $`u(n)=f(n)`$ for all $`n`$.
 
-*The form of the smallest trees* [computation; not reviewed]. For $`8\le n\le17`$ there are 722 smallest $`n`$-universal trees in total (`data/smallest_trees_8_17.txt`). Of these, 591 consist of a path that ends in a leaf and of smallest $`m`$-universal trees, for various $`m`$, hanging at its vertices. The other 131 are 2 trees for $`n=9`$, 124 for $`n=12`$ and 5 for $`n=13`$. So the construction gives the least number of leaves in this range, but not all smallest trees.
+*The form of the smallest trees* [computation; not reviewed]. For $`8\le n\le17`$ there are 722 smallest $`n`$-universal trees in total (`data/smallest_trees_8_17.txt`). Of these, 591 consist of a path that ends in a leaf and of smallest $`m`$-universal trees, for various $`m`$, hanging at its vertices. (The number of all smallest trees for $`n=12`$, 535, is already in [V1].) The other 131 are 2 trees for $`n=9`$, 124 for $`n=12`$ and 5 for $`n=13`$. So the construction gives the least number of leaves in this range, but not all smallest trees.
 
 ## 6. The defect
 
@@ -205,8 +207,9 @@ It did not repeat the searches behind Proposition 8 for $`n\ge19`$, so the lower
 - [C1] defines $`u(n)`$ as used here, proves $`u(n)=\Omega(n\log n)`$ and $`u(n)=O(n^2)`$, and lists all smallest universal trees for $`n\le11`$. [C2] improves both bounds with the results of [GKLPS] and contains a picture of a 12-universal tree with 28 leaves.
 - [GL] contains the inequality of Theorem 1, the resulting lower bound for the exponent, and the upper bound with the exponent 1.894. F. Kuhn, K. Panagiotou and P. Su [KPS] also give this upper bound.
 - [M] (2026-11-26; an AI-written preprint, found only after version 1 of this note) studies the constructions in which trees of prescribed sizes hang at a path, for any choice of the sizes and their order. It gives the recursion for the least number $`f(n)`$ of leaves and states that $`f(n)=\Theta(n^p)`$ with $`p=1.893111146\ldots`$, so that no construction of this kind has a smaller exponent than the known one. **The construction of Proposition 9 is a special case of this kind; for $`n\le32`$ it has the same number of leaves, and from $`n=33`$ on it is sometimes worse** (Proposition 10). In the text of [M] we found neither the comparison with A173382 nor lower bounds or exact values for $`u(n)`$ itself for particular $`n`$.
+- [V1] and [V2] (added on 2026-12-26) are two manuscripts in a public repository on GitHub, in a commit of 2026-12-01, before version 1 of this note. They use the same definition of $`u(n)`$. [V1] proves $`u(12)=28`$ and $`u(13)=30`$ and counts 535 smallest trees for $`n=12`$; [V2] gives $`u(14)=34`$ and a 15-universal tree with 36 leaves. **These values are therefore not ours; our computation is an independent recomputation.** In the two texts we found neither the comparison with A173382, nor the exact set of equality in Theorem 2, nor values of $`u(n)`$ for $`n\ge15`$, nor the constant in Corollary 5.
 
-On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, nearest common ancestors, ordered factorizations), arXiv (the same subjects) and OEIS (the values of $`u`$), and looked through the titles of the works that OpenAlex lists as citing [GL], [GKLPS] and [C2]. We found no text that connects the inequality of [GL] with A173382, and no values of $`u(n)`$ beyond [C1]. The searches are not exhaustive. **Correction (version 2).** These searches missed [M], which is on DataCite. It was found on the same day in a list of the records of its publisher.
+On 2026-12-24 we searched DataCite (universal trees, minor-universal trees, nearest common ancestors, ordered factorizations), arXiv (the same subjects) and OEIS (the values of $`u`$), and looked through the titles of the works that OpenAlex lists as citing [GL], [GKLPS] and [C2]. We found no text that connects the inequality of [GL] with A173382, and no values of $`u(n)`$ beyond [C1]. The searches are not exhaustive. **Correction (version 2).** These searches missed [M], which is on DataCite. It was found on the same day in a list of the records of its publisher. **Correction (2026-12-26, no new version).** They also missed [V1] and [V2]; so the sentence above on values beyond [C1] only records what the searches of that day found. The two manuscripts were found in the audit [ANS-792](../../reviews/ANS-792-codex-audit-042.md).
 
 ## 10. The Lean proof (version 3)
 
@@ -241,9 +244,12 @@ The Lean proof was written by Claude and compiled twice, once by its author and 
 - [K] L. Kalmár, Über die mittlere Anzahl der Produktdarstellungen der Zahlen (Erste Mitteilung), Acta Litt. ac Scient. Szeged 5 (1931), 95–107. Not seen; cited through OEIS A173382, which also states the asymptotic formula.
 - [KPS] F. Kuhn, K. Panagiotou, P. Su, Nearest common ancestors: universal trees and improved labeling schemes, arXiv:1707.08807v1.
 - [M] Mutuo Research AI scientist, One cutoff gives the best growth rate for trees that reserve space by branch size, version v1, Zenodo, 2026-11-26, [doi:10.5281/zenodo.24567082](https://doi.org/10.5281/zenodo.24567082).
+- [V1] *Minimum height in universal rooted phylogenetic tree shapes*, manuscript, author given as "Computational phylogenetics notes", 2026-12-01, <https://github.com/vltanh/phylogenetics-open-questions/blob/ebb27db7ba7520e773b07e971ba868cc7ce8e6df/answers/packages/clifton2023.1-universal-tree-height/paper.tex>.
+- [V2] The-Anh Vu-Le, *Constructing minimum universal rooted phylogenetic tree shapes*, manuscript, 2026-12-01, <https://github.com/vltanh/phylogenetics-open-questions/blob/ebb27db7ba7520e773b07e971ba868cc7ce8e6df/answers/packages/clifton2023.2-minimum-universal-trees/docs/paper.tex>.
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-792](../../reviews/ANS-792-codex-audit-042.md)): the earlier manuscripts [V1] and [V2] are cited, and $`u(12)=28`$, $`u(13)=30`$, $`u(14)=34`$ and $`u(15)\le36`$ and the number 535 are credited to them, in the abstract and in Sections 1, 5 and 9. No statement or proof changed. Not reviewed.
 - Version 3 (2026-12-25): adds Section 10 and the folder `lean`, a Lean proof of Theorem 1 and Lemma 2, of the recursion (1) and $`F(n)=\sum_{m\le n}H(m)`$, and of the agreement of the definition of Section 1 with the form used in the proof. The theorems and proofs are unchanged. The Lean proof was not reviewed.
 - Version 2 (2026-12-24): adds the reference [M], Proposition 10 and `programs/fv.py`; replaces the sentence of version 1 that we do not know whether $`u(n)=v(n)`$ for all $`n`$, which is now answered (no); corrects Section 9. Not reviewed.
 - Version 1 (2026-12-24): first public version.

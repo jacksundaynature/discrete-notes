@@ -1,0 +1,87 @@
+A n 25 edges 75 degrees [6] eccentricities G [2] complement [2]
+  dominating 1 -sets of G: 0 
+  dominating 2 -sets of G: 0 
+  dominating 3 -sets of G: 0 
+  dominating 4 -sets of G: 0 
+  dominating 5 -sets of G: 0 
+  dominating 6 -sets of G: 2105 (0, 1, 2, 15, 17, 21)
+  gamma(complement) = 2 (0, 1)
+  gamma(G) = 6 > 5 = ceil(sqrt(25)): True
+B n 25 edges 75 degrees [6] eccentricities G [2] complement [2]
+  dominating 1 -sets of G: 0 
+  dominating 2 -sets of G: 0 
+  dominating 3 -sets of G: 0 
+  dominating 4 -sets of G: 0 
+  dominating 5 -sets of G: 0 
+  dominating 6 -sets of G: 2275 (0, 1, 2, 3, 15, 18)
+  gamma(complement) = 2 (0, 5)
+  gamma(G) = 6 > 5 = ceil(sqrt(25)): True
+C n 25 edges 75 degrees [6] eccentricities G [2] complement [2]
+  dominating 1 -sets of G: 0 
+  dominating 2 -sets of G: 0 
+  dominating 3 -sets of G: 0 
+  dominating 4 -sets of G: 0 
+  dominating 5 -sets of G: 0 
+  dominating 6 -sets of G: 2105 (0, 1, 2, 10, 14, 22)
+  gamma(complement) = 2 (0, 2)
+  gamma(G) = 6 > 5 = ceil(sqrt(25)): True
+Petersen (gamma 3) n 10 edges 15 degrees [3] eccentricities G [2] complement [2]
+  dominating 1 -sets of G: 0 
+  dominating 2 -sets of G: 0 
+  dominating 3 -sets of G: 10 (0, 2, 6)
+  gamma(complement) = 2 (0, 1)
+C5 (gamma 2) n 5 edges 5 degrees [2] eccentricities G [2] complement [2]
+  dominating 1 -sets of G: 0 
+  dominating 2 -sets of G: 5 (0, 2)
+  gamma(complement) = 2 (0, 1)
+A plus a universal vertex (gamma 1) n 25 edges 93 degrees [6, 7, 24] eccentricities G [1, 2] complement [None]
+  dominating 1 -sets of G: 1 (0,)
+  gamma(complement) = 3 (0, 1, 2)
+n 5 k 3 pairs 0 first pair None  pairs needing more than k: []
+n 6 k 3 pairs 1 first pair (4, 4) [1, 0] pairs needing more than k: []
+n 7 k 3 pairs 2 first pair (4, 4) [2, 0] pairs needing more than k: []
+n 8 k 3 pairs 6 first pair (4, 4) [3, 0] pairs needing more than k: []
+n 9 k 3 pairs 8 first pair (4, 4) [4, 1, 0] pairs needing more than k: []
+n 10 k 4 pairs 10 first pair (5, 5) [4, 1, 0] pairs needing more than k: []
+n 11 k 4 pairs 12 first pair (5, 6) [4, 1, 0] pairs needing more than k: []
+n 12 k 4 pairs 21 first pair (5, 5) [6, 2, 0] pairs needing more than k: []
+n 13 k 4 pairs 24 first pair (5, 6) [6, 3, 1, 0] pairs needing more than k: []
+n 14 k 4 pairs 36 first pair (5, 5) [8, 4, 2, 0] pairs needing more than k: []
+n 15 k 4 pairs 40 first pair (5, 6) [8, 4, 2, 0] pairs needing more than k: []
+n 16 k 4 pairs 55 first pair (5, 5) [10, 6, 3, 1, 0] pairs needing more than k: [(5, 5, [10, 6, 3, 1, 0])]
+n 17 k 5 pairs 50 first pair (6, 6) [10, 5, 2, 0] pairs needing more than k: []
+n 18 k 5 pairs 66 first pair (6, 6) [11, 6, 3, 1, 0] pairs needing more than k: []
+n 19 k 5 pairs 72 first pair (6, 6) [12, 7, 4, 2, 0] pairs needing more than k: []
+n 20 k 5 pairs 91 first pair (6, 6) [13, 8, 4, 2, 0] pairs needing more than k: []
+n 21 k 5 pairs 98 first pair (6, 6) [14, 9, 5, 3, 1, 0] pairs needing more than k: [(6, 6, [14, 9, 5, 3, 1, 0]), (6, 7, [13, 8, 5, 3, 1, 0])]
+n 22 k 5 pairs 120 first pair (6, 6) [15, 10, 6, 3, 1, 0] pairs needing more than k: 4
+n 23 k 5 pairs 128 first pair (6, 6) [16, 10, 6, 3, 1, 0] pairs needing more than k: 5
+n 24 k 5 pairs 153 first pair (6, 6) [17, 11, 7, 4, 2, 0] pairs needing more than k: 10
+C25 connection sets 4096 diameter 2: 3481 gamma>5: 0 gamma=5: 45
+C5xC5 connection sets 4096 diameter 2: 3616 gamma>5: 0 gamma=5: 135
+VERIFIED: empty clause derived, 1016 steps
+----
+ok   A n 25 edges 75 degrees [6] eccentricities G [2] complement [2]
+ok     gamma(G) = 6 > 5 = ceil(sqrt(25)): True
+ok   C25 connection sets 4096 diameter 2: 3481 gamma>5: 0 gamma=5: 45
+ok   C5xC5 connection sets 4096 diameter 2: 3616 gamma>5: 0 gamma=5: 135
+ok   VERIFIED: empty clause derived, 1016 steps
+ok   n=5
+ok   n=6
+ok   n=7
+ok   n=8
+ok   n=9
+ok   n=10
+ok   n=11
+ok   n=12
+ok   n=13
+ok   n=14
+ok   n=15
+ok   n=17
+ok   n=18
+ok   n=19
+ok   n=20
+ok   n=16, only (5,5)
+ok   cnf file
+ok   control: certificate without its 500th step is rejected
+ALL CHECKS PASSED

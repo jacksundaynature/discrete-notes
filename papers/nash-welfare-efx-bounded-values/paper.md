@@ -6,7 +6,7 @@
 
 ## Abstract
 
-For additive valuations of indivisible goods, an allocation of maximum Nash welfare (MNW) can be arbitrarily far from envy-freeness up to any good (EFX). We determine how far if the values are bounded. If all values are integers in $`\{1,\dots,K\}`$, every MNW allocation is $`\beta_K`$-EFX with $`\beta_K=\min\{1/q,(q+1)/K\}`$, $`q=\lfloor\sqrt K\rfloor`$, and this is best possible. If the values are real and, for each agent, the largest is at most $`K`$ times the smallest, the best constant is $`1/\sqrt K`$. Both proofs use only that no transfer of a single good increases the Nash product. Two agents and three goods suffice for the sharp examples.
+For additive valuations of indivisible goods, an allocation of maximum Nash welfare (MNW) can be arbitrarily far from envy-freeness up to any good (EFX). We determine how far if the values are bounded. There are at least as many goods as agents, and all values are positive, so the maximum Nash product is positive. If all values are integers in $`\{1,\dots,K\}`$, every MNW allocation is $`\beta_K`$-EFX with $`\beta_K=\min\{1/q,(q+1)/K\}`$, $`q=\lfloor\sqrt K\rfloor`$, and this is best possible. If the values are real and, for each agent, the largest is at most $`K`$ times the smallest, the best constant is $`1/\sqrt K`$. Both proofs use only that no transfer of a single good increases the Nash product. Two agents and three goods suffice for the sharp examples.
 
 ## 1 Results
 
@@ -136,7 +136,7 @@ The proofs do not use a computer. The program `brute.cpp` lists all allocations,
 
 - *All profiles.* Two agents and three goods, $`K=1,\dots,13`$: the minimum ratio is $`\beta_K`$ each time. Also two agents with four goods ($`K=5`$) and five goods ($`K=3`$), three agents with four goods ($`K=3`$), and four ranges of values that do not start at 1: no violation.
 - *Pseudorandom profiles.* 30 runs with two to four agents, five to seven goods and values up to 250: no violation. For large $`K`$ these profiles stay far above the bound, so they are weak evidence there.
-- *Control.* If the sum of the utilities is maximised instead of the product, the same program reports violations.
+- *Control.* If the sum of the utilities is maximised instead of the product, among the allocations that give every agent a positive utility, the same program reports violations.
 
 The program `verify.py` checks the examples for $`K\le2000`$ and the arithmetic of Section 4 for $`K\le400`$ and $`x\le4K`$ in exact arithmetic. The programs of ANS-725 are separate and are not included; that report describes them.
 
@@ -158,3 +158,7 @@ ANS-725 is a research report by Codex, not a review of this text. It contains Th
 - [CKMPSW] I. Caragiannis, D. Kurokawa, H. Moulin, A. D. Procaccia, N. Shah, J. Wang, The unreasonable fairness of maximum Nash welfare, ACM Transactions on Economics and Computation 7 (2019), no. 3, article 12. Cited from memory and from [ABFHV], not opened.
 - [DGLLNXZ] S. Dai, G. Gao, S. Liu, B. H. Lim, L. Ning, Y. Xu, Y. Zhang, Maximum Nash social welfare under budget-feasible EFX, IEEE Transactions on Network Science and Engineering 11 (2024), no. 2, 1810–1820, <https://doi.org/10.1109/TNSE.2023.3332104>. Abstract only.
 - [LZ] Z. Lin, X. Wu, S. Zhou, When maximum Nash welfare becomes strongly fair: bi-valued goods, preprint (2026), <https://arxiv.org/abs/2610.00122>.
+
+## Changes
+
+- 2026-12-26 (corrections, no new version), after an audit by OpenAI Codex ([ANS-788](../../reviews/ANS-788-codex-audit-086.md)): the abstract states the setting of Section 1, at least as many goods as agents and positive values; Section 6 describes the control computation exactly. No theorem or proof changed.
