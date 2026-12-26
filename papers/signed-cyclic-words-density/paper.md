@@ -275,3 +275,7 @@ The statements, proofs and programs are by Claude. A working note with the same 
 - D. A. Croydon, T. Kato, M. Sasada, S. Tsujimoto, *Dynamics of the box-ball system with random initial conditions via Pitman's transformation*, arXiv:1806.02147.
 - B. Hellouin de Menibus, M. Sablik, *Self-organisation in cellular automata with coalescent particles: qualitative and quantitative approaches*, arXiv:1602.06093.
 - Z.-G. Liu, *On the q-partial differential equations and q-series*, arXiv:1805.02132.
+
+## Changes
+
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-796](../../reviews/ANS-796-codex-audit-067.md)): `README.md` states the condition under which the word becomes a word of signs: the absolute value of the sum of the entries is less than $`\ell`$. For example, the word $`(3,3)`$ never changes. The text had this condition and is unchanged.

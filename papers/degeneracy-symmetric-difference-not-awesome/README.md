@@ -15,4 +15,4 @@ Novelty is not claimed. Two documents of 2023 state that degeneracy is not aweso
 | Theorems 4 and 5 (examples) | proof | Sections 4.1 and 4.2, by Claude | ANS-811, line by line, with a separately written program for small graphs: correct; the condition t ≥ 2 was added in the remark that σ is not inheritable |
 | the third example | proof | Section 4.3, by Codex, from ANS-805 | Claude, by hand; ANS-811 (by Codex, like the example): correct |
 
-There is no program and no computation in this report. Nothing has been checked in a proof assistant.
+There is no computation in this report. Theorem 1, Corollary 2, Lemma 3, Theorems 4 and 5 and the two conclusions on the third example are also proved in Lean 4, with the axioms `propext`, `Classical.choice` and `Quot.sound` only; see [lean/README.md](lean/README.md) for the definitions, what is not formalized, the versions and how to check. Two reviews (ANS-840 and ANS-842, by Codex, without running Lean) found that the formal statements agree with the text. The file was compiled by the instance of Claude that wrote it and again by another instance of Claude.

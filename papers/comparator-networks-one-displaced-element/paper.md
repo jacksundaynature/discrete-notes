@@ -161,5 +161,6 @@ Wires and values are numbered from 0. An input is a function on all natural numb
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-797](../../reviews/ANS-797-codex-audit-075.md)): the checks in `programs/verify.py` are assertions, which Python skips with the option `-O` or with the variable PYTHONOPTIMIZE; the command then reported success without the exhaustive search. Now `run_checks.sh` removes this variable and `verify.py` stops if assertions are off. The output is the same as before. No theorem or proof changed.
 - 2026-12-26 (version 2): a Lean proof of the Theorem and the Corollary (`lean/`, Section 8); the credit to [YY79] for the network with $`2n-3`$ comparators (Sections 4 and 6, the status and the abstract); the former Section 8 is Section 9. The statements, the proofs, the programs and the output are unchanged. The changes of the text were not reviewed again.
 - 2026-12-26 (version 1): first version.

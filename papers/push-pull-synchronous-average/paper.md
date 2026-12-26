@@ -6,7 +6,7 @@
 
 ## Abstract
 
-In the synchronous push&pull protocol all vertices of a connected graph with $`n`$ vertices call a random neighbour at the same time, once in every round, and a rumour known to one of the two before the round is then known to both. Acan, Collevecchio, Mehrabian and Wormald proved that the expected number of rounds until all vertices know the rumour is less than $`4.6n`$, and asked for the best constant. In AMR-2026-066 we conjectured that the maximum is $`\frac43n-2`$, the value of the path. We prove this for trees and for all connected graphs with maximum degree at most six, with equality only for a path started at an end. For all connected graphs we prove the bound $`(3-\sqrt2)\,n`$, which is about $`1.586\,n`$, and for the protocol that uses only pull operations the bound $`2n-3`$, which is attained. In exact arithmetic the conjecture holds for all connected graphs with $`3\le n\le8`$. It remains open for graphs that have a cycle and a vertex of degree at least seven.
+In the synchronous push&pull protocol all vertices of a connected graph with $`n`$ vertices call a random neighbour at the same time, once in every round, and a rumour known to one of the two before the round is then known to both. Acan, Collevecchio, Mehrabian and Wormald proved that the expected number of rounds until all vertices know the rumour is less than $`4.6n`$, and asked for the best constant. In AMR-2026-066 we conjectured that for $`n\ge3`$ the maximum is $`\frac43n-2`$, the value of the path. We prove this for trees and for all connected graphs with maximum degree at most six, with equality only for a path started at an end. For all connected graphs we prove the bound $`(3-\sqrt2)\,n`$, which is about $`1.586\,n`$, and for the protocol that uses only pull operations the bound $`2n-3`$, which is attained. In exact arithmetic the conjecture holds for all connected graphs with $`3\le n\le8`$. It remains open for graphs that have a cycle and a vertex of degree at least seven.
 
 ## 1. Results
 
@@ -490,6 +490,7 @@ For complete graphs with seven vertices the same sum decreases by $`\frac{42050}
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-796](../../reviews/ANS-796-codex-audit-067.md)): the abstract and `README.md` state the condition $`n\ge3`$, which the text assumes from Section 1 on. For $`n=2`$ one round is needed, more than $`\frac43n-2=\frac23`$. No theorem or proof changed.
 - Version 3 (2026-12-25): the chain of complete graphs at the end of Section 6, with the programs `degree8_chain.py` and `degree8_mean.py`; one sentence in the first open question; two rows of the table in Section 5; the status, Section 7 and `README.md`. The theorems, the proofs, Sections 1 to 4 and the older programs are unchanged.
 - Version 2 (2026-12-25): Theorem 4 with its proof in Section 4.1, Theorem 5 with its proof in Section 4.2, seven programs with their outputs, four more web searches. The abstract, the text after the theorems and the range for the best constant in Section 1, the limits of the tests, and the open questions were changed accordingly. Theorems 1, 2 and 3, their proofs and the older programs are unchanged.
 - Version 1 (2026-12-25): first public version.

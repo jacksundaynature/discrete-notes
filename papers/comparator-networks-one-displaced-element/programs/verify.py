@@ -1,6 +1,7 @@
 """Independent verifier: works on permutations (not 0-1 words), shares no code with search.cpp.
  A upper bounds + controls, B exhaustive lower bounds, C charging lemma on random valid networks."""
 import random, sys
+if not __debug__: sys.exit("The checks are assertions; run Python without -O and without PYTHONOPTIMIZE.")
 def cls(n,d,kind):
     S={tuple(range(n))}
     for i in range(n):

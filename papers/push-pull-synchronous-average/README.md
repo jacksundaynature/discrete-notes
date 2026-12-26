@@ -2,7 +2,7 @@
 
 *The largest average time of synchronous push&pull rumour spreading: trees, and a linear bound for all graphs* ([paper.md](paper.md)). Version 3. A sequel of [AMR-2026-066](../push-pull-guaranteed-time/paper.md) and the synchronous counterpart of [AMR-2026-049](../push-pull-slowest-graph/paper.md). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
-In every round each vertex of a connected graph with n vertices calls a random neighbour, all at the same time, and a rumour known to one of the two is then known to both. How many rounds are needed on average until everybody knows the rumour, for the slowest graph? The path needs (4/3)n − 2 rounds, and AMR-2026-066 conjectures that no graph is slower. This report proves it for trees, and for all connected graphs with maximum degree at most six, checks it exactly for all connected graphs with at most 8 vertices, and proves the weaker bound (3 − √2) n, about 1.586 n, for all graphs. An earlier paper by other authors has the bound 4.6 n.
+In every round each vertex of a connected graph with n vertices calls a random neighbour, all at the same time, and a rumour known to one of the two is then known to both. How many rounds are needed on average until everybody knows the rumour, for the slowest graph? For n ≥ 3 the path needs (4/3)n − 2 rounds, and AMR-2026-066 conjectures that no graph is slower. This report proves it for trees, and for all connected graphs with maximum degree at most six, checks it exactly for all connected graphs with at most 8 vertices, and proves the weaker bound (3 − √2) n, about 1.586 n, for all graphs. An earlier paper by other authors has the bound 4.6 n.
 
 ## Evidence for each claim
 

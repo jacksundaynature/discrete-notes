@@ -1,0 +1,3 @@
+Example 1: all 455 sets R allow a deviation; k = 3 for n = 76 (Hare:  2 )
+Example 2: PAV maximisers (0 = always *): [0]  PAV(o) = 1660905/8008
+  sizes of the largest agreeing groups in S: [15, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]  level for (10,15), n = 79: 2

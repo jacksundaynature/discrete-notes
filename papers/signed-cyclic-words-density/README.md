@@ -1,6 +1,6 @@
 # AMR-2026-073: The density of sign changes in the final word of a random signed cyclic word
 
-A continuation of [AMR-2026-071](../signed-cyclic-words-trace-proof/paper.md). A cyclic word of odd integers changes by a rule that uses only the signs of neighbouring entries, and becomes a word of signs. For a start word with independent letters (a random sign, and a geometric distribution of the excess with a ratio P or Q that depends on the sign) the proportion of places where the final word changes its sign tends to 2ρ(1 − ρ)(1 − P)(1 − Q)/(1 + PQ), where ρ, 0 < ρ < 1, is the limit of the share of plus signs. The errors are exponentially small.
+A continuation of [AMR-2026-071](../signed-cyclic-words-trace-proof/paper.md). A cyclic word of odd integers of length ℓ changes by a rule that uses only the signs of neighbouring entries. If the absolute value of the sum of the entries is less than ℓ, it becomes a word of signs. For a start word with independent letters (a random sign, and a geometric distribution of the excess with a ratio P or Q that depends on the sign) the proportion of places where the final word changes its sign tends to 2ρ(1 − ρ)(1 − P)(1 − Q)/(1 + PQ), where ρ, 0 < ρ < 1, is the limit of the share of plus signs. The errors are exponentially small.
 
 The text is [paper.md](paper.md).
 

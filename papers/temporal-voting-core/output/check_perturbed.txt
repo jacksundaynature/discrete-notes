@@ -1,0 +1,26 @@
+Prop 7 n 1361 l 80 sat [(1, 1), (4, 80), (34, 80), (35, 320), (36, 480), (37, 320), (38, 80)]
+  (dPhi,dmin,dPsi): rounds [('-1/1254855', -1, '-158629/513988608000', 1), ('0', 0, '0', 77), ('1/2509710', 1, '-46171/513988608000', 2)]
+  max dPsi <= 0: True  max dPhi 1/2509710
+  all-b strictly better for every voter (wCore violated, S=N): True
+  condition (2) violated at (beta,|U|,H(U)): []
+  ordinary threshold 1/(2l^2) also stops: True  1/l^2: True
+Prop 9(a) n 1560 l 31 sat [(1, 104), (24, 112), (25, 560), (26, 224), (27, 448), (28, 112)]
+  (dPhi,dmin,dPsi): rounds [('-1/18200', -1, '-25241/542196200', 4), ('1/122850', 1, '-1843/7319648700', 27)]
+  max dPsi <= 0: True  max dPhi 1/122850
+  all-b strictly better for every voter (wCore violated, S=N): False
+  condition (2) violated at (beta,|U|,H(U)): [(2, 104, 3120)]
+Prop 9(a) Core: cases 14456 possible blocking cases 0
+Prop 9(b) u {1: 1, 2: 2, 3: 6, 4: 6} (2): True Pareto: True Core violation: ((1, 2), (0, 1, 2, 3, 4, 5))
+Prop 8(a) l=64 n 4161 l 64 sat [(1, 1), (4, 64), (21, 64), (22, 384), (23, 960), (24, 1280), (25, 960), (26, 384), (27, 64)]
+  (dPhi,dmin,dPsi): rounds [('-1/3108105', -1, '-1/3108105', 1), ('0', 0, '0', 61), ('1/6216210', 1, '1/6216210', 2)]
+  max dPsi <= 0: False  max dPhi 1/6216210
+  all-b strictly better for every voter (wCore violated, S=N): True
+  condition (2) violated at (beta,|U|,H(U)): []
+  exponent -log(max dPhi)/log(l) = 3.7612673019906393
+Prop 8(b) l=64 p=2 multiplier 1 n 321 l 64 sat [(1, 1), (4, 64), (21, 64), (22, 128), (23, 64)]
+  (dPhi,dmin,dPsi): rounds [('-2/5313', -1, '-2879/21762048', 1), ('0', 0, '0', 61), ('1/5313', 1, '-1217/21762048', 2)]
+  max dPsi <= 0: True  max dPhi 1/5313
+  all-b strictly better for every voter (wCore violated, S=N): True
+  condition (2) violated at (beta,|U|,H(U)): []
+Lemma: all changes as stated in 48 random elections
+ALL OK

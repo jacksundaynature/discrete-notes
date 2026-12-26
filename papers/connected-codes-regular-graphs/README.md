@@ -2,7 +2,7 @@
 
 *Codes in regular graphs can be moved to connected graphs* ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed. No human has checked any proof, computation or citation.
 
-Let d ≥ 3. A code here is an identifying code, a locating-dominating set, or a redundant, error-detecting or error-correcting variant of one of them. If a d-regular graph with a code S is not connected, one can exchange edges such that it stays d-regular and becomes connected, and S is still a code of the same kind. So for every n the minimum size of a code over all d-regular graphs with n vertices is attained by a connected graph. For d = 2 this is false for identifying codes.
+Let d ≥ 3. A code here is an identifying code, a locating-dominating set, or a redundant, error-detecting or error-correcting variant of one of them. If a d-regular graph with a code S has at least two components, one can exchange edges such that it stays d-regular and becomes connected, and S is still a code of the same kind. So for every positive n the minimum size of a code over all d-regular graphs with n vertices is attained by a connected graph. For d = 2 this is false for identifying codes.
 
 Novelty is not claimed.
 

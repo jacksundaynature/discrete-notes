@@ -2,6 +2,7 @@
 # Python 3 (standard library only) and a C++17 compiler (CXX, default c++).  exit status 0 only if every check prints the expected line.
 cd "$(dirname "$0")" || exit 1
 export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE   # with it Python would skip the assertions
 T=$(mktemp -d) || exit 1
 trap 'rm -f "$T/search" "$T/log"; rmdir "$T"' EXIT
 f=0

@@ -1,0 +1,4 @@
+Example 2: maximiser 0, unique yes, gap to the second 0.066667
+  outcome * provides Droop EJR+: no (level 2, sigma 10, tau 15)
+  outcomes providing Droop EJR+: 2941, Hare EJR+: 4944, of 32768
+Example 1: 455 of 455 sets R allow a deviation

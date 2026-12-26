@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We consider eight kinds of vertex sets that locate an intruder in a graph: identifying codes, locating-dominating sets, and the redundant, error-detecting and error-correcting variants of both. Let d ≥ 3, and let S be a set of one of these kinds in a d-regular graph that is not connected. We show that a few edges can be exchanged such that the graph stays d-regular and becomes connected, and S is still a set of the same kind. So for every number n of vertices the minimum size of such a set over all d-regular graphs is attained by a connected graph. This answers a question that was left open in AMR-2026-064. For d = 2 the statement about the minimum is false for identifying codes.
+We consider eight kinds of vertex sets that locate an intruder in a graph: identifying codes, locating-dominating sets, and the redundant, error-detecting and error-correcting variants of both. Let d ≥ 3, and let S be a set of one of these kinds in a d-regular graph with at least two components. We show that a few edges can be exchanged such that the graph stays d-regular and becomes connected, and S is still a set of the same kind. So for every positive number n of vertices the minimum size of such a set over all d-regular graphs is attained by a connected graph. This answers a question that was left open in AMR-2026-064. For d = 2 the statement about the minimum is false for identifying codes.
 
 ## 1 Definitions and results
 
@@ -23,11 +23,11 @@ Graphs are finite and simple. Let $`S`$ be a set of vertices, the *detectors*. L
 
 For the last six kinds these are the characterizations of Jean and Seo, as quoted in AMR-2026-058 and AMR-2026-072. We say *code* for a set of any of the eight kinds.
 
-**Theorem 1.** Let $`d\ge3`$, let $`G`$ be a $`d`$-regular graph that is not connected, and let $`S`$ be a code of one of the eight kinds in $`G`$. Then there is a $`d`$-regular graph on the same vertex set that has one component less and in which $`S`$ is a code of the same kind.
+**Theorem 1.** Let $`d\ge3`$, let $`G`$ be a $`d`$-regular graph with at least two connected components, and let $`S`$ be a code of one of the eight kinds in $`G`$. Then there is a $`d`$-regular graph on the same vertex set that has one component less and in which $`S`$ is a code of the same kind.
 
 The theorem does not assume that $`S`$ is small, and there is no condition on the number of vertices. Applied repeatedly, it gives a connected graph.
 
-**Corollary 2.** Let $`d\ge3`$. For each of the eight kinds and every $`n`$, the minimum size of a code over all $`d`$-regular graphs with $`n`$ vertices is equal to the minimum over the connected ones. If there is no code for the latter, there is none for the former.
+**Corollary 2.** Let $`d\ge3`$. For each of the eight kinds and every positive integer $`n`$, the minimum size of a code over all $`d`$-regular graphs with $`n`$ vertices is equal to the minimum over the connected ones. If there is no code for the latter, there is none for the former.
 
 What this adds to the earlier reports of this series:
 
@@ -202,4 +202,5 @@ On 2026-12-25 we searched arXiv, Crossref, DataCite (which covers Zenodo), the O
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-797](../../reviews/ANS-797-codex-audit-075.md)): the abstract, Theorem 1 and `README.md` say "with at least two components" instead of "not connected", and Corollary 2 and the summaries say that $`n`$ is positive. This excludes the graph without vertices. The proof is unchanged.
 - 2026-12-25 (version 1): first version.
