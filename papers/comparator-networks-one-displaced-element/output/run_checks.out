@@ -1,0 +1,118 @@
+A ok: 190 (n,d) pairs up to n=20, both classes; 4498 deletions all fail; wrong-d controls fail
+C ok: 1868 irredundant random networks for d=3, lemma holds in all, 865 have size 2n-3; control d=2: 9 uncharged windows
+B D n=2 d=1: no network of size 0, formula 1
+B T n=2 d=1: no network of size 0, formula 1
+B D n=3 d=1: no network of size 1, formula 2
+B T n=3 d=1: no network of size 1, formula 2
+B D n=3 d=2: no network of size 2, formula 3
+B T n=3 d=2: no network of size 2, formula 3
+B D n=4 d=1: no network of size 2, formula 3
+B T n=4 d=1: no network of size 2, formula 3
+B D n=4 d=2: no network of size 3, formula 4
+B T n=4 d=2: no network of size 3, formula 4
+B D n=4 d=3: no network of size 4, formula 5
+B T n=4 d=3: no network of size 4, formula 5
+B D n=5 d=1: no network of size 3, formula 4
+B T n=5 d=1: no network of size 3, formula 4
+B D n=5 d=2: no network of size 5, formula 6
+B T n=5 d=2: no network of size 5, formula 6
+B D n=5 d=3: no network of size 6, formula 7
+B T n=5 d=3: no network of size 6, formula 7
+B D n=5 d=4: no network of size 6, formula 7
+B T n=5 d=4: no network of size 6, formula 7
+B D n=6 d=1: no network of size 4, formula 5
+B T n=6 d=1: no network of size 4, formula 5
+B D n=6 d=2: no network of size 6, formula 7
+B T n=6 d=2: no network of size 6, formula 7
+B D n=6 d=3: no network of size 8, formula 9
+B T n=6 d=3: no network of size 8, formula 9
+B D n=6 d=4: no network of size 8, formula 9
+B T n=6 d=4: no network of size 8, formula 9
+B D n=6 d=5: no network of size 8, formula 9
+B T n=6 d=5: no network of size 8, formula 9
+B ok: 2 <= n <= 6, all d, both classes
+D n=3 D=1 min=2
+T n=3 D=1 min=2
+D n=3 D=2 min=3
+T n=3 D=2 min=3
+D n=4 D=1 min=3
+T n=4 D=1 min=3
+D n=4 D=2 min=4
+T n=4 D=2 min=4
+D n=4 D=3 min=5
+T n=4 D=3 min=5
+D n=5 D=1 min=4
+T n=5 D=1 min=4
+D n=5 D=2 min=6
+T n=5 D=2 min=6
+D n=5 D=3 min=7
+T n=5 D=3 min=7
+D n=5 D=4 min=7
+T n=5 D=4 min=7
+D n=6 D=1 min=5
+T n=6 D=1 min=5
+D n=6 D=2 min=7
+T n=6 D=2 min=7
+D n=6 D=3 min=9
+T n=6 D=3 min=9
+D n=6 D=4 min=9
+T n=6 D=4 min=9
+D n=6 D=5 min=9
+T n=6 D=5 min=9
+D n=7 D=1 min=6
+T n=7 D=1 min=6
+D n=7 D=2 min=9
+T n=7 D=2 min=9
+D n=7 D=3 min=11
+T n=7 D=3 min=11
+D n=7 D=4 min=11
+T n=7 D=4 min=11
+D n=7 D=5 min=11
+T n=7 D=5 min=11
+D n=7 D=6 min=11
+T n=7 D=6 min=11
+----
+ok   A ok: 190 (n,d) pairs up to n=20, both classes; 4498 deletions all fail; wrong-d controls fail
+ok   B ok: 2 <= n <= 6, all d, both classes
+ok   C
+ok   D n=3 D=1 min=2
+ok   T n=3 D=1 min=2
+ok   D n=3 D=2 min=3
+ok   T n=3 D=2 min=3
+ok   D n=4 D=1 min=3
+ok   T n=4 D=1 min=3
+ok   D n=4 D=2 min=4
+ok   T n=4 D=2 min=4
+ok   D n=4 D=3 min=5
+ok   T n=4 D=3 min=5
+ok   D n=5 D=1 min=4
+ok   T n=5 D=1 min=4
+ok   D n=5 D=2 min=6
+ok   T n=5 D=2 min=6
+ok   D n=5 D=3 min=7
+ok   T n=5 D=3 min=7
+ok   D n=5 D=4 min=7
+ok   T n=5 D=4 min=7
+ok   D n=6 D=1 min=5
+ok   T n=6 D=1 min=5
+ok   D n=6 D=2 min=7
+ok   T n=6 D=2 min=7
+ok   D n=6 D=3 min=9
+ok   T n=6 D=3 min=9
+ok   D n=6 D=4 min=9
+ok   T n=6 D=4 min=9
+ok   D n=6 D=5 min=9
+ok   T n=6 D=5 min=9
+ok   D n=7 D=1 min=6
+ok   T n=7 D=1 min=6
+ok   D n=7 D=2 min=9
+ok   T n=7 D=2 min=9
+ok   D n=7 D=3 min=11
+ok   T n=7 D=3 min=11
+ok   D n=7 D=4 min=11
+ok   T n=7 D=4 min=11
+ok   D n=7 D=5 min=11
+ok   T n=7 D=5 min=11
+ok   D n=7 D=6 min=11
+ok   T n=7 D=6 min=11
+ALL CHECKS PASSED
