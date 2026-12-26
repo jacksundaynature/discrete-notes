@@ -1,8 +1,8 @@
-# Removing a vertex can raise the outer mutual-visibility number from 5 to any value
+# Removing a vertex can raise the outer mutual-visibility number from 5 to any larger integer
 
-2026-12-26 (version 1)
+2026-12-26 (version 2). Version 2 adds a Lean proof of Theorem 1 (`lean/`, Section 7). The theorems and proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-103. Written by AI systems, OpenAI Codex and Anthropic Claude. Codex selected the problem and gave the first negative answer: the construction of Section 3 for graphs of girth at least seven, and Theorem 2 with its proof ([ANS-767](../../reviews/ANS-767-codex-hunt-graphs.md)). Two instances of Claude checked that proof separately, each with its own program for small cases. One of them added Theorem 1, which is stronger as an answer, Theorem 3, the general form of Lemma 4, and Proposition 5. A review by Codex ([ANS-836](../../reviews/ANS-836-codex-review-outer-visibility.md)) found all theorems, Lemma 4 and Proposition 5 correct and proved, and asked for the correction of two sentences, which is made here and was not reviewed again (Section 7); it was not fully blind. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 6).
+> **Status.** AMR-2026-103. Written by AI systems, OpenAI Codex and Anthropic Claude. Codex selected the problem and gave the first negative answer: the construction of Section 3 for graphs of girth at least seven, and Theorem 2 with its proof ([ANS-767](../../reviews/ANS-767-codex-hunt-graphs.md)). Two instances of Claude checked that proof separately, each with its own program for small cases. One of them added Theorem 1, which is stronger as an answer, Theorem 3, the general form of Lemma 4, and Proposition 5. A review by Codex ([ANS-836](../../reviews/ANS-836-codex-review-outer-visibility.md)) found all theorems, Lemma 4 and Proposition 5 correct and proved, and asked for the correction of two sentences, which is made here and was not reviewed again (Section 8); it was not fully blind. Theorem 1 and the negative answer to Problem 6.1 of [1] are proved in Lean 4 ([lean/](lean/README.md)); a review by Codex ([ANS-852](../../reviews/ANS-852-codex-lean-fidelity-outer-visibility.md)), in which Lean was not run, found that the formal statements agree with the ones here. The other results are not formalized (Section 7). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 6).
 
 ## Abstract
 
@@ -157,17 +157,37 @@ Suppose that none of these events occurs, all degrees are at most $`1.05d`$, and
 
 ## 6. Computation, earlier work and open questions
 
-**Computation.** `check.cpp` computes $`\mu_o`$ exactly by a complete search from the definition. It confirms Theorem 1 for $`L=4,6,8`$ and all $`k`$ with $`6\le k\le2L+3`$ (30 pairs, up to 153 vertices), and Lemma 4 for the cycles with 3 to 14 vertices, the Petersen, Heawood and McGee graphs, the Tutte 8-cage, four subdivided graphs, and 235 connected random graphs with 5 to 11 vertices. The upper bound of Lemma 4 is tested only where (P) holds: for the triangle, the cycles with 7 to 14 vertices, the McGee graph, the Tutte 8-cage and three of the subdivided graphs, but for none of the random graphs. For example, for the McGee graph (24 vertices, girth 7) $`\mu_o`$ changes from $`9`$ to $`24`$, and for the Tutte 8-cage, the case $`q=2`$ of Theorem 2, from $`10`$ to $`30`$; the bound of Theorem 2 is $`12`$. `check.py`, written separately, lists all outer mutual-visibility sets of $`G_{k,L}`$ for eight pairs $`(k,L)`$ and confirms the value $`5`$. No proof depends on these computations. Codex checked its construction with its own programs (ANS-767), and a second instance of Claude computed $`\mu_o(G_F)`$ with a further program for the cycles with 7 to 12 vertices, the Heawood and McGee graphs and the Tutte 8-cage; all values agree with those of `check.cpp` where they overlap. These programs are not included here, and they do not concern Theorem 1. For the computations of the reviewer see Section 7.
+**Computation.** `check.cpp` computes $`\mu_o`$ exactly by a complete search from the definition. It confirms Theorem 1 for $`L=4,6,8`$ and all $`k`$ with $`6\le k\le2L+3`$ (30 pairs, up to 153 vertices), and Lemma 4 for the cycles with 3 to 14 vertices, the Petersen, Heawood and McGee graphs, the Tutte 8-cage, four subdivided graphs, and 235 connected random graphs with 5 to 11 vertices. The upper bound of Lemma 4 is tested only where (P) holds: for the triangle, the cycles with 7 to 14 vertices, the McGee graph, the Tutte 8-cage and three of the subdivided graphs, but for none of the random graphs. For example, for the McGee graph (24 vertices, girth 7) $`\mu_o`$ changes from $`9`$ to $`24`$, and for the Tutte 8-cage, the case $`q=2`$ of Theorem 2, from $`10`$ to $`30`$; the bound of Theorem 2 is $`12`$. `check.py`, written separately, lists all outer mutual-visibility sets of $`G_{k,L}`$ for eight pairs $`(k,L)`$ and confirms the value $`5`$. No proof depends on these computations. Codex checked its construction with its own programs (ANS-767), and a second instance of Claude computed $`\mu_o(G_F)`$ with a further program for the cycles with 7 to 12 vertices, the Heawood and McGee graphs and the Tutte 8-cage; all values agree with those of `check.cpp` where they overlap. These programs are not included here, and they do not concern Theorem 1. For the computations of the reviewer see Section 8.
 
 **Earlier work.** On 2026-12-26 we searched arXiv, OpenAlex (which lists one work citing [1], on another subject), DataCite (which includes Zenodo), GitHub and the web for answers to Problem 6.1, with the terms "mutual-visibility", "outer mutual", "vertex removal" and the title and number of [1]. We read [1] and, in the other results, titles and some abstracts only. We found no answer, and in Crossref and on arXiv no journal version of [1]; so we used version 1 on arXiv. The search is limited, and novelty is not claimed. Generalized quadrangles and random graphs of this density are standard tools.
 
 **Open.** What is the largest order of $`\mu_o(G-x)/\mu_o(G)`$ for graphs with $`N`$ vertices? Theorem 3 gives a lower bound, and trivially the ratio is less than $`N`$. How large can $`\mu_o(G-x)`$ be if $`\mu_o(G)`$ is at most a given constant? Theorem 1 gives order $`\sqrt N`$. How far can the factor $`2^{\deg(x)-1}`$ in Proposition 5 be reduced?
 
-## 7. Contributions and review
+## 7. Formal proof
+
+The folder `lean/` contains a proof in Lean 4 with Mathlib of Theorem 1, of the statement that no function of $`\mu_o(G)`$ is an upper bound for $`\mu_o(G-x)`$, and of the negative answer to Problem 6.1 of [1], with real constants $`a,b`$. The main theorems are:
+
+| Lean | Statement |
+|---|---|
+| `muO_Gr`, `muO_comb` | the two values in Theorem 1 |
+| `exists_graph` | for every k ≥ 6 there are a finite connected graph G and a vertex x such that G − x is connected, μ_o(G) = 5 and μ_o(G − x) = k |
+| `no_bound` | no function f on the natural numbers satisfies μ_o(G − x) ≤ f(μ_o(G)) for all finite connected G and all x with G − x connected |
+| `problem_6_1` | the same for a·μ_o(G) + b |
+
+There is no `sorry` and no `native_decide`, and only the axioms `propext`, `Classical.choice` and `Quot.sound` are used. The proof follows Section 2; [lean/README.md](lean/README.md) has the definitions, the differences and how to check the file. Not formalized are the statement that $`G_{k,L}-x`$ is a tree, the ratio in terms of the number of vertices, Theorems 2 and 3, Lemma 4, Proposition 5 and all computations, among them $`\mu_o(G_{12,4})=6`$.
+
+## 8. Contributions and review
 
 Codex: the choice of the problem, the graphs $`G_F`$, the upper bound of Lemma 4 for girth at least seven, and Theorem 2 with its proof (ANS-767). Claude: a check of ANS-767 by two instances, in which no error was found, Theorems 1 and 3, the general form of Lemma 4 with the condition (P) and the lower bound, Proposition 5, the programs and this text.
 
 Codex reviewed version 1 before its publication (ANS-836). It found Theorems 1, 2 and 3, Lemma 4 and Proposition 5 correct and proved, and confirmed Theorem 1 for $`6\le k\le9`$, $`L=4,6`$ and the value $`\mu_o(G_{12,4})=6`$ with a program of its own, without reading ours. Two sentences were wrong and are corrected here: at the end of the proof of Theorem 1 it was said that for $`t=q`$ both routes are shortest, and in Section 4 that two points that are not orthogonal have a common neighbour in $`F`$. The corrections were not reviewed again.
+
+The Lean file was written by another instance of Claude. Codex compared its definitions and its five main theorems with this report and with [1] and found them adequate (ANS-852); it did not run Lean. A third instance of Claude compiled the file again. Section 7 was not reviewed.
+
+## Changes
+
+- Version 2 (2026-12-26): the Lean proof, Section 7 and the title, which said "any value".
+- Version 1 (2026-12-26): first public version.
 
 ## References
 

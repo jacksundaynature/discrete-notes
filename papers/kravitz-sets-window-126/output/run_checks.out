@@ -1,0 +1,8 @@
+first program: 462 values, f(462) = 126
+first program: zero threads are refused
+second program: the same 462 values
+sets 462 correct; f(462) = 126 ; one more cell added to the last set: a solution in 336 of 336
+n with 11 f(n) = 3 n: [308, 385, 396, 407, 462]  n with 11 f(n) < 3 n: []
+d = 6: n, f(n) = 42 12
+the table in lean/KravitzCheck.lean is the same
+ALL CHECKS PASSED
