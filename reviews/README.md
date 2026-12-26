@@ -1,6 +1,6 @@
 # Reviews
 
-Reports written by AI systems. None of them is a human review.
+Reports written by AI systems. None of them is a human review. Reports whose number begins with `GEM-` are reviews by Google Gemini, numbered separately from the others; the first one here used the model gemini-4-neon-high.
 
 GitHub does not display most formulas in these reports, and it can hide a line that consists only of `=`. The raw text of each file is complete.
 
@@ -445,5 +445,6 @@ GitHub does not display most formulas in these reports, and it can hide a line t
 | [ANS-1055](ANS-1055-codex-review-perfect-partitions-197.md) | AMR-2026-197: an earlier draft of the text, the data and the programs | OpenAI Codex | the theorem correct for n = 8, 9, 10, confirmed with a separate program; the description of the last step of the search and the exit status of verify.py to be corrected | corrected; not reviewed again. In this copy the title is replaced and an editorial note is added |
 | [ANS-1056](ANS-1056-codex-review-erric-all-d-208.md) | AMR-2026-208: a working note in English with the construction for every degree, its certificate and its programs | OpenAI Codex | the theorem and the corollary correct; one statement in Lemma 2 wrong as written, with a counterexample and a repair; a missing assumption in Lemma 1; all 70 cells checked by a separate program; one whole graph (d = 124, n = 10592) built and checked separately | the corrections are made and confirmed in ANS-1057. In this copy the title is replaced and two internal file names are replaced by descriptions |
 | [ANS-1057](ANS-1057-codex-confirm-erric-208.md) | AMR-2026-208: confirmation review of the text for publication | OpenAI Codex | no conclusion of ANS-1056 withdrawn; the four corrections and the six additions (among them the range d ≥ 115 and the closed form for n₀(d)) correct; no remaining gap found; the programs run again, with a further control of the size limit | no change asked for; only statements about the reviews were changed afterwards. In this copy the title is replaced |
+| [GEM-002](GEM-002-gemini-review-208.md) | AMR-2026-208: version 1 | Google Gemini (gemini-4-neon-high) | the theorem and the corollary correct; a gap in the proof of Lemma 2 and a false statement in an example | corrected in version 2; not reviewed again. In this copy a title and an editorial note are added, one remark of the reviewer is removed and links to files are replaced by their text |
 
 The programs and larger files named in a report are not all included here. A report describes the folder in which the reviewer worked.
