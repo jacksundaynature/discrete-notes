@@ -43,25 +43,25 @@ and let $`s`$ and $`D`$ be the least and the largest $`a_g`$ with $`g\in A_j`$. 
 Moving $`g`$ from $`j`$ to $`i`$ does not increase the product, so $`xy\ge(x+a_g)(y-b_g)`$, that is, $`a_g/(x+a_g)\le b_g/y`$. The sum over $`g\in A_j`$ gives
 
 ```math
-\sum_{g\in A_j}\frac{a_g}{x+a_g}\le1.\tag{1}
+\sum_{g\in A_j}\frac{a_g}{x+a_g}\le1.\qquad\text{(1)}
 ```
 
 Take two different goods with values $`s`$ and $`D`$. By (1), $`s/(x+s)+D/(x+D)\le1`$, which is
 
 ```math
-sD\le x^2.\tag{2}
+sD\le x^2.\qquad\text{(2)}
 ```
 
 Keep the term of one good of value $`s`$ in (1) and replace the other denominators by $`x+D`$. Then $`s/(x+s)+t/(x+D)\le1`$, that is,
 
 ```math
-t\le\frac{x(x+D)}{x+s}.\tag{3}
+t\le\frac{x(x+D)}{x+s}.\qquad\text{(3)}
 ```
 
 If $`1\le s`$ and $`D\le K`$, then (2) and (3) give
 
 ```math
-D\le\min\{K,x^2\},\qquad t\le\frac{x(x+D)}{x+1}.\tag{4}
+D\le\min\{K,x^2\},\qquad t\le\frac{x(x+D)}{x+1}.\qquad\text{(4)}
 ```
 
 ## 3 Proof of Theorem 2

@@ -60,7 +60,7 @@ The cell in row $`r`$ (counted downwards) and column $`c`$ gets the letter
 
 ```math
 w_{\,c+59r\bmod 82}.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 H and V mean covered by a horizontal and by a vertical bar; a dot means empty. We call $`c+59r`$ modulo 82 the *residue* of the cell. One step to the right adds 1 to it, and one step down adds 59.
@@ -176,7 +176,7 @@ Let the plane carry the labels of a maximal packing. Let $`e_1`$ be one step dow
 
 ```math
 \Bigl|\sum_{q\in Q}f[q+t]-\sum_{q\in Q}f[q]\Bigr|\le2\,(|t_1|+|t_2|)\,N M,
-\tag{2}
+\qquad\text{(2)}
 ```
 
 because one step exchanges $`N`$ positions for $`N`$ others. We write $`\approx`$ if two sums differ by at most a constant times $`N`$. All constants depend only on the tables, not on the packing or on $`Q`$.
@@ -203,7 +203,7 @@ R[q]&=41\sum_{i=0}^{2}\sum_{j=0}^{1}\bigl(S[q+ie_1+je_2]+S'[q+je_1+ie_2]\bigr)-1
 \sum(S[q]+S'[q])&\approx400\sum n[q]-8310\,N^2\approx7680000\,X-4488310\,N^2,\\
 \sum R[q]&\approx246\sum(S[q]+S'[q])-1795740\,N^2\approx1889280000\,X-1105920000\,N^2.
 \end{aligned}
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Every window of the packing is legal, so $`\sum R[q]\ge0`$ by the Proposition. Since $`1105920000/1889280000=24/41`$, this gives $`X\ge\frac{24}{41}N^2-O(N)`$.

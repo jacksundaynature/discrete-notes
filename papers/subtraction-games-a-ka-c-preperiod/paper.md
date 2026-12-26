@@ -13,7 +13,7 @@ Let $`k\ge4`$ be even. The report [A] determines the least period of the subtrac
 Notation is as in [A]: $`g`$ is the Grundy sequence of $`\lbrace a,ka,c\rbrace`$, $`\ell`$ its least preperiod, $`k=2m`$ with $`m\ge2`$, $`K=k+1`$, $`c=Kaq+ja+s`$ with $`0\le j\le k`$ and $`0\le s<a`$. We assume
 
 ```math
-\frac ca\ \ge\ 2\bigl(k(k+2)+(m+8)(k+1)\bigr).\tag{1}
+\frac ca\ \ge\ 2\bigl(k(k+2)+(m+8)(k+1)\bigr).\qquad\text{(1)}
 ```
 
 **Classes and lives.** To each $`w\in\lbrace0,\dots,a-1\rbrace`$ (a *particle*) we give a class and a life. Let $`d=j+1`$ if $`(w+s)\bmod a<s`$, and $`d=j`$ otherwise; read $`d=K`$ as $`d=0`$. If $`d=2i+1`$, the class is O and the life is $`l_w=i`$. If $`d=2i`$, the class is S and the life is $`l_w=m-i`$.
@@ -21,7 +21,7 @@ Notation is as in [A]: $`g`$ is the Grundy sequence of $`\lbrace a,ka,c\rbrace`$
 **The recursion.** Let $`B_w(0)=0`$ and, with $`w'=(w+s)\bmod a`$ and $`t\ge0`$,
 
 ```math
-B_w(t+1)=\begin{cases}\max(0,\ B_{w'}(t)-l_w)&\text{class O},\\ \min(t+1,\ B_{w'}(t)+l_w+1)&\text{class S}.\end{cases}\tag{2}
+B_w(t+1)=\begin{cases}\max(0,\ B_{w'}(t)-l_w)&\text{class O},\\ \min(t+1,\ B_{w'}(t)+l_w+1)&\text{class S}.\end{cases}\qquad\text{(2)}
 ```
 
 The *loss* of $`w`$ up to turn $`t`$ is $`f_w(t)=\min(l_w,B_{w'}(t))`$ for class O and $`f_w(t)=\min(l_w,t-B_{w'}(t))`$ for class S. We say that $`w`$ is *hit* in turn $`t\ge1`$ if $`f_w(t)>f_w(t-1)`$. A class *survives* if one of its particles has $`f_w(t)<l_w`$ for all $`t`$. Let $`D`$ be the last turn in which some particle is hit, and $`D=0`$ if there is none.
@@ -133,7 +133,7 @@ Let $`p_0=c+a`$, $`c+ka`$ or $`Ka`$ if S, O or no class survives. Then $`\ell-1`
 **Anchors.** Let $`w`$ be in column $`x`$ in turn $`t`$. The sum of its delays is $`E_t`$ with $`aE_t=(t+1)c+w-x`$. If $`w`$ has class O, its anchor after turn 0 has the distance $`P=k-1-2l_w`$ from $`e_x`$; if it has class S, this distance is $`P-K=2l_w-K`$. By [A, Lemma 6], in each later turn the anchor moves by the delay and, for class O, by $`K+1`$ if $`w`$ is hit and $`k`$ if not; for class S by $`k`$ if it is hit and 1 if not. So after turn $`t`$ the anchor $`A`$ in the column $`x`$ satisfies
 
 ```math
-aA=(t+1)c+w-x+a\Delta,\qquad \Delta=\begin{cases}k-1-2l_w+tk+2f_w(t)&\text{class O},\\ 2l_w-K+t+f_w(t)(k-1)&\text{class S}.\end{cases}\tag{3}
+aA=(t+1)c+w-x+a\Delta,\qquad \Delta=\begin{cases}k-1-2l_w+tk+2f_w(t)&\text{class O},\\ 2l_w-K+t+f_w(t)(k-1)&\text{class S}.\end{cases}\qquad\text{(3)}
 ```
 
 **Class S survives.** Then $`G_x(y)=u(y-1)`$ holds outside of the visits in all columns with sign 1. If a column had sign $`-1`$ after its visit in turn $`E`$, the next particle of class S that arrives there alive would be hit after turn $`E`$, which is impossible. So from turn $`E`$ on all signs are 1, and there is no difference after the visits in turn $`E`$. Particles that arrive in turn $`E`$ alive and of class O, or that arrive dead in a column of sign $`-1`$, do not exist for the same reason. So the last differences come from particles of class S, by Lemma 5 (1), if there are any in turn $`E`$; they come after all differences of earlier turns, since the bands $`J_t`$ are ordered.

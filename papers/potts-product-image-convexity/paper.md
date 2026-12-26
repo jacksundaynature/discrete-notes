@@ -50,7 +50,7 @@ Nothing in this range is left open.
 **Universal fields.** For $`\lambda\in\mathbb R_{\ge0}^{d\times q}`$ let $`(\lambda\star\mu)(\tau)\propto\mu(\tau)\prod_j\lambda_{j,\tau(j)}`$, which is defined if the right side is not identically zero. The index $`i`$ in $`(\lambda\star\mu)_i`$ denotes the $`i`$-th marginal. Question 1 of [LMP] asks for a monotone function $`\varphi`$ and a probability distribution $`\xi`$ on tuples $`(\lambda^{(1)},\dots,\lambda^{(d)})`$, independent of $`\mu`$, with
 
 ```math
-\varphi\bigl(F_c(\mu)\bigr)=\mathbb E_\xi\,\varphi\Bigl(F_c\Bigl(\bigotimes_{i=1}^d(\lambda^{(i)}\star\mu)_i\Bigr)\Bigr)\qquad\text{for all colours }c \tag{U}
+\varphi\bigl(F_c(\mu)\bigr)=\mathbb E_\xi\,\varphi\Bigl(F_c\Bigl(\bigotimes_{i=1}^d(\lambda^{(i)}\star\mu)_i\Bigr)\Bigr)\qquad\text{for all colours }c \qquad\text{(U)}
 ```
 
 for every $`\mu`$. If $`\xi`$ is a point mass and $`\varphi=\mathrm{id}`$, these are the universal fields of Weitz's reduction [LMP, Proposition 1.2], which exist for $`q=2`$ if all entries of $`A`$ are positive. If $`A`$ has zeros, the fields of [LMP, Proposition 1.2] can have zeros, too, and are then undefined for some $`\mu`$.
@@ -92,7 +92,7 @@ In both cases put $`w_1=-m`$. Let $`W`$ be the set of the words $`\tau`$ with $`
 *Claim: $`\Phi(\delta_\tau)\ge0`$ for all words $`\tau`$, with equality if and only if $`\tau\in W`$.* We give a number $`r`$ and numbers $`\alpha_c`$ with $`\sum_c\alpha_c=rd`$, such that for all colours $`c`$ and all integers $`n\ge0`$
 
 ```math
-w_c\beta^n\ge\alpha_c-rn, \tag{3.1}
+w_c\beta^n\ge\alpha_c-rn, \qquad\text{(3.1)}
 ```
 
 with equality exactly for $`n\in\{k_c,k_c+1\}`$ if $`c\in S`$, and exactly for $`n=k_c`$ if $`c\notin S`$. As $`\sum_cn_c(\tau)=d`$, the sum of (3.1) over $`c`$ with $`n=n_c(\tau)`$ is $`\Phi(\delta_\tau)\ge0`$, and equality holds if and only if it holds for each $`c`$, that is, if $`n_c(\tau)-k_c`$ is $`0`$ or $`1`$ for $`c\in S`$ and $`0`$ for $`c\notin S`$. As $`\sum_ck_c=d-2`$, this means $`\tau\in W`$.

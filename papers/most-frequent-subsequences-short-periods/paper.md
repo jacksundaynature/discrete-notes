@@ -30,7 +30,7 @@ $`\mathop{\mathrm{occ}}\nolimits(u,W)`$ is the number of occurrences of $`u`$ in
 
 ```math
 \widetilde A_a(t)[r,s]=\mathbf 1[w_r=a]\,\frac{t^{\mathbf 1[r\le s]}}{1-t},\qquad \widetilde A_u=\widetilde A_{u_L}\cdots\widetilde A_{u_1},\qquad
-\sum_{m\ge0}\mathop{\mathrm{occ}}\nolimits(u,w^m)t^m=\frac{\mathbf 1^{\mathsf T}\widetilde A_u(t)e_p}{1-t}.\tag{1}
+\sum_{m\ge0}\mathop{\mathrm{occ}}\nolimits(u,w^m)t^m=\frac{\mathbf 1^{\mathsf T}\widetilde A_u(t)e_p}{1-t}.\qquad\text{(1)}
 ```
 
 With $`t=x^p`$ these are conjugate, by $`\mathop{\mathrm{diag}}\nolimits(x,\dots,x^p)`$, to the matrices with entries $`\mathbf 1[w_r=a]x^{d(r,s)}/(1-x^p)`$ of [0]. Let $`\tau`$ be the critical point: the largest $`t`$ at which the joint spectral radius is at most $`1`$. By [0],
@@ -72,7 +72,7 @@ For each $`j`$ let $`\lambda_j(t)`$ be the Perron root of $`\widetilde A_{v_j}(t
 **Lemma 4** (uniform argument by Codex; the version for several cycles was checked in its second review). Fix $`u_0,\dots,u_k`$ and cycles $`j_1,\dots,j_k`$, and let $`U=u_0v_{j_1}^{r_1}u_1\cdots v_{j_k}^{r_k}u_k`$ with all $`r_i\to\infty`$, $`R=\sum r_i`$. Then, uniformly over integers $`m`$,
 
 ```math
-\tau^m\mathop{\mathrm{occ}}\nolimits(U,w^m)=\frac{a_0}{\sqrt{2\pi\Sigma}}\exp\Bigl(-\frac{(m-N)^2}{2\Sigma}\Bigr)+o(R^{-1/2}),\qquad N=\sum r_i\nu_{j_i},\quad\Sigma=\sum r_i\sigma_{j_i}^2,\tag{2}
+\tau^m\mathop{\mathrm{occ}}\nolimits(U,w^m)=\frac{a_0}{\sqrt{2\pi\Sigma}}\exp\Bigl(-\frac{(m-N)^2}{2\Sigma}\Bigr)+o(R^{-1/2}),\qquad N=\sum r_i\nu_{j_i},\quad\Sigma=\sum r_i\sigma_{j_i}^2,\qquad\text{(2)}
 ```
 
 ```math
@@ -146,7 +146,7 @@ remains on $`d_5,d_6,d_7`$. So only the cycle is allowed. For $`E`$, mass $`1`$ 
 Let $`\lambda(t)`$ be the Perron root of $`P(t)`$, $`\Pi(t)`$ its spectral projection, and $`g(t)=\mathop{\mathrm{tr}}\nolimits(\Pi(t)\widetilde A_{01}(t))`$, so $`g(\tau)=1`$. Let $`\nu,\sigma^2`$ and $`\gamma_1,\gamma_2`$ be the first two derivatives of $`\log\lambda`$ and $`\log g`$ with respect to $`\log t`$ at $`\tau`$. Exact computation gives
 
 ```math
-\nu=\tfrac{49}{44}+\tfrac{53}{22}\tau+\tfrac{7}{44}\tau^2=1.22502\ldots,\quad\kappa':=\gamma_2-\gamma_1\sigma^2/\nu=0.20413\ldots>0,\quad\nu\gamma_1-\gamma_1^2-\kappa'=0.16454\ldots>0.\tag{3}
+\nu=\tfrac{49}{44}+\tfrac{53}{22}\tau+\tfrac{7}{44}\tau^2=1.22502\ldots,\quad\kappa':=\gamma_2-\gamma_1\sigma^2/\nu=0.20413\ldots>0,\quad\nu\gamma_1-\gamma_1^2-\kappa'=0.16454\ldots>0.\qquad\text{(3)}
 ```
 
 As $`\tau`$ has degree $`3`$, $`\nu`$ is irrational. Put $`W_0(r)=v_0^r01`$ and $`W_1(r)=v_0^{\lfloor r/2\rfloor}01\,v_0^{\lceil r/2\rceil}01`$.

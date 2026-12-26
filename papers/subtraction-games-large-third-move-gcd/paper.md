@@ -193,7 +193,7 @@ For an application we note: *if no kink of $`Y`$ is an overlap, then the diagona
 Let $`E_t(x)=1_{Y_t}(x+1)-1_{Y_t}(x)`$, so that $`D(Y_t)=\lbrace E_t\ne0\rbrace`$. For each $`x`$ and $`Y=Y_t`$ we have $`1_Y(x)+1_Y(x\oplus1)=1-1_K(x)`$, so
 
 ```math
-E_t(x)+E_t(x\oplus1)=1_{K_t}(x)-1_{K_t}(x+1). \tag{1}
+E_t(x)+E_t(x\oplus1)=1_{K_t}(x)-1_{K_t}(x+1). \qquad\text{(1)}
 ```
 
 As $`Y`$ is independent, $`E_t(x)`$ and $`E_t(x\oplus1)`$ are not both $`1`$ and not both $`-1`$. So the right side of (1) is $`0`$ if and only if both terms on the left are $`0`$ or both are not $`0`$.
@@ -254,13 +254,13 @@ In this section $`\gcd(a,b,r)=1`$, $`\delta\ge1`$, $`\delta\le r\le h-\delta`$, 
 - $`\tau(i)`$ is the label of the target of $`x_t(i)`$ [I, Section 4], and $`D_t(i)`$ is the distance to it with a sign: $`x_t(i)+r\oplus D_t(i)=x_t(\tau(i))`$, $`D_t(i)`$ is odd and has the sign $`s_t(i)`$, and $`|D_t(i)|\lt L`$. By [I, 4.3] $`\tau`$ does not depend on $`t`$, and
 
 ```math
-D_{t+1}(i)=D_t(i)+s_t(\tau(i))-s_t(i). \tag{2}
+D_{t+1}(i)=D_t(i)+s_t(\tau(i))-s_t(i). \qquad\text{(2)}
 ```
 
 If $`N\gt d`$, then also $`g_{t+1}(i)=g_t(i)+s_t(\sigma(i))-s_t(i)`$. In the lap $`T`$ the image $`x_T(i)+r\oplus s_T(i)`$ is a kink of the same row. So it is the target, $`D_T(i)=s_T(i)`$, and $`\tau`$ is the map that takes each kink to its image. By [I, 3.5] $`\tau`$ is a bijection and $`\tau\sigma=\sigma\tau`$. Moreover
 
 ```math
-D_t(\sigma(i))-D_t(i)=g_t(\tau(i))-g_t(i)\qquad\text{for all }t\text{ and }i. \tag{3}
+D_t(\sigma(i))-D_t(i)=g_t(\tau(i))-g_t(i)\qquad\text{for all }t\text{ and }i. \qquad\text{(3)}
 ```
 
 For $`N=d`$ this is trivial, as $`\sigma=\mathrm{id}`$ and $`g_t=L`$. Let $`N\gt d`$. For $`t=T`$, the kink $`\tau(i)`$ is at the image of $`i`$ and the next one, $`\tau(\sigma(i))`$, at the image of $`\sigma(i)`$. So $`g_T(\tau(i))=g_T(i)+s_T(\sigma(i))-s_T(i)`$. And from $`t`$ to $`t+1`$ both sides of (3) change by $`s_t(\tau\sigma(i))-s_t(\sigma(i))-s_t(\tau(i))+s_t(i)`$.
@@ -282,7 +282,7 @@ Let $`j\lt j'`$. Then $`\sigma`$ is a translation on each of $`[0,j]`$, $`[j+1,j
 So let $`C+r\ne C^{\ast}`$, and let $`i\ne N-1`$ be a label of $`C`$. Then $`x_0(i)+r`$ and the points of its class have the same relation to $`Y_0`$ as their translates by $`1`$. So $`s_0(i+1)=s_0(i)`$, $`D_0(i+1)=D_0(i)`$, and
 
 ```math
-\tau(i+1)=\tau(i)+1. \tag{4}
+\tau(i+1)=\tau(i)+1. \qquad\text{(4)}
 ```
 
 The maps $`\tau\rho`$ and $`\rho\tau`$ both take the labels of $`C`$ to those of $`C+r+1`$, and both commute with $`\sigma`$. As $`\sigma`$ is transitive on the labels of a class, there are numbers $`k_C`$ modulo $`N/d`$ with $`\tau\rho=\sigma^{k_C}\rho\tau`$ on $`C`$. If $`C+r\ne C^{\ast}`$, then $`k_C=0`$ by (4), because $`C`$ has a label different from $`N-1`$. The map $`\rho^d`$ preserves each class and commutes with $`\sigma`$; so it is a power $`\sigma^{k}`$, with the same $`k`$ for all classes, because both are rotations of $`\mathbb Z/N`$. So it commutes with $`\tau`$. On the other hand, if we move $`\tau`$ past the $`d`$ factors of $`\rho^d`$, we pass through all $`d`$ classes and get $`\tau\rho^d=\sigma^{\sum k_C}\rho^d\tau`$. So $`\sum_Ck_C=0`$, and the one remaining $`k_C`$ is $`0`$, too. So $`\tau\rho=\rho\tau`$, and $`\tau`$ is a rotation. $`\square`$
@@ -310,7 +310,7 @@ We show $`\sum_CH_C=0`$. Let $`\rho^d=\sigma^k`$ with $`1\le k\lt N/d`$, $`G(i)=
 **Words.** Let $`u_n^t`$ be the value of $`D_t`$ on $`B_{n\beta}`$, for $`n`$ modulo $`M`$. By (2),
 
 ```math
-u_n^{t+1}=u_n^t+\mathop{\mathrm{sgn}}\nolimits{}u_{n+1}^t-\mathop{\mathrm{sgn}}\nolimits{}u_n^t. \tag{5}
+u_n^{t+1}=u_n^t+\mathop{\mathrm{sgn}}\nolimits{}u_{n+1}^t-\mathop{\mathrm{sgn}}\nolimits{}u_n^t. \qquad\text{(5)}
 ```
 
 By 6.3 there are odd numbers $`A,B`$ such that $`u_n^0=A`$ if $`n\beta\bmod M\lt M-\beta`$, and $`u_n^0=B`$ otherwise. All $`u_n^t`$ are odd, so they are not $`0`$.

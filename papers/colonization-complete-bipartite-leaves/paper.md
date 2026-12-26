@@ -63,7 +63,7 @@ This is the largest value of $`\binom{x+y}x\theta^x(1-\theta)^y`$ for $`0\le\the
 If $`N=N_1+N_2`$ with $`N_1,N_2>0`$ and $`j=x+y`$, then
 
 ```math
-\frac{j!}{N^j}=\pi\,\frac{x!}{N_1^x}\,\frac{y!}{N_2^y},\qquad \pi=\binom jx\Bigl(\frac{N_1}N\Bigr)^x\Bigl(\frac{N_2}N\Bigr)^y\le\beta(x,y)\le1. \tag{2.1}
+\frac{j!}{N^j}=\pi\,\frac{x!}{N_1^x}\,\frac{y!}{N_2^y},\qquad \pi=\binom jx\Bigl(\frac{N_1}N\Bigr)^x\Bigl(\frac{N_2}N\Bigr)^y\le\beta(x,y)\le1. \qquad\text{(2.1)}
 ```
 
 So if the stages are divided into two classes which satisfy the inequality in (II) with $`N_1`$ and $`N_2`$ in place of $`N`$, then (II) follows. The numbers $`x`$, $`y`$ need not be at most $`N_1`$, $`N_2`$. The same holds for three classes with a trinomial probability.
@@ -161,7 +161,7 @@ With $`j=m+t`$ and
 *Proof.* Put $`s=D_1-1\ge2`$, so $`N=D_2+s`$. Since $`D_1+D_2=N+1`$,
 
 ```math
-\pi'\le\beta(m,t)\Bigl(1+\frac1N\Bigr)^j. \tag{4.1}
+\pi'\le\beta(m,t)\Bigl(1+\frac1N\Bigr)^j. \qquad\text{(4.1)}
 ```
 
 *$`t=0`$.* $`\pi'=(D_1/N)^m\le1`$.
@@ -199,7 +199,7 @@ which decreases for $`x\ge m`$.
 Let $`m\ge3`$. Then $`H(m)=\Gamma(m,t):=\beta(m,t)(1+\frac1t)^{t-1}`$, which decreases in $`m`$. For all $`t\ge2`$
 
 ```math
-\Gamma(3,t)\le0.62,\qquad\Gamma(5,t)\le0.55,\qquad\Gamma(8,t)\le\tfrac12. \tag{4.2}
+\Gamma(3,t)\le0.62,\qquad\Gamma(5,t)\le0.55,\qquad\Gamma(8,t)\le\tfrac12. \qquad\text{(4.2)}
 ```
 
 These are finite computations with rational numbers for $`t<t_0`$, and follow from $`\Gamma(m,t)\le\beta(m,t_0)\,e`$ for $`t\ge t_0`$, with $`t_0=83,15,11`$ (Section 7). For $`m\le D_1\le2m`$, $`Y(D_1)\ge\frac12+\frac1{2m}`$, which is at least $`0.62`$ for $`m=3,4`$, at least $`0.55`$ for $`m=5,6,7`$, and at least $`\frac12`$ for $`m\ge8`$. So $`h\le1`$. For $`D_1\ge2m`$,
@@ -266,7 +266,7 @@ If $`c_1`$ is the first vertex, the state $`(e,f)=(0,1)`$ with $`c_1`$ occupied 
 In (C) an empty leaf at $`c_1`$ contributes $`1/D_1`$, an empty leaf at $`c_2`$ contributes $`1/D_2`$, and an empty core of $`\mathcal B`$ contributes $`\frac1{D_1}+\frac1{D_2}`$. So the rate is at least $`V(u)`$, the sum of the $`u`$ smallest contributions among $`\rho`$ leaves at $`c_1`$, $`L_2`$ leaves at $`c_2`$ and $`b-1`$ cores of $`\mathcal B`$. The leaves come first in this sum, and
 
 ```math
-V(\rho+L_2+\ell)=\frac{\rho+\ell}{D_1}+\frac{L_2+\ell}{D_2}\qquad(0\le\ell\le b-1). \tag{5.1}
+V(\rho+L_2+\ell)=\frac{\rho+\ell}{D_1}+\frac{L_2+\ell}{D_2}\qquad(0\le\ell\le b-1). \qquad\text{(5.1)}
 ```
 
 Let $`i`$, $`m`$, $`t`$ be the numbers of stages of $`\mathcal J`$ of the kinds (P), (C), and (S1) or (S2). Then $`j=i+m+t`$ and $`t\le\min(2,a-1)`$. Let $`\sigma`$ be the product of the lower bounds given for (S1) and (S2). So
@@ -302,7 +302,7 @@ D=D_2=L_2+b,\quad K=N-D_1=L_2+a-1,\quad v=b-\ell\in\lbrace1,\dots,b-1\rbrace,\qu
 Since $`b\ge a`$, $`K<D`$. The second inequality gives $`i\le\theta D_1-\rho-b+1`$, so $`\theta N=j\le L_2+1-v+t+\theta D_1`$, that is, $`\theta K\le K-(a-2+v-t)`$. The first inequality is $`\theta\ge\frac r{D_1}+1-\frac vD`$ by (5.1). Together
 
 ```math
-\frac{a-2+v-t}K+\frac r{D_1}\le\frac vD. \tag{5.2}
+\frac{a-2+v-t}K+\frac r{D_1}\le\frac vD. \qquad\text{(5.2)}
 ```
 
 If $`t\le a-2`$, the left side is larger than $`v/K>v/D`$, a contradiction. So $`t=a-1`$, and since $`t\le2`$, **$`(a,t)=(2,1)`$ or $`(3,2)`$**. Then (5.2) is $`\frac{v-1}K+\frac r{D_1}\le\frac vD`$. We show $`F\ge1`$ directly. Put $`c=b-a+1=\ell+v-a+1`$, so $`D=K+c`$.
@@ -310,13 +310,13 @@ If $`t\le a-2`$, the left side is larger than $`v/K>v/D`$, a contradiction. So $
 **Bounds for $`D_1`$ and $`i`$.** Since $`(v-1)/K\ge(v-1)/D`$, (5.2) gives $`D_1\ge rD`$. It also gives $`h:=D-vc=vK-(v-1)D>0`$ and $`D_1\ge rDK/h`$. If $`v\ge2`$, then
 
 ```math
-\frac{D(D-c)}{D-vc}=(2v-1)c+h+\frac{v(v-1)c^2}h\ge(2v-1)c+2c\sqrt{v(v-1)}\ge(4v-3)c,\qquad\text{so}\quad D_1\ge(4v-3)rc. \tag{5.3}
+\frac{D(D-c)}{D-vc}=(2v-1)c+h+\frac{v(v-1)c^2}h\ge(2v-1)c+2c\sqrt{v(v-1)}\ge(4v-3)c,\qquad\text{so}\quad D_1\ge(4v-3)rc. \qquad\text{(5.3)}
 ```
 
 Further $`j\ge N\bigl(1-\frac vD+\frac r{D_1}\bigr)\ge N-\frac{vN}D+r`$, and $`N=D_1+K`$ with $`K<D`$. Put $`x=r+i`$; since $`L_2+t=K`$, $`x=j-K`$. Hence $`x\ge D_1-\frac{vD_1}D-v+r`$, that is,
 
 ```math
-i\ge D_1\Bigl(1-\frac vD\Bigr)-v. \tag{5.4}
+i\ge D_1\Bigl(1-\frac vD\Bigr)-v. \qquad\text{(5.4)}
 ```
 
 **The product.** At the birth of a leaf the sum $`V`$ is at least the contribution of the empty leaves at the same centre. So $`\prod_{u\le\rho+L_2}V(u)\ge\frac{\rho!}{D_1^\rho}\cdot\frac{L_2!}{D^{L_2}}`$. By (2.1) with $`N_1=D_1`$, $`N_2=K`$ and the numbers $`x`$ and $`K`$,
@@ -339,7 +339,7 @@ Here $`E_1`$ comes from the cores of $`\mathcal B`$ in (5.1), and $`E_2`$ is the
 By (5.3), (5.4) and $`\frac vD<\frac1c`$, for $`v\ge2`$
 
 ```math
-i\ge r(c-1)(4v-3)-v. \tag{5.5}
+i\ge r(c-1)(4v-3)-v. \qquad\text{(5.5)}
 ```
 
 If $`v\ge2`$ and $`c\ge3`$, this gives $`i\ge1.7183(r+v-1)`$: for $`r=1`$ because $`2(4v-3)-v=7v-6\ge1.7183v`$, and the coefficient of $`r`$ is larger on the left. So $`E_2\ge e^{v-1}`$ in this case.
@@ -381,7 +381,7 @@ where $`R_2`$ is used only for $`g\le a-2`$. For $`f=b`$ and $`f=1`$ one sees th
 Let $`x`$, $`y`$, $`\delta`$ be the numbers of stages of the kinds (X), (Y), (G), and $`s=y+\delta`$. The numbers $`g+r_2`$ in (Y) and $`g+L_2`$ in (G) are all different and at most $`K`$, so $`s\le K`$. By (2.1) with $`N_1=D_1`$, $`N_2=K`$, and since $`(y+1)\cdots(y+\delta)\le s^\delta`$, (II) follows from
 
 ```math
-\prod_{(G)}\hat y_g\ \ge\ \pi\Bigl(\frac sK\Bigr)^\delta,\qquad\pi=\binom jx\Bigl(\frac{D_1}N\Bigr)^x\Bigl(\frac KN\Bigr)^s. \tag{6.1}
+\prod_{(G)}\hat y_g\ \ge\ \pi\Bigl(\frac sK\Bigr)^\delta,\qquad\pi=\binom jx\Bigl(\frac{D_1}N\Bigr)^x\Bigl(\frac KN\Bigr)^s. \qquad\text{(6.1)}
 ```
 
 This is clear for $`\delta=0`$. Let $`\delta\ge1`$. If $`x=0`$, the right side of (6.1) is at most $`\bigl(1+\frac{D_1}K\bigr)^{-s}\frac sK\le\frac{s/K}{1+sD_1/K}\le\frac1{1+D_1}\le\frac14`$. If $`x\ge1`$, it is at most $`\beta(1,\delta)`$. Since $`\beta(1,\delta)>\frac1e`$, (6.1) follows from

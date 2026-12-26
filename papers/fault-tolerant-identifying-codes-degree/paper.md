@@ -45,7 +45,7 @@ For comparison, an ordinary identifying code in a graph of maximum degree $`\Del
 Count the pairs $`(v,u)`$ with $`u\in N_S[v]`$ in two ways:
 
 ```math
-\sum_{v\in V}x_v=\sum_{u\in S}(\deg u+1)\le(\Delta+1)s. \tag{1}
+\sum_{v\in V}x_v=\sum_{u\in S}(\deg u+1)\le(\Delta+1)s. \qquad\text{(1)}
 ```
 
 A detector $`u`$ has degree $`x_u-1`$ in $`H`$. This degree is at least 1, because $`x_u\ge2`$.

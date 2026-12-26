@@ -13,7 +13,8 @@ first part of the formulas. The version on the site displays all of them: <https
 On 2026-12-25 the formulas in the files `paper.md` were written in another form, so that GitHub displays more of them.
 This changes only the display: the content is the same, and no version number changed. The program `tools/formulas.py`
 makes the inverse change; `python3 tools/formulas.py check` confirms that it gives back every file as it was, byte by byte; it leaves
-out the papers that were changed later.
+out the papers that were changed later. On 2026-12-26 the numbers of the displayed formulas were written in another form,
+`\qquad\text{(1)}` for `\tag{1}`, also for the display only; the same command checks this change.
 
 ## Notes
 

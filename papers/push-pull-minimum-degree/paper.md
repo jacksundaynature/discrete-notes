@@ -33,7 +33,7 @@ where $`\beta`$ runs over the integers.
 **Theorem 1.1.** *Let $`G`$ be connected with minimum degree $`\delta\ge2`$ and maximum degree $`\Delta`$, where*
 
 ```math
-\Delta\,w_\delta\le2(\delta+1),\qquad \Delta\le2\delta,\qquad \frac{\Delta H_\delta}{\delta+1}\le\delta-\frac23 .\tag{1.1}
+\Delta\,w_\delta\le2(\delta+1),\qquad \Delta\le2\delta,\qquad \frac{\Delta H_\delta}{\delta+1}\le\delta-\frac23 .\qquad\text{(1.1)}
 ```
 
 *Then $`F\le n-\frac53`$ for every admissible order.*
@@ -47,7 +47,7 @@ For $`2\le\delta\le60`$ the program `bounds.py` computes the largest $`\Delta`$ 
 **Theorem 1.2.** *Let $`G`$ be a connected $`d`$-regular graph, $`d\ge2`$, with $`n\ge3`$ vertices. Then for every admissible order $`F\le n-\frac53`$, and*
 
 ```math
-F\le\frac{d\,w_d}{2(d+1)}\,n+d .\tag{1.2}
+F\le\frac{d\,w_d}{2(d+1)}\,n+d .\qquad\text{(1.2)}
 ```
 
 *The coefficient $`\frac{d\,w_d}{2(d+1)}`$ is $`\frac78`$ for $`d=3`$ and tends to $`\frac12`$ for $`d\to\infty`$. For every odd $`d`$ with $`3\le d\le59`$ it is the best possible in a bound for all admissible orders.*
@@ -69,7 +69,7 @@ F\le\frac{\varphi\,n}{1-2\varepsilon}+\frac{n}{\delta+1}\Bigl(\frac1\varepsilon+
 **Theorem 1.6.** *Let $`G`$ be connected with minimum degree $`\delta\ge2`$ and let $`0<\varepsilon<\frac12`$. Then for every vertex $`v`$&#8203;*
 
 ```math
-a(G,v)\le\frac n{2(1-2\varepsilon)}+\frac n{\delta+1}\Bigl(\frac1\varepsilon+8H_\delta\Bigr).\tag{1.3}
+a(G,v)\le\frac n{2(1-2\varepsilon)}+\frac n{\delta+1}\Bigl(\frac1\varepsilon+8H_\delta\Bigr).\qquad\text{(1.3)}
 ```
 
 Let $`\rho(\delta)`$ be the upper limit, for $`n\to\infty`$, of the largest value of $`a(G,v)/n`$ for connected graphs $`G`$ with $`n`$ vertices and minimum degree at least $`\delta`$. Theorem 1.5 for $`d\to\infty`$ gives $`\rho(\delta)\ge\frac12`$ for every $`\delta`$, and Theorem 1.6 with $`\varepsilon=\delta^{-1/2}`$, $`\delta\ge5`$, gives $`\rho(\delta)\le\frac12+O(\delta^{-1/2})`$. So $`\rho(\delta)\to\frac12`$.
@@ -103,13 +103,13 @@ c_m=\frac{m(\delta+1-m)}\delta .
 By Lemma 2.1, $`A_k+A_{k+m}\ge c_m`$ and $`b_k+b_{k+m}\ge\delta c_m`$ for $`1\le m\le\delta`$. We have $`c_m=c_{\delta+1-m}`$, $`c_m\ge1`$, and
 
 ```math
-P:=\sum_{m=1}^\delta\frac1{c_m}=\frac{2\delta H_\delta}{\delta+1}<2H_\delta .\tag{2.1}
+P:=\sum_{m=1}^\delta\frac1{c_m}=\frac{2\delta H_\delta}{\delta+1}<2H_\delta .\qquad\text{(2.1)}
 ```
 
 **Windows.** We call at most $`\delta+1`$ consecutive numbers $`k`$ in $`\lbrace1,\dots,n-1\rbrace`$ a *window*. Let $`\mu`$ be the smallest $`A_k`$ in a window, attained for $`k=p`$. For another number $`k`$ of the window with $`|k-p|=m\le\delta`$ we have $`A_k\ge\max(\mu,c_m-\mu)`$. If the window is full and has $`r`$ numbers on the left of $`p`$, then the distances are $`1,\dots,r`$ and $`1,\dots,\delta-r`$. Since $`c_m=c_{\delta+1-m}`$, the values $`c_m`$ for these distances are exactly the values $`c_1,\dots,c_\delta`$. So the sum of $`1/A_k`$ over the window is at most
 
 ```math
-f(\mu)=\frac1\mu+\sum_{m=1}^\delta\frac1{\max(\mu,c_m-\mu)} .\tag{2.2}
+f(\mu)=\frac1\mu+\sum_{m=1}^\delta\frac1{\max(\mu,c_m-\mu)} .\qquad\text{(2.2)}
 ```
 
 For a window that is not full, the values $`c_m`$ for the distances are some of the values $`c_1,\dots,c_\delta`$, each used at most once, and (2.2) holds too.
@@ -119,7 +119,7 @@ For a window that is not full, the values $`c_m`$ for the distances are some of 
 *Proof of Theorem 1.1.* Every edge has rate at least $`2/\Delta`$, so $`A_k\ge2b_k/\Delta`$. As for (2.2), if $`\beta\ge1`$ is the smallest $`b_k`$ in a window, then the sum of $`1/b_k`$ over the window is at most $`\frac1\beta+\sum_m1/\max(\beta,m(\delta+1-m)-\beta)\le w_\delta`$. Hence
 
 ```math
-\sum_{k\text{ in a window}}\frac1{A_k}\le\frac{\Delta\,w_\delta}2\le\delta+1 .\tag{3.1}
+\sum_{k\text{ in a window}}\frac1{A_k}\le\frac{\Delta\,w_\delta}2\le\delta+1 .\qquad\text{(3.1)}
 ```
 
 Since $`n\ge\delta+1`$, we can write $`n-1=\delta+q(\delta+1)+r`$ with $`q\ge0`$ and $`0\le r\le\delta`$. For the first $`\delta`$ numbers, Lemma 2.1 with $`k=0`$ gives $`b_m\ge m(\delta+1-m)`$, so by (2.1) their part of $`F`$ is at most $`\frac\Delta2\cdot\frac{2H_\delta}{\delta+1}\le\delta-\frac23`$. The next $`q(\delta+1)`$ numbers form $`q`$ windows. For the last $`r`$ numbers, Lemma 2.1 with $`l=n`$ gives $`b_{n-m}\ge m(\delta+1-m)\ge\delta`$, so each has $`1/A_{n-m}\le\frac\Delta{2\delta}\le1`$. Together
@@ -159,13 +159,13 @@ r_1=\frac1s+\frac1{D_c},\qquad r_{m+1}=r_m+\frac1s+\frac1{D_{c-m}} .
 Let $`0<\beta<1`$ and $`\alpha=\frac{(1-\beta)^2}{4\beta}`$. Then $`\sqrt\alpha+\sqrt\beta=\frac{1+\beta}{2\sqrt\beta}`$, so $`(\sqrt\alpha+\sqrt\beta)^2=1+\alpha`$, and by the Cauchy–Schwarz inequality
 
 ```math
-\alpha X+\beta Y\ge\frac{1+\alpha}{\frac1X+\frac1Y}\qquad(X,Y>0).\tag{4.1}
+\alpha X+\beta Y\ge\frac{1+\alpha}{\frac1X+\frac1Y}\qquad(X,Y>0).\qquad\text{(4.1)}
 ```
 
 We show by induction on $`m`$ that
 
 ```math
-\sum_{i=1}^m\frac1{r_i}\le\alpha s+\beta\,(D_c+\dots+D_{c-m+1})-\frac\alpha{r_m}\qquad(1\le m\le c).\tag{4.2}
+\sum_{i=1}^m\frac1{r_i}\le\alpha s+\beta\,(D_c+\dots+D_{c-m+1})-\frac\alpha{r_m}\qquad(1\le m\le c).\qquad\text{(4.2)}
 ```
 
 For $`m=1`$ this is (4.1) with $`X=s`$, $`Y=D_c`$. For the step from $`m`$ to $`m+1`$ let $`D=D_{c-m}`$. By (4.1) with $`X=1/r_m`$ and $`Y=D`$,
@@ -203,19 +203,19 @@ A_{t_i}\ge\sum_{j:\ a(j)<{}i\le j}\Bigl(\frac1{d(u_j)}+\frac1{d(w_j)}\Bigr).
 *Proof of Theorem 1.3.* *Small numbers.* By (ii), $`\frac1{d(x)}>\frac{1-2\varepsilon}{s_i}`$ for $`x\in I_i`$. So by (iii) $`A_{t_i}\ge(1-2\varepsilon)B_i`$ with the $`B_i`$ of Lemma 4.1, and
 
 ```math
-\sum_{i=1}^T\frac1{A_{t_i}}\le\frac{\varphi\,n}{1-2\varepsilon}.\tag{5.1}
+\sum_{i=1}^T\frac1{A_{t_i}}\le\frac{\varphi\,n}{1-2\varepsilon}.\qquad\text{(5.1)}
 ```
 
 *Other numbers.* Consider the $`s_i-1`$ numbers $`k`$ with $`t_i<k<t_{i+1}`$; they have $`A_k\ge\varepsilon`$. For the first $`\delta`$ of them, Lemma 2.1 gives $`A_{t_i+m}\ge c_m-\varepsilon\ge(1-\varepsilon)c_m`$, so their sum of $`1/A_k`$ is at most $`\frac P{1-\varepsilon}\le2P`$. The rest can be cut into fewer than $`\frac{s_i}{\delta+1}`$ windows. In each window the smallest rate $`\mu`$ is at least $`\varepsilon`$, and the sum is at most $`f(\mu)`$ by (2.2). For $`\varepsilon\le\mu\le\frac12`$ all maxima in $`f`$ are $`c_m-\mu`$, because $`c_m\ge1`$. So $`f`$ is convex there, and it is at most the larger one of
 
 ```math
-f(\varepsilon)\le\frac1\varepsilon+\frac P{1-\varepsilon}\qquad\text{and}\qquad f(\tfrac12)\le2+2P,\tag{5.2}
+f(\varepsilon)\le\frac1\varepsilon+\frac P{1-\varepsilon}\qquad\text{and}\qquad f(\tfrac12)\le2+2P,\qquad\text{(5.2)}
 ```
 
 where the second bound uses $`c_m-\frac12\ge\frac{c_m}2`$. For $`\mu\ge\frac12`$ we use $`\max(\mu,c_m-\mu)\ge\frac{c_m}2`$ and get $`f(\mu)\le2+2P`$ again. All these values are at most $`\frac1\varepsilon+2P`$. Since $`s_i\ge\delta+1`$, the sum over the $`s_i-1`$ numbers is at most
 
 ```math
-2P+\frac{s_i}{\delta+1}\Bigl(\frac1\varepsilon+2P\Bigr)\le\frac{s_i}{\delta+1}\Bigl(\frac1\varepsilon+4P\Bigr).\tag{5.3}
+2P+\frac{s_i}{\delta+1}\Bigl(\frac1\varepsilon+2P\Bigr)\le\frac{s_i}{\delta+1}\Bigl(\frac1\varepsilon+4P\Bigr).\qquad\text{(5.3)}
 ```
 
 Now add over $`i`$ and use $`P<2H_\delta`$. For the last statement take $`\varepsilon=\delta^{-1/2}`$. $`\square`$
@@ -231,7 +231,7 @@ This section proves Theorem 1.4. Lemmas 5.3 and 5.4 are used again in Section 7.
 Then $`\varepsilon\delta>1`$, and
 
 ```math
-(\beta-\theta\varepsilon)\,\delta\ge\frac1\varepsilon-\theta ,\tag{5.4}
+(\beta-\theta\varepsilon)\,\delta\ge\frac1\varepsilon-\theta ,\qquad\text{(5.4)}
 ```
 
 because the left side is greater than $`16.1`$ and the right side is less than $`14.5`$.
@@ -239,7 +239,7 @@ because the left side is greater than $`16.1`$ and the right side is less than $
 **The large vertices.** Suppose that $`T\ge1`$, and take $`u_j`$, $`w_j`$, $`a(j)`$ from Lemma 5.1 (iii). For $`0\le i\le T`$ let $`x_i`$ be a vertex of the largest degree in $`I_i`$. Put $`D_i=d(x_i)`$. Let $`p_i`$ be the number of neighbours of $`x_i`$ in $`S_{t_i}`$, let $`q_i`$ be the number of its neighbours outside $`S_{t_{i+1}}`$, and let $`\bar p_i=\max(p_i,1)`$. Each edge has rate greater than $`1/D_i`$ if $`x_i`$ is one of its ends, so $`p_i\le D_iA_{t_i}<\varepsilon D_i`$, and in the same way $`q_i<\varepsilon D_i`$; here $`A_0=A_n=0`$. All other neighbours of $`x_i`$ are in $`I_i`$. Hence
 
 ```math
-h_i:=s_i-1+\bar p_i-(1-\varepsilon)D_i\ge0 .\tag{5.5}
+h_i:=s_i-1+\bar p_i-(1-\varepsilon)D_i\ge0 .\qquad\text{(5.5)}
 ```
 
 These definitions, and (5.5), are used below also for other values of $`\varepsilon<\frac12`$.
@@ -249,13 +249,13 @@ These definitions, and (5.5), are used below also for other values of $`\varepsi
 *Proof.* We regard $`a(j)`$ as the parent of $`j`$, as in Section 4. Let $`a`$ be a node with children, let $`j`$ be the $`m`$-th child of $`a`$ counted from the last one, and let $`r_m`$ be the sum of $`\frac1{D_a}+\frac1{D_l}`$ over $`j`$ and the $`m-1`$ later children $`l`$ of $`a`$. We give one half of the rate of an edge, namely $`\frac1{d(v)}`$, to each of its ends $`v`$. For $`j`$ and the later children $`l`$ the edges $`u_lw_l`$ are in $`\partial S_{t_j}`$. Their ends $`u_l`$ get together at least $`\frac m{D_a}`$, and the ends $`w_l`$ with $`l\ne j`$ get at least $`\sum_{l\ne j}\frac1{D_l}`$. The edges from $`S_{t_j}`$ to $`x_j`$, together with the edge $`u_jw_j`$, are at least $`\bar p_j`$ edges, and their ends in $`I_j`$ get at least $`\frac1{D_j}`$ each, because no vertex of $`I_j`$ has a larger degree than $`x_j`$. No end of an edge is used twice, because $`w_l\in I_l`$. So
 
 ```math
-A_{t_j}\ge r_m+\frac{\bar p_j-1}{D_j}.\tag{5.6}
+A_{t_j}\ge r_m+\frac{\bar p_j-1}{D_j}.\qquad\text{(5.6)}
 ```
 
 Put $`\frac\alpha{r_0}:=\alpha D_a`$. We show
 
 ```math
-\frac1{A_{t_j}}+\theta(\bar p_j-1)+\frac\alpha{r_m}\le\frac\alpha{r_{m-1}}+\beta D_j .\tag{5.7}
+\frac1{A_{t_j}}+\theta(\bar p_j-1)+\frac\alpha{r_m}\le\frac\alpha{r_{m-1}}+\beta D_j .\qquad\text{(5.7)}
 ```
 
 Let $`D=D_j`$, $`r=r_m`$ and $`\pi=\bar p_j-1`$. By (5.6) and $`A_{t_j}<\varepsilon`$ we have $`0\le\pi\le D(\varepsilon-r)`$, and the left side is at most $`\frac1{r+\pi/D}+\theta\pi+\frac\alpha r`$. This is convex in $`\pi`$, so we need only the two ends. For $`\pi=0`$ it is $`\frac{1+\alpha}{r_m}`$, and (5.7) follows from (4.1) with $`X=\frac1{r_{m-1}}`$ (or $`X=D_a`$ if $`m=1`$) and $`Y=D`$. For $`\pi=D(\varepsilon-r)`$ we use $`Dr\ge1`$ and then (5.4) with $`D\ge\delta`$, where $`\beta-\theta\varepsilon>0`$:
@@ -267,19 +267,19 @@ Let $`D=D_j`$, $`r=r_m`$ and $`\pi=\bar p_j-1`$. By (5.6) and $`A_{t_j}<\varepsi
 The sum of (5.7) over the children of $`a`$ telescopes. Then we add over all nodes $`a`$ that have children. Every $`j\ge1`$ is a child of exactly one node, the terms $`\alpha D_a`$ for the other nodes and $`\beta D_0`$ are positive, $`\alpha+\beta=\varphi`$ and $`\bar p_0=1`$. So
 
 ```math
-\sum_{j=1}^T\frac1{A_{t_j}}+\theta\sum_{i=0}^T(\bar p_i-1)\le\varphi\sum_{i=0}^TD_i .\tag{5.8}
+\sum_{j=1}^T\frac1{A_{t_j}}+\theta\sum_{i=0}^T(\bar p_i-1)\le\varphi\sum_{i=0}^TD_i .\qquad\text{(5.8)}
 ```
 
 By (5.5), $`\varphi D_i=\theta(1-\varepsilon)D_i=\theta(s_i-1+\bar p_i-h_i)`$. We insert this and obtain
 
 ```math
-\sum_{j=1}^T\frac1{A_{t_j}}\le\theta\sum_{i=0}^T(s_i-h_i).\qquad\square\tag{5.9}
+\sum_{j=1}^T\frac1{A_{t_j}}\le\theta\sum_{i=0}^T(s_i-h_i).\qquad\square\qquad\text{(5.9)}
 ```
 
 **Lemma 5.3.** *Let $`0<\varepsilon<\frac12`$, let $`\delta`$ be a lower bound for all degrees with $`\varepsilon\delta>1`$, let $`T\ge1`$, $`0\le i\le T`$, $`s=s_i`$, and let $`h=h_i`$ be the number in (5.5). Let $`0<m<s`$ and $`k=t_i+m`$. Then $`s-1-h>0`$ and $`A_k\ge\max\bigl(\varepsilon,\min(L_1,L_2)\bigr)`$, where*
 
 ```math
-L_1=\min\Bigl(\frac{(1-\varepsilon)(2(m-h)+1)}{s-h},\ \varepsilon+\frac{2(1-2\varepsilon)(m-h)}{s-1-h}\Bigr),\qquad L_2=\varepsilon+\frac{2(1-2\varepsilon)(s-m-h)}{s-1-h}.\tag{5.10}
+L_1=\min\Bigl(\frac{(1-\varepsilon)(2(m-h)+1)}{s-h},\ \varepsilon+\frac{2(1-2\varepsilon)(m-h)}{s-1-h}\Bigr),\qquad L_2=\varepsilon+\frac{2(1-2\varepsilon)(s-m-h)}{s-1-h}.\qquad\text{(5.10)}
 ```
 
 *Proof.* Write $`x,D,p,q,\bar p`$ without the index $`i`$. Since $`p<\varepsilon D`$ and $`1<\varepsilon D`$, we have $`\bar p<\varepsilon D`$. Let $`b=s-1-h`$. By (5.5), $`b=(1-\varepsilon)D-\bar p>(1-2\varepsilon)D>0`$ and $`D=\frac{b+\bar p}{1-\varepsilon}`$; with $`\bar p<\varepsilon D`$ this gives $`1\le\bar p<p^*:=\frac{\varepsilon b}{1-2\varepsilon}`$. The number $`k`$ is not small, so $`A_k\ge\varepsilon`$. No vertex of $`I_i`$ has a larger degree than $`x`$. So an edge from $`x`$ to a vertex of $`I_i`$ has rate at least $`\frac2D`$, and every other edge at $`x`$ has rate at least $`\frac1D`$.
@@ -321,7 +321,7 @@ where $`c`$ runs over the $`\ell-1`$ smallest numbers of the list $`c_1,\dots,c_
 *Proof of Lemma 5.4.* In both cases $`\varepsilon\delta>1`$. *No small numbers.* If $`T=0`$ and $`n\ge2\delta+2`$, we take the first $`\delta`$ and the last $`\delta`$ of the numbers $`1,\dots,n-1`$ and cut the others into $`N`$ windows, where $`1\le N\le\frac n{\delta+1}-1`$. By Lemma 2.1 the numbers at each end have together at most $`P_\varepsilon`$. So $`F\le2P_\varepsilon+N\,G(\varepsilon)`$, and this is at most $`n-\frac53`$ if
 
 ```math
-G(\varepsilon)\le\delta+1\qquad\text{and}\qquad2P_\varepsilon+G(\varepsilon)+\frac53\le2(\delta+1).\tag{5.11}
+G(\varepsilon)\le\delta+1\qquad\text{and}\qquad2P_\varepsilon+G(\varepsilon)+\frac53\le2(\delta+1).\qquad\text{(5.11)}
 ```
 
 For $`T=0`$ and $`n\le2\delta+1`$ see (5.12).
@@ -331,7 +331,7 @@ For $`T=0`$ and $`n\le2\delta+1`$ see (5.12).
 *Short intervals.* If $`\delta+1\le s\le2\delta+1`$, every $`k`$ has distance at most $`\delta`$ from one of the ends. So it is enough that
 
 ```math
-\theta s+\sum_{m=1}^{s-1}\min\Bigl(\frac1{c_m-\varepsilon},\frac1{c_{s-m}-\varepsilon}\Bigr)+\kappa\le s\qquad(\delta+1\le s\le2\delta+1),\tag{5.12}
+\theta s+\sum_{m=1}^{s-1}\min\Bigl(\frac1{c_m-\varepsilon},\frac1{c_{s-m}-\varepsilon}\Bigr)+\kappa\le s\qquad(\delta+1\le s\le2\delta+1),\qquad\text{(5.12)}
 ```
 
 where a term with an index greater than $`\delta`$ is omitted. For $`T=0`$ and $`n=s\le2\delta+1`$ it is enough that this holds with $`\frac53`$ in place of $`\theta s+\kappa`$.
@@ -339,7 +339,7 @@ where a term with an index greater than $`\delta`$ is omitted. For $`T=0`$ and $
 *Long intervals.* Let $`s\ge2\delta+2`$. We take $`\delta`$ numbers at each end. The numbers $`t_i+m`$ with $`\delta+1\le m\le s-1-\delta`$ are cut from the left into windows of $`\delta+1`$ numbers, where the last one can be shorter. There are $`N=\lfloor\frac s{\delta+1}\rfloor-1`$ windows. In a window $`m_1\le m\le m_2`$ we have $`A_k\ge\lambda`$, where $`\lambda=\max(\varepsilon,\min(L_1,L_2))`$ with $`L_1`$ for $`m=m_1`$ and $`L_2`$ for $`m=m_2`$, because $`L_1`$ increases and $`L_2`$ decreases in $`m`$. So it is enough that
 
 ```math
-\theta(s-h)+2P_\varepsilon+\sum_{\text{windows}}G_\ell(\lambda)+\kappa\le s .\tag{5.13}
+\theta(s-h)+2P_\varepsilon+\sum_{\text{windows}}G_\ell(\lambda)+\kappa\le s .\qquad\text{(5.13)}
 ```
 
 Both $`L_1`$ and $`L_2`$ decrease in $`h`$. So for all $`h`$ with $`h_0\le h<h_0+1`$ we may use $`h_0+1`$ in $`L_1`$ and $`L_2`$, and $`h_0`$ in $`\theta(s-h)`$. When (5.13) holds for some $`h_0`$ with $`\lambda=\varepsilon`$ in all windows, it holds for all $`h\ge h_0`$. So for each $`s`$ there are finitely many conditions.
@@ -353,13 +353,13 @@ R\le2P_\varepsilon+\Bigl(\frac s{\delta+1}-1\Bigr)G(\lambda_K)+\sum_{j=1}^K\Delt
 If
 
 ```math
-C_h\le\theta,\qquad C_s<1-\theta,\tag{5.14}
+C_h\le\theta,\qquad C_s<1-\theta,\qquad\text{(5.14)}
 ```
 
 then (5.13), with this bound for $`R`$, holds for all $`h\ge0`$ and all $`s\ge s_0`$ as soon as
 
 ```math
-C_0+\kappa\le(1-\theta-C_s)\,s_0 .\tag{5.15}
+C_0+\kappa\le(1-\theta-C_s)\,s_0 .\qquad\text{(5.15)}
 ```
 
 *The computation.* The program `min_degree.py` verifies (5.11), (5.12) and (5.14) in both cases, and (5.4) in the first case. It finds a number $`s_0`$ that satisfies (5.15), and it verifies (5.13) for all $`s`$ with $`2\delta+2\le s\le s_0`$. It uses integers and fractions only. Costs are rounded up, values of $`\lambda`$ above $`1-\varepsilon`$ are replaced by $`1-\varepsilon`$, and lower bounds for $`A_k`$ and the right sides are rounded down. In the first case $`\varphi`$ and $`\beta`$ are replaced by $`\frac{6181}{10000}>\varphi`$ and $`\frac{4472}{10000}<\beta`$. The larger $`\varphi`$ is allowed in $`\theta(s-h)`$ because $`s-h>0`$.
@@ -400,7 +400,7 @@ Let $`t_1<\dots<t_T`$, $`I_i`$ and $`s_i`$ be as in Section 5, for the random or
 **Lemma 7.1.** *Let $`0<\varepsilon<\frac12`$, and let $`\chi=1`$ if $`T\ge1`$ and $`\chi=0`$ if $`T=0`$. Then*
 
 ```math
-\mathbb E\sum_{j=1}^T\Bigl(\frac1{A_{t_j}}+\frac{(p_j-2)^+}{4\varepsilon}\Bigr)\le\mathbb E\Bigl[\chi\Bigl(\frac{z_0}4+\frac12\sum_{j=1}^Tz_j\Bigr)\Bigr].\tag{7.1}
+\mathbb E\sum_{j=1}^T\Bigl(\frac1{A_{t_j}}+\frac{(p_j-2)^+}{4\varepsilon}\Bigr)\le\mathbb E\Bigl[\chi\Bigl(\frac{z_0}4+\frac12\sum_{j=1}^Tz_j\Bigr)\Bigr].\qquad\text{(7.1)}
 ```
 
 *Proof.* Let $`S=S_{t_j}`$, let $`M_j`$ be the largest $`D_C`$ of an active class $`C`$ for $`S`$, let $`C'`$ be the class of the next vertex $`w_j`$, and let $`y_j=D_{C'}`$. We define a payment $`g_j`$.
@@ -425,13 +425,13 @@ The $`p_j`$ edges from $`S_{t_j}`$ to $`x_j`$ are in $`\partial S_{t_j}`$, so $`
 *Proof of Theorem 1.7.* Let $`\delta=28`$, $`\varepsilon=\frac9{100}`$ and $`\theta=\frac1{2(1-\varepsilon)}`$, the second case of Lemma 5.4. By (5.5), $`\frac{z_i}2=\theta(s_i-1+\bar p_i-h_i)`$. We have $`\bar p_i-1\le1+(p_i-2)^+`$ and $`\theta<\frac1{4\varepsilon}`$. So
 
 ```math
-\frac{z_i}2-\frac{(p_i-2)^+}{4\varepsilon}\le\theta(s_i-h_i)+\theta .\tag{7.2}
+\frac{z_i}2-\frac{(p_i-2)^+}{4\varepsilon}\le\theta(s_i-h_i)+\theta .\qquad\text{(7.2)}
 ```
 
 For $`i=0`$ we have $`p_0=0`$ and $`\frac{z_0}4=\theta(s_0-h_0)-\frac{z_0}4`$. By (7.1) and (7.2),
 
 ```math
-a(G,v)\le\mathbb E\Bigl[\chi\Bigl(\sum_{i=0}^T\theta(s_i-h_i)+T\theta-\frac{z_0}4\Bigr)+\sum_{i=0}^TR_i\Bigr].\tag{7.3}
+a(G,v)\le\mathbb E\Bigl[\chi\Bigl(\sum_{i=0}^T\theta(s_i-h_i)+T\theta-\frac{z_0}4\Bigr)+\sum_{i=0}^TR_i\Bigr].\qquad\text{(7.3)}
 ```
 
 By Lemma 5.4 the expression in brackets is at most $`n-\theta-\frac{z_0}4<n-\frac{28}4`$ if $`T\ge1`$, and at most $`n-\frac53`$ if $`T=0`$. $`\square`$

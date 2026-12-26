@@ -13,13 +13,13 @@ A mutant appears in a finite population whose environment runs through a fixed p
 **Setting.** A population has $`N\ge2`$ individuals, mutants and residents, and its state is the number $`i`$ of mutants. An *environment* $`e`$ is a transition matrix $`M_e`$ on the states $`0,\dots,N`$ for which $`0`$ and $`N`$ are absorbing. A *sequence* $`w=w_0\cdots w_{L-1}`$ of environments is repeated periodically, and one step with $`M_{w_t}`$ is made at each time $`t`$. We assume that absorption is certain from every state and phase. Let $`u_t(i)`$ be the probability that the mutants fix if there are $`i`$ of them just before the step at time $`t`$; $`t`$ is taken modulo $`L`$. We study
 
 ```math
-F_N(w)=\frac1L\sum_{t=0}^{L-1}u_t(1), \tag{1}
+F_N(w)=\frac1L\sum_{t=0}^{L-1}u_t(1), \qquad\text{(1)}
 ```
 
 the fixation probability of a single mutant introduced at a uniformly random phase, and the *effect* $`F_N(w^{\mathrm{rev}})-F_N(w)`$ of reversing the sequence, $`w^{\mathrm{rev}}=w_{L-1}\cdots w_0`$. By (1), $`F_N`$ does not change under rotations of $`w`$. The backward equations are
 
 ```math
-u_t=M_{w_t}u_{t+1},\qquad u_t(0)=0,\quad u_t(N)=1. \tag{2}
+u_t=M_{w_t}u_{t+1},\qquad u_t(0)=0,\quad u_t(N)=1. \qquad\text{(2)}
 ```
 
 **Update rules.** In the examples an environment is given by the fitness $`a\gt0`$ of a mutant relative to a resident, and one step is as follows.
@@ -54,13 +54,13 @@ where $`M_0,U,V`$ do not depend on $`e`$, the $`a_e`$ are real numbers, and abso
 **Theorem 3.** For the rule BD let the relative fitness be $`e^s`$ in the environment $`+`$ and $`e^{-s}`$ in $`-`$. Put $`a_t=\pm1`$ according to $`w_t`$, $`C(j,k)=\frac1L\sum_{t=0}^{L-1}a_ta_{t+j}a_{t+j+k}`$, $`\mu=1-6/N^2`$ and $`\nu=1-2/N^2`$. For $`N\ge2`$, as $`s\to0`$,
 
 ```math
-F_N(w^{\mathrm{rev}})-F_N(w)=s^3\,\frac{(N-1)^2(N-2)}{N^6}\sum_{j,k\ge1}\mu^{j-1}\nu^{k-1}\bigl(C(j,k)-C(k,j)\bigr)+O(s^4). \tag{3}
+F_N(w^{\mathrm{rev}})-F_N(w)=s^3\,\frac{(N-1)^2(N-2)}{N^6}\sum_{j,k\ge1}\mu^{j-1}\nu^{k-1}\bigl(C(j,k)-C(k,j)\bigr)+O(s^4). \qquad\text{(3)}
 ```
 
 **Corollary.** For $`w={+}{+}{-}{+}{-}{-}`$ the coefficient of $`s^3`$ in (3) is
 
 ```math
-\frac{16\,(N-1)^2(N-2)}{3\,N^8}\cdot\frac{1+\mu^2\nu^2}{g(\mu)\,g(\nu)},\qquad g(z)=(1+z)(1+z^2+z^4). \tag{4}
+\frac{16\,(N-1)^2(N-2)}{3\,N^8}\cdot\frac{1+\mu^2\nu^2}{g(\mu)\,g(\nu)},\qquad g(z)=(1+z)(1+z^2+z^4). \qquad\text{(4)}
 ```
 
 It is positive for every $`N\ge3`$, and it is asymptotic to $`\frac{8}{27}N^{-5}`$ as $`N\to\infty`$. So for the rule BD and every $`N\ge3`$ there is an effect for all sufficiently small $`s\ne0`$.
@@ -68,7 +68,7 @@ It is positive for every $`N\ge3`$, and it is asymptotic to $`\frac{8}{27}N^{-5}
 **Proposition 4** (Codex, ANS-730). For the rule BD, $`N=3`$, $`w={+}{+}{-}{+}{-}{-}`$ and fitness $`r`$ and $`1/r`$, put $`x=r+r^{-1}-2`$. Then
 
 ```math
-F_3(w^{\mathrm{rev}})-F_3(w)=\frac{432\,(r-r^{-1})^3(x+3)(170x^2+1542x+3501)}{Q(x)}, \tag{5}
+F_3(w^{\mathrm{rev}})-F_3(w)=\frac{432\,(r-r^{-1})^3(x+3)(170x^2+1542x+3501)}{Q(x)}, \qquad\text{(5)}
 ```
 
 ```math

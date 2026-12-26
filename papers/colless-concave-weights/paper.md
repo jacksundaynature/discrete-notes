@@ -141,7 +141,7 @@ because $`2b<T-1`$. For $`m=T`$ the value is $`(P-b) \mu>0`$. So $`E>0`$ for all
 
 ```math
 f(2^p+r)=f(r)+(J-r)\,q(J+r)+r\sum_{K=2J,4J,\dots,2^p}q(K+r).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 **(G1)** *Let $`a=2^p+r`$ with $`J=2^j\le2^{p-1}`$ and $`J/2\le r<J`$. If $`3\le m\le a+1`$ and $`F(r,1)\ge0`$, then $`F(a,1)>0`$.*
@@ -186,7 +186,7 @@ Let $`b=2^s`$ and $`x=n-b`$. If $`x\le b`$ or $`x`$ is a power of two, use (S), 
 
 ```math
 f(n)\le f(A+b)+h(A+b,P)\le f(A)+f(b)+h(A,b)+h(A+b,P)=f(x)+f(b)+h(x,b)-E
-\tag{2}
+\qquad\text{(2)}
 ```
 
   with $`E`$ from (X), and $`F(x,b)\ge E`$. For type H use (X)(i) and (ii). For type L and $`b\ge2`$ use (X)(iii). For type L and $`b=1`$ use (X)(iii) if $`m\ge x=A+P`$, and (G1) if $`m\le x+1`$; its assumption $`F(r,1)\ge0`$ is part of the induction hypothesis. All these cases are strict.

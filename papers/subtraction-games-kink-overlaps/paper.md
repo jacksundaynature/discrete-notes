@@ -15,7 +15,7 @@ For the subtraction game with the moves $`a\lt b\lt c`$ put $`h=a+b`$ and $`w=b-
 **Three numbers.** A class that is not of type (H) has three numbers, which are defined in [II, Section 5] and recalled in Section 2: $`\kappa`$, the number of kinks that never vanish (*survivors*); $`\Lambda`$, the number of losses; and, if $`\kappa\gt0`$, $`\Delta`$, the largest difference of the displacements of two survivors. By [II, Theorem 5], $`c\ge N_1`$ is enough for the class if $`\kappa=0`$ or
 
 ```math
-\Delta\le\Lambda+\frac\kappa2+1. \tag{D}
+\Delta\le\Lambda+\frac\kappa2+1. \qquad\text{(D)}
 ```
 
 [II] conjectures that always $`\Delta\le\Lambda`$, and proves it (Theorem 6 there) under the condition
@@ -102,7 +102,7 @@ So for coprime $`a,b`$ with $`a+b\le160`$ and $`c\ge N_1`$, $`p(c)`$ is as the t
 A kink and its images are called the same kink. A kink that never vanishes is a *survivor*, and $`\kappa`$ is the number of survivors. By [II, (F5)] there is a lap $`T`$ from which on no kink vanishes and all signs are equal to one $`\sigma`$, and then the rows are translates of each other. Let $`L_t=|F_t\setminus Y_t|`$, the number of losses up to the lap $`t`$. For $`t\ge T`$ it is constant, and $`\Lambda=L_T`$ [II, 5.1]. The displacement $`V(x)`$ of a survivor is the sum of its signs, and $`\Delta`$ is the largest difference of two displacements. In the laps $`0,\dots,T-1`$ the sum is $`\sigma(T-2U(x))`$, so
 
 ```math
-\Delta=2\bigl(\max U-\min U\bigr)\le2\max U. \tag{1}
+\Delta=2\bigl(\max U-\min U\bigr)\le2\max U. \qquad\text{(1)}
 ```
 
 **Marks.** For $`x\in K_t`$ we put a *p mark* $`p_x`$ on the edge between $`x`$ and $`x\oplus1`$, and a *v mark* $`v_x`$ on the edge between $`v`$ and $`v\oplus1`$, $`v=x+r`$. An edge has at most one p mark and at most one v mark. It has both if and only if some $`x`$ is an overlap; the marks are then $`v_x`$ and $`p_y`$ with $`y=x+r`$. If we subtract $`r`$ in each lap, both marks of a kink $`x`$ that survives the lap move by $`s_t(x)`$ steps.
@@ -196,7 +196,7 @@ For a letter $`y`$ let $`g_t(y)=f_t(y)`$ if $`y`$ is an F, and $`g_t(y)=1-f_t(y)
 *Proof.* We measure displacements on the universal cover of the circle, positive to the right if $`\sigma=+1`$ and to the left if $`\sigma=-1`$. A direct segment of length $`l`$ has the displacement $`l`$, a reversed one $`-l`$. Let $`n`$ follow $`j`$ in the word of the lap $`t+1`$. We claim that the displacement of the segment between them in the lap $`t+1`$ is
 
 ```math
-(\text{sum of the displacements of the segments between }j\text{ and }n\text{ in the lap }t)+\sigma\bigl(s_t(n)-s_t(j)\bigr). \tag{2}
+(\text{sum of the displacements of the segments between }j\text{ and }n\text{ in the lap }t)+\sigma\bigl(s_t(n)-s_t(j)\bigr). \qquad\text{(2)}
 ```
 
 If no kink vanishes between $`j`$ and $`n`$, then by 2.3 the segment keeps its two marks, and after subtracting $`r`$ they move by $`s_t(j)`$ and $`s_t(n)`$. This includes the case in which the marks change places: there the displacement changes from $`1`$ to $`-1`$ or conversely.
@@ -230,7 +230,7 @@ In the first row the step of $`\eta_0`$ after an F with value $`1`$ is $`l+1`$, 
 In the lap $`t`$ let $`I_t`$ be the total length of the reversed segments of $`C`$, and $`I'_t`$ the one of the direct segments. By definition $`\rho_t=I'_t-I_t-(\text{number of F's})+(\text{number of B's})`$. As $`\rho_t`$ does not change, and an F and a B vanish together, $`I'_t-I_t`$ does not change. Moreover $`I_T=0`$. So $`(I'_0+I_0)-(I'_T+I_T)=2I_0`$. This is the decrease of the total length of the In segments of $`C`$, so by 2.5(b)
 
 ```math
-I(C)=I_0=\sum_{t\lt T}q_t(C)\le\Lambda-L_0. \tag{3}
+I(C)=I_0=\sum_{t\lt T}q_t(C)\le\Lambda-L_0. \qquad\text{(3)}
 ```
 
 $`\square`$

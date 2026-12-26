@@ -19,7 +19,7 @@ N\ge1,\quad 1\le\delta\lt a,\quad b=(2N-1)a+\delta,\quad h=a+b=2Na+\delta .
 We consider $`c\equiv-f`$ modulo $`h`$ with $`0\lt f\lt\delta`$. (So $`\delta\ge2`$ and $`a\ge3`$.) In the notation of Part I this is $`I=N-1`$ and
 
 ```math
-c\equiv r\pmod h,\quad r=h-f=(2N-1)a+e,\quad e=a+\delta-f,\quad a\lt e\lt a+\delta. \tag{1}
+c\equiv r\pmod h,\quad r=h-f=(2N-1)a+e,\quad e=a+\delta-f,\quad a\lt e\lt a+\delta. \qquad\text{(1)}
 ```
 
 For $`\sigma=+1`$, $`I=N-1`$, Theorem 1 of Part I treats $`\delta\lt e\le a`$, in its case (C), and $`e=a+\delta`$, its case (Z). So (1) is the gap between them. As there, let
@@ -39,7 +39,7 @@ Q=\lceil e/\delta\rceil-1,\qquad\rho=(Q+1)\delta-e,\qquad T=NQ-1 .
 The formula for $`T\ge2`$ is that of Theorem 1 of Part I for $`\sigma=+1`$, $`I=N-1`$. With $`Q=\lceil(a-f)/\delta\rceil`$, $`b-a=h-2a`$ and $`\rho=Q\delta-a+f`$ it can be written as
 
 ```math
-\ell=(NQ-1)(a+c)+\bigl((N-1)Q-1\bigr)h+a. \tag{2}
+\ell=(NQ-1)(a+c)+\bigl((N-1)Q-1\bigr)h+a. \qquad\text{(2)}
 ```
 
 So for given $`c`$ it depends on $`f`$ only by $`Q`$. For $`T=1`$ the formula (2) would give $`c+2a`$, which is too small by $`b`$. The bound for $`c`$ is what the proof needs; in our computations the formulas hold from smaller $`c`$ on (Section 4).
@@ -76,7 +76,7 @@ For $`t=0`$, $`k=0`$ the left side is $`\delta+(e-\delta)=e\gt a`$. Now consider
 **2.3 The first turn.** Let $`\widetilde X_0`$ be the word $`X_0`$ with the letters $`2`$ and $`3`$ exchanged at the last $`u`$ places of each block of $`2`$'s and each block of $`3`$'s of the units $`0,\dots,N-2`$, at the last $`u`$ places of the $`2`$'s of the tail, and at the last $`u`$ places of the block $`2^\delta`$ after the tail and $`U`$. With $`V=2^{a-\delta}3^u0^f\,3^{a-\delta}2^u1^f`$ it is, from the anchor on,
 
 ```math
-2^\delta\,V^{N-1}\;2^{a-\delta}3^u\;U\;2^f3^u\;U^N2^\delta U^N2^\delta\cdots, \tag{3}
+2^\delta\,V^{N-1}\;2^{a-\delta}3^u\;U\;2^f3^u\;U^N2^\delta U^N2^\delta\cdots, \qquad\text{(3)}
 ```
 
 and to the left of the anchor there are long rows. (This form is from the report. For $`e=a+\delta`$, that is $`f=0`$, it is the word of Lemma I.11.)

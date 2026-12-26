@@ -235,7 +235,7 @@ Multiplication by $`d`$ gives Proposition 4. $`\square`$
 Let $`z(n)=1`$ if $`g_c(n)=0`$, and $`z(n)=0`$ otherwise. For $`n\ge c`$
 
 ```math
-z(n)=1\iff z(n-a)=z(n-b)=z(n-c)=0. \tag{1}
+z(n)=1\iff z(n-a)=z(n-b)=z(n-c)=0. \qquad\text{(1)}
 ```
 
 One could hope that (1) alone forces a period of the three kinds in Theorem 3, whenever the values on $`0\le n<c`$ are taken from a periodic solution of the two-move recurrence $`z(n)=1\iff z(n-a)=z(n-b)=0`$. This is false.

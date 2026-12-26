@@ -21,7 +21,7 @@ A(S)=\sum_{\substack{uv\in E\\ u\in S,\ v\notin S}}\Bigl(\frac1{d(u)}+\frac1{d(v
 Call an order $`v_1,\dots,v_n`$ of the vertices *admissible* if every $`v_k`$ with $`k\ge2`$ has an earlier neighbour, and put $`S_k=\lbrace v_1,\dots,v_k\rbrace`$. Given the current set $`S`$, the waiting time for the next vertex has mean $`1/A(S)`$. Hence
 
 ```math
-a(G,v_1)=\mathbb E\sum_{k=1}^{n-1}\frac1{A(S_k)},\tag{1.1}
+a(G,v_1)=\mathbb E\sum_{k=1}^{n-1}\frac1{A(S_k)},\qquad\text{(1.1)}
 ```
 
 where the expectation is over the random order in which the vertices learn the rumour. This is an identity for the mean, not for the random time itself.
@@ -31,7 +31,7 @@ For the path $`P_n`$, $`n\ge3`$, started at an end, the two end edges have rate 
 **Conjecture.** *Let $`G`$ be connected with $`n\ge3`$ vertices. For every admissible order,*
 
 ```math
-\sum_{k=1}^{n-1}\frac1{A(S_k)}\le n-\frac53,\tag{1.2}
+\sum_{k=1}^{n-1}\frac1{A(S_k)}\le n-\frac53,\qquad\text{(1.2)}
 ```
 
 *with equality only for a path listed from one end. In particular $`a(G,v)\le n-5/3`$ for every $`v`$.*
@@ -67,7 +67,7 @@ D(S)=\sum_{v\notin S}r_v(S)\bigl(\Phi(S)-\Phi(S\cup\{v\})\bigr).
 Given $`S`$, the mean decrease of $`\Phi`$ at the next step is $`D(S)/A(S)`$. Summing over the steps gives
 
 ```math
-\mathbb E\,(\text{completion time})=\Phi(\{v_1\})+\mathbb E\sum_{S}\frac{1-D(S)}{A(S)},\tag{2.1}
+\mathbb E\,(\text{completion time})=\Phi(\{v_1\})+\mathbb E\sum_{S}\frac{1-D(S)}{A(S)},\qquad\text{(2.1)}
 ```
 
 where the sum is over the sets $`S\ne V`$ that occur.
@@ -85,7 +85,7 @@ S(d;D)=\sum_{m=1}^{c}\frac1{\frac md+\sum_{i\le m}\frac1{D_i}} .
 **Proof of Theorem 1.1 from the lemma.** A vertex $`u\ne v_1`$ with $`c\ge1`$ children has $`d=c+1`$. By the lemma its children cost at most $`\frac13\sum(D_i+1)`$. For the root $`d=c`$, and we claim that its children cost at most
 
 ```math
-\frac13\sum_i(D_i+1)+\frac{c-2}3 .\tag{3.1}
+\frac13\sum_i(D_i+1)+\frac{c-2}3 .\qquad\text{(3.1)}
 ```
 
 If $`c\ge2`$, then $`1/c>1/(c+1)`$, so $`S(c;D)<S(c+1;D)\le\frac13\sum(D_i+1)`$. If $`c=1`$, then $`D_1\ge2`$ because $`n\ge3`$, and $`S=D_1/(D_1+1)\le D_1/3`$, with equality only for $`D_1=2`$; and $`D_1/3`$ is (3.1). Every vertex except $`v_1`$ is a child once. With $`c=d(v_1)`$,
@@ -173,7 +173,7 @@ We keep $`B,R,k,i(v),b(v),N(v)`$ from Section 4. Now $`r_v=\frac{i(v)}{d(v)}+\su
 When $`v`$ is informed, $`\Phi`$ decreases by $`1+\frac12N(v)`$. Let $`L(S)=(1-D(S))/A(S)`$ be the *loss* at $`S`$. By (2.1),
 
 ```math
-a(G,v_1)=\Phi(\{v_1\})+\mathbb E\sum_SL(S),\qquad\Phi(\{v_1\})=\tfrac32(n-1)-\tfrac12d(v_1).\tag{5.1}
+a(G,v_1)=\Phi(\{v_1\})+\mathbb E\sum_SL(S),\qquad\Phi(\{v_1\})=\tfrac32(n-1)-\tfrac12d(v_1).\qquad\text{(5.1)}
 ```
 
 Put $`\kappa=\frac32-\sqrt2`$. We show that the positive losses along every admissible order have sum at most $`\kappa(n-1)`$. This proves the theorem.
@@ -183,7 +183,7 @@ Put $`\kappa=\frac32-\sqrt2`$. We show that the positive losses along every admi
 **States with $`k=1`$.** Let $`B=\lbrace v\rbrace`$, $`i=i(v)`$, $`N=N(v)`$. All boundary edges go to $`v`$, so $`L(S)=\frac1{A(S)}-1-\frac N2`$. If $`i\ge2`$, then $`A(S)\ge\frac i{i+N}`$ and $`L(S)\le\frac Ni-\frac N2\le0`$. If $`i=1`$, let $`u`$ be the neighbour of $`v`$ in $`S`$, $`\delta=d(u)`$ and $`M=N+1=d(v)`$. Then
 
 ```math
-L(S)=\frac{M\delta}{M+\delta}-\frac M2-\frac12\le\kappa\delta-\frac12,\tag{5.2}
+L(S)=\frac{M\delta}{M+\delta}-\frac M2-\frac12\le\kappa\delta-\frac12,\qquad\text{(5.2)}
 ```
 
 because $`\kappa\delta-\bigl(\frac{M\delta}{M+\delta}-\frac M2\bigr)=\frac{(M-(\sqrt2-1)\delta)^2}{2(M+\delta)}\ge0`$.
@@ -221,7 +221,7 @@ These are true statements. When $`v`$ is informed, $`i`$ boundary edges disappea
 **Potential.** For numbers $`f(\cdot)`$ on states, symmetric numbers $`g(\cdot,\cdot)`$ on pairs of states and numbers $`\chi(\cdot)`$ on classes, with $`f(\mathrm s,0,d)=0`$ and $`\chi(\mathrm g(b))=\chi(\mathrm g(4))`$ for $`b\ge4`$, let
 
 ```math
-\Phi_k=\sum_{x\in V}f(\text{state of }x)+\sum_{\substack{xy\in E\\ \{x,y\}\not\subseteq S_k}}g(\text{state of }x,\text{state of }y)+\chi(c_k)\quad(k<{}n),\qquad\Phi_n=0,\tag{6.1}
+\Phi_k=\sum_{x\in V}f(\text{state of }x)+\sum_{\substack{xy\in E\\ \{x,y\}\not\subseteq S_k}}g(\text{state of }x,\text{state of }y)+\chi(c_k)\quad(k<{}n),\qquad\Phi_n=0,\qquad\text{(6.1)}
 ```
 
 where the states are those for $`S_k`$. It is enough to show $`\Phi_k-\Phi_{k+1}\ge1/A(S_k)`$ for $`k<n`$ and $`\Phi_1\le n-\frac53`$.
@@ -235,7 +235,7 @@ A'=A_{\rm loc}\ \text{ in class }\mathrm t(o,e),\qquad A'=A_{\rm loc}+\tfrac12(b
 and it is enough that
 
 ```math
-\Phi_k-\Phi_{k+1}\ge\frac1{A'} .\tag{6.2}
+\Phi_k-\Phi_{k+1}\ge\frac1{A'} .\qquad\text{(6.2)}
 ```
 
 *Large $`b`$.* We check (6.2) for $`b=1,\dots,7`$ separately, and for all $`b\ge8`$ together. If $`b\ge8`$, then $`b+d-2i\ge b-d\ge4`$, so $`\chi`$ has the value $`\chi(\mathrm g(4))`$ before and after the step. And $`b\ge\max(8,b_{\rm loc})`$, so it is enough to check (6.2) with $`\frac12\max(0,8-b_{\rm loc})`$ in place of $`\frac12(b-b_{\rm loc})`$.

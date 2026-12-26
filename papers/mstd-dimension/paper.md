@@ -115,7 +115,7 @@ Let $`A`$ be an MSTD set of dimension $`d`$ with $`n`$ points. Let $`I\subset A`
 
 Since $`|A+A|>|A-A|`$, Steps 1 and 2 give
 ```math
-\tfrac12D^2+kD-\tfrac12k^2<3\alpha+2\beta+\tfrac32D+\tfrac{13}2k-1.\tag{1}
+\tfrac12D^2+kD-\tfrac12k^2<3\alpha+2\beta+\tfrac32D+\tfrac{13}2k-1.\qquad\text{(1)}
 ```
 
 **Step 3.** Let $`N(x)`$ be the set of neighbours of $`x`$ in $`G`$.
@@ -165,7 +165,7 @@ The right-hand side is positive and $`w`$ is increasing for $`r\ge6`$. So there 
 
 Let $`A`$ be an MSTD set of dimension at least three, let $`p=\max r(s)`$, and move the centre to $`0`$. Then $`A=P\cup E`$ with $`P=-P`$, $`|P|=p`$ and $`6\le p\le|A|-1`$. Let $`T=(P+P)\cup(P+E)`$. Then
 ```math
-|A+A|-|A-A|=|(E+E)\setminus T|-|(A-E)\setminus T|.\tag{2}
+|A+A|-|A-A|=|(E+E)\setminus T|-|(A-E)\setminus T|.\qquad\text{(2)}
 ```
 
 **The search.** Start with free variables for the pairs of $`P`$ and the points of $`E`$. A state is a quotient of this free space with a list of *marked* differences, which are required to lie outside $`T`$ and to be pairwise distinct. Take the next difference $`a-e`$ ($`a\in A`$, $`e\in E`$) that is not in $`T`$ and not equal to a marked one. Either it equals an element of $`T`$, or it equals a marked difference, or it is marked. The first two cases add a linear relation. Drop a state if two points of $`A`$ coincide, if some $`r(s)`$ exceeds $`p`$, if the condition on the marks fails, if the number of marks reaches $`|(E+E)\setminus T|`$, or if the dimension falls below three. Under a quotient map $`|(E+E)\setminus T|`$ cannot increase. So the path that is true for $`A`$ is not dropped, and it ends at a state whose generic configuration is an MSTD set. It is enough to test the generic configuration of every state. In dimension four only one more relation is allowed, and the program lists the relations that can remove enough differences at once.

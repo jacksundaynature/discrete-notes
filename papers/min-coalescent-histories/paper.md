@@ -33,7 +33,7 @@ $`a-1`$ further vertices placed in a line above it; every other vertex may also 
 $`j`$-th place, counted from itself, then each child has $`j+1`$ places. Hence (Rosenberg [1, Theorem 3.1])
 
 ```math
-B_S(a)=\sum_{j=1}^{a}\ \prod_{c}B_{S_c}(j+1),\qquad h(T)=B_T(1),\tag{1}
+B_S(a)=\sum_{j=1}^{a}\ \prod_{c}B_{S_c}(j+1),\qquad h(T)=B_T(1),\qquad\text{(1)}
 ```
 
 where $`c`$ runs over the children of the root of $`S`$, $`S_c`$ is the subtree at $`c`$, and an empty product is $`1`$. In particular $`B_S(a)=a`$ if $`|S|=1`$,
@@ -55,7 +55,7 @@ Theorem 2 determines the order of the correction, including its logarithmic fact
 Fix $`3\le\lambda<4`$. Let $`x_0=0`$, $`x_1=1`$ and $`x_{k+1}=\lambda(x_k-x_{k-1})`$ for $`k\ge1`$. Summing the recursion gives
 
 ```math
-x_1+x_2+\dots+x_{k+1}=1+\lambda x_k\qquad(k\ge0).\tag{2}
+x_1+x_2+\dots+x_{k+1}=1+\lambda x_k\qquad(k\ge0).\qquad\text{(2)}
 ```
 
 **Lemma 2.** There is $`k\ge1`$ with $`x_{k+1}\le x_k`$.
@@ -114,13 +114,13 @@ For the chain (path) with $`n\ge1`$ vertices, $`B(a)=C(n,a):=\frac{a}{2n+a}\bino
 $`n\ge0`$, $`a\le0`$. Then (1) reads $`C(n,a)=\sum_{k=2}^{a+1}C(n-1,k)`$ for $`n,a\ge1`$. Let $`b(n,k)=4^{-n}C(n,k)`$; it is nondecreasing in $`k`$. Direct division gives, for $`i,k\ge1`$,
 
 ```math
-\rho_i(k):=\frac{b(i,k)}{b(i-1,k)}=\frac{(2i+k-1)(2i+k-2)}{4i(i+k)}=R_i(k)\Bigl(1-\frac1{2i+k}\Bigr)\Bigl(1-\frac2{2i+k}\Bigr),\quad R_i(k)=1+\frac{k^2}{4i(i+k)}.\tag{3}
+\rho_i(k):=\frac{b(i,k)}{b(i-1,k)}=\frac{(2i+k-1)(2i+k-2)}{4i(i+k)}=R_i(k)\Bigl(1-\frac1{2i+k}\Bigr)\Bigl(1-\frac2{2i+k}\Bigr),\quad R_i(k)=1+\frac{k^2}{4i(i+k)}.\qquad\text{(3)}
 ```
 
 So $`\rho_i(k)\le R_i(k)`$, and $`R_i(k)`$ decreases in $`i`$. We also use
 
 ```math
-b(e,k)\ \ge\ \frac{1}{4(e+1)^{3/2}}\prod_{i=1}^eR_i(k)\qquad(e\ge0,\ k\ge1).\tag{4}
+b(e,k)\ \ge\ \frac{1}{4(e+1)^{3/2}}\prod_{i=1}^eR_i(k)\qquad(e\ge0,\ k\ge1).\qquad\text{(4)}
 ```
 
 Indeed, the product of the two correction factors in (3) is smallest at $`k=1`$, where it equals $`4^e/\bigl((2e+1)^2\binom{2e}e\bigr)`$, and $`\binom{2e}e4^{-e}\le(e+1)^{-1/2}`$.
@@ -128,7 +128,7 @@ Indeed, the product of the two correction factors in (3) is smallest at $`k=1`$,
 For all $`n,a\ge1`$,
 
 ```math
-\mu(n,a)\ \ge\ 4^{-n}\binom{a+n-1}n\ \ge\ \frac{a^n}{n!\,4^n}\ \ge\ \Bigl(\frac a{2(n+1)}\Bigr)^n.\tag{5}
+\mu(n,a)\ \ge\ 4^{-n}\binom{a+n-1}n\ \ge\ \frac{a^n}{n!\,4^n}\ \ge\ \Bigl(\frac a{2(n+1)}\Bigr)^n.\qquad\text{(5)}
 ```
 
 To see this, fix a linear extension of $`S`$ with ancestors first. Assigning the $`a`$ places allowed for the root along it by a weakly monotone sequence, so that descendants never go above ancestors, gives
@@ -139,7 +139,7 @@ $`\binom{a+n-1}n`$ different maps. The last step is $`n!\le(\frac{n+1}2)^n`$.
 Let $`W_r(k,i)`$ be the number of sequences $`k=x_0,x_1,\dots,x_r=i`$ with $`2\le x_j\le x_{j-1}+1`$ for $`1\le j\le r`$. Iterating the recursion for $`C`$ gives
 
 ```math
-C(m+r,k)=\sum_iW_r(k,i)\,C(m,i)\qquad(m\ge0,\ r,k\ge1).\tag{6}
+C(m+r,k)=\sum_iW_r(k,i)\,C(m,i)\qquad(m\ge0,\ r,k\ge1).\qquad\text{(6)}
 ```
 
 **Lemma 5.** There is $`m_0`$ such that for $`m\ge m_0`$, $`r\ge1`$, $`1\le t\le\sqrt m/100`$ and $`k\ge t`$
@@ -186,7 +186,7 @@ Let $`t(n)`$ be the least integer $`k\ge1`$ with $`k2^k\ge n^{3/2}`$. It is nond
 **Proposition 6.** There are integers $`Q,C_0\ge1`$ such that for all $`n\ge1`$, all $`S`$ with $`|S|=n`$ and all $`k\ge t(n)`$
 
 ```math
-\hat B_S(k+C_0)\ \ge\ Q\,b(n-1,k).\tag{7}
+\hat B_S(k+C_0)\ \ge\ Q\,b(n-1,k).\qquad\text{(7)}
 ```
 
 *Choice of constants.* First let $`n_0\ge\max(m_0+1,100)`$ be so large that $`t(u)\le\sqrt u/100`$ and $`\frac14u^{-3/2}\exp\bigl(\frac12\lfloor\sqrt u/8\rfloor\bigr)\ge\frac{16}7`$ for all integers $`u\ge n_0`$. Then take $`Q=40`$, $`A=2n_0`$ and $`C_0=4QA`$. The choice of $`n_0`$ does not depend on $`Q`$ and $`C_0`$.
@@ -197,7 +197,7 @@ $`Q\ b(n-1,k)\le\frac{4nQ}a\cdot\frac{a^n}{n!\ 4^n}\le\mu(n,a)`$ by (5), since $
 *Step 2: chains on top of a tree.* For a function $`f`$ on the positive integers put $`(\mathcal Tf)(a)=\frac14\sum_{i=2}^{a+1}f(i)`$. If $`S`$ consists of a chain of $`s`$ vertices on top of a tree $`V`$, then $`\hat B_S=\mathcal T^s\hat B_V`$ by (1). Let $`f\ge0`$ and $`g\ge0`$ with $`f(i+C_0)\ge g(i)`$ for $`i\ge2`$. Keeping only the sequences that stay at least $`2`$ after the shift by $`C_0`$, we get
 
 ```math
-(\mathcal T^rf)(k+C_0)\ \ge\ 4^{-r}\sum_iW_r(k,i)\,g(i)\qquad(r,k\ge1).\tag{8}
+(\mathcal T^rf)(k+C_0)\ \ge\ 4^{-r}\sum_iW_r(k,i)\,g(i)\qquad(r,k\ge1).\qquad\text{(8)}
 ```
 
 By (8) and (6), if (7) holds for $`V`$ and all $`k\ge1`$, then it holds for $`S`$ and all $`k\ge1`$. In particular (7) holds for all chains and all $`k\ge1`$, by Step 1 for $`n=1`$.
@@ -205,7 +205,7 @@ By (8) and (6), if (7) holds for $`V`$ and all $`k\ge1`$, then it holds for $`S`
 *Step 3: induction for* $`n>A`$. By Step 2 we may assume that $`S`$ consists of a chain of $`s\ge0`$ vertices on top of a vertex with two nonempty subtrees $`P,P'`$ of sizes $`p\le q`$. Let $`m=p+q`$, so $`n=m+s+1`$. If $`m+1\le A`$, then Steps 1 and 2 give (7). Let $`m\ge A=2n_0`$; then $`q\ge n_0`$. We claim
 
 ```math
-\hat B_P(\kappa+C_0)\,b(q-1,\kappa)\ \ge\ \tfrac52\,b(m-1,\kappa)\qquad(\kappa\ge t(q)).\tag{9}
+\hat B_P(\kappa+C_0)\,b(q-1,\kappa)\ \ge\ \tfrac52\,b(m-1,\kappa)\qquad(\kappa\ge t(q)).\qquad\text{(9)}
 ```
 
 Given (9), the induction hypothesis for $`P'`$ yields $`\hat B_P(\kappa+C_0)\hat B_{P'}(\kappa+C_0)\ge\frac52Q\ b(m-1,\kappa)`$ for $`\kappa\ge t(q)`$. For smaller $`\kappa`$ we only use that the product is nonnegative. Since $`\hat B_S=\mathcal T^{s+1}(\hat B_P\hat B_{P'})`$, (8) gives for $`k\ge t(n)\ge t(q)`$
@@ -227,7 +227,7 @@ In the remaining cases $`p\ge n_0`$ and $`t(q)\le\kappa\le6p`$. Since $`\kappa\g
 **Case 3:** $`\kappa\le\sqrt p`$. Let $`e=p-1`$. Then $`\binom{2e+\kappa}e=\binom{2e}e2^\kappa\prod_{j=1}^\kappa\bigl(1-\frac j{2(e+j)}\bigr)\ge\binom{2e}e2^\kappa\bigl(1-\frac{\kappa(\kappa+1)}{4e}\bigr)\ge\frac12\binom{2e}e2^\kappa`$. With $`\binom{2e}e4^{-e}\ge\frac12p^{-1/2}`$ and $`2e+\kappa\le3p`$ this gives
 
 ```math
-b(p-1,\kappa)\ \ge\ \tfrac1{12}\,\kappa2^\kappa\,p^{-3/2}\qquad(p\ge100,\ 1\le\kappa\le\sqrt p),\tag{10}
+b(p-1,\kappa)\ \ge\ \tfrac1{12}\,\kappa2^\kappa\,p^{-3/2}\qquad(p\ge100,\ 1\le\kappa\le\sqrt p),\qquad\text{(10)}
 ```
 
 which is at least $`\frac1{12}`$ because $`\kappa\ge t(p)`$. Also $`R'^p\le e^{\kappa^2/(4p)}\le e^{1/4}`$, and $`\frac{40}{12}>\frac52e^{1/4}`$.
@@ -273,7 +273,7 @@ since $`2^D>\frac12N^{3/5}(\log N)^{-2/5}`$ and $`N\cdot(\log N)^{-2/3}\cdot N^{
 Let $`d\ge1`$, $`M=2^d`$, and let $`T_d`$ consist of the complete binary tree with $`M-1`$ vertices, below which $`M`$ chains hang, of lengths $`\ell_1,\dots,\ell_M\in\lbrace \ell,\ell+1\rbrace`$ with $`M-1+\sum\ell_i=N`$. Assume
 
 ```math
-\ell\ge6\qquad\text{and}\qquad d+1\le\ell/2.\tag{11}
+\ell\ge6\qquad\text{and}\qquad d+1\le\ell/2.\qquad\text{(11)}
 ```
 
 *Step 1: $`h(T_d)\le(9/5)^{M-1}\prod_iC(\ell_i,d+1)`$.* A vertex at depth $`i`$ is used only with allowances at most $`i+1`$. For a chain of length $`l\ge\ell`$ and $`1\le k\le\ell/2`$,
@@ -288,7 +288,7 @@ So $`B_S(k)\le f(k)\sum_{t\ge0}(4/9)^t=\frac95f(k)`$, and $`\frac{B_S(k+1)}{B_S(
 *Step 2.* For $`l,k\ge1`$, $`\binom{2l+k}l\le2^k\binom{2l}l\le2^k4^l/\sqrt{\pi l}`$, so $`C(l,k)\le\dfrac{k\ 2^k4^l}{2\sqrt\pi\ l^{3/2}}`$. Since $`N\log4=(M-1)\log4+\sum\ell_i\log4`$ and $`\log4>\log\frac95`$,
 
 ```math
-N\log4-\log h(T_d)\ \ge\ M\Bigl[\tfrac32\log\ell-\log M-\log(d+1)+\log\sqrt\pi\Bigr].\tag{12}
+N\log4-\log h(T_d)\ \ge\ M\Bigl[\tfrac32\log\ell-\log M-\log(d+1)+\log\sqrt\pi\Bigr].\qquad\text{(12)}
 ```
 
 *Step 3.* Fix $`\delta>0`$ and let $`M`$ be the largest power of two with $`M\le\delta N^{3/5}(\log N)^{-2/5}`$, so $`M=\theta\delta N^{3/5}(\log N)^{-2/5}`$ with $`\frac12<\theta\le1`$. Then $`\ell\sim N/M`$, and
@@ -377,7 +377,7 @@ Write $`[P\ Q]`$ for the tree whose root has the subtrees $`P,Q`$ (one may be em
 Let $`G(n)=\min_{|S|=n}B_S(2)`$ and $`G(0)=1`$; here $`n`$ counts internal vertices, so $`G(n)`$ belongs to subtrees with $`n+1`$ leaves. Since $`h([P\ Q])=B_P(2)B_Q(2)`$,
 
 ```math
-h^-_{N+1}=\min_{p+q=N-1}G(p)G(q).\tag{13}
+h^-_{N+1}=\min_{p+q=N-1}G(p)G(q).\qquad\text{(13)}
 ```
 
 We computed $`G(n)`$ for all $`n\le141`$ with the pruning of Section 5 (`programs/g_values.cpp`), and hence $`h^-_m`$ for $`m\le143`$. A *branching* is an internal vertex whose two children are both internal. A branching, or the split at the root, is *balanced* if the sizes of its two subtrees differ by at most $`1`$; the difference is the same

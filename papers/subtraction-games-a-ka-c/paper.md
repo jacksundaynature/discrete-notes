@@ -19,7 +19,7 @@ k=2m,\qquad K=k+1,\qquad c=Kaq+ja+s\quad(0\le j\le k,\ 0\le s<{}a).
 **Theorem 1.** *Let $`m\ge2`$ and $`a\ge1`$. Let $`N=a/\gcd(a,s)`$, with $`N=1`$ for $`s=0`$, let $`T=N(N+m)`$, and let*
 
 ```math
-\frac ca\ \ge\ 2\bigl((T+1)(K+1)+(m+8)K\bigr).\tag{1}
+\frac ca\ \ge\ 2\bigl((T+1)(K+1)+(m+8)K\bigr).\qquad\text{(1)}
 ```
 
 *Then $`\ell\le(T+3)c`$, and $`p`$ is given by the following table.*
@@ -55,7 +55,7 @@ Section 7 gives the whole sequence as a word. So the slope of $`\ell`$ in $`c`$ 
 Write $`n=ya+x`$ with $`0\le x<a`$, and $`G_x(y)=g(ya+x)`$. We call $`G_x`$ the *column* $`x`$. The moves $`a`$ and $`b`$ lead to $`y-1`$ and $`y-k`$ in the same column. The move $`c`$ leads to column $`x'=(x-s)\bmod a`$, at the place $`y-e_x`$, where $`a e_x=c+x'-x`$; so $`e_x=\lfloor c/a\rfloor`$ for $`x\ge s`$ and $`e_x=\lfloor c/a\rfloor+1`$ for $`x<s`$. Hence
 
 ```math
-G_x(y)=\mathop{\mathrm{mex}}\nolimits\lbrace G_x(y-1),\,G_x(y-k),\,u(y)\rbrace,\qquad u(y)=G_{x'}(y-e_x),\tag{2}
+G_x(y)=\mathop{\mathrm{mex}}\nolimits\lbrace G_x(y-1),\,G_x(y-k),\,u(y)\rbrace,\qquad u(y)=G_{x'}(y-e_x),\qquad\text{(2)}
 ```
 
 where terms with negative arguments are left out. We call $`u`$ the *input* of the column.
@@ -229,7 +229,7 @@ We also give a class to the particles that are dead from the start, as in this l
 Let $`n_O`$, $`n_S`$ be the numbers of particles of the two classes, so $`n_O+n_S=a`$, and let $`\Lambda_O`$, $`\Lambda_S`$ be the sums of their lives after turn 0. For each column we write down a word: first the class of the visitor in turn 0, and then the classes of the visitors that arrive alive in the turns $`t\ge1`$, including a visitor that dies in this visit. The sign before a visit is given by the preceding letter of the word. So the total loss of class O is the number of factors SO in all these words, and the total loss of class S is the number of factors OS. In one word, the number of factors SO minus the number of factors OS is $`[\text{last letter O}]-[\text{first letter O}]`$. We stop after a large number of turns and sum over the columns. The number of words with first letter O is $`n_O`$. Let $`z`$ be the number of words with last letter O. Then
 
 ```math
-\text{loss}_O-\text{loss}_S=z-n_O .\tag{3}
+\text{loss}_O-\text{loss}_S=z-n_O .\qquad\text{(3)}
 ```
 
 - If class S survives, then $`\text{loss}_O=\Lambda_O`$, $`\text{loss}_S<\Lambda_S`$, and $`z=0`$. So $`\Lambda_S>\Lambda_O+n_O`$.

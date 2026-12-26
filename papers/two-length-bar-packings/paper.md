@@ -232,7 +232,7 @@ Every such combination already occurs for $`a=11`$. To see this, shorten every g
 \Phi_{a,b}(p)=\varphi_0(p)+\frac ra\psi(p)-\frac rb\psi(\mathrm{TR}\,p),
 \qquad\text{and}\qquad
 \Phi_{b,a}(\mathrm{TR}\,p)=-\Phi_{a,b}(p).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The second equation holds because $`\varphi_0(\mathrm{TR}(p))=-\varphi_0(p)`$ and TR is its own inverse.
@@ -241,7 +241,7 @@ The second equation holds because $`\varphi_0(\mathrm{TR}(p))=-\varphi_0(p)`$ an
 
 ```math
 0\le\frac1a\sum_{z\in Q}f(z)+\frac1b\sum_{z\in Q'}f'(z).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 For fixed $`a`$ and $`b`$ there are finitely many states, so all functions in $`f`$ and $`f'`$ are bounded by a number that depends only on $`a`$ and $`b`$. If such a function is summed over $`Q`$ and over a translate of $`Q`$ by a fixed vector, the two sums differ by $`O(N)`$. We go through the parts of (2).

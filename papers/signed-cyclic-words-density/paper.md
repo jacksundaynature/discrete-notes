@@ -13,7 +13,7 @@ A cyclic word of $`\ell`$ odd integers changes by $`u_n\to u_n+\mathrm{sgn}\,u_{
 The rule is
 
 ```math
-u_n\ \to\ u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n\qquad(n\in\mathbb Z/\ell)\tag{1.1}
+u_n\ \to\ u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n\qquad(n\in\mathbb Z/\ell)\qquad\text{(1.1)}
 ```
 
 on words of $`\ell\ge2`$ odd integers, all entries at once. We write $`u_n=s_n(1+2e_n)`$ with $`s_n=\pm1`$ and the *excess* $`e_n\ge0`$, and $`\sigma=\sum u_n`$, which does not change. If $`|\sigma|\lt\ell`$, the word becomes a word $`w`$ of signs, the *final word*, which has both signs ([67], Lemma 2.1). Let $`\mathrm{ch}(w)`$ be the number of $`n\in\mathbb Z/\ell`$ with $`w_n\ne w_{n+1}`$.
@@ -29,7 +29,7 @@ We write $`\mathbb E[X;A]`$ for the mean of $`X`$ times the indicator of the eve
 **Theorem 1.** *Let $`|\mu|\lt1`$ and*
 
 ```math
-D=2\rho(1-\rho)\,\frac{(1-P)(1-Q)}{1+PQ}.\tag{1.2}
+D=2\rho(1-\rho)\,\frac{(1-P)(1-Q)}{1+PQ}.\qquad\text{(1.2)}
 ```
 
 *There are $`\omega\lt1`$ and $`C`$, which depend on $`a,P,Q`$, such that for all $`\ell\ge2`$&#8203;*
@@ -57,7 +57,7 @@ Define
 One of the numbers $`p,q`$ may be $`1`$ or larger. The numbers $`y/(1-P)`$ and $`1/(y(1-Q))`$ have the ratio $`\eta`$, so they are $`ga`$ and $`gb`$. The letter $`u_n=1+2e`$ has the probability $`g^{-1}yP^e=g^{-1}y^{1+2e}p^e`$, and $`u_n=-(1+2e)`$ has the probability $`g^{-1}y^{-(1+2e)}q^e`$. So a start word has the probability $`g^{-\ell}y^{\sigma}p^{J_+}q^{J_-}`$, where $`J_+`$ and $`J_-`$ are the sums of the excesses at the places with $`s_n=+1`$ and $`s_n=-1`$. If its final word is $`w`$, then $`\sigma`$ is the sum $`\sigma(w)`$ of the letters of $`w`$. Hence, with the generating function $`\Gamma(w)=\sum p^{J_+}q^{J_-}`$ over all start words with the final word $`w`$,
 
 ```math
-\mathbb P(\text{the final word is }w)=g^{-\ell}\,y^{\sigma(w)}\,\Gamma(w).\tag{2.1}
+\mathbb P(\text{the final word is }w)=g^{-\ell}\,y^{\sigma(w)}\,\Gamma(w).\qquad\text{(2.1)}
 ```
 
 By Theorem A of [71], $`\Gamma(w)`$ is the trace of the product of the steps $`X_{w_n\to w_{n+1}}`$ around the cycle, where
@@ -83,7 +83,7 @@ H(x)=\begin{pmatrix}y\hat X_+&x\hat T\\x\hat T&y^{-1}\hat X_-\end{pmatrix},\qqua
 For real $`x`$ the operator $`H(x)`$ is bounded and self-adjoint. $`R`$ is of trace class, since $`\hat T`$ is. When we expand $`H(x)^\ell-H_0^\ell`$ into products of blocks, the terms of the trace are the words $`w\in\lbrace+,-\rbrace^\ell`$ that contain both signs. Each term contains $`\hat T`$, so it is of trace class, and the values in (2.1) are finite. We get, for $`x\ge0`$,
 
 ```math
-\mathbb E\big[x^{\mathrm{ch}(w)};\,|\sigma|\lt\ell\big]=\sum_{w\text{ with both signs}}x^{\mathrm{ch}(w)}\,\mathbb P(\text{the final word is }w)=g^{-\ell}\,\mathrm{tr}\big(H(x)^\ell-H_0^\ell\big).\tag{2.2}
+\mathbb E\big[x^{\mathrm{ch}(w)};\,|\sigma|\lt\ell\big]=\sum_{w\text{ with both signs}}x^{\mathrm{ch}(w)}\,\mathbb P(\text{the final word is }w)=g^{-\ell}\,\mathrm{tr}\big(H(x)^\ell-H_0^\ell\big).\qquad\text{(2.2)}
 ```
 
 The start words with $`|\sigma|\ge\ell`$ do not occur in (2.2).
@@ -93,7 +93,7 @@ The start words with $`|\sigma|\ge\ell`$ do not occur in (2.2).
 Let $`h_n(\alpha,\beta)=\sum_k{n\brack k}_t\alpha^k\beta^{n-k}`$ be the homogeneous Rogers–Szegő polynomials. With $`(z;t)_\infty=\prod_{i\ge0}(1-zt^i)`$ we have
 
 ```math
-\sum_{n\ge0}\frac{h_n(\alpha,\beta)}{(t)_n}z^n=\frac1{(\alpha z;t)_\infty(\beta z;t)_\infty},\qquad h_{n+1}=(\alpha+\beta)h_n-\alpha\beta(1-t^n)h_{n-1}.\tag{3.1}
+\sum_{n\ge0}\frac{h_n(\alpha,\beta)}{(t)_n}z^n=\frac1{(\alpha z;t)_\infty(\beta z;t)_\infty},\qquad h_{n+1}=(\alpha+\beta)h_n-\alpha\beta(1-t^n)h_{n-1}.\qquad\text{(3.1)}
 ```
 
 Let $`\kappa_+=p\eta^2`$, $`\kappa_-=q\eta^{-2}`$ and
@@ -117,13 +117,13 @@ By *the exchange of the signs* we mean the exchange of $`(a,P,p,y,\eta,\mu,\kapp
 The first component of $`H\psi=g\psi`$, multiplied by $`(1-t)y^{-1}p^{n/2}(t)_n^{1/2}`$, is
 
 ```math
-(1+p)\varphi_+(n)+\varphi_+(n+1)+p(1-t^n)\varphi_+(n-1)+(1-t)\,y^{-1}p^n\varphi_-(n)=(1-t)\,g\,y^{-1}\varphi_+(n).\tag{3.2}
+(1+p)\varphi_+(n)+\varphi_+(n+1)+p(1-t^n)\varphi_+(n-1)+(1-t)\,y^{-1}p^n\varphi_-(n)=(1-t)\,g\,y^{-1}\varphi_+(n).\qquad\text{(3.2)}
 ```
 
 Let $`a'=1-P=1-pY`$ and $`b'=Y(1-Q)=Y-q`$. Then $`\eta=b'/a'`$ and $`a'+pb'=1-t`$, and
 
 ```math
-(1-t)\,\frac gy=(a'+pb')\Big(\frac1{a'}+\frac1{b'}\Big)=1+p+p\eta+\frac1\eta .\tag{3.3}
+(1-t)\,\frac gy=(a'+pb')\Big(\frac1{a'}+\frac1{b'}\Big)=1+p+p\eta+\frac1\eta .\qquad\text{(3.3)}
 ```
 
 By (3.1), where $`\alpha\beta=pt`$, we have $`\varphi_+(n+1)=(p\eta+t/\eta)\varphi_+(n)-pt(1-t^n)\varphi_+(n-1)`$. We put this and (3.3) into (3.2) and divide by $`(1-t)/\eta`$. There remains
@@ -159,7 +159,7 @@ This is classical; it goes back to Rogers. We give a short proof.
 *Proof.* The series converges absolutely by the bound for $`h_n`$ in the proof of Lemma 2. So it is enough to prove the identity for power series in $`s`$. By (3.1) we have $`h_n(\gamma,\delta)-h_n(\gamma,t\delta)=\delta(1-t^n)h_{n-1}(\gamma,\delta)`$, and the same with $`\gamma`$ and $`\delta`$ exchanged. So
 
 ```math
-\gamma\big(F(\gamma,\delta)-F(\gamma,t\delta)\big)=\delta\big(F(\gamma,\delta)-F(t\gamma,\delta)\big).\tag{4.1}
+\gamma\big(F(\gamma,\delta)-F(\gamma,t\delta)\big)=\delta\big(F(\gamma,\delta)-F(t\gamma,\delta)\big).\qquad\text{(4.1)}
 ```
 
 For the coefficients $`F_{km}`$ of $`\gamma^k\delta^m`$ this says $`(1-t^m)F_{k-1,m}=(1-t^k)F_{k,m-1}`$ for $`k,m\ge1`$. So $`F`$ is determined by (4.1) and by $`F(\gamma,0)=1/\big((\alpha\gamma s;t)_\infty(\beta\gamma s;t)_\infty\big)`$. The right side $`G`$ of the lemma has the same value for $`\delta=0`$. It satisfies (4.1), because $`\frac{G(t\gamma,\delta)}{G(\gamma,\delta)}=\frac{(1-\alpha\gamma s)(1-\beta\gamma s)}{1-\alpha\beta\gamma\delta s^2}`$, in the same way for $`\delta`$, and
@@ -195,7 +195,7 @@ and therefore
 With $`y/g=a(1-P)`$ we get
 
 ```math
-\frac{\langle\psi,R\psi\rangle}{g\|\psi\|^2}=\frac{2S}{g(N_++N_-)}=\frac{2a(1-P)}{\eta(1+t)}\cdot\frac{(1-Q)(1-\mu^2)}{4b}=\frac{(1-P)(1-Q)(1-\mu^2)}{2(1+PQ)}=D.\tag{4.2}
+\frac{\langle\psi,R\psi\rangle}{g\|\psi\|^2}=\frac{2S}{g(N_++N_-)}=\frac{2a(1-P)}{\eta(1+t)}\cdot\frac{(1-Q)(1-\mu^2)}{4b}=\frac{(1-P)(1-Q)(1-\mu^2)}{2(1+PQ)}=D.\qquad\text{(4.2)}
 ```
 
 ## 5 Proof of Theorem 1

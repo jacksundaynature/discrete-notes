@@ -61,7 +61,7 @@ Scale time so that $`\mu=1`$. Fix a snapshot rule. The pair (occupancy, snapshot
 The flow out of the set of states with no busy server is $`ap_0`$, because each arrival is then accepted. The flow into it is $`p_1`$. So $`p_1=ap_0`$ and $`p_0=1/(1+a+u)`$. The rate of accepted jobs is that of departures, $`a(1-B)=p_1+2p_2`$. Hence
 
 ```math
-B=1-\frac{a+2u}{a(1+a+u)},\tag{1}
+B=1-\frac{a+2u}{a(1+a+u)},\qquad\text{(1)}
 ```
 
 which strictly decreases in $`u`$, because the derivative of $`(a+2u)/(1+a+u)`$ has the sign of $`2(1+a)-a\gt0`$. So we have to make $`u`$ large.
@@ -69,13 +69,13 @@ which strictly decreases in $`u`$, because the derivative of $`(a+2u)/(1+a+u)`$ 
 Let $`n_{00},n_{10},n_{01},n_{11}`$ be the probabilities that both servers are busy at the next observation, given the state seen at the present one. The observations are a Poisson process that is independent of the past, so they see the stationary distribution, and
 
 ```math
-p_2=p_0n_{00}+p_{10}n_{10}+p_{01}n_{01}+p_2n_{11},\qquad p_{10}+p_{01}=ap_0.\tag{2}
+p_2=p_0n_{00}+p_{10}n_{10}+p_{01}n_{01}+p_2n_{11},\qquad p_{10}+p_{01}=ap_0.\qquad\text{(2)}
 ```
 
 Between two observations the servers get independent Poisson streams of rates $`\alpha_1`$ and $`\alpha_2`$ with $`\alpha_1+\alpha_2=a`$, which depend on the snapshot. A server with stream $`\alpha`$ is busy after the time $`t`$ with probability
 
 ```math
-f_t(\alpha)=\frac\alpha{1+\alpha}\bigl(1-e^{-(1+\alpha)t}\bigr),\qquad g_t(\alpha)=1-\frac{1-e^{-(1+\alpha)t}}{1+\alpha},\tag{3}
+f_t(\alpha)=\frac\alpha{1+\alpha}\bigl(1-e^{-(1+\alpha)t}\bigr),\qquad g_t(\alpha)=1-\frac{1-e^{-(1+\alpha)t}}{1+\alpha},\qquad\text{(3)}
 ```
 
 if it was idle or busy, respectively, at time 0. The time to the next observation is exponential with rate $`r`$, so $`e^{-ct}`$ has the mean $`r/(r+c)`$.
@@ -85,7 +85,7 @@ if it was idle or busy, respectively, at time 0. The time to the next observatio
 **One server seen busy.** Let the server seen idle be used with probability $`\theta=1/2+h`$, and let $`n_1(\theta)`$ be the probability that both are busy at the next observation. By symmetry this is the same function for $`n_{10}`$ and $`n_{01}`$. By (2),
 
 ```math
-u\le\frac{n_{00}+a\max_\theta n_1(\theta)}{1-n_{11}},\tag{4}
+u\le\frac{n_{00}+a\max_\theta n_1(\theta)}{1-n_{11}},\qquad\text{(4)}
 ```
 
 where $`n_{00},n_{11}`$ belong to the fair coin. A $`\theta`$-rule with the best $`\theta`$ has equality. So the best snapshot rule is a $`\theta`$-rule.
@@ -106,13 +106,13 @@ For $`n_1`$ one uses the streams $`\alpha_1=(1/2-h)a`$ for the server seen busy 
 
 ```math
 u=\frac{a^2}4+\frac{a^2h\,\bigl(rM-2a(r+2)h\bigr)}{M^2-4a^2h^2}
-=\frac{a^2}4+\frac a2\cdot\frac{z\,(r-(r+2)z)}{1-z^2}.\tag{5}
+=\frac{a^2}4+\frac a2\cdot\frac{z\,(r-(r+2)z)}{1-z^2}.\qquad\text{(5)}
 ```
 
 With $`r=w^2-1`$ this is
 
 ```math
-u=\frac{a\,(a+(w-1)^2)}4-\frac a4\cdot\frac{\bigl((w-1)-(w+1)z\bigr)^2}{1-z^2},\tag{6}
+u=\frac{a\,(a+(w-1)^2)}4-\frac a4\cdot\frac{\bigl((w-1)-(w+1)z\bigr)^2}{1-z^2},\qquad\text{(6)}
 ```
 
 because $`(w-1)^2(1-z^2)-2z(w^2-1-(w^2+1)z)=((w-1)-(w+1)z)^2`$.

@@ -13,7 +13,7 @@ Let $`u`$ be a cyclic word of $`\ell`$ odd integers. In one step all entries cha
 Let $`\ell\ge2`$, and let $`u=(u_n)_{n\in\mathbb Z/\ell}`$ be a word of odd integers. In one step all entries change at once:
 
 ```math
-u_n\ \to\ u_n+\mathop{\mathrm{sgn}}\nolimits{}u_{n+1}-\mathop{\mathrm{sgn}}\nolimits{}u_n .\tag{1}
+u_n\ \to\ u_n+\mathop{\mathrm{sgn}}\nolimits{}u_{n+1}-\mathop{\mathrm{sgn}}\nolimits{}u_n .\qquad\text{(1)}
 ```
 
 The entries remain odd, and $`\sigma=\sum u_n`$ does not change. **We always assume $`|\sigma|\lt\ell`$.** Then $`u`$ has both signs, because otherwise $`|\sigma|\ge\ell`$. We write $`u_n=s_n(1+2e_n)`$ with the *sign* $`s_n=\pm1`$ and the *excess* $`e_n\ge0`$. Let $`J_+`$ and $`J_-`$ be the sums of the $`e_n`$ over the places with $`s_n=+1`$ and with $`s_n=-1`$. After finitely many steps all excess is $`0`$ (Lemma 2.1). The *final word* $`w`$ is then a word of signs, taken in a moving frame, see Section 2. We ask for the number of start words with a given $`w`$, $`J_+`$ and $`J_-`$.
@@ -282,7 +282,7 @@ since $`j\le2`$, so that $`r+j-2`$ takes each value $`\ge0`$ once. Finally $`\su
 We consider integers $`x_i`$, $`i\in\mathbb Z`$, with $`x_{i+K}=x_i+\ell`$, where $`K\ge2`$ is even. We call the sequence *admissible* if
 
 ```math
-0\lt S\lt\ell,\qquad S:=\sum_{i\text{ even},\ 0\le i\lt K}(x_i-x_{i-1}).\tag{2}
+0\lt S\lt\ell,\qquad S:=\sum_{i\text{ even},\ 0\le i\lt K}(x_i-x_{i-1}).\qquad\text{(2)}
 ```
 
 For $`K\ge4`$ a *reduction at $`i`$&#8203;* is possible if $`x_i\ge x_{i+1}\lt x_{i+2}`$. It deletes the places $`i,i+1`$ (modulo $`K`$) and replaces $`x_{i+2}`$ by $`x_i-x_{i+1}+x_{i+2}`$, which keeps the place $`i+2`$. So $`K`$ falls by $`2`$.
@@ -520,7 +520,7 @@ Let $`F=\mathbb Q(t)`$ and let $`\mathcal B:F[\eta]\to F[\zeta]`$ be the linear 
 In the proof of Theorem 9.3 this polynomial is called $`S(\zeta)`$, for $`u=(1-t)^2`$. There it is shown: with $`\eta=s+s^{-1}`$ and $`\zeta=s+ts^{-1}`$,
 
 ```math
-Y(\eta)=S(\zeta)+s^{-1}W,\qquad W\text{ a Laurent polynomial in }s\text{ with }W(s)=W(s^{-1}),\tag{3}
+Y(\eta)=S(\zeta)+s^{-1}W,\qquad W\text{ a Laurent polynomial in }s\text{ with }W(s)=W(s^{-1}),\qquad\text{(3)}
 ```
 
 for $`Y=\eta^d`$, $`S=\mathcal B\eta^d`$; and the recurrence for the coefficients there shows that for given $`Y`$ there is only one pair $`(S,W)`$ with (3). By linearity, for each polynomial $`Y`$: *if (3) holds with some polynomial $`S`$ and some symmetric $`W`$, then $`S=\mathcal BY`$.*
@@ -554,7 +554,7 @@ The coefficients of $`cY(c)`$ are symmetric under $`s\leftrightarrow s^{-1}`$. S
 Write $`H_n(x)=\sum_{i}\alpha_{n,i}x^{n-2i}`$ with $`\alpha_{n,i}\in\mathbb Z[t]`$, $`\alpha_{n,0}=1`$, and $`\alpha_{n,i}=0`$ for $`i\gt n/2`$. By induction on $`n`$, $`h_n(x)=\sum_i\alpha_{n,i}t^ix^{n-2i}`$: each application of the second term of the recurrence lowers the degree by $`2`$ and brings one factor $`t`$. So Lemma 10.4 says, for the coefficient of $`\zeta^{n-2j}`$,
 
 ```math
-\sum_{i+m=j}\alpha_{n,i}\,(1-t)^{2m}\,c_m(n-2i)=t^j\alpha_{n,j}\qquad(0\le j\le n/2).\tag{4}
+\sum_{i+m=j}\alpha_{n,i}\,(1-t)^{2m}\,c_m(n-2i)=t^j\alpha_{n,j}\qquad(0\le j\le n/2).\qquad\text{(4)}
 ```
 
 Let $`R=\mathbb Z[[p,q]][u]`$; $`1-t`$ is invertible in it. For $`k\in\mathbb Z/2\rho`$ let $`P^{(k)}_n\in R[z]`$ be the monic polynomials with
@@ -566,7 +566,7 @@ P^{(k)}_n=\sum_i\alpha_{n,i}\Big(\frac{u\theta_k}{(1-t)^2}\Big)^i(z-\gamma_k)^{n
 From the recurrence of the $`H_n`$ we get, with $`P^{(k)}_{-1}=0`$,
 
 ```math
-(z-\gamma_k)\,P^{(k)}_n=P^{(k)}_{n+1}+\frac{u\theta_k(1-t^n)}{(1-t)^2}\,P^{(k)}_{n-1}.\tag{5}
+(z-\gamma_k)\,P^{(k)}_n=P^{(k)}_{n+1}+\frac{u\theta_k(1-t^n)}{(1-t)^2}\,P^{(k)}_{n-1}.\qquad\text{(5)}
 ```
 
 By Theorem 9.4 the block $`k`$ of the start word, with the factor $`u^m`$ if it contains $`2m+1`$ runs, gives the operator $`C_k=\sum_mu^mC_k^{(m)}`$ on polynomials in $`z`$, which is composed of two maps: first the multiplication of $`h(z)`$ by $`z^{\kappa_k-1}`$, then the linear map

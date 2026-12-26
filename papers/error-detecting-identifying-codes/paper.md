@@ -60,7 +60,7 @@ Now we count.
 Take $`\frac47`$ of (b) and $`\frac17`$ of (c). This gives $`s_0\ge\frac27s_1+\frac57s_2`$, and therefore
 
 ```math
-|S|=s_0+s_1+s_2\ \ge\ \tfrac97s_1+\tfrac{12}7s_2\ =\ \tfrac67(s_1+2s_2)+\tfrac37s_1. \tag{e}
+|S|=s_0+s_1+s_2\ \ge\ \tfrac97s_1+\tfrac{12}7s_2\ =\ \tfrac67(s_1+2s_2)+\tfrac37s_1. \qquad\text{(e)}
 ```
 
 With (a) and (d) we get
@@ -153,7 +153,7 @@ The lists are in `data/periodic_codes.json`. Jean and Seo have codes with the de
 **Certificates.** A certificate consists of integers $`D>0`$ and $`L`$ and two integer-valued functions $`g_x,g_y`$. The function $`g_x`$ is defined on patterns of the $`(w-1)\times h`$ window, and $`g_y`$ on patterns of the $`w\times(h-1)`$ window. For a pattern $`p`$, let $`p^{\mathrm l},p^{\mathrm r}`$ be its restrictions to the first and the last $`w-1`$ columns, and $`p^{\mathrm b},p^{\mathrm t}`$ its restrictions to the first and the last $`h-1`$ rows, all moved to the origin. In the files, an entry of $`g_x`$ or $`g_y`$ that is not listed is zero. The certificate states that
 
 ```math
-D\,|p|+g_x(p^{\mathrm l})-g_x(p^{\mathrm r})+g_y(p^{\mathrm b})-g_y(p^{\mathrm t})\ \ge\ L\qquad\text{for every valid pattern }p. \tag{1}
+D\,|p|+g_x(p^{\mathrm l})-g_x(p^{\mathrm r})+g_y(p^{\mathrm b})-g_y(p^{\mathrm t})\ \ge\ L\qquad\text{for every valid pattern }p. \qquad\text{(1)}
 ```
 
 **Proposition 3.** If (1) holds, then every DET:IC satisfies $`\liminf_{r\to\infty}|S\cap B_r|/|B_r|\ge L/(DN)`$.

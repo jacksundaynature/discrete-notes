@@ -18,7 +18,7 @@ One vertex of a connected graph is occupied. In each step a uniformly random ver
 Let $`G`$ be a connected graph with $`n`$ vertices and $`N=n-1`$. For a set $`S`$ of occupied vertices let $`A(S)=\sum_{v\in S}o_S(v)/d(v)`$, where $`o_S(v)`$ is the number of neighbours of $`v`$ outside $`S`$. In an *admissible order* $`v_1,\dots,v_n`$ each $`v_k`$ with $`k\ge2`$ has an earlier neighbour. The *rate* of stage $`k`$ is $`A_k=A(\lbrace v_1,\dots,v_k\rbrace)`$, $`1\le k\le N`$. We say that (II) *holds for an order* if
 
 ```math
-\prod_{k\in\mathcal J}A_k\ge\frac{j!}{N^j}\qquad\text{for every set }\mathcal J\text{ of }j\text{ stages}. \tag{1.1}
+\prod_{k\in\mathcal J}A_k\ge\frac{j!}{N^j}\qquad\text{for every set }\mathcal J\text{ of }j\text{ stages}. \qquad\text{(1.1)}
 ```
 
 Statement (II) of [C] for $`G`$ is that this is true for every admissible order. It implies $`T(G,v)\le n(n-1)H_{n-1}`$ for the mean colonization time from any vertex $`v`$ [C, Lemma 2.2].
@@ -38,7 +38,7 @@ Let $`G`$ be $`K_{s,s}`$ with pendant leaves. The $`2s`$ vertices of $`K_{s,s}`$
 Fix a core-by-core order. Number the cores $`1,\dots,m`$, $`m=2s`$, in the order in which they are occupied. Core $`k`$ has $`l_k`$ leaves and degree $`d_k=s+l_k`$. Let $`c_k`$ and $`g_k`$ be the numbers of cores after $`k`$ on the *opposite* side and on the *same* side as $`k`$, and let $`q_k`$ be the number of cores before $`k`$ on the opposite side. So $`c_k+q_k=s`$. Let $`\rho_k`$ be the rate when the cores $`1,\dots,k`$ and all their leaves are occupied. A full star contributes only through empty cores, so
 
 ```math
-\rho_k=c_k\sum_{\substack{i\le k\\ \text{same side as }k}}\frac1{d_i}+g_k\sum_{\substack{i<{}k\\ \text{opposite side}}}\frac1{d_i}. \tag{2.1}
+\rho_k=c_k\sum_{\substack{i\le k\\ \text{same side as }k}}\frac1{d_i}+g_k\sum_{\substack{i<{}k\\ \text{opposite side}}}\frac1{d_i}. \qquad\text{(2.1)}
 ```
 
 Put $`\kappa_k=d_k\rho_k`$. While the leaves at $`k`$ are being occupied, the rates are $`(r+\kappa_k)/d_k`$ with $`r=l_k,\dots,1`$ empty leaves. The next core is occupied at the rate $`\rho_k`$, which is the same expression for $`r=0`$. For the last core $`\rho_m=0`$, and there is no such stage. These are all $`N=\sum_kl_k+2s-1`$ stages.
@@ -46,13 +46,13 @@ Put $`\kappa_k=d_k\rho_k`$. While the leaves at $`k`$ are being occupied, the ra
 Fix $`1\le j\le N`$ and put $`x=j/N`$, $`w=xs`$, $`y_k=xd_k=w+xl_k`$. Then $`0<x\le1`$, $`y_k\ge w`$ and
 
 ```math
-j=xN=\sum_k(y_k-w)+2w-x. \tag{2.2}
+j=xN=\sum_k(y_k-w)+2w-x. \qquad\text{(2.2)}
 ```
 
 Let $`\ln^+t=\max(0,\ln t)`$, and let $`C=\sum\ln^+(x/A)`$, where $`A`$ runs over the rates of all $`N`$ stages. If
 
 ```math
-C\le j\ln j-\ln j!, \tag{2.3}
+C\le j\ln j-\ln j!, \qquad\text{(2.3)}
 ```
 
 then (1.1) holds for all sets $`\mathcal J`$ of $`j`$ stages, because $`\sum_{k\in\mathcal J}\ln(x/A_k)\le C`$ and $`x^j\,j!/j^j=j!/N^j`$. So it is enough to prove (2.3). We have
@@ -98,19 +98,19 @@ Let $`\lambda=\max(1,w)`$, and let $`z`$ be the last core on the side that does 
 There are no other payments. Let $`R_k`$ be the sum that $`k`$ receives and $`p_k`$ the sum that $`k`$ pays, and let $`\mathrm{net}_k=\mathrm{cost}_k+p_k-R_k`$. The core $`z`$ receives nothing, and $`m`$ neither pays nor receives. The payments cancel, so
 
 ```math
-C=\sum_{k<{}m}\mathrm{net}_k+L_m. \tag{3.1}
+C=\sum_{k<{}m}\mathrm{net}_k+L_m. \qquad\text{(3.1)}
 ```
 
 *What $`i`$ pays.* The cores $`k`$ that receive from $`i`$ are after $`i`$, on the opposite side, and not the last one there. Their numbers $`g_k`$ are different elements of $`\lbrace1,\dots,c_i-1\rbrace`$. So
 
 ```math
-p_i\le G_{c_i-1}(y_i/\lambda),\qquad\text{and }p_i=0\text{ if }c_i=0. \tag{3.2}
+p_i\le G_{c_i-1}(y_i/\lambda),\qquad\text{and }p_i=0\text{ if }c_i=0. \qquad\text{(3.2)}
 ```
 
 *What $`k`$ receives.* Let $`q=q_k\ge1`$, and for the cores $`i<k`$ on the opposite side let $`\theta_i=g_ky_k/y_i`$ and $`\tau=\sum_i\theta_i`$. By (2.1), $`\kappa_k\ge c_k+\tau`$. The payment of $`i`$ is $`\ln^+(y_k/(\lambda\theta_i))`$, a convex function of $`\theta_i>0`$. So by Jensen's inequality
 
 ```math
-R_k\ge q\ln^+\frac{q\,y_k}{\lambda\tau}. \tag{3.3}
+R_k\ge q\ln^+\frac{q\,y_k}{\lambda\tau}. \qquad\text{(3.3)}
 ```
 
 If $`q_k=0`$, then $`R_k=0`$, and we put $`\tau=0`$.
@@ -140,7 +140,7 @@ If $`q_k=0`$, then $`R_k=0`$, and we put $`\tau=0`$.
 *Case $`w>1`$.* Then $`\lambda=w`$. Put $`\zeta=y/w\ge1`$. First let $`\rho_k<x`$. By (3.2) and (3.3), and since $`\kappa_k\ge c+\tau`$, it is enough to show
 
 ```math
-\sum_{r\ge0}\Bigl[\ln^+\frac{w\zeta}{r+c}-\ln^+\frac{w\zeta}{r+c+\tau}\Bigr]+\bigl[G_{c-1}(w\zeta)-G_{c-1}(\zeta)\bigr]+q\ln^+\frac{q\zeta}\tau\ \ge\ G(w), \tag{3.4}
+\sum_{r\ge0}\Bigl[\ln^+\frac{w\zeta}{r+c}-\ln^+\frac{w\zeta}{r+c+\tau}\Bigr]+\bigl[G_{c-1}(w\zeta)-G_{c-1}(\zeta)\bigr]+q\ln^+\frac{q\zeta}\tau\ \ge\ G(w), \qquad\text{(3.4)}
 ```
 
 where the last term on the left is replaced by $`0`$ if $`q=0`$. For fixed $`w`$, $`c`$, $`\tau`$ each of the three terms does not decrease in $`\zeta`$, by the fact above; for the second term note that $`\ln^+(w\zeta/r)-\ln^+(\zeta/r)`$ has the form in the fact with $`e=r/w`$ and $`f=r`$. So we may take $`\zeta=1`$. There $`G_{c-1}(1)=0`$, and the first and the second term together are $`G(w)-\sum_{r\ge0}\ln^+\frac w{r+c+\tau}`$. So (3.4) is Lemma 3.1.
@@ -209,7 +209,7 @@ By Lemma 2.1, the sum of $`E(y_k)`$ over the $`k\in I`$ on one side is less than
 Let $`I`$ now be the union of the two sets in Lemma 3.4, let $`I_0=I\setminus\lbrace z\rbrace`$, and let $`T`$ be the set of the cores $`k\ne z,m`$ with $`c_k=0`$. A core of $`T`$ pays nothing, so $`I_0`$ and $`T`$ are disjoint. If $`z\notin I`$, then $`\mathrm{net}_z\le0`$. By (3.1) and Lemma 3.2
 
 ```math
-C\le\sum_{k\in I_0}[G(y_k)-G(w)]+\sum_{k\in T}[P(y_k)-P(w)]+\mathrm{net}_z+L_m. \tag{4.1}
+C\le\sum_{k\in I_0}[G(y_k)-G(w)]+\sum_{k\in T}[P(y_k)-P(w)]+\mathrm{net}_z+L_m. \qquad\text{(4.1)}
 ```
 
 We use two inequalities that are proved in Section 5.
@@ -265,7 +265,7 @@ M\ln\frac Y{Y-\varepsilon}\le\frac{Y\varepsilon}{Y-\varepsilon}=\varepsilon+\fra
 Together,
 
 ```math
-P(Y-\varepsilon)-G(y_1)-G(y_2)\ge\gamma(n_1,n_2)-\varepsilon-\frac{\varepsilon^2+\frac18}{Y-\varepsilon}. \tag{5.1}
+P(Y-\varepsilon)-G(y_1)-G(y_2)\ge\gamma(n_1,n_2)-\varepsilon-\frac{\varepsilon^2+\frac18}{Y-\varepsilon}. \qquad\text{(5.1)}
 ```
 
 **Proof of (B).** Take $`\varepsilon=\frac12`$. It is enough that the right side of (5.1) is at least $`\frac14`$.
@@ -343,7 +343,7 @@ The payments of Section 3 contain a number $`\lambda`$. The bound (3.2) for the 
 **The payments.** Every core $`i\ne z`$ pays to every later active core $`k\ne z,m`$ on the opposite side the amount
 
 ```math
-\ln^+\frac{y_i}{g_k}-\ln^+\frac{w_i}{g_k}\ge0. \tag{A.1}
+\ln^+\frac{y_i}{g_k}-\ln^+\frac{w_i}{g_k}\ge0. \qquad\text{(A.1)}
 ```
 
 Now $`z`$ neither pays nor receives. Let $`\mathrm{net}_k`$ be $`\mathrm{cost}_k`$ plus what $`k`$ pays minus what it receives. For $`k\ne z,m`$ let
@@ -355,7 +355,7 @@ B_k=G(y_k)-G(w_k)\ \text{ if }c_k\ge1,\qquad B_k=P(y_k)-P(w_k)\ \text{ if }c_k=0
 but $`B_k=0`$ if $`k`$ is not active and pays nothing. These are the bounds of Lemma 3.2. The *deficit* of $`k`$ is $`\max(0,\mathrm{net}_k-B_k)`$. Let $`\Delta_-`$ be the sum of the deficits of the cores before $`z`$, and $`\Delta_+`$ the sum of the deficits of the cores after $`z`$ and before $`m`$. Then
 
 ```math
-C\le\sum_{k\ne z,m}B_k+\Delta_-+\Delta_++\mathrm{cost}_z+L_m. \tag{A.2}
+C\le\sum_{k\ne z,m}B_k+\Delta_-+\Delta_++\mathrm{cost}_z+L_m. \qquad\text{(A.2)}
 ```
 
 ### A.2 What can be proved
@@ -377,7 +377,7 @@ X_g=\ln\frac Hg+G(\alpha)-\sum_{i\ne z}\Bigl[\ln\frac{y_i}g-\ln^+\frac wg\Bigr].
 Here $`y_i>H>g`$. We also use, for integers $`\alpha,n\ge1`$,
 
 ```math
-G(\alpha n)\ge G(n)+nG(\alpha). \tag{A.3}
+G(\alpha n)\ge G(n)+nG(\alpha). \qquad\text{(A.3)}
 ```
 
 Indeed $`q_\alpha=\frac{(\alpha n)!}{(\alpha!)^nn^{\alpha n}}`$ satisfies $`\frac{q_{\alpha+1}}{q_\alpha}=\prod_{i=1}^n\frac{\alpha n+i}{(\alpha+1)n}\le1`$, so $`q_\alpha\le q_1=n!/n^n`$, which is (A.3).
@@ -387,7 +387,7 @@ Indeed $`q_\alpha=\frac{(\alpha n)!}{(\alpha!)^nn^{\alpha n}}`$ satisfies $`\fra
 *Proof of (i).* The core $`k`$ pays nothing, because $`c_k=0`$. If it is not active, then $`\mathrm{net}_k=0`$. Let it be active, and let $`y=y_k=x(\alpha+l)`$ with $`l=l_k`$, $`n=\lfloor y\rfloor`$. The term $`r=0`$ of $`\mathrm{cost}_k`$ is $`\ln(H/g_k)`$, and what $`k`$ receives is the sum in $`X_{g_k}`$. So it is enough that
 
 ```math
-\sum_{r=1}^l\ln^+\frac yr\le P(y)-P(x\alpha)+G(\alpha). \tag{A.4}
+\sum_{r=1}^l\ln^+\frac yr\le P(y)-P(x\alpha)+G(\alpha). \qquad\text{(A.4)}
 ```
 
 *Let $`l\le n-1`$.* The left side does not contain the term $`r=n`$ of $`G(y)`$, so it is at most $`G(y)-\ln\frac yn=P(y)+E(y)-\ln\frac yn`$. With $`t=y-n`$ we have $`E(y)-\ln\frac yn=(n-1)\ln(1+\frac tn)-t\sigma_n\le t\bigl(1-\frac1n-\sigma_n\bigr)\le0`$, since $`\sigma_n\ge1-\frac1{2n}`$. And $`P(x\alpha)\le G(\alpha)`$.
@@ -403,7 +403,7 @@ because the slope of $`P`$ is at least $`\ln2`$ on $`(1,\infty)`$.
 *Proof of (ii), case $`H\ge w`$.* For $`g<H`$ the sum in $`X_g`$ is $`\sum_{i\ne z}\ln\frac{y_i}{\max(g,w)}\ge\sum_{i\ne z}\ln\frac{y_i}H`$. The inequality of the means, applied to the numbers $`H/y_i`$ with sum $`1`$, gives $`\sum_i\ln\frac{y_i}H\ge\alpha\ln\alpha`$, where $`z`$ is included. So
 
 ```math
-X_g\le\ln\frac Hg+G(\alpha)-\alpha\ln\alpha+\ln\frac{y_z}H=\ln\frac{y_z}g-\ln\alpha!\le\ln\frac{y_z}g, \tag{A.5}
+X_g\le\ln\frac Hg+G(\alpha)-\alpha\ln\alpha+\ln\frac{y_z}H=\ln\frac{y_z}g-\ln\alpha!\le\ln\frac{y_z}g, \qquad\text{(A.5)}
 ```
 
 and the sum over $`g<H\le y_z`$ is at most $`G(y_z)`$.
@@ -420,7 +420,7 @@ Keep $`n`$ and $`w`$ fixed and let the $`y_i`$ vary with $`y_i\ge w`$ and $`H\ge
 - *$`H=n`$.* Write $`y_i=n\nu_i`$, $`w=n\omega`$ and $`\nu=\nu_z`$. Then $`\sum_i1/\nu_i=1`$, $`\nu>1`$, $`\omega\le\nu_i`$, and $`\Psi=\Psi_n`$ with
 
 ```math
-\Psi_n=G(n\nu)-G(n)+n\sum_{i\ne z}\ln\frac{\nu_i}\omega-nG(\alpha). \tag{A.6}
+\Psi_n=G(n\nu)-G(n)+n\sum_{i\ne z}\ln\frac{\nu_i}\omega-nG(\alpha). \qquad\text{(A.6)}
 ```
 
 We show $`\Psi_n\ge0`$ under these conditions. If $`\nu\ge\alpha`$, this follows from (A.3), because the sum is not negative. Let $`\nu<\alpha`$. Since $`\sum_{i\ne z}1/\nu_i=1-1/\nu`$ and $`\omega\le\nu`$, the inequality of the means gives $`\sum_{i\ne z}\ln\frac{\nu_i}\omega\ge(\alpha-1)\ln\frac{\alpha-1}{\nu-1}`$. With this in place of the sum, the right side of (A.6) has in $`\nu`$ the slope $`\frac{\lfloor n\nu\rfloor}\nu-\frac{n(\alpha-1)}{\nu-1}\le n-n=0`$ on $`(1,\alpha)`$, and for $`\nu=\alpha`$ it is not negative by (A.3). $`\square`$
@@ -450,23 +450,23 @@ If $`T\ge G(\alpha)`$, then $`\Phi(h)\ge G(h\nu)-G(h)\ge0`$. If $`T<G(\alpha)`$,
 With (A.2) and Proposition A.3, $`C\le P(j)`$ would follow from
 
 ```math
-\sum_{k\ne z,m}B_k+G(y_z)+L_m+\Delta_-\le P(j). \tag{A.7}
+\sum_{k\ne z,m}B_k+G(y_z)+L_m+\Delta_-\le P(j). \qquad\text{(A.7)}
 ```
 
 It would also follow from the two inequalities
 
 ```math
-\mathrm{cost}_z+\Delta_-+\Delta_+\le G(y_z), \tag{A.8}
+\mathrm{cost}_z+\Delta_-+\Delta_+\le G(y_z), \qquad\text{(A.8)}
 ```
 
 ```math
-\sum_{k\ne z,m}B_k+G(y_z)+L_m\le P(j). \tag{A.9}
+\sum_{k\ne z,m}B_k+G(y_z)+L_m\le P(j). \qquad\text{(A.9)}
 ```
 
 A third way is to keep the payments $`\ln^+\frac{y_i}{g_k\lambda}`$ of Section 3, with $`\lambda=\max(1,xb)`$ on both sides and with the deficits defined by $`\mathrm{net}_k`$ for these payments. Then one would need
 
 ```math
-\mathrm{net}_z+\Delta_-+\Delta_+\le G(y_z) \tag{A.10}
+\mathrm{net}_z+\Delta_-+\Delta_+\le G(y_z) \qquad\text{(A.10)}
 ```
 
 together with (A.9). **None of (A.7) to (A.10) holds in general.** In the table $`A(l)`$ and $`B(l)`$ are cores with $`l`$ leaves, an exponent means repetition, and the margin is the right side minus the left side.

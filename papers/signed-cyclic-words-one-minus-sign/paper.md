@@ -15,7 +15,7 @@ A cyclic word of $`\ell`$ odd integers changes by $`u_n\to u_n+\mathrm{sgn}\,u_{
 The rule is
 
 ```math
-u_n\ \to\ u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n\qquad(n\in\mathbb Z/\ell)\tag{1.1}
+u_n\ \to\ u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n\qquad(n\in\mathbb Z/\ell)\qquad\text{(1.1)}
 ```
 
 on words of odd integers, all entries at once. We write $`u_n=s_n(1+2e_n)`$ with $`s_n=\pm1`$ and the *excess* $`e_n\ge0`$. $`J_+`$ and $`J_-`$ are the sums of the $`e_n`$ over the places with $`s_n=+1`$ and $`s_n=-1`$. The sum $`\sigma=\sum u_n`$ does not change. If $`|\sigma|\lt\ell`$, the word becomes a word of signs, the *final word*, which has both signs. More exactly, the letters of the final word are the final signs of the tokens that move around the cycle; see Section 1 of [71] and Lemma 2.1 of [67]. The final words of the rotations of a start word are the rotations of its final word. If the signs of the start word change $`2\rho+2m`$ times around the cycle and those of the final word $`2\rho`$ times, the start word *loses $`m`$ pairs* of runs. A *run* is a maximal sequence of neighbouring places with equal signs.
@@ -41,13 +41,13 @@ A\varepsilon_n=\varepsilon_{n+1},\quad B\varepsilon_n=(1-t^n)\varepsilon_{n-1},\
 A *configuration* is a word $`c=c_1\dots c_L`$ in the letters $`D,E`$. We read its letters as successive steps, so its operator is $`\mathrm{Op}(c)=c_L\cdots c_2c_1`$, with $`c_1`$ on the right. Let
 
 ```math
-W_c=\sum_{m\ge0}u^mW_{c,m}(t)=\frac{\mathrm{tr}\big(\mathrm{Op}(c)\,T\big)}{(1-t)^L}.\tag{1.2}
+W_c=\sum_{m\ge0}u^mW_{c,m}(t)=\frac{\mathrm{tr}\big(\mathrm{Op}(c)\,T\big)}{(1-t)^L}.\qquad\text{(1.2)}
 ```
 
 By Theorem A of [71], with $`t=pq`$, the generating function $`\sum u^mp^{J_+}q^{J_-}`$ of the start words with the final word $`w`$ is
 
 ```math
-\Gamma(w)=\frac1{(1-t)^L}\,\mathrm{tr}\big((E+pD)^L\,T\big)=\sum_cp^{d(c)}\,W_c,\tag{1.3}
+\Gamma(w)=\frac1{(1-t)^L}\,\mathrm{tr}\big((E+pD)^L\,T\big)=\sum_cp^{d(c)}\,W_c,\qquad\text{(1.3)}
 ```
 
 where $`d(c)`$ is the number of letters $`D`$ in $`c`$. For $`u=1`$ we have
@@ -111,7 +111,7 @@ For example $`N_{DE}=t`$ and $`N_{ED}=1`$. For $`m=2`$:
 With $`M=n+i-k`$ and $`r=b-i+k`$ this gives, for $`n,i\ge0`$,
 
 ```math
-[n+b]{n+i\brack k}=[r]{n+i+1\brack k+1}+t^r\,[k+1-r]{n+i\brack k+1}.\tag{3.1}
+[n+b]{n+i\brack k}=[r]{n+i+1\brack k+1}+t^r\,[k+1-r]{n+i\brack k+1}.\qquad\text{(3.1)}
 ```
 
 We begin with $`1={n\brack0}`$, that is $`k=i=0`$, and multiply by the factors $`[n+b]`$, $`b\in\lbrace b_1,\dots,b_m\rbrace`$, in this order: first the $`b\ge1`$, increasing, then the $`b\le0`$, decreasing. Since the path is closed, it passes down from each height between $`0`$ and its maximum. So the values $`b\ge1`$ that occur are $`1,2,\dots`$ up to the maximum, without a gap. In the same way the values $`b\le0`$ that occur are $`0,-1,\dots`$ without a gap. We claim that at each step $`0\le r\le k+1`$ and $`0\le i\le k`$ for all terms with a coefficient other than $`0`$. The bounds for $`i`$ are kept by (3.1).

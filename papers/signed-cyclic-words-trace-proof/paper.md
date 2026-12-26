@@ -13,7 +13,7 @@ A cyclic word of $`\ell`$ odd integers changes by $`u_n\to u_n+\mathrm{sgn}\,u_{
 We use the notions of AMR-2026-067, version 3, which we call [67]. (The statements, the proofs and their numbers are the same in version 2.) Let $`\ell\ge2`$. The *rule* is the change
 
 ```math
-u_n\ \to\ u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n\qquad(n\in\mathbb Z/\ell)\tag{1}
+u_n\ \to\ u_n+\mathrm{sgn}\,u_{n+1}-\mathrm{sgn}\,u_n\qquad(n\in\mathbb Z/\ell)\qquad\text{(1)}
 ```
 
 of a word of odd integers, all entries at once. We always assume $`|\sigma|\lt\ell`$ for the sum $`\sigma=\sum u_n`$. We write $`u_n=s_n(1+2e_n)`$ with the *sign* $`s_n=\pm1`$ and the *excess* $`e_n\ge0`$. $`J_+`$ and $`J_-`$ are the sums of the $`e_n`$ over the places with $`s_n=+1`$ and $`s_n=-1`$. We number *tokens* by $`m\in\mathbb Z/\ell`$. At the time $`\tau`$ the token $`m`$ is at the place $`m-\tau`$ and carries the sign of the entry there. When a token comes to a place, its sign changes if and only if the place still has excess and has the opposite sign; then the token takes the sign of the place, and the excess falls by $`1`$. After finitely many steps all excess is used. The *final word* $`w=w_1\dots w_\ell`$ is the word of the final signs of the tokens. It has both signs. All this is Lemma 2.1 of [67].
@@ -133,7 +133,7 @@ I_0=rz\,h(rz),\qquad I_+=\frac{p\,U_ph-r\,U_rh}{p-r},\qquad I_-=\frac r{1-rq}\bi
 ```
 
 ```math
-U_r[zh]=I_0+I_++I_-,\qquad W_r[zh]=I_0+u\,I_++I_- .\tag{2}
+U_r[zh]=I_0+I_++I_-,\qquad W_r[zh]=I_0+u\,I_++I_- .\qquad\text{(2)}
 ```
 
 *Proof.* Let $`h=z^{n-1}`$, $`n\ge1`$. For $`L=0`$ we have $`k=n`$ and the weight $`u^0`$ in both cases. This is $`I_0`$. Let $`L\ge1`$. We take away the place $`1`$. The places $`2,\dots,L`$ with the tokens $`2,\dots,n+1`$ satisfy the conditions for $`n-1`$, with $`k'`$ signs $`-`$ among the tokens $`2,\dots,n`$, since the place $`1`$ has no influence on whether these places are good.
@@ -165,13 +165,13 @@ $`\alpha`$ does not change under $`y\to\bar y:=u/(py)`$, and $`\beta`$ does not 
 **Lemma 4.2.** *In the expansions at $`y=\infty`$ and at $`y=0`$&#8203;*
 
 ```math
-p\,R(y)=\frac1{\beta(y)-z}+\frac{\Phi(\beta(y))}y,\qquad\Phi(\beta)=\frac1q\,W_{1/q}\Big[\frac1{\beta/q-\,\cdot}\Big]-\frac1{\beta-z}.\tag{3}
+p\,R(y)=\frac1{\beta(y)-z}+\frac{\Phi(\beta(y))}y,\qquad\Phi(\beta)=\frac1q\,W_{1/q}\Big[\frac1{\beta/q-\,\cdot}\Big]-\frac1{\beta-z}.\qquad\text{(3)}
 ```
 
 *Proof.* Put $`r=\alpha(y)/\beta(y)`$. From the definitions $`\beta-q\alpha=1-y`$ and $`p\beta-\alpha=uy^{-1}-1`$, so
 
 ```math
-\beta\,(1-rq)=1-y,\qquad\beta\,(p-r)=uy^{-1}-1.\tag{4}
+\beta\,(1-rq)=1-y,\qquad\beta\,(p-r)=uy^{-1}-1.\qquad\text{(4)}
 ```
 
 For $`y\to\infty`$ we have $`r\to p`$, for $`y\to0`$ we have $`r\to1/q`$, and in both cases $`\alpha^{-1},\beta^{-1}\to0`$. As the $`U_rz^n`$, $`W_rz^n`$ are polynomials in $`r`$, we can use (2) with this $`r`$ and with $`h=1/(\alpha-z)=\sum\alpha^{-n-1}z^n`$. Then $`zh=\alpha h-1`$.
@@ -179,7 +179,7 @@ For $`y\to\infty`$ we have $`r\to p`$, for $`y\to0`$ we have $`r\to1/q`$, and in
 Let $`a_1=r/(p-r)`$ and $`a_2=r/(1-rq)`$. By (4), and since $`\alpha=r\beta`$,
 
 ```math
-(1-y)\,a_2=\alpha,\qquad(uy^{-1}-1)\,a_1=\alpha .\tag{5}
+(1-y)\,a_2=\alpha,\qquad(uy^{-1}-1)\,a_1=\alpha .\qquad\text{(5)}
 ```
 
 The terms with $`U_rh`$ and $`W_rh`$ on the right of (2) are $`-a_1U_rh+a_2W_rh`$ in the first equation and $`-ua_1U_rh+a_2W_rh`$ in the second one. We multiply the first equation by $`-y`$ and add the second one. On the left we get $`-yU_r[zh]+W_r[zh]=\alpha\,(-yU_rh+W_rh)+y-1`$. On the right the terms with $`U_rh`$ and $`W_rh`$ are $`(y-u)a_1U_rh+(1-y)a_2W_rh`$, and by (5) this is $`\alpha\,(-yU_rh+W_rh)`$. So these terms cancel, and what remains is
@@ -199,7 +199,7 @@ y\,\beta\,p\,R(y)=(y-1)\Big(1+\frac z{\beta-z}\Big)+\frac\beta q\,W_{1/q}\Big[\f
 We work over $`\mathbb Q(p,q,u)`$. For a polynomial $`h`$ let $`Vh`$ be the polynomial with
 
 ```math
-(Vh)(\alpha(y))=\frac{y\,h(\beta(y))-\bar y\,h(\beta(\bar y))}{y-\bar y},\qquad\bar y=\frac u{py}.\tag{6}
+(Vh)(\alpha(y))=\frac{y\,h(\beta(y))-\bar y\,h(\beta(\bar y))}{y-\bar y},\qquad\bar y=\frac u{py}.\qquad\text{(6)}
 ```
 
 The right side is a Laurent polynomial in $`y`$ that is symmetric under $`y\to\bar y`$. So it is a polynomial in $`\alpha`$, and $`\deg Vh\le\deg h`$.
@@ -231,7 +231,7 @@ Together $`U_pVh=h`$. Both maps keep the spaces of the polynomials of degree $`\
 Let $`P^c_n(z)`$ be the polynomials with $`P^c_0=1`$ and
 
 ```math
-P^c_{n+1}=\big((1-t)z-1-\theta_c\big)P^c_n-u\theta_c(1-t^n)P^c_{n-1}.\tag{7}
+P^c_{n+1}=\big((1-t)z-1-\theta_c\big)P^c_n-u\theta_c(1-t^n)P^c_{n-1}.\qquad\text{(7)}
 ```
 
 These are continuous $`q`$-Hermite polynomials with $`q=t`$ in other variables. If $`H_{n+1}=xH_n-(1-t^n)H_{n-1}`$, $`H_0=1`$, $`H_1=x`$, then $`P^c_n=(-\sqrt{u\theta_c})^n\,H_n(x_c)`$ with $`x_c=(1+\theta_c-(1-t)z)/\sqrt{u\theta_c}`$. Put $`y=\sqrt{u/p}\;s`$. Then $`z=\alpha(y)`$ corresponds to $`x_+=s+s^{-1}`$, and $`z=\beta(y)`$ corresponds to $`x_-=s'+s'^{-1}`$ with $`s'=t^{-1/2}s`$. So, up to these variables, $`V`$ is the operator
@@ -255,7 +255,7 @@ At $`\beta(\bar y)`$ the roles of $`y`$ and $`\bar y`$ are exchanged. Since $`y(
 For a sign $`c`$ let $`\Lambda_c(\varepsilon_n)=P^c_n(M_{c\to c})\,Z_c\in F_c`$. By (7), by Lemma 3.1 (ii) and by Lemma 5.2
 
 ```math
-M_{c\to c}\,\Lambda_c=\Lambda_c\,X_{c\to c},\qquad M_{c\to-c}\,\Lambda_c=\Lambda_{-c}\,X_{c\to-c}.\tag{8}
+M_{c\to c}\,\Lambda_c=\Lambda_c\,X_{c\to c},\qquad M_{c\to-c}\,\Lambda_c=\Lambda_{-c}\,X_{c\to-c}.\qquad\text{(8)}
 ```
 
 ## 6 The trace

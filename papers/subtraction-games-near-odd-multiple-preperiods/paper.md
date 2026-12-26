@@ -16,13 +16,13 @@ We use the notation of Part II [II]. "II (20)" is the formula (20) there, "II.10
 \begin{gathered}
 N\ge1,\quad 1\le D\le a,\quad b=(2N-1)a+\sigma D,\quad h=a+b=2Na+\sigma D,\\
 0\le I\le N-1,\quad 0\le y\le D,\quad c=Mh+r,\quad r=(2I+1)a+\sigma y,\quad M\ge2.
-\end{gathered}\tag{1}
+\end{gathered}\qquad\text{(1)}
 ```
 
 For $`\sigma=-1`$ we assume in addition that $`N\ge2`$, $`D\lt a`$, and
 
 ```math
-I\le N-2\quad\text{or}\quad 2D-y\le a .\tag{2}
+I\le N-2\quad\text{or}\quad 2D-y\le a .\qquad\text{(2)}
 ```
 
 As in Part II we speak of the *rows* (B): $`Ny\lt ID`$; (H): $`ID\le Ny\le(I+1)D`$; (A): $`Ny\gt(I+1)D`$. By Theorem 1 of Part II, for large $`c`$ the least period is $`b+c`$ in (B) and $`a+c`$ in (A); in (H) it is $`h`$, or $`h\gcd(N,I)/N`$ if $`Ny=ID`$, or $`h\gcd(N,I+1)/N`$ if $`Ny=(I+1)D`$. In (A) we have $`I\le N-2`$, and in (B) $`I\ge1`$. So $`N\ge2`$ in both.
@@ -58,7 +58,7 @@ In (A), $`T=0`$ means $`y=D`$. So the table has all cases. For the row (H), Theo
 *For $`I=0`$, $`N\ge3`$, $`D\lt a\lt D+y`$ we have in all cases*
 
 ```math
-\ell=\max(f,\ c+h+D-a+y). \tag{3}
+\ell=\max(f,\ c+h+D-a+y). \qquad\text{(3)}
 ```
 
 So the condition $`a\ge2D`$ is not needed, up to these exceptions. The next theorem gives $`T`$ without the $`D`$ packets. Let $`0\lt y\lt D`$; for $`y=0`$ and $`y=D`$ we have $`T=0`$. Consider the following procedure with integers $`P,Q\ge0`$, $`j,o\ge1`$, $`0\lt y'\lt D'`$ and a time $`\tau`$. It begins with $`(P,Q,j,o;y',D')=(N-I-1,I,1,1;y,D)`$ and $`\tau=0`$.
@@ -110,13 +110,13 @@ The procedure of Theorem 3 begins here with $`(P,Q,j,o;y',D')=(1,1,1,1;1,5)`$ an
 \begin{gathered}
 P_K=x_{K-N}+D,\quad P'_K=A_{K-N}+D,\qquad Q_K=x_{K-J-1}+Y,\quad Q'_K=A_{K-J-1}+Y,\\
 A_K=\max(x_{K-1},P_K,Q_K),\qquad x_K=\min(A_K,P'_{K+1},Q'_{K+1}),
-\end{gathered}\tag{4}
+\end{gathered}\qquad\text{(4)}
 ```
 
 where terms with a negative index are left out. We have $`x_K=A_K=D\lfloor K/N\rfloor`$ for $`K\lt J`$, $`x_J=A_J=MD`$, and $`x_{K-1}\le x_K\le A_K\le A_{K+1}`$ (II (4), (5)). Further, whenever the terms are defined,
 
 ```math
-A_K\le x_{K-1}+D,\qquad A_{K+1}\le P_K+D,\qquad P'_{K+2}\le x_K+D+E,\qquad A_i\le x_{i+N-2}+E,\qquad A_i+Y\le x_{i+J-N}+2D, \tag{5}
+A_K\le x_{K-1}+D,\qquad A_{K+1}\le P_K+D,\qquad P'_{K+2}\le x_K+D+E,\qquad A_i\le x_{i+N-2}+E,\qquad A_i+Y\le x_{i+J-N}+2D, \qquad\text{(5)}
 ```
 
 for $`N\ge2`$, where $`E=0`$ if $`I\le N-2`$ and $`E=D-y`$ if $`I=N-1`$ (II (6), (11), (8), (10)). By (2), $`D+E\le a`$ if $`\sigma=-1`$.
@@ -138,7 +138,7 @@ For $`\sigma=-1`$ the blocks $`Z_K`$ and $`O_K`$ have at least $`a-D\ge1`$ eleme
 \begin{gathered}
 d^t(v)=\varphi^t(v)-\varphi^t(v-y)-I,\qquad b^t(v)=\min(\max(d^t(v),0),1),\qquad c^t(v)=d^t(v)-b^t(v),\\
 \varphi^{t+1}(v)=\varphi^t(v)-c^t(v)=\varphi^t(v-y)+I+b^t(v).
-\end{gathered}\tag{6}
+\end{gathered}\qquad\text{(6)}
 ```
 
 The functions $`\varphi^t`$ do not decrease, and $`\varphi^t(v+D)=\varphi^t(v)+N`$. The numbers $`b^t`$, $`c^t`$ depend only on the cell $`v`$ modulo $`D`$, and they are the bits and the packets of Section 1 after $`t`$ steps: $`c^t(v)`$ is the value of the packet that is in the cell $`v`$. After a nonzero packet has come to a cell, the bit of the cell is $`1`$ if the packet was positive, and $`0`$ if it was negative (II.9.1).
@@ -149,19 +149,19 @@ The functions $`\varphi^t`$ do not decrease, and $`\varphi^t(v+D)=\varphi^t(v)+N
 \begin{gathered}
 \Psi(v)=\min\bigl(\Phi(v-D)+N,\ \Phi(v-Y)+J+1\bigr),\\
 \Phi(v)=\max\bigl(\Psi(v),\ \Psi(v-D)+N-1,\ \Psi(v-Y)+J\bigr),\quad\text{the last term only for }v\gt Y .
-\end{gathered}\tag{7}
+\end{gathered}\qquad\text{(7)}
 ```
 
 For $`1\le v\le MD`$ we have $`\Phi(v)=\Psi(v)=\varphi^0(v)`$. For $`1\le w\le D`$, $`t\ge0`$ and integers $`i`$ let
 
 ```math
-v(w,t,i)=w+MD+tY+iD . \tag{8}
+v(w,t,i)=w+MD+tY+iD . \qquad\text{(8)}
 ```
 
 The packet from $`w`$ is in the cell of this number at the time $`t`$. We have $`v(w,t,i)-D=v(w,t,i-1)`$, and $`v(w,t,i)-Y=v(w,t-1,i)`$ for $`t\ge1`$. If the packet from $`w`$ is positive at the time $`t`$, or negative, then (II (22))
 
 ```math
-\varphi^{t+1}(v(w,t,i))=(t+1)(J+1)+iN,\qquad\text{or}\qquad(t+1)(J+N)+(i-t)N . \tag{9}
+\varphi^{t+1}(v(w,t,i))=(t+1)(J+1)+iN,\qquad\text{or}\qquad(t+1)(J+N)+(i-t)N . \qquad\text{(9)}
 ```
 
 For every packet the first number is an upper bound if $`w\le y`$, and the second one is a lower bound if $`w\gt y`$.
@@ -169,7 +169,7 @@ For every packet the first number is an upper bound if $`w\le y`$, and the secon
 *The windows.* For $`t\ge0`$ let $`\mathcal W_t`$ be the set of the $`v`$ with $`v(1,t,-1)\le v\lt v(1,t+1,-1)`$. It has $`Y`$ elements, and each of them is $`v(w,t,i)`$ for exactly one pair $`(w,i)`$ with
 
 ```math
--1\le i\le M-2,\qquad\text{or}\qquad i=M-1\ \text{and}\ w\le y. \tag{10}
+-1\le i\le M-2,\qquad\text{or}\qquad i=M-1\ \text{and}\ w\le y. \qquad\text{(10)}
 ```
 
 Every integer $`v\gt(M-1)D`$ is in exactly one $`\mathcal W_t`$. We say that such a $`v`$ is *in the level* $`t`$, and we use this representation.
@@ -186,7 +186,7 @@ The next lemma contains Lemma II.11 for all rows, in a shorter form and with a s
 *Proof.* A positive packet starts with $`N-I-1`$ and loses at most $`1`$ in each step, so
 
 ```math
-N-I-1-t\le c\le N-I-1\qquad(c\gt0). \tag{11}
+N-I-1-t\le c\le N-I-1\qquad(c\gt0). \qquad\text{(11)}
 ```
 
 We use induction on $`t`$, and for fixed $`t`$ on $`i`$.
@@ -283,7 +283,7 @@ There are no differences in the level $`T`$. In the level $`T-1`$ the difference
 *Values.* Let $`K=K^\ast`$, $`u_w=v(w,T-1,T-1)`$. For $`w\gt y`$ the numbers $`\varphi^{T-1}(u_w)`$ do not decrease with $`w`$; they are $`T(J+N)-|c_w|`$ if $`c_w\lt0`$, and at least $`T(J+N)`$ if $`c_w=0`$. So $`|c_w|`$ does not increase with $`w`$ for $`w\gt y`$. All negative packets have $`w\gt y`$. Now $`\Psi(u_w)\le K`$ if and only if $`|c_w|\ge m`$, and $`\Psi'(u_w)\le K`$ if and only if $`|c_w|\gt m`$, or $`|c_w|=m`$ and $`w\notin H`$, for $`w\gt y`$. At the place $`v(1,T-1,T)`$, which follows $`u_D`$, $`\Psi=\Psi'\ge\varphi^T(u_D)\ge T(J+N)`$. So the last $`w`$ with $`\Psi(u_w)\le K`$ is $`\max\lbrace w:c_w\le-m\rbrace`$. As $`\Psi'`$ does not decrease, the places with $`\Psi'\le K`$ end just before $`w=\min H_m`$; if $`\min H_m=y+1`$, note that $`c_y=0`$ and $`\Psi'=\Psi=\varphi^{T-1}(u_y)\le\varphi^{T-1}(u_{y+1})=K`$ there. With $`u_w=T(Y+D)-y-D+w`$ we get
 
 ```math
-A_K=T(Y+D)-y-D+\max\lbrace w:c_w\le-m\rbrace,\qquad A'_K=T(Y+D)-y-D+\min H_m-1\lt A_K,\qquad x_K=x'_K. \tag{12}
+A_K=T(Y+D)-y-D+\max\lbrace w:c_w\le-m\rbrace,\qquad A'_K=T(Y+D)-y-D+\min H_m-1\lt A_K,\qquad x_K=x'_K. \qquad\text{(12)}
 ```
 
 ### 4.2 Row (A), $`T\ge N-I-1`$
@@ -293,7 +293,7 @@ Here $`T\ge1`$ and $`y\lt D`$. Let $`i_m=N-I-2-m`$ and $`K^\ast=T(J+1)+i_mN+m-1`
 *Values.* Let $`K=K^\ast`$, $`i=i_m`$, $`u_w=v(w,T-1,i)=TY+iD-y+w`$. Then $`\mu(i)=m`$. For $`w\le y`$, $`\varphi^{T-1}(u_w)`$ is $`T(J+1)+iN+c_w`$ if $`c_w\gt0`$ and at most $`T(J+1)+iN`$ if $`c_w=0`$. So $`c_w`$ does not decrease with $`w`$ for $`w\le y`$. For $`c_w\gt0`$, $`\Phi(u_w)=T(J+1)+iN+\min(c_w,m)`$. So for $`w\le y`$, $`\Phi(u_w)\gt K`$ if and only if $`c_w\ge m`$, and $`\Phi'(u_w)\gt K`$ if and only if $`c_w\gt m`$, or $`c_w=m`$ and $`w\notin H`$. The place before $`u_1`$ is $`v(D,T-1,i-1)`$, and $`c_D=0`$; so if $`c_1\ge m`$, then $`\Phi=\varphi^T\le\varphi^T(u_1)=T(J+1)+iN\le K`$ there. As $`\Phi'`$ does not decrease, the $`w`$ with $`\Phi'(u_w)\le K`$ end with $`\max H_m`$; if $`\max H_m=y`$, note that $`c_{y+1}=0`$ and $`\Phi'=\Phi=\varphi^{T-1}(u_{y+1})\ge\varphi^{T-1}(u_y)\gt K`$. So
 
 ```math
-x_K=A_K=TY+i_mD-y+\min\lbrace w:c_w\ge m\rbrace-1\ \lt\ x'_K=A'_K=TY+i_mD-y+\max H_m. \tag{13}
+x_K=A_K=TY+i_mD-y+\min\lbrace w:c_w\ge m\rbrace-1\ \lt\ x'_K=A'_K=TY+i_mD-y+\max H_m. \qquad\text{(13)}
 ```
 
 ### 4.3 Row (A), $`T\le N-I-2`$, $`I\le N-3`$
@@ -309,7 +309,7 @@ All other differences in this level have $`h_w=1`$, $`i\le N-I-2-c=q+1-c`$, and 
 *Values.* Let $`K=K^\ast`$. We have $`\Psi(v(y,q,q))=K`$. The next place is $`v(y+1,q,q)`$ with $`\Psi=\varphi^q\ge\varphi^q(v(y,q,q))\gt K`$, or, if $`y=D`$, $`v(1,q,q+1)`$ with $`\Psi=K+N`$. We have $`\Psi'\gt K`$ at $`v(1,q,q)`$. At the place before it, $`v(D,q,q-1)`$, $`\Psi'\le K`$: for $`y\lt D`$, $`\Psi'=\varphi^{q+1}\le\varphi^{q+1}(v(1,q,q))=K`$; for $`y=D`$ we have $`T=0`$ and $`\Psi'=\Psi=K-N+2`$. So
 
 ```math
-A_K=(q+1)Y+qD,\qquad A'_K=A_K-y,\qquad x_K=x'_K. \tag{14}
+A_K=(q+1)Y+qD,\qquad A'_K=A_K-y,\qquad x_K=x'_K. \qquad\text{(14)}
 ```
 
 ### 4.4 $`T=0`$ in the row (B), or in the row (A) with $`I=N-2`$
@@ -365,15 +365,15 @@ We prove Theorem 2. Let $`\sigma=-1`$. For $`a\ge2D`$ there is nothing to show: 
 Let $`E`$ be as in (5), and $`e=E`$ if $`I\ge1`$, $`e=y`$ if $`I=0`$. (For $`I=0`$ we have $`E=0`$, since $`N\ge2`$.) Then
 
 ```math
-A_i\le x_{i-J-2}+Y+D+E\qquad(i\ge J+2), \tag{15}
+A_i\le x_{i-J-2}+Y+D+E\qquad(i\ge J+2), \qquad\text{(15)}
 ```
 
 ```math
-A_i\le x_{i-2}+D+e\qquad(i\ge2), \tag{16}
+A_i\le x_{i-2}+D+e\qquad(i\ge2), \qquad\text{(16)}
 ```
 
 ```math
-A_i+Y\le x_{i+J-1}+D+e\qquad(i\ge0). \tag{17}
+A_i+Y\le x_{i+J-1}+D+e\qquad(i\ge0). \qquad\text{(17)}
 ```
 
 *Proof of (15).* $`A_i`$ is one of three numbers. $`x_{i-1}\le Q'_i=A_{i-J-1}+Y\le x_{i-J-2}+D+Y`$ by (4) and (5). $`Q_i=x_{i-J-1}+Y\le x_{i-J-2}+D+Y`$ by (5). Let $`A_i=P_i=x_{i-N}+D`$. If $`i-N\ge J`$, then $`x_{i-N}\le Q'_{i-N+1}=A_{i-N-J}+Y\le x_{i-J-2}+E+Y`$ by (5). If $`i-N\lt J`$, then $`P_i=D\lfloor i/N\rfloor\le(M+1)D\le Y+D`$, since $`i\le J+N-1`$.
@@ -435,7 +435,7 @@ From (4) we get for $`I=0`$, $`N\ge3`$
 \begin{gathered}
 x_{J-1}=A_{J-1}=(M-1)D,\qquad x_J=A_J=MD,\qquad x_{J+e}=MD,\ A_{J+e}=Y\ (1\le e\le N-2),\\
 x_{J+N-1}=A_{J+N-1}=Y,\qquad x_{J+N}=A_{J+N}=(M+1)D,\qquad x_{J+N+1}=A_{J+N+1}=Y+D .
-\end{gathered}\tag{18}
+\end{gathered}\qquad\text{(18)}
 ```
 
 **Lemma 5.** *Let $`N\ge3`$. The places with a value that is not standard are exactly*
@@ -499,7 +499,7 @@ The procedure before Theorem 3 is that of II.9.3. The rounds there use only the 
 At $`t_1`$ all present packets of one kind have become $`0`$: the J if the type is J, the O if the type is O. The type O becomes the type J if J and O, the bits and the signs are exchanged; this exchanges $`(P,j,y')`$ and $`(Q,o,D'-y')`$, and the rows (A) and (B). So from now on let the type be J, after this exchange if necessary. Then, with $`\lambda=j+P`$,
 
 ```math
-N=jQ+oP+jo,\qquad t_1=\tau+P=N-1-Q \tag{19}
+N=jQ+oP+jo,\qquad t_1=\tau+P=N-1-Q \qquad\text{(19)}
 ```
 
 by II (23), (24), and at $`t_1`$ no packet is positive. Moreover, *if $`P\gt0`$, then $`2y'\le D'`$ and $`P\lt Q+o`$.* For a stop with the type J this is step 2 of the procedure. For the type O it follows from the exchange: in step 3 we have $`2y'\gt D'`$ and $`Q\lt P+j`$ before it, and in step 2 $`2y'=D'`$ and $`Q\lt P`$.
@@ -513,7 +513,7 @@ We read the present packets as a cyclic word: after $`v'`$ comes $`v'+y'`$. For 
 *The count.* We count in the following word of brackets. If $`P\le Q`$, it is the word at $`t_1`$ just described. If $`Q\lt P\lt Q+o`$, it is the *effective word*: the word at the time $`\tau+Q`$, with those bits $`1`$ added which the J-packets still produce before $`t_1`$. Let $`X`$ be a letter O and $`Z`$ a letter J after it. *In this word, in the part from the brackets of $`X`$ to the ones of $`Z`$, both included, the number of closing brackets minus the number of opening brackets is $`S`$, taken over the letters from $`X`$ to $`Z`$.* In the second case this is not a statement about the brackets that are there at $`t_1`$. The count is in the proof of Lemma II.13: if $`P\le Q`$, then at $`t_1`$ each J has $`j`$ ones, the O next behind each J has the value $`-(Q-P)`$, and the other O have the value $`-Q`$. So the number is $`n_Jj-(n_OQ-n_JP)=S`$. If $`Q\lt P\lt Q+o`$, then in the effective word each J has $`j+P-Q`$ ones, the last $`P-Q`$ of them after its place, the O next behind each J is $`0`$, and the number is $`n_J(j+P-Q)-(n_O-n_J)Q=S`$. In both cases the opening brackets are at the place of their letter, and the last one of a letter J becomes $`0`$, if it is matched to a bracket of the letter $`X`$, exactly at the time
 
 ```math
-t_1+(n_O-1)o+n_Jj, \tag{20}
+t_1+(n_O-1)o+n_Jj, \qquad\text{(20)}
 ```
 
 where the letters from $`X`$ to $`Z`$ are counted: in the first case $`(n_O-1)o+n_Jj`$ is the distance from $`X`$ to $`Z`$, and in the second case the distance is larger by $`P-Q`$, but $`\tau+Q+(P-Q)=t_1`$.
@@ -537,7 +537,7 @@ where the letters from $`X`$ to $`Z`$ are counted: in the first case $`(n_O-1)o+
 *Row (H).* The exchange of J and O maps the row (H) to itself. No J-packet of the last state was $`0`$ before $`t_1`$ (II.9.3 (i)), so $`T\ge t_1`$, and $`T=t_1`$ if no packet is negative at $`t_1`$. Otherwise, by Lemma II.13, $`T`$ is the largest of the numbers
 
 ```math
-t_1+(n_O-1)o+n_Jj-S \tag{21}
+t_1+(n_O-1)o+n_Jj-S \qquad\text{(21)}
 ```
 
 over the letters $`X`$ of the type O that are not $`0`$ at $`t_1`$, where the letters are read from $`X`$ on up to the first letter J after which $`S\ge0`$. If $`Q=0`$, there is no such $`X`$. Let $`Q\ge1`$. If $`P\lt Q`$, then no letter O is $`0`$ at $`t_1`$; if $`P\ge Q`$, exactly those are $`0`$ whose next letter is a J, by 8.1. If $`P\ge Q`$ and $`2y'=D'`$, then J and O alternate, no $`X`$ is left, and $`T=t_1`$. Otherwise $`P\lt Q`$ or $`2y'\lt D'`$.
@@ -577,7 +577,7 @@ Finally, by (19), $`N-(\lambda+Q)=Q(j-1)+(P+j)(o-1)\ge0`$, so $`L\le\lambda+Q\le
 For $`y=0`$ and $`y=D`$ we have $`T=0`$. Let $`0\lt y\lt D`$. If $`T=t_1`$, then $`T\le N-1\le2N-3`$ by (19). Otherwise Theorem 3, $`n_J\le Q`$, $`n_O\le\lambda`$, $`S\ge0`$ in (H), and (19) give
 
 ```math
-T\le t_1+(\lambda-1)o+Qj=t_1+N-o=2N-1-Q-o\le2N-3, \tag{22}
+T\le t_1+(\lambda-1)o+Qj=t_1+N-o=2N-1-Q-o\le2N-3, \qquad\text{(22)}
 ```
 
 since $`Q,o\ge1`$. So $`\max(N,T)+2\le2N`$ for $`N\ge2`$, and $`M\ge2N`$ is enough in all theorems. $`\square`$

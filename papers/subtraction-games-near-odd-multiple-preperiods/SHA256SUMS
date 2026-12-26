@@ -4,7 +4,7 @@ f756a729b7ae28586d160980c18d8c3f113f7ea0d5f8500643e120b47657f4a5  ./data/logs/ch
 1996c5d0bb57b68d9b944762b883fe2721e22120fec2d949d7dab4d8dd998e1c  ./data/logs/check_small_a.txt
 bd2ed9a651a97bef4967dc1bc65661dd3aa1eeea8177917ad34b70cb5616b7ed  ./data/logs/check_turns.txt
 0f4dbab0d167b0d17fe59c0ce6533e0edf42333532e9ac9ea69f57c2c96112d5  ./data/logs/examples.txt
-5e435388a236a5d06a41145f73265d3c52a6ba6c0fcd82e8dc737d109f2f6ec2  ./paper.md
+e96cf6896bef8e5f9c4ed9cf954d23d450e9db75260c9199dc99f8aad78af710  ./paper.md
 753135e9dfa3ef97272265485cd6643ff6ab282206f922c30d8256500d65e9cc  ./programs/check_preperiod.py
 e0d0cc55d69ca5d098b17a3090c9bed4fc7837d1a2c615c30dbd010c7c3acf9a  ./programs/check_profiles.py
 8645eb8ff6434d9d60c429312775d3ab623479231c7d10ae69a3f8c28413aa80  ./programs/check_small_a.py

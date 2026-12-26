@@ -19,7 +19,7 @@ a\ge2,\quad N\ge2,\quad \sigma=\pm1,\quad 1\le\delta\lt a,\quad b=(2N-1)a+\sigma
 We do not assume that $`a`$ and $`\delta`$ are coprime. For $`\sigma`$, $`N`$, $`\delta`$ and an integer $`0\le I\le N-1`$ write
 
 ```math
-c\equiv r\pmod h,\qquad r=(2I+1)a+\sigma e. \tag{1}
+c\equiv r\pmod h,\qquad r=(2I+1)a+\sigma e. \qquad\text{(1)}
 ```
 
 We assume one of the following.
@@ -30,7 +30,7 @@ We assume one of the following.
 Let $`Q=\lceil e/\delta\rceil-1`$ and $`\rho=(Q+1)\delta-e`$, so $`0\le\rho\lt\delta`$ and $`e\equiv-\rho`$ modulo $`\delta`$. Let
 
 ```math
-T=\begin{cases}NQ+N-2-I,& I\le N-3,\\ \max(0,\,NQ-1),& I\ge N-2.\end{cases}\tag{2}
+T=\begin{cases}NQ+N-2-I,& I\le N-3,\\ \max(0,\,NQ-1),& I\ge N-2.\end{cases}\qquad\text{(2)}
 ```
 
 **Theorem 1.** *Assume (C) or (Z), and $`c\ge(T+6)h`$. Then $`p=a+c`$. If $`T=0`$, then $`\ell=0`$. If $`T\ge1`$, then, except in the cases E1 and E2 below,*
@@ -78,7 +78,7 @@ Their lengths are $`h`$ and $`q`$. The Grundy sequence $`g_0`$ of $`\lbrace a,b\
 For a two-sided infinite word $`w`$ consider the condition
 
 ```math
-w(m)=\mathop{\mathrm{mex}}\nolimits\lbrace w(m-a),\,w(m-b),\,w(m+a)\rbrace\quad\text{for all }m. \tag{S}
+w(m)=\mathop{\mathrm{mex}}\nolimits\lbrace w(m-a),\,w(m-b),\,w(m+a)\rbrace\quad\text{for all }m. \qquad\text{(S)}
 ```
 
 If $`g`$ is equal to $`w`$ on a long interval and $`w`$ has the period $`a+c`$, then $`w(m+a)=w(m-c)`$, and (S) is the rule for $`g`$.
@@ -150,7 +150,7 @@ For $`T=0`$ the statement about $`\tau`$ can fail: for $`a=N=2`$, $`\sigma=+1`$,
 **The unit before the window.** From the table, for $`t\ge1`$,
 
 ```math
-e_{N-1}(t-1)=\tau_t,\ \text{ or }\ \tau_{t-1}+\delta[N-1\ge i_{t-1}]\ \text{ if }\sigma=+1,\ o=0;\qquad e_{s-1}(t-1)=e_s(t)\ \text{ if } s\ge2 \text{ is not marked.} \tag{3}
+e_{N-1}(t-1)=\tau_t,\ \text{ or }\ \tau_{t-1}+\delta[N-1\ge i_{t-1}]\ \text{ if }\sigma=+1,\ o=0;\qquad e_{s-1}(t-1)=e_s(t)\ \text{ if } s\ge2 \text{ is not marked.} \qquad\text{(3)}
 ```
 
 **Lemma 4.** *Let $`0\le t\le T`$, and let $`k\ge\min(0,Z_0)`$ be a unit in the window of $`X_t`$ or to the left of it.*
@@ -170,7 +170,7 @@ It remains to see that these windows exist. The exponents for $`t'=0`$ are at le
 **Lemma 5.** *Assume that E2 does not hold, that is, not all of $`\sigma=-1`$, $`I=0`$, $`e>a-\delta`$, $`N=2`$, $`2\delta>a`$. Let $`0\le t\le T`$. For all units of $`X_t`$ up to and including the tail (with $`E_K=\tau`$, and $`\mu_K=0`$ if $`\sigma=-1`$) we have*
 
 ```math
-\sigma=+1:\ \ \mu_k+E_k-E^-_{k-1}\le a;\qquad \sigma=-1:\ \ G_k-E^-_{k-1}\le a\ \text{ and }\ G_k+\mu_{k-1}-E^-_{k-2}\le a, \tag{H}
+\sigma=+1:\ \ \mu_k+E_k-E^-_{k-1}\le a;\qquad \sigma=-1:\ \ G_k-E^-_{k-1}\le a\ \text{ and }\ G_k+\mu_{k-1}-E^-_{k-2}\le a, \qquad\text{(H)}
 ```
 
 *with these exceptions, both for $`t=0`$ and $`k=0`$: in the case (Z) the inequality for $`\sigma=+1`$ fails, and for $`\sigma=-1`$, $`I=0`$, $`e>a-\delta`$ the last inequality fails.*
@@ -200,7 +200,7 @@ If $`2\delta>a`$, then $`e\lt2\delta`$. As $`e=\delta`$ is excluded for $`I=1`$ 
 **Lemma 6.** *Let $`T\ge1`$, and assume that E2 does not hold. For $`0\le t\lt T`$&#8203;*
 
 ```math
-X_{t+1}(m)=\mathop{\mathrm{mex}}\nolimits\lbrace X_{t+1}(m-a),\,X_{t+1}(m-b),\,X_t(m+a)\rbrace\quad\text{for all }m, \tag{R}
+X_{t+1}(m)=\mathop{\mathrm{mex}}\nolimits\lbrace X_{t+1}(m-a),\,X_{t+1}(m-b),\,X_t(m+a)\rbrace\quad\text{for all }m, \qquad\text{(R)}
 ```
 
 *where for $`t=0`$ in the exceptional cases of Lemma 5 the word $`X_0`$ is replaced by the word $`\widetilde X_0`$ of Lemma 10 or 11.*
@@ -246,7 +246,7 @@ Let $`m`$ be in the $`j`$-th block of length $`2a`$, $`j\ge0`$, so its coordinat
 \begin{aligned}
 \sigma=+1:&\quad E_{j+1}=\tau'+\delta[j+1\ge i']-\theta, & E_j-\mu_{j+1}&=\tau'+\delta[j\ge i']-\theta,\\
 \sigma=-1:&\quad G_{j+1}=\tau'+\delta[j\ge i']-\theta, & E_j&=\tau'+\delta[j>i']-\theta,
-\end{aligned}\tag{F}
+\end{aligned}\qquad\text{(F)}
 ```
 
 where the second column is for $`j\ge1`$. For $`j=0`$ and $`E_0=e_{N-1}(t)`$ it is also true by (3), if we do not have $`\sigma=+1`$, $`o=0`$; in that case $`\mu_1=\delta`$ and $`E_0^--\mu_1\le-\delta\lt-\rho\le\tau'`$, which is all that is needed below.
@@ -369,7 +369,7 @@ The long rows of $`\widetilde X_0`$ and $`S_\tau`$ at the right end begin at $`\
 **The form of $`g`$ for $`T\ge1`$.** Let $`c\ge(T+6)h`$, and $`X_t=X_T`$ for $`t>T`$. We write $`X_0`$ also for the word $`\widetilde X_0`$ in the exceptional cases. We show by induction on $`t`$ that
 
 ```math
-g(A_t+m)=X_t(m)\qquad\text{for }-3h\le m\lt a+c-h. \tag{G}
+g(A_t+m)=X_t(m)\qquad\text{for }-3h\le m\lt a+c-h. \qquad\text{(G)}
 ```
 
 For $`t=0`$ this is Lemma 9, 10, 11 or 12 (ii). Let (G) be true for $`t`$. We have $`A_{t+1}+m=A_t+(a+c+m)`$. By Lemma 7, with $`T`$ in place of $`t`$ if $`t>T`$, the word $`X_t`$ consists of long rows from $`\Phi_t\lt(T+2)h\le a+c-3h`$ on, and $`\Phi_t\equiv r+a\equiv a+c`$, so a row begins at the place $`a+c`$ of $`X_t`$ if the rows are continued. Hence $`g(A_{t+1}+m)=X_{t+1}(m)`$ for $`-3h\le m\lt-h`$, because to the left of the place $`-2a>-h`$ the word $`X_{t+1}`$ consists of long rows and one of them begins at $`-h`$. For $`-h\le m\lt a+c-h`$ we use induction on $`m`$. The rule for $`g`$ at $`n=A_{t+1}+m`$ uses $`g(n-a)`$, $`g(n-b)`$, which are known, and $`g(n-c)=g(A_t+a+m)`$. If $`m\lt c-h`$, this is $`X_t(m+a)`$ by (G) for $`t`$. If $`c-h\le m\lt a+c-h`$, it is $`g(A_{t+1}+m-c)`$ with $`-h\le m-c\lt a-h\lt-2a`$, which is a letter of the long rows between the two disturbed parts, and so again equal to $`X_t(m+a)`$. Now (R), or (S) if $`t\ge T`$, gives $`g(n)=X_{t+1}(m)`$; see Lemmas 6, 8 and 12.

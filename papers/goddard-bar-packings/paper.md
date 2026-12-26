@@ -175,7 +175,7 @@ Let $`P`$ be a maximal packing of the plane and $`P'`$ its transpose. Let $`Q`$ 
 
 ```math
 \Bigl|\sum_{z\in Q}g(z+t)-\sum_{z\in Q}g(z)\Bigr|\le2\,(|t_1|+|t_2|)\,NG,
-\tag{1}
+\qquad\text{(1)}
 ```
 
 because one step exchanges $`N`$ positions for $`N`$ others.
@@ -184,7 +184,7 @@ For a position $`z=(r,c)`$ let $`f(z)`$ be the value of $`f`$ for the step from 
 
 ```math
 0\le\sum_{z\in Q}f(z)+\sum_{z\in Q'}f'(z).
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Let $`X`$ be the number of covered cells of $`P`$ in $`Q`$.
@@ -287,7 +287,7 @@ As $`g\mapsto\mathrm{TR} g \mathrm{TR}`$ permutes $`K`$, we have
 
 ```math
 A(\mathrm{TR}\,u)=\sum_{g\in K}\bigl(W(\mathrm{TR}\,g\,u)-W(g\,u)\bigr)=-A(u).
-\tag{3}
+\qquad\text{(3)}
 ```
 
 Let $`P`$, $`P'`$, $`Q`$, $`Q'`$ and $`X`$ be as in Section 6. Add the numbers $`s`$ of all windows of $`P`$ with upper left cell in $`Q`$ and of all windows of $`P'`$ with upper left cell in $`Q'`$. The sum is not negative.

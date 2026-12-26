@@ -39,7 +39,7 @@ The condition holds if $`a+b`$ is a prime, because $`\delta\le a\lt a+b`$, and i
 **Two known facts.** By a theorem of Low [L, Theorem 1.1] the sequences $`g`$ and $`z`$ have the same least period for games with at most three moves. And if $`e=\gcd(a,b,c)`$, then $`g`$ is the Grundy sequence of $`\lbrace a/e,b/e,c/e\rbrace`$ with each term repeated $`e`$ times, so that $`p`$ and the preperiods are multiplied by $`e`$ (see [M, Lemma 4]). From here on we work with $`z`$. It satisfies
 
 ```math
-z(n)=1\iff z(n-a)=z(n-b)=z(n-c)=0\qquad(n\ge0),\qquad z(n)=0\quad(n\lt0). \tag{R}
+z(n)=1\iff z(n-a)=z(n-b)=z(n-c)=0\qquad(n\ge0),\qquad z(n)=0\quad(n\lt0). \qquad\text{(R)}
 ```
 
 If $`z(n+P)=z(n)`$ holds for $`c`$ consecutive $`n\ge0`$, it holds for all later $`n`$, by (R).
@@ -78,13 +78,13 @@ Now assume the proposition for $`t`$, and consider the lap $`t+1`$. Let $`\varph
 **Times.** If $`x\in Y_t\setminus Y_{t-1}`$, we say that $`x`$ is *switched on* in the lap $`t`$, and $`\alpha_t(x)`$ is the first $`n\equiv x`$ in the lap with $`z(n)=1`$, minus $`tc`$. If $`x\in Y_{t-1}\setminus Y_t`$, it is *switched off*, and $`\omega_t(x)`$ is the first $`n\equiv x`$ in the lap with $`z(n)=0`$, minus $`tc`$. By 2.2(3) and (4), if $`x\in Y_t\cap F_t`$, then
 
 ```math
-x-r\in Y_t\setminus Y_{t-1},\qquad\omega_{t+1}(x)=\alpha_t(x-r). \tag{2}
+x-r\in Y_t\setminus Y_{t-1},\qquad\omega_{t+1}(x)=\alpha_t(x-r). \qquad\text{(2)}
 ```
 
 Indeed $`x\in Y_t`$ gives $`x\notin F_{t-1}`$, that is $`x-r\notin Y_{t-1}`$. We also use: if a neighbour $`y`$ of $`x`$ has $`z=1`$ at the beginning of the lap and $`x`$ is switched on in it, then $`y`$ is switched off before; more exactly
 
 ```math
-\alpha_t(x)\ge\omega_t(x\ominus1)+a,\qquad\alpha_t(x)\ge\omega_t(x\oplus1)+b, \tag{3}
+\alpha_t(x)\ge\omega_t(x\ominus1)+a,\qquad\alpha_t(x)\ge\omega_t(x\oplus1)+b, \qquad\text{(3)}
 ```
 
 whenever the term on the right is defined, because $`z(n-a)=z(n-b)=0`$ at $`n=tc+\alpha_t(x)`$.
@@ -228,7 +228,7 @@ The cases do not exclude each other: (+) or (−) can hold together with (H).
 (A) Let $`t\ge s+1`$ and $`A_t=Y_t\setminus Y_{t-1}`$, the set of the points that are switched on in the lap $`t`$. Then $`A_{t+1}=A_t+r+a`$. Let $`x\in A_{t+1}`$ and $`y=x\ominus1-r\in A_t`$. We claim
 
 ```math
-\alpha_{t+1}(x)=\max\bigl\lbrace\alpha_t(y)+a\ \text{ if }y+r\in Y_t;\quad\alpha_t(y\oplus2)+b\ \text{ if }y\oplus2+r\in Y_t\bigr\rbrace, \tag{4}
+\alpha_{t+1}(x)=\max\bigl\lbrace\alpha_t(y)+a\ \text{ if }y+r\in Y_t;\quad\alpha_t(y\oplus2)+b\ \text{ if }y\oplus2+r\in Y_t\bigr\rbrace, \qquad\text{(4)}
 ```
 
 where at least one of the two conditions holds. The conditions concern the neighbours $`x\ominus1`$ and $`x\oplus1`$ of $`x`$. A neighbour in $`Y_t`$ is switched off, as $`x\in Y_{t+1}`$, at the time given by (2); a neighbour that is not in $`Y_t`$ is not switched on, as it would remain on. So the moves $`a`$ and $`b`$ allow $`z=1`$ on $`x`$ exactly from the time on the right side on. Now the move $`c`$. It leads to $`u=x-r`$ in the lap $`t`$. We have $`u\notin Y_t`$, as $`x\notin F_t`$. If $`u\in Y_{t-1}`$, then $`x\oplus1=u+r\oplus1\in Y_{t-1}+r+a=Y_t`$, so the second condition holds, with $`y\oplus2=u\oplus1`$. This point is switched on in the lap $`t`$ after $`u`$ is switched off, by (3). So the move $`c`$ is no obstacle at the time $`\alpha_t(u\oplus1)+b`$ and later. If $`u\notin Y_{t-1}`$, then $`u`$ has $`z=0`$ in the whole lap $`t`$. Moreover $`x\notin F_{t-1}`$ and $`x\notin Y_t`$, so by 2.2(3) a neighbour of $`x`$ is in $`Y_t`$, and one of the conditions holds. This proves (4).

@@ -47,7 +47,7 @@ The right sides are the values for the star $`K_{1,N}`$. The stochastic order is
 **Notation and conventions.** The vertices of $`K_m`$ are called *cores*. Put $`M=m-1\ge2`$. For a given order we number the cores $`1,\dots,m`$ in the order in which they are occupied. So $`c_1,\dots,c_m`$ need not be monotone. Put $`d_i=M+c_i`$ and $`N=M+\sum c_i`$. If the order starts with a leaf, its second vertex is the neighbour of this leaf; exchanging the two changes no rate, because the first rate is $`1`$ in both orders and all later occupied sets agree. So we assume that the order starts with a core. A core is *heavy* if $`c_i\ge M+1`$. By the two quoted results we may assume
 
 ```math
-j\ge M+1,\qquad\text{and at least two cores are heavy.} \tag{1.1}
+j\ge M+1,\qquad\text{and at least two cores are heavy.} \qquad\text{(1.1)}
 ```
 
 Put $`x=j/N\in(0,1]`$, $`\ln^+t=\max(\ln t,0)`$ (with value $`0`$ at $`t=0`$), and $`\varphi(v)=\ln^+(x/v)`$ for $`v>0`$. The function $`\varphi`$ is nonincreasing and convex. Put $`S_e=\sum_{q\le e}1/d_q`$ and $`u_e=(m-e)S_e`$. The *cost* of a stage with rate $`A`$ is $`\varphi(A)`$.
@@ -85,7 +85,7 @@ g(t)=\lfloor t\rfloor\ln t-\ln\lfloor t\rfloor!=\sum_{r\ge1}\ln^+(t/r).
 This function is continuous and nondecreasing, and $`g'(t)=\lfloor t\rfloor/t`$ if $`t>0`$ is not an integer. By Lemma 2.1 and Proposition 2.2 it is enough to prove
 
 ```math
-B\le g(j). \tag{2.1}
+B\le g(j). \qquad\text{(2.1)}
 ```
 
 ## 3. The remainder integral
@@ -99,7 +99,7 @@ R(y,j)=(j-y)-(g(j)-g(y))=\int_y^j\frac{\lbrace t\rbrace}t\,dt,
 where $`\lbrace t\rbrace`$ is the fractional part. Since $`\lbrace t\rbrace/t\le1`$,
 
 ```math
-R(y,j)\le Z+R(y+Z,j)\qquad(0\le Z\le j-y). \tag{3.1}
+R(y,j)\le Z+R(y+Z,j)\qquad(0\le Z\le j-y). \qquad\text{(3.1)}
 ```
 
 **Lemma 3.1.** *Let $`j\ge1`$ be an integer. If $`1\le y\le j`$, then $`R(y,j)\le\frac12\ln\frac jy+\frac{0.0481}{\lfloor y\rfloor}+\frac1{12j}`$. If $`0<y<1`$, then $`R(y,j)\le\frac12\ln(2\pi j)-y+\frac1{12j}\le\frac12\ln\frac jy+0.0724+\frac1{12j}`$.*
@@ -117,7 +117,7 @@ For $`y<1`$ we have $`g(y)=0`$ and $`\frac12\ln(2\pi y)-y\le\frac12\ln\pi-\frac1
 For $`q<m`$ let $`V_q=\min_{q\le e<m}(u_e+X_e)=U_q+n_q/d_q`$. Let $`e_q`$ be the largest $`e`$ at which the minimum is attained, $`b_q=m-e_q\ge1`$, and
 
 ```math
-a_q=d_qV_q-n_q=b_q+\sum_{s\le e_q,\ s\ne q}(b_q+n_s)\frac{d_q}{d_s}\ \ge1. \tag{4.1}
+a_q=d_qV_q-n_q=b_q+\sum_{s\le e_q,\ s\ne q}(b_q+n_s)\frac{d_q}{d_s}\ \ge1. \qquad\text{(4.1)}
 ```
 
 Put $`\mu_q=xd_q/M`$, $`\kappa(a)=\frac12\ln\bigl(1+\frac1{4a}\bigr)`$ and $`\kappa_1=\kappa(M)`$. The leaves at $`q`$ that are born before the final phase cost at most $`\sum_{r>n_q}\varphi((r+a_q)/d_q)`$. The core stage with $`e=q`$ costs $`\varphi(u_q+X_q)\le\varphi(V_q)`$; we call $`\varphi(V_q)`$ the *core cost* of $`q`$.
@@ -206,7 +206,7 @@ If we replace $`n_i`$ by $`0`$ for all $`i<m`$ in the other two sums of $`B`$, t
 Let $`Z`$ be the sum of $`xc_q`$ over the free cores $`q<m`$, and $`y'=y+Z`$. Let $`\mathcal K`$ be the set of the cores $`q<m`$ that are not free, and $`k=|\mathcal K|`$. By Lemma 4.3(1) and (3.1) it is enough to show
 
 ```math
-\sum_{q\in\mathcal K}\mathrm{net}_q\ge R(y',j). \tag{5.1}
+\sum_{q\in\mathcal K}\mathrm{net}_q\ge R(y',j). \qquad\text{(5.1)}
 ```
 
 If $`k=0`$, then $`y'=j`$. Let $`k\ge1`$. Let $`d'`$ be $`d_m`$ plus the sum of $`c_q`$ over the free cores $`q<m`$. Then $`y'=xd'\ge xM`$ and $`j/y'=1+\sum_{\mathcal K}c_q/d'`$.
@@ -214,7 +214,7 @@ If $`k=0`$, then $`y'=j`$. Let $`k\ge1`$. Let $`d'`$ be $`d_m`$ plus the sum of 
 Put $`h(x)=(1-x)-\frac12\ln\frac1x`$. This function is concave, $`h(1)=0`$, $`h(0.21)>0.0096`$ and $`h(\frac12)>h(0.21)`$. So $`h\ge0`$ on $`[0.21,1]`$ and $`h\ge0.0096`$ on $`[0.21,\frac12]`$. If $`x\ge0.21`$ and $`q\in\mathcal K`$, then
 
 ```math
-\mathrm{net}_q\ge\tfrac12\ln\frac{d_q}M+h(x)-\kappa_1[\mu_q>1]. \tag{5.2}
+\mathrm{net}_q\ge\tfrac12\ln\frac{d_q}M+h(x)-\kappa_1[\mu_q>1]. \qquad\text{(5.2)}
 ```
 
 For $`\mu_q>1`$ this is Lemma 4.3(2) with $`\ln\mu_q=\ln\frac{d_q}M-\ln\frac1x`$. For $`\mu_q\le1`$ use $`\frac{d_q}M\le\frac1x`$.
@@ -222,7 +222,7 @@ For $`\mu_q>1`$ this is Lemma 4.3(2) with $`\ln\mu_q=\ln\frac{d_q}M-\ln\frac1x`$
 *A product.* If $`\mathcal K`$ contains a heavy core, then
 
 ```math
-\Pi:=\frac{\prod_{\mathcal K}(1+c_q/M)}{1+\sum_{\mathcal K}c_q/d'}\ \ge\ \frac{(2M+1)^2}{M(3M+2)}. \tag{5.3}
+\Pi:=\frac{\prod_{\mathcal K}(1+c_q/M)}{1+\sum_{\mathcal K}c_q/d'}\ \ge\ \frac{(2M+1)^2}{M(3M+2)}. \qquad\text{(5.3)}
 ```
 
 Indeed $`\Pi`$ is nondecreasing in each $`c_q`$, $`q\in\mathcal K`$, and in $`d'`$, since $`M+c_q\le d'+\sum_{\mathcal K}c_s`$. There is a second heavy core. If it is in $`\mathcal K`$, we decrease two of the $`c_q`$ to $`M+1`$, the others to $`0`$, and $`d'`$ to $`M`$. If it is not, then $`d'\ge2M+1`$, and we decrease one $`c_q`$ to $`M+1`$, the others to $`0`$, and $`d'`$ to $`2M+1`$. Both give the right side of (5.3).
@@ -256,7 +256,7 @@ From now on let $`y>M`$. All cores $`q<m`$ except $`f`$ make claims; $`f`$ makes
 Since $`j-y=x\sum_{q\ne f}c_q`$, we have $`\sum_qC_q\le g(y)+(j-y)-B`$. So (2.1) follows from
 
 ```math
-\sum_{q=1}^mC_q\ge R(y,j). \tag{6.1}
+\sum_{q=1}^mC_q\ge R(y,j). \qquad\text{(6.1)}
 ```
 
 Let $`\mathcal K`$ be the set of the cores $`q\ne f`$ with $`n_q>0`$. It contains $`m`$ if $`c_m>0`$. Arrange $`\mathcal K`$ by decreasing degree as $`l_1,l_2,\dots`$, consistently with Proposition 2.2, and put
@@ -335,7 +335,7 @@ L(n,a)=\Phi(n+a-\tfrac12)-a+w-(a-1)x\,r_n,\qquad r_n=\Bigl(1-\frac{(1+n)M}u\Bigr
 We show, for all integers $`1\le n\le c`$ and real $`1\le a\le M`$,
 
 ```math
-L(n,a)-\Lambda(n)\ge\theta(c). \tag{7.1}
+L(n,a)-\Lambda(n)\ge\theta(c). \qquad\text{(7.1)}
 ```
 
 For $`l<m`$ this gives Proposition 6.3, by Lemma 6.2 and since $`\zeta_i\ge\frac1{2y}`$. For $`l=m`$ it is enough to use (7.1) with $`n=c`$ and $`a=M`$, because $`L(c,M)\le u-xM=xc`$.
@@ -423,7 +423,7 @@ F=x-\ln x+\rho H(p)-\frac{M-1}D-\ln\frac{d_f}p\ \ge\ F_1:=1+\frac{d_fH(p)-(M-1)}
 We show $`F_1\ge0.11`$. Each term of $`H(p)`$ is larger than $`\frac1{d_f}`$, so $`d_fH(p)>M-1`$, and $`F_1`$ decreases with $`D`$; we may insert an upper bound for $`D`$. In $`d_f`$ the function $`F_1`$ is convex. If $`(2M+1)H(p)\ge D`$, it is smallest at $`d_f=2M+1`$. If not, its minimum is $`2-\frac{M-1}D+\ln\frac{pH(p)}D`$. As $`pH(p)`$ increases with $`p`$, this is at least its value at the point $`p^\ast`$ with $`(2M+1)H(p^\ast)=D`$. So it is enough to show for $`\frac12\le p\le p^\ast`$ that
 
 ```math
-F_2(p):=1+\frac{(2M+1)H(p)-(M-1)}D-\ln\frac{2M+1}p\ \ge\ 0.11 . \tag{8.1}
+F_2(p):=1+\frac{(2M+1)H(p)-(M-1)}D-\ln\frac{2M+1}p\ \ge\ 0.11 . \qquad\text{(8.1)}
 ```
 
 *For $`5\le M\le100`$&#8203;* this is a computation, with $`D=\lfloor\frac{7M}4\rfloor`$. On an interval $`[p_1,p_2]`$ one uses $`H(p_2)`$ and $`\ln\frac{2M+1}{p_1}`$; see Section 11.
@@ -439,7 +439,7 @@ where $`0.0165`$ bounds the terms $`\frac87\cdot\frac1{M-1/2}+\frac1{2M}`$. The 
 **Part (ii): $`y-M+1\le p<y`$.** Here $`\Gamma'(p)=\frac uy\bigl[\ln\frac yp-\rho H'(p)\bigr]`$, and $`\rho\ge\frac{2M+1}{1.75M}>\frac87`$. We claim that
 
 ```math
-\int\Bigl[\ln\frac yp-\frac87H'(p)\Bigr]dp\le\alpha:=\frac1{8(y-\frac12)}\qquad\text{over every interval in }[y-M+1,y]. \tag{8.2}
+\int\Bigl[\ln\frac yp-\frac87H'(p)\Bigr]dp\le\alpha:=\frac1{8(y-\frac12)}\qquad\text{over every interval in }[y-M+1,y]. \qquad\text{(8.2)}
 ```
 
 For $`q\ge1.5`$ we have $`\ln\frac{q+1/2}{q-1/2}\le\frac{1.04}q`$, because $`q`$ times the left side decreases and is $`1.5\ln2`$ at $`q=1.5`$. Since $`y-M+1>1`$, all centres $`q=p+r-\frac12`$ that occur are larger than $`1.5`$. Write $`y-p=k+\beta`$ with an integer $`k\ge0`$ and $`0\le\beta<1`$.

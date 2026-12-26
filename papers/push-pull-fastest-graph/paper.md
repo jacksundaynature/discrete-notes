@@ -95,13 +95,13 @@ The two sums are equal because $`\sum_v(\ell_v-1)=0`$. Let $`I(t)`$ be the set o
 **Lemma 3.2.** *Let $`n\ge9`$, $`n^{-1/2}\le\kappa\le\frac12`$ and $`-1\le\delta\le1`$, and suppose that $`1-\ell_v\ge\delta`$ for at least $`2\kappa n`$ vertices $`v`$. Then*
 
 ```math
-a(G,s)\ge\frac12\log^+\frac\kappa{4(\eta+2/n)}+\frac{\log(\kappa n)-\log3}{2-\delta}-\frac12 .\tag{3.1}
+a(G,s)\ge\frac12\log^+\frac\kappa{4(\eta+2/n)}+\frac{\log(\kappa n)-\log3}{2-\delta}-\frac12 .\qquad\text{(3.1)}
 ```
 
 *Proof.* Let $`t_0`$ and $`t_1`$ be the first and the second term on the right side, and let $`\tau=t_0+t_1`$. Since $`\kappa n\ge\sqrt n\ge3`$, both are at least $`0`$. We show
 
 ```math
-\mathbb P(T\le\tau-2x)\le\tfrac14e^{-x}\qquad(x\ge0).\tag{3.2}
+\mathbb P(T\le\tau-2x)\le\tfrac14e^{-x}\qquad(x\ge0).\qquad\text{(3.2)}
 ```
 
 Let $`t_0'=(t_0-x)^+`$ and $`t_1'=t_1-x`$. If $`t_0'>0`$, then $`t_0>0`$, and by Lemma 3.1 $`\mathbb E|I(t_0')|\le\frac n2(\eta+\frac2n)e^{2t_0}e^{-2x}=\frac{\kappa n}8e^{-2x}`$. So by Markov's inequality $`|I(t_0')|>\kappa n`$ has probability at most $`\frac18e^{-2x}`$. If $`t_0'=0`$, then $`|I(t_0')|=1\le\kappa n`$.
@@ -141,7 +141,7 @@ which is trivial if $`\delta_{j+1}=0`$. The numbers at the places from $`\lceil2
 The last term is less than $`1`$. Since $`y>16.5>\frac{4L}n`$, we have $`\eta L=y-\frac{2L}n\ge\frac y2`$. So
 
 ```math
-\frac y2\le f(y):=1+8\sum_{j\ge0}2^{-j}\Bigl(\tfrac12\log y+(j+2)\log2-11\Bigr)^+ .\tag{3.3}
+\frac y2\le f(y):=1+8\sum_{j\ge0}2^{-j}\Bigl(\tfrac12\log y+(j+2)\log2-11\Bigr)^+ .\qquad\text{(3.3)}
 ```
 
 - For $`16.5\le y\le150`$ we have $`\frac12\log y\le2.51`$. Only the terms with $`j\ge11`$ are positive, and $`f(y)\le1+8\sum_{j\ge11}2^{-j}\cdot0.7\,(j-10)<1.1<\frac y2`$.
@@ -178,7 +178,7 @@ For $`\lambda=\frac{\varepsilon Du}4`$ we have $`2\lambda=\frac{\varepsilon Du}2
 *Proof of Theorem 1.3.* By a suitable choice of $`C`$ we may assume that $`N`$ is large. We fix a graph $`H`$ with the properties (a), (b), (c). Suppose that $`k`$ vertices of $`[N]`$ know the rumour, let $`x=\min(k,N-k)`$, and let $`b`$ be the number of edges of $`H`$ between these $`k`$ vertices and the other vertices of $`[N]`$. By (a) each vertex loses at most one edge when multiple edges are taken once. So for the smaller side of the cut at most $`x`$ edges are lost, and
 
 ```math
-b\ge(D-5)x\quad(1\le x\le u_0),\qquad b\ge(1-\varepsilon')D\,\frac{k(N-k)}N\quad(x\ge u_0),\qquad\varepsilon'=\varepsilon+\frac2D .\tag{4.1}
+b\ge(D-5)x\quad(1\le x\le u_0),\qquad b\ge(1-\varepsilon')D\,\frac{k(N-k)}N\quad(x\ge u_0),\qquad\varepsilon'=\varepsilon+\frac2D .\qquad\text{(4.1)}
 ```
 
 The first bound follows from (b), and for $`x=1`$ from (a). The second one follows from (c) and $`\frac{k(N-k)}N\ge\frac x2`$.

@@ -45,7 +45,7 @@ Theorems 1, 2 and 3 are the synchronous counterparts of Theorems 1.1, 1.3 and 1.
 We take $`s`$ as the root. A vertex with a child is called internal. For an internal vertex $`u`$ let $`M_u`$ be the number of rounds from the round in which $`u`$ learns the rumour until all children of $`u`$ know it. A child learns the rumour after its parent. So the round in which a vertex learns the rumour is the sum of the waiting times along the path from the root, and each waiting time is at most the corresponding $`M_u`$. Hence
 
 ```math
-T_s\le\sum_{u\ \text{internal}}M_u .\tag{2.1}
+T_s\le\sum_{u\ \text{internal}}M_u .\qquad\text{(2.1)}
 ```
 
 We do not need that the $`M_u`$ are independent. Let $`D=d(u)`$, and let $`x_1,\dots,x_i\ge2`$ be the degrees of those children of $`u`$ that are not leaves. A child that is a leaf always calls $`u`$, so it learns the rumour one round after $`u`$. So $`M_u=1`$ if $`i=0`$, and if $`i\ge1`$, then $`M_u`$ is the number of rounds until the $`i`$ children that are not leaves know the rumour. The calls after the round in which $`u`$ learns the rumour are independent of the calls before.
@@ -69,13 +69,13 @@ Let $`R`$ be the list of the degrees of the children that are not leaves and do 
 *One round.* Let $`\lvert R\rvert\ge2`$. The mean decrease of $`\Phi`$ in one round is
 
 ```math
-\delta(R)=\sum_{x\in R}\frac{x\,p_x}3+\frac D3\,\mathbb P(\text{all children in }R\text{ learn the rumour}).\tag{2.2}
+\delta(R)=\sum_{x\in R}\frac{x\,p_x}3+\frac D3\,\mathbb P(\text{all children in }R\text{ learn the rumour}).\qquad\text{(2.2)}
 ```
 
 Let $`P_0`$ be the probability that none of them learns it. Suppose that $`g(R')\le\Phi(R')+\varepsilon`$ with $`\varepsilon\ge0`$ for all lists $`R'\ne\varnothing`$ that can remain when at least one child has learned the rumour. From $`g(R)=1+P_0\,g(R)+\sum_{R'}\mathbb P(R')\,g(R')`$ we get
 
 ```math
-g(R)\le\Phi(R)+\varepsilon+\frac{1-\delta(R)}{1-P_0} .\tag{2.3}
+g(R)\le\Phi(R)+\varepsilon+\frac{1-\delta(R)}{1-P_0} .\qquad\text{(2.3)}
 ```
 
 *Three or more children.* By (2.2), $`\delta(R)\ge\frac{\lvert R\rvert}3+\sum_{x\in R}\frac{x-1}{3D}>\frac{\lvert R\rvert}3\ge1`$. So the last term of (2.3) is negative, and it is smaller than $`-\frac{\lvert R\rvert-3}3`$. By induction on $`\lvert R\rvert`$ it is enough to prove (b) and the first bound of (c) for two children.
@@ -140,7 +140,7 @@ Let $`S\ne V`$ be the set of the vertices that know the rumour. Let $`B`$ be the
 In this round $`\Phi_c`$ decreases by $`\lvert H\rvert+c\,\lvert N(H)\cap R\rvert`$, where $`N(H)`$ is the set of all neighbours of vertices in $`H`$. Let $`D_c(S)`$ be the mean of this decrease. The process stays in $`S`$ for $`\frac1{p(S)}`$ rounds in the mean. So
 
 ```math
-\mathbb E\,T_s=\Phi_c(\lbrace s\rbrace)+\mathbb E\sum_S\frac{1-D_c(S)}{p(S)},\qquad\Phi_c(\lbrace s\rbrace)=(1+c)(n-1)-c\,d(s),\tag{3.1}
+\mathbb E\,T_s=\Phi_c(\lbrace s\rbrace)+\mathbb E\sum_S\frac{1-D_c(S)}{p(S)},\qquad\Phi_c(\lbrace s\rbrace)=(1+c)(n-1)-c\,d(s),\qquad\text{(3.1)}
 ```
 
 where the sum is over the distinct sets $`S\ne V`$ that occur; a set in which the process stays for several rounds is counted once.
@@ -184,7 +184,7 @@ L(S)=\frac1{p(S)}-1-\frac35N(v) .
 If $`i(v)\ge2`$, then $`p(S)\ge\frac{i(v)}{i(v)+N(v)}\ge\frac2{2+N(v)}`$, and $`L(S)\le\frac12N(v)-\frac35N(v)\le0`$. If $`i(v)=1`$, let $`u`$ be the neighbour of $`v`$ in $`S`$, $`e=d(u)-1`$ and $`N=N(v)`$. Then $`p(S)=1-\frac e{e+1}\cdot\frac N{N+1}`$, and
 
 ```math
-L(S)=\frac{eN}{e+N+1}-\frac35N\le\kappa e,\qquad\kappa=\max_{x\ge0}\Bigl(\frac x{1+x}-\frac35x\Bigr)=\bigl(1-\sqrt{3/5}\bigr)^2 .\tag{4.1}
+L(S)=\frac{eN}{e+N+1}-\frac35N\le\kappa e,\qquad\kappa=\max_{x\ge0}\Bigl(\frac x{1+x}-\frac35x\Bigr)=\bigl(1-\sqrt{3/5}\bigr)^2 .\qquad\text{(4.1)}
 ```
 
 We show that the positive losses along every possible course of the process have sum at most $`\kappa(n-1)`$. With (3.1) this proves the theorem.
@@ -314,7 +314,7 @@ Double sets with $`L(S)>0`$ exist. The following example is from the report [ANS
 Let all degrees be at most six. We use (3.1) with $`c=\frac13`$. In this subsection $`D(S)=D_{1/3}(S)`$ and $`L(S)=\frac{1-D(S)}{p(S)}`$. We call $`L(S)`$ the *loss* of $`S`$ if it is positive, and $`-L(S)=\frac{D(S)-1}{p(S)}`$ the *gain* of $`S`$ if $`L(S)\le0`$. Since $`p(S)\le1`$, the gain is at least $`D(S)-1`$. By (3.1) it is enough to show that along every possible course of the process
 
 ```math
-\sum_SL(S)\le\frac{d(s)-2}3 ,\tag{4.2}
+\sum_SL(S)\le\frac{d(s)-2}3 ,\qquad\text{(4.2)}
 ```
 
 because $`\frac43(n-1)-\frac13d(s)+\frac{d(s)-2}3=\frac43n-2`$.
@@ -338,7 +338,7 @@ Always $`t\le5`$, so $`\mathbb P(v\in H)\ge\frac{11}{36}`$. For $`A\subseteq B`$
 *Proof.* Let $`N=N(v)`$. Then $`L(S)=\frac1{p(S)}-1-\frac N3`$. Let $`i(v)\ge2`$. If $`N=0`$, then $`p(S)=1`$ and $`L(S)=0`$. If $`N\ge1`$, then $`1-p(S)\le\frac N{N+2}\cdot\frac{25}{36}\lt\frac N{N+3}`$, and so $`L(S)\lt0`$. Let $`i(v)=1`$ and $`M=d(v)=N+1`$. Then $`p(S)=\frac{M+h-1}{Mh}`$ and
 
 ```math
-L(S)=\frac{Mh}{M+h-1}-\frac{M+2}3 .\tag{4.3}
+L(S)=\frac{Mh}{M+h-1}-\frac{M+2}3 .\qquad\text{(4.3)}
 ```
 
 For $`h=1`$ this is $`-\frac{M-1}3`$. The inequality $`L(S)\le\frac{h-2}6`$ is equivalent to $`(M-h+1)(2M-h-2)\ge0`$. This fails only if $`M`$ lies strictly between $`h-1`$ and $`\frac{h+2}2`$, and for $`2\le h\le6`$ there is no such integer. $`\square`$

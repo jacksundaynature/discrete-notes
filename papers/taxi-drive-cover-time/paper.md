@@ -105,13 +105,13 @@ For the star $`S=2(n-1)^2`$ and $`s_v=2n-3`$ for a leaf $`v`$. Put $`m=n-1`$. Fo
 All other pairs have distance at least $`3`$, so by (ii)
 
 ```math
-S\ge3nm-4m-\ell(\ell-1)-2(n-\ell-1)=2m^2+\Delta,\qquad \Delta=e(2m-3-e). \tag{1}
+S\ge3nm-4m-\ell(\ell-1)-2(n-\ell-1)=2m^2+\Delta,\qquad \Delta=e(2m-3-e). \qquad\text{(1)}
 ```
 
 By (i), $`\bar s_L-(2n-3)\le\frac12\Delta`$. From the first statement of (ii), $`s_v\ge\frac m2\left(\frac m\ell+1\right)`$ for each $`v`$, so
 
 ```math
-S\ge\frac{m^2}2\left(\frac m\ell+1\right). \tag{2}
+S\ge\frac{m^2}2\left(\frac m\ell+1\right). \qquad\text{(2)}
 ```
 
 **Large $`n`$.** Let $`m\ge400`$ and $`\lambda=\ell/m`$, and let $`\gamma=0.577\ldots`$ be Euler's constant.

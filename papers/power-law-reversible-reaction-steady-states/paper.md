@@ -13,7 +13,7 @@ Take $`n`$ species, each with inflow and outflow, and add one reversible reactio
 Consider
 
 ```math
-x_i'=\nu_i\,(k_1x^\alpha-k_2x^\beta)+\kappa_i-c_ix_i,\qquad i=1,\dots,n, \tag{1}
+x_i'=\nu_i\,(k_1x^\alpha-k_2x^\beta)+\kappa_i-c_ix_i,\qquad i=1,\dots,n, \qquad\text{(1)}
 ```
 
 with $`x^\alpha=\prod_i x_i^{\alpha_i}`$, real $`\nu_i\ne0`$, real $`\alpha_i,\beta_i\ge0`$, and positive $`k_1,k_2,\kappa_i,c_i`$. The *gap* of species $`i`$ is $`d_i=\beta_i-\alpha_i`$. We assume
@@ -41,7 +41,7 @@ For $`n=2`$ this settles the question completely. By Theorems 1, 2 and 5, for gi
 **Theorem 6.** Let all species be on the same side, not all gaps $`0`$, and let $`a_i=\kappa_i/|\nu_i|`$. Let $`a_*`$ be the least $`a_i`$ among the species with $`d_i\ne0`$. If
 
 ```math
-\sum_{i=1}^n|d_i|\,\frac{a_*}{a_i}\ge1, \tag{5}
+\sum_{i=1}^n|d_i|\,\frac{a_*}{a_i}\ge1, \qquad\text{(5)}
 ```
 
 then (1) has at most three positive steady states. Consequently, if $`0\lt\delta\lt1`$ and $`R\ge1`$, then every system with all species on the same side, all $`|d_i|\ge\delta`$ and $`\max_i a_i\le R\min_i a_i`$ has at most $`3(\lceil R/\delta\rceil-1)`$ positive steady states, for every $`n`$, and at most three if $`n\delta\ge R`$.
@@ -63,7 +63,7 @@ on the open interval $`I`$ where all $`x_i(t)`$ are positive. By (S), $`w'/w=\su
 If $`w(0)=1`$, then $`t=0`$ is the only solution, because $`t`$ and $`1-w(t)`$ never have the same strict sign. If $`w(0)\gt1`$, exchange the two directions of the reaction: exchange $`k_1`$ with $`k_2`$ and $`\alpha`$ with $`\beta`$, and replace $`\nu`$ by $`-\nu`$ and $`t`$ by $`-t`$. The system is the same, the two sides change places, and (S) and all $`|d_i|`$ are kept. So let $`w(0)\lt1`$. Then every solution has $`t\gt0`$. On $`J=I\cap(0,\infty)`$ the equation is
 
 ```math
-h(t):=u(t)+w(t)=1,\qquad u=\frac tA. \tag{2}
+h(t):=u(t)+w(t)=1,\qquad u=\frac tA. \qquad\text{(2)}
 ```
 
 Put $`s=-tu'/u=\sum_i\alpha_i\sigma_it/x_i-1`$. Since $`\frac{\sigma t}{r+\sigma t}=1-\frac r{r+\sigma t}`$ is concave where $`r+\sigma t\gt0`$, for either sign of $`\sigma`$, the function $`s`$ is concave on $`J`$, and $`s(0+)=-1`$. Hence the set $`Z`$ of all $`t\in J`$ with $`s(t)\gt0`$ is an open interval, possibly empty, and $`u'\ge0`$ on $`J`$ outside $`Z`$.
@@ -90,7 +90,7 @@ F=\Bigl(\prod_{i\in P'}x_i\cdot\sum_i\frac{|d_i||\sigma_i|}{x_i}\Bigr)\prod_{\nu
 For $`\nu_i\lt0`$ the functions $`x_i^{-1}`$ and $`x_i^{-|d_i|}`$ are power series in $`t`$ with nonnegative coefficients that converge on $`J`$. So $`F`$ is such a series, $`F=\sum_k f_kt^k`$. Then $`E:=tF'/F\ge0`$ is the mean of $`k`$ under the weights $`f_kt^k`$, and $`tE'`$ is its variance, so $`E`$ is nondecreasing. Thus
 
 ```math
-G=\sum_{i\in P'}(d_i-1)\frac{\sigma_it}{x_i}+E. \tag{3}
+G=\sum_{i\in P'}(d_i-1)\frac{\sigma_it}{x_i}+E. \qquad\text{(3)}
 ```
 
 *Case (i): every $`d_i`$ with $`\nu_i\gt0`$ is $`0`$ or at least $`1`$.* By (3), $`G\ge0`$ and $`G'\ge0`$. At a zero of $`D`$ put $`p=ts'/s`$. Then $`p=1+s+G\ge1+s`$, so $`s'\gt0`$. As $`s''\le0`$,
@@ -158,7 +158,7 @@ g(t)=\gamma_0+\sum_{i=1}^m\gamma_i\log(1+t/r_i)\quad\text{satisfies}\quad g(t_j)
 and by scaling we may assume $`|\gamma_i|\lt1`$ for $`i\ge1`$. Number the species $`0,\dots,m`$. For small $`\eta\gt0`$ put $`r_0=\eta`$, $`\lambda=\sqrt\eta`$, $`K=(1+\eta/\lambda-\eta\gamma_0)^{-1}`$, and
 
 ```math
-\nu_i=1,\quad\kappa_i=c_i=r_i,\quad d_i=\eta,\quad\alpha_0=1+\lambda,\quad\alpha_i=\lambda(1-\gamma_i)\ (i\ge1),\quad k_1=\lambda/K,\quad k_2=\lambda. \tag{4}
+\nu_i=1,\quad\kappa_i=c_i=r_i,\quad d_i=\eta,\quad\alpha_0=1+\lambda,\quad\alpha_i=\lambda(1-\gamma_i)\ (i\ge1),\quad k_1=\lambda/K,\quad k_2=\lambda. \qquad\text{(4)}
 ```
 
 Then $`x_i=1+t/r_i`$. Let $`\Lambda=\sum_{i=0}^m\log(1+t/r_i)`$ and $`\tilde\Lambda=\Lambda-\sum_{i\ge1}\gamma_i\log(1+t/r_i)`$. We get $`w=Ke^{\eta\Lambda}`$ and $`u=K\frac\eta\lambda\cdot\frac t{t+\eta}\,e^{-\lambda\tilde\Lambda}`$. On $`[t_0,t_m]`$ both $`\Lambda`$ and $`\tilde\Lambda`$ are $`O(\log(1/\eta))`$, so, uniformly there,

@@ -13,7 +13,7 @@ For the subtraction game with the moves $`a\lt b\lt c`$ put $`h=a+b`$ and $`w=b-
 Let $`1\le a\lt b\lt c`$ be integers, and let $`z(n)=1`$ if the player to move loses the heap of $`n`$ counters in the game with the moves $`a,b,c`$, and $`z(n)=0`$ otherwise. So
 
 ```math
-z(n)=1\iff z(n-a)=z(n-b)=z(n-c)=0\qquad(n\ge0),\qquad z(n)=0\quad(n\lt0). \tag{R}
+z(n)=1\iff z(n-a)=z(n-b)=z(n-c)=0\qquad(n\ge0),\qquad z(n)=0\quad(n\lt0). \qquad\text{(R)}
 ```
 
 The sequence is eventually periodic. Let $`p=p(c)`$ be its least period. By a theorem of Low [L] it is also the least period of the Grundy values. Throughout, $`h=a+b`$ and $`w=b-a`$. The report AMR-2026-061, quoted as [I], proves that for each pair $`a\lt b`$ there is a number $`N`$ with the following property.
@@ -40,7 +40,7 @@ So if $`N=Chw+O(h)`$ has the property (T) for all $`a\lt b`$, then $`C\ge1/2`$. 
 **Theorem 5.** *Let $`\gcd(a,b)=1`$ and $`c\ge N_1`$, and let the class of $`c`$ be not in the case (H). If $`\kappa=0`$, or if*
 
 ```math
-\Delta\le\Lambda+\frac\kappa2+1, \tag{D}
+\Delta\le\Lambda+\frac\kappa2+1, \qquad\text{(D)}
 ```
 
 *then $`p=a+c`$ or $`p=b+c`$, as for all large $`c`$ in the class.*
@@ -77,13 +77,13 @@ A *kink* of $`Y`$ is an $`x`$ with $`x,x\oplus1\notin Y`$. $`K_t`$ is the set of
 *(i) If a neighbour of $`x`$ is in $`Y_t`$, then*
 
 ```math
-\alpha_{t+1}(x)=\max\bigl\lbrace\alpha_t(x\oplus1-r)+b\ \text{ if }x\oplus1\in Y_t;\quad\alpha_t(x\ominus1-r)+a\ \text{ if }x\ominus1\in Y_t\bigr\rbrace. \tag{1}
+\alpha_{t+1}(x)=\max\bigl\lbrace\alpha_t(x\oplus1-r)+b\ \text{ if }x\oplus1\in Y_t;\quad\alpha_t(x\ominus1-r)+a\ \text{ if }x\ominus1\in Y_t\bigr\rbrace. \qquad\text{(1)}
 ```
 
 *(ii) If not, then $`t\ge1`$, $`x-2r\in A_{t-1}`$ and*
 
 ```math
-\alpha_{t+1}(x)=\alpha_{t-1}(x-2r). \tag{2}
+\alpha_{t+1}(x)=\alpha_{t-1}(x-2r). \qquad\text{(2)}
 ```
 
 *In this case we call $`x`$ a c-point (of the lap $`t+1`$).*
@@ -109,7 +109,7 @@ Now assume the lemma for $`t`$, and let $`u,v\in A_{t+1}`$. If $`u=v`$, then $`j
 **Lineages.** Let $`q\in A_{t+1}`$ be not a c-point. We choose a term of (1) that gives the maximum, the one with $`b`$ if both do. Let $`e=+1`$ for the term with $`b`$ and $`e=-1`$ for the one with $`a`$. The *parent* of $`q`$ is $`q\oplus e-r\in A_t`$. It is not a c-point. We go on to the lap $`0`$, and let $`E(q)`$ be the sum of the numbers $`e`$ and $`\theta(q)`$ the time of the ancestor in the lap $`0`$. Then for $`q\in A_t`$
 
 ```math
-\alpha_t(q)=\theta(q)+\frac{th+E(q)\,w}2,\qquad0\le\theta(q)\le b-1. \tag{3}
+\alpha_t(q)=\theta(q)+\frac{th+E(q)\,w}2,\qquad0\le\theta(q)\le b-1. \qquad\text{(3)}
 ```
 
 **The order of the changes.** Fix $`c\equiv r`$ and a residue $`x`$. By (R), $`z(n)`$ for $`n\equiv x`$ depends on $`x-a`$, $`x-b`$ and $`x-c`$. We consider four *channels*: $`x`$ itself (the *own* channel); $`x\ominus1`$, delayed by $`a`$, and $`x\oplus1`$, delayed by $`b`$ (the *neighbour* channels); and $`x-r`$, delayed by one lap (the *c-channel*). The last three are called *blockers*. An *event* $`(s,q)`$ is a switching on or off in one of the channels; $`s`$ is a lap and $`q`$ a time, both after the delay, and its place is $`sc+q`$. For example, $`x\ominus1\in A_s`$ gives the event $`(s,\alpha_s(x\ominus1)+a)`$, and $`x-r\in A_{s-1}`$ gives $`(s,\alpha_{s-1}(x-r))`$. All $`q`$ are $`\ge0`$. All places are $`\equiv x\pmod h`$. The lexicographic order of finitely many events is the order of their places for all large $`C\equiv r`$ in place of $`c`$.
@@ -174,7 +174,7 @@ q=\alpha_\sigma(y)+\frac{|\delta|h+\delta w}2,\qquad y=x+(\sigma-s)r\oplus\delta
 Let $`\gcd(a,b)=1`$. Then $`\mathbb Z/h`$ is one circle, and any two points $`u,v`$ satisfy $`v=u\oplus j`$ for some $`0\le j\le h-1`$. By 2.3,
 
 ```math
-\max\alpha_t-\min\alpha_t\le\frac{w(h-1)}2\qquad\text{over the points of }A_t\text{ that are not c-points.} \tag{4}
+\max\alpha_t-\min\alpha_t\le\frac{w(h-1)}2\qquad\text{over the points of }A_t\text{ that are not c-points.} \qquad\text{(4)}
 ```
 
 **Proof of Theorem 2(1).** We show that $`c\ge N_1`$ implies the conditions of 2.4. Let two events be as in 2.5, the first with $`(\sigma,y,\delta)`$ and the second with $`(\sigma',y',\delta')`$. We go back from the point in the later one of the laps $`\sigma,\sigma'`$ to its ancestor in the earlier one. Let $`e`$ be the sum of the $`|n|`$ signs on this way. If $`n\ge0`$, then the ancestor of $`y'`$ is $`v=y'-nr\oplus e`$, and $`\alpha_{\sigma'}(y')=\alpha_\sigma(v)+(nh+ew)/2`$; we put $`u=y`$. If $`n\lt0`$, then the ancestor of $`y`$ is $`u=y-|n|r\oplus e`$, and $`\alpha_\sigma(y)=\alpha_{\sigma'}(u)+(|n|h+ew)/2`$; we put $`v=y'`$. Let $`r\equiv\rho a\pmod h`$. In both cases $`v=u\oplus j`$ with
@@ -300,7 +300,7 @@ In this section $`\gcd(a,b)=1`$, and the residue class of $`r`$ is not in the ca
 **Lemma 5.1.** *$`\lambda_0+\dots+\lambda_t=|F_t\setminus Y_t|`$ for all $`t\ge0`$. For large $`t`$, $`\lambda_t=0`$. Let $`\Lambda=\sum_t\lambda_t`$, and let $`\kappa`$ be the number of kinks of $`Y_t`$ and $`\nu`$ the number of points of $`A_t`$, for large $`t`$. Then*
 
 ```math
-\nu+\Lambda=\frac{h-\kappa}2. \tag{5}
+\nu+\Lambda=\frac{h-\kappa}2. \qquad\text{(5)}
 ```
 
 *Proof.* We have $`A_t+r=F_t\setminus F_{t-1}`$ and $`F_{t-1}\cap Y_t=\emptyset`$ by (F1). So $`|F_t\setminus Y_t|=\lambda_t+|F_t\cap F_{t-1}|`$. By (F2), $`|F_t\cap F_{t-1}|=|Y_t\cap Y_{t-1}|=|Y_{t-1}\setminus F_{t-1}|`$, and this is $`|F_{t-1}\setminus Y_{t-1}|`$, as $`|F_{t-1}|=|Y_{t-1}|`$. The first statement follows by induction. For large $`t`$ the rows are translates of each other by (F5), so $`|F_t\setminus Y_t|`$ is constant and $`\lambda_t=0`$. Then $`\nu=|(A_t+r)|=|F_t\cap Y_t|`$ by (F2), and $`|F_t|=(h-\kappa)/2`$ by (K3). $`\square`$
@@ -321,7 +321,7 @@ For large $`t`$ all kinks survive in all later laps. Let $`\kappa\gt0`$; the cas
 **Lemma 5.3.** *Let $`q\in A_t`$ be in the interval of $`x`$, and let $`z=\hat\tau(x)`$. In (+) write $`q=x\oplus\rho`$ and $`q+r=z\ominus\eta`$; in (−) write $`q+r=z\oplus\rho`$ and $`q=x\ominus\eta`$. Then $`\rho+\eta=2n_x+1`$, $`\rho\ge2`$, $`\eta\ge1`$ and*
 
 ```math
-2-\rho-V(x)\le E(q)\le\eta-1-V(z)\ \text{ in }(+),\qquad2-\rho-V(z)\le E(q)\le\eta-1-V(x)\ \text{ in }(-). \tag{6}
+2-\rho-V(x)\le E(q)\le\eta-1-V(z)\ \text{ in }(+),\qquad2-\rho-V(z)\le E(q)\le\eta-1-V(x)\ \text{ in }(-). \qquad\text{(6)}
 ```
 
 *Proof.* The first statements are clear from 5.2. Let (+) hold. Let $`q_s,x_s,z_s`$ be the ancestor of $`q`$ and the places of the two kinks in the lap $`s`$. Then $`q_s\in Y_s`$ and $`q_s+r\in Y_s`$: for $`s\lt t`$ because $`q_s`$ is a parent, so that $`q_s+r`$ is one of the neighbours in (1); for $`s=t`$ because $`\lambda_t=0`$. We write $`q_s=x_s\oplus\rho_s`$ and $`q_s+r=z_s\ominus\eta_s`$. As the two points of a kink are not in the row, we can take $`2\le\rho_s\le h-1`$ and $`1\le\eta_s\le h-2`$. In one lap $`\rho_s`$ changes to $`\rho_s-e-s(x_s)`$ and $`\eta_s`$ to $`\eta_s+e+s(z_s)`$ (up to multiples of $`h`$). The changes are $`0`$ or $`\pm2`$, and the forbidden values $`0,1`$ and $`h,h+1`$ for $`\rho`$, $`-1,0`$ and $`h-1,h`$ for $`\eta`$, cannot be jumped over. So there are no multiples of $`h`$, and $`\rho=\rho_0-E(q)-V(x)`$, $`\eta=\eta_0+E(q)+V(z)`$. With $`\rho_0\ge2`$ and $`\eta_0\ge1`$ this is (6). In (−) the point $`q_s+r`$ is compared with $`z_s`$ from the other side and $`q_s`$ with $`x_s`$, which exchanges $`x`$ and $`z`$. $`\square`$
@@ -329,7 +329,7 @@ For large $`t`$ all kinks survive in all later laps. Let $`\kappa\gt0`$; the cas
 **Lemma 5.4.** *Let $`t`$ be large, let $`P_0`$ and $`S`$ be as in 2.6, and let $`m=\min\alpha_t`$. Let $`G`$ be the largest distance of successive places in $`[tc+m-P_0,tc+m+S]`$ at which $`z`$ changes on a residue in the lap $`t`$. If $`\kappa\ge1`$, then*
 
 ```math
-S+G\le\max\Bigl(w(\nu-1)+b,\;2b-1+w(\nu+\Delta-2)\Bigr). \tag{7}
+S+G\le\max\Bigl(w(\nu-1)+b,\;2b-1+w(\nu+\Delta-2)\Bigr). \qquad\text{(7)}
 ```
 
 *If $`\kappa=0`$, then $`S+G\le\frac12w(h-1)+b`$.*
@@ -343,7 +343,7 @@ Let $`q_1,\dots,q_\nu`$ be the points of $`A_t`$ in the direction $`\oplus`$ of 
 *Let $`\kappa\ge1`$.* If $`\nu=1`$, then $`S=0`$, $`D=0`$, $`G\le b`$, and (7) holds. Let $`\nu\ge2`$. Let $`q,q'`$ be different points of $`A_t`$, in the intervals of $`x`$ and $`x'`$, with $`\rho,\eta`$ and $`\rho',\eta'`$. By (6),
 
 ```math
-E(q)-E(q')\le\eta+\rho'-3+\Delta. \tag{8}
+E(q)-E(q')\le\eta+\rho'-3+\Delta. \qquad\text{(8)}
 ```
 
 - If the intervals are different, then $`\eta\le2n_x-1`$ and $`\rho'\le2n_{x'}`$, so $`E(q)-E(q')\le2(n_x+n_{x'})-4+\Delta\le2\nu-4+\Delta`$.

@@ -1,0 +1,170 @@
+{
+ "colless-concave-weights": {
+  "before": "07d0529ecbf4bbc9da3580ec116bee9e6ebca5a0cb374087bab5d0a8351581d2",
+  "after": "edd0eea7986417f758ef8738bd5b3bc74146db40518f9c7ce12689736568c84b"
+ },
+ "colonization-balanced-bipartite-core-by-core": {
+  "before": "01607379a22cc6e61804eb588744123619232c4f5f72b0e51df3ee59801d9e17",
+  "after": "783c4e02db0e7af43da477a46afb402fc6835084fec441751e392e2c4c482a0e"
+ },
+ "colonization-complete-bipartite-leaves": {
+  "before": "60477216d9d78b492c74e3138cc89052f6f01da229b9ae6dc4432e67277158c6",
+  "after": "f34975039525524323fbbb77a706d692bf9b780361e03372ef94cc0b198e4a17"
+ },
+ "colonization-complete-graphs-leaves": {
+  "before": "dcc356b3931f712d47f2ec3fd3443f1fef3c241b50f21316f64b77e023a43bfa",
+  "after": "194159acad901b47faa3e55ed58f24da9ad5402829fde36869c637f9d677219c"
+ },
+ "colonization-times": {
+  "before": "446c09ff3d1e4ef4ad2a0698d651da6d9b6306a2bdb7e9517057fb50ed2fd70e",
+  "after": "c6d97ae69f82a473b4f872d00192e1b2f971e4e4debc5aca467c032f6c64df21"
+ },
+ "equal-weights-colless": {
+  "before": "d89c07a2feab4cc90f184f0b0755eace554c8d354facff68cee69636db93ffb3",
+  "after": "d370a750c5117b8e5ff6b8b7c911e9d0e689bb6a44b48a0bc1a3241fbed227ad"
+ },
+ "error-detecting-identifying-codes": {
+  "before": "b20e29b1b70f90f546479ddc93cd24fa622f362e4b1a535d651be9d874c1c0fb",
+  "after": "fbd682161db895bea7f1a83ab262e8ed27558d6ee4a11a7d70fceec795d12a39"
+ },
+ "extremal-word-waiting-times": {
+  "before": "efc1999deda3db8daddaf840161465db5f674c1581cd4f46cf8194e27218f070",
+  "after": "55f06bd755dfc02a144f79419d8ac38a48d2ab6d0e55dda79257e09afd85dd4f"
+ },
+ "fault-tolerant-identifying-codes-degree": {
+  "before": "db84f6e0c76b33881dc92b8c58f3cae28539b10a82022be89adf6a3ef2143013",
+  "after": "a03dff9bbde8157543bccba85740937c80336c240b4a8b1e1b5c24d811faad6a"
+ },
+ "goddard-bar-packings": {
+  "before": "d3c58dba4c60f1c916a7c4d4db5135f11dec58956d08677a70f56f69a2aa5ea8",
+  "after": "8f6f4d276b959faac165d55a0b79c7277f4e577a4118795d4a9e0f37d07ed478"
+ },
+ "loss-servers-stale-snapshots": {
+  "before": "089778011d8d18319c9578ae76bf21f5431cf8ba9fcf37c13ff2417229d24823",
+  "after": "c7ba415ab2bca0e6ad2ec2b3935125f0ff55784a2f7f397f6d1e70bb778aef37"
+ },
+ "maximal-bar-packings": {
+  "before": "bbd2e1f4219f22fa2b01ade695136f17389b0daba1d2df0805f76fb2a15270bf",
+  "after": "a92040868c8a20cf3511a50deb02ba1490b6b44aa263e701465b3f151383c8e8"
+ },
+ "min-coalescent-histories": {
+  "before": "86ffdd2460d38debbfebd562e5fe915163b26ed986d6e40c1f09be0512b5edca",
+  "after": "4de21a2c9078d7899dc26327ed13617ee5070d08fd05157e925e0675fff340f4"
+ },
+ "most-frequent-subsequences-short-periods": {
+  "before": "934a660d9470fd5deda71dddcc8afac56c2587458d22c68a26f10c57509c1907",
+  "after": "2ab45a21176b432b12acd1166596907405c6c92a75c6fb9976d3a69a2523d781"
+ },
+ "most-frequent-subsequences": {
+  "before": "25e5ddae5837e61ff3fb9c9665191d44016ae375352ccf8131dd607e26c02d7d",
+  "after": "96be1876b6beb4fdf469456df4aa56a5e38ef28666998e9b9cd0c1a5c2cc67fb"
+ },
+ "mstd-dimension": {
+  "before": "dc5e705ccde18653584982665504cab512f99fd726029901e2419bbb02305379",
+  "after": "a4ffacd1e02c1c08dee634fbdd93d4fec899be15f87f1998009dd9ddb4506394"
+ },
+ "nash-welfare-efx-bounded-values": {
+  "before": "a947e51417b42d78cf84ff00185849cd0b57575222a629fc6a5d783ffbd27c51",
+  "after": "3df935085c8d352a33e1c1eca95c79723eb77313eba223a155487a07ed9cd1d6"
+ },
+ "potts-product-image-convexity": {
+  "before": "70ef9223574f4e725818240ae25030c4df9b747d932638c7db2ca06372a1667d",
+  "after": "d6e9ab131769a2367e2e484f8ff86c3a7844dba23340319bac065530ee46a7c6"
+ },
+ "power-law-reversible-reaction-steady-states": {
+  "before": "d929acfbf88d7af830e5f71f25342f40746b43303896f8141adf46ea65d2e506",
+  "after": "a83754d927cb70f4dec6179547baea719d1246c38ca6f1e82c911b2db66f83db"
+ },
+ "push-pull-fastest-graph": {
+  "before": "e5ffb95c34d2ccb122e5b98d3ddcca2b4cf9912789a7812434abcdf436d06872",
+  "after": "8f7d19329b253a22e4384353bf5a67728d453a10d0e98d1399899a539f488795"
+ },
+ "push-pull-guaranteed-time": {
+  "before": "2a6820725c07efb96d06c442ea06b4375188449665b47bd1f6059135832c55d9",
+  "after": "cd913cb61ea944df94fb939c67a3950ca6c1555b8e701f960178d3ed1d51caea"
+ },
+ "push-pull-minimum-degree": {
+  "before": "563f67e3ddc9b4a67b49727d0d558fc19051cb01d0c40195a0a5d39c202fdb92",
+  "after": "2b51fa407ac4518548c4857a392b06ccee5ff94610fc0f00d95b82e0b0ac2e45"
+ },
+ "push-pull-slowest-graph": {
+  "before": "fa7aa5c57da8016ef087c894f26c306c747dd1e499ec374582c6691ea3c4d74d",
+  "after": "1fec350a33568d120065b38fddf70bd62b628a0107c5cca3eb2dc854f6e52cc3"
+ },
+ "push-pull-synchronous-average": {
+  "before": "4c88164537fbce5572a97a38f249334cdafaeffeda6761b3c32688ee50aa9c7c",
+  "after": "e58236649224f5c42db24eaaa0d0f98c8d04a59dc1142e15632895847308c953"
+ },
+ "reversing-environments-fixation": {
+  "before": "439c806a8aaf2355f923b321357f719f3c643c6008d7dd51203db9657cd757df",
+  "after": "28701682ca96bd187057c3f21bb6647e9459502a50846dc353f4d7246b29e248"
+ },
+ "signed-cyclic-words-density": {
+  "before": "c64e50d8b4e34bcd37e86c7f60026f03ddc4c41655c4b5a464f2952e09aaf212",
+  "after": "2127fe94e36a7e320d4cae68c24921fd93bf791573c3380cd3ba5b739c2b5aaf"
+ },
+ "signed-cyclic-words-one-minus-sign": {
+  "before": "9630660ec20719eacabb8b5f8de64fb789848fc1356eeda5ea2aa7ef0213a172",
+  "after": "fff1eb859b813b1f58b26edf761dfac793f071654ba558f1d627e7e13623b998"
+ },
+ "signed-cyclic-words-trace-proof": {
+  "before": "c57f5dc331129205f0826825d0cec33015ab91c5f11bdba2324ea531042ca82f",
+  "after": "403cc622a5512fa6126445fab772768805e6a4048e0e40636902793767a34471"
+ },
+ "signed-cyclic-words": {
+  "before": "d5bd3a2195bd8d496100333d1ec0fead17eb4901cdd12a8ee2676835317d406a",
+  "after": "ae114e2aa99d9d119d83304e1e71ce22a87511601ad2c7e6035820d58fe62aa1"
+ },
+ "subtraction-games-a-ka-c-preperiod": {
+  "before": "cf38d55c5464609d1a64101964041f065025eb406619fb56376dab1d8348f945",
+  "after": "a8921a5c3f296751a69725a1358101e4467da4ea9e7a6e641411ec33796f08da"
+ },
+ "subtraction-games-a-ka-c": {
+  "before": "ca24ef3561e966676f40cc3c3a4032460dd5a48becdd4490ebbc0cf54b169285",
+  "after": "0bcead28ee67bc85579ad56ad3bec94515f548b5a37d845a516e90a1fba1de59"
+ },
+ "subtraction-games-kink-overlaps": {
+  "before": "b6a3cae12d2b740fefbf1b1b1ece159d1ef47320dc09e5a67717b17902982d88",
+  "after": "8100872acbae367fb22814486ad5ee6a5a462258d91e9957b09bca1c618087d8"
+ },
+ "subtraction-games-large-third-move-bound": {
+  "before": "f3273e418315808a172a5e93ad30e57880bde65ca9b7189d9956136185f57758",
+  "after": "eb7c392d775dc8159ab732d8ed572d70420ad8b9fbcd59a048561b12c65388a9"
+ },
+ "subtraction-games-large-third-move-gcd": {
+  "before": "f78a1f0921b20b8a2e93ebe480e2f903c8fe6c6316a88eac120394775b16ee4d",
+  "after": "5bfd873a9b12d6bb693744f6da603c7c647456dc05dd8407d28c3170f2d194e9"
+ },
+ "subtraction-games-large-third-move": {
+  "before": "54079ff105578fe3a443706230ea900028464fa4b104d7ca4f61f0a05e81ab68",
+  "after": "66ec49d43731390a8fe193bfbd0820d48e49b3d65771e4b4cf6de895403fc6e8"
+ },
+ "subtraction-games-near-odd-multiple-odd-band": {
+  "before": "e6af1258976186abcdf5c767439709e200b9b16ca756fe03e5bfea6a943ad5aa",
+  "after": "528a5cc592236c105bb267957717093f6c66c5609e05335ce8bd70571270ae50"
+ },
+ "subtraction-games-near-odd-multiple-preperiods": {
+  "before": "5e435388a236a5d06a41145f73265d3c52a6ba6c0fcd82e8dc737d109f2f6ec2",
+  "after": "e96cf6896bef8e5f9c4ed9cf954d23d450e9db75260c9199dc99f8aad78af710"
+ },
+ "subtraction-games-near-odd-multiple-supplement": {
+  "before": "0c9be614e8184a4ab23df668628a194fd89262c7e79307a7b51e13666403054e",
+  "after": "0cc0495ec868bdc01be2b3e9848a98b5f95361d69f5671c3a7f2516b328697c2"
+ },
+ "subtraction-games-near-odd-multiple": {
+  "before": "a8d51629b26d2d11591c57f015c7c2697af214760ff6e66d01c419a6d22a3d6d",
+  "after": "bf845ffb386ac2e721fd9e5140355f94836612757900643b59c6604b57f45c0c"
+ },
+ "subtraction-games-three-moves": {
+  "before": "cfa8ead1c74768693a7e61e4ef8791189745664211eeb3bc480e0863360bf900",
+  "after": "55a3004b6075ea2904fa2f0f6bf6dd70105a273a0e152ef78f92c4e38414177a"
+ },
+ "taxi-drive-cover-time": {
+  "before": "3d6b96fc24d25633e73c72393bf366f2e065e5ee29aa999033bdff47d8643ba3",
+  "after": "14e6cafeaa51049ac89cea24f5e4dd9f2d1a1707be2644d22b17b309d061e4e3"
+ },
+ "two-length-bar-packings": {
+  "before": "61a80432e3eb6f05022d9b78f4be08ff8a6d6919276878b412ef44e52cd8feb1",
+  "after": "244e8ca193a2e84ecdf1e65f61b545a965d0573573715d6735a943368862b6c2"
+ }
+}

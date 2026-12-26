@@ -31,7 +31,7 @@ These are $`3q(q-1)`$ sets.
 Conversely, for $`2\le s\le q^k`$ some set $`S`$ of size $`s`$ has
 
 ```math
-\mathbb E\,T_S\ge\frac1{8q}\cdot\frac{q^k}s\,\log_q s, \tag{2.1}
+\mathbb E\,T_S\ge\frac1{8q}\cdot\frac{q^k}s\,\log_q s, \qquad\text{(2.1)}
 ```
 
 so for fixed $`q`$ the order $`(q^k/s)\log_q s`$ is right for all $`s\ge2`$. Let $`s_j=q^j+j(q-1)q^{j-1}`$. For fixed $`q`$, uniformly in $`k\ge2j`$, the maximum for $`s=s_j`$ is $`(1+o(1))(q^k/s_j)\log_q s_j`$ as $`j\to\infty`$, so along these sizes the constant $`1`$ is right.
@@ -61,7 +61,7 @@ ANS-705 also notes that the maximum need not be attained by a square $`uu`$: for
 For words $`u,v`$ of length $`k`$ let $`u\ast v=\sum q^m`$ over those $`m`$ with $`1\le m\le k`$ for which the last $`m`$ letters of $`u`$ are the first $`m`$ letters of $`v`$. Thus $`v\ast v\ge q^k`$, and $`u\ast v\le R_{k-1}\lt q^k`$ if $`u\ne v`$. Let $`p_u`$ be the probability that $`u`$ is the word of $`S`$ completed at $`T_S`$. Then for every $`v\in S`$
 
 ```math
-\sum_{u\in S}p_u\,(u\ast v)=\mathbb E\,T_S. \tag{1}
+\sum_{u\in S}p_u\,(u\ast v)=\mathbb E\,T_S. \qquad\text{(1)}
 ```
 
 This is known (Conway; Li [L]; Guibas and Odlyzko [GO]). Reason: before each letter a new gambler bets $`1`$ on $`v`$ at fair odds and lets the winnings ride. If the game stops with $`u`$, the gamblers hold $`u\ast v`$ in total, and $`T_S`$ has been paid in. $`T_S`$ has a geometric tail and the martingale has bounded increments, so optional stopping applies.
@@ -106,7 +106,7 @@ F\ge R(x+y)-2t^2+2(t-x)(t-y)=(R-2t)(x+y)+2xy\gt0.
 *4b: $`U`$ is not constant (so $`k\ge3`$).* Write $`b=t+u`$, where $`u`$ is the sum of $`q^m`$ over the borders $`m`$ of $`U`$. The border $`k-2`$ would make $`U`$ constant, so $`u\le R_{k-3}`$. Also $`d\le R_{k-2}`$. Put $`D=t-d\gt0`$. Monotonicity in $`a',c'`$ gives
 
 ```math
-F\ge(R-2t)(D-u)-2uD. \tag{2}
+F\ge(R-2t)(D-u)-2uD. \qquad\text{(2)}
 ```
 
 If $`u=0`$ this is positive. Let $`u\gt0`$.
@@ -145,7 +145,7 @@ If $`i\ge1`$, let $`S`$ be any subset of $`A_i`$ with $`s`$ elements. Then $`\ma
 By the betting argument of Section 2, for one word $`w`$ and a biased coin,
 
 ```math
-\mathbb E\,T_w=\sum_k\frac1{\mathbb P(w_1\cdots w_k)}, \tag{3}
+\mathbb E\,T_w=\sum_k\frac1{\mathbb P(w_1\cdots w_k)}, \qquad\text{(3)}
 ```
 
 where the sum is over all $`k\ge1`$ such that the first $`k`$ letters of $`w`$ are its last $`k`$ letters, and $`\mathbb P`$ is the probability of the word. The term $`k=|w|`$ is $`p^{-r}q^{-N}`$ for all words considered. The others belong to the proper borders; call their sum the *excess* $`X(w)`$.
@@ -159,7 +159,7 @@ Let a proper border contain $`r-i`$ ones. Then $`i\ge1`$, since with $`r`$ ones 
 Consider the $`r+1`$ numbers $`a,g_1,\dots,g_{r-1},c`$ in this order. Any $`i`$ consecutive internal gaps $`g_l`$ have sum $`L_i`$, and $`i`$ consecutive numbers that include $`a`$ or $`c`$ have sum at most $`L_i`$ (compare $`a`$ with $`g_i`$, and $`c`$ with $`g_{r-i}`$). Since $`\lceil(r+1)/i\rceil`$ blocks of $`i`$ consecutive numbers cover all of them,
 
 ```math
-N\le\left\lceil\frac{r+1}i\right\rceil L_i. \tag{4}
+N\le\left\lceil\frac{r+1}i\right\rceil L_i. \qquad\text{(4)}
 ```
 
 ### 5.2. Words that have the border with i = 1
@@ -181,7 +181,7 @@ If $`N=0`$ there is only one word. Let $`N\ge1`$, so $`b\ge1`$. Always $`\min(a,
 **$`r\ge3`$.** Dividing by $`Y`$,
 
 ```math
-\frac{X(w)}Y\lt\sum_{i}p^{i-1}q^{L_i-b}+p^{r-2}q^{\lceil N/2\rceil-b}, \tag{5}
+\frac{X(w)}Y\lt\sum_{i}p^{i-1}q^{L_i-b}+p^{r-2}q^{\lceil N/2\rceil-b}, \qquad\text{(5)}
 ```
 
 where the sum runs over those $`i`$ with $`2\le i\le r-1`$ for which the border exists. Suppose first that all exponents of $`q`$ in (5) are at least $`1`$. As $`q(p+p^2+\dots+p^{r-2})=p-p^{r-1}`$, the right side is at most $`p-p^{r-1}+p^{r-2}(1-p)=p+p^{r-2}(1-2p)`$. This is at most $`p\lt1`$ for $`p\ge1/2`$, and at most $`p+p(1-2p)=2p(1-p)\lt1`$ for $`p\lt1/2`$.

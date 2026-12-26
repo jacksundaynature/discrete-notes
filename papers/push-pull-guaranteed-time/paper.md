@@ -35,7 +35,7 @@ the *average* and the *guaranteed* spread time. The index $`\mathrm a`$ stands f
 **The double star.** Let $`DS_n`$ consist of two adjacent vertices of degrees $`\lceil\frac n2\rceil`$ and $`\lfloor\frac n2\rfloor`$, whose other neighbours are leaves. By [ACMW, Section 2.4], where $`n`$ is even (for odd $`n`$ the calculation is the same),
 
 ```math
-\mathrm{ast}_{\mathrm a}(DS_n)\sim\mathrm{ast}_{\mathrm s}(DS_n)\sim\frac n4,\qquad\mathrm{gst}_{\mathrm a}(DS_n)\sim\mathrm{gst}_{\mathrm s}(DS_n)\sim\frac{n\log n}4 .\tag{1.1}
+\mathrm{ast}_{\mathrm a}(DS_n)\sim\mathrm{ast}_{\mathrm s}(DS_n)\sim\frac n4,\qquad\mathrm{gst}_{\mathrm a}(DS_n)\sim\mathrm{gst}_{\mathrm s}(DS_n)\sim\frac{n\log n}4 .\qquad\text{(1.1)}
 ```
 
 So the constant $`1`$ in Theorem 1.1 and the constant $`\frac14`$ in Theorem 1.2 cannot be made smaller. The reason for (1.1) is that the rumour crosses the edge between the two centres at the rate $`\frac4n(1+o(1))`$, and that the leaves need only a time $`O(\log n)`$, also for the probability $`1-\frac1n`$.
@@ -84,19 +84,19 @@ The constant $`6`$ is not optimized. [AMR-2026-057](../push-pull-minimum-degree/
 We fix $`v`$ and write $`T=T_v`$, $`S(t)=\mathbb P(T>t)`$ and $`\mu=\mathbb E\,T`$. At time $`s`$ the vertex $`v`$ knows the rumour. If more vertices know the rumour at some time, then with the same later calls more vertices know it at every later time. So starting again from $`v`$ alone at time $`s`$ makes $`T`$ at most larger, and
 
 ```math
-S(s+t)\le S(s)\,S(t),\tag{3.1}
+S(s+t)\le S(s)\,S(t),\qquad\text{(3.1)}
 ```
 
 for all $`s,t\ge0`$ in the asynchronous protocol, and for all integers $`s,t\ge0`$ in the synchronous one. This is the argument for (15) and (16) in [ACMW]. In reliability theory a distribution with (3.1) is called *new better than used*. We show
 
 ```math
-S(t)\le e^{1-t/\mu}\qquad(t\ge0).\tag{3.2}
+S(t)\le e^{1-t/\mu}\qquad(t\ge0).\qquad\text{(3.2)}
 ```
 
 Let $`H(t)=\int_t^\infty S(u)\,du`$. First,
 
 ```math
-H(t)\le\mu\,S(t)\qquad(t\ge0).\tag{3.3}
+H(t)\le\mu\,S(t)\qquad(t\ge0).\qquad\text{(3.3)}
 ```
 
 In the asynchronous protocol this follows from $`S(t+u)\le S(t)S(u)`$ by integration over $`u`$. In the synchronous one $`S`$ is constant between integers. For an integer $`k`$ we have $`S(k+u)\le S(k)S(u)`$ for all real $`u\ge0`$, so $`H(k)\le\mu S(k)`$. For $`t=k+r`$ with $`0\le r\lt1`$ we get $`H(t)=H(k)-rS(k)\le\mu S(k)=\mu S(t)`$.
@@ -176,7 +176,7 @@ In (b) and (c) an edge is counted once for each matching that contains it. If $`
 By a suitable choice of $`C`$ we may assume that $`N`$ is large. The constants in $`O(\cdot)`$ and $`C_1,C_2,\dots`$ do not depend on $`n`$. A vertex $`v\in K`$ has $`c(v)`$ neighbours in $`K`$ with $`D-2\le c(v)\le D`$, and its degree in $`G`$ is $`c(v)+1`$, which is at least $`D-1`$ and at most $`D+1`$. Suppose that $`k`$ vertices of $`K`$ know the rumour, let $`x=\min(k,M-k)`$, and let $`b`$ be the number of edges between these $`k`$ vertices and the rest of $`K`$. When we count multiple edges once and remove the edges to $`h`$, each vertex on the smaller side loses at most two edges. So by (a), (b) and (c)
 
 ```math
-b\ge(D-6)x\quad(1\le x\le u_0),\qquad b\ge\Bigl(1-\varepsilon-\frac4D\Bigr)D\,\frac{k(M-k)}M\quad(x\ge u_0).\tag{5.1}
+b\ge(D-6)x\quad(1\le x\le u_0),\qquad b\ge\Bigl(1-\varepsilon-\frac4D\Bigr)D\,\frac{k(M-k)}M\quad(x\ge u_0).\qquad\text{(5.1)}
 ```
 
 For the second bound we use $`\frac{x(N-x)}N\ge\frac{x(M-x)}M`$ and $`\frac{N-x}N\ge\frac12`$. Edges in $`K`$ have rate at least $`\frac2{D+1}`$, and edges between $`K`$ and $`h`$ have rate at least $`\frac1{D+1}`$. Let
@@ -196,7 +196,7 @@ For the second bound we use $`\frac{x(N-x)}N\ge\frac{x(M-x)}M`$ and $`\frac{N-x}
 In these three cases $`\frac\theta A\le0.6`$, and the sum of the squares $`(\frac\theta A)^2`$ is $`O(1)`$. Since $`-\log(1-y)\le y+y^2`$ for $`0\le y\le0.6`$, the sum of $`-\log(1-\frac\theta A)`$ over all these $`k`$ is at most $`\log n+\log D+O(1)`$. For $`M-k=1`$ we have the factor $`2(D+1)`$. All these bounds hold for every order of the vertices. So for the start at $`h`$
 
 ```math
-\mathbb E\,e^{\theta T_h}\le C_1\,nD^2 .\tag{5.2}
+\mathbb E\,e^{\theta T_h}\le C_1\,nD^2 .\qquad\text{(5.2)}
 ```
 
 *Start in $`K`$.* Let $`J=D^3`$, and let $`\tau`$ be the first time when $`h`$ knows the rumour or $`J`$ vertices of $`K`$ know it. For large $`N`$ we have $`J\le u_0`$. Before $`\tau`$ the hub does not know the rumour, and $`k`$ vertices of $`K`$ know it, $`1\le k\lt J`$. For $`k=1`$ we have the factor $`2(D+1)`$, and for $`2\le k\lt J`$ we have $`\frac\theta A\le\frac{\theta(D+1)}{2b}\le\frac{1+O(1/D)}k`$. So $`\mathbb E\,e^{\theta\tau}\le C_2DJ=C_2D^4`$.

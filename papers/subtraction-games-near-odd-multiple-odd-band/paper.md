@@ -16,13 +16,13 @@ The Grundy sequence of the moves $`a,b,c`$ is $`g(n)=\mathop{\mathrm{mex}}\nolim
 \begin{gathered}
 N\ge1,\quad 1\le D\le a,\quad b=(2N-1)a+\sigma D,\quad h=a+b=2Na+\sigma D,\\
 0\le I\le N-1,\quad 0\le y\le D,\quad c=Mh+r,\quad r=(2I+1)a+\sigma y,\quad M\ge2.
-\end{gathered}\tag{1}
+\end{gathered}\qquad\text{(1)}
 ```
 
 For $`\sigma=-1`$ we assume in addition that $`N\ge2`$, $`D\lt a`$, and
 
 ```math
-I\le N-2\quad\text{or}\quad 2D-y\le a .\tag{2}
+I\le N-2\quad\text{or}\quad 2D-y\le a .\qquad\text{(2)}
 ```
 
 The number $`D`$ is the $`\delta`$ of Part I. We do not assume that $`a`$ and $`D`$ are coprime.
@@ -87,17 +87,17 @@ We define integers $`x_K,A_K`$ for $`K\ge0`$. Let $`x_{-1}=0`$, $`A_0=0`$, and
 \begin{gathered}
 P_K=x_{K-N}+D,\quad P'_K=A_{K-N}+D\quad(K\ge N),\qquad Q_K=x_{K-J-1}+Y,\quad Q'_K=A_{K-J-1}+Y\quad(K\ge J+1),\\
 A_K=\max(x_{K-1},P_K,Q_K),\qquad x_K=\min(A_K,P'_{K+1},Q'_{K+1}).
-\end{gathered}\tag{3}
+\end{gathered}\qquad\text{(3)}
 ```
 
 Terms that are not defined are left out. Neither $`a`$ nor $`\sigma`$ occurs in (3). By induction,
 
 ```math
-x_K=A_K=D\lfloor K/N\rfloor\quad(0\le K\lt J),\qquad x_J=A_J=MD. \tag{4}
+x_K=A_K=D\lfloor K/N\rfloor\quad(0\le K\lt J),\qquad x_J=A_J=MD. \qquad\text{(4)}
 ```
 
 ```math
-x_{K-1}\le x_K\le A_K\le A_{K+1}. \tag{5}
+x_{K-1}\le x_K\le A_K\le A_{K+1}. \qquad\text{(5)}
 ```
 
 *Proof of (5).* Induction. We have $`A_K\ge x_{K-1}`$. If $`K\ge N`$, then $`P'_{K+1}\ge P'_K\ge x_{K-1}`$ by the definition of $`x_{K-1}`$; for $`K=N-1`$, $`P'_N=D\gt0=x_{N-2}`$. If $`K\ge J+1`$, then $`Q'_{K+1}\ge Q'_K\ge x_{K-1}`$; for $`K=J`$, $`Q'_{J+1}=Y\ge MD\ge x_{J-1}`$. So $`x_K\ge x_{K-1}`$. Each term of $`A_K`$ has a term of $`A_{K+1}`$ that is at least as large. $`\square`$
@@ -112,7 +112,7 @@ We shall use it in the following form. Whenever the terms are defined,
 \begin{gathered}
 A_K\le x_K+D,\qquad A_K,\,P'_K,\,Q'_K\le x_{K-1}+D,\\
 A_{K-1}\le P_K+D,\qquad A_{K-1}\le Q_K+D,\qquad P'_K\le Q_K+D,\qquad Q'_K\le Q_K+D. 
-\end{gathered}\tag{6}
+\end{gathered}\qquad\text{(6)}
 ```
 
 Here $`A_K\le x_{K-1}+D`$ follows from $`P_K\le P'_K`$, $`Q_K\le Q'_K`$, and the other parts are the lemma for the vectors $`(0,0)`$, $`(N-1,D)`$, $`(J,Y)`$, $`-(N-1,D)`$, $`-(J,Y)`$, $`(N-1-J,D-Y)`$. (The vector $`(J-N+1,Y-D)`$ is missing in the lemma. The statement for it is false in general, and it is not needed.)
@@ -126,7 +126,7 @@ Here $`A_K\le x_{K-1}+D`$ follows from $`P_K\le P'_K`$, $`Q_K\le Q'_K`$, and the
 *$`i,i'\ge1`$.* We have to show for all admissible $`s,s'`$ that
 
 ```math
-x_{i-1-d_s}+w_s+w\le A_{i'-d_{s'}}+w_{s'}+D. \tag{7}
+x_{i-1-d_s}+w_s+w\le A_{i'-d_{s'}}+w_{s'}+D. \qquad\text{(7)}
 ```
 
 *Case $`s=s'`$.* If $`i'-d_s\ge1`$, then $`x_{i-1-d_s}\le A_{i-1-d_s}`$ and $`A_{i'-d_s}\ge x_{i'-1-d_s}`$, and (7) is the induction hypothesis. If $`i'=d_s`$, then $`i-1-d_s=-d-1`$, and (7) follows from the case $`i'=0`$ and $`x_{-d-1}\le A_{-d}`$.
@@ -177,13 +177,13 @@ We go through the six pairs $`(s,s')`$ and the six vectors $`v`$.
 **Lemma 2.** *Let $`N\ge2`$, and let $`E=0`$ if $`I\le N-2`$, $`E=D-y`$ if $`I=N-1`$. Then*
 
 ```math
-A_i\le x_{i+N-2}+E\quad(i\ge0), \tag{8}
+A_i\le x_{i+N-2}+E\quad(i\ge0), \qquad\text{(8)}
 ```
 ```math
-A_i\le x_{i-N-1}+2D\quad(i\ge N+1), \tag{9}
+A_i\le x_{i-N-1}+2D\quad(i\ge N+1), \qquad\text{(9)}
 ```
 ```math
-A_i+Y\le x_{i+J-N}+2D\quad(i\ge0). \tag{10}
+A_i+Y\le x_{i+J-N}+2D\quad(i\ge0). \qquad\text{(10)}
 ```
 
 *Proof of (8).* Induction on $`i`$; $`i=0`$ is clear. The number $`x_{i+N-2}`$ is the least of $`A_{i+N-2}\ge A_i`$, of $`A_{i-1}+D\ge x_{i-1}+D\ge A_i`$, and, if $`i+N-2\ge J`$, of $`V=A_{i+N-2-J}+Y`$. We show $`A_i\le V+E`$. If $`A_i=x_{i-1}`$: for $`i-1\ge J`$ we have $`x_{i-1}\le A_{i-1-J}+Y\le V`$, and for $`i-1\lt J`$ we have $`x_{i-1}\le MD\le V`$. If $`A_i=Q_i=x_{i-J-1}+Y`$, it is clear. Let $`A_i=P_i=x_{i-N}+D`$.
@@ -208,7 +208,7 @@ Whenever the terms are defined, it follows that
 \begin{gathered}
 A_K\le P_K+D,\qquad A_{K+1}\le P_K+D,\qquad A_K\le Q_K+D,\\
 P'_{K+2}\le x_K+D+E,\qquad Q'_{K+2}\le P_{K+1}+D .
-\end{gathered}\tag{11}
+\end{gathered}\qquad\text{(11)}
 ```
 
 The first two parts are (9) for $`i=K+1`$. The third holds because $`x_{K-1}\le Q'_K`$, $`P_K\le P'_K`$ and $`Q'_K,P'_K\le Q_K+D`$. The last two are (8) for $`i=K+2-N`$ and (10) for $`i=K+1-J`$. For $`N=1`$ the first and the third part of (11) are also true, since $`A_K=P_K`$ and by the same reason.
@@ -282,7 +282,7 @@ A *state* is a nondecreasing map $`u:\mathbb Z\to\mathbb Z`$ with $`u_{K+N}=u_K+
 where the median is taken for each $`K`$. Then $`\alpha u\le\beta u`$ and $`(\beta u)_K=(\alpha u)_{K+1}`$. The maps $`\alpha,\beta`$ are invertible, they commute with each other and with the addition of constants, and
 
 ```math
-\alpha^Nu=u+Ny-(I+1)D,\qquad\beta^Nu=u+Ny-ID. \tag{12}
+\alpha^Nu=u+Ny-(I+1)D,\qquad\beta^Nu=u+Ny-ID. \qquad\text{(12)}
 ```
 
 $`G`$ maps states to states, is monotone, and commutes with $`\alpha`$, $`\beta`$ and the addition of constants. If $`|u-v|\le m`$ everywhere, then $`|G(u)-G(v)|\le m`$ everywhere. Let $`e_K=D\lfloor K/N\rfloor`$, $`u^0=e`$, $`u^t=G(u^{t-1})`$. These states do not depend on $`M`$.
@@ -357,13 +357,13 @@ Here "the turns from $`t^\ast`$ on" means $`K\ge t^\ast J`$.
 \begin{gathered}
 x_K,A_K\ge w'_K\ \text{ for all }K\text{ up to the end of }C_t,\qquad x_K,A_K\ge w_K\ \text{ for }K\lt tJ,\\
 x_K,A_K\le w_K\ \text{ on }R_t\cup C_t,\qquad x_K=A_K=w'_K\ \text{ on }C_t .
-\end{gathered}\tag{13}
+\end{gathered}\qquad\text{(13)}
 ```
 
 If moreover $`t\ge T_1+2`$ and $`K`$ is in the turn $`t`$, then $`K-J-1`$ is in the turn $`t-1`$ or the last place before it, so $`x_{K-J-1}\le u^{t-2}_{K-J-1}`$ and
 
 ```math
-Q_K\le u^{t-2}_{K-J-1}+Y=(\beta u^{t-2})_{K-1}=w_{K-1}. \tag{14}
+Q_K\le u^{t-2}_{K-J-1}+Y=(\beta u^{t-2})_{K-1}=w_{K-1}. \qquad\text{(14)}
 ```
 
 *Claim 1. $`A_K\le A_{K-N}+D`$ for all $`K`$ in the turn $`T_1+N+2`$.*
@@ -375,7 +375,7 @@ A *defect* in the turn $`t`$ is a triple $`(k,n,s)`$ of integers $`n,s\ge0`$ wit
 First we change $`k`$ and keep $`z`$. We have $`x_k\le A_k`$. If $`A_k=x_{k-1}`$, then $`(k-1,n,s+1)`$ is a defect with the same $`z`$. If $`A_k=P_k`$, then $`(k-N,n-1,s)`$ is one. In both cases the new $`k`$ is larger than $`z`$, so it is still in $`R_t`$. We repeat this. It ends, and then $`A_k=Q_k`$. So, with the present $`k,n,s`$, where $`s`$ has not decreased,
 
 ```math
-A_z\lt Q_k-nD,\qquad z=k-nN+s\in R_t . \tag{15}
+A_z\lt Q_k-nD,\qquad z=k-nN+s\in R_t . \qquad\text{(15)}
 ```
 
 Now we change $`z`$ and keep $`k`$. In (15) the condition $`z\in R_t`$ follows from the inequality: if $`z\lt tJ`$, then $`A_z\ge w_z\ge w_k-nD\ge Q_k-nD`$ by (14). From $`x_{z-N}+D\le A_z`$ we get $`x_{z-N}\lt Q_k-(n+1)D`$, and $`z-N`$ is in $`R_t`$ by the same reason. By (3), $`x_{z-N}`$ is one of three numbers.
@@ -412,7 +412,7 @@ Since $`u^{t}=\alpha u^{t-1}`$ for $`t\ge T+1`$, the states on the left and on t
 \begin{gathered}
 B_t(k)=\max(X_t(k-1),\,X_t(k-N)+D,\,X_{t-1}(k)),\\
 X_t(k)=\min(B_t(k),\,B_t(k-N+1)+D,\,B_{t-1}(k+1)).
-\end{gathered}\tag{16}
+\end{gathered}\qquad\text{(16)}
 ```
 
 *An auxiliary map.* Let $`k_0\lt k_1`$ be the first element of $`R_{T+1}`$ and of $`C_{T+1}`$. Let $`\mathcal W`$ be the set of pairs $`(X,B)`$ of maps $`\mathbb Z\to\mathbb Z`$ with $`w\le X\le B\le v`$ and $`X=B=w`$ for $`k\lt k_0`$. For $`(X_{t-1},B_{t-1})\in\mathcal W`$ let $`\Theta(X_{t-1},B_{t-1})=(X_t,B_t)`$ be given by (16) for $`k\ge k_0`$, starting with $`X_t=B_t=w`$ for $`k\lt k_0`$. The pairs $`(w,w)`$ and $`(v,v)`$ satisfy (16) with themselves as input, and (16) is monotone. So $`\Theta`$ maps $`\mathcal W`$ to itself. Also (16) holds for $`k\lt k_0`$, because $`B_{t-1}(k+1)\ge w_{k+1}`$.
@@ -498,7 +498,7 @@ Let $`z(n)=1`$ if $`g(n)=0`$ and $`z(n)=0`$ otherwise. For a state $`u`$ let $`z
 They are not empty, and between them there are the nonempty blocks $`O_K`$. So the first elements $`2aK+\sigma u_K`$ of the maximal runs of ones are determined by $`z_u`$, and two of them have a distance larger than $`a`$ (at least $`2a`$ if $`\sigma=+1`$, at least $`2a-D`$ if $`\sigma=-1`$). Therefore:
 
 ```math
-\text{if }z_u=z_{u'}\text{ and }|u-u'|\le D\text{ everywhere, then }u=u'. \tag{17}
+\text{if }z_u=z_{u'}\text{ and }|u-u'|\le D\text{ everywhere, then }u=u'. \qquad\text{(17)}
 ```
 
 Indeed $`2aK+\sigma u'_K`$ is the first element of a run for $`u`$, and its distance from $`2aK+\sigma u_K`$ is at most $`D\le a`$.
@@ -512,7 +512,7 @@ Let $`q=a+c`$ in the case (A) and $`q=b+c`$ in the case (B). By 8.1 it is a late
 By 8.1, $`h`$ is a late period of $`g`$. So $`p=h/n`$ with an integer $`n\ge1`$. The translation by $`p`$ maps the late runs of zeros to runs of zeros and keeps their order. So there are integers $`j,s`$ with $`2aK+\sigma u_K+p=2a(K+j)+\sigma u_{K+j}`$ for all $`K`$, hence $`u_{K+j}=u_K+s`$. Doing this $`n`$ times gives the translation by $`h`$, which maps the $`K`$-th run to the run $`K+N`$. So $`nj=N`$, $`ns=D`$:
 
 ```math
-p=h/n,\qquad n\text{ divides }N\text{ and }D,\qquad u_{K+N/n}=u_K+D/n\ \text{ for all }K. \tag{18}
+p=h/n,\qquad n\text{ divides }N\text{ and }D,\qquad u_{K+N/n}=u_K+D/n\ \text{ for all }K. \qquad\text{(18)}
 ```
 
 Moreover, $`p`$ divides $`b+c`$ if $`Ny=ID`$ and $`a+c`$ if $`Ny=(I+1)D`$. The value of $`n`$ is found in Section 9. There we use only (18), these divisibilities, and that $`u=u^T`$ is the fixed point that the orbit of $`e`$ reaches.
@@ -538,7 +538,7 @@ For a state $`u`$ let $`\varphi(v)=\min\lbrace K:u_K\ge v\rbrace`$ for $`v\in\ma
 Put $`d^t(v)=\varphi^t(v)-\varphi^t(v-y)-I`$, $`\ b^t(v)=\min(\max(d^t(v),0),1)`$, $`\ c^t(v)=d^t(v)-b^t(v)`$. These depend only on the *cell* $`v`$ modulo $`D`$. Then
 
 ```math
-\varphi^{t+1}(v)=\varphi^t(v)-c^t(v)=\varphi^t(v-y)+I+b^t(v),\qquad d^{t+1}(v)=b^t(v)+c^t(v-y). \tag{19}
+\varphi^{t+1}(v)=\varphi^t(v)-c^t(v)=\varphi^t(v-y)+I+b^t(v),\qquad d^{t+1}(v)=b^t(v)+c^t(v-y). \qquad\text{(19)}
 ```
 
 So the numbers $`c^t`$ are packets that move by $`+y`$ in each step, and $`b^t`$ are bits on the cells, with the rule described before Theorem 2. For $`t=0`$ we have $`d^0(v)=N-I`$ for $`1\le v\le y`$ and $`d^0(v)=-I`$ for $`y\lt v\le D`$. This gives the initial values: the packets that start in $`1,\dots,y`$ have $`b=1`$, $`c=N-I-1`$, and we call them *J-packets*; the others have $`b=0`$, $`c=-I`$, and we call them *O-packets*. A packet never changes its sign, and a packet $`0`$ stays $`0`$. **After a nonzero packet has come to a cell, the cell has the bit $`1`$ if the packet was positive and $`0`$ if it was negative**; this includes the case that the packet becomes $`0`$ there. By Lemma 6 the orbit becomes constant, and it is constant from the time on when all $`c^t`$ are $`0`$. So the number $`T`$ of Lemma 6 is the one defined before Theorem 2. Let $`\varphi,b`$ be the final values of $`\varphi^t,b^t`$.
@@ -616,7 +616,7 @@ For $`v\ge1`$ let $`\Phi(v)=\min\lbrace K:x_K\ge v\rbrace`$ and $`\Psi(v)=\min\l
 \begin{gathered}
 \Psi(v)=\min\bigl(\Phi(v-D)+N,\ \Phi(v-Y)+J+1\bigr),\\
 \Phi(v)=\max\bigl(\Psi(v),\ \Psi(v-D)+N-1,\ \Psi(v-Y)+J\bigr),\quad\text{the last term only for }v\gt Y .
-\end{gathered}\tag{20}
+\end{gathered}\qquad\text{(20)}
 ```
 
 Indeed $`A_K\ge v`$ means that $`x_{K-1}\ge v`$, or $`K\ge N`$ and $`x_{K-N}\ge v-D`$, or $`K\ge J+1`$ and $`x_{K-J-1}\ge v-Y`$. The first possibility would give the term $`\Phi(v)+1`$, which can be left out because $`\Phi(v)\ge\Psi(v)`$. And $`x_K\ge v`$ means that $`A_K\ge v`$, that $`A_{K-N+1}\ge v-D`$ if $`K\ge N-1`$, and that $`A_{K-J}\ge v-Y`$ if $`K\ge J`$. The conditions "if" do no harm, since $`x_K=0`$ for $`K\lt N-1`$ and $`x_K\le MD\le Y`$ for $`K\lt J`$.
@@ -626,7 +626,7 @@ By (4), $`\Phi(v)=\Psi(v)=\varphi^0(v)`$ for $`1\le v\le MD`$, with $`\varphi^0(
 For the packet that starts in the cell $`w`$, $`1\le w\le D`$, for $`t\ge0`$ and integers $`i`$ we consider the number
 
 ```math
-v(w,t,i)=w+MD+tY+iD,\qquad v(w,t,i)-D=v(w,t,i-1),\qquad v(w,t,i)-Y=v(w,t-1,i)\ (t\ge1). \tag{21}
+v(w,t,i)=w+MD+tY+iD,\qquad v(w,t,i)-D=v(w,t,i-1),\qquad v(w,t,i)-Y=v(w,t-1,i)\ (t\ge1). \qquad\text{(21)}
 ```
 
 Its cell is $`w+ty`$, the place of the packet at the time $`t`$. For $`i\ge0`$ we call these numbers the *level* $`t`$; every $`v\gt MD`$ is $`v(w,t,i)`$ for exactly one triple with $`0\le i\lt M`$, or $`i=M`$ and $`w\le y`$, since these $`w+iD`$ are the numbers $`1,\dots,Y`$. We say that $`(w,t,i)`$ is *in the range* if
@@ -686,7 +686,7 @@ The third number can be left out: as $`S\le F`$, $`\mathop{\mathrm{drop}}\nolimi
 *Values.* If a packet is positive at the time $`t`$, then all cells got the bit $`1`$ from it up to this time, and by (19) $`\varphi^{t+1}(v)=\varphi^0(v-(t+1)y)+(t+1)(I+1)`$ for $`v=v(w,t,i)`$. If it is negative, then the last term is $`(t+1)I`$. Inserting $`v-(t+1)y=w-y+((t+1)M+i)D`$ we get
 
 ```math
-\varphi^{t+1}(v(w,t,i))=\begin{cases}(t+1)(J+1)+iN,&\text{if the packet is positive at the time }t,\\(t+1)(J+N)+(i-t)N,&\text{if it is negative at the time }t.\end{cases}\tag{22}
+\varphi^{t+1}(v(w,t,i))=\begin{cases}(t+1)(J+1)+iN,&\text{if the packet is positive at the time }t,\\(t+1)(J+N)+(i-t)N,&\text{if it is negative at the time }t.\end{cases}\qquad\text{(22)}
 ```
 
 For every packet the first number is an upper bound if $`w\le y`$, and the second one is a lower bound if $`w\gt y`$, because the bits are $`0`$ or $`1`$.
@@ -757,7 +757,7 @@ We prove Theorem 3. Let $`ID\le Ny\le(I+1)D`$ and $`N\ge2`$. If $`y=0`$ or $`y=D
 **Lemma 12.** *For each state $`S(P,Q,j,o;y',D')`$ that occurs at a time $`\tau`$,*
 
 ```math
-N=jQ+oP+jo,\qquad\tau=N-1-P-Q. \tag{23}
+N=jQ+oP+jo,\qquad\tau=N-1-P-Q. \qquad\text{(23)}
 ```
 
 *Proof.* For $`\tau=0`$ we have $`P=N-I-1`$, $`Q=I`$, $`j=o=1`$. The round (b3) replaces $`(P,Q,j,o)`$ by $`(P-Q-o,Q,j+o,o)`$, and $`(j+o)Q+o(P-Q-o)+(j+o)o=jQ+oP+jo`$; $`\tau`$ grows by $`Q+o`$, and $`P`$ decreases by this number. In the other kind of rounds J and O are exchanged. $`\square`$
@@ -765,7 +765,7 @@ N=jQ+oP+jo,\qquad\tau=N-1-P-Q. \tag{23}
 Let the procedure stop with the type J at $`t_1`$. The type O is treated at the end. Let $`S(P,Q,j,o;y',D')`$ be the last state before the stop, at the time $`\tau`$. Then $`t_1=\tau+P`$ in all three cases, namely $`P=0`$, (a) and (b1). So by (23)
 
 ```math
-t_1=N-1-Q. \tag{24}
+t_1=N-1-Q. \qquad\text{(24)}
 ```
 
 At $`t_1`$ no packet is positive. If there is no negative one, either, then $`T=t_1\le N-1\le2N-3`$. This is so if $`Q=0`$. So let $`Q\ge1`$, and let negative packets be left at $`t_1`$.
@@ -775,7 +775,7 @@ At $`t_1`$ no packet is positive. If there is no negative one, either, then $`T=
 Consider a time from which on no packet is positive, with bits $`b`$ and packets $`c`$, and a packet $`X`$ in the cell $`z`$ with $`c\lt0`$. Then $`X`$ becomes $`0`$ when it comes to the cell $`z+sy`$, where $`s`$ is the least positive number with
 
 ```math
-\sum_{i=1}^{s}b(z+iy)=\sum_{i=0}^{s-1}|c(z+iy)|. \tag{25}
+\sum_{i=1}^{s}b(z+iy)=\sum_{i=0}^{s-1}|c(z+iy)|. \qquad\text{(25)}
 ```
 
 *Proof.* We continue the bits and the packets periodically from the cycle of $`z`$ to all integers $`i`$. No bit changes from $`0`$ to $`1`$. A cell with the bit $`1`$ gets the bit $`0`$ from the first packet that is still nonzero when it arrives, and this packet loses $`1`$. The packets come to a cell in the order of their distance behind it. Write for each $`i`$ first a closing bracket if $`b(z+iy)=1`$, then $`|c(z+iy)|`$ opening brackets. Then a cell with the bit $`1`$ is taken by the packet to which its closing bracket is matched. $`X`$ becomes $`0`$ when the first one of its brackets is matched, and this is where the number of closing brackets after $`X`$ is for the first time equal to the number of opening brackets, those of $`X`$ included. $`\square`$
@@ -787,7 +787,7 @@ Write the present packets as letters J and O, in the numbering of property 4: th
 **Lemma 13.** *Let $`X`$ be a packet that is negative at $`t_1`$. It becomes $`0`$ at the time*
 
 ```math
-t_1+(n-1)o+mj-S(m,n), \tag{26}
+t_1+(n-1)o+mj-S(m,n), \qquad\text{(26)}
 ```
 
 *where the last letter that was read is the first letter J after which $`S(m,n)\ge0`$.*

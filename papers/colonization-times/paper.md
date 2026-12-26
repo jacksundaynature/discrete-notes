@@ -174,7 +174,7 @@ The bound in [KT] is $`4n^{5/2}+o(n^{5/2})`$. The order $`n^2\log n`$ is not new
 *Proof (the constant 2 is due to Codex).* Attach to every directed edge $`(x,y)`$ an independent exponential variable of mean $`d(x)`$. The first-passage times with these variables have the law of the occupation times. Fix $`y\ne v`$ and a shortest path $`v=x_0,\dots,x_L=y`$. The occupation time of $`y`$ is at most $`S_y=\sum_{i<L}d(x_i)Z_i`$ with independent $`Z_i`$ of mean one. A vertex outside the path has at most three neighbours on it. So
 
 ```math
-\sum_{i<{}L}d(x_i)\le3(n-L-1)+2(L-1)+1\le3N. \tag{1}
+\sum_{i<{}L}d(x_i)\le3(n-L-1)+2(L-1)+1\le3N. \qquad\text{(1)}
 ```
 
 For independent $`Z_1,Z_2`$ and a convex increasing function $`\phi`$, the mean of $`\phi(a_1Z_1+a_2Z_2)`$ is, for fixed $`a_1+a_2`$, a convex symmetric function of $`a_1-a_2`$. All coefficients are at most $`N`$. Moving pairs of coefficients apart until one of them is $`0`$ or $`N`$, we get $`\mathbb E\phi(S_y)\le\mathbb E\phi(Z)`$, where $`Z`$ is a sum of three independent exponential variables of mean $`N`$. With $`\phi(z)=(z-t+N)_+`$ and $`t\ge N`$,
@@ -224,7 +224,7 @@ M=m-1,\qquad D=M+c_1,\qquad d_2=M+c_2,\qquad C'=c_2+\dots+c_m,\qquad N=n-1=D+C'.
 **Theorem 6.4.** *Statement (I) holds for this graph if $`c_2=0`$ or*
 
 ```math
-\frac{M+c_2}{M-1}+\frac{2H_M}{M+1}\le H_D+1. \tag{6.1}
+\frac{M+c_2}{M-1}+\frac{2H_M}{M+1}\le H_D+1. \qquad\text{(6.1)}
 ```
 
 **Corollary 6.5.** *If $`c_2\le m-1`$, then (I) holds, for every $`c_1`$. In particular $`T(G,v)\le n(n-1)H_{n-1}`$ for every vertex $`v`$.*
@@ -236,7 +236,7 @@ So at most one core vertex may have more than $`m-1`$ leaves, and this one may h
 Let $`h`$ be a core vertex with $`c_1`$ leaves. The other core vertices have degree at most $`d_2`$. Put $`\kappa=D/d_2\ge1`$ and $`a=1+\kappa(M-1)\ge M`$. At a given stage let $`p`$ be the number of occupied core vertices, $`b=m-p`$, $`r`$ the number of unoccupied leaves at $`h`$, and $`R`$ the number of unoccupied leaves at the occupied core vertices other than $`h`$. If $`h`$ is occupied, the rate $`A`$ satisfies
 
 ```math
-D\,A\ge(b+r)+\kappa\bigl((p-1)b+R\bigr). \tag{6.2}
+D\,A\ge(b+r)+\kappa\bigl((p-1)b+R\bigr). \qquad\text{(6.2)}
 ```
 
 We use that $`pb\ge M`$ for $`1\le p\le M`$, and $`(p-1)b\ge M-1`$ for $`2\le p\le M`$. The *final phase* consists of the stages with $`b=0`$. Let $`r_0`$ and $`R_0`$ be the values of $`r`$ and $`R`$ when it begins. Let $`h`$ be the $`p_0`$-th core vertex in the order; if $`p_0=m`$, then $`r_0=c_1`$. We bound the cost $`1/A`$ of each stage.
@@ -268,7 +268,7 @@ DH_D-\sum_{j=1}^M\frac D{r_0+j}+(M+1-p_0)\,q+(p_0-1)+\frac{2c_2H_M}m,\qquad q=\f
 Let $`t=\min(R_0,M)`$. As before, for $`R\le t`$ the cost $`\frac D{r_0+\kappa R}`$ is cancelled by the term $`j=R`$. The other $`M-t`$ terms $`\frac D{r_0+j}`$ are at least $`q`$, since $`j\le M\le a`$, and at least $`1`$, since $`r_0+j\le c_1+M=D`$. The positive terms $`(M+1-p_0)q+(p_0-1)`$ are a list of $`M`$ numbers, each equal to $`q`$ or $`1`$. So $`M-t`$ of them are cancelled, and at most $`t`$ remain. Each is at most $`\max(q,1)\le\frac{d_2}{M-1}`$. For $`R>M`$ the cost is at most $`d_2/M`$. With 4 we get
 
 ```math
-\sum_k\frac1{A_k}\le DH_D+C'\,\frac{d_2}{M-1}+\frac{2c_2H_M}m. \tag{6.3}
+\sum_k\frac1{A_k}\le DH_D+C'\,\frac{d_2}{M-1}+\frac{2c_2H_M}m. \qquad\text{(6.3)}
 ```
 
 So (6.3) holds in both cases. Finally $`NH_N-DH_D=\sum_{j=D+1}^N(H_{j-1}+1)\ge C'(H_D+1)`$. Since $`c_2\le C'`$ and $`m=M+1`$, condition (6.1) shows that the right side of (6.3) is at most $`NH_N`$. $`\square`$
@@ -370,7 +370,7 @@ The last denominator is positive: here $`D\ge0.6N`$, $`D-m\ge0.2N`$, and $`K_2\l
 *Proof.* If $`E`$ is exponential with mean at most $`D`$, and $`Y\ge0`$ is independent of $`E`$, then
 
 ```math
-\Pr(E+Y>s)\le e^{-s/D}\,\mathbb E\,e^{Y/D}. \tag{*}
+\Pr(E+Y>s)\le e^{-s/D}\,\mathbb E\,e^{Y/D}. \qquad\text{(*)}
 ```
 
 Take a shortest path $`h=x_0,x_1,\dots,x_j=z`$. Here $`j\ge2`$. Put $`u_i=d(x_i)\le D`$. We have $`x_1\in R_h`$ and, since $`D\ge2`$, $`h\in R_{x_1}`$.
@@ -410,25 +410,25 @@ For fixed $`N`$, the quantities $`m/D`$, $`K_2`$, $`\kappa`$, $`\rho`$ and $`1/D
 Let $`\tau_h=\max_y\mathop{\mathrm{dist}}\nolimits(h,y)`$. Then $`\mathbb E\,\tau\le\mathbb E\,t_h+\mathbb E\,\tau_h`$. The events $`\lbrace \mathop{\mathrm{dist}}\nolimits(h,y)\le s\rbrace`$ are all decreasing in the independent variables $`W`$. By Harris's inequality
 
 ```math
-\Pr(\tau_h\le s)\ge\prod_{y\ne h}\Pr(\mathop{\mathrm{dist}}\nolimits(h,y)\le s). \tag{7.1}
+\Pr(\tau_h\le s)\ge\prod_{y\ne h}\Pr(\mathop{\mathrm{dist}}\nolimits(h,y)\le s). \qquad\text{(7.1)}
 ```
 
 For $`y\in M`$ we have $`\Pr(\mathop{\mathrm{dist}}\nolimits(h,y)>s)\le e^{-s/D}`$, and for $`y\in Z`$ we have Lemma 7.5. Since $`\prod_{y\in Z}(1-Ke^{-s/D})_+\ge1-mKe^{-s/D}`$, we get $`\Pr(\tau_h>s)\le1-(1-e^{-s/D})^D+(1-e^{-s/D})^D\,mKe^{-s/D}`$, and integration gives
 
 ```math
-\mathbb E\,\tau_h\le DH_D+\frac{D}{D+1}\,mK\le DH_D+mK. \tag{7.2}
+\mathbb E\,\tau_h\le DH_D+\frac{D}{D+1}\,mK\le DH_D+mK. \qquad\text{(7.2)}
 ```
 
 The union bound alone gives
 
 ```math
-\mathbb E\,\tau_h\le\int_0^\infty\min\bigl(1,(D+mK)e^{-s/D}\bigr)ds=D\bigl(\ln(D+mK)+1\bigr). \tag{7.3}
+\mathbb E\,\tau_h\le\int_0^\infty\min\bigl(1,(D+mK)e^{-s/D}\bigr)ds=D\bigl(\ln(D+mK)+1\bigr). \qquad\text{(7.3)}
 ```
 
 On the other side, $`jH_j-(j-1)H_{j-1}=H_{j-1}+1`$, so
 
 ```math
-NH_N-DH_D=\sum_{j=D+1}^N(H_{j-1}+1)\ge m(H_D+1). \tag{7.4}
+NH_N-DH_D=\sum_{j=D+1}^N(H_{j-1}+1)\ge m(H_D+1). \qquad\text{(7.4)}
 ```
 
 ### 7.5 The case $`m=1`$
@@ -438,7 +438,7 @@ Let $`Z=\lbrace z\rbrace`$ and $`a=a_h`$. By Lemma 7.3, $`\mathbb E\,t_h\le2+H_a
 *Let $`a<D/25`$.* By (7.2) with $`K_2`$ in place of $`K`$, it is enough that $`H_D-H_a>1+K_2`$. Since $`H_D-H_a\ge\ln\frac{D+1}{a+1}`$, this follows from
 
 ```math
-\ln\frac{D}{D/25+1}>1+K_2 . \tag{7.5}
+\ln\frac{D}{D/25+1}>1+K_2 . \qquad\text{(7.5)}
 ```
 
 *Let $`a\ge D/25`$.* Call $`y\in R_h`$ bad if no other vertex of $`R_h`$ is in the component of $`y`$ in $`G-h`$. A bad $`y`$ has a neighbour other than $`h`$; this neighbour is not in $`R_h`$, and a vertex of $`M`$ adjacent to $`y`$ would be in $`R_h`$. So it is $`z`$. Two bad vertices would then be in the same component. So there is at most one bad vertex. Let $`g=\lceil D/50\rceil\le a-1`$, and let $`A\subset R_h`$ consist of $`g`$ vertices that are not bad.
@@ -458,7 +458,7 @@ because $`e^{-\xi/2}(1+\xi+\xi^2/2)`$ is largest at $`\xi=1+\sqrt3`$, with a val
 The integral is $`\Gamma(\frac32)\Gamma(k+1)/\Gamma(k+\frac52)`$ with $`k=D-g`$. It is at most $`\Gamma(\frac32)(k+1)^{-3/2}`$, by the convexity of $`\ln\Gamma`$. Since $`D-g+1\ge\frac{49}{50}D`$, the second term is at most $`1.83\,g/\sqrt D`$ and the third at most $`\frac{50}{49}K_2`$. Also $`DH_D-DH_{D-g}\ge g`$, and $`\mathbb E\,t_h\le2+H_D`$. So it is enough that
 
 ```math
-g\Bigl(1-\frac{1.83}{\sqrt D}\Bigr)>1+\frac{50}{49}K_2\qquad(g\ge D/50). \tag{7.6}
+g\Bigl(1-\frac{1.83}{\sqrt D}\Bigr)>1+\frac{50}{49}K_2\qquad(g\ge D/50). \qquad\text{(7.6)}
 ```
 
 ### 7.6 The case $`2\le m\le0.15N`$
@@ -468,13 +468,13 @@ By (7.2), (7.4) and Lemma 7.3 it is enough that $`3m+\beta(h)+mK<m(H_D+1)`$. Let
 - If $`\beta(h)=1+m`$, this reads $`K+3+\frac1m<H_D`$. It follows from
 
 ```math
-K+3.5<{}H_D. \tag{7.7}
+K+3.5<{}H_D. \qquad\text{(7.7)}
 ```
 
 - Otherwise $`a\ge2`$ and $`\beta(h)=1+H_{a-1}+m/a\le1+H_D+m/2`$. Then it follows from
 
 ```math
-H_D>\frac m{m-1}\,(K+2.5)+\frac1{m-1}. \tag{7.8}
+H_D>\frac m{m-1}\,(K+2.5)+\frac1{m-1}. \qquad\text{(7.8)}
 ```
 
 We check (7.8) separately for $`m=2`$, for $`3\le m\le100`$, where the two fractions are at most $`1.5`$ and $`0.5`$, and for $`m>100`$, where they are at most $`1.01`$ and $`0.01`$.
@@ -484,7 +484,7 @@ We check (7.8) separately for $`m=2`$, for $`3\le m\le100`$, where the two fract
 Here $`m/2\ge H_N`$, so $`\beta(h)=1+m`$ and $`\mathbb E\,t_h\le4m+1`$. By (7.3), with $`\ln(D+mK)=L+\ln(1-\delta+\delta K)`$, it is enough that
 
 ```math
-4\delta+\frac1N+(1-\delta)\bigl(1+\ln(1-\delta+\delta K)\bigr)<\delta L+\gamma. \tag{7.9}
+4\delta+\frac1N+(1-\delta)\bigl(1+\ln(1-\delta+\delta K)\bigr)<\delta L+\gamma. \qquad\text{(7.9)}
 ```
 
 The quantity $`1-\delta+\delta K`$ increases with $`\delta`$. We divide $`[0.15,0.4]`$ into 2000 intervals. In each we take the right end of the interval in the increasing terms on the left, and the left end in the factor $`1-\delta`$ and on the right side.
@@ -513,11 +513,11 @@ A partial fraction expansion gives
 Let $`N_0=300{,}000`$ and $`x_0=12.47`$. The computation gives
 
 ```math
-x_0+N_0\psi(x_0)<\ln N_0+\gamma, \tag{7.10}
+x_0+N_0\psi(x_0)<\ln N_0+\gamma, \qquad\text{(7.10)}
 ```
 
 ```math
-\frac{\psi(x_0)}{\Pr(S>x_0)}\le1. \tag{7.11}
+\frac{\psi(x_0)}{\Pr(S>x_0)}\le1. \qquad\text{(7.11)}
 ```
 
 This proves the case for $`N=N_0`$. The density of $`S`$ is log-concave, so its mean residual life $`\psi(x)/\Pr(S>x)`$ is decreasing. By (7.11) it is at most one for $`x\ge x_0`$. As $`\psi'(x)=-\Pr(S>x)\le-\psi(x)`$ there, $`\psi(x_0+t)\le e^{-t}\psi(x_0)`$ for $`t\ge0`$. For $`N=N_0e^t`$ take $`x=x_0+t`$. Then $`x+N\psi(x)\le x_0+N_0\psi(x_0)+t<\ln N+\gamma`$.
@@ -556,7 +556,7 @@ M=m-1,\qquad D=M+c_1,\qquad d_2=M+c_2,\qquad C'=c_2+\dots+c_m,\qquad N=D+C',\qqu
 **Theorem 8.2.** *Let $`c_2\ge1`$ and $`\displaystyle\lambda=\prod_{p=1}^{M}\min\Bigl(1,\frac{p(m-p)}{d_2}\Bigr)`$. If*
 
 ```math
-\ln\lambda+c_2\Bigl(1+\ln\frac{M-1}{d_2}\Bigr)\ge\frac12\ln\Bigl(1+\frac{c_2}{d_2}\Bigr), \tag{8.1}
+\ln\lambda+c_2\Bigl(1+\ln\frac{M-1}{d_2}\Bigr)\ge\frac12\ln\Bigl(1+\frac{c_2}{d_2}\Bigr), \qquad\text{(8.1)}
 ```
 
 *then (II) holds for this graph.*
@@ -588,7 +588,7 @@ because $`j\le M`$. $`\square`$
 Let $`h`$ be a core vertex with $`c_1`$ leaves, and let it be the $`p_0`$-th core vertex in the order. Let $`r`$ be the number of unoccupied leaves at $`h`$, and $`R`$ the number of unoccupied leaves at the occupied core vertices other than $`h`$. The final phase consists of the stages with $`b=0`$; let $`r_0`$ and $`R_0`$ be the values of $`r`$ and $`R`$ when it begins. Put $`V=D\,A`$ and $`\theta=\kappa(M-1)`$. All core vertices other than $`h`$ have degree at most $`d_2`$, so
 
 ```math
-V\ge\kappa(pb+R)\ \text{ if $h$ is not occupied},\qquad V\ge b+r+\kappa\bigl((p-1)b+R\bigr)\ \text{ if it is.} \tag{8.2}
+V\ge\kappa(pb+R)\ \text{ if $h$ is not occupied},\qquad V\ge b+r+\kappa\bigl((p-1)b+R\bigr)\ \text{ if it is.} \qquad\text{(8.2)}
 ```
 
 This gives the following bounds.
@@ -710,7 +710,7 @@ By Lemma 8.5 we may put $`u`$ into its slot and take as extra value the number $
 In the last case $`h`$ is not occupied when the leaf is born, and (8.2) gives $`V\ge\kappa(M+r)`$. For $`2\le p_0\le M`$ the interval $`[0,1]`$ is divided into eight equal intervals $`[x_0,x_1]`$. There the core stages before $`h`$ that are not displaced are put into the slots after $`r_0+t`$, in the order of increasing $`b`$. The numbers $`b`$ are distinct, so the slot of such a stage is at most $`r_0+b'`$ with $`b'=\min(M,b+t)`$. Hence its loss factor is at least
 
 ```math
-\min\Bigl(1,\ \frac{pb/d_2}{\min(1,\,x_1+b'/D)}\Bigr). \tag{8.3}
+\min\Bigl(1,\ \frac{pb/d_2}{\min(1,\,x_1+b'/D)}\Bigr). \qquad\text{(8.3)}
 ```
 
 **All degrees at once.** Fix one case, that is, $`C'`$, $`p_0`$, $`R_0`$, and the interval or the numbers of leaves. The bounds in the table do not decrease when $`D`$ grows. This is clear except for $`X_R/D`$. With $`v=u/D`$, $`\alpha=\frac R{d_2}-\frac RD`$, $`\beta=\frac{(M-R)R}{d_2}`$ and $`\ell=x_0+\frac RD`$,
@@ -724,7 +724,7 @@ If the minimum is at an interior point, it is $`(\sqrt\alpha+\sqrt\beta)^2`$, an
 Let $`y_1\le\dots\le y_{E}`$ be the bounds for the extra values divided by $`D`$, computed for $`D_0`$. Suppose that the $`j`$ smallest numbers of the list for $`D`$ are $`i`$ slots and $`e`$ extra values, and put $`w=i/N`$ and $`\eta=\frac{e+1}{2N}`$. By the inequality of the arithmetic and the geometric mean, and by $`\ln(N/D)\ge C'/N`$,
 
 ```math
-\ln\frac{(i+e)!\,D^i}{i!\,N^{i+e}}=\sum_{q=1}^e\ln\frac{i+q}N-i\ln\frac ND\le e\ln(w+\eta)-wC'. \tag{8.4}
+\ln\frac{(i+e)!\,D^i}{i!\,N^{i+e}}=\sum_{q=1}^e\ln\frac{i+q}N-i\ln\frac ND\le e\ln(w+\eta)-wC'. \qquad\text{(8.4)}
 ```
 
 So it is enough that $`\ln(y_1\cdots y_e)`$, plus the logarithms of all loss factors if a reduced slot can be among the $`i`$ slots, is at least the right side of (8.4). For given $`e`$ the number $`w`$ lies in an interval that is determined by $`D_0`$: all slots smaller than the largest chosen extra value are chosen, and no slot larger than the smallest extra value that is not chosen. Also $`\eta`$ decreases when $`D`$ grows. The right side of (8.4) is concave in $`w`$, and its maximum is at $`w=e/C'-\eta`$ or at an end of the interval. If this test succeeds for $`D_0`$, (II) holds in this case for all $`D\ge D_0`$. For the smaller degrees, starting with $`D=d_2`$, the products for the list are computed directly. Where the list is not good enough, the graphs that belong to it are examined directly: the smallest products over all admissible orders are computed in rational arithmetic.

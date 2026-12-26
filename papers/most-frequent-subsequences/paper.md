@@ -39,7 +39,7 @@ form $`u\cdot v^r\cdot u'`$, with $`u`$ and $`u'`$ of lengths bounded by $`|v|`$
 Fix $`w=w_1\cdots w_p\in[k]^p`$ and $`0<x<1`$. For $`r,s\in\lbrace 1,\dots,p\rbrace`$ let $`d(r,s)\in\lbrace 1,\dots,p\rbrace`$ be congruent to $`r-s`$ modulo $`p`$. For each letter $`a`$ let
 
 ```math
-A_a(x)_{r,s}=\mathbf 1[w_r=a]\,\frac{x^{d(r,s)}}{1-x^p}.\tag{1}
+A_a(x)_{r,s}=\mathbf 1[w_r=a]\,\frac{x^{d(r,s)}}{1-x^p}.\qquad\text{(1)}
 ```
 
 For $`v=v_1\cdots v_L`$ write $`A_v=A_{v_L}\cdots A_{v_1}`$. Let $`\rho(x)=\lim_L\max_{|v|=L}\|A_v(x)\|^{1/L}`$ be the joint spectral radius.
@@ -51,7 +51,7 @@ words over $`[k]`$.
 is $`j`$. Let $`e_p`$ be the last unit vector; it stands for an empty occurrence ending at position $`0`$. For nonempty $`v`$,
 
 ```math
-(A_v(x)e_p)_r=\sum_{j\equiv r\ (p)}N_v(j)\,x^j.\tag{2}
+(A_v(x)e_p)_r=\sum_{j\equiv r\ (p)}N_v(j)\,x^j.\qquad\text{(2)}
 ```
 
 Indeed, from a position of residue $`s`$ the later positions of residue $`r`$ are at distances $`d(r,s),d(r,s)+p,\dots`$, and the sum of the corresponding
@@ -59,7 +59,7 @@ powers of $`x`$ is $`x^{d(r,s)}/(1-x^p)`$; the factor $`\mathbf 1[w_r=a]`$ requi
 Let $`G_v(x)`$ be the sum of the coordinates of $`A_ve_p`$. Since $`\mathop{\mathrm{occ}}\nolimits(w^m,v)=\sum_{j\le mp}N_v(j)`$,
 
 ```math
-\mathop{\mathrm{occ}}\nolimits(w^m,v)\le x^{-mp}G_v(x).\tag{3}
+\mathop{\mathrm{occ}}\nolimits(w^m,v)\le x^{-mp}G_v(x).\qquad\text{(3)}
 ```
 
 **Step 2 ($`\rho(x)\le1`$ implies $`\lambda(w)\le1/x`$).** For $`0<y<x`$ we have $`A_a(y)\le(y/x)A_a(x)`$ entrywise, because every exponent $`d(r,s)`$ is at least
@@ -167,13 +167,13 @@ $`u`$ and $`0v_0^r`$ differ by a multiple of $`7`$, so $`uv_1^i=0v_0^rv_1^j`$ fo
 **Lemma C (Codex's version).** Let $`\tau=x_0^p`$ and $`E(u')=b\,A_{u'}y_1`$ with $`b_r=x_0^{p-r}/(1-x_0^p)`$. There is $`\kappa>0`$ such that for all fixed $`u,u'`$
 
 ```math
-\sqrt m\,\tau^m\max_{r\ge0}\mathop{\mathrm{occ}}\nolimits(w^m,uv_1^ru')\longrightarrow\kappa\,S(u)E(u')\qquad(m\to\infty).\tag{4}
+\sqrt m\,\tau^m\max_{r\ge0}\mathop{\mathrm{occ}}\nolimits(w^m,uv_1^ru')\longrightarrow\kappa\,S(u)E(u')\qquad(m\to\infty).\qquad\text{(4)}
 ```
 
 *Proof.* Put $`t=x^p`$ and conjugate by $`\mathop{\mathrm{diag}}\nolimits(x,x^2,\dots,x^p)`$: $`A_a(x)`$ becomes $`\widetilde A_a(t)`$ with entries $`\mathbf 1[w_r=a]\,t^{\mathbf 1[r\le s]}/(1-t)`$. Summing (2) over blocks gives, for every finite word $`V`$,
 
 ```math
-\sum_{m\ge0}\mathop{\mathrm{occ}}\nolimits(w^m,V)\,t^m=\frac{1}{1-t}\,\mathbf 1^{\mathsf T}\widetilde A_V(t)\,e_p.\tag{5}
+\sum_{m\ge0}\mathop{\mathrm{occ}}\nolimits(w^m,V)\,t^m=\frac{1}{1-t}\,\mathbf 1^{\mathsf T}\widetilde A_V(t)\,e_p.\qquad\text{(5)}
 ```
 
 Let $`C(t)=\widetilde A_{v_1}(t)`$ and let $`F_r(t)`$ be (5) for $`V=uv_1^ru'`$. Restricted to the zero positions $`C(\tau)`$ is positive with Perron root $`1`$, so its Perron root $`\lambda(t)`$ is simple and analytic near $`\tau`$. Let $`\nu`$ and $`\sigma^2`$ be the first and
@@ -188,7 +188,7 @@ Extract the coefficient of $`t^m`$ by Fourier inversion and substitute $`\varphi
 the remaining factor has modulus $`1`$ for every $`m`$. Therefore
 
 ```math
-\tau^m\mathop{\mathrm{occ}}\nolimits(w^m,uv_1^ru')=\frac{S(u)E(u')}{\sqrt{2\pi\sigma^2r}}\exp\Bigl(-\frac{(m-\nu r)^2}{2\sigma^2r}\Bigr)+o(r^{-1/2})\tag{6}
+\tau^m\mathop{\mathrm{occ}}\nolimits(w^m,uv_1^ru')=\frac{S(u)E(u')}{\sqrt{2\pi\sigma^2r}}\exp\Bigl(-\frac{(m-\nu r)^2}{2\sigma^2r}\Bigr)+o(r^{-1/2})\qquad\text{(6)}
 ```
 
 as $`r\to\infty`$, uniformly over all integers $`m`$.

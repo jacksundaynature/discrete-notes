@@ -116,7 +116,7 @@ Define $`f`$ by $`f(2^k)=0`$ and $`f(a)=f(A)+h(A,P)`$ if $`a`$ is not a power of
 
 ```math
 F(a,b):=f(a)+f(b)+h(a,b)-f(a+b)\ \ge\ 0.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 *Equality holds exactly in these cases, up to exchanging $`a`$ and $`b`$:*
@@ -128,7 +128,7 @@ F(a,b):=f(a)+f(b)+h(a,b)-f(a+b)\ \ge\ 0.
 
 ```math
 f(2^k+r)=f(r)+S_k(r),\qquad S_k(r)=h(J,r)+\sum_{K=2J,4J,\dots,2^k}\frac{r}{K+r-\theta}.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 For $`k=j`$ this is the definition for type H. For $`k>j`$ the number $`2^k+r`$ has type L, and $`h(2^{k-1}+r,2^{k-1})=r/(2^k+r-\theta)`$. The formula remains true for $`r=J`$: then $`h(J,J)=0`$, and the term for $`K=2J`$ is $`J/(3J-\theta)=h(2J,J)`$. We use this at the ends of dyadic intervals.
@@ -271,14 +271,14 @@ Let $`b=2^s`$ and $`x=n-b`$. If $`x\le b`$ or $`x`$ is a power of two, use (S), 
 
 ```math
 F=h(A,P)+\frac{A-(2P-A)}{n-\theta}>0.
-\tag{3}
+\qquad\text{(3)}
 ```
 
 - *$`b<P`$.* If $`\theta=2`$ and $`b=1`$, use (G). If $`\theta=2`$, $`b=2`$ and $`x`$ has type L, use (G2). If $`0<\theta\le1`$, $`b=1`$ and $`x`$ has type L, use (G1). In all other cases $`U(n,\log_2P)`$, which is already proved because $`P>b`$, and the induction hypothesis for $`A+b<n`$ give
 
 ```math
 f(n)\le f(A+b)+h(A+b,P)\le f(A)+f(b)+h(A,b)+h(A+b,P)=f(x)+f(b)+h(x,b)-E
-\tag{4}
+\qquad\text{(4)}
 ```
 
   with $`E`$ from (X). Part (i) applies to type U, parts (i) and (ii) to type H, and part (iii) to type L. Since $`b`$ is a power of two, $`b\ne3`$, and so $`E>0`$.
