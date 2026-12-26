@@ -1,0 +1,13 @@
+no counterexample: n=3 m=4 goods cyc seed=1 best value 0.000000 evals=2636565 restarts=1449 time=150s
+no counterexample: n=3 m=5 goods cyc seed=2 best value 0.000000 evals=2375728 restarts=1139 time=180s
+no counterexample: n=3 m=6 goods cyc seed=3 best value 0.000000 evals=1785247 restarts=770 time=210s
+no counterexample: n=3 m=4 goods gen seed=4 best value 0.000000 evals=522604 restarts=137 time=180s
+no counterexample: n=3 m=5 goods gen seed=5 best value 0.000000 evals=488577 restarts=102 time=210s
+no counterexample: n=3 m=7 goods cyc seed=6 best value 0.000000 evals=837609 restarts=237 time=200s
+no counterexample: n=2 m=4 goods gen seed=7 best value 0.000000 evals=257466 restarts=129 time=60s
+no counterexample: n=2 m=4 chores gen seed=8 best value 0.000000 evals=158617 restarts=79 time=60s
+no counterexample: n=2 m=5 goods gen seed=9 best value 0.000000 evals=299113 restarts=112 time=90s
+no counterexample: n=2 m=5 chores gen seed=10 best value 0.000000 evals=328110 restarts=124 time=90s
+FOUND value 0.3333333333333333 cycles=1 evals=67609
+[[0, 13, 14, 14, 12, 19, 69, 118, 13, 15, 14, 49, 23, 116, 119, 154, 3, 16, 15, 71, 12, 73, 75, 158, 53, 108, 95, 118, 136, 181, 226, 228], [0, 12, 13, 19, 14, 69, 14, 118, 13, 23, 15, 116, 14, 119, 49, 154, 3, 12, 16, 73, 15, 75, 71, 158, 53, 136, 108, 181, 95, 226, 118, 228], [0, 14, 12, 69, 13, 14, 19, 118, 13, 14, 23, 119, 15, 49, 116, 154, 3, 15, 12, 75, 16, 71, 73, 158, 53, 95, 136, 226, 108, 118, 181, 228]]
+DONE

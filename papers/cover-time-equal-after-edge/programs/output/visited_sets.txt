@@ -1,0 +1,6 @@
+path           196 209 220 229 236 241 244 245 244 241 236 229 220 209 196
+path + {6,8}   385/2 1443/7 3049/14 1592/7 3291/14 1685/7 3421/14 245 3421/14 1685/7 3291/14 1592/7 3049/14 1443/7 385/2
+visited sets 120 169
+start 7: 245 245 equal True
+worst start: 245 245 equal True attained at [7]
+hand formula 5r^2+31r/3+3 confirmed for r=1..9; equality only at r=6

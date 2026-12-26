@@ -1,0 +1,35 @@
+N<=10 tuples 782 positive 77 min fix 0.000449 min worst 0.00533
+FIX N=14 a=6 b=8 s=7 rel=1.16e-16
+WORST N=14 a=6 b=8 rel=1.16e-16
+N<=20 tuples 11487 positive 765 min fix 1.16e-16 min worst 1.16e-16
+N<=30 tuples 55867 positive 2791 min fix 1.16e-16 min worst 1.16e-16
+N<=40 tuples 172672 positive 6958 min fix 1.16e-16 min worst 1.16e-16
+N<=50 tuples 415652 positive 14091 min fix 1.16e-16 min worst 1.16e-16
+N<=60 tuples 853557 positive 25104 min fix 1.16e-16 min worst 1.16e-16
+N<=70 tuples 1570137 positive 40898 min fix 1.16e-16 min worst 1.16e-16
+N<=80 tuples 2664142 positive 62458 min fix 1.16e-16 min worst 1.16e-16
+FIX N=90 a=43 b=45 s=61 rel=8.28e-08
+N<=90 tuples 4249322 positive 90782 min fix 1.16e-16 min worst 1.16e-16
+N<=100 tuples 6454427 positive 126960 min fix 1.16e-16 min worst 1.16e-16
+FIX N=103 a=47 b=49 s=2 rel=-7.07e-08
+N<=110 tuples 9423207 positive 171991 min fix 1.16e-16 min worst 1.16e-16
+FIX N=118 a=54 b=56 s=2 rel=4.86e-08
+N<=120 tuples 13314412 positive 227024 min fix 1.16e-16 min worst 1.16e-16
+FIX N=123 a=30 b=35 s=5 rel=3.27e-08
+FIX N=124 a=15 b=17 s=31 rel=-4.37e-08
+FIX N=125 a=59 b=61 s=81 rel=9.48e-08
+N<=130 tuples 18301792 positive 293079 min fix 1.16e-16 min worst 1.16e-16
+FIX N=133 a=54 b=56 s=64 rel=3.5e-08
+FIX N=137 a=46 b=48 s=53 rel=2.05e-08
+N<=140 tuples 24574097 positive 371360 min fix 1.16e-16 min worst 1.16e-16
+FIX N=143 a=47 b=50 s=23 rel=2.45e-08
+FIX N=144 a=37 b=42 s=3 rel=3.17e-08
+FIX N=145 a=46 b=49 s=29 rel=-2.8e-08
+FIX N=146 a=40 b=44 s=12 rel=-8.63e-08
+FIX N=149 a=44 b=46 s=52 rel=-9.85e-08
+N<=150 tuples 32335077 positive 463114 min fix 1.16e-16 min worst 1.16e-16
+FIX N=153 a=33 b=35 s=45 rel=3.45e-08
+N<=160 tuples 41803482 positive 569573 min fix 1.16e-16 min worst 1.16e-16
+FIX N=162 a=46 b=48 s=55 rel=6.83e-09
+FIX N=165 a=4 b=10 s=6 rel=3.54e-08
+N<=165 tuples 47250409 positive 628663 min fix 1.16e-16 min worst 1.16e-16

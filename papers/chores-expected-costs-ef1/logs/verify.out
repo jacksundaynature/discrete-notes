@@ -1,0 +1,20 @@
+[coverage (pen=6)] allocations 81, EF1 18, min over EF1 lotteries of max expected excess = 1/3
+   dual weights on pairs: {(0, 1): '1/3', (1, 2): '1/3', (2, 0): '1/3'}
+   min D on EF1 = 1  support size of optimal lottery = 4
+[supermodular (pen=0)] allocations 81, EF1 18, min over EF1 lotteries of max expected excess = 1/3
+   dual weights on pairs: {(0, 1): '1/3', (1, 2): '1/3', (2, 0): '1/3'}
+   min D on EF1 = 1  support size of optimal lottery = 4
+coverage representation, positive weights: True
+Lemma (EF1 iff sizes 2,1,1 and pair holder owns its chore): True
+controls (each must give value <= 0, i.e. a lottery exists):
+   all costs = |S|: EF1 36, value 0
+   w_d = 0 instead of 4: EF1 18, value -1
+   no own-chore discount (own = +1): EF1 36, value -7/4
+   same costs, EF2 instead of EF1: allocations 54, value -3/2
+   same costs, no ex-post condition: allocations 81, value -2
+variant w_next = w_prev = 4 (not a control), value: 1/6
+lottery of Section 3, 3 * expected excess (row = evaluator, column = owner): [[0, 1, -3], [-3, 0, 1], [1, -3, 0]]
+EF1 lottery with all marginals 1/3 (value <= 0 means yes): 0
+      1/3 [[0, 3], [2], [1]]
+      1/3 [[2], [0, 1], [3]]
+      1/3 [[1], [3], [0, 2]]

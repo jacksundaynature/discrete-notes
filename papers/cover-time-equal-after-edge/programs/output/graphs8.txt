@@ -1,0 +1,8 @@
+graphs on 2: 2
+graphs on 3: 4
+graphs on 4: 11
+graphs on 5: 34
+graphs on 6: 156
+graphs on 7: 1044
+n=7 pairs 8361 fixed-start equalities 0 worst-start 0 ; min rel diff 5.391e-06 8.964e-06
+n=8 pairs 360793 fixed-start equalities 0 worst-start 0 ; min rel diff 1.548e-08 5.940e-07

@@ -1,0 +1,1 @@
+{"inst": 300, "parts": 2502, "l1_fail": 0, "l2_fail": 0, "l2_greedy_fail": 0, "l2_split_fail": 0, "l3_checked": 885, "l3_fail": 0, "max_ratio3": 1.0, "l2_checked": 2485, "maxsplit_gap": 0}

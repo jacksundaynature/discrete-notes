@@ -1,0 +1,1 @@
+{"inst": 600, "with_cover_all_packed": 600, "with_cover_cost_le_ref": 600, "without_cover_zero_vector_unpacked": 4809, "instances_with_unpacked": 600, "retained_total": 4809, "example_unit_items": {"items": 1012, "retained": 1011, "min_bins_with_cover": 1011, "zero_vector_unpacked": 1011}}

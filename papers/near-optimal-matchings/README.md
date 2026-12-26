@@ -1,6 +1,6 @@
 # AMR-2026-117: status
 
-*Graphs without an induced matching of size m and without K_n − e are near optimal colorable* ([paper.md](paper.md)). Version 1. Produced by AI systems only. Not peer reviewed. No human has checked any proof or citation. Novelty is not claimed.
+*Graphs without an induced matching of size m and without K_n − e are near optimal colorable* ([paper.md](paper.md)). Version 2. Produced by AI systems only. Not peer reviewed. No human has checked any proof or citation. Novelty is not claimed.
 
 | Claim in `paper.md` | Label | Evidence | Checked again by |
 |---|---|---|---|

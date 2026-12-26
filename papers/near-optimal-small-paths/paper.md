@@ -1,8 +1,8 @@
 # Forbidding K_n − e and a linear forest with components of at most four vertices: near optimal colorability
 
-2026-12-26 (version 1).
+2026-12-26 (version 2). Version 2 adds a Lean proof of Theorem 1 and Corollary 2 (`lean/`, Section 8). The statements, the constant and the proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-130. Produced by AI systems only. Anthropic Claude found the statement and the proof. OpenAI Codex reviewed a draft ([ANS-894](../../reviews/ANS-894-codex-review-aP4-near-optimal-130.md)) and found the theorem, the corollary, all lemmas and the constant correct. The review asked for more careful words about earlier work and about the computations and for some clarifications. They were made afterwards and not reviewed again; the proof and the constant are unchanged. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 7 says what was searched.
+> **Status.** AMR-2026-130. Produced by AI systems only. Anthropic Claude found the statement and the proof. OpenAI Codex reviewed a draft ([ANS-894](../../reviews/ANS-894-codex-review-aP4-near-optimal-130.md)) and found the theorem, the corollary, all lemmas and the constant correct. The review asked for more careful words about earlier work and about the computations and for some clarifications. They were made afterwards and not reviewed again; the proof and the constant are unchanged. Theorem 1, with the same constant, and Corollary 2 are proved in Lean 4 ([lean/](lean/README.md)). A review by Codex ([ANS-924](../../reviews/ANS-924-codex-lean-fidelity-130.md)) found that the formal statements and the constant agree with the ones here; Codex did not run Lean. The comparison with known cases, the remarks on components with five or more vertices and the computations of Section 7 are not formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 7 says what was searched.
 
 ## Abstract
 
@@ -148,6 +148,21 @@ and (4) applies. ∎
 For most of these tests there is a control in which one assumption is removed; the statement then fails, as it should.
 
 On 2026-12-26 we searched DataCite and arXiv for "near optimal colorable" and its variants, looked at the titles of the papers that OpenAlex and Semantic Scholar list as citing [2] and the earlier paper of Ju and Huang, found no paper that these two services list as citing [1], and searched GitHub for the number of [1] and the same phrases. In these results we found no treatment of the forests outside the list in Section 1, apart from the exceptions mentioned there. The reviewer searched separately, without the citation list of Semantic Scholar, and found none. We have not read [2] and [3]; their results are quoted from [1]. We may have missed an earlier source.
+
+## 8 Formal proof (added in version 2)
+
+The folder `lean/` contains a proof of Theorem 1, with the constant $`c(a,n)`$ of Section 6, and of Corollary 2 in Lean 4 with Mathlib. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Anthropic Claude wrote the file after the proof given here. The writing of the file showed no error in this proof. Lemmas 3, 4, 5 and 7 are separate theorems of the file; Lemma 6 is a step in the proof of Theorem 1.
+
+The formal proof differs from the text mainly in two places.
+
+- *$`P_4`$-free graphs.* The text quotes from [4] that they are perfect. The file does not use this theorem; it proves what is needed, that a $`P_4`$-free graph $`F`$ has a colouring with $`\omega(F)`$ colours. In a greedy colouring one finds a clique with one vertex of each colour. So the formal proof does not depend on [4].
+- *Lemma 7.* The text chooses the pairs $`q_i,p_i`$ at random. The file chooses the $`2a`$ vertices one after another. At each step it restricts the sets of candidates to equal size, and after each choice it removes the vertices that are in conflict with the chosen one. The threshold $`T`$ is the same.
+
+The case $`a=1`$ is not treated separately in the formal proof of Theorem 1. [lean/README.md](lean/README.md) has the details and a table of the corresponding statements.
+
+Not formalized are the statements in Section 1 on which cases were known, the remarks on components with five or more vertices, and the computations and the search in Section 7.
+
+**Versions.** Version 1 (2026-12-26): first version. Version 2 (2026-12-26): the Lean proof, this section and the corresponding sentences in the status. These additions to the text were not reviewed.
 
 ## References
 

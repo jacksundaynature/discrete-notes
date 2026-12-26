@@ -1,0 +1,9 @@
+equality EQ n=12 s=11 uv=0,4 par 0 0 0 1 2 3 4 5 7 8 9 : 115.6666666667 7.37e-16
+equality FIX N=14 a=6 b=8 s=7 rel=1.16e-16
+equality WORST N=14 a=6 b=8 rel=1.16e-16
+9 vertices fixed rechecked 133 equalities 0
+9 vertices worst rechecked 14 equalities 0
+paths fixed rechecked 17 equalities 1
+paths worst rechecked 1 equalities 1
+trees fixed rechecked 49 equalities 1
+trees worst rechecked 1 equalities 0

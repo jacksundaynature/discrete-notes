@@ -1,0 +1,38 @@
+A. all labelled graphs without isolated vertices
+  n=2 d=1 graphs=1 circuits=0
+  n=2 d=2 graphs=1 circuits=0
+  n=2 d=3 graphs=1 circuits=0
+  n=2 d=4 graphs=1 circuits=0
+  n=3 d=1 graphs=4 circuits=1
+  n=3 d=2 graphs=4 circuits=0
+  n=3 d=3 graphs=4 circuits=0
+  n=3 d=4 graphs=4 circuits=0
+  n=4 d=1 graphs=41 circuits=3
+  n=4 d=2 graphs=41 circuits=1
+  n=4 d=3 graphs=41 circuits=0
+  n=4 d=4 graphs=41 circuits=0
+  n=5 d=1 graphs=768 circuits=12
+  n=5 d=2 graphs=768 circuits=15
+  n=5 d=3 graphs=768 circuits=1
+  n=5 d=4 graphs=768 circuits=0
+  n=6 d=1 graphs=27449 circuits=60
+  n=6 d=2 graphs=27449 circuits=537
+  n=6 d=3 graphs=27449 circuits=45
+  n=6 d=4 graphs=27449 circuits=1
+B. random larger circuits (extracted from a random dependent edge set)
+  d=2 circuits=60 max_vertices=11 max_edges=20 with_a_vertex_of_degree>=d+2: 33  single deletions=855
+  d=3 circuits=60 max_vertices=12 max_edges=31 with_a_vertex_of_degree>=d+2: 43  single deletions=1320
+  d=4 circuits=60 max_vertices=12 max_edges=39 with_a_vertex_of_degree>=d+2: 45  single deletions=1925
+  d=5 circuits=60 max_vertices=12 max_edges=46 with_a_vertex_of_degree>=d+2: 37  single deletions=2394
+C. exact rational arithmetic: K_{d+2} cases
+  K_3 d=1: True True
+  K_4 d=2: True True
+  K_5 d=3: True True
+  K_6 d=4: True True
+D. controls (each must be detected)
+  K4+pendant edge, d=2: G circuit False cone circuit False
+  K4 plus isolated vertex: E(G) circuit True cone circuit False
+  cone of K4 kept in C_2: circuit False
+  apex collinear with edge 01: stress dim 1 circuit False
+  beta_e/alpha_e constant over edges: False
+ALL CHECKS PASSED

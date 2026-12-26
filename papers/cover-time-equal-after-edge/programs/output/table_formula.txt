@@ -1,0 +1,1 @@
+formula for every start confirmed for R=2..10

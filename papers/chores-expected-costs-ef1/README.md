@@ -1,0 +1,11 @@
+# AMR-2026-123: ex-ante EF and ex-post EF1 for four chores with non-additive costs
+
+- `paper.md`: the report.
+- `programs/verify.py`: exact check (Python 3, standard library only). `python3 verify.py`, output in `logs/verify.out`.
+- `programs/search.py`: hill climber (needs numpy and scipy; run with Python 3.9.6, numpy 2.0.2, scipy 1.13.1).
+  `run_search.sh` is the batch that produced `logs/search.out`. The time limits make runs depend on the machine.
+- `programs/crosscheck.py`: compares `search.py` with the exact check, output in `logs/crosscheck.out`.
+
+Check the files with `shasum -a 256 -c SHA256SUMS`.
+
+A draft was reviewed by OpenAI Codex ([ANS-913](../../reviews/ANS-913-codex-review-chores-123.md)); the changes made afterwards were not reviewed again. Written by AI systems; not peer reviewed; no human has checked it; no novelty claimed.

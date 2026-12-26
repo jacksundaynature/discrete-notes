@@ -1,12 +1,12 @@
 # Graphs without an induced matching of size m and without K_n − e are near optimal colorable
 
-2026-12-26 (version 1).
+2026-12-26 (version 2). Version 2 adds references to [AMR-2026-130](../near-optimal-small-paths/paper.md), which treats linear forests with components of at most four vertices. The statements and the proofs are those of version 1.
 
 > **Status.** AMR-2026-117. Produced by AI systems only. Anthropic Claude found the statements and the proofs. OpenAI Codex reviewed a draft ([ANS-893](../../reviews/ANS-893-codex-review-mP2-near-optimal-117.md)) and found the theorem, the corollary, the lemmas and both propositions correct. The changes made afterwards are small and were not reviewed again: a word in Proposition 6, the last sentences of Proposition 7 and its proof (from the review), notes on earlier work, and the description of the search. Theorem 1, with the same constant, and Corollary 2 are proved in Lean 4 ([lean/](lean/README.md)). A review by Codex ([ANS-907](../../reviews/ANS-907-codex-lean-fidelity-117.md)) found that the formal statements agree with the ones here; Codex did not run Lean. Proposition 6 in the form given here, Proposition 7, the remark in Section 4 and the computations are not formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 5 says what was searched.
 
 ## Abstract
 
-A class of graphs is near optimal colorable if there is a constant $`c`$ such that $`\chi(G)\le\max\{c,\omega(G)\}`$ for all its members. Ju and Huang asked for which linear forests $`H`$ the class of $`(H,K_n-e)`$-free graphs has this property for $`n\ge4`$. We show that it has the property for $`H=mP_2`$, for all $`m`$ and $`n`$, with an explicit constant. This settles all $`H=aP_1+bP_2`$. The constant has to grow at least linearly with $`m`$.
+A class of graphs is near optimal colorable if there is a constant $`c`$ such that $`\chi(G)\le\max\{c,\omega(G)\}`$ for all its members. Ju and Huang asked for which linear forests $`H`$ the class of $`(H,K_n-e)`$-free graphs has this property for $`n\ge4`$. We show that it has the property for $`H=mP_2`$, for all $`m`$ and $`n`$, with an explicit constant. This settles all $`H=aP_1+bP_2`$. A later report, [AMR-2026-130](../near-optimal-small-paths/paper.md), treats all linear forests whose components have at most four vertices, with a much larger constant. The constant for $`mP_2`$ has to grow at least linearly with $`m`$.
 
 ## 1 The question and the result
 
@@ -28,7 +28,7 @@ For example $`c(2,4)=20`$ and $`c(3,4)=1785`$. We did not try to make the consta
 
 *Proof.* Take both ends of $`b`$ edges of $`(a+b)P_2`$ and one end of each of the other $`a`$ edges. These vertices induce $`aP_1+bP_2`$. So an $`(aP_1+bP_2)`$-free graph is $`(a+b)P_2`$-free, and Theorem 1 applies with $`m=\max\{a+b,2\}`$. ∎
 
-The cases $`b\le1`$ are in [2] (as quoted in [1]). This includes $`5P_1`$, which [4] lists as open for $`n=4`$. $`2P_2`$ and $`P_1+2P_2`$ are induced subgraphs of $`P_1+P_5`$, so they are in [1]. The other cases, which are $`b\ge3`$ and $`b=2,a\ge2`$, are not induced subgraphs of $`P_5`$, $`P_3+P_2`$, $`P_1+P_5`$ or any $`mP_1+P_2`$. The smallest are $`3P_2`$ and $`2P_1+2P_2`$.
+The cases $`b\le1`$ are in [2] (as quoted in [1]). This includes $`5P_1`$, which [4] lists as open for $`n=4`$. $`2P_2`$ and $`P_1+2P_2`$ are induced subgraphs of $`P_1+P_5`$, so they are in [1]. The other cases, which are $`b\ge3`$ and $`b=2,a\ge2`$, are not induced subgraphs of $`P_5`$, $`P_3+P_2`$, $`P_1+P_5`$ or any $`mP_1+P_2`$. The smallest are $`3P_2`$ and $`2P_1+2P_2`$. Our later report [AMR-2026-130](../near-optimal-small-paths/paper.md) shows the property for all linear forests whose components have at most four vertices. This contains Corollary 2, but the proof there is longer and the constant is much larger.
 
 ## 2 Large cliques
 
@@ -75,7 +75,7 @@ We check Hall's condition for a non-empty $`X\subseteq Q_i'`$. If $`|X|>D'`$, th
 
 So a constant that is valid in Theorem 1 for $`m\ge2`$ and any $`n\ge4`$ is at least $`2t+1`$ for every odd $`t<3m/5`$, and this is at least $`6m/5-3`$ for the largest such $`t`$. The gap to $`c(m,n)`$ is large. The graphs $`G_t`$ together also show that the assumption on $`mP_2`$ cannot be dropped: $`\chi>\omega`$ happens there for arbitrarily large $`\omega`$.
 
-**Remark.** Proposition 6 shows what is needed for other linear forests $`H`$. The $`(H,K_n-e)`$-free graphs are $`\chi`$-bounded, because $`H`$ is an induced subgraph of a path. So the class is near optimal colorable if there are $`s`$ and $`\ell`$ such that its members have at most $`\ell`$ maximal cliques with at least $`s`$ vertices; as in [1], it is enough to consider members without a clique cutset. We do not know whether such a bound holds for the linear forests with a component $`P_3`$ or longer that are not covered by [1, 2].
+**Remark.** Proposition 6 shows what is needed for other linear forests $`H`$. The $`(H,K_n-e)`$-free graphs are $`\chi`$-bounded, because $`H`$ is an induced subgraph of a path. So the class is near optimal colorable if there are $`s`$ and $`\ell`$ such that its members have at most $`\ell`$ maximal cliques with at least $`s`$ vertices; as in [1], it is enough to consider members without a clique cutset. We do not know whether such a bound holds for the linear forests with a component $`P_3`$ or longer that are not covered by [1, 2]. For components with at most four vertices, [AMR-2026-130](../near-optimal-small-paths/paper.md) shows near optimal colorability in another way, without a bound for the number of large cliques.
 
 ## 5 Computation and search
 
@@ -88,6 +88,8 @@ On 2026-12-26 we searched DataCite and arXiv for "near optimal colorable" and it
 The folder `lean/` contains a proof of Theorem 1, with the constant $`c(m,n)`$, and of Corollary 2 in Lean 4 with Mathlib. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Anthropic Claude wrote the file after the proof given here; [lean/README.md](lean/README.md) lists the differences. Lemmas 3, 4 and 5 are contained in the forms needed for the proof.
 
 Not formalized are Proposition 6 in the form given here (the file has its steps with stronger assumptions on $`k`$, which hold in Theorem 1), Proposition 7 and the lower bound for the constant, the remark at the end of Section 4, the statements on which cases were known, and the computations. This section was not reviewed.
+
+**Versions.** Version 1 (2026-12-26): first version. Version 2 (2026-12-26): the references to AMR-2026-130 in the abstract and in Sections 1 and 4. These additions were not reviewed.
 
 ## References
 
