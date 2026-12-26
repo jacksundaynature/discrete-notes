@@ -1,0 +1,141 @@
+== small.cpp
+DET:LD d 4 n 12 s 6: none, graphs H tried 517
+DET:LD d 4 n 13 s 7: exists, graphs H tried 55
+04 06 12 13 23 45 | 15 26 034 245 016 356
+DET:LD d 5 n 14 s 6: none, graphs H tried 565
+DET:LD d 5 n 16 s 8: exists, graphs H tried 1
+07 16 25 34 | 012 034 135 245 01267 03467 13567 24567
+DET:LD d 5 n 18 s 8: exists, graphs H tried 1
+07 16 25 34 | 012 034 135 236 456 147 257 067 0245 1367
+== det.py 4 5 130
+d 4 n 13 - 260 s 7 - 130 cases 248 bad [(13, 7, 3, 'two disjoint triples')] 1 control rejected True
+d 5 n 19 - 303 s 9 - 130 cases 142 bad [] 0 control rejected True
+== det.py 6 24 80
+d 6 n 27 - 213 s 11 - 80 cases 187 bad [] 0 control rejected True
+d 7 n 37 - 240 s 13 - 80 cases 102 bad [] 0 control rejected True
+d 8 n 47 - 266 s 15 - 80 cases 220 bad [] 0 control rejected True
+d 9 n 59 - 293 s 17 - 80 cases 117 bad [] 0 control rejected True
+d 10 n 73 - 320 s 19 - 80 cases 248 bad [] 0 control rejected True
+d 11 n 87 - 346 s 21 - 80 cases 130 bad [] 0 control rejected True
+d 12 n 103 - 373 s 23 - 80 cases 271 bad [] 0 control rejected True
+d 13 n 121 - 400 s 25 - 80 cases 140 bad [] 0 control rejected True
+d 14 n 139 - 426 s 27 - 80 cases 288 bad [] 0 control rejected True
+d 15 n 159 - 453 s 29 - 80 cases 147 bad [] 0 control rejected True
+d 16 n 181 - 480 s 31 - 80 cases 300 bad [] 0 control rejected True
+d 17 n 203 - 506 s 33 - 80 cases 152 bad [] 0 control rejected True
+d 18 n 227 - 533 s 35 - 80 cases 307 bad [] 0 control rejected True
+d 19 n 253 - 560 s 37 - 80 cases 154 bad [] 0 control rejected True
+d 20 n 279 - 586 s 39 - 80 cases 308 bad [] 0 control rejected True
+d 21 n 307 - 613 s 41 - 80 cases 153 bad [] 0 control rejected True
+d 22 n 337 - 640 s 43 - 80 cases 304 bad [] 0 control rejected True
+d 23 n 367 - 666 s 45 - 80 cases 150 bad [] 0 control rejected True
+d 24 n 399 - 693 s 47 - 80 cases 295 bad [] 0 control rejected True
+== det.py 36 36 80
+d 36 n 887 - 1013 s 71 - 80 cases 127 bad [] 0 control rejected True
+== graphs.py
+DET:LD witnesses of small.cpp [(True, True), (True, True), (True, True)]
+DET:LD d 4 whole graphs 19 n <= 32 failures []
+ERR:LD d 4 whole graphs 15 failures []
+DET:LD d 5 whole graphs 14 n <= 46 failures []
+ERR:LD d 5 whole graphs 11 failures []
+DET:LD d 6 whole graphs 38 n <= 64 failures []
+ERR:LD d 6 whole graphs 30 failures []
+DET:LD d 7 whole graphs 24 n <= 84 failures []
+ERR:LD d 7 whole graphs 20 failures []
+DET:LD d 8 whole graphs 60 n <= 106 failures []
+ERR:LD d 8 whole graphs 51 failures []
+DET:LD d 9 whole graphs 37 n <= 132 failures []
+ERR:LD d 9 whole graphs 32 failures []
+== d9.py
+ERR:LD d 9 n 52 s 16 F 16 definition and degrees True
+[[2, 8, 9], [9, 10, 13], [2, 11, 14], [1, 6, 12], [5, 6, 11], [2, 10, 15], [3, 7, 15], [3, 10, 11], [2, 5, 13], [8, 13, 14], [3, 6, 13], [1, 8, 11], [2, 3, 12], [4, 11, 12], [0, 5, 12], [9, 12, 15], [7, 8, 12], [0, 3, 8], [1, 2, 7], [1, 10, 14], [0, 6, 9], [6, 7, 10], [0, 4, 15], [0, 7, 11], [0, 1, 13], [5, 8, 15], [5, 9, 14], [4, 5, 10], [6, 14, 15], [4, 7, 13], [1, 4, 9], [3, 4, 14], [4, 9, 12, 13], [1, 7, 11, 15], [3, 5, 6, 8], [0, 2, 10, 14]]
+== controls.py
+controls 5 of 5 rejected
+pair at distance 2 with everything else intact: True
+== cover.py
+bases 117 cover ok
+== compose.py
+compositions 105 failed [] d 20 - 46 nd even, edges outside S possible: 79
+== errcyc.py 41 42 43 46
+ERR:LD d 41 s >= 93 results {'ok': 49} delta 0 - 36 control: traces
+ERR:LD d 42 s >= 95 results {'ok': 100} delta 0 - 42 control: traces
+ERR:LD d 43 s >= 97 results {'ok': 51} delta 0 - 42 control: traces
+ERR:LD d 46 s >= 103 results {'ok': 109} delta 0 - 46 control: traces
+== bbg.py
+sequences checked, 2<=D<=120, 2D-1<=m<2D+200: 6069 failures 0
+control, one wrong entry accepted: False
+sizes of the proof, D in 191,192,269,270,323,324, m<6D: 1575 failures so far 0
+parity condition: m mod 4 in {0,1} for D odd, {0,3} for D even; failures 0
+== verify_blocks.py
+blocks DET:IC types 60 ok 60 controls rejected 60
+blocks ERR:IC types 51 ok 51 controls rejected 51
+== ic.py DET:IC 60
+DET:IC d 162 cases 60 s-2d >= 49 X 0 - 158 results {'ok': 60} control separated
+DET:IC d 163 cases 60 s-2d >= 49 X 0 - 161 results {'ok': 60} control separated
+DET:IC d 164 cases 60 s-2d >= 49 X 2 - 162 results {'ok': 60} control separated
+DET:IC d 174 cases 60 s-2d >= 49 X 3 - 171 results {'ok': 60} control separated
+== ic.py ERR:IC 60
+ERR:IC d 180 cases 60 s-2d >= 55 X 0 - 177 results {'ok': 60} control separated
+ERR:IC d 181 cases 60 s-2d >= 55 X 4 - 178 results {'ok': 60} control separated
+ERR:IC d 182 cases 60 s-2d >= 55 X 4 - 180 results {'ok': 60} control separated
+ERR:IC d 192 cases 60 s-2d >= 55 X 2 - 192 results {'ok': 60} control separated
+== finite.py 4 40
+ERR:LD d 4 s 7 - 15 systems 15 missing []
+ERR:LD d 5 s 9 - 19 systems 22 missing []
+ERR:LD d 6 s 11 - 23 systems 30 missing []
+ERR:LD d 7 s 13 - 27 systems 40 missing []
+ERR:LD d 8 s 15 - 31 systems 51 missing []
+ERR:LD d 9 s 17 - 35 systems 63 missing []
+ERR:LD d 10 s 19 - 39 systems 77 missing []
+ERR:LD d 11 s 21 - 43 systems 92 missing []
+ERR:LD d 12 s 23 - 47 systems 108 missing []
+ERR:LD d 13 s 25 - 51 systems 126 missing []
+ERR:LD d 14 s 27 - 55 systems 29 missing []
+ERR:LD d 15 s 29 - 59 systems 31 missing []
+ERR:LD d 16 s 31 - 63 systems 33 missing []
+ERR:LD d 17 s 33 - 67 systems 35 missing []
+ERR:LD d 18 s 35 - 71 systems 37 missing []
+ERR:LD d 19 s 37 - 75 systems 39 missing []
+ERR:LD d 20 s 39 - 79 systems 41 missing []
+ERR:LD d 21 s 41 - 83 systems 43 missing []
+ERR:LD d 22 s 43 - 87 systems 45 missing []
+ERR:LD d 23 s 45 - 91 systems 47 missing []
+ERR:LD d 24 s 47 - 95 systems 49 missing []
+ERR:LD d 25 s 49 - 99 systems 51 missing []
+ERR:LD d 26 s 51 - 103 systems 53 missing []
+ERR:LD d 27 s 53 - 107 systems 55 missing []
+ERR:LD d 28 s 55 - 111 systems 57 missing []
+ERR:LD d 29 s 57 - 115 systems 59 missing []
+ERR:LD d 30 s 59 - 119 systems 61 missing []
+ERR:LD d 31 s 61 - 123 systems 63 missing []
+ERR:LD d 32 s 63 - 127 systems 65 missing []
+ERR:LD d 33 s 65 - 131 systems 67 missing []
+ERR:LD d 34 s 67 - 135 systems 69 missing []
+ERR:LD d 35 s 69 - 139 systems 71 missing []
+ERR:LD d 36 s 71 - 143 systems 73 missing []
+ERR:LD d 37 s 73 - 147 systems 75 missing []
+ERR:LD d 38 s 75 - 151 systems 77 missing []
+ERR:LD d 39 s 77 - 155 systems 79 missing []
+ERR:LD d 40 s 79 - 159 systems 81 missing []
+----
+ok   0 x FAILED|Error|Traceback
+ok   1 x ^DET:LD d 4 n 12 s 6: none
+ok   1 x ^DET:LD d 4 n 13 s 7: exists
+ok   1 x ^DET:LD d 5 n 14 s 6: none
+ok   1 x ^DET:LD d 5 n 16 s 8: exists
+ok   1 x ^DET:LD d 5 n 18 s 8: exists
+ok   21 x ^d [0-9]+ n .* bad \[\] 0 control rejected True$
+ok   1 x ^d 4 n .*\(13, 7, 3, .* 1 control rejected True$
+ok   1 x ^DET:LD witnesses of small.cpp \[\(True, True\), \(True, True\), \(True, True\)\]$
+ok   12 x whole graphs .* failures \[\]$
+ok   1 x ^ERR:LD d 9 n 52 .* True$
+ok   1 x ^controls 5 of 5 rejected$
+ok   1 x ^bases 117 cover ok$
+ok   1 x ^compositions 105 failed \[\] .* possible: 79$
+ok   4 x results \{'ok': [0-9]+\} .* control: traces$
+ok   1 x ^sequences checked, .* failures 0$
+ok   1 x ^blocks DET:IC types 60 ok 60 controls rejected 60$
+ok   1 x ^blocks ERR:IC types 51 ok 51 controls rejected 51$
+ok   8 x cases 60 .* results \{'ok': 60\} control separated$
+ok   37 x ^ERR:LD d [0-9]+ s .* missing \[\]$
+ALL CHECKS PASSED

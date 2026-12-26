@@ -1,0 +1,12 @@
+== verify.py
+200 random triples, three values of theta each: errors 0 ; full bias worse than random in 98
+optimal bias, 100 parameter pairs with 6 other policies each: errors 0 ; interior optimum in 19
+controls: value 1/2 at the threshold True ; wrong r detected True ; a worse policy is recognised True
+lam=2, mu=1:   nu, full bias, best bias theta*, its loss (rounded)
+  1/4  0.55794  0.5627  0.49913
+  1/2  0.53165  0.6263  0.49686
+  1    0.50000  0.7574  0.48950
+  2    0.46875  1.0000  0.46875
+  4    0.44304  1.0000  0.44304
+  8    0.42489  1.0000  0.42489
+ALL CHECKS PASSED
