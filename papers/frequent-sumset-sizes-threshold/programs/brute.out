@@ -1,0 +1,7 @@
+h 2 q 30 sizes 4 equal True
+h 3 q 40 sizes 10 equal True
+h 4 q 40 sizes 17 equal True
+h 5 q 36 sizes 32 equal True
+h 6 q 46 sizes 51 equal True
+h 7 q 40 sizes 81 equal True
+h 9 q 36 sizes 143 equal True

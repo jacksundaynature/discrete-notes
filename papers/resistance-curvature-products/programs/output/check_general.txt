@@ -1,0 +1,4 @@
+pairs 25 {'RP': 22, 'no': 2, 'SRN': 1} formula comparisons 500
+P3xP3 ('SRN', Fraction(2, 1))
+K13xP3 ('no', Fraction(11, 5))
+K13xK3 ('RP', Fraction(11, 6))

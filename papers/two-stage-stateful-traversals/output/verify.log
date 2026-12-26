@@ -1,0 +1,9 @@
+search against direct enumeration up to length 9: 3000 random pipelines, 0 failures
+marker construction, all binary DFAs on 1-3 states: 6626 instances, 0 failures
+  control no-fresh-b: 3516 instances disagree (must be > 0)
+  control no-test: 5484 instances disagree (must be > 0)
+graph reduction (all digraphs on 1-3 vertices, 100 random on 4-6): 4774 instances, 0 failures
+cycle family, 1 <= p, q <= 10: 100 pairs, 0 without shortest length 1+lcm(p,q)
+cycle family, set of counterexamples (p+q <= 8, one extra state, words up to length 10): 573160 pairs (state, word), 0 failures
+  control no-second-cycle: 25 of 25 pipelines uniformly safe (must be 25)
+ALL OK

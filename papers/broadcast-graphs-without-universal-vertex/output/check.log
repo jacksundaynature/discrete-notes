@@ -1,0 +1,23 @@
+mode: none
+small  k=2 vertices=4 broadcast_time=2 OK
+small  k=3 vertices=6 broadcast_time=3 OK
+small  k=4 vertices=12 broadcast_time=4 OK
+SP     k= 5 d=2 vertices=20 max_degree=12 sources_failed=0 series_parallel=True OK
+SP     k= 6 d=3 vertices=40 max_degree=24 sources_failed=0 series_parallel=True OK
+SP     k= 7 d=3 vertices=72 max_degree=40 sources_failed=0 series_parallel=True OK
+SP     k= 8 d=4 vertices=144 max_degree=80 sources_failed=0 series_parallel=True OK
+SP     k= 9 d=4 vertices=272 max_degree=144 sources_failed=0 series_parallel=True OK
+SP     k=10 d=5 vertices=544 max_degree=288 sources_failed=0 series_parallel=True OK
+SP     k=11 d=5 vertices=1056 max_degree=544 sources_failed=0 series_parallel=True OK
+SP     k=12 d=6 vertices=2112 max_degree=1088 sources_failed=0 series_parallel=True OK
+SP     k=13 d=6 vertices=4160 max_degree=2112 sources_failed=0 series_parallel=True OK
+planar k= 5 d=2 vertices=20 max_degree=12 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k= 6 d=3 vertices=40 max_degree=24 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k= 7 d=4 vertices=80 max_degree=48 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k= 8 d=5 vertices=160 max_degree=96 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k= 9 d=5 vertices=288 max_degree=160 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k=10 d=6 vertices=576 max_degree=320 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k=11 d=7 vertices=1152 max_degree=640 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k=12 d=8 vertices=2304 max_degree=1280 sources_failed=0 blocks_without_apex_are_fans=True OK
+planar k=13 d=8 vertices=4352 max_degree=2304 sources_failed=0 blocks_without_apex_are_fans=True OK
+ALL OK

@@ -1,0 +1,7 @@
+one-step transitions: 200003 min r'/r = 401/4000 = 0.10025 (proof: >= 1/16)
+max of log(r/r') - 6(d+d'): -0.02163134741675414 (proof: <= 0)
+min of S_T - log(r0 (T+1))/13 over trajectories: 1.3027541629166373 (proof: >= 0)
+rectangle, after a full step: (Fraction(1, 1), Fraction(0, 1))
+rectangle, after a half step: (Fraction(0, 1), Fraction(0, 1)) (the solution)
+control: transitions violating r' >= r/2: 11586 (must be > 0)
+Proposition 4: identities and y_k >= (16+7k)^(-1/2) hold exactly for k <= 12; y_12 = 0.1255797479885515

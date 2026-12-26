@@ -1,0 +1,20 @@
+Lemma 1 (F without induced C4, every link non-chordal)
+  n=6: none [0s]
+  n=7: none [0s]
+  n=8: none [0s]
+  n=9: none [0s]
+  n=10: none [0s]
+  n=11: none [0s]
+  n=12: exists; mu(G)=6, degrees in F [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] [0s]
+control: without the induced-C4 condition, n=7: exists
+Lemma 2 (additionally mu(G) <= 5)
+  n=12: 42 barrier types, 0 satisfiable [1s]
+  n=13: 42 barrier types, 0 satisfiable [3s]
+  n=14: 42 barrier types, 0 satisfiable [5s]
+  n=15: 42 barrier types, 0 satisfiable [7s]
+  n=16: 42 barrier types, 0 satisfiable [9s]
+  n=17: 42 barrier types, 0 satisfiable [12s]
+  n=18: 42 barrier types, 0 satisfiable [16s]
+  n=19: 42 barrier types, 0 satisfiable [21s]
+  n=20: 42 barrier types, 0 satisfiable [28s]
+control: mu(G) <= 6 instead, n=12: satisfiable types (s,c,t) [(0, 12, 0), (1, 11, 0)]

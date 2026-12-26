@@ -1,0 +1,22 @@
+2026年 12月26日 土曜日 14時56分00秒 JST
+r=3 n=2 m=4 clique=False maxcomp=74 Q=75 N=100 K=25 V=14461 control=single selection=True metric=True flow=True forward=None adversarial_solutions=0
+r=3 n=2 m=4 clique=False maxcomp=74 Q=75 N=100 K=25 V=14461 control=single selection=True metric=True flow=True forward=None adversarial_solutions=0
+r=3 n=2 m=4 clique=False maxcomp=74 Q=75 N=100 K=25 V=14461 control=single selection=True metric=True flow=True forward=None adversarial_solutions=0
+r=3 n=2 m=3 clique=False maxcomp=65 Q=66 N=87 K=21 V=12587 control=single selection=True metric=True flow=True forward=None adversarial_solutions=0
+r=3 n=2 m=3 clique=False maxcomp=64 Q=66 N=87 K=21 V=12587 control=single selection=True metric=True flow=True forward=None adversarial_solutions=0
+r=3 n=2 m=6 clique=False maxcomp=92 Q=93 N=126 K=33 V=18209 control=single selection=True metric=True flow=False forward=None adversarial_solutions=0
+r=3 n=2 m=5 clique=True maxcomp=12 Q=12 N=17 K=5 V=2888 control=msmall selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=3 n=2 m=4 clique=True maxcomp=12 Q=12 N=16 K=4 V=2643 control=msmall selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=3 n=2 m=6 clique=True maxcomp=13 Q=12 N=18 K=6 V=3143 control=msmall selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=3 n=2 m=3 clique=False maxcomp=11 Q=12 N=15 K=3 V=2408 control=msmall selection=True metric=True flow=True forward=None adversarial_solutions=0
+r=3 n=2 m=7 clique=True maxcomp=13 Q=12 N=19 K=7 V=3408 control=msmall selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=3 n=2 m=12 clique=True maxcomp=18 Q=12 N=24 K=12 V=4883 control=msmall selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=1 clique=True maxcomp=25 Q=25 N=37 K=12 V=8484 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=1 clique=True maxcomp=25 Q=25 N=37 K=12 V=8484 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=2 clique=True maxcomp=33 Q=33 N=50 K=17 V=13456 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=1 clique=True maxcomp=25 Q=25 N=37 K=12 V=8484 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=2 clique=True maxcomp=33 Q=33 N=50 K=17 V=13456 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=6 clique=True maxcomp=65 Q=65 N=102 K=37 V=43744 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=5 clique=True maxcomp=57 Q=57 N=89 K=32 V=34612 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+r=2 n=3 m=1 clique=True maxcomp=25 Q=25 N=37 K=12 V=8484 control=None selection=True metric=True flow=True forward=True adversarial_solutions=0
+2026年 12月26日 土曜日 14時56分19秒 JST

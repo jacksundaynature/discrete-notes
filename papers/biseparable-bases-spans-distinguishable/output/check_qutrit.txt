@@ -1,0 +1,29 @@
+h q m = 0 0 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 0 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 0 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 1 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 1 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 1 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 2 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 2 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 0 2 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 0 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 0 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 0 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 1 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 1 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 1 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 2 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 2 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 1 2 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 0 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 0 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 0 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 1 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 1 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 1 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 2 0: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 2 1: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+h q m = 2 2 2: rank of minors 115, differences with cube in the span 166, they cut W (dim 8) down to dim 3
+control, first flattening only: rank 79, differences 0, dim 8
+ALL QUTRIT CHECKS PASSED

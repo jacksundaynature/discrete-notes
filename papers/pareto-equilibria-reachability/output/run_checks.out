@@ -1,0 +1,23 @@
+Example x, no clause (winners, paper): correct answer no, printed procedure answers yes
+Example x, no clause: correct answer no, formula false, printed procedure answers yes, max NE welfare 2
+Example x, no clause (winners, late): correct answer no, printed procedure answers yes
+Example x, no clause (costs, late): correct answer no
+Example clause x: correct answer yes, printed procedure yes, count reading no
+Times of Section 5 (D, B, G at 2, M_i at 2i+2, clause vertex at 2(a+b)+3, challenge clauses by 2(a+b)+2): True
+Reduction (winners, paper): 332 instances, 210 true: mismatches 0; printed procedure wrong on 122, count reading wrong on 162
+Reduction (winners, late): 332 instances, 210 true: mismatches 0; printed procedure wrong on 122, count reading wrong on 162
+Reduction (costs, late): 332 instances, 210 true: mismatches 0
+Control (costs with the clause vertex at the start): wrong on 56 of 195
+ALL OK
+----
+ok   Example x, no clause (winners, paper): correct answer no, printed procedure answers yes
+ok   Example x, no clause (winners, late): correct answer no, printed procedure answers yes
+ok   Example x, no clause (costs, late): correct answer no
+ok   Example clause x: correct answer yes, printed procedure yes, count reading no
+ok   Times of Section 5 (D, B, G at 2, M_i at 2i+2, clause vertex at 2(a+b)+3, challenge clauses by 2(a+b)+2): True
+ok   Reduction (winners, paper): 332 instances, 210 true: mismatches 0; printed procedure wrong on 122, count reading wrong on 162
+ok   Reduction (winners, late): 332 instances, 210 true: mismatches 0; printed procedure wrong on 122, count reading wrong on 162
+ok   Reduction (costs, late): 332 instances, 210 true: mismatches 0
+ok   Control (costs with the clause vertex at the start): wrong on 56 of 195
+ok   ALL OK
+ALL CHECKS PASSED

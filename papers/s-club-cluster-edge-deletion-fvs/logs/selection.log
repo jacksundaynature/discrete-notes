@@ -1,0 +1,8 @@
+2026年 12月26日 土曜日 14時56分38秒 JST
+selection r=2 n=2 control=None instances=16 with_clique=15 failures=0 first_failure=None
+selection r=2 n=2 control=msmall instances=16 with_clique=15 failures=0 first_failure=None
+selection r=2 n=3 control=None instances=512 with_clique=511 failures=0 first_failure=None
+selection r=2 n=3 control=msmall instances=512 with_clique=511 failures=0 first_failure=None
+selection r=3 n=2 control=None instances=4096 with_clique=2397 failures=0 first_failure=None
+selection r=3 n=2 control=msmall instances=4096 with_clique=2397 failures=613 first_failure=[((0, 0), (1, 0)), ((0, 0), (1, 1)), ((0, 1), (1, 0)), ((0, 1), (1, 1)), ((0, 0), (2, 0))]
+2026年 12月26日 土曜日 14時56分41秒 JST

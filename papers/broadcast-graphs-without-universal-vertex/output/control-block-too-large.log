@@ -1,0 +1,4 @@
+mode: block-too-large
+SP     k= 7 d=4 vertices=80 max_degree=48 sources_failed=10  FAIL
+SP     k= 8 d=5 vertices=160 max_degree=96 sources_failed=50  FAIL
+FAILURE

@@ -1,0 +1,4 @@
+codes 256 distance sets different from {8,16}: 0
+rank formula 5+[t0!=t2]+[t1!=t3] fails for 0 codes
+(rank, kernel dimension): number of U [((5, 5), 64), ((6, 3), 128), ((7, 2), 64)]
+(rank, additive code contains the constant word 1): number of U [((5, False), 48), ((5, True), 16), ((6, False), 128), ((7, False), 64)]

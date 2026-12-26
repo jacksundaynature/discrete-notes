@@ -1,0 +1,2 @@
+cyclic turns: 12404 prefixes, all Pareto optimal and supported by weights from 1 to n; PJR holds at all 3280 sizes tn and all 6835 sizes tn+1, tn-1; it fails at 3 of 2289 other sizes
+at most three ballots, quota method: 7485 prefixes, all Pareto optimal with PJR and supported by weights from 1 to n

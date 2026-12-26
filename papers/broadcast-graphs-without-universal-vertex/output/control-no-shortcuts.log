@@ -1,0 +1,10 @@
+mode: no-shortcuts
+SP     k= 5 d=2 vertices=20 max_degree=12 sources_failed=0  OK
+SP     k= 6 d=3 vertices=40 max_degree=24 sources_failed=0  OK
+SP     k= 7 d=3 vertices=72 max_degree=40 sources_failed=0  OK
+SP     k= 8 d=4 vertices=144 max_degree=80 sources_failed=0  OK
+planar k= 5 d=2 vertices=20 max_degree=12 sources_failed=5  FAIL
+planar k= 6 d=3 vertices=40 max_degree=24 sources_failed=20  FAIL
+planar k= 7 d=4 vertices=80 max_degree=48 sources_failed=40  FAIL
+planar k= 8 d=5 vertices=160 max_degree=96 sources_failed=100  FAIL
+FAILURE

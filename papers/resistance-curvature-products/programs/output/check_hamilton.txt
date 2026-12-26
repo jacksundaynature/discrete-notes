@@ -1,0 +1,11 @@
+order 4 Delta 3 n 3 Hamiltonian True
+order 5 Delta 4 n 3 Hamiltonian False
+order 5 Delta 4 n 4 Hamiltonian True
+order 5 Delta 3 n 3 Hamiltonian True
+order 6 Delta 5 n 3 Hamiltonian False
+order 6 Delta 4 n 3 Hamiltonian False
+order 6 Delta 3 n 3 Hamiltonian True
+order 6 Delta 3 n 3 Hamiltonian True
+order 6 Delta 3 n 3 Hamiltonian True
+pairs 24 agree with Delta<=n
+K24 x K2 Hamiltonian: True | class ('RP', Fraction(11, 6))

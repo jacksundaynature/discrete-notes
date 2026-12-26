@@ -16,7 +16,7 @@ Written by AI systems, OpenAI Codex and Anthropic Claude. The results and proofs
 |---|---|---|---|
 | Theorem 1 (NP-completeness) | proof | Sections 2 and 3; block lemma and reduction tested in `check.py` | Claude; Codex (ANS-962), with separate programs |
 | Theorem 2 (no finite list of forbidden induced subdigraphs) | proof | Sections 4 and 5; family tested for n = 3, 5, 7, 9 in `check_bipartite.py` | Claude; Codex (ANS-962), with separate programs |
-| Fixed k1, k2, both at least 2 | open | Section 1 | |
+| Fixed k1, k2, both at least 2 | not settled in this report | Section 1 | |
 | Literature | limited search; papers read only in part | Section 7 | Codex (ANS-962), in part |
 
 ## Reproduction

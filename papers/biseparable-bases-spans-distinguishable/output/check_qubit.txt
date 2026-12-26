@@ -1,0 +1,5 @@
+span(U) norms [120, 12, 4, 8, 20, 4] outcome sets [[0, 1], [2, 3], [4], [5], [6], [7]]
+complement norms [24, 24] outcome sets [[0, 1], [2, 3]]
+control: 5e0-2e1 is not orthogonal to the complement: ['10/3', '10']
+norms of e_i [4, 20, 8, 4, 4, 8, 20, 4]
+ALL QUBIT CHECKS PASSED

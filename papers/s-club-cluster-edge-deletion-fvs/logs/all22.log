@@ -1,0 +1,6 @@
+2026年 12月26日 土曜日 14時54分48秒 JST
+r=2 n=2 control=None instances=16 max_vertices=8248 selection_failures=0 metric_failures=0 flow_failures=0 forward_checked=15 forward_failures=0 adversarial_solutions=0
+r=2 n=2 control=h0short instances=16 max_vertices=6584 selection_failures=0 metric_failures=16 flow_failures=0 forward_checked=15 forward_failures=0 adversarial_solutions=3
+r=2 n=2 control=single instances=16 max_vertices=4348 selection_failures=0 metric_failures=0 flow_failures=0 forward_checked=15 forward_failures=0 adversarial_solutions=0
+r=2 n=2 control=rshort instances=16 max_vertices=8224 selection_failures=0 metric_failures=16 flow_failures=0 forward_checked=15 forward_failures=0 adversarial_solutions=3
+r=2 n=2 control=msmall instances=16 max_vertices=1308 selection_failures=0 metric_failures=0 flow_failures=0 forward_checked=15 forward_failures=0 adversarial_solutions=0
