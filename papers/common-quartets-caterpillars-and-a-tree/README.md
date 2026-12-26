@@ -4,7 +4,11 @@
 
 **The value P_4(4) = 19 is computer-assisted.** Its upper bound rests on 52 formulas that a SAT solver found unsatisfiable. The proofs written by the solver were verified by a checker that we wrote ourselves (`programs/lratcheck.cpp`). The checker is not formally verified, and neither is the program that writes the formulas.
 
-**The bound P_5(4) ≤ 39 (version 4) is computer-assisted in the same way.** It rests on 90 formulas. Their LRAT proofs were verified with the same checker, by us only. The reviewer of the working note made the 90 formulas again but did not verify any of the proofs. The proofs are not stored; the commands below make them again.
+**The bound P_5(4) ≤ 39 (version 4) is computer-assisted in the same way.** It rests on 90 formulas. Their LRAT proofs were verified with the same checker. The reviewer of the working note made the 90 formulas again but did not verify any of the proofs.
+
+**Since version 5 the proofs of all 142 formulas are also verified with the LRAT checker of the Lean 4 standard library, whose soundness is proved in Lean** (Section 11 of the paper). P_4(4) = 19 and P_5(4) ≤ 39 are not theorems of Lean: the reductions, the programs that write the formulas and our reader of the formulas are not formally verified. The proofs are not stored here, as they have 6.1 GB; `data/lrat/proofs.sha256` has their SHA-256 values, and the commands below make them again. The reviewer of this part (ANS-695) checked all 142 proofs again, with the program that we had compiled.
+
+**A message of the program is wrong.** `LratMain.lean` prints `text of the formula read is the file: true` (line 77). It compares only the text after the first line of the file; the header `p cnf ...` is not looked at. ANS-695 found this and checked the headers of the 142 files separately; all are correct. The file is left as it was used and reviewed.
 
 ## Evidence for each claim
 
@@ -19,13 +23,14 @@
 | Theorem 3, upper bound: reduction to formulas | proof | Section 3, by hand | ANS-646, for a form with 23 formulas; ANS-648, for the 52 formulas |
 | Theorem 3, upper bound: the 52 formulas are unsatisfiable | computer-assisted | `verify_cases.sh`, `data/lrat.txt` | ANS-648: the checker was read and found sound, 8 of the 52 verifications were repeated, 3 of them also with a second checker |
 | Theorem 5, P_5(4) ≤ 39: reduction to formulas (Lemmas 6, 7, 8) and completeness of the 90 formulas (version 4) | proof; the completeness also by a program | Section 10, by hand; `programs/p5/check_records.py` | ANS-665 (Lemma 6 and the first form of `halfsat.py`), ANS-669 (the rest), with separately written programs for the lists of cases |
-| Theorem 5: the 90 formulas are unsatisfiable (version 4) | computer-assisted | `data/p5/n39_*.txt`, `data/p5/last.txt`; `programs/p5/verify39.py`, `data/p5/verify39_*.txt` | by us only. ANS-669 got the same SHA-256 values of all 90 formulas, but verified none of the 90 proofs (a gap, as the report says) |
+| Theorem 5: the 90 formulas are unsatisfiable (version 4) | computer-assisted | `data/p5/n39_*.txt`, `data/p5/last.txt`; `programs/p5/verify39.py`, `data/p5/verify39_*.txt` | ANS-669 got the same SHA-256 values of all 90 formulas, but verified none of the 90 proofs (a gap, as the report says) |
+| The LRAT proofs of the 52 + 90 formulas are accepted by the checker of the Lean standard library (version 5) | computer-assisted, with a checker whose soundness is proved in Lean | Section 11; `programs/lrat/`, `data/lrat/recheck.txt`, `data/lrat/controls.txt` | ANS-695: all 142 formulas made again and all 142 proofs checked again, with our compiled program; the headers of the formulas checked with a separate program; the message in line 77 of `LratMain.lean` found false |
 | P_3(4) = 11 | computation | AMR-2026-062, Section 6 | ANS-616 and ANS-622, on that note |
 | κ_k(m), quoted in Section 1 | literature | AMR-2026-060 | ANS-599, on that note |
 | Section 5 | computation | the programs below | in part, with separate programs, in ANS-646 |
 | Results of Snir and Yuster, Jandhyala | literature | Section 5 of arXiv:2602.23096v1, read by us for AMR-2026-060; the abstract of doi:10.5281/zenodo.24406672 | not checked |
 
-[ANS-646](../../reviews/ANS-646-codex-pkm-note.md) is by OpenAI Codex. It does not certify priority. [ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md), also by OpenAI Codex, confirms the changed parts. [ANS-665](../../reviews/ANS-665-codex-p5-40.md) and [ANS-669](../../reviews/ANS-669-codex-p5-39.md), also by OpenAI Codex, are about P_5(4). All four are reviews of working notes in Japanese; the English text was not reviewed.
+[ANS-646](../../reviews/ANS-646-codex-pkm-note.md) is by OpenAI Codex. It does not certify priority. [ANS-648](../../reviews/ANS-648-codex-pkm-confirm.md), also by OpenAI Codex, confirms the changed parts. [ANS-665](../../reviews/ANS-665-codex-p5-40.md) and [ANS-669](../../reviews/ANS-669-codex-p5-39.md), also by OpenAI Codex, are about P_5(4). These four are reviews of working notes in Japanese; the English text was not reviewed. [ANS-695](../../reviews/ANS-695-codex-068-lrat.md), also by OpenAI Codex, is about the programs and records of version 5 for the checker of Lean.
 
 ## Lean
 
@@ -76,5 +81,22 @@ sh programs/p5/controls.sh work/controls                        # must agree wit
 * `verify39.py` makes each formula, compares its SHA-256 value with the record, runs the solver and checks the LRAT proof while it is written. With the last two arguments `0 2` and `1 2` it does one half each, so that two processes can share the work; in this way we made `data/p5/verify39_0.txt` and `data/p5/verify39_1.txt`. The exit status is 0 only if all proofs are verified.
 * The first search for the 90 formulas was made with `halfsat.py`, `cases.py` and `alltypes.py`; their first lines describe the arguments. For each triple of sizes in `data/p5/n39_*.txt` the attempts without an answer are also recorded. `python3 programs/p5/check_records.py data/p5 --rehash 0 1` makes the 90 formulas again without solving them.
 * `data/p5/list39_*.txt` are the lists of types. In the programs and records a type is called a case and a family a class of cases. `data/p5/conf` has the three configurations with 31 and 32 leaves for the controls, as the solver wrote them; `python3 programs/p5/halfsat.py --check 4 11 10 10 data/p5/conf/11_10_10.txt` checks one of them from the definition.
+
+### The proofs with the checker of Lean (version 5)
+
+Lean 4.33.1 without Mathlib is enough. The first two lines use the version manager `elan`; without it use the programs `lean` and `leanc` of this version.
+
+```
+lean +leanprover/lean4:v4.33.1 -c LratMain.c programs/lrat/LratMain.lean      # prints the axioms of the theorem `verified`
+leanc +leanprover/lean4:v4.33.1 -O3 -o lratmain LratMain.c
+c++ -O2 -std=c++17 -o trim2 programs/lrat/trim2.cpp
+python3 programs/lrat/make_proofs.py . $(command -v cadical) ./trim2 data/lrat/proofs.sha256 proofs work 07 10 20 86 k883 cover766 cover865 a865_34_34
+python3 programs/lrat/recheck.py . ./lratmain data/lrat/proofs.sha256 proofs work 07 10 86 k883 cover766 cover865 a865_34_34 20
+python3 programs/lrat/controls_lean.py ./lratmain work/formula.cnf proofs/20.bin work        # must agree with data/lrat/controls.txt; uses the formula 20, the last one of the line before
+```
+
+* The names are `01` to `90` for the formulas of Theorem 5, in the order of the verified lines in `data/p5`, and the names in `data/lrat.txt` for those of Theorem 3. With `all` instead of the names, `make_proofs.py` makes all 142 proofs (about 100 minutes of the solver, 6.1 GB of proofs, and up to 5.8 GB for one proof before it is shortened), and `recheck.py` checks them (15 to 25 minutes, up to 2.8 GB of memory). The lines above take two to three minutes.
+* With another version of the solver the proofs can be different. Then make a new list with `shasum -a 256` in the folder of the proofs and give it to `recheck.py`; the answer of `lratmain` does not depend on the list.
+* `data/lrat/made.txt` has the solver runs and the shortening of the 142 proofs, `data/lrat/recheck.txt` the verification of all of them. In these two files the times are measured with a script that looks every 0.5 seconds.
 
 The SHA-256 values of the other files in this folder are in `SHA256SUMS`.

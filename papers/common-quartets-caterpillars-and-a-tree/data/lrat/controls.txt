@@ -1,0 +1,14 @@
+unchanged: accepted
+step 4403 of 29484, hint 1 of 2 removed, a clause with 3 literals: rejected
+step 18652 of 29484, hint 2 of 2 removed, a clause with 2 literals: rejected
+step 26289 of 29484, hint 1 of 6 removed, a clause with 3 literals: rejected
+step 27769 of 29484, hint 36 of 60 removed, a clause with 2 literals: rejected
+last step, all 4 hints to clauses with one literal removed: accepted
+last step, all 1 other hints removed: rejected
+without the step of the empty clause: rejected
+without one step in the middle: rejected
+sign of a literal changed in clause 2966863, which the proof uses: rejected
+sign of a literal changed in clause 2922388, which the proof uses: rejected
+sign of a literal changed in clause 2924950, which the proof uses: rejected
+clause 1, which the proof uses, replaced by a copy of another clause: rejected
+the same formula with 0 written before a number: other text
