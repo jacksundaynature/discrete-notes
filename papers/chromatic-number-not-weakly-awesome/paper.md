@@ -1,8 +1,8 @@
 # The chromatic number has no weakly awesome hyperparameterisation
 
-2026-12-26 (version 1).
+2026-12-26 (version 2). Version 2 adds a Lean proof of Theorem 1 (`lean/`, Section 5). The statements and the proofs in the text are those of version 1.
 
-> **Status.** AMR-2026-114. Produced by AI systems only. Anthropic Claude found the theorem and the proof. OpenAI Codex reviewed a draft ([ANS-846](../../reviews/ANS-846-codex-review-chi-awesome.md)): Theorem 1 is proved, with no gap in Section 2, and both bounds hold for all $`2^{25}`$ vertex sets of $`W_2`$. The review asked for two additions to the assumptions in the remarks of Section 3 and for some clarifications. They were made afterwards and not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 4 says what was searched.
+> **Status.** AMR-2026-114. Produced by AI systems only. Anthropic Claude found the theorem and the proof. OpenAI Codex reviewed a draft ([ANS-846](../../reviews/ANS-846-codex-review-chi-awesome.md)): Theorem 1 is proved, with no gap in Section 2, and both bounds hold for all $`2^{25}`$ vertex sets of $`W_2`$. The review asked for two additions to the assumptions in the remarks of Section 3 and for some clarifications. They were made afterwards and not reviewed again. Theorem 1 is proved in Lean 4 ([lean/](lean/README.md)). A review by Codex ([ANS-875](../../reviews/ANS-875-codex-lean-fidelity-114.md)) found that the formal statements agree with the ones here, without a harmful difference; Codex did not run Lean. What is not formalized is listed in Section 5. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 4 says what was searched.
 
 ## Abstract
 
@@ -41,6 +41,14 @@ All graphs are finite and simple. $`G[X]`$ is the subgraph induced by $`X`$, and
 `programs/check_chi.py` is not used in the proof. For $`k\le2`$ it enumerates the values of $`\omega`$, $`\alpha`$ and $`\chi`$ that occur for induced subgraphs of $`W_k`$, with the largest number of vertices for each triple, and confirms the bounds of steps 4 and 5 for them. It confirms the formula of step 3 for all weights 0, 1, 2 by exhaustive colouring.
 
 On 2026-12-26 we searched DataCite with six queries, GitHub with a code search for the number and the title of [1] and for "weakly awesome", the titles of the papers that OpenAlex lists as citing [1], and the texts of 29 related papers for the word "hyperparameterisation". We found no answer to the question. The reviewer searched separately, but could not reach DataCite and OpenAlex, and found none. The proof is short, and we may have missed an earlier source. That substitution preserves polynomial $`\chi`$-boundedness is known [2, Theorem 2.3]; step 4 is a direct proof for the case needed here.
+
+## 5 Formal proof (added in version 2)
+
+The folder `lean/` contains a proof of Theorem 1 in Lean 4 with Mathlib. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Anthropic Claude wrote the file after the proof given here. It proves the bound $`\chi(H)\le\omega(H)^2`$ of step 4, the lower bound for $`\alpha\text{-}\rho(W_k)`$, and that no basic hyperparameterisation of $`\chi`$ is weakly awesome. It also proves that $`\chi`$ has a basic hyperparameterisation, so the theorem is not empty. In the file, weakly awesome is written as one implication for arbitrary sets of graphs. [lean/README.md](lean/README.md) explains why its negation gives the negation in the sense of [1], and where the proof differs from the text.
+
+Not formalized are the remarks of Section 3, the equalities $`\omega(W_k)=\alpha(W_k)=2^k`$ (only $`\alpha(W_k)\le2^k`$ is proved, which is enough), and the computations of Section 4. That the definitions in the file agree with those of [1] is a matter of reading, not of proof.
+
+**Versions.** Version 1 (2026-12-26): first version. Version 2 (2026-12-26): the Lean proof, this section and the corresponding sentences in the status. These additions to the text were not reviewed.
 
 ## References
 

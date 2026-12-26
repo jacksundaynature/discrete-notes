@@ -1,0 +1,32 @@
+Droop     n=1 k=1 m=2 d=(0, 1)  coarsest=PJR+: True, =EJR+: True (6 profiles); largest witnesses=PJR+: True, =EJR+: True (4 types)
+Droop     n=2 k=1 m=3 d=(0, 0, 1)  coarsest=PJR+: True, =EJR+: True (100 profiles); largest witnesses=PJR+: True, =EJR+: True (72 types)
+Droop     n=2 k=2 m=3 d=(0, 1, 2)  coarsest=PJR+: True, =EJR+: True (80 profiles); largest witnesses=PJR+: True, =EJR+: True (72 types)
+Droop     n=3 k=1 m=3 d=(0, 0, 1, 1)  coarsest=PJR+: True, =EJR+: True (648 profiles); largest witnesses=PJR+: True, =EJR+: True (584 types)
+Droop     n=3 k=2 m=3 d=(0, 0, 1, 2)  coarsest=PJR+: True, =EJR+: True (576 profiles); largest witnesses=PJR+: True, =EJR+: True (584 types)
+Droop     n=3 k=2 m=4 d=(0, 0, 1, 2)  coarsest=PJR+: True, =EJR+: True (5184 profiles); largest witnesses=PJR+: True, =EJR+: True (4368 types)
+Droop     n=3 k=3 m=4 d=(0, 1, 2, 3)  coarsest=PJR+: True, =EJR+: True (4608 profiles); largest witnesses=PJR+: True, =EJR+: True (4368 types)
+Droop     n=4 k=1 m=3 d=(0, 0, 0, 1, 1)  coarsest=PJR+: True, =EJR+: True (4624 profiles); largest witnesses=PJR+: True, =EJR+: True (4680 types)
+Droop     n=4 k=2 m=3 d=(0, 0, 1, 2, 2)  coarsest=PJR+: True, =EJR+: True (4352 profiles); largest witnesses=PJR+: True, =EJR+: True (4680 types)
+Droop     n=4 k=3 m=4 d=(0, 0, 1, 2, 3)  coarsest=PJR+: True, =EJR+: True (69632 profiles); largest witnesses=PJR+: True, =EJR+: True (69904 types)
+Droop     n=5 k=2 m=3 d=(0, 0, 1, 1, 2, 2)  coarsest=PJR+: True, =EJR+: True (33792 profiles); largest witnesses=PJR+: True, =EJR+: True (37448 types)
+Droop     n=5 k=1 m=2 d=(0, 0, 0, 1, 1, 1)  coarsest=PJR+: True, =EJR+: True (1056 profiles); largest witnesses=PJR+: True, =EJR+: True (1364 types)
+Droop     n=6 k=2 m=3 d=(0, 0, 0, 1, 1, 2, 2)  coarsest=PJR+: True, =EJR+: True (266240 profiles); largest witnesses=PJR+: True, =EJR+: True (299592 types)
+Hare on the same sizes and 48 nondecreasing quota functions: all four statements hold: True
+Control, non-monotone d:
+control   n=3 k=2 m=3 d=(0, 1, 0, 2)  coarsest=PJR+: True, =EJR+: True (576 profiles); largest witnesses=PJR+: False, =EJR+: False (5 types)
+Part 1: 602 cases (n,k,l,d,notion,axiom), needed in 409, not needed in 193; Theorem 2 agrees: True
+Part 2: 809 cases (n,k,l,d,notion): all claimed axioms hold and the notions differ exactly where claimed: True
+Corollary: conditions evaluated for Hare and Droop, n,k <= 40: True
+Control: difference notion, n=k=2, d=(0,1,2): swap axiom violated with the union: True, with the maximum: False
+Control: d=(0,1,0,2): lower quota extension fails for EJR+_d: True
+ALL OK
+----
+ok   Hare on the same sizes and 48 nondecreasing quota functions: all four statements hold: True
+ok   Droop, 13 sizes
+ok   control
+ok   Part 1: 602 cases (n,k,l,d,notion,axiom), needed in 409, not needed in 193; Theorem 2 agrees: True
+ok   Part 2: 809 cases (n,k,l,d,notion): all claimed axioms hold and the notions differ exactly where claimed: True
+ok   Corollary: conditions evaluated for Hare and Droop, n,k <= 40: True
+ok   Control: difference notion, n=k=2, d=(0,1,2): swap axiom violated with the union: True, with the maximum: False
+ok   Control: d=(0,1,0,2): lower quota extension fails for EJR+_d: True
+ALL CHECKS PASSED

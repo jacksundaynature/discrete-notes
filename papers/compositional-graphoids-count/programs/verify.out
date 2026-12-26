@@ -1,0 +1,28 @@
+A n=2: factors 1, strictly positive 1, XY dependent exactly at T 1
+A n=3: factors 2, strictly positive 2, XY dependent exactly at T 2
+A n=4: factors 4, strictly positive 4, XY dependent exactly at T 4
+A n=5: factors 8, strictly positive 8, XY dependent exactly at T 8
+A n=6: factors 16, strictly positive 16, XY dependent exactly at T 16
+A n=7: factors 32, strictly positive 32, XY dependent exactly at T 32
+A n=2: private pair factors dependent at every L: 0/0
+A n=3: private pair factors dependent at every L: 2/2
+A n=4: private pair factors dependent at every L: 5/5
+A n=5: private pair factors dependent at every L: 9/9
+A n=6: private pair factors dependent at every L: 14/14
+B n=3 F=[]: states 16, matches True, axiom violations (setwise, from the law) 0
+B n=3 F=[[]]: states 128, matches True, axiom violations (setwise, from the law) 0
+B n=3 F=[[2]]: states 128, matches True, axiom violations (setwise, from the law) 0
+B n=3 F=[[], [2]]: states 1024, matches True, axiom violations (setwise, from the law) 0
+B distinct: 4
+C n=4: families 16, XY pattern correct 16, distinct 16, axiom violations 0
+D n=4 F=[[], [2, 3]]: states 262144, matches True
+D n=4 F=[[2]]: states 16384, matches True
+E n=5: sampled families correct 40/40
+E n=6: sampled families correct 15/15
+F n=4: statements 24, greedy packing 4 (bound 3), axiom violations over 20 random subsets 0
+F n=5: statements 80, greedy packing 10 (bound 5), axiom violations over 20 random subsets 0
+F n=6: statements 240, greedy packing 26 (bound 12), axiom violations over 20 random subsets 0
+control noise 1/2, n=4, T={2}: (True, False)
+control no noise, n=4, T={}: (False, True)
+control XOR, violations (must be > 0): 6
+control non-packing {01|0, 02|0}, violations (must be > 0): 2

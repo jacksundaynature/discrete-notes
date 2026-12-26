@@ -1,0 +1,14 @@
+Theorem 1: 126 games, 76608 sequences of recipients: accuracy exact, every allocation at most max(b,s)/(1-b-s)-EFX
+Example: b=1/20, m=12, accuracy 1/2: 32768 sequences, best factor 3/35, below 1/10: True
+Control: accuracy 4/5 > 1/2+b with b=1/4 is rejected: True
+Theorem 2: 414 games with 32 sequences each: accuracy exact, best factor equal to a
+Comparison of the bounds for a = 1/1000, ..., 999/1000: True
+ALL OK
+----
+ok   Theorem 1: 126 games, 76608 sequences of recipients: accuracy exact, every allocation at most max(b,s)/(1-b-s)-EFX
+ok   Example: b=1/20, m=12, accuracy 1/2: 32768 sequences, best factor 3/35, below 1/10: True
+ok   Control: accuracy 4/5 > 1/2+b with b=1/4 is rejected: True
+ok   Theorem 2: 414 games with 32 sequences each: accuracy exact, best factor equal to a
+ok   Comparison of the bounds for a = 1/1000, ..., 999/1000: True
+ok   ALL OK
+ALL CHECKS PASSED

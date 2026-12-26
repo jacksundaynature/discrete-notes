@@ -1,0 +1,20 @@
+ok     t=1: L(C5[t]) has 5 vertices and is diamond-free
+ok     t=1: omega = 2
+ok     t=1: chi > omega, since 5 > 2*2
+ok     t=1: a proper colouring with 3 colours was found
+ok     t=1: largest induced mP2 has m = 1 = floor(5t/3)
+ok     t=1: the same value by direct search in the line graph
+ok     t=3: L(C5[t]) has 45 vertices and is diamond-free
+ok     t=3: omega = 6
+ok     t=3: chi > omega, since 45 > 6*7
+ok     t=3: a proper colouring with 7 colours was found
+ok     t=3: largest induced mP2 has m = 5 = floor(5t/3)
+ok     t=5: L(C5[t]) has 125 vertices and is diamond-free
+ok     t=5: omega = 10
+ok     t=5: chi > omega, since 125 > 10*12
+ok     t=5: a proper colouring with 11 colours was found
+ok     control: L(C4[3]) is coloured with omega = 6 colours
+ok     the procedure gives a proper colouring with omega = k colours in 270 of 270 graphs
+ok     control: with one palette for all independent sets the colouring is not proper (15 of 15)
+ok     control: without Lemma 3 the matching step fails
+all checks passed

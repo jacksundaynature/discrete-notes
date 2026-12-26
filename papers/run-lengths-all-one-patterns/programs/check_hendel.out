@@ -1,0 +1,65 @@
+m= 3 L=2^13 zero-run lengths=7 (predicted 7) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 2 occurrences=298 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 3 occurrences=149 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 4 occurrences=74 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 5 occurrences=37 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 6 occurrences=18 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 7 occurrences=9 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m= 4 L=2^15 zero-run lengths=9 (predicted 9) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 3 occurrences=639 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 4 occurrences=320 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 5 occurrences=159 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 6 occurrences=80 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 7 occurrences=39 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 8 occurrences=20 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m= 5 L=2^17 zero-run lengths=11 (predicted 11) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 4 occurrences=1322 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 5 occurrences=661 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 6 occurrences=330 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 7 occurrences=165 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 8 occurrences=82 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 9 occurrences=41 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m= 6 L=2^19 zero-run lengths=13 (predicted 13) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 5 occurrences=2687 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 6 occurrences=1344 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 7 occurrences=671 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 8 occurrences=336 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 9 occurrences=167 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=10 occurrences=84 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m= 7 L=2^21 zero-run lengths=15 (predicted 15) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 6 occurrences=5418 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 7 occurrences=2709 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 8 occurrences=1354 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 9 occurrences=677 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=10 occurrences=338 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=11 occurrences=169 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m= 8 L=2^23 zero-run lengths=17 (predicted 17) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 7 occurrences=10879 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 8 occurrences=5440 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 9 occurrences=2719 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=10 occurrences=1360 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=11 occurrences=679 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=12 occurrences=340 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m= 9 L=2^25 zero-run lengths=19 (predicted 19) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 8 occurrences=21802 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i= 9 occurrences=10901 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=10 occurrences=5450 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=11 occurrences=2725 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=12 occurrences=1362 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=13 occurrences=681 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m=10 L=2^27 zero-run lengths=21 (predicted 21) equal=1 one-runs-subset=1 table6=1 controls=1
+   i= 9 occurrences=43647 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=10 occurrences=21824 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=11 occurrences=10911 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=12 occurrences=5456 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=13 occurrences=2727 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=14 occurrences=1364 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m=11 L=2^27 zero-run lengths=23 (predicted 23) equal=1 one-runs-subset=1 table6=1 controls=1
+   i=10 occurrences=21834 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=11 occurrences=10917 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=12 occurrences=5458 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=13 occurrences=2729 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+m=12 L=2^27 zero-run lengths=25 (predicted 25) equal=1 one-runs-subset=1 table6=1 controls=1
+   i=11 occurrences=10919 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+   i=12 occurrences=5460 positions=1 distinct-words=2 complements=1 lemma11=1 control=1
+failures=0

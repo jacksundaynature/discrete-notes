@@ -1,6 +1,6 @@
 # Referee report on AMR-2026-113 — PAV and the Droop quota in temporal voting
 
-> *Editorial note (2026-12-26; added on publication, not part of the report).* The report is about a draft of [AMR-2026-113](../papers/temporal-droop-pav/paper.md) without Section 5; its line numbers refer to that draft. In this copy this note is added. Apart from a newline added at the end of the file, nothing else was changed. SHA-256 of the original report: `9cda82dc186993ca1537e260fb1bf3c534a6ba21303c79ceb11139c71268bd20`.
+> *Editorial note (2026-12-26; added on publication, not part of the report).* The report is about a draft of [AMR-2026-113](../papers/temporal-droop-pav/paper.md) without Section 5; its line numbers refer to that draft. The programs of the reviewer are not included. In this copy this note is added. Apart from a newline added at the end of the file, nothing else was changed. SHA-256 of the original report: `9cda82dc186993ca1537e260fb1bf3c534a6ba21303c79ceb11139c71268bd20`.
 
 **Review date:** 26 December 2026, JST. Line numbers refer to `paper.md`, SHA-256 `9e4f4d04c11e4aef9bec96589904c3616cdb7db0906296f07eb7cdfea7b3f449`. References to report 099 use `frozen-099v1`.
 
