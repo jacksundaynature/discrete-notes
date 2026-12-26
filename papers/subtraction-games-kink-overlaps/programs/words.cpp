@@ -1,6 +1,8 @@
 // Checks for the paper.   words H0 H1: all coprime a<b with H0<=a+b<=H1 and all residues r; tested are those not in the case (H) and with kappa>0.
 // The rows come from the rule z(n)=1 iff z(n-a)=z(n-b)=z(n-C)=0 with a large C = r mod a+b.  The point k*a mod h is written k; R*a = r mod h.
 // The names of the tests are the numbers in the paper.  A failed statement of the paper gives exit code 1.  A control (a statement made wrong on purpose) must fail somewhere if H1>=80.
+#include <algorithm>
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <map>
@@ -16,7 +18,7 @@ static void chk(bool ok,const char*nm,int t=-1){ if(ok)return; if(!bad[nm]++)pri
 static void control(const char*nm,bool ok){ ctl[nm]+=!ok; }
 struct Mark{int v,id,e;};                      // v=0: p mark, v=1: v mark
 struct Seg{Mark l,r;int len,loss;};            // an In segment
-struct El{char c;int id,f,loss;};              // F, B (id = kink) or P; loss = loss of the segment after a kink that leads to the next kink
+struct El{char c;int id,f,loss,len;};              // F, B (id = kink) or P; loss, len = loss and length of the segment after a kink that leads to the next kink
 struct Lap{VI alive,pos,s;int L;vector<Seg> G;vector<VI> par;VI cyc;vector<int> In,Lo;vector<vector<El>> W;};
 static int h,R,nk;
 static int md(int x){x%=h;return x<0?x+h:x;}
@@ -53,26 +55,28 @@ static void cycles(Lap&D,const vector<char>&surv,int sg,int t){
     int c=D.W.size(),i=i0,out=1;vector<El>w;int In=0,Lo=0;
     do{
       D.cyc[i]=c;int f=(D.s[i]!=sg)==(out==1);Seg&g=D.G[D.par[out][i]];bool ltr=g.l.v==out&&g.l.id==i;Mark m=ltr?g.r:g.l;
-      In+=g.len;Lo+=g.loss;w.push_back({out?'F':'B',i,f,g.loss});
+      In+=g.len;Lo+=g.loss;w.push_back({out?'F':'B',i,f,g.loss,g.len});
       if(!pass){
         int dir=ltr==(sg>0);                                       // direct: from left to right for sigma=+1
-        if(!out&&!m.v)w.push_back({'P',-1,!dir,0});
-        if(out)chk(dir==!f,"3.1(a)",t);
-        if(m.v){int fm=(D.s[m.id]!=sg)==false;chk(dir==!fm,"3.1(a)",t);}
+        if(!out&&!m.v)w.push_back({'P',-1,!dir,0,0});
+        if(out)chk(dir==!f,"3.1",t);
+        if(m.v){int fm=(D.s[m.id]!=sg)==false;chk(dir==!fm,"3.1",t);}
         if(surv[i])chk(out==1,"orientation of survivors",t);
       }
       out=1-m.v;i=m.id;
     }while(i!=i0);
     if(!pass){
       int n=w.size();
-      for(int k=0;k<n;k++)if(w[k].c=='P'){El&b=w[(k+n-1)%n],&f=w[(k+1)%n];chk(b.c=='B'&&f.c=='F',"word",t);chk(b.loss==abs(b.f-w[k].f)+abs(w[k].f-f.f),"3.1(b)",t);}
-      else{El&y=w[(k+1)%n];if(y.c!='P'){if(w[k].c!=y.c)chk(w[k].f==y.f&&!w[k].loss,"3.1 vv",t);}}
+      for(int k=0;k<n;k++)if(w[k].c=='P'){El&b=w[(k+n-1)%n],&f=w[(k+1)%n];chk(b.c=='B'&&f.c=='F',"word",t);chk(b.loss==abs(b.f-w[k].f)+abs(w[k].f-f.f),"loss of P",t);}
+      else{El&y=w[(k+1)%n];if(y.c!='P'){if(w[k].c!=y.c)chk(w[k].f==y.f&&!w[k].loss,"3.1, [v,v]",t);}}
     }
     D.W.push_back(w);D.In.push_back(In);D.Lo.push_back(Lo);
   }
 }
 static void state(int a,int b,int r){
   A_=a;B_=b;Rr=r;h=a+b;st["all triples"]++;
+  int qq=b/(2*a),be=b%(2*a);bool c1=be>=a&&r>0&&h-r<be-a,c2=be<a&&r>0&&r<a-be,t5=c1||(c2&&(qq+1)*r<qq*a+be);   // Theorem 5
+  bool open=(be>=a&&r>0&&r<be-a)||(be<a&&r>0&&h-r<a-be);
   VI inv(h);for(int k=0;k<h;k++)inv[(long long)k*a%h]=k;R=inv[r];
   int C=(h+10)*h+r,Tm=h+4;static vector<char>z;z.clear();vector<vector<char>>Y;
   auto more=[&](){int t=Y.size();long long n0=(long long)t*C;z.resize(n0+C);for(long long n=n0;n<n0+C;n++)z[n]=!((n>=a&&z[n-a])||(n>=b&&z[n-b])||(n>=C&&z[n-C]));
@@ -82,8 +86,8 @@ static void state(int a,int b,int r){
   vector<vector<char>>Yh;
   for(int t=0;;t++){                                               // the history, with the removal rule (c2)
     if(t>Tm){chk(false,"not final",t);return;}
-    more();if(Y[t+1]==Y[t]){st["case (H)"]++;return;}
-    if(cur.empty()){st["kappa=0"]++;return;}
+    more();if(Y[t+1]==Y[t]){st["case (H)"]++;chk(!t5,"Theorem 5, case (H)");if(c2){st["case (H), beta<a, 0<r<a-beta"]++;control("Theorem 5 with r larger by 1/(q+1)",!((qq+1)*r<=qq*a+be));}return;}
+    if(cur.empty()){st["kappa=0"]++;chk(!t5,"Theorem 5, kappa=0");return;}
     VI at(h,-1);for(int i:cur)at[pos[i]]=i;
     VI s(nk,0);int ov=0,sum=0;bool adj=false;
     for(int i:cur){int v=md(pos[i]+R);chk(Y[t+1][v]+Y[t+1][md(v+1)]==1,"sign",t);s[i]=Y[t+1][v]?1:-1;sum+=s[i];ov+=at[v]>=0;adj|=at[md(pos[i]+1)]>=0;}
@@ -133,91 +137,49 @@ static void state(int a,int b,int r){
     chk(lossS<=N.L-D.L,"2.5(b) sum",t);
   }
   // one cycle at a time; the cycles with survivors are followed by a survivor
-  int F1E=0,F1max=0,Q0=0;bool rev=false;
-  for(int c=0;c<nc;c++){
+  int Mmax=0,Irev=0,HF=0,nrev=0;                                   // max M(x), I, max F_1(C), number of cycles with a reversed P
+  for(int c=0;c<nc;c++){                                           // one cycle at a time; it is followed by a survivor
     st["cycles with survivors"]++;int s0=-1;for(auto&e:H[0].W[c])if(e.c!='P'&&surv[e.id])s0=e.id;
-    vector<vector<El>>W;vector<VI>idx;VI qt;
+    vector<vector<El>>W;vector<VI>idx;int sq=0;
     for(int t=0;t<=T;t++){int k=H[t].cyc[s0];W.push_back(H[t].W[k]);VI ix(nk,-1);for(int j=0;j<(int)W[t].size();j++)if(W[t][j].c!='P')ix[W[t][j].id]=j;idx.push_back(ix);}
-    for(int t=0;t<T;t++)qt.push_back((H[t].In[H[t].cyc[s0]]-H[t+1].In[H[t+1].cyc[s0]])/2);
-    for(int t=0;t<T;t++){                                          // Lemma 3.1(c),(d)
-      auto&w=W[t];int n=w.size();
-      auto alive=[&](int k){return w[k%n].c!='P'&&idx[t+1][w[k%n].id]>=0;};
-      int k0=0;while(!alive(k0))k0++;
-      for(int k=k0;k<k0+n;){
-        int k2=k+1;while(!alive(k2))k2++;
-        int ng=0,np=0;set<int>vals;for(int j=k+1;j<k2;j++){ng+=w[j%n].c!='P';np+=w[j%n].c=='P';vals.insert(w[j%n].f);}
-        auto&u=W[t+1];int m=u.size(),j=idx[t+1][w[k%n].id];bool P1=u[(j+1)%m].c=='P';chk(u[(j+1+P1)%m].id==w[k2%n].id,"order",t);
-        if(P1){for(int j2=k+1;j2<k2;j2++)if(w[j2%n].c=='P')chk(w[j2%n].f==u[(j+1)%m].f,"3.1(c) value of P",t);chk(np>0,"P created",t);st["mergers of P"]+=np>1;}
-        if(ng){chk(vals.size()==1,"3.1(c)",t);chk(ng%2==0,"pairs",t);int phi=*vals.begin();
-          int inner=0;for(int j2=k+1;j2+1<k2;j2++)inner+=w[j2%n].c=='F'&&w[(j2+1)%n].c=='F';st["nested pairs"]+=inner;chk(ng-2*np<=4,"nesting",t);
-          if(w[k%n].c=='F')chk(u[j].f==phi,"3.1(d) edge",t);if(w[k2%n].c=='B')chk(u[idx[t+1][w[k2%n].id]].f==phi,"3.1(d) edge",t);}
-        if(w[k%n].c=='F'){El&y=w[(k+1)%n];int f1=u[j].f;chk(y.c!='P',"word",t);chk(f1==w[k%n].f||f1==y.f,"3.1(d)",t);if(y.f!=w[k%n].f&&f1==w[k%n].f)chk(w[k%n].loss==1,"3.1(d) loss",t);}
-        if(w[k2%n].c=='B'){El&y=w[(k2-1+n)%n];int f0=w[k2%n].f,f1=u[idx[t+1][w[k2%n].id]].f;chk(y.c!='P',"word",t);chk(f1==f0||f1==y.f,"3.1(d)",t);if(y.f!=f0&&f1==f0)chk(y.loss==1,"3.1(d) loss",t);}
-        k=k2;
-      }
-    }
-    // Lemma 3.2: Z[t] = kinks from which a path of zeros starts; to[t][i] = next kink
-    vector<VI>Z(T+1,VI(nk,0)),to(T+1,VI(nk,-1));
-    for(int t=T;t>=0;t--){auto&w=W[t];int n=w.size();for(int k=0;k<n;k++)if(w[k].c!='P'){int i=w[k].id;if(w[k].f){chk(t<T,"final values",t);continue;}
-      if(t==T){Z[t][i]=1;continue;}
-      if(idx[t+1][i]>=0){to[t][i]=i;Z[t][i]=Z[t+1][i];continue;}
-      for(int d=1;d>=-1;d-=2){int k2=k;do k2=(k2+d+n)%n;while(w[k2].c=='P'||idx[t+1][w[k2].id]<0);if(Z[t+1][w[k2].id]){Z[t][i]=1;to[t][i]=w[k2].id;break;}}}}
-    vector<int>starts;for(auto&e:W[0])if(e.c!='P'&&Z[0][e.id])starts.push_back(e.id);
-    chk(!starts.empty(),"3.2");if(starts.empty())continue;
-    auto&w0=W[0];int n0=w0.size(),f1=0,q0=0,E=0;bool rv=false;
-    for(auto&e:w0){f1+=e.c=='F'&&e.f;q0+=e.c!='P'&&e.f;rv|=e.c=='P'&&e.f;}
-    VI quota(n0,0);                                                // min(b,w) of the reversed P's
-    if(rv)for(int k=0;k<n0;k++)if(w0[k].c=='P'){
-      int bb=0,cc=0;for(int j=1;w0[(k-j+n0)%n0].c=='B';j++)bb+=w0[(k-j+n0)%n0].f;
-      if(!w0[k].f){E+=bb;continue;}
-      while(w0[(k+1+cc)%n0].c=='F'&&!w0[(k+1+cc)%n0].f)cc++;
-      bool I=w0[(k+1+cc)%n0].c=='F';int ww=I?min(2*cc,cc+4):cc+1;E+=max(0,bb-ww);quota[k]=min(bb,ww);
-      int B=w0[(k-1+n0)%n0].id,F=w0[(k+1)%n0].id,laps=0;
-      {bool z1=true,z2=true,died=false;for(int t=0;t<=T&&idx[t][F]>=0&&idx[t][B]>=0;t++){auto&w=W[t];int n=w.size(),j=idx[t][F];if(w[j].f){z1&=2*t>=ww;z2&=t>=cc;break;}while(w[j].c=='F'&&!w[j].f)j=(j+1)%n;died|=w[j].c!='F';}
-       chk(z1,"4.2 waiting");if(I){st["reversed P, zeros end at F"]++;st["reversed P, zeros end at F, later reach [v,v]"]+=died;st["reversed P, zeros end at F, 5 or more zeros"]+=cc>4;control("(not proved) 4.2 waiting with 2c",z2);}}           // Lemma 4.2, only until B or F vanishes
-      for(int t=0;t<=T;t++){if(idx[t][B]<0||idx[t][F]<0)break;laps+=W[t][idx[t][F]].f==0;}
-      chk(2*laps>=quota[k],"4.2");st["reversed P in lap 0"]++;control("4.2 with b instead of min(b,w)",2*laps>=bb);
-    }
-    st["cycles with a reversed P"]+=rv;rev|=rv;
-    int sumq=0;for(int x:qt)sumq+=x;chk(sumq<=La-L0,"sum of q_t");
+    for(int t=0;t<T;t++)sq+=(H[t].In[H[t].cyc[s0]]-H[t+1].In[H[t+1].cyc[s0]])/2;
+    for(auto&e:W[T])chk(e.c=='F'&&!e.f,"3, lap T",T);
+    auto&w0=W[0];int n0=w0.size(),f1=0,im=0;bool rv=false;
+    for(int j=0;j<n0;j++){auto&e=w0[j];f1+=e.c=='F'&&e.f;rv|=e.c=='P'&&e.f;if(e.c!='P')im+=(e.c=='F'?e.f:w0[(j+1)%n0].f)?e.len:0;}
+    nrev+=rv;chk(sq==im,"I(C)=sum q_t");Irev+=im;HF=max(HF,f1);
+    struct Wk{VI D,g,id;int M,turn;};                              // the height, read from x on; turn = -d_t
+    auto walk=[&](int t,int x){auto&w=W[t];int n=w.size(),k=idx[t][x];Wk r;int D=0;r.M=0;
+      for(int j=0;j<n;j++){auto&e=w[(k+j)%n];if(e.c=='P')continue;
+        r.D.push_back(D);r.g.push_back(e.c=='F'?e.f:1-e.f);r.id.push_back(e.id);r.M=max(r.M,D);
+        auto&y=w[(k+j+1)%n];int v=e.c=='F'?e.f:y.f;D+=(v?e.len:-e.len)+(e.c=='F'?1:-1);}
+      r.turn=D;return r;};
     for(auto&e0:w0)if(e0.c!='P'&&surv[e0.id]){
-      int x=e0.id;chk(2*U[x]<=La-L0+f1+E,"Theorem 4");if(!rv)chk(2*U[x]<=La-L0+f1,"Theorem 2");else control("(not proved) Theorem 2 with a reversed P",2*U[x]<=La-L0+f1);
-      if(U[x])control("Theorem 4 with 2 less, U>0",2*U[x]+2<=La-L0+f1+E);
-      if(!U[x])continue;
-      int zt=starts[0];st["ledgers"]++;
-      VI side(nk,0);{int k=idx[0][zt],pas=-1;for(int j=1;j<n0;j++){El&e=w0[(k+j)%n0];if(e.c=='P')continue;if(e.id==x)pas=1;side[e.id]=pas;}}   // -1 left, +1 right of x
-      vector<int>P1(T+1),P2(T+1),P3(T+1),nt(T+1);int left4=0;
-      for(int t=0;t<=T;t++){
-        auto&w=W[t];int n=w.size(),k=idx[t][zt],pas=-1;if(zt==x&&n>1){pas=0;for(auto&e:w)if(e.c!='P'&&e.id!=x){if(!pas)pas=side[e.id];chk(pas==side[e.id],"one side empty",t);}}
-        chk(!w[k].f,"path value",t);
-        for(int j=1;j<=n;j++){El&e=w[(k+j)%n];El&pr=w[(k+j-1)%n];
-          bool ends=pr.f&&!e.f&&(pr.c=='P'||e.c=='P');if(pas<0&&ends)nt[t]++;   // a run left of x that ends at a P
-          if(j==n)break;
-          if(e.c=='P'){if(!t&&pas<0)left4+=quota[(k+j)%n];continue;}
-          if(e.id==x)pas=1;else if(e.id!=zt)chk(side[e.id]==pas,"sides",t);
-          if(e.f){int F=e.c=='F';P1[t]+=pas>0?(F?1:-1):(F?-1:0);P2[t]+=pas>0?(F?1:-1):(F?-1:1);P3[t]+=pas>0?(F?1:-1):0;}}
-        if(t<T)zt=to[t][zt];
-      }
-      int sn=0;
-      for(int t=0;t<T;t++){int fx=W[t][idx[t][x]].f;sn+=nt[t];
-        if(!rv)chk(qt[t]+P1[t]-P1[t+1]>=2*fx,"(1)",t);
-        chk(qt[t]+P2[t]-P2[t+1]>=2*fx+2*nt[t],"(2)",t);
-        control("(1) with weight 0 on the left",qt[t]+P3[t]-P3[t+1]>=2*fx);}
-      chk(P1[T]==0&&P2[T]==0,"end of the ledger");chk(2*sn>=left4,"4.2 sum");
-      chk(P2[0]<=q0,"potential");
+      int x=e0.id;Wk p=walk(0,x);Mmax=max(Mmax,p.M);st["survivors"]++;st["survivors with 2U(x)=M(x)"]+=2*U[x]==p.M;
+      chk(2*U[x]<=p.M,"Theorem 2, 2U<=M");chk(p.M<=im+f1,"Theorem 2, M<=I+F1");chk(2*U[x]<=La-L0+f1,"Theorem 2");
+      if(U[x])control("Theorem 2 with 2 less, U>0",2*U[x]+2<=La-L0+f1);
+      for(int t=0;t<T;t++){
+        Wk q=walk(t+1,x);int fx=W[t][idx[t][x]].f;const int none=1<<29;VI nd(nk,none);for(size_t i=0;i<q.id.size();i++)nd[q.id[i]]=q.D[i];
+        bool c0=true;for(size_t i=0;i<p.id.size();i++)if(nd[p.id[i]]!=none){st["heights compared, 3.2"]++;chk(nd[p.id[i]]==p.D[i]-2*fx+2*p.g[i],"3.2",t);c0&=nd[p.id[i]]==p.D[i]-2*fx;}
+        control("3.2 without g",c0);st["pairs (survivor, lap)"]++;chk(p.turn==q.turn&&p.turn<=0,"3.3",t);
+        chk(q.M+2*fx<=p.M,"3.4",t);control("3.4 with 4f",q.M+4*fx<=p.M);p=q;}
     }
-    F1E=max(F1E,f1+E);F1max=max(F1max,f1);Q0=max(Q0,q0);
   }
+  st["cycles with a reversed P"]+=nrev;
   int um=0,ul=1<<30,vm=-(1<<30),vl=1<<30;for(int i=0;i<nk;i++)if(surv[i]){um=max(um,U[i]);ul=min(ul,U[i]);vm=max(vm,V[i]);vl=min(vl,V[i]);}
-  int De=vm-vl;chk(De==2*(um-ul),"Delta");chk(De<=La-L0+Q0,"Corollary 5");
-  chk((ov0==0)==(r>=nk&&r<=h-nk),"no overlap iff delta<=r<=h-delta");
-  if(!ov0)chk(De<=La,"Theorem 1");if(sg>0&&!rev)chk(De<=La,"Corollary 3");
-  if(F1E<=L0)chk(De<=La,"Corollary 6(i)");if(2*F1E<=2*L0+kap+2)chk(2*De<=2*La+kap+2,"Corollary 6(ii)");
-  control("(not proved) Delta<=Lambda",De<=La);
-  st["no overlap in lap 0"]+=!ov0;st["Delta>0"]+=De>0;
-  if(De>0&&!K){st["Delta>0, not (K)"]++;const char*g=!ov0?"Delta>0, not (K): Theorem 1":sg>0&&!rev?"Delta>0, not (K): Corollary 3, not Theorem 1":F1E<=L0?"Delta>0, not (K): only Corollary 6(i)":2*F1E<=2*L0+kap+2?"Delta>0, not (K): only Corollary 6(ii)":"Delta>0, not (K): not covered";st[g]++;}
-  if(De>0&&ov0){st["Delta>0, overlap"]++;if(F1E>L0){st["Delta>0, overlap, F1+E>L0"]++;st[sg>0?"Delta>0, overlap, F1+E>L0, final +":"Delta>0, overlap, F1+E>L0, final -"]++;st["Delta>0, overlap, F1+E>L0+kappa/2+1"]+=2*F1E>2*L0+kap+2;
-    if(st["Delta>0, overlap, F1+E>L0"]<=3)printf("example F1+E>L0: (%d,%d,%d) sigma %+d L0 %d F1+E %d kappa %d Delta %d Lambda %d\n",a,b,r,sg,L0,F1E,kap,De,La);}}
+  int De=vm-vl;chk(De==2*(um-ul),"(3)");
+  chk((ov0==0)==(r>=nk&&r<=h-nk),"no overlap iff delta<=r<=h-delta");chk(Irev<=La-L0,"I<=Lambda-L0");
+  bool c4=kap==1||Mmax<=L0+Irev;                                   // the condition of Corollary 4
+  if(!ov0)chk(HF<=L0&&De<=La,"Theorem 1");
+  if(sg>0){chk(HF<=L0,"Corollary 3, F1<=L0");chk(De<=La,"Corollary 3");}else control("F1<=L0 for sigma=-1",HF<=L0);
+  if(c4)chk(De<=La,"Corollary 4");
+  if(t5){st["Theorem 5"]++;bool all=true;for(auto&D:H)all&=(int)D.alive.size()==nk;chk(all&&sg>0&&kap==nk&&De<=La,"Theorem 5");if(c1||r<=be)chk(De==0,"Theorem 5, Delta=0");}
+  if(r==0)chk(De==0,"r=0");
+  bool c6=ov0&&open&&sg<0&&kap>1;if(!c6)chk(De<=La,"Corollary 6");
+  chk(De<=La,"(not proved in general) Delta<=Lambda");
+  st["no overlap in the first row"]+=!ov0;st["Delta>0"]+=De>0;st["Delta>0, not (K)"]+=De>0&&!K;
+  st["cases left open by Corollary 6"]+=c6;st["cases left open by Corollary 6, Delta>0"]+=c6&&De>0;st["cases left open by Corollary 6, condition of Corollary 4 fails"]+=c6&&!c4;
+  if(sg<0&&ov0){st[kap==1?"sigma=-1, overlap, kappa=1":"sigma=-1, overlap, kappa>=2"]++;if(Mmax>L0+Irev)st[kap==1?"sigma=-1, overlap, kappa=1, M>L0+I":"sigma=-1, overlap, kappa>=2, M>L0+I"]++;}
+  if(De>0&&!K)st[!ov0?"table 1: Theorem 1":sg>0?"table 2: Corollary 3, not Theorem 1":c4?"table 3: Corollary 4, not the ones before":"table 4: none"]++;      // disjoint
 }
 int main(int c,char**v){
   if(c<3)return 2;int H0=atoi(v[1]),H1=atoi(v[2]);printf("a+b = %d..%d\n",H0,H1);

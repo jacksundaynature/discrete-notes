@@ -1,0 +1,60 @@
+== verify.py
+sharp example, K = 1..2000, and every maximiser if K > q(q+1): errors 0
+arithmetic step of Theorem 1, K = 1..400, x = 1..4K: errors 0
+examples for Theorem 2, 60 values of K: errors 0
+control, b replaced by q - 1, K = 9..2000: cases that still give (q-1)/q^2: 0
+== all profiles
+n=2 m=3 values 1..1: 1 profiles, 18 tests, minimum ratio 1/1, beta = 1/1, violations 0, 0
+n=2 m=3 values 1..2: 64 profiles, 432 tests, minimum ratio 1/1, beta = 1/1, violations 0, 0
+n=2 m=3 values 1..3: 729 profiles, 3420 tests, minimum ratio 2/3, beta = 2/3, violations 0, 0
+n=2 m=3 values 1..4: 4096 profiles, 16524 tests, minimum ratio 2/4, beta = 1/2, violations 0, 0
+n=2 m=3 values 1..5: 15625 profiles, 56646 tests, minimum ratio 2/4, beta = 1/2, violations 0, 0
+n=2 m=3 values 1..6: 46656 profiles, 163584 tests, minimum ratio 3/6, beta = 1/2, violations 0, 0
+n=2 m=3 values 1..7: 117649 profiles, 393732 tests, minimum ratio 3/7, beta = 3/7, violations 0, 0
+n=2 m=3 values 1..8: 262144 profiles, 862020 tests, minimum ratio 3/8, beta = 3/8, violations 0, 0
+n=2 m=3 values 1..9: 531441 profiles, 1717362 tests, minimum ratio 3/9, beta = 1/3, violations 0, 0
+n=2 m=3 values 1..10: 1000000 profiles, 3199068 tests, minimum ratio 3/9, beta = 1/3, violations 0, 0
+n=2 m=3 values 1..11: 1771561 profiles, 5587344 tests, minimum ratio 3/9, beta = 1/3, violations 0, 0
+n=2 m=3 values 1..12: 2985984 profiles, 9395532 tests, minimum ratio 4/12, beta = 1/3, violations 0, 0
+n=2 m=3 values 1..13: 4826809 profiles, 15044166 tests, minimum ratio 4/13, beta = 4/13, violations 0, 0
+n=2 m=4 values 1..5: 390625 profiles, 1807160 tests, minimum ratio 3/5, beta = 1/2, violations 0, 0
+n=2 m=5 values 1..3: 59049 profiles, 489250 tests, minimum ratio 5/6, beta = 2/3, violations 0, 0
+n=3 m=4 values 1..3: 531441 profiles, 10325376 tests, minimum ratio 2/3, beta = 2/3, violations 0, 0
+n=2 m=3 values 2..3: 64 profiles, 432 tests, minimum ratio 1/1, violations 0, 0
+n=2 m=3 values 3..4: 64 profiles, 432 tests, minimum ratio 1/1, violations 0, 0
+n=2 m=3 values 4..7: 4096 profiles, 15930 tests, minimum ratio 5/6, violations 0, 0
+n=2 m=3 values 5..9: 15625 profiles, 55800 tests, minimum ratio 7/9, violations 0, 0
+== pseudorandom profiles
+n=2 m=5 values 1..5: 100000 profiles, 663655 tests, minimum ratio 7/10, beta = 1/2, violations 0, 0
+n=3 m=5 values 1..5: 40000 profiles, 696770 tests, minimum ratio 2/4, beta = 1/2, violations 0, 0
+n=3 m=7 values 1..5: 4000 profiles, 100548 tests, minimum ratio 7/10, beta = 1/2, violations 0, 0
+n=4 m=6 values 1..5: 4000 profiles, 174978 tests, minimum ratio 3/5, beta = 1/2, violations 0, 0
+n=2 m=5 values 1..7: 100000 profiles, 592450 tests, minimum ratio 4/7, beta = 3/7, violations 0, 0
+n=3 m=5 values 1..7: 40000 profiles, 563090 tests, minimum ratio 3/7, beta = 3/7, violations 0, 0
+n=3 m=7 values 1..7: 4000 profiles, 79282 tests, minimum ratio 9/13, beta = 3/7, violations 0, 0
+n=4 m=6 values 1..7: 4000 profiles, 125226 tests, minimum ratio 3/6, beta = 3/7, violations 0, 0
+n=2 m=5 values 1..12: 100000 profiles, 554930 tests, minimum ratio 5/12, beta = 1/3, violations 0, 0
+n=3 m=5 values 1..12: 40000 profiles, 494510 tests, minimum ratio 4/12, beta = 1/3, violations 0, 0
+n=3 m=7 values 1..12: 4000 profiles, 68166 tests, minimum ratio 6/12, beta = 1/3, violations 0, 0
+n=4 m=6 values 1..12: 4000 profiles, 101088 tests, minimum ratio 5/12, beta = 1/3, violations 0, 0
+n=2 m=5 values 1..20: 100000 profiles, 538255 tests, minimum ratio 7/20, beta = 1/4, violations 0, 0
+n=3 m=5 values 1..20: 40000 profiles, 469250 tests, minimum ratio 6/20, beta = 1/4, violations 0, 0
+n=3 m=7 values 1..20: 4000 profiles, 64498 tests, minimum ratio 11/19, beta = 1/4, violations 0, 0
+n=4 m=6 values 1..20: 4000 profiles, 94752 tests, minimum ratio 5/12, beta = 1/4, violations 0, 0
+n=2 m=5 values 1..30: 100000 profiles, 532145 tests, minimum ratio 10/30, beta = 1/5, violations 0, 0
+n=3 m=5 values 1..30: 40000 profiles, 461510 tests, minimum ratio 5/18, beta = 1/5, violations 0, 0
+n=3 m=7 values 1..30: 4000 profiles, 63336 tests, minimum ratio 33/59, beta = 1/5, violations 0, 0
+n=4 m=6 values 1..30: 4000 profiles, 92610 tests, minimum ratio 9/24, beta = 1/5, violations 0, 0
+n=2 m=5 values 1..57: 100000 profiles, 525645 tests, minimum ratio 19/57, beta = 8/57, violations 0, 0
+n=3 m=5 values 1..57: 40000 profiles, 454590 tests, minimum ratio 16/51, beta = 8/57, violations 0, 0
+n=3 m=7 values 1..57: 4000 profiles, 61600 tests, minimum ratio 60/113, beta = 8/57, violations 0, 0
+n=4 m=6 values 1..57: 4000 profiles, 90882 tests, minimum ratio 19/43, beta = 8/57, violations 0, 0
+n=2 m=5 values 1..100: 100000 profiles, 523075 tests, minimum ratio 28/77, beta = 1/10, violations 0, 0
+n=3 m=5 values 1..100: 40000 profiles, 453190 tests, minimum ratio 37/98, beta = 1/10, violations 0, 0
+n=3 m=7 values 1..100: 4000 profiles, 61250 tests, minimum ratio 103/199, beta = 1/10, violations 0, 0
+n=4 m=6 values 1..100: 4000 profiles, 90648 tests, minimum ratio 26/59, beta = 1/10, violations 0, 0
+n=3 m=5 values 10..37: 40000 profiles, 461300 tests, minimum ratio 23/35, violations 0, 0
+n=2 m=6 values 100..250: 50000 profiles, 313140 tests, minimum ratio 465/498, violations 0, 0
+== control: the sum of utilities instead of the product must give violations
+n=2 m=3 values 1..6 (sum): 46656 profiles, 196434 tests, minimum ratio 1/6, beta = 1/2, violations 5724, 5724
+ALL CHECKS PASSED

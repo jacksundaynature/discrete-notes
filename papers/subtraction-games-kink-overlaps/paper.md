@@ -1,12 +1,12 @@
 # Subtraction games {a, b, c}: overlapping defects and the stable range of c
 
-2026-12-26 (version 1)
+2026-12-26 (version 2). Version 2 has a new and shorter proof with stronger results: the inequality of Theorem 2 of version 1 holds for all cycles, and $`\Delta\le\Lambda`$ holds for all classes with final sign $`+1`$. It replaces Theorem 4 and Corollaries 3, 5 and 6 of version 1. Theorem 5 and Corollary 6 are new. Section 7 compares the numbers.
 
-> **Status.** AMR-2026-078. Written by an AI system (Anthropic Claude). Another AI system (OpenAI Codex) first reviewed two earlier notes, on which this text is based ([ANS-691](../../reviews/ANS-691-codex-subtr-nooverlap.md) and [ANS-693](../../reviews/ANS-693-codex-subtr-overlap.md)). After these reviews we found an error in the proof of one lemma, which ANS-693 had accepted; it is corrected here, and one bound became weaker (Section 7). Then Codex reviewed this text ([ANS-702](../../reviews/ANS-702-codex-subtr-overlaps.md)). It found all lemmas, theorems and corollaries proved, among them the corrected lemma, relative to the results quoted from the two earlier reports of this series, and asked for one correction, in the description of the tests in Section 5. After it only this sentence and the statements about the reviews were changed, and these changes were not reviewed. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
+> **Status.** AMR-2026-078. Written by an AI system (Anthropic Claude). The new proof was reviewed by another AI system (OpenAI Codex) as a note ([ANS-726](../../reviews/ANS-726-codex-height.md)), and Theorem 5 and Corollary 6 in a draft of this version ([ANS-720](../../reviews/ANS-720-codex-078v2.md)): all of this proved, relative to the results quoted from earlier reports of this series. Section 2 is that of version 1, except for the number of one formula, and was reviewed there ([ANS-702](../../reviews/ANS-702-codex-subtr-overlaps.md)). Then Codex reviewed the present text ([ANS-728](../../reviews/ANS-728-codex-078v2-confirm.md)): the mathematics proved, relative to these results, the program and the numbers confirmed, and one correction of the wording in the abstract asked for. After it only this wording and the statements about the reviews were changed, and these changes were not reviewed. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 
 ## Abstract
 
-For the subtraction game with the moves $`a\lt b\lt c`$ put $`h=a+b`$ and $`w=b-a`$. For coprime $`a,b`$ and $`c\ge N_1=w(h+1)/2+h`$ the report AMR-2026-076 reduced the question if the type of the least period ($`a+c`$, $`b+c`$ or a divisor of $`h`$) is already the one of all large $`c`$ in the residue class modulo $`h`$ to an inequality $`\Delta\le\Lambda+\kappa/2+1`$ about the motion of the defects ("kinks") of the rows. It proved $`\Delta\le\Lambda`$ if no kinks vanish and the number of overlaps of kinks is constant. Here kinks may vanish. We prove $`\Delta\le\Lambda`$ if the first row has no overlap, which is the case if $`\delta\le c\bmod h\le h-\delta`$ with $`\delta=|(b\bmod2a)-a|`$, and so if $`a\le c\bmod h\le b`$. With overlaps we prove upper bounds for $`\Delta`$ that can be read off from the first row and the final direction of the motion. The general inequality $`\Delta\le\Lambda`$ remains open. A computation found no exception for $`a+b\le160`$; there 58,982 residue classes have $`\Delta\gt0`$, and the criteria proved here and in AMR-2026-076 cover all but 116 of them.
+For the subtraction game with the moves $`a\lt b\lt c`$ put $`h=a+b`$ and $`w=b-a`$. For coprime $`a,b`$ and $`c\ge N_1=w(h+1)/2+h`$ the report AMR-2026-076 reduced the question if the type of the least period ($`a+c`$, $`b+c`$ or a divisor of $`h`$) is already the one of all large $`c`$ in the residue class modulo $`h`$ to an inequality $`\Delta\le\Lambda+\kappa/2+1`$ about the motion of the defects ("kinks") of the rows. It proved $`\Delta\le\Lambda`$ if no kinks vanish and the number of overlaps of kinks is constant. Here kinks may vanish. We prove $`\Delta\le\Lambda`$ if the least period is $`a+c`$ for large $`c`$ in the class, and also if the first row has no overlap, which is the case if $`a\le c\bmod h\le b`$. The proof uses a height function on the cycles that the kinks form; its maximum never increases, and decreases by at least two whenever the base survivor has the wrong sign. What remains open are classes with the period $`b+c`$ for large $`c`$ in two families given by a formula, $`0\lt c\bmod h\lt\delta`$ if $`b\bmod2a\ge a`$, and $`0\lt h-(c\bmod h)\lt\delta`$ if $`b\bmod2a\lt a`$, where $`\delta=|(b\bmod2a)-a|`$. For these we prove a criterion on the first row. A computation found that it applies to all these classes with $`a+b\le160`$.
 
 ## 1 Results
 
@@ -28,50 +28,49 @@ From now on the class is not of type (H), and $`\kappa\gt0`$. Let $`\delta=|(b\b
 
 **Corollary.** *Let $`\gcd(a,b)=1`$, $`c\ge N_1`$ and $`\delta\le(c\bmod h)\le h-\delta`$. Then $`p(c)`$ is as the type of the class says.*
 
-The first complete proof of Theorem 1 is due to the reviewer, OpenAI Codex (report ANS-691), who found a gap in ours. Here we deduce it from Corollary 5, by a different argument.
+The first complete proof of Theorem 1 is due to the reviewer, OpenAI Codex (report ANS-691), who found a gap in ours. The proof here is a different one.
 
-**Criteria for the first row.** For the other results we need some words that are defined in Sections 2 and 3. In each row the kinks are arranged in *cycles*. In a cycle with survivors each kink is *forward* (F) or *backward* (B), and each has a *value* $`0`$ or $`1`$. The survivors are forward, and the value of a forward kink is $`1`$ if its sign is not the final sign $`\sigma=\pm1`$; for a backward kink it is $`1`$ if its sign is $`\sigma`$. Between a backward and the next forward kink there is a segment P, *direct* (value $`0`$) or *reversed* (value $`1`$). So a cycle gives a circular word in F, B and P. All this is determined by the first row, $`\sigma`$ and the set of the survivors.
+**The main inequality.** We need some words that are defined in Sections 2 and 3. In each row the kinks are arranged in *cycles*. In a cycle with survivors each kink is *forward* (F) or *backward* (B), and each has a *value* $`0`$ or $`1`$. The survivors are forward, and the value of a forward kink is $`1`$ if its sign is not the final sign $`\sigma=\pm1`$; for a backward kink it is $`1`$ if its sign is $`\sigma`$. The kinks of a cycle are joined by segments, and each segment is passed in the *direct* or in the *reversed* way. All this is determined by the first row, $`\sigma`$ and the set of the survivors.
 
-For a cycle $`C`$ with survivors let $`F_1(C)`$ be the number of its forward kinks with value $`1`$ in the first row, and $`B_1(C)`$ the number of the backward ones. For a survivor $`x`$ let $`U(x)`$ be the number of rows in which its sign is not $`\sigma`$. Let $`L_0`$ be the number of losses in the first row (Section 2). Then $`L_0\ge\delta-(\text{number of overlaps in the first row})`$.
+For a cycle $`C`$ with survivors let $`F_1(C)`$ be the number of its forward kinks with value $`1`$ in the first row, and $`I(C)`$ the total length of its segments that are reversed in the first row. For a survivor $`x`$ let $`U(x)`$ be the number of rows in which its sign is not $`\sigma`$, and let $`M(x)`$ be the maximum of the height function of $`x`$ in the first row, which is defined in Section 3. Let $`L_0`$ be the number of losses in the first row (Section 2). Then $`L_0\ge\delta-(\text{number of overlaps in the first row})`$.
 
-**Theorem 2.** *Let $`C`$ be a cycle with survivors that has no reversed P in the first row. Then for each survivor $`x`$ of $`C`$&#8203;*
-
-```math
-2U(x)\le\Lambda-L_0+F_1(C).
-```
-
-**Corollary 3.** *If $`\sigma=+1`$ and no cycle with survivors has a reversed P in the first row, then $`\Delta\le\Lambda`$. In particular this holds if $`\sigma=+1`$ and no kink vanishes.*
-
-**Theorem 4.** *For each cycle $`C`$ with survivors and each survivor $`x`$ of $`C`$&#8203;*
+**Theorem 2.** *For each cycle $`C`$ with survivors and each survivor $`x`$ of $`C`$&#8203;*
 
 ```math
-2U(x)\le\Lambda-L_0+F_1(C)+E(C).
+2U(x)\le M(x)\le I(C)+F_1(C)\le\Lambda-L_0+F_1(C).
 ```
 
-*Here $`E(C)=0`$ if $`C`$ has no reversed P in the first row. Otherwise $`E(C)`$ is the following sum over all P in the word of the first row. Let $`\beta`$ be the number of B with value $`1`$ in the block of B's directly before P.*
+**Corollary 3.** *If $`\sigma=+1`$, then $`\Delta\le\Lambda`$. So if $`\gcd(a,b)=1`$ and $`p=a+c`$ for all large $`c`$ in a residue class modulo $`a+b`$, then $`p(c)=a+c`$ for all $`c\ge N_1`$ in the class.*
 
-- *A direct P contributes $`\beta`$.*
-- *A reversed P contributes $`\max(0,\beta-\omega)`$. Let $`m`$ be the number of F's with value $`0`$ that follow directly after P. If $`m=0`$, then $`\omega=0`$. If $`m\gt0`$ and the next letter is an F, which then has value $`1`$, then $`\omega=\min(2m,m+4)`$. If $`m\gt0`$ and the next letter is a B, then $`\omega=m+1`$.*
+**Corollary 4.** *Let $`I`$ be the sum of $`I(C)`$ over all cycles with survivors. If $`\kappa=1`$, or if $`M(x)\le L_0+I`$ for all survivors $`x`$, then $`\Delta\le\Lambda`$.*
 
-**Corollary 5.** *Let $`Q_0`$ be the maximum of $`F_1(C)+B_1(C)`$ over all cycles $`C`$ with survivors. Then $`\Delta\le\Lambda-L_0+Q_0`$.*
+The numbers $`M(x)`$, $`L_0`$ and $`I`$ depend only on the first row, $`\sigma`$ and the set of the survivors.
 
-**Corollary 6.** *(i) If $`F_1(C)+E(C)\le L_0`$ for all cycles with survivors, then $`\Delta\le\Lambda`$. (ii) If $`F_1(C)+E(C)\le L_0+\kappa/2+1`$ for all cycles with survivors, then (D) holds.*
+**Classes given by a formula.** Write $`b=2aq+\beta`$ with $`0\le\beta\lt2a`$, so $`\delta=|\beta-a|`$.
 
-In all cases in which $`\Delta\le\Lambda`$ or (D) is proved, $`p(c)`$ is as the type of the class says for all $`c\ge N_1`$ in the class, by [II, Theorem 5].
+**Theorem 5.** *Suppose that (i) $`\beta\ge a`$ and $`0\lt h-r\lt\beta-a`$, or (ii) $`\beta\lt a`$, $`0\lt r\lt a-\beta`$ and $`(q+1)r\lt qa+\beta`$. Then the class is not of type (H), no kink vanishes, $`\kappa=\delta`$, $`\sigma=+1`$ and $`\Delta\le\Lambda`$. So $`p(c)=a+c`$ for all $`c\ge N_1`$ in the class. In (i), and in (ii) if $`r\le\beta`$, $`\Delta=0`$.*
 
-**How much is covered.** For $`3\le a+b\le160`$ there are 340,824 classes with $`\kappa\gt0`$ that are not of type (H). In 58,982 of them $`\Delta\gt0`$, and 34,824 of these do not satisfy (K), so that nothing was proved about them in [II]. They split as follows (Section 5).
+That $`p(c)=a+c`$ for *large* $`c`$ in (ii) is known from AMR-2026-048 [III] for $`r\gt\beta`$ and from AMR-2026-046 for $`r\le\beta`$, there with another explicit bound for $`c`$. In (ii) the classes with $`(q+1)r\ge qa+\beta`$ are of type (H) by [III, Theorem 1].
+
+**Corollary 6.** *For all classes with $`\kappa\gt0`$ that are not of type (H), $`\Delta\le\Lambda`$, except possibly if $`\sigma=-1`$, $`\kappa\ge2`$ and (iii) $`\beta\ge a`$ and $`0\lt r\lt\beta-a`$, or (iv) $`\beta\lt a`$ and $`0\lt h-r\lt a-\beta`$.*
+
+In all cases in which $`\Delta\le\Lambda`$ is proved, $`p(c)`$ is as the type of the class says for all $`c\ge N_1`$ in the class, by [II, Theorem 5].
+
+**How much is covered.** For $`3\le a+b\le160`$ there are 340,824 classes with $`\kappa\gt0`$ that are not of type (H). In 58,982 of them $`\Delta\gt0`$, and 34,824 of these do not satisfy (K), so that nothing was proved about them in [II]. In the following table each class is counted once, in the first line that applies (Section 5).
 
 | Classes with $`\Delta\gt0`$ and without (K), $`a+b\le160`$ | Number |
 |---|---|
 | Theorem 1 | 12,642 |
-| Corollary 3, not Theorem 1 | 13,597 |
-| only Corollary 6(i) | 8,187 |
-| only Corollary 6(ii) | 282 |
-| none of these | 116 |
+| Corollary 3, not Theorem 1 | 18,292 |
+| Corollary 4, not Theorem 1 or Corollary 3 | 3,890 |
+| none of these | 0 |
+| sum | 34,824 |
 
-**What is not proved.** We do not prove $`\Delta\le\Lambda`$ or (D) for all classes. The conditions of Corollary 6 can fail. The first one fails for 398 classes with $`a+b\le160`$ (232 with $`\sigma=+1`$, 166 with $`\sigma=-1`$), and 41 of these have $`a+b\le94`$. The smallest value of $`a+b`$ is $`53`$, for $`(a,b,r)=(19,34,2)`$, where $`F_1+E=3`$ and $`L_0=2`$. For these classes $`\Delta\le\Lambda`$ is known from the computation only; we have no general proof. The same computation found $`\Delta\le\Lambda`$ for all 340,824 classes. So for coprime $`a,b`$ with $`a+b\le160`$ and $`c\ge N_1`$, $`p(c)`$ is as the type of the class says. This statement depends on the computation. In [II] it was given for $`a+b\le120`$.
+So for coprime $`a,b`$ with $`a+b\le160`$ and $`c\ge N_1`$, $`p(c)`$ is as the type of the class says. This statement depends on the computation, for the classes in the third line of the table. In [II] it was given for $`a+b\le120`$.
 
-**The idea.** From one row to the next a kink moves by one step to the right or to the left. We draw each kink together with its translate by $`r`$. The two pictures cut the circle into segments, and the segments join the kinks to cycles. Along a cycle the values $`0`$ and $`1`$ are copied from kink to kink, forward by the ones and backward by the others, and each time a copy is not made, a loss is paid. In the end all values are $`0`$. We cut the cycle at a kink with value $`0`$, give weights to the kinks with value $`1`$, and compare the sum of the weights with the losses in each step.
+**What is not proved.** We do not prove $`\Delta\le\Lambda`$ or (D) for all classes that Corollary 6 leaves open. There are 8,562 of them with $`a+b\le160`$, and 3,890 of these have $`\Delta\gt0`$. The condition of Corollary 4 holds for all 8,562. We have no proof that it always holds for $`\sigma=-1`$ and $`\kappa\ge2`$; this would give $`\Delta\le\Lambda`$ for all classes. The inequality $`M(x)\le L_0+I`$ can fail for $`\kappa=1`$: for $`(a,b,r)=(8,15,1)`$, $`M(x)=12`$, $`L_0=1`$, $`I=9`$ and $`\Lambda=10`$. (Here $`\Delta=0`$.) And for $`\sigma=-1`$ the inequality $`F_1(C)\le L_0`$, which proves Corollary 3, can fail; it does so for some cycle in 540 classes with $`a+b\le160`$.
+
+**The idea.** From one row to the next a kink moves by one step to the right or to the left. We draw each kink together with its translate by $`r`$. The two pictures cut the circle into segments, and the segments join the kinks to cycles. We follow a cycle once, beginning at a survivor $`x`$, and record how far we have moved along the circle, with a correction of one unit at each kink. This is the height. In each step the height of a kink changes only by its own sign and the sign of $`x`$, also if kinks between them vanish. The maximum of the height decreases by at least $`2`$ whenever $`x`$ has the wrong sign, and it is $`0`$ at the end.
 
 ## 2 Marks, segments and cycles
 
@@ -85,7 +84,7 @@ In all cases in which $`\Delta\le\Lambda`$ or (D) is proved, $`p(c)`$ is as the 
 A kink and its images are called the same kink. A kink that never vanishes is a *survivor*, and $`\kappa`$ is the number of survivors. By [II, (F5)] there is a lap $`T`$ from which on no kink vanishes and all signs are equal to one $`\sigma`$, and then the rows are translates of each other. Let $`L_t=|F_t\setminus Y_t|`$, the number of losses up to the lap $`t`$. For $`t\ge T`$ it is constant, and $`\Lambda=L_T`$ [II, 5.1]. The displacement $`V(x)`$ of a survivor is the sum of its signs, and $`\Delta`$ is the largest difference of two displacements. In the laps $`0,\dots,T-1`$ the sum is $`\sigma(T-2U(x))`$, so
 
 ```math
-\Delta=2\bigl(\max U-\min U\bigr)\le2\max U. \tag{3}
+\Delta=2\bigl(\max U-\min U\bigr)\le2\max U. \tag{1}
 ```
 
 **Marks.** For $`x\in K_t`$ we put a *p mark* $`p_x`$ on the edge between $`x`$ and $`x\oplus1`$, and a *v mark* $`v_x`$ on the edge between $`v`$ and $`v\oplus1`$, $`v=x+r`$. An edge has at most one p mark and at most one v mark. It has both if and only if some $`x`$ is an overlap; the marks are then $`v_x`$ and $`p_y`$ with $`y=x+r`$. If we subtract $`r`$ in each lap, both marks of a kink $`x`$ that survives the lap move by $`s_t(x)`$ steps.
@@ -154,181 +153,143 @@ In (c2) the pair $`k,l`$ is of the form (b), so nothing is nested in it.
 
 The total length of all In segments is $`h-2L_t`$. So $`L_{t+1}-L_t`$ is the sum of half of the decreases over all cycles. For a cycle that vanishes completely the decrease is positive, and for the others it is at least $`0`$. So $`q_t(C)\le L_{t+1}-L_t`$ for each cycle with survivors. $`\square`$
 
-## 3 Values
+## 3 The height
 
-In the lap $`T`$ all signs are $`\sigma`$. By 2.2(a) there is no In segment $`[v,v]`$, so there is none of the form $`[p,p]`$, either. So if we run through a cycle, we pass all its survivors in the same way, from the p mark to the v mark or conversely. By 2.5(a) this is true in all laps. We run through a cycle $`C`$ with survivors in the direction $`D`$ in which the survivors are passed from the p mark to the v mark. A kink that is passed in this way is *forward* (F), the others are *backward* (B). This does not change in time. The next letter after F is F, or, after a segment $`[v,v]`$, B. After B comes B, or, after a segment $`[p,p]`$, F. We write P for these segments $`[p,p]`$. So $`C`$ is a circular word in F, B and P.
+**Forward and backward kinks.** In the lap $`T`$ all signs are $`\sigma`$. By 2.2(a) there is no In segment $`[v,v]`$, so there is none of the form $`[p,p]`$, either. So if we run through a cycle, we pass all its survivors in the same way, from the p mark to the v mark or conversely. By 2.5(a) this is true in all laps. We run through a cycle $`C`$ with survivors in the direction in which the survivors are passed from the p mark to the v mark. A kink that is passed in this way is *forward* (F), the others are *backward* (B). This does not change in time. So $`C`$ is a circular word in the letters F and B. The segment from F to F or from B to B is a $`[v,p]`$, the one from F to B is a $`[v,v]`$, and the one from B to F is a $`[p,p]`$. In the lap $`T`$ all letters are F.
 
-The *value* $`f_t(x)\in\lbrace0,1\rbrace`$ of a kink $`x`$ of $`C`$ is $`1`$ if and only if $`x`$ is forward and $`s_t(x)\ne\sigma`$, or $`x`$ is backward and $`s_t(x)=\sigma`$. An In segment is passed in the *direct* way if $`D`$ passes it from left to right and $`\sigma=+1`$, or from right to left and $`\sigma=-1`$; otherwise in the *reversed* way. The value of a P is $`0`$ if it is passed in the direct way, and $`1`$ otherwise. For $`t=T`$ all values are $`0`$, there is no P, and $`U(x)=\sum_{t\lt T}f_t(x)`$ for a survivor $`x`$.
+**Values.** The *value* $`f_t(x)\in\lbrace0,1\rbrace`$ of a kink $`x`$ of $`C`$ is $`1`$ if and only if $`x`$ is forward and $`s_t(x)\ne\sigma`$, or $`x`$ is backward and $`s_t(x)=\sigma`$. An In segment is passed in the *direct* way if we pass it from left to right and $`\sigma=+1`$, or from right to left and $`\sigma=-1`$; otherwise in the *reversed* way. For $`t=T`$ all values are $`0`$, and $`U(x)=\sum_{t\lt T}f_t(x)`$ for a survivor $`x`$.
 
-For the kinks of $`C`$ that vanish in the same step $`t`$, a *group* is a maximal set of them that follow each other in $`C`$, with only P's between them.
+**Lemma 3.1.** *An In segment of $`C`$ with a v mark $`v_x`$ at an end is passed in the direct way if and only if $`f_t(x)=0`$.*
 
-**Lemma 3.1.** *Let $`C`$ be a cycle with survivors.*
+*Proof.* Let $`\sigma=+1`$; the case $`\sigma=-1`$ is the mirror image. If $`x`$ is forward, then we enter the segment at $`v_x`$. It is passed from left to right if and only if it is to the right of $`v_x`$, that is, by 2.2(a), $`s_t(x)=+1`$, $`f_t(x)=0`$. If $`x`$ is backward, then we leave the segment at $`v_x`$. It is passed from left to right if and only if it is to the left of $`v_x`$, that is, $`s_t(x)=-1`$, $`f_t(x)=0`$. $`\square`$
 
-*(a) An In segment with a v mark $`v_x`$ at an end is passed in the direct way if and only if $`f_t(x)=0`$. So the two kinks of a $`[v,v]`$ have the same value.*
-
-*(b) The loss of a P between B and F is $`|f_t(B)-g|+|g-f_t(F)|`$, where $`g`$ is the value of P.*
-
-*(c) All kinks of a group, and all P's between them or next to them, have the same value $`\varphi`$, the value of the group. A P keeps its value from lap to lap. If a P arises from several P's when the pairs between them vanish, then these have the same value, and it has this value. No P arises in another way.*
-
-*(d) Let $`x`$ be a kink in $`K_t`$ and $`K_{t+1}`$, and let $`n`$ be the next kink if $`x`$ is forward, the previous one if $`x`$ is backward. There is no P between $`x`$ and $`n`$, and $`f_{t+1}(x)`$ is $`f_t(x)`$ or $`f_t(n)`$. If $`f_t(n)\ne f_t(x)=f_{t+1}(x)`$, then the segment between $`x`$ and $`n`$ has the loss $`1`$. If $`n`$ vanishes in the step $`t`$, then $`f_{t+1}(x)=f_t(n)`$.*
-
-*Proof.* Let $`\sigma=+1`$; the case $`\sigma=-1`$ is the mirror image.
-
-(a) If $`x`$ is forward, then $`D`$ enters the segment at $`v_x`$. It is passed from left to right if and only if it is to the right of $`v_x`$, that is, $`s_t(x)=+1`$, $`f_t(x)=0`$. If $`x`$ is backward, then $`D`$ leaves the segment at $`v_x`$. It is passed from left to right if and only if it is to the left of $`v_x`$, that is, $`s_t(x)=-1`$, $`f_t(x)=0`$.
-
-(b) For $`g=0`$, B is on the left and F on the right, and the loss is $`[s(B)=+1]+[s(F)=-1]=f(B)+f(F)`$. For $`g=1`$ it is $`[s(F)=+1]+[s(B)=-1]=(1-f(F))+(1-f(B))`$.
-
-(c) In the notation of 2.4 suppose that $`D`$ comes to $`p_i`$ from $`\alpha`$; the other case is similar. Then it passes $`[\alpha,p_i]`$ from left to right, goes from $`p_i`$ to $`v_i`$, passes the segments between $`v_i`$ and $`v_j`$ from left to right, and leaves the pair at $`p_j`$. If the next segment is a $`[p,p]`$, then we are not in the cases (c1), (c2), and it is to the right of $`p_j`$ and passed from left to right. So all P's in the group and next to it and all segments between the marks $`v_i`$ and $`v_j`$ are passed in the same way, and by (a) the kinks at the latter have the same value as the P's. The new segment $`[\alpha,\beta]`$ or $`[\alpha,v_x]`$ is passed in the same way as $`[\alpha,p_i]`$, from left to right. By 2.3 a P whose kinks remain keeps the left and the right end. A new P is a segment $`[\alpha,\beta]`$ with two p marks, so $`[\alpha,p_i]`$ and $`[p_j,\beta]`$ were P's.
-
-(d) The segment between $`x`$ and $`n`$ has $`v_x`$ at its end, so it is not a P. Let $`n`$ remain. If the segment is a $`[v,v]`$, then by 2.3 its left and right end remain, so by (a) the values do not change. If it is $`[v_x,p_n]`$, then $`x`$ and $`n`$ are both forward or both backward, so their values are equal if and only if their signs are, and 2.3 gives the statements. Let $`n`$ vanish. Then $`v_x`$ is one of the ends of the new segment of the group, which is passed in the same way as the segments of the group by the proof of (c). By (a), applied in the lap $`t+1`$, $`f_{t+1}(x)=\varphi=f_t(n)`$. $`\square`$
-
-If $`f_{t+1}(x)\ne f_t(x)`$, we say that $`x`$ *copies* the value of $`n`$.
-
-We also use: *if a kink $`y`$ vanishes in the step $`t`$, then the kink at the other end of the In segment with the end $`v_y`$ vanishes in the same step.* This is clear from 2.4, as this segment lies between $`v_i`$ and $`v_j`$.
-
-**Lemma 3.2** (path of zeros). *Let $`C`$ be a cycle with survivors. There are kinks $`\zeta_0,\dots,\zeta_T`$ of $`C`$ with $`\zeta_t\in K_t`$ and $`f_t(\zeta_t)=0`$ such that $`\zeta_{t+1}=\zeta_t`$ if $`\zeta_t\in K_{t+1}`$, and otherwise $`\zeta_{t+1}`$ is one of the two kinks next to the group of $`\zeta_t`$.*
-
-*Proof.* We construct the path backwards. In the lap $`T`$ all values are $`0`$. Suppose that there is such a path from the lap $`t+1`$ on, and let $`y=\zeta_{t+1}`$. If $`f_t(y)=0`$, we put $`\zeta_t=y`$. Let $`f_t(y)=1`$. As $`f_{t+1}(y)=0`$, $`y`$ copies the value $`0`$ of a kink $`n`$ next to it.
-
-*If $`n`$ vanishes in the step $`t`$&#8203;*, then $`y`$ is next to its group, and we put $`\zeta_t=n`$.
-
-*If $`n`$ remains*, then $`[v_y,p_n]`$ has length $`1`$, by 2.3. As long as both kinks remain, this segment has length $`1`$, and $`f_{s+1}(y)=f_s(n)`$, by 2.3 (this is true for equal signs, too). The kink $`y`$ does not vanish before $`n`$, by the remark above. The given path stays at $`y`$ as long as $`y`$ is there, so $`f_s(y)=0`$ for these $`s\ge t+1`$, and $`f_s(n)=0`$ if $`s\ge t`$ and both remain in the step $`s`$. We replace the path by one that begins at $`n`$.
-
-- If $`n`$ is a survivor, then so is $`y`$, and we can stay at $`n`$.
-- If $`n`$ vanishes in the step $`s`$ and $`y`$ does not, then $`y`$ is next to the group, and $`f_s(n)=f_{s+1}(y)=0`$ by 3.1(d). We stay at $`n`$ up to the lap $`s`$ and then go to $`y`$.
-- If both vanish in the step $`s`$, then they are in the same group, so $`f_s(n)=f_s(y)=0`$ by 3.1(c). We stay at $`n`$ up to the lap $`s`$ and then go to the same kink as the path of $`y`$. $`\square`$
-
-## 4 Proofs of the results
-
-**Cutting the word.** Let $`C`$ be a cycle with survivors, $`x`$ a survivor of $`C`$, and $`\zeta`$ a path as in 3.2. If $`\zeta_0=x`$, then the path stays at $`x`$, so $`U(x)=0`$, and all statements hold, since $`\Lambda\ge L_0`$. Let $`\zeta_0\ne x`$. In each lap we cut the word at $`\zeta_t`$ and read it from there in the direction $`D`$. The letters before $`x`$ are *to the left* of $`x`$, the letters after $`x`$ *to the right*. (These words have nothing to do with left and right on the circle $`\mathbb Z/h`$.) When the path goes from a kink to another one, only vanishing kinks are between them. So a kink other than $`\zeta_t`$ and $`\zeta_{t+1}`$ does not change its side. When the path arrives at $`x`$, one of the two sides has just become empty, and it remains empty; all other letters are on the other side.
-
-*A reversed P does not change its side, either:* if the path goes from one kink to another, it passes a group of value $`0`$, and the P's in it and next to it have the value $`0`$ by 3.1(c).
-
-**Weights.** Let $`\theta\in\lbrace0,1\rbrace`$. Each kink with value $`1`$ gets a weight, and $`\Pi_t`$ is the sum of the weights in the lap $`t`$.
-
-| | F | B |
-|---|---|---|
-| $`x`$, and to the right of $`x`$ | $`+1`$ | $`-1`$ |
-| to the left of $`x`$ | $`-1`$ | $`\theta`$ |
-
-Let $`n_t`$ be the number of the maximal blocks of successive letters with value $`1`$ (*runs*) to the left of $`x`$, not containing $`x`$, that end at a P: the last letter is a P, or the next letter is a P.
-
-**Lemma 4.1.** *Let $`0\le t\lt T`$.*
-*(i) If $`C`$ has no reversed P in the first row, then with $`\theta=0`$&#8203;*
+**The height.** Let $`x`$ be a survivor of $`C`$ and $`t\le T`$. We read the word of the lap $`t`$ once, beginning with $`x`$. Let $`\eta_t(x)=0`$, and if the letter $`n`$ follows the letter $`j`$ and the segment between them has length $`l`$, let
 
 ```math
-q_t(C)+\Pi_t-\Pi_{t+1}\ge2f_t(x). \tag{1}
+\eta_t(n)-\eta_t(j)=\pm l+\varepsilon(j),
 ```
 
-*(ii) For each $`C`$, with $`\theta=1`$,*
+with $`+l`$ for a reversed and $`-l`$ for a direct segment, and $`\varepsilon(j)=+1`$ if $`j`$ is an F, $`-1`$ if $`j`$ is a B. This defines $`\eta_t(y)`$ for each letter $`y`$. After the last letter we come back to $`x`$, and the same rule gives a number there, which we call $`-\rho_t`$. Let $`M_t(x)`$ be the maximum of $`\eta_t(y)`$ over all letters $`y`$, $`x`$ included, and $`M(x)=M_0(x)`$.
+
+For a letter $`y`$ let $`g_t(y)=f_t(y)`$ if $`y`$ is an F, and $`g_t(y)=1-f_t(y)`$ if $`y`$ is a B. In both cases $`\sigma s_t(y)=1-2g_t(y)`$.
+
+**Lemma 3.2.** *Let $`t\lt T`$. For each letter $`y`$ of $`C`$ in the lap $`t`$ that is in $`K_{t+1}`$, $`\eta_{t+1}(y)=\eta_t(y)-2f_t(x)+2g_t(y)`$. Moreover $`\rho_{t+1}=\rho_t`$.*
+
+*Proof.* We measure displacements on the universal cover of the circle, positive to the right if $`\sigma=+1`$ and to the left if $`\sigma=-1`$. A direct segment of length $`l`$ has the displacement $`l`$, a reversed one $`-l`$. Let $`n`$ follow $`j`$ in the word of the lap $`t+1`$. We claim that the displacement of the segment between them in the lap $`t+1`$ is
 
 ```math
-q_t(C)+\Pi_t-\Pi_{t+1}\ge2f_t(x)+2n_t. \tag{2}
+(\text{sum of the displacements of the segments between }j\text{ and }n\text{ in the lap }t)+\sigma\bigl(s_t(n)-s_t(j)\bigr). \tag{2}
 ```
 
-*Proof.* As $`\zeta_t`$ has the value $`0`$, no run is cut. The left side is a sum of contributions of the following places.
+If no kink vanishes between $`j`$ and $`n`$, then by 2.3 the segment keeps its two marks, and after subtracting $`r`$ they move by $`s_t(j)`$ and $`s_t(n)`$. This includes the case in which the marks change places: there the displacement changes from $`1`$ to $`-1`$ or conversely.
 
-*Ends of runs.* Consider two successive letters with different values. If one of them is a P, then the pair contributes the loss $`1`$, by 3.1(b). If both are kinks, then they are FF or BB by 3.1(a). In FF the first one can copy the value of the second one, in BB the second one can copy the value of the first one. If it does not, the segment has the loss $`1`$. The kink that can copy remains in the step $`t`$: otherwise the other one would vanish, too, in the same group, by the remark after 3.1, and the values would be equal. By 3.1(d) values change only by copying. A kink that has the value $`0`$ and is on the path in the laps $`t`$ and $`t+1`$ does not copy the value $`1`$. So each end of a run contributes at least the following, where the sides are those of the kink that can copy.
+Let one pair $`i,i'`$ vanish between them, with a pair nested in it or not. We use 2.4, where $`i'`$ is called $`j`$. Let $`\alpha`$ and $`\beta`$ be the marks at the ends of the new segment; in (c1) and (c2) $`\beta`$ is a v mark on the edge of $`p_i`$. In the lap $`t`$ the way from $`\alpha`$ to $`\beta`$ is: from $`\alpha`$ to $`p_i`$, jump to $`v_i`$, from there to $`v_{i'}`$, jump to $`p_{i'}`$, from there to $`\beta`$; or it is the same way backwards. The part from $`v_i`$ to $`v_{i'}`$ has the same length and the same direction as the way from $`p_i`$ to $`p_{i'}`$: it is one step to the right in (b) and (c1), and three steps to the right in (c2). If in (c2) a pair $`k,l`$ is nested in $`i,i'`$, this part consists of the segments from $`v_i`$ to $`p_k`$, from $`v_k`$ to $`v_l`$ and from $`p_l`$ to $`v_{i'}`$, each one step to the right, and the jumps from $`p_k`$ to $`v_k`$ and from $`v_l`$ to $`p_l`$ cancel. So the jumps can be left out, and the sum of the displacements of the segments is the displacement from $`\alpha`$ to $`\beta`$ in the lap $`t`$. (In (c1) and (c2) the last segment, from $`p_{i'}`$ to $`\beta`$, leads back to the edge of $`p_i`$.) The marks $`\alpha`$ and $`\beta`$ move by the signs of their kinks, which are $`j`$ and $`n`$. This is (2). If several pairs follow each other, with segments $`[p,p]`$ between them, the argument applies to each of them. By 2.4 there are no other cases: in 2.4(a) the pair is a cycle without survivors.
 
-| | $`x`$ or to the right | to the left |
-|---|---|---|
-| right end FF: a forward kink with value 1 can be lost | $`+1`$ | $`-1`$ |
-| right end BB: a backward kink with value 1 can be gained | $`+1`$ | $`-\theta`$ |
-| right end at a P | $`+1`$ | $`+1`$ |
-| left end FF: a forward kink with value 1 can be gained | $`-1`$ | $`+1`$ |
-| left end BB: a backward kink with value 1 can be lost | $`-1`$ | $`\theta`$ |
-| left end at a P | $`+1`$ | $`+1`$ |
+Each pair consists of an F and a B, as it is passed once from the p mark to the v mark and once conversely. So the numbers $`\varepsilon`$ of its two letters cancel. As $`\eta`$ counts displacements with the opposite sign, (2) gives
 
-*Vanishing pairs.* A pair consists of a forward and a backward kink: this is clear if $`[v_i,v_j]`$ is a segment, and otherwise $`i`$ and $`k`$ are of one kind, $`l`$ and $`j`$ of the other. A pair with value $`0`$ contributes nothing. A pair with value $`1`$ contributes the sum of its weights: $`0`$ on the right and $`\theta-1`$ on the left. The survivor $`x`$ is not between the two kinks of a pair, because it would belong to the group. In addition each pair that vanishes by (c2) contributes $`1`$ to $`e_t(C)`$.
+```math
+\bigl(\eta_{t+1}(n)-\eta_{t+1}(j)\bigr)-\bigl(\eta_t(n)-\eta_t(j)\bigr)=\sigma s_t(j)-\sigma s_t(n)=2g_t(n)-2g_t(j).
+```
 
-*(ii)* Let $`\theta=1`$. The pairs contribute at least $`0`$. A run to the right of $`x`$ contributes at least $`1-1=0`$. A run to the left of $`x`$ contributes at least $`1-1=0`$, and at least $`2`$ if it ends at a P. If $`f_t(x)=1`$, consider the run that contains $`x`$. The kink that can copy at its right end is $`x`$ or to the right of $`x`$, so the right end contributes at least $`1`$. At its left end it is to the left of $`x`$: in FF it is the first letter before the run, and in BB it is the first letter of the run, which is not $`x`$. So the left end contributes at least $`1`$, too.
+The sum of these equations from $`x`$ to $`y`$ is the first statement, since $`x`$ is an F and $`g_t(x)=f_t(x)`$. The sum over the whole word, from $`x`$ back to $`x`$, is $`0`$, and this is the second one. $`\square`$
 
-*(i)* Let $`\theta=0`$. By 3.1(c) no P has the value $`1`$ in any lap. So a run contains no P, and it is of the form F…F, B…B or F…FB…B. A run to the right of $`x`$ contributes at least $`0`$, as before. In the run that contains $`x`$ there are only F's from the left end to $`x`$, since a P must come between a B and a later F. So its left end is FF or at a P and contributes at least $`1`$. No pair to the left of $`x`$ is in this run. So it contributes at least $`2`$. A run B…B to the left of $`x`$ contains no pair, and its ends contribute at least $`0`$. A run F…F to the left contains no pair and contributes at least $`1-1=0`$. A run F…FB…B to the left contributes at least $`1`$ at the left end and at least $`0`$ at the right end. The pairs in it that vanish form one group, because there is only one $`[v,v]`$ in the run, and it contains no P. So this is one pair, or a pair and one nested in it. One pair contributes $`-1`$, and the sum is at least $`0`$. Two nested pairs contribute $`-2`$, but the outer one vanishes by (c2), which contributes $`1`$ to $`e_t(C)`$, and the sum is again at least $`0`$. $`\square`$
+**Lemma 3.3.** *$`\rho_t\ge0`$ for all $`t\le T`$.*
 
-**Proof of Theorem 2.** We add (1) for $`t=0,\dots,T-1`$. As $`\Pi_T=0`$, 2.5(b) gives $`2U(x)\le\Lambda-L_0+\Pi_0`$. With $`\theta=0`$ the only positive weights are those of forward kinks, so $`\Pi_0\le F_1(C)`$. $`\square`$
+*Proof.* By 3.2 it is enough to take $`t=T`$. There all letters are F, all values are $`0`$, and all segments are direct by 3.1. So each step of $`\eta_T`$ is $`-l+1\le0`$, and $`-\rho_T\le0`$. $`\square`$
 
-**Proof of Corollary 3.** Let $`\sigma=+1`$. The kinks counted in $`F_1(C)`$ have the sign $`-1`$ in the first row. By (K0) and (K2) overlaps in the first row have the sign $`+1`$. So $`F_1(C)\le|K_0|-(\text{number of overlaps})\le L_0`$ by 2.2(c), and $`2U(x)\le\Lambda`$ for all survivors by Theorem 2. By (3), $`\Delta\le\Lambda`$. If no kink vanishes, then there is no In segment $`[v,v]`$, since its length would decrease by $`2`$ in each step until its kinks vanish. So there is no $`[p,p]`$. $`\square`$
+**Lemma 3.4.** *$`M_{t+1}(x)+2f_t(x)\le M_t(x)`$ for $`t\lt T`$.*
 
-**Proof of Corollary 5.** We add (2) and omit the numbers $`n_t`$. This gives $`2U(x)\le\Lambda-L_0+\Pi_0`$, and $`\Pi_0\le F_1(C)+B_1(C)\le Q_0`$. The statement follows from (3). $`\square`$
+*Proof.* By 3.2 it is enough to show that $`\eta_t(y)+2g_t(y)\le M_t(x)`$ for each letter $`y`$ that is also in $`K_{t+1}`$. This is clear if $`g_t(y)=0`$. Let $`g_t(y)=1`$.
 
-**Proof of Theorem 1.** If the first row has no overlap, then $`Q_0\le|K_0|\le L_0`$ by 2.2(c), and Corollary 5 gives $`\Delta\le\Lambda`$. By (K0), $`K_0`$ consists of $`\delta`$ consecutive integers, $`0\lt\delta\le a`$. So $`K_0`$ and $`K_0+r`$ are disjoint if and only if $`\delta\le r\le h-\delta`$. As $`h-\delta\ge b`$, $`a\le r\le b`$ is sufficient. $`\square`$
+*Let $`y`$ be an F with value $`1`$.* The segment after $`y`$ begins at $`v_y`$, so it is reversed by 3.1. For the next letter $`n`$ the rule gives $`\eta_t(y)+l+1\ge\eta_t(y)+2`$. If $`y`$ is not the last letter, this number is $`\eta_t(n)\le M_t(x)`$; it does not matter if $`n`$ vanishes. If $`y`$ is the last letter, it is $`-\rho_t\le0=\eta_t(x)\le M_t(x)`$.
+
+*Let $`y`$ be a B with value $`0`$.* Then $`y\ne x`$, so there is a letter $`m`$ before $`y`$. The segment between them ends at $`v_y`$, so it is direct by 3.1. If $`m`$ is a B, then $`\eta_t(m)=\eta_t(y)+l+1\ge\eta_t(y)+2`$. If $`m`$ is an F, then the segment is a $`[v,v]`$, and $`\eta_t(m)=\eta_t(y)+l-1`$. For $`l=1`$ the kinks $`m`$ and $`y`$ would be neighbours in $`K_t`$ and would vanish, but $`y`$ is in $`K_{t+1}`$. So $`l\ge3`$ by 2.2(b), and $`\eta_t(m)\ge\eta_t(y)+2`$. $`\square`$
+
+**Proof of Theorem 2.** We have $`M_T(x)\ge\eta_T(x)=0`$. So the sum of 3.4 over $`t\lt T`$ gives $`2U(x)\le M_0(x)=M(x)`$.
+
+In the first row the step of $`\eta_0`$ after an F with value $`1`$ is $`l+1`$, and the segment is reversed; after an F with value $`0`$ it is $`-l+1\le0`$; after a B it is $`l-1`$ if the segment is reversed, and $`-l-1`$ if it is direct. So $`M(x)\le I(C)+F_1(C)`$.
+
+In the lap $`t`$ let $`I_t`$ be the total length of the reversed segments of $`C`$, and $`I'_t`$ the one of the direct segments. By definition $`\rho_t=I'_t-I_t-(\text{number of F's})+(\text{number of B's})`$. As $`\rho_t`$ does not change, and an F and a B vanish together, $`I'_t-I_t`$ does not change. Moreover $`I_T=0`$. So $`(I'_0+I_0)-(I'_T+I_T)=2I_0`$. This is the decrease of the total length of the In segments of $`C`$, so by 2.5(b)
+
+```math
+I(C)=I_0=\sum_{t\lt T}q_t(C)\le\Lambda-L_0. \tag{3}
+```
+
+$`\square`$
+
+**Proof of Theorem 1.** By (K0) no two kinks of the first row are neighbours. If there is no overlap, then $`F_1(C)\le|K_0|\le L_0`$ by 2.2(c), so $`2U(x)\le\Lambda`$ for all survivors $`x`$ by Theorem 2, and $`\Delta\le2\max U\le\Lambda`$ by (1). By (K0), $`K_0`$ consists of $`\delta`$ consecutive integers, $`0\lt\delta\le a`$. So $`K_0`$ and $`K_0+r`$ are disjoint if and only if $`\delta\le r\le h-\delta`$. As $`h-\delta\ge b`$, $`a\le r\le b`$ is sufficient. $`\square`$
 
 **Proof of the Corollary of Theorem 1.** If the class is not of type (H), this is [II, Theorem 5], with Theorem 1 if $`\kappa\gt0`$. If it is of type (H), then by [II, Theorem 2(1)] $`z`$ is given by the schedule for $`c\ge N_1`$, and by [II, Lemma 2.6] $`p`$ divides $`h`$ and depends only on the class. $`\square`$
 
-**Lemma 4.2.** *Let $`P`$ be a reversed P in the first row of $`C`$, $`\beta`$ and $`\omega`$ as in Theorem 4, B the letter before $`P`$ and F the letter after it. Consider the laps in which neither B nor F has vanished. In at least $`\min(\beta,\omega)/2`$ of them the value of F is $`0`$.*
+**Proof of Corollary 3.** An F with value $`1`$ has the sign $`-1`$. By (E) it is not an overlap (in the first row no kinks are removed). So $`F_1(C)\le|K_0|-(\text{number of overlaps})\le L_0`$ by 2.2(c), and $`\Delta\le\Lambda`$ as before. If $`p=a+c`$ for all large $`c`$ in the class, then by [II, (F5) and Theorem 2] the class is not of type (H), $`\kappa\gt0`$ and $`\sigma=+1`$. So $`p(c)=a+c`$ for $`c\ge N_1`$ by [II, Theorem 5]. $`\square`$
 
-*Proof.* In these laps B, $`P`$, F remain successive letters, and $`P`$ has the value $`1`$. Let the *block* be the F's from F up to the next letter that is not an F. As a P comes only after a B, this next letter is a B.
+**Proof of Corollary 4.** For $`\kappa=1`$, $`\Delta=0`$. In the other case $`2U(x)\le M(x)\le L_0+I`$ for all survivors. The total length of all In segments is $`h-2L_t`$, and no cycle has a negative part in its decrease by 2.5(b) and its proof. So the sum of $`q_t(C)`$ over all cycles $`C`$ with survivors is at most $`L_{t+1}-L_t`$, and with (3) $`I\le\Lambda-L_0`$. So $`\Delta\le2\max U\le\Lambda`$. $`\square`$
 
-*Waiting.* Suppose that in a lap $`t`$ the first $`m\ge1`$ letters of the block have the value $`0`$. If the block continues with an F with value $`1`$, we say that the state is I($`m`$). If these are all letters of the block, the state is V($`m`$). We claim: *for $`k\ge1`$, if the state is V($`m`$) with $`m\ge\max(1,2k-2)`$, or I($`m`$) with $`m\ge\max(k,2k-5)`$, then F has the value $`0`$ in the laps $`t,\dots,t+k-1`$, as long as neither B nor F has vanished.*
+## 4 Classes given by a formula
 
-We use induction on $`k`$. For $`k=1`$ it is clear. Let $`k\ge2`$, and let B and F remain in the step $`t`$. If letters of the block vanish, then these are its last letters, because their group contains the $`[v,v]`$ after the block. At most two of them vanish: between two P's, or between a P and the end of the group, there is only one $`[v,v]`$, and there is one pair at it, or a pair and one nested in it.
+**Proof of Theorem 5.** By [I, 3.1(a)] $`K_0`$ is the set of the $`x\in[b-a,b)`$ with $`x\bmod2a\ge a`$, and a point $`x\in[0,b)`$ is in $`Y_0`$ if and only if $`x\bmod2a\lt a`$; no point of $`[b,h)`$ is in $`Y_0`$. So $`K_0=[b-\delta,b)`$ for $`\beta\ge a`$, and $`K_0=[2aq-\delta,2aq)`$ for $`\beta\lt a`$. No two kinks of $`K_0`$ are neighbours, so all kinks survive the lap $`0`$, and by (K2) each overlap has the sign $`+1`$. If $`x`$ is not an overlap, then by (K1) its sign is $`+1`$ if and only if $`x+r\in Y_0`$.
 
-*State I($`m`$).* None of the first $`m`$ letters vanishes, since their group would contain the F with value $`1`$, against 3.1(c). The first $`m-1`$ letters keep the value $`0`$, since each is followed by a letter with value $`0`$ that remains. If the state in the lap $`t+1`$ is I($`m'`$), then $`m'\ge m-1\ge\max(k-1,2k-6)`$. If it is V($`m'`$), then the F with value $`1`$ has not vanished, since otherwise letter number $`m`$, which is next to its group, would have the value $`1`$ by 3.1(d). So this F and letter number $`m`$ both have the value $`0`$ now, and $`m'\ge m+1\ge2(k-1)-2`$. In both cases the claim for $`k-1`$ applies in the lap $`t+1`$.
+*(i)* The kinks that are not overlaps are the first $`h-r`$ ones, $`x\in[b-\delta,b-\delta+h-r)`$. Here $`b-\delta=2aq+a`$, and $`x+r\equiv x-(h-r)\in[2aq+a-(h-r),2aq+a)`$. As $`h-r\lt\delta\le a`$, these are points of $`Y_0`$. So all signs are $`+1`$.
 
-*State V($`m`$).* No letter of the block changes its value, because it can copy only from a letter of the block or, if letters of the block vanish, from their group, which has the value $`0`$. So F has the value $`0`$, and the state in the lap $`t+1`$ is V($`m'`$) or I($`m'`$) with $`m'\ge\max(1,m-2)\ge\max(1,2k-4)`$. (It can be I($`m'`$) if all letters between the block and the next P have vanished, because then the block becomes longer.) As $`\max(1,2k-4)\ge\max(k-1,2(k-1)-5)`$, the claim for $`k-1`$ applies in both cases. This proves the claim.
+*(ii)* The kinks that are not overlaps are the last $`r`$ ones, $`x\in[2aq-r,2aq)`$. Here $`x+r\in[2aq,2aq+r)`$ and $`r\lt a`$, so $`x+r\in Y_0`$ if and only if $`x+r\lt b=2aq+\beta`$. So all signs are $`+1`$ if $`r\le\beta`$. If $`r\gt\beta`$, then the kinks with the sign $`-1`$ are those in $`[2aq-(r-\beta),2aq)`$.
 
-*Conclusion.* If $`\omega=0`$, there is nothing to prove. Otherwise the state in the first row is I($`m`$) with $`\omega=\min(2m,m+4)`$ or V($`m`$) with $`\omega=m+1`$, and in both cases the claim applies with $`k=\lceil\omega/2\rceil`$. In the lap $`T`$ there is no P, so B or F vanishes. Let this happen first in the step $`d`$. If $`d\ge k-1`$, then the value of F is $`0`$ in the $`k\ge\omega/2`$ laps $`0,\dots,k-1`$. If $`d\lt k-1`$, then it is $`0`$ in the laps $`0,\dots,d`$. So F does not vanish in the step $`d`$, because by 3.1(c) its group would have the value $`1`$ of $`P`$. So B vanishes. Then all backward kinks that were in the block of B's directly before $`P`$ in the first row have vanished up to this step, since vanishing letters of such a block are its first letters. At most two of them vanish in one step, as above. So $`\beta\le2(d+1)`$. $`\square`$
+*There is no In segment $`[v,v]`$ in the first row.* By 2.2(a) its right end is a mark $`v_y`$ with $`s_0(y)=-1`$. So $`r\gt\beta`$ in (ii). Let $`z=y-(a-r)`$. As $`a-r\gt0`$ and $`y\ge2aq-(r-\beta)`$, we have $`2aq-\delta\le z\lt y`$, so $`z\in K_0`$. As $`z\oplus1=y+r`$, the mark $`p_z`$ is on the edge directly before the point $`y+r`$, and $`v_y`$ is on the edge directly after it. If there is a v mark on the edge of $`p_z`$, then it belongs to $`y\ominus1`$, which would be a neighbour of $`y`$ in $`K_0`$. So the segment to the left of $`v_y`$ is $`[p_z,v_y]`$.
 
-**Proof of Theorem 4.** If $`C`$ has no reversed P in the first row, this is Theorem 2. Otherwise we add (2) for all $`t\lt T`$ and get
+A cycle contains as many $`[v,v]`$ as $`[p,p]`$, so all In segments of the first row are of the form $`[v,p]`$. By 2.4 kinks can vanish only if there is an In segment $`[v,v]`$, or a nested pair, for which there is one, too. So by induction, with 2.3, no kink vanishes in any lap, and all In segments are of the form $`[v,p]`$ in all laps. So $`\kappa=|K_0|=\delta\gt0`$.
 
-```math
-2U(x)+2\sum_{t\lt T}n_t\le\Lambda-L_0+\Pi_0 .
-```
+*If all signs in the first row are $`+1`$,* then by 2.3 they are $`+1`$ in all laps. So $`\sigma=+1`$ and $`\Delta=0`$. In this case $`K_{t+1}=K_t+r+a`$. If the class were of type (H), then $`Y_{t+1}=Y_t`$ for large $`t`$ [II, (F5)], and $`K_0`$, a set of $`\delta`$ consecutive integers with $`0\lt\delta\lt h`$, would be invariant under the translation by $`r+a`$. So $`r=b`$. But $`r\gt h-a=b`$ in (i), and $`r\lt a\lt b`$ in (ii).
 
-Here $`\Pi_0`$ is at most $`F_1(C)`$ plus the number of the B's with value $`1`$ to the left of $`x`$. As $`x`$ is an F, each of these B's is in the block directly before some P that is also to the left of $`x`$. So their number is at most the sum of $`\beta`$ over all P to the left of $`x`$.
+*Let $`r\gt\beta`$ in (ii).* We use [III, Theorem 1] with $`N=q+1`$, $`\sigma=-1`$, $`I=0`$, $`D=a-\beta`$ and $`y=a-r`$ in the notation there. We have $`q\ge1`$, since $`b\gt a\gt\beta`$; and $`D\lt a`$, since $`\beta=0`$ and $`\gcd(a,b)=1`$ would give $`a=1`$, which leaves no $`r`$. So the assumptions $`N\ge2`$ and $`I\le N-2`$ hold, and $`0\lt y\lt D`$. The condition $`(q+1)r\lt qa+\beta`$ is the same as $`Ny\gt D`$. So $`p=a+c`$ for all large $`c`$ in the class. By [II, (F5) and Theorem 2] this means that the class is not of type (H) and $`\sigma=+1`$ (for $`\sigma=-1`$ it would be $`b+c`$). As no kink vanishes, $`\Delta\le\Lambda`$ by Corollary 3.
 
-Let $`P`$ be a reversed P of the first row to the left of $`x`$, with the neighbours B and F. In each lap in which neither of them has vanished and F has the value $`0`$, there is a run that ends with $`P`$. It is to the left of $`x`$, since $`P`$ does not change its side, and it is counted in $`n_t`$. In the same lap different P's of this kind are the ends of different runs. So by 4.2, $`2\sum_tn_t`$ is at least the sum of $`\min(\beta,\omega)`$ over all reversed P to the left of $`x`$. As $`\beta-\min(\beta,\omega)=\max(0,\beta-\omega)`$,
+In all cases $`p(c)=a+c`$ for $`c\ge N_1`$ by [II, Theorem 5]. $`\square`$
 
-```math
-2U(x)\le\Lambda-L_0+F_1(C)+\sum_{P\text{ direct}}\beta+\sum_{P\text{ reversed}}\max(0,\beta-\omega),
-```
-
-where the sums are first over the P to the left of $`x`$, and then, as all terms are at least $`0`$, over all P. $`\square`$
-
-**Proof of Corollary 6.** By Theorem 4 and (3), $`\Delta\le2\max U\le\Lambda-L_0+\max_C(F_1(C)+E(C))`$. $`\square`$
+**Proof of Corollary 6.** For $`\sigma=+1`$ this is Corollary 3, and for $`\kappa=1`$, $`\Delta=0`$. If the first row has no overlap, it is Theorem 1. Otherwise $`r\lt\delta`$ or $`h-r\lt\delta`$. If $`r=0`$, then each kink of each row is an overlap. As $`K_0`$ contains no neighbours, all signs in the lap $`0`$ are $`+1`$ by (K2), the next row is the translate of the first one by $`a`$, and so on. So $`\Delta=0`$. Let $`r\gt0`$, and suppose that we are not in the cases (iii) and (iv). Then we are in the case (i) of Theorem 5, or $`\beta\lt a`$ and $`0\lt r\lt a-\beta`$. In the second case let $`(q+1)r\ge qa+\beta`$. Then $`r\gt\beta`$, since $`r\le\beta\lt a`$ would give $`(q+1)r\lt qa+\beta`$. So with the notation above $`0\lt Ny\le D`$, and the class is of type (H) by [III, Theorem 1]. $`\square`$
 
 ## 5 Checks
 
-The proofs do not use these computations. The statements that depend on them are the numbers in Section 1 and the statement for $`a+b\le160`$. The program is `programs/words.cpp`, the outputs are in `data/logs/`. It was written for this text, starts from the rule for $`z`$, and shares no code with the programs of [II] and of the earlier notes.
+The proofs do not use these computations. The statements that depend on them are the numbers in Section 1 and the statement for $`a+b\le160`$. The program is `programs/words.cpp`, the outputs are in `data/logs/`. It is the program of version 1 with the parts for the old proof taken out and those for Section 3 added. It starts from the rule for $`z`$.
 
 **Range.** All 416,966 triples $`(a,b,r)`$ with coprime $`a\lt b`$, $`3\le a+b\le160`$ and $`0\le r\lt h`$. Of these, 72,903 are of type (H), 3,239 have $`\kappa=0`$, and 340,824 remain. For each of them the rows are computed with one large $`c\equiv r`$ up to a lap in which no kink vanishes and all signs are equal. Then the next row is the translate of this row by $`r+\sigma a`$, and by (K1), (K2) this remains so. In total there are 975,871 laps.
 
-**What is tested.** In each lap: 2.1(a), the first statement of 2.1(b), and (E); Lemma 2.2(a), (b); 2.3 (6,574,334 segments); 2.5, with the exact equation in 2.5(b) for each cycle; 3.1; the path of 3.2; (1) and (2) for each survivor with $`U(x)\gt0`$ (285,383 survivors); the waiting times and the number of laps in 4.2 (12,421 reversed P). In the first row: Lemma 2.2(c). For each triple: Theorems 1, 2 and 4, Corollaries 3, 5 and 6, and the description of the first rows without overlaps. There was no exception. The cases that are rare in small games occur in this range: 82,025 pairs vanish by (c2), 3,210 pairs are nested, 33 times several P's become one, and for 246 of the reversed P in the first row a state I($`m`$) in the proof of 4.2 later becomes a state V($`m'`$).
+**What is tested.** In each lap: 2.1(a), the first statement of 2.1(b), and (E); Lemma 2.2(a), (b); 2.3 (6,574,334 segments); 2.5, with the exact equation in 2.5(b) for each cycle; 3.1; for each of the 3,423,311 survivors $`x`$ and each lap $`t\lt T`$ (3,874,586 pairs) 3.2 for each letter that remains (51,924,942 letters), 3.3 and 3.4. In the first row: Lemma 2.2(c). For each cycle with survivors: the equation (3). For each triple: Theorems 1, 2 and 5, Corollaries 3, 4 and 6, and the description of the first rows without overlaps. There was no exception. The program tests also $`\Delta\le\Lambda`$ for all classes, which is not proved in general. There was no exception to this, either. The cases that are rare in small games occur in this range: 82,025 pairs vanish by (c2), and 9,329 cycles have a reversed segment $`[p,p]`$ in the first row. In 3,414,477 cases $`2U(x)=M(x)`$.
 
-**Controls.** These are statements made wrong on purpose, and they fail: 2.2(c) without the number of overlaps (61,065 times), 2.5(b) without $`e_t`$ (46,999), (1) with the weight $`0`$ on the left (59,576), Theorem 4 with the right side less $`2`$ for survivors with $`U(x)\gt0`$ (14,657), and 4.2 with $`\beta`$ instead of $`\min(\beta,\omega)`$ (323). The program returns an error if a statement of the paper fails or a control does not fail. We also changed the program in five places, one at a time, and ran it for $`a+b\le80`$: four changed versions reported failures, and one crashed.
+**The open classes.** There are 11,302 classes with $`\sigma=-1`$ and an overlap in the first row, 2,740 with $`\kappa=1`$ and 8,562 with $`\kappa\ge2`$. For 257 of them $`M(x)\gt L_0+I`$ for some $`x`$, all with $`\kappa=1`$.
+
+**Controls.** These are statements made wrong on purpose, and they fail: 2.2(c) without the number of overlaps (61,065 times), 2.5(b) without $`e_t`$ (46,999), 3.2 without $`g_t(y)`$ (for 2,969,392 pairs of $`x`$ and $`t`$), 3.4 with $`4f_t(x)`$ (642,687), the last bound of Theorem 2 less $`2`$ for survivors with $`U(x)\gt0`$ (14,671), $`F_1(C)\le L_0`$ for $`\sigma=-1`$ (540 classes), and Theorem 5 with $`\le`$ instead of $`\lt`$ in (ii) (117). The program returns an error if a statement of the paper fails or a control does not fail. We also changed the program in six places, one at a time, and ran it for $`a+b\le80`$: five changed versions reported failures, and one crashed.
 
 **Comparison.** For $`a+b\le120`$ the numbers of classes with $`\kappa\gt0`$ (141,551) and of those with $`\Delta\gt0`$ and without (K) (12,837) agree with [II].
 
-**Checks by the reviewer.** For ANS-702 the reviewer wrote separate programs that start from the rule for $`z`$, and tested the statements of Sections 2 to 4 that are listed in the report for all triples with $`a+b\le160`$. No exception was found, and the numbers of classes in Section 1 were confirmed. The reviewer also ran `words.cpp` for the four ranges and got the stored outputs. The five changed versions of the program were not run again.
-
-**Observations without proof.** In the whole range $`\Delta\le\Lambda`$ holds, and the inequality of Theorem 2 holds also for the 9,329 cycles that have a reversed P. If this were true in general, then $`\Delta\le\Lambda`$ would follow for all classes with $`\sigma=+1`$, as in the proof of Corollary 3. If the state in the first row is I($`m`$), then the value of F in 4.2 was never $`1`$ in one of the first $`m`$ laps in which B and F had not vanished. So perhaps $`\omega=2m`$ is possible in Theorem 4.
+**Checks by the reviewer.** For ANS-726 the reviewer wrote a separate program from the rule for $`z`$ and ran it for all triples with $`a+b\le160`$ before reading ours. It tested (2), the lemmas and the inequalities of Section 3, without an exception, and the numbers of triples, laps, survivors, letters and classes given above that are named in the report agree. For ANS-728 the reviewer extended this program and confirmed the table in Section 1 and the numbers 8,562 and 3,890, and ran `run_all.sh` and got the stored outputs. The six changed versions of the program were not run by the reviewer.
 
 ## 6 Literature
 
-The sources for the problem, and the related work of Flammenkamp, Low, Manabe, Ward and Zhang, are listed in [I] and [II]. In addition, two earlier reports of this series, AMR-2026-046 and AMR-2026-048, determine the least period for large $`c`$ in some families of classes. They are not about the size of $`c`$ in terms of $`\Delta`$ and $`\Lambda`$.
+The sources for the problem, and the related work of Flammenkamp, Low, Manabe, Ward and Zhang, are listed in [I] and [II]. In addition, two earlier reports of this series, AMR-2026-046 and AMR-2026-048, determine the least period for large $`c`$ in some families of classes. They are not about the size of $`c`$ in terms of $`\Delta`$ and $`\Lambda`$. Theorem 5 overlaps with them, as is said there.
 
-On 2026-12-25 at 23:24 JST we looked at the titles of the 15 newest of 119 records in DataCite whose title contains "subtraction" and "game", and earlier on this day at some abstracts and at further searches in DataCite. The reviewer searched arXiv, OEIS and two public repositories for ANS-691 and ANS-693. We did not find a result like Theorem 1 or 4. These were limited searches, and we do not claim novelty.
+On 2026-12-25 at 23:24 JST, for version 1, we looked at the titles of the 15 newest of 119 records in DataCite whose title contains "subtraction" and "game", and earlier on this day at some abstracts and at further searches in DataCite. The reviewer searched arXiv, OEIS and two public repositories for ANS-691 and ANS-693. We did not find a result like Theorem 1 or 2. These were limited searches, and we do not claim novelty. For the height function of Section 3 no search was made.
 
 ## 7 Provenance
 
-The statements, proofs and programs are by Claude, with the exceptions named below. The first two reports by Codex are about earlier notes in Japanese, which are not published. The third one is about this text. The reviewer had the proofs, so the reviews were not blind.
+The statements, proofs and programs are by Claude, with the exception named below. The reviewer had the proofs, so the reviews were not blind.
 
 | Report | Subject | Verdict | Here |
 |---|---|---|---|
-| ANS-691 | a note: Theorem 1; the inequality of Corollary 5 with a first proof | the description of the cycles and of the vanishing pairs, and Theorem 1, proved, Theorem 1 with a proof supplied in the report; the proof of the inequality of Corollary 5 has a gap | Section 2; Theorem 1 |
-| ANS-693 | a note: Theorems 2 and 4, Corollaries 3, 5 and 6, with new proofs | proved, with details supplied in the report; two corrections asked for (an exit code of some programs, the scope of Lemma 3.2) | Sections 3 and 4 |
-| ANS-702 | this text, before the correction in Section 5 | all lemmas, theorems and corollaries proved, relative to the results quoted from [I], [II] and [L]; to be corrected: Section 5 said that 2.2(c) is tested in each lap, but the program tests it in the first row only | everything |
+| ANS-691, ANS-693 | two notes, the basis of version 1 | Theorem 1 proved, with a proof supplied in ANS-691; the other statements with a gap in ANS-691, proved in ANS-693. One lemma had an error that ANS-693 did not find; version 1 corrects it | parts of Section 2 |
+| ANS-702 | version 1, before a last correction | all lemmas, theorems and corollaries proved, relative to the results quoted from [I], [II] and [L] | Section 2; Lemma 3.1, there 3.1(a); the second statement of Theorem 1 |
+| ANS-720 | a draft of version 2 with the old method, which is not published | all new statements proved, among them Theorem 5 and Corollary 6, there Theorem 10 and Corollary 11; to be corrected: a table that counted some classes twice | Section 4 |
+| ANS-726 | a note with the height function | proved: Theorem 2 and Corollaries 3 and 4 with all steps of the proof, and Theorem 1 as a consequence; no correction asked for | Section 3 |
+| ANS-728 | the present text, before the last correction | the mathematics proved, among it Section 3 in its present wording, the second sentence of Corollary 3 and the restriction in Corollary 6; the program and the table adequate; to be corrected: the abstract said that the maximum of the height decreases in each step, but it can stay the same | everything |
 
-**An error that ANS-693 did not find.** The note for ANS-693 had $`\omega=2m`$ instead of $`\min(2m,m+4)`$ in Theorem 4. Its proof said that in the state I($`m`$) the number of the first letters with value $`0`$ decreases by at most $`1`$ in each lap. This was derived from the presence of the F with value $`1`$ after them. But this F can change its value to $`0`$, and then the state is V($`m'`$), in which two letters can vanish in one step. ANS-693 used the same argument. We found this when we wrote the present text. We know no example in which the old bound is false, but we have no proof of it. The numbers $`2m`$ and $`\min(2m,m+4)`$ are equal for $`m\le4`$. Theorems 1 and 2 and Corollaries 3 and 5 do not use this argument.
+**Changes from version 1.** Theorem 2 of version 1 had the condition that no segment $`[p,p]`$ of the cycle is reversed in the first row. Corollary 3 had the same condition for all cycles. Theorem 4 and Corollaries 5 and 6 of version 1 were weaker bounds without this condition; Theorem 2 here implies them. Their proofs used weights on the letters, a path of kinks with value $`0`$, and a lemma on waiting times, in which the error named in the table had been. None of this is needed now. The text of version 1 is in the history of this repository. We know no error in it. The statements on the numbers in the abstract and in Section 1 were changed: version 1 left 116 classes with $`a+b\le160`$ to the computation of $`\Delta`$ and $`\Lambda`$.
 
-**Contributed by the reviewer.** The first complete proof of Theorem 1 (ANS-691). It uses a function on the kinks that is constructed backwards in time; the present proof does not. The remark that the laps for 4.2 are to be counted only up to the first time at which a neighbour of $`P`$ vanishes, so that P's that become one are not counted twice, is from ANS-693.
+**Corrected after ANS-720.** The table of the draft is replaced by one in which each class is counted once; the program now sorts the classes in this way.
 
-**New in this text against the notes,** and reviewed for the first time in ANS-702: Lemma 2.1 and property (E), with shorter proofs than in the note; the proof of 3.1(d); Lemma 4.2 with the new $`\omega`$; the deduction of Theorem 1 from Corollary 5; the program; the range $`a+b\le160`$.
+**After ANS-728** we replaced the words "its maximum decreases in each step" in the abstract by the ones the report asks for, added what the reviewer did for ANS-728 in Section 5, and updated the statements about the reviews. These changes were not reviewed again. The statements, the proofs, the program and its outputs were not changed. No search of the literature was made for ANS-720, ANS-726 and ANS-728.
 
-**After ANS-702** we corrected the sentence on 2.2(c) in Section 5, added the paragraph on the checks by the reviewer there, and updated the statements about the reviews. The statements, the proofs and the program were not changed. No search of the literature was made for ANS-702.
+**Contributed by the reviewer.** The first complete proof of Theorem 1 (ANS-691). It uses a function on the kinks that is constructed backwards in time; the present proof does not.
 
 ## References
 
 - [I] AMR-2026-061, Subtraction games {a, b, c} with large c: the least period is a+c, b+c or a divisor of a+b (2026), in the folder `papers/subtraction-games-large-third-move` of this repository.
 - [II] AMR-2026-076, Subtraction games {a, b, c}: an explicit bound for c in the stable range (2026), in the folder `papers/subtraction-games-large-third-move-bound` of this repository.
+- [III] AMR-2026-048, Subtraction games {a, b, c} with b near an odd multiple of a, II: the odd band (2026), in the folder `papers/subtraction-games-near-odd-multiple-odd-band` of this repository.
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820v1 (2026).

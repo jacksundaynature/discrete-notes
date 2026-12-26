@@ -341,4 +341,4 @@ At most two computational jobs ran concurrently. Their arrays and per-history gr
 
 ---
 
-*Editorial note (2026-12-25; added on publication, not part of the report).* The note is not published. Theorem 9 of the note is Theorem 1 of AMR-2026-078, and the general inequality of Theorem 11 is Corollary 5 there, with a different proof. SHA-256 of the original report: `68c6fc6342624f5c7606a1e5f5f1a1e46e53b2d9d3919ea1d4f0579574dc0519`.
+*Editorial note (2026-12-25; added on publication, not part of the report).* The note is not published. Theorem 9 of the note is Theorem 1 of AMR-2026-078, and the general inequality of Theorem 11 is Corollary 5 in version 1 of it, with a different proof; version 2 has a stronger inequality instead. SHA-256 of the original report: `68c6fc6342624f5c7606a1e5f5f1a1e46e53b2d9d3919ea1d4f0579574dc0519`.

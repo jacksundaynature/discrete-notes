@@ -1,0 +1,33 @@
+1. identities and the final inequality, b=2..12
+   ok; smallest product P_A*P_B: 2.4880338717125805
+2. all trees with maximum degree <= b+1 and n vertices, exact arithmetic
+   b=2 h=1 n=4: 2 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=1 n=5: 2 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=1 n=6: 5 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=1 n=7: 6 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=2 n=10: 52 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=2 n=11: 66 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=2 n=12: 190 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=2 n=13: 265 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=2 h=2 n=14: 805 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=3 h=1 n=5: 3 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+   b=3 h=1 n=6: 6 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=3 h=1 n=7: 9 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=3 h=1 n=8: 24 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=3 h=2 n=17: 24894 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+   b=4 h=1 n=6: 7 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+   b=4 h=1 n=7: 10 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=4 h=1 n=8: 27 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+   b=4 h=1 n=9: 42 trees (some twice), 0 with value > mu-1e-7 (the Bethe tree)
+3. hill climbing for larger cases
+   b=2 h=3 n=22 mu=0.096788074 best other tree found 0.093285664
+   b=2 h=4 n=46 mu=0.040311461 best other tree found 0.040052766
+   b=3 h=3 n=53 mu=0.057179942 best other tree found 0.056520914
+   b=4 h=2 n=26 mu=0.171572875 best other tree found 0.151362557
+ALL CHECKS PASSED
+----
+ok   ok; smallest product P_A*P_B: 2.488
+ok   b=2 h=2 n=10: 52 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+ok   b=3 h=2 n=17: 24894 trees (some twice), 1 with value > mu-1e-7 (the Bethe tree)
+ok   ALL CHECKS PASSED
+run_checks: ALL CHECKS PASSED

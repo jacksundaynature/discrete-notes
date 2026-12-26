@@ -1,45 +1,39 @@
 a+b = 3..80
-example F1+E>L0: (19,34,2) sigma +1 L0 2 F1+E 3 kappa 5 Delta 4 Lambda 17
-example F1+E>L0: (19,36,4) sigma +1 L0 4 F1+E 5 kappa 7 Delta 6 Lambda 21
-example F1+E>L0: (22,37,2) sigma +1 L0 2 F1+E 4 kappa 5 Delta 4 Lambda 19
   Delta>0                                              5284
   Delta>0, not (K)                                     3030
-  Delta>0, not (K): Corollary 3, not Theorem 1         1456
-  Delta>0, not (K): Theorem 1                          914
-  Delta>0, not (K): not covered                        6
-  Delta>0, not (K): only Corollary 6(i)                645
-  Delta>0, not (K): only Corollary 6(ii)               9
-  Delta>0, overlap                                     2116
-  Delta>0, overlap, F1+E>L0                            15
-  Delta>0, overlap, F1+E>L0+kappa/2+1                  6
-  Delta>0, overlap, F1+E>L0, final +                   5
-  Delta>0, overlap, F1+E>L0, final -                   10
+  Theorem 5                                            4786
   all triples                                          52693
   case (H)                                             10345
+  case (H), beta<a, 0<r<a-beta                         288
+  cases left open by Corollary 6                       744
+  cases left open by Corollary 6, Delta>0              276
+  cases left open by Corollary 6, condition of Corollary 4 fails 0
   cycles with a reversed P                             630
   cycles with survivors                                65717
   final +                                              24243
   final -                                              17286
+  heights compared, 3.2                                1263316
   histories                                            41529
   kappa=0                                              819
   laps                                                 85225
-  ledgers                                              16746
-  mergers of P                                         0
-  nested pairs                                         140
-  no overlap in lap 0                                  32042
+  no overlap in the first row                          32042
+  pairs (survivor, lap)                                167244
   pairs removed by (c2)                                4976
-  reversed P in lap 0                                  692
-  reversed P, zeros end at F                           600
-  reversed P, zeros end at F, 5 or more zeros          353
-  reversed P, zeros end at F, later reach [v,v]        5
   segments, 2.3                                        274976
+  sigma=-1, overlap, kappa=1                           521
+  sigma=-1, overlap, kappa=1, M>L0+I                   61
+  sigma=-1, overlap, kappa>=2                          744
+  survivors                                            219048
+  survivors with 2U(x)=M(x)                            218425
+  table 1: Theorem 1                                   914
+  table 2: Corollary 3, not Theorem 1                  1840
+  table 3: Corollary 4, not the ones before            276
   vanishing cycles                                     6211
-  control: (1) with weight 0 on the left                fails 2742 times
-  observation: (not proved) 4.2 waiting with 2c             fails 0 times
-  observation: (not proved) Delta<=Lambda                   fails 0 times
-  observation: (not proved) Theorem 2 with a reversed P     fails 0 times
   control: 2.2(c) without overlaps                      fails 7499 times
   control: 2.5(b) without the extra 1                   fails 3097 times
-  control: 4.2 with b instead of min(b,w)               fails 3 times
-  control: Theorem 4 with 2 less, U>0                   fails 2405 times
+  control: 3.2 without g                                fails 124123 times
+  control: 3.4 with 4f                                  fails 33213 times
+  control: F1<=L0 for sigma=-1                          fails 78 times
+  control: Theorem 2 with 2 less, U>0                   fails 2408 times
+  control: Theorem 5 with r larger by 1/(q+1)           fails 27 times
 RESULT ok
