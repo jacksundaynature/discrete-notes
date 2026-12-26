@@ -1,0 +1,1 @@
+inequality m<=2n-2+t: graphs 603927, violations 0, tight 4

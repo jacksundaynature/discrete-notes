@@ -1,0 +1,33 @@
+edges 1: connected graphs 1, of them minimum degree >=2: 0
+edges 2: connected graphs 1, of them minimum degree >=2: 0
+edges 3: connected graphs 3, of them minimum degree >=2: 1
+edges 4: connected graphs 5, of them minimum degree >=2: 1
+edges 5: connected graphs 12, of them minimum degree >=2: 2
+edges 6: connected graphs 30, of them minimum degree >=2: 5
+edges 7: connected graphs 79, of them minimum degree >=2: 9
+edges 8: connected graphs 227, of them minimum degree >=2: 22
+edges 9: connected graphs 710, of them minimum degree >=2: 60
+edges 10: connected graphs 2322, of them minimum degree >=2: 164
+edges 11: connected graphs 8071, of them minimum degree >=2: 494
+edges 12: connected graphs 29503, of them minimum degree >=2: 1624
+edges 13: connected graphs 112822, of them minimum degree >=2: 5602
+edges 14: connected graphs 450141, of them minimum degree >=2: 20600
+edges 15: connected graphs 1867871, of them minimum degree >=2: 79813
+edges 1: tested 1, not TRVG 0, max tries 1
+edges 2: tested 1, not TRVG 0, max tries 1
+edges 3: tested 3, not TRVG 0, max tries 1
+edges 4: tested 5, not TRVG 0, max tries 1
+edges 5: tested 12, not TRVG 0, max tries 1
+edges 6: tested 30, not TRVG 0, max tries 1
+edges 7: tested 79, not TRVG 0, max tries 2
+edges 8: tested 227, not TRVG 0, max tries 3
+edges 9: tested 710, not TRVG 0, max tries 4
+edges 10: tested 2322, not TRVG 0, max tries 11
+edges 11: tested 8071, not TRVG 0, max tries 10
+edges 12: tested 29503, not TRVG 0, max tries 36
+edges 13: tested 112822, not TRVG 0, max tries 350
+edges 14: tested 450141, not TRVG 0, max tries 979
+NOT TRVG: n=8 e=15 degrees: 5 5 5 3 3 3 3 3  edges: 0-1 0-2 0-3 0-4 0-5 1-6 1-7 2-6 2-7 3-6 3-7 4-6 4-7 5-6 5-7
+NOT TRVG: n=8 e=15 degrees: 4 4 4 4 4 4 3 3  edges: 0-1 0-2 0-3 0-4 1-5 1-6 1-7 2-5 2-6 2-7 3-5 3-6 3-7 4-5 4-6
+edges 15: tested 1867871, not TRVG 2, max tries 16432
+total tested 2471798, seconds 11

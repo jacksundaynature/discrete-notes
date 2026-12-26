@@ -1,0 +1,4 @@
+D(E) = 862 ; nonedges ['02', '03', '12', '13', '45', '46', '47', '56', '57', '67']
+products [703, 419, 956, 636, 866, 28, 980, 69, 871, 972] ; total 982 ; nonzero minors 181
+control: a set containing K_5 has minor 0
+certificate_T: ok

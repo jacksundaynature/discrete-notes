@@ -1,0 +1,13 @@
+H8: d=2 n=8 edges=13 basis=True circuits=True isomorphic swaps=0/195 degrees=[3, 3, 3, 3, 3, 3, 3, 5] coneable=True
+H9: d=2 n=9 edges=15 basis=True circuits=True isomorphic swaps=0/315 degrees=[3, 3, 3, 3, 3, 3, 3, 3, 6] coneable=True
+H11: d=2 n=11 edges=19 basis=True circuits=True isomorphic swaps=0/684 degrees=[3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 7] coneable=True
+prism: d=2 n=6 edges=9 basis=True circuits=True isomorphic swaps=0/54 degrees=[3, 3, 3, 3, 3, 3] coneable=True
+octahedron: d=3 n=6 edges=12 basis=True circuits=True isomorphic swaps=0/36 degrees=[4, 4, 4, 4, 4, 4] coneable=False
+T=K44+2K2: d=3 n=8 edges=18 basis=True circuits=True isomorphic swaps=0/180 degrees=[4, 4, 4, 4, 5, 5, 5, 5] coneable=True
+cone(prism): d=3 n=7 edges=15 basis=True circuits=True isomorphic swaps=0/90 degrees=[4, 4, 4, 4, 4, 4, 6] coneable=True
+cone(H8): d=3 n=9 edges=21 basis=True circuits=True isomorphic swaps=0/315 degrees=[4, 4, 4, 4, 4, 4, 4, 6, 8] coneable=True
+cone(T): d=4 n=9 edges=26 basis=True circuits=True isomorphic swaps=0/260 degrees=[5, 5, 5, 5, 6, 6, 6, 6, 8] coneable=True
+control K4-e: d=2 n=4 edges=5 basis=True circuits=True isomorphic swaps=5/5 degrees=[2, 2, 3, 3] coneable=False
+control n=7 swap: d=2 n=7 edges=11 basis=True circuits=True isomorphic swaps=6/110 degrees=[3, 3, 3, 3, 3, 3, 4] coneable=True
+control cone(octahedron): d=4 n=7 edges=18 basis=True circuits=True isomorphic swaps=6/54 degrees=[5, 5, 5, 5, 5, 5, 6] coneable=False
+control H8 with xy moved: d=2 n=8 edges=13 basis=True circuits=False isomorphic swaps=5/195 degrees=[2, 2, 3, 3, 3, 4, 4, 5] coneable=True

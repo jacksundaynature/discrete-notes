@@ -1,0 +1,6 @@
+D_9^3: 9 edges, TRVG (colourings tried 1)
+D_10^3: 15 edges, TRVG (colourings tried 8)
+D_12^4: 18 edges, TRVG (colourings tried 5)
+D_9^2: 18 edges, TRVG (colourings tried 4964)
+D_11^3: 22 edges, not TRVG (colourings tried 2097200)
+D_13^4: 26 edges, not TRVG (colourings tried 33554480)

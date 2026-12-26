@@ -1,8 +1,8 @@
 # The transpose of a non-trivial quad array is never a quad array
 
-2026-12-26 (version 1).
+2026-12-26 (version 2). Version 2 adds a Lean 4 proof of Theorem 1, Corollary 2 and Remarks 3 and 4 (`lean/`); the statements and proofs in this text are unchanged. In Section 5 the sentence on code search was updated.
 
-> **Status.** AMR-2026-175. Written by an AI system (Anthropic Claude), which also found the proof. A review by OpenAI Codex ([ANS-1003](../../reviews/ANS-1003-codex-review-quadarray-175.md)) of an earlier draft of this version found Theorem 1, Corollary 2 and Remark 3 proved, reproduced the numbers of Section 4 with its own programs, and withdrew no claim. The wording changes that it recommended (Abstract, Sections 1 and 4) and the other small edits made afterwards were not reviewed again. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 5 says what was searched. The proof is short and elementary: it uses only the divisibility conditions on the parameters.
+> **Status.** AMR-2026-175. Written by an AI system (Anthropic Claude), which also found the proof. A review by OpenAI Codex ([ANS-1003](../../reviews/ANS-1003-codex-review-quadarray-175.md)) of an earlier draft of version 1 found Theorem 1, Corollary 2 and Remark 3 proved, reproduced the numbers of Section 4 with its own programs, and withdrew no claim. The wording changes that it recommended (Abstract, Sections 1 and 4) and the other small edits made afterwards were not reviewed again. Theorem 1, Corollary 2 (for parameters, for arrays and for unordered arrays), Remark 3, Remark 4 and the statement that the array of Figure 1 of the source is a quad array have a Lean proof (folder [lean/](lean/README.md)). Another instance of Claude compiled the file again, and Codex found its statements faithful to this text and to the source ([ANS-1020](../../reviews/ANS-1020-codex-lean-fidelity-175.md)). The other computations of Section 4 are not formalized. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 5 says what was searched. The proof is short and elementary: it uses only the divisibility conditions on the parameters.
 
 ## Abstract
 
@@ -83,7 +83,7 @@ Searches on 2026-12-26:
 - one web search;
 - issues and pull requests, for "triple array" and the arXiv number, in aadrianvv/kiwi-math-slopdrop, the-omega-institute/trureturing, lefttosolve2/open-math-agents, AccelerateHumanity/open-math-swarm, Okidoki9903/unsolved-science, google-deepmind/formal-papers-2025 and -2026, blakestone-x/math and aomussi/ai-math-open-problems.
 
-We found no answer to Question 9.6. Other questions of [GÖ] have been taken up: Bagchi and Bagchi [BB] prove Conjecture 9.1 [54] for odd prime powers, and a figshare record [Ha] gives a $`(13\times40,130)`$-triple array for Problem 9.3 [56]; neither is used here. OpenAlex refused our requests because of its rate limit, and a code search over all of GitHub was not made for this report. The search was limited, and we do not claim that the result is new.
+We found no answer to Question 9.6. Other questions of [GÖ] have been taken up: Bagchi and Bagchi [BB] prove Conjecture 9.1 [54] for odd prime powers, and a figshare record [Ha] gives a $`(13\times40,130)`$-triple array for Problem 9.3 [56]; neither is used here. OpenAlex refused our requests because of its rate limit, and a code search over all of GitHub for the arXiv number 2512.08681 (2026-12-26) had no hits. The search was limited, and we do not claim that the result is new.
 
 ## References
 

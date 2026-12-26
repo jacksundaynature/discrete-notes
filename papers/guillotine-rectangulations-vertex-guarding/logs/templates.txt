@@ -1,0 +1,37 @@
+LR targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[5,7] t3=c3[6.05,8.05] t4=c4[5,7] t5=c5[6.05,8.05]
+   contacts t0-t1 t1-t2 t2-t3 t3-t4 t4-t5
+   ports L:t0 R:t5  arm sizes {'LR': 6}
+LR* targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[3,5.5] t3=c2[5.5,7] t4=c3[4.05,5.35] t5=c4[5,7] t6=c5[6.05,8.05]
+   contacts t0-t1 t1-t3 t2-t3 t2-t4 t4-t5 t5-t6
+   ports L:t0 R:t6  arm sizes {'LR': 7}
+UD targets t0=c2[0,6] t1=c2[6,12]
+   contacts t0-t1
+   ports D:t0 U:t1  arm sizes {'UD': 2}
+UD* targets t0=c2[0,4] t1=c2[4,8] t2=c2[8,12]
+   contacts t0-t1 t1-t2
+   ports D:t0 U:t2  arm sizes {'UD': 3}
+LU targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[5,12]
+   contacts t0-t1 t1-t2
+   ports L:t0 U:t2  arm sizes {'LU': 3}
+LD targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[0,7]
+   contacts t0-t1 t1-t2
+   ports D:t2 L:t0  arm sizes {'LD': 3}
+RU targets t0=c2[5,12] t1=c3[6.05,8.05] t2=c4[5,7] t3=c5[6.05,8.05]
+   contacts t0-t1 t1-t2 t2-t3
+   ports R:t3 U:t0  arm sizes {'RU': 4}
+RD targets t0=c2[0,7] t1=c3[6.05,8.05] t2=c4[5,7] t3=c5[6.05,8.05]
+   contacts t0-t1 t1-t2 t2-t3
+   ports D:t0 R:t3  arm sizes {'RD': 4}
+LRU targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[5,7] t3=c2[7,12] t4=c3[4.05,6.05] t5=c4[5,7] t6=c5[6.05,8.05]
+   contacts t0-t1 t1-t2 t1-t3 t2-t3 t2-t4 t4-t5 t5-t6
+   ports L:t0 R:t6 U:t3  arm sizes {'L': 2, 'R': 4, 'U': 1}
+LRD targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[0,7] t3=c2[7,9] t4=c3[7.55,10.05] t5=c4[5,8] t6=c5[6.05,8.05]
+   contacts t0-t1 t1-t2 t1-t3 t2-t3 t3-t4 t4-t5 t5-t6
+   ports D:t2 L:t0 R:t6  arm sizes {'L': 2, 'D': 1, 'R': 4}
+LUD targets t0=c0[5,7] t1=c1[6.05,8.05] t2=c2[0,7] t3=c2[7,12]
+   contacts t0-t1 t1-t2 t1-t3 t2-t3
+   ports D:t2 L:t0 U:t3  arm sizes {'L': 2, 'D': 1, 'U': 1}
+RUD targets t0=c2[0,7] t1=c2[7,12] t2=c3[6.05,8.05] t3=c4[5,7] t4=c5[6.05,8.05]
+   contacts t0-t1 t0-t2 t1-t2 t2-t3 t3-t4
+   ports D:t0 R:t4 U:t1  arm sizes {'D': 1, 'U': 1, 'R': 3}
+all 12 types are a path between their two ports, or a triangle with three paths to the three ports

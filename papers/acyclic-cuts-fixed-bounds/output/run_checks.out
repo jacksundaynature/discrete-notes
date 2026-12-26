@@ -1,0 +1,16 @@
+== check.py
+Lemma 3 (finite facts about the two small tournaments and the masks): all hold
+controls: one arc of F reversed: ['mask-row'] ; C transitive: ['C', 'C-neighbours'] ; two equal masks: ['masks']
+three tests for acyclic cuts, and condition (H), agree on 300 random tournaments
+reduction, no variable: 131 vertices, all acyclic cuts found (at most 134 partial cuts): 1 proper, as many as satisfying assignments
+reduction, x: 531 vertices, all acyclic cuts found (at most 533 partial cuts): 1 proper, as many as satisfying assignments
+reduction, one free variable: 437 vertices, all acyclic cuts found (at most 440 partial cuts): 2 proper, as many as satisfying assignments
+reduction, x and not x: 625 vertices, all acyclic cuts found (at most 626 partial cuts): 0 proper, as many as satisfying assignments
+reduction, three clauses on x, y: 1025 vertices, all acyclic cuts found (at most 1091 partial cuts): 1 proper, as many as satisfying assignments
+reduction, four clauses on x, y: 1119 vertices, all acyclic cuts found (at most 1317 partial cuts): 0 proper, as many as satisfying assignments
+control: without the reversed arcs from the last two triangles 4 proper cuts instead of 1
+control: with one profile for the anchors of colour 0, the first triangle of colour 0 is a side of a proper acyclic cut (not so with the original profiles)
+control: with one profile for the anchors of colour 1, the first triangle of colour 1 is a side of a proper acyclic cut (not so with the original profiles)
+Theorem 2: 1661 vertices, 32 proper cuts verified directly; 12 sampled guesses with real propagation (8 force something), all fail
+ALL ASSERTIONS HOLD
+ALL CHECKS PASSED

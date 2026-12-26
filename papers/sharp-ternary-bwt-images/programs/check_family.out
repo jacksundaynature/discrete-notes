@@ -1,0 +1,16 @@
+m= 2: length  8: built    1, bound   1; length  7: built    0, bound   0
+m= 3: length 12: built    1, bound   1; length 11: built    1, bound   1
+m= 4: length 16: built    2, bound   1; length 15: built    0, bound   0
+m= 5: length 20: built    3, bound   2; length 19: built    2, bound   1
+m= 6: length 24: built    4, bound   2; length 23: built    2, bound   1
+m= 7: length 28: built   10, bound   3; length 27: built    6, bound   1
+m= 8: length 32: built   14, bound   4; length 31: built    6, bound   2
+m= 9: length 36: built   22, bound   5; length 35: built    8, bound   2
+m=10: length 40: built   33, bound   7; length 39: built   16, bound   3
+m=11: length 44: built   50, bound   9; length 43: built   30, bound   4
+m=12: length 48: built   95, bound  12; length 47: built   47, bound   5
+m=13: length 52: built  154, bound  16; length 51: built   72, bound   7
+m=14: length 56: built  275, bound  21; length 55: built  146, bound   9
+m=15: length 60: built  403, bound  28; length 59: built  231, bound  12
+m=16: length 64: built  695, bound  37; length 63: built  344, bound  16
+control words with a cycle of f, none a single cycle: 63046

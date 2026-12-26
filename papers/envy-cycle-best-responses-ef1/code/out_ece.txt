@@ -1,0 +1,23 @@
+Standard | final allocations: 20 | possible bundles of the last agent: ['-', 'p', 's', 't', 'ts']
+   allocations giving her p: 1 | q and r in one other bundle in all of them: True
+   report [2, 0, 0, 1, 1] gives: ['s qr t p']
+Priority | final allocations: 8 | possible bundles of the last agent: ['-', 'p', 's', 't', 'ts']
+   allocations giving her p: 1 | q and r in one other bundle in all of them: True
+   report [0, 2, 0, 0, 1, 1] gives: ['d s qr t p']
+Preferred-Item | final allocations: 8 | possible bundles of the last agent: ['-', 'p', 's', 't', 'ts']
+   allocations giving her p: 1 | q and r in one other bundle in all of them: True
+   report [0, 2, 0, 0, 1, 1] gives: ['d s qr t p']
+reports whose outcome depends on which envy cycle is rotated first
+   Standard [1, 0, 0, 1, 0] ['s qr p t', 's qr t p']
+   Priority [1, 1, 0, 0, 1, 0] ['d s qr p t', 'd s qr t p']
+   Preferred-Item [1, 1, 0, 0, 1, 0] ['d s qr p t', 'd s qr t p']
+controls (the conclusion must fail)
+Standard, agent 3 bids 0 on p | final allocations: 26 | possible bundles of the last agent: ['-', 'p', 'ps', 'r', 's', 't']
+   allocations giving her p: 6 | q and r in one other bundle in all of them: False
+   report [1, 1, 2, 1, 0] gives: ['ps q t r']
+Priority, agent 4 bids 0 on p | final allocations: 11 | possible bundles of the last agent: ['-', 'p', 'pt', 'r', 's', 't']
+   allocations giving her p: 4 | q and r in one other bundle in all of them: False
+   report [0, 0, 1, 0, 0, 0] gives: ['d s q pt r']
+Preferred-Item, agent 4 bids 0 on p | final allocations: 24 | possible bundles of the last agent: ['-', 'p', 'pr', 'ps', 'pt', 'pts', 'r', 's', 't', 'ts']
+   allocations giving her p: 12 | q and r in one other bundle in all of them: False
+   report [0, 0, 1, 0, 0, 0] gives: ['d s q pt r']

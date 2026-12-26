@@ -1,0 +1,12 @@
+cores with 3 edges: 1, cases so far 1, failures 0
+cores with 4 edges: 1, cases so far 2, failures 0
+cores with 5 edges: 2, cases so far 4, failures 0
+cores with 6 edges: 5, cases so far 9, failures 0
+cores with 7 edges: 9, cases so far 18, failures 0
+cores with 8 edges: 22, cases so far 115, failures 0
+cores with 9 edges: 60, cases so far 1655, failures 0
+cores with 10 edges: 164, cases so far 11241, failures 0
+cores with 11 edges: 494, cases so far 42233, failures 0
+cores with 12 edges: 1624, cases so far 98042, failures 0
+cores with 13 edges: 5602, cases so far 150374, failures 0
+cores with 14 edges: 20600, cases so far 170974, failures 0

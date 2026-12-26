@@ -1,0 +1,3 @@
+DET 7 [(34, 13, 25, 'attained'), (32, 12, 12, 'attained'), (30, 12, 48, 'attained'), (28, 11, 35, 'attained'), (26, 10, 22, 'EXCLUDED')]
+DET 9 [(56, 17, 29, 'attained'), (54, 16, 4, 'EXCLUDED')]
+DET 13 [(116, 25, 37, 'attained'), (114, 25, 73, 'attained'), (112, 24, 24, 'attained'), (110, 24, 60, 'attained'), (108, 23, 11, 'EXCLUDED')]

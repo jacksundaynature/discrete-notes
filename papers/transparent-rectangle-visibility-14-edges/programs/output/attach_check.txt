@@ -1,0 +1,6 @@
+graphs checked 2000 {'tree': 460, 'cyclic': 1540} marked core vertices 1829 all visibility graphs equal G
+control (one rectangle moved) detected: True
+graphs checked 2000 {'tree': 469, 'cyclic': 1531} marked core vertices 1875 all visibility graphs equal G
+control (one rectangle moved) detected: True
+graphs checked 2000 {'tree': 497, 'cyclic': 1503} marked core vertices 1742 all visibility graphs equal G
+control (one rectangle moved) detected: True

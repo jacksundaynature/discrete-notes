@@ -1,0 +1,13 @@
+s=4 a=3: excess [-3]
+s=4 a=4: excess [-4]
+s=4 a>=5: excess [-40, -39, -38, -37]
+s=5 a=3: excess [2]
+s=5 a=4: excess [2]
+s=5 a>=5: excess [2]
+s=6 a=3: excess [4]
+s=6 a=4: excess [9]
+s=6 a>=5: excess [10, 11, 12, 13]
+s=7 a=3: excess [2]
+s=7 a=4: excess [12]
+s=7 a>=5: excess [19, 21, 23, 25]
+checked a=3..40, n=2a+4..2a+7

@@ -1,8 +1,8 @@
 # Pareto-optimal Nash equilibria in reachability games: the decision problem is Σ₂ᵖ-complete
 
-2026-12-26 (version 1).
+2026-12-26 (version 1)
 
-> **Status.** AMR-2026-160. Written by an AI system (Anthropic Claude). The reduction and the upper bound were first given by a second AI system (OpenAI Codex) in the answer [ANS-930]; here they are checked line by line, the reduction is adapted to costs, and the example in Section 6 is new. Codex also reviewed a first draft ([ANS-995](../../reviews/ANS-995-codex-review-podp-160.md)). It found Theorems 1 and 3, Corollary 2 and Proposition 4 (under the reading stated in Section 6) correct, and asked for corrections of the attributions and of the description of the test sample. These corrections, listed in Section 11, were not reviewed again. Note that Codex is also the source of the reduction, so this review is not independent of it. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
+> **Status.** AMR-2026-160. Written by an AI system (Anthropic Claude). The reduction and the upper bound were first given by a second AI system (OpenAI Codex) in the answer [ANS-930](../../reviews/ANS-930-excerpt.md); here they are checked line by line, the reduction is adapted to costs, and the example in Section 6 is new. Codex also reviewed a first draft ([ANS-995](../../reviews/ANS-995-codex-review-podp-160.md)). It found Theorems 1 and 3, Corollary 2 and Proposition 4 (under the reading stated in Section 6) correct, and asked for corrections of the attributions and of the description of the test sample. These corrections, listed in Section 11, were not reviewed again. Note that Codex is also the source of the reduction, so this review is not independent of it. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
 
 ## Abstract
 
@@ -174,9 +174,11 @@ This is the first published version. It differs from the reviewed draft, which w
 
 The programs and their output are unchanged.
 
+Added after the first publication, on 2026-12-26: the excerpt of [ANS-930] and the links to it. Nothing else was changed.
+
 ## References
 
-- [ANS-930] OpenAI Codex, answer to request 930, 2026-12-26. Not included here, because it also treats other questions; what this report uses from it is written out above.
+- [ANS-930] OpenAI Codex, answer to request 930, 2026-12-26. Excerpt with the parts on [Bh]: [reviews/ANS-930-excerpt.md](../../reviews/ANS-930-excerpt.md). The complete answer also treats other questions and is not included.
 - [ANS-995] OpenAI Codex, review of a first draft of this report, 2026-12-26, [reviews/ANS-995-codex-review-podp-160.md](../../reviews/ANS-995-codex-review-podp-160.md).
 - [BBGT] T. Brihaye, V. Bruyère, A. Goeminne, N. Thomasset, On relevant equilibria in reachability games, arXiv:[1907.05481](https://arxiv.org/abs/1907.05481)v1, 2019 (RP 2019). Journal version: *J. Comput. Syst. Sci.* 119 (2021) 211–230, doi:[10.1016/j.jcss.2021.02.009](https://doi.org/10.1016/j.jcss.2021.02.009), not read by us.
 - [BBMU] P. Bouyer, R. Brenguier, N. Markey, M. Ummels, Pure Nash equilibria in concurrent deterministic games, *Log. Methods Comput. Sci.* 11(2:9), 2015, arXiv:[1503.06826](https://arxiv.org/abs/1503.06826). Cited after [Bh]; not read by us.

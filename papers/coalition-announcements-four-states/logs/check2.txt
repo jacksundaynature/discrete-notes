@@ -1,0 +1,6 @@
+n=1 (models,state) pairs=1 counterexamples=0
+n=2 (models,state) pairs=16 counterexamples=0
+n=3 (models,state) pairs=375 counterexamples=0
+n=4 (models,state) pairs=13500 counterexamples=0
+control: model of arXiv:2612.30854, Definition 1: True
+control: seven-state model of zenodo 24914757: True

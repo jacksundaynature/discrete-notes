@@ -1,0 +1,1 @@
+control: broken type detected 30 of 30; failures with the intact type on the same inputs: 0

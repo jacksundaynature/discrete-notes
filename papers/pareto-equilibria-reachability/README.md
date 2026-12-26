@@ -16,7 +16,7 @@ Novelty is not claimed.
 | Theorem 3, membership | citation | arXiv:1907.05481v1: Theorem 5 and Proposition 6 for costs, Theorem 12 and Proposition 10 for gains | source statements: ANS-995; proofs: nobody |
 | Proposition 4 | proof | Section 6; tested by `check.py` | ANS-995 (Codex) |
 
-[ANS-995](../../reviews/ANS-995-codex-review-podp-160.md), by OpenAI Codex, reviewed a first draft. The corrections made after it were not reviewed again; they are listed in Section 11 of the paper. ANS-930, also by Codex, first gave the reduction and the upper bound. It is not a review of this report and is not included here, because it also treats other questions.
+[ANS-995](../../reviews/ANS-995-codex-review-podp-160.md), by OpenAI Codex, reviewed a first draft. The corrections made after it were not reviewed again; they are listed in Section 11 of the paper. [ANS-930](../../reviews/ANS-930-excerpt.md) (excerpt), also by Codex, first gave the reduction and the upper bound. It is not a review of this report. The complete answer also treats other questions and is not included.
 
 ## Reproduce
 

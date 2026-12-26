@@ -76,6 +76,8 @@ The upper bound in (b) uses a theorem of Glock, Kühn, Lo and Osthus on decompos
 
 Theorem 2 answers a question left open in [A] and [B]: what happens for error-detecting codes in cubic graphs if $`n`$ is not a multiple of 50. It also explains the case $`n=18`$, which needed a separate argument in [A].
 
+For $`d=3`$, connected cubic graphs with $`50t`$ vertices and error-detecting codes of $`36t=18\cdot50t/25`$ vertices, for every $`t\ge1`$, were given before this work by the project trureturing [T] (issue 19618, 20 October 2026); see also [A].
+
 ## 2 The slack as a sum
 
 Let $`G`$ be a graph with $`n`$ vertices and maximum degree at most $`\Delta`$, and let $`S`$ be a code. In the formulas for $`q`$ we write $`\Delta`$ for $`d`$. Let $`H`$ be the subgraph induced by $`S`$, and
@@ -389,9 +391,11 @@ On 2026-12-24 we searched issues, pull requests and code on GitHub, DataCite (wh
 - [JS1] D. C. Jean, S. J. Seo, Fault-tolerant identifying codes in special classes of graphs, arXiv:2112.01685 (2021).
 - [JS2] D. C. Jean, S. J. Seo, Optimal error-detection system for identifying codes, arXiv:2208.06052v1 (2022).
 - [JS3] D. C. Jean, S. J. Seo, Error-correcting identifying codes, arXiv:2204.11362 (2022).
+- [T] trureturing, A connected cubic counterexample to Jean–Seo Conjecture 1, October 2026. Issue: <https://github.com/the-omega-institute/trureturing/issues/19618>.
 
 ## Changes
 
+- 2026-12-26 (no new version): added the earlier work of trureturing on the case $`d=3`$ of error-detecting codes.
 - 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-794](../../reviews/ANS-794-codex-audit-055.md)): two repairs in proofs. In the proof of the lower bound in Theorem 8 (b) the case of a small $`s`$ was not excluded; the argument of the report is quoted after the proof. In Section 7 the reason given for $`X\ge0`$ was false for even $`d`$, where the slack 1 can occur; the reason is corrected. The statements of all theorems are unchanged.
 - 2026-12-25 (version 3): the Lean proof now also covers the first table of Theorem 3 and the cases $`n=4,6`$ in the column "Small $`n`$" of Theorem 2; the passages on Lean were updated. The theorems, the proofs in the text, the programs and the data are unchanged.
 - 2026-12-24 (version 2): Theorem 3 for all $`n`$; Theorems 7 and 8 and Sections 6 to 8, which answer two questions that version 1 left open in its Section 8; new programs; a Lean proof of Theorem 1 (a) and of the main rows of Theorem 2. The later sections were renumbered.

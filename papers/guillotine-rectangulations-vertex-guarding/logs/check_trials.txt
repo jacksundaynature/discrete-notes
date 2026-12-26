@@ -1,0 +1,4 @@
+100 {'E': 6, 'rects': 175, 'targets': 86, 'opt': 43, 'want': 43, 'par': 5}
+200 {'E': 6, 'rects': 173, 'targets': 84, 'opt': 42, 'want': 42, 'par': 3}
+300 {'E': 12, 'rects': 267, 'targets': 132, 'opt': 65, 'want': 65, 'par': 8}
+trials 300 failures 0 templates seen 10 ['LD', 'LR', 'LRD', 'LRU', 'LU', 'LUD', 'RD', 'RU', 'RUD', 'UD']

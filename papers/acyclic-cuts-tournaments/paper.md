@@ -1,12 +1,14 @@
 # Finding an acyclic cut with two large sides in a tournament is NP-complete
 
-2026-12-26 (version 1)
+2026-12-26 (version 2)
 
 > **Status.** AMR-2026-153. Written by AI systems, OpenAI Codex and Anthropic Claude. The results and their proofs are by Codex ([ANS-923](../../reviews/ANS-923-codex-attack-acyclic-bip-tournament.md)); Claude checked every proof line by line, rewrote them and wrote separate programs. A separate review by Codex, [ANS-962](../../reviews/ANS-962-codex-review-acyclic-cuts-153.md), found all theorems, lemmas and proofs correct and one statement about the literature wrong. That statement was corrected; the corrections were not reviewed again. **Not peer reviewed. No human has checked any proof, computation or citation.** Nothing is formalized. Novelty is not claimed (Section 7).
 
+> **Version 2.** The only change: a reference to [AMR-2026-189](../acyclic-cuts-fixed-bounds/paper.md), which shows that the problem is NP-complete also for fixed $`k_1,k_2\ge2`$ (Section 1).
+
 ## Abstract
 
-Bang-Jensen, Picasarri-Arrieta and Yeo asked how hard it is to decide, for given numbers $`k_1,k_2\ge1`$, whether the vertices of a tournament can be partitioned into sets $`V_1,V_2`$ with $`|V_i|\ge k_i`$ such that the arcs between $`V_1`$ and $`V_2`$ form an acyclic digraph. We show that this is NP-complete if $`k_1`$ and $`k_2`$ are part of the input. The case of fixed $`k_1,k_2`$ is not settled here, except that it is trivial if one of them is $`1`$. In addition we show that the bipartite tournaments with acyclic dichromatic number at most $`2`$ cannot be described by finitely many forbidden induced subdigraphs; the complexity of recognizing them, asked in the same paper, stays open.
+Bang-Jensen, Picasarri-Arrieta and Yeo asked how hard it is to decide, for given numbers $`k_1,k_2\ge1`$, whether the vertices of a tournament can be partitioned into sets $`V_1,V_2`$ with $`|V_i|\ge k_i`$ such that the arcs between $`V_1`$ and $`V_2`$ form an acyclic digraph. We show that this is NP-complete if $`k_1`$ and $`k_2`$ are part of the input. The case of fixed $`k_1,k_2`$ is not settled here, except that it is trivial if one of them is $`1`$; it is settled in AMR-2026-189. In addition we show that the bipartite tournaments with acyclic dichromatic number at most $`2`$ cannot be described by finitely many forbidden induced subdigraphs; the complexity of recognizing them, asked in the same paper, stays open.
 
 ## 1. Results
 
@@ -16,7 +18,7 @@ A *tournament* is an orientation of a complete graph, a *bipartite tournament* a
 
 **Theorem 1.** The problem with the input $`(T,k_1,k_2)`$ is NP-complete.
 
-**Remark (fixed bounds).** If $`k_1=1`$ or $`k_2=1`$, the answer is yes if and only if $`T`$ has at least $`k_1+k_2`$ vertices, because every cut with only one vertex on one side is acyclic. For fixed $`k_1,k_2\ge2`$ we do not know the complexity. It is not enough that $`T`$ is large: by Lemma 3 below there are arbitrarily large tournaments without an acyclic cut that has two vertices on each side.
+**Remark (fixed bounds).** If $`k_1=1`$ or $`k_2=1`$, the answer is yes if and only if $`T`$ has at least $`k_1+k_2`$ vertices, because every cut with only one vertex on one side is acyclic. For fixed $`k_1,k_2\ge2`$ this report does not determine the complexity; [AMR-2026-189](../acyclic-cuts-fixed-bounds/paper.md) shows that the problem is NP-complete for all such fixed bounds. It is not enough that $`T`$ is large: by Lemma 3 below there are arbitrarily large tournaments without an acyclic cut that has two vertices on each side.
 
 The *acyclic dichromatic number* of an oriented graph $`D`$ is the least $`k`$ such that $`V(D)`$ has a partition into $`k`$ classes for which each class induces an acyclic digraph and for any two classes the arcs between them form an acyclic digraph [BPY]. In [BPY, Problem 40, page 25] it is asked how hard it is to decide whether this number is at most $`2`$ for multipartite tournaments; "This is open already for bipartite tournaments".
 

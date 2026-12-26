@@ -1,0 +1,5 @@
+C_n^1, n<=11: all lengths checked
+C_n^2, n<=11: all lengths checked
+C_n^3, n<=11: all lengths checked
+random connected proper circular-arc graphs: 400, cycles checked in all: 54123
+control rejected: True

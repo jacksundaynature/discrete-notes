@@ -1,0 +1,10 @@
+Lemma 5, all words with t<=15: 55382 corrected (10152 without enough ones), most events 4 (2s)
+Lemma 7, all 196605 words with n<=16; largest cycle numbers [1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8] (8s)
+control: the constant word of length 50 has 50 fixed points
+m=    20 n=    80 K=3: events in Lemma 5: 0, cycles of f before correction: 0; rounds 2, most cycles before a repair 2, exchanges undone 2, distance to target 4; cycles of the unrepaired target 3 (8s)
+m=    60 n=   240 K=4: events in Lemma 5: 2, cycles of f before correction: 2; rounds 2, most cycles before a repair 3, exchanges undone 2, distance to target 4; cycles of the unrepaired target 3 (8s)
+m=   250 n=  1000 K=4: events in Lemma 5: 0, cycles of f before correction: 0; rounds 4, most cycles before a repair 6, exchanges undone 9, distance to target 18; cycles of the unrepaired target 8 (8s)
+m=  1000 n=  4000 K=5: events in Lemma 5: 0, cycles of f before correction: 0; rounds 6, most cycles before a repair 9, exchanges undone 20, distance to target 36; cycles of the unrepaired target 7 (8s)
+m=  4000 n= 16000 K=5: events in Lemma 5: 1, cycles of f before correction: 1; rounds 6, most cycles before a repair 7, exchanges undone 22, distance to target 44; cycles of the unrepaired target 7 (9s)
+m= 10000 n= 40000 K=6: events in Lemma 5: 0, cycles of f before correction: 0; rounds 8, most cycles before a repair 8, exchanges undone 39, distance to target 74; cycles of the unrepaired target 10 (11s)
+control: 112 of 200 random words with t=724, N=447 have a cycle of f before correction

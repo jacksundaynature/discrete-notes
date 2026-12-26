@@ -1,0 +1,5 @@
+copies=1 n=13 m=12 s=0 4(n-s)-3m=16
+copies=2 n=22 m=24 s=0 4(n-s)-3m=16
+copies=3 n=31 m=36 s=4 4(n-s)-3m=0
+copies=4 n=40 m=48 s=4 4(n-s)-3m=0
+planted crown detected

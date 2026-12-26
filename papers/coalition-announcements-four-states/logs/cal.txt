@@ -1,0 +1,5 @@
+n=1 pointed models (connected, contracted)=1 counterexamples=0 first=None  0s
+n=2 pointed models (connected, contracted)=6 counterexamples=0 first=None  0s
+n=3 pointed models (connected, contracted)=54 counterexamples=0 first=None  0s
+n=4 pointed models (connected, contracted)=668 counterexamples=0 first=None  0s
+n=5 pointed models (connected, contracted)=9005 counterexamples=12 first=(((0, 1, 1, 0, 0), (0, 0, 1, 1, 2), (0, 1, 0, 1, 0)), 0, [0, 1, 2, 3])  6s

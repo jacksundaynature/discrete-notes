@@ -1,0 +1,5 @@
+'AffineTripleArray.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTripleArray.corollary_2_hypergraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTripleArray.corollary_2_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTripleArray.array_isTripleArray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTripleArray.no_solution_two' depends on axioms: [propext, Classical.choice, Quot.sound]

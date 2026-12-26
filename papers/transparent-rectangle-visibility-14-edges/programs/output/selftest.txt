@@ -1,0 +1,14 @@
+tests agree on 33867 labelled graphs, disagreements 0
+interval graphs on 1 vertices (unlabelled): 1
+interval graphs on 2 vertices (unlabelled): 2
+interval graphs on 3 vertices (unlabelled): 4
+interval graphs on 4 vertices (unlabelled): 10
+interval graphs on 5 vertices (unlabelled): 27
+interval graphs on 6 vertices (unlabelled): 92
+interval graphs on 7 vertices (unlabelled): 369
+K_{2,6}: TRVG (tries 3)
+K_{3,3}: TRVG (tries 6)
+K_{3,4}: TRVG (tries 22)
+K_{3,5}: not TRVG (tries 16432)
+K_{4,4}: not TRVG (tries 32816)
+K_{3,6}: not TRVG (tries 131120)

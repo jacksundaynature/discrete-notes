@@ -1,0 +1,12 @@
+utilities from the definition agree with the formula in 100 random partitions of a game with 131 agents
+q=1 m=1: 1 classes with and 0 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0
+q=1 m=2: 1 classes with and 0 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0
+q=1 m=3: 1 classes with and 0 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0
+q=1 m=4: 1 classes with and 0 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0
+q=2 m=2: 1 classes with and 0 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0
+q=2 m=3: 2 classes with and 2 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0; least (n+1)(log T - log optimum) 198.91
+q=2 m=4: 11 classes with and 12 without an exact cover; wrong decisions 0; optimum above T with a cover 0; optimum of another form 0; least (n+1)(log T - log optimum) 199.02
+q=3 m=4, 4 chosen families: 1 with and 3 without; wrong decisions 0; optimum above T with a cover 0; other form 0; least gap 199.02
+control B=40, n+1=4000m(B+30), q=2 m=3: 2 with and 2 without; wrong decisions 2; optimum above T with a cover 2; optimum of another form 4
+control B=27000, n+1=m(B+30)+3, q=2 m=3: 2 with and 2 without; wrong decisions 2; optimum above T with a cover 2; optimum of another form 4
+ALL OK

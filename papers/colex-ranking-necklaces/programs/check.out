@@ -1,0 +1,7 @@
+k=2 n<=10: 3252 counts compared, 0 mismatches (171s)
+k=3 n<=6: 1740 counts compared, 0 mismatches (175s)
+k=4 n<=5: 1414 counts compared, 0 mismatches (177s)
+colex rank/unrank, k=2 n=9: 60 necklaces, 0 failures (179s)
+colex rank/unrank, k=3 n=6: 130 necklaces, 0 failures (184s)
+colex rank/unrank, k=4 n=4: 70 necklaces, 0 failures (185s)
+control (a gap may end inside a comparison block): 134 mismatches, expected > 0

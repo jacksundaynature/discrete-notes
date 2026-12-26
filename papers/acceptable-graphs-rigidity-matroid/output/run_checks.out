@@ -1,0 +1,13 @@
+ok   verify: same as output/verify.txt
+ok   certificate_T: same as output/certificate_T.txt
+ok   seven: same as output/seven.txt
+ok   even: same as output/even.txt
+ok   search: same as output/search.txt
+ok   H8: d=2 n=8 edges=13 basis=True circuits=True isomorphic swaps=0/195
+ok   H9: d=2 n=9 edges=15 basis=True circuits=True isomorphic swaps=0/315
+ok   H11: d=2 n=11 edges=19 basis=True circuits=True isomorphic swaps=0/684
+ok   control H8 with xy moved: d=2 n=8 edges=13 basis=True circuits=False
+ok   certificate_T: ok
+ok   seven: ok
+ok   table of Section 5
+run_checks: ALL CHECKS PASSED
