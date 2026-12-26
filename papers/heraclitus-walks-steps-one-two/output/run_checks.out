@@ -1,0 +1,10 @@
+== verify.py 16 6000
+exhaustive M=16: sets 16384, failures 0 []
+random: sets 6000, failures 0 []
+S={1,2,4k}, k=2..100: walks or extreme values that differ from the formulas: 0
+t=4 witness [1, 4, 9, 10]
+Prop 3, t=3..60: sets that unexpectedly keep the block property: []
+control A (2 not in S, max<=12): rejected 264 of 1024
+control B (one term damaged): rejected 200 of 200
+ERRORS: 0
+ALL CHECKS PASSED

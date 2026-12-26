@@ -1,0 +1,9 @@
+sector 0 base (2, 1) J 2 covered True
+sector 1 base (2, 1) J 3 covered True
+sector 2 base (4, 3) J 3 covered True
+sector 3 base (4, 3) J 4 covered True
+sector 4 base (6, 5) J 4 covered True
+sector 5 base (6, 5) J 5 covered True
+sector 6 base (8, 7) J 5 covered True
+sector 7 base (8, 7) J 6 covered True
+all True

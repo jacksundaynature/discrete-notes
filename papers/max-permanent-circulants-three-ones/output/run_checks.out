@@ -1,0 +1,40 @@
+== certificates.py
+1. Lemma 4
+   ok (integers for 7<=m<400, scalar bounds for m>=11)
+2. the majorant g (method of ANS-722: stationary points and rational logarithms)
+   g(t)-log(9t)/2 > 19/10000 on (0,1]; mean 11951459/32805000; enough for n >= 39; control fails as it should
+3. Mahler measures: R=product of the Q_a, integer coefficients; M(R)^(2^J) <= 2-norm of the J-th Graeffe iterate
+   norm  9 v=(3,0): eps(v)=1: R=[2, 3, 3, 1] n>=19; eps(v)=-1: R=[0, 3, 3, 1] n>=173; both: n>=173
+   norm 12 v=(2,2): eps(v)=1: R=[-1, 0, 1, 2, 1] n>=25; eps(v)=-1: R=[1, 0, 1, -2, 1] n>=220; both: n>=220
+   norm 13 v=(3,1): eps(v)=1: R=[1, 1, 0, 0, 1] n>=78; eps(v)=-1: R=[-1, 1, 0, 0, 1] n>=58; both: n>=78
+   norm 16 v=(4,0): eps(v)=1: R=[0, 4, -2, 0, 1] n>=98; eps(v)=-1: R=[2, 4, 2, 0, 1] n>=47; both: n>=98
+   norm 19 v=(3,2): eps(v)=1: R=[1, 0, 1, 0, 0, 1] n>=107; eps(v)=-1: R=[-1, 0, 1, 0, 0, -1] n>=59; both: n>=107
+   norm 21 v=(4,1): eps(v)=1: R=[1, 1, 0, 0, 0, 1] n>=42; eps(v)=-1: R=[-1, 1, 0, 0, 0, -1] n>=108; both: n>=108
+   norm 25 v=(5,0): eps(v)=1: R=[2, 5, 10, 10, 5, 1] n>=82; eps(v)=-1: R=[0, 5, -10, 10, -5, 1] n>=69; both: n>=82
+certificates ok
+== finite.py
+minimum norm: number of lattices {9: 874, 12: 865, 13: 1715, 16: 853, 19: 1679, 21: 1661, 25: 826, 26: 136} (26 stands for >=27)
+lattices 8609, all below p_n; largest ratio 14/15 (up to 10^-15) at n=9, basis (3,0),(0,3)
+control: support {0,1,2}, n=20, is above p_n
+== small.py
+n=7 maximum=24 m0=7
+n=8 maximum=33 m0=8
+n=9 maximum=45 m0=9
+n=10 maximum=65 m0=10
+n=11 maximum=91 m0=11
+n=12 maximum=129 m0=12
+n=13 maximum=185 m0=13
+n=14 maximum=576 m0=7
+n=15 maximum=379 m0=15
+n=16 maximum=1089 m0=8
+n=17 maximum=785 m0=17
+n=18 maximum=2025 m0=9
+groups: supports 1074 all agree with Theorem 1 and Corollary 2
+lattices: 97 with n<=16; permanent = half the sum of the |D|, equality with p_n exactly for norm 7
+----
+ok   certificates ok
+ok   lattices 8609, all below p_n; largest ratio 14/15
+ok   control: support {0,1,2}, n=20, is above p_n
+ok   groups: supports 1074 all agree with Theorem 1 and Corollary 2
+ok   lattices: 97 with n<=16; permanent = half the sum of the |D|
+ALL CHECKS PASSED

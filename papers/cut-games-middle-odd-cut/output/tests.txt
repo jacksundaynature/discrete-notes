@@ -1,0 +1,3 @@
+(a) points 40133 uncovered 0
+(b) sequences compared with the definition 148 of which with extra cuts 74 mismatches 0
+(c) controls 427 accepted 0

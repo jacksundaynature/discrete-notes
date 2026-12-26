@@ -1,0 +1,1 @@
+records by range {'10x': 7, '6x': 1, '36x-4d+6': 4, '18x': 15, 'other': 105} bad 0
