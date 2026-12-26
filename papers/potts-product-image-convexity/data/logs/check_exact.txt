@@ -1,0 +1,16 @@
+A q=3 edges checked 1575
+B q>=4, 0<beta<1 faces checked 120
+C beta=0 faces checked 15
+D support patterns on the face 87
+E field comparisons 210
+F example d=2 Phi=(-2, 1, 1, 1) z=(1/3, 2/9, 2/9, 2/9)
+F example d=3 Phi=(-2, 2, 1, 1) z=(3/8, 1/8, 1/4, 1/4)
+F example d=4 Phi=(-2, 4, 1, 1) z=(2/5, 1/15, 4/15, 4/15)
+F example d=5 Phi=(-2, 8, 1, 1) z=(12/29, 1/29, 8/29, 8/29)
+F example d=6 Phi=(-2, 16, 1, 1) z=(8/19, 1/57, 16/57, 16/57)
+F example d=7 Phi=(-2, 32, 1, 1) z=(48/113, 1/113, 32/113, 32/113)
+F example d=8 Phi=(-2, 64, 1, 1) z=(32/75, 1/225, 64/225, 64/225)
+F support patterns inside the face 42
+control q=2 (constant word IS the minimum): True
+control non-consecutive pair is not an edge: True
+FAILURES 0

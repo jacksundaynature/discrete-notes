@@ -376,6 +376,8 @@ The conjecture is Conjecture 1 in [G]. We read the author's manuscript in full. 
 
 On 2026-12-24 we made nine web searches with combinations of "Goddard", "mistilings", "clumsy packing", "straight tromino", "minimum density", "maximal packing" and "24/41". We also searched the full text of [WAU] and of the arXiv version of [MOS] (2203.06675) for the conjecture. ANS-403 lists further searches, in web indexes and on GitHub, for the counterexample, and ANS-467 lists two for the value. For $`m=4`$ we made no web searches of our own; ANS-481 lists those of the reviewer, with terms such as "mistiling" and "8/17". These searches found neither the value $`24/41`$, nor an earlier counterexample, nor an improvement of $`6/11`$, nor a proof for $`m=4`$. These searches were not exhaustive. In particular, the bachelor's thesis of S. Walzer, *Clumsy packings in the grid* (Karlsruhe, 2012), is close to the subject, and we could not obtain it. We therefore do not claim that the results are new.
 
+*Added on 2026-12-26.* A public repository by S. S. Lo [L], created on 2026-12-23, before the first version of this report was published, contains a counterexample to the conjecture for $`m=3`$: a periodic maximal packing of density $`35/59=0.5932\ldots`$. We checked this packing with a separate program. The repository also states the lower bound $`16053/28000=0.5733\ldots`$ for the density, which we did not check. It does not contain the value $`24/41`$. The searches above did not find it; it was found in the audit [ANS-787](../../reviews/ANS-787-codex-audit-037.md).
+
 ## 11 A formal proof in Lean
 
 The folder `lean` contains Lean 4 proofs of Theorem 1 (both packings) and of Theorem 4 (b), in the file `MaximalBarPackings.lean`, and of the lower bound $`27/47`$ of Section 7, in the file `LowerBound2747.lean`, with a common README and checksums. The files use no `sorry` and no `native_decide`, and their theorems depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The definitions of bars, packings, maximality, periodicity and density are copied without change from the Lean files of AMR-2026-037, so that the statements have the same form as the theorem there on the packings of density $`2m/(m^2+1)`$.
@@ -415,12 +417,14 @@ An earlier draft, reviewed in [ANS-415](../../reviews/ANS-415-codex-paper020.md)
 ## References
 
 - [G] W. Goddard, Mistilings with dominoes, *Discrete Mathematics* 137 (1995), 361–365. Author's manuscript: <https://people.computing.clemson.edu/~goddard/papers/dominoMistiling.pdf>.
+- [L] S. S. Lo, jammed-trominoes, repository on GitHub, 2026. <https://github.com/saliou33/jammed-trominoes>.
 - [MOS] Miller, O'Connor and Shank, Clumsy packing of polyominoes in finite space, 2024. <https://journals.calstate.edu/pump/article/download/3638/3429/>.
 - [T] C. Tompkins, problem in the booklet of the 2023 Emléktábla workshop, page 23 of the file. <https://users.renyi.hu/~emlektab/Eml%C3%A9kt%C3%A1bla14%281%29.pdf>. Cited as found by the reviewer.
 - [WAU] S. Walzer, M. Axenovich, T. Ueckerdt, Packing polyominoes clumsily, *Computational Geometry* (2014). <https://doi.org/10.1016/j.comgeo.2013.08.011>.
 
 ## Changes
 
+- 2026-12-26 (addition, no new version): the paragraph on the repository [L] in Section 10. The theorems and their proofs are unchanged.
 - 2026-12-25 (version 3): a Lean proof of the lower bound $`27/47`$ of Section 7 (`lean/LowerBound2747.lean`), described in Section 11; the open problem on a formal proof updated accordingly. The theorems and their proofs are unchanged.
 - 2026-12-25 (version 2): a Lean proof of Theorem 1 and of Theorem 4 (b) (folder `lean`, new Section 11); the open problem on a formal proof restricted to the lower bounds; Sections 11 and 12 renumbered as 12 and 13. The theorems and their proofs are unchanged.
 - 2026-12-24 (version 1): first version.

@@ -312,7 +312,7 @@ For $`m=3`$ this method with $`3\times4`$ windows gave, in floating-point arithm
 
 ## 8 The programs and their results
 
-All programs use the Python standard library and integers or exact fractions only. The times were measured on an Apple M4 Max.
+All programs use the Python standard library. All checks on which a proof depends use integers or exact fractions; the generation of examples and the diagnostic output also use floating-point arithmetic. The times were measured on an Apple M4 Max.
 
 | Check | Program | Result | Time |
 |---|---|---|---|
@@ -392,3 +392,4 @@ On 2026-12-24 we made six web searches for a proof for some $`m\ge5`$ or for gen
 - 2026-12-24 (version 2): Lean files for Theorem A (a) and Section 3; the statements about them in the status note, in Sections 11 and 12, and in `README.md`.
 - 2026-12-25 (version 3): Lean proof of Proposition 8 and Theorem B for $`m=4`$ (`lean/TheoremB4/`); the statements about it in the status note, in Sections 7, 8, 11 and 12, and in `README.md`.
 - 2026-12-26 (version 4): Lean proof of Theorem A (b) for $`m\ge5`$ (`lean/TheoremA5/`); the statements about it in the status note, in Sections 1, 6, 8, 11 and 12, in `README.md` and in `lean/README.md`. After the review ANS-689 the statements about that review were added, and `lean/TheoremA5/check_tables.py` and `lean/TheoremA5/README.md` were corrected as the review asked, and the statements about the second build were added; these changes were not reviewed. The Lean files were not changed.
+- 2026-12-26 (correction, no new version): the sentence on the arithmetic of the programs in Section 8, after an audit by OpenAI Codex ([ANS-787](../../reviews/ANS-787-codex-audit-037.md)). It said that all programs use integers or exact fractions only. No program changed.

@@ -1,0 +1,13 @@
+n=1 m=2 graphs=1 treewidth+1=1 pathwidth+1=1 treedepth+1=1 treewidth-failures=0 of-which-edgeless=0
+n=2 m=2 graphs=2 treewidth+1=2 pathwidth+1=2 treedepth+1=2 treewidth-failures=0 of-which-edgeless=0
+n=3 m=2 graphs=4 treewidth+1=4 pathwidth+1=4 treedepth+1=4 treewidth-failures=0 of-which-edgeless=0
+n=4 m=2 graphs=11 treewidth+1=11 pathwidth+1=11 treedepth+1=11 treewidth-failures=0 of-which-edgeless=0
+n=5 m=2 graphs=34 treewidth+1=34 pathwidth+1=34 treedepth+1=skipped treewidth-failures=0 of-which-edgeless=0
+n=6 m=2 graphs=156 treewidth+1=156 pathwidth+1=156 treedepth+1=skipped treewidth-failures=0 of-which-edgeless=0
+n=1 m=1 graphs=1 treewidth+1=0 pathwidth+1=0 treedepth+1=0 treewidth-failures=1 of-which-edgeless=1
+n=2 m=1 graphs=2 treewidth+1=1 pathwidth+1=1 treedepth+1=2 treewidth-failures=1 of-which-edgeless=1
+n=3 m=1 graphs=4 treewidth+1=3 pathwidth+1=4 treedepth+1=4 treewidth-failures=1 of-which-edgeless=1
+n=4 m=1 graphs=11 treewidth+1=10 pathwidth+1=11 treedepth+1=11 treewidth-failures=1 of-which-edgeless=1
+n=5 m=1 graphs=34 treewidth+1=33 pathwidth+1=34 treedepth+1=34 treewidth-failures=1 of-which-edgeless=1
+n=6 m=1 graphs=156 treewidth+1=155 pathwidth+1=156 treedepth+1=156 treewidth-failures=1 of-which-edgeless=1
+run_checks: ALL CHECKS PASSED

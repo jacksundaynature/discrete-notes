@@ -1,0 +1,38 @@
+q=3: random points of the hull (expect ~0)
+2 0.1 max residual 1.8e-08
+2 0.5 max residual 7.5e-09
+2 0.9 max residual 5.1e-10
+3 0.1 max residual 1.4e-08
+3 0.5 max residual 3.1e-09
+3 0.9 max residual 6.5e-10
+4 0.1 max residual 7.1e-08
+4 0.5 max residual 1.4e-08
+4 0.9 max residual 5.9e-10
+5 0.1 max residual 6.3e-08
+5 0.5 max residual 3.7e-09
+5 0.9 max residual 3.2e-10
+q>=4: centre of the triangle face (expect bounded away from 0); control = point on an edge of the face (expect ~0)
+4 2 0.0 diameter 7.1e-01 centre 3.83e-02 edge 5.2e-09
+4 2 0.1 diameter 5.8e-01 centre 2.55e-02 edge 4.2e-09
+4 2 0.5 diameter 2.4e-01 centre 3.98e-03 edge 9.2e-10
+4 2 0.9 diameter 3.7e-02 centre 9.09e-05 edge 9.5e-10
+4 3 0.1 diameter 6.0e-01 centre 5.64e-03 edge 5.5e-09
+4 3 0.5 diameter 2.6e-01 centre 3.74e-03 edge 1.6e-09
+4 3 0.9 diameter 3.8e-02 centre 9.22e-05 edge 9.3e-10
+4 4 0.1 diameter 6.1e-01 centre 5.77e-04 edge 6.0e-08
+4 4 0.5 diameter 2.7e-01 centre 2.70e-03 edge 2.0e-09
+4 4 0.9 diameter 3.9e-02 centre 9.31e-05 edge 4.2e-10
+5 2 0.0 diameter 4.7e-01 centre 2.75e-02 edge 3.5e-09
+5 2 0.1 diameter 4.0e-01 centre 1.93e-02 edge 2.5e-09
+5 2 0.5 diameter 1.8e-01 centre 3.54e-03 edge 5.5e-10
+5 2 0.9 diameter 2.9e-02 centre 9.00e-05 edge 3.7e-08
+5 3 0.0 diameter 7.1e-01 centre 3.83e-02 edge 5.2e-09
+5 3 0.1 diameter 4.1e-01 centre 3.54e-03 edge 5.5e-09
+5 3 0.5 diameter 1.9e-01 centre 3.02e-03 edge 2.1e-09
+5 3 0.9 diameter 3.0e-02 centre 9.03e-05 edge 5.7e-10
+beta=0, d>=q-1: explicit construction, max error over random targets
+3 2 5.6e-16
+4 3 4.4e-16
+4 5 3.3e-16
+5 4 4.4e-16
+6 9 1.2e-15
