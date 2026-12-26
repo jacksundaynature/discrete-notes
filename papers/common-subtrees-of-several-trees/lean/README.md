@@ -1,5 +1,7 @@
 # Lean proof of Lemmas 1, 2, 4, Propositions 3, 5, 6, 7, Theorems 1, 2, 3 and Section 7
 
+This folder has five Lean files: `SeveralTrees.lean` (versions 1 to 5), and `MkBasic.lean`, `Thm2Order.lean`, `Thm3LogLog.lean` and `Thm2Const.lean` (version 6), which import it, directly or through each other, and prove the last sentences of Theorems 2 and 3 (see *The files of version 6* below). `SeveralTrees.lean` is unchanged in version 6.
+
 `SeveralTrees.lean` is a Lean 4 proof of ten results of the report (`../paper.md`, Sections 1 to 6) and of Section 7:
 
 - Lemma 1: if the caterpillar and r plane trees agree on Z, then Z is a union of at most r + 1 chains;
@@ -14,13 +16,13 @@
 - Theorem 2: mast_k(n) = Θ_k(G_(k−1)(n)), and mast_k(n) = Θ_k(L^(2/k)) for even k and Θ_k((L / log L)^(2/(k−1))) for odd k ≥ 3, stated as inequalities in the same way as Theorem 1;
 - Section 7 (three trees): mast_3(n) ≤ 3(h + 1) for n ≤ h^h; the two trees A and B of V_2(h) described by the first position δ in which two words differ; A and B alone agree on the 2^h words over two letters; and the statements for k = 3 (the order L / log L of mast_3(n), the case with a caterpillar, and log M_3(m) = O(m log m)).
 
-Version 1 of the file had Lemmas 1 and 2 and Proposition 3. Version 2 adds Lemma 4 and Proposition 5. Version 3 adds Theorem 1, with a copy of the Erdős–Szekeres theorem from Mathlib (see below), and a proof that the function `G` used there is G_r(n) of the report, where the caterpillar may have any leaf order (`Gc_eq`). Version 4 adds Section 5 (Propositions 6 and 7), Theorem 3 and Theorem 2. (In a first, unpublished build of version 4, `Mk` did not exclude n = 0, which made `thm3` trivial; the condition n ≥ 1 was added before publication.) Version 5 adds Section 7. Each version adds its parts at the end; the earlier parts are unchanged, except that version 3 adds four `import` lines at the top.
+Version 1 of the file had Lemmas 1 and 2 and Proposition 3. Version 2 adds Lemma 4 and Proposition 5. Version 3 adds Theorem 1, with a copy of the Erdős–Szekeres theorem from Mathlib (see below), and a proof that the function `G` used there is G_r(n) of the report, where the caterpillar may have any leaf order (`Gc_eq`). Version 4 adds Section 5 (Propositions 6 and 7), Theorem 3 and Theorem 2. (In a first, unpublished build of version 4, `Mk` did not exclude n = 0, which made `thm3` trivial; the condition n ≥ 1 was added before publication.) Version 5 adds Section 7. Each version up to 5 adds its parts at the end; the earlier parts are unchanged, except that version 3 adds four `import` lines at the top.
 
-Status: the definitions and statements of version 4 were compared with the report in ANS-670 (`../../../reviews/ANS-670-codex-mast-lean-faithfulness.md`), which found them faithful; the reviewer did not compile the file, the proofs of version 3 were not reviewed, and the part of version 5 was not reviewed. The file of version 5 was compiled twice by Claude (the whole file).
+Status: the definitions and statements of version 4 were compared with the report in ANS-670 (`../../../reviews/ANS-670-codex-mast-lean-faithfulness.md`), which found them faithful; the reviewer did not compile the file, the proofs of version 3 were not reviewed, and the part of version 5 was not reviewed. The file of version 5 was compiled twice by Claude (the whole file). The four files of version 6 were compiled twice by Claude. ANS-698 (`../../../reviews/ANS-698-codex-052-lean-v6.md`) compared seven statements of `Thm2Order.lean` and `Thm3LogLog.lean` with the report and found them adequate; the reviewer did not compile the files. `Thm2Const.lean` was added after ANS-698; ANS-706 (`../../../reviews/ANS-706-codex-052-thm2const.md`) compared its four theorems with the report and found them adequate, also without compiling.
 
 The file has no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of the file).
 
-The other results of the report are not in the file: the last sentence of Theorem 3 (log log M_k(m) = O(k log(km))), and the equivalent form of Theorem 2 for log M_k(m) (the order m^(k/2), or m^((k−1)/2) log m). The upper half of that equivalent form follows from Theorem 3, but it is not stated in the file (for k = 3 it is `sec7_Mk`).
+Two results of the report are not in `SeveralTrees.lean`: the last sentence of Theorem 3 (log log M_k(m) = O(k log(km))), and the equivalent form of Theorem 2 for log M_k(m) (the order m^(k/2), or m^((k−1)/2) log m). Version 6 proves them in separate files (`Thm3LogLog.lean`, and `Thm2Order.lean` and `Thm2Const.lean`).
 
 Of Section 7, two parts are not formalized as they are written. The upper bound is proved through Proposition 3 (`prop3`, `G_upper`), not by the four cases of the report; the description of A and B by δ (`sec7_A`, `sec7_B`) is proved, but the four cases that use it are not. The paragraph on the lower bound is an explanation with approximate quantities ("slightly larger", "of order", "about"); its exact content is in Propositions 6 and 7, Theorem 3 and Theorem 1 for r = 2, and the file states it for k = 3 (`sec7_cat`, `sec7_B7`, `sec7_Mk`).
 
@@ -123,7 +125,7 @@ The trees here are rooted trees read as unrooted trees (see *Trees*); every unro
 
 **The numbers of Proposition 6 (version 4).** `mq m i` = (m + 2^i − 1) / 2^i = ⌈m / 2^i⌉. `lam k m i` = `ar (mq m i) (k - 1) + 11 + 4 * logb 2 k`, which is λ_(i+1) of the report. `sq k m` is s: `sq k m 0 = 0`, `sq k m 1 = 2 + logb 2 k`, `sq k m (i + 2) = sq k m (i + 1) + lam k m i`. `Lev k m i C` says that the class C has level i. `B7 k m` = `3 * ar m (k - 1) + (11 + 4 * logb 2 k) * Nat.clog 2 m + 2 + logb 2 k`, the bound of Proposition 7.
 
-**M_k(m) and mast_k(n) (version 4).** `MkProp k m n` says that for all trees `t 0, …, t (k-1)` with distinct leaves and with the leaves 0, …, n − 1, there is S ⊆ {0, …, n − 1} with m elements such that `AgreeTT (t v) (t 0) S` for all v < k; then all k trees induce the same unrooted tree on S. `Mk k m` is the least n ≥ 1 with `MkProp k m n` (`sInf`); this is M_k(m) of the report, which defines it as the least n with mast_k(n) ≥ m (for n ≥ 1 the two conditions say the same; this is not proved in the file). The condition n ≥ 1 is needed: a tree has at least one leaf, so there are no trees with the leaves 0, …, n − 1 for n = 0, and `MkProp k m 0` holds trivially. `mast k n` is the largest m ≤ n with `MkProp k m n` (`Nat.findGreatest`); this is mast_k(n). Trees on n leaves are taken with the leaves 0, …, n − 1, which is no restriction after renaming.
+**M_k(m) and mast_k(n) (version 4).** `MkProp k m n` says that for all trees `t 0, …, t (k-1)` with distinct leaves and with the leaves 0, …, n − 1, there is S ⊆ {0, …, n − 1} with m elements such that `AgreeTT (t v) (t 0) S` for all v < k; then all k trees induce the same unrooted tree on S. `Mk k m` is the least n ≥ 1 with `MkProp k m n` (`sInf`); this is M_k(m) of the report, which defines it as the least n with mast_k(n) ≥ m (for n ≥ 1 the two conditions say the same; this is not proved in the file; since version 6 it is `mkprop_iff_mast` in `MkBasic.lean`). The condition n ≥ 1 is needed: a tree has at least one leaf, so there are no trees with the leaves 0, …, n − 1 for n = 0, and `MkProp k m 0` holds trivially. `mast k n` is the largest m ≤ n with `MkProp k m n` (`Nat.findGreatest`); this is mast_k(n). Trees on n leaves are taken with the leaves 0, …, n − 1, which is no restriction after renaming.
 
 **Words and the trees of Section 7 (version 5).** The leaves 0, …, h^h − 1 of `V h 2` are read as the words of length h over h letters: x is the word of its digits in base h, the most significant digit first. The letters are 0, …, h − 1 (the report uses 1, …, h). `dig N k p x` = x / N^(k − p) mod N is the digit in position p (1 ≤ p ≤ k). `fd N k a b` is defined by recursion on k: it is 1 if the first digits differ, and 1 plus `fd` of the remaining digits otherwise (1 for k = 0); `fd_spec` shows that it is δ(a, b), the first position in which a and b differ. `bw N k` is the set of words of length k over the letters 0 and 1. `V h 2 0` is the power of left combs and `V h 2 1` the power of right combs, so they are the trees A and B of Section 7; `sec7_A` and `sec7_B` prove the description of the report. The report writes the triple of leaves i < j < l as i\|jl or ij\|l; in the file these are `trip j l i` and `trip i j l`.
 
@@ -203,6 +205,43 @@ For r trees with cuts m_0, …, m_(r−1), the leaf z goes into the set P_k with
 - *Two letters* (`sec7_two_trip`). By induction on the number of factors: three words over two letters cannot lie in three different blocks, so their triple is decided by the block pattern, which is the same in every tree of the product (`trip_prod_two`, `not_trip_prod_13`, `not_trip_prod_23`), or by the remainders. `sec7_two_trees` turns the equality of rooted triples into agreement through quartets (`agreeTT_iff`); `bw_card` counts 2^h words.
 - *The statements for k = 3* (`sec7_order`, `sec7_cat`, `sec7_B7`, `sec7_Mk`) are `thm2_odd`, `thm1_even_report` and `B7_odd` for p = 1, and `thm3` with `sec7_B7`.
 
+## The files of version 6
+
+`MkBasic.lean`, `Thm2Order.lean`, `Thm3LogLog.lean` and `Thm2Const.lean` import `SeveralTrees.lean`, directly or through each other, and use its definitions (`Mk`, `MkProp`, `mast`, `ar`, `B7`, `nV`) and theorems (`thm3`, `B7_even`, `B7_odd`, `G_upper`, `mast_le_Gc`, `Gc_eq`, `nV_even`, `nV_odd`) without change. They add no definitions. Logarithms are `Real.logb 2`, to base 2 as in the report.
+
+| Theorem | File | Statement |
+|---|---|---|
+| `thm3_loglog` | `Thm3LogLog.lean` | The last sentence of Theorem 3, with the constant 4: for k, m ≥ 2, log log M_k(m) ≤ 4 · k · log(k · m). |
+| `ar_bound` | `Thm3LogLog.lean` | For m ≥ 2 and all r, a_r(m) + 2 ≤ (4m(r + 2))^(r+1). |
+| `lower_mk` | `Thm2Order.lean` | For k ≥ 2, h ≥ 1 and k(h + 1) < m: \|V_(k−1)(h)\| < M_k(m) (`nV h (k - 1) < Mk k m`). |
+| `pick_h` | `Thm2Order.lean` | For k ≥ 2 and m ≥ 4k, h = ⌊m/(2k)⌋ satisfies h ≥ 2, k(h + 1) < m and m ≤ 4kh. |
+| `lower_even` | `Thm2Order.lean` | For p ≥ 1 and m ≥ 8p: m^p ≤ (8p)^p · log M_(2p)(m). |
+| `lower_odd` | `Thm2Order.lean` | For p ≥ 1 and m ≥ (8p + 4)^2: m^p · log m ≤ 2 (8p + 4)^p · log M_(2p+1)(m). |
+| `upper_even` | `Thm2Order.lean` | For p ≥ 1 there is C > 0 with log M_(2p)(m) ≤ C · m^p for all m ≥ 2. |
+| `upper_odd` | `Thm2Order.lean` | For p ≥ 1 there is C > 0 with log M_(2p+1)(m) ≤ C · m^p · log m for all m ≥ 2. |
+| `thm2_order_even` | `Thm2Order.lean` | The last sentence of Theorem 2 for k = 2p (p ≥ 1): there are c, C > 0 and m₀ with c · m^p ≤ log M_(2p)(m) ≤ C · m^p for all m ≥ m₀. The proof takes c = (8p)^(−p) and m₀ = 8p. |
+| `thm2_order_odd` | `Thm2Order.lean` | The last sentence of Theorem 2 for k = 2p + 1 (p ≥ 1): there are c, C > 0 and m₀ with c · m^p log m ≤ log M_(2p+1)(m) ≤ C · m^p log m for all m ≥ m₀. The proof takes c = 1/(2 (8p + 4)^p) and m₀ = (8p + 4)^2. |
+| `upper_even_explicit` | `Thm2Const.lean` | For p ≥ 1 and m ≥ 2: log M_(2p)(m) ≤ 4 · (32p)^p · m^p. |
+| `upper_odd_explicit` | `Thm2Const.lean` | For p ≥ 1 and m ≥ 2: log M_(2p+1)(m) ≤ 19 · (32(p + 1))^p · m^p · log m. |
+| `thm2_order_even_explicit` | `Thm2Const.lean` | For p ≥ 1 and m ≥ 8p: the bounds of `lower_even` and `upper_even_explicit` together. |
+| `thm2_order_odd_explicit` | `Thm2Const.lean` | For p ≥ 1 and m ≥ (8p + 4)^2: the bounds of `lower_odd` and `upper_odd_explicit` together. |
+| `ar_odd_bound`, `ar_even_bound` | `Thm2Const.lean` | For m ≥ 2: a_(2q+1)(m) + 2 ≤ (8(q + 1)m)^(q+1) for q ≥ 0, and a_(2p)(m) + 2 ≤ 3 (8(p + 1)m)^p · log m for p ≥ 0. |
+| `mkprop_iff_mast`, `lt_mk` | `MkBasic.lean` | For n ≥ 1, `MkProp k m n` holds if and only if m ≤ `mast k n`; if `MkProp k m n` fails, then n < `Mk k m` (for k, m ≥ 2). |
+
+The constants of the lower bounds are explicit. The constants of the upper bounds are explicit in `Thm2Const.lean`. In `Thm2Order.lean` the upper constants are existential in the statements: the proofs of `upper_even` and `upper_odd` obtain an existential D from `B7_even` and `B7_odd` of `SeveralTrees.lean`, which bound `B7 (2*p) m` by D m^p and `B7 (2*p+1) m` by D m^p log m. These lemmas use `ar_odd_le` and `ar_even_le`, whose constants are also existential.
+
+*Proofs.* `thm3_loglog`: by `thm3`, log M_k(m) ≤ 1 + 2^(k−1) B ≤ 2^k B, where B = `B7 k m` is the bracket of Theorem 3. With `ar_bound` (by induction on r, two steps at a time), ⌈log m⌉ ≤ m and log k ≤ k, B ≤ 4 Q^k with Q = 4m(k + 1) ≤ 8km; so log log M_k(m) ≤ k + 2 + k(3 + log m + log k) ≤ 4k(log k + log m), since log k, log m ≥ 1. `lower_mk`: for n = \|V_(k−1)(h)\|, `mast_le_Gc`, `Gc_eq` and `G_upper` (Proposition 3) give mast_k(n) ≤ G_(k−1)(n) ≤ k(h + 1) < m, so the k trees do not always agree on m leaves (`mkprop_iff_mast`), and n < M_k(m) (`lt_mk`). `lower_even` and `lower_odd`: h = ⌊m/(2k)⌋ (`pick_h`), \|V_(2p−1)(h)\| = 2^(h^p) (`nV_odd`) and \|V_(2p)(h)\| = h^(h^p) (`nV_even`), with h ≥ m/(4k), and log h ≥ (1/2) log m when m ≥ (4k)^2. `upper_even` and `upper_odd`: `thm3` with `B7_even` and `B7_odd`, and 1 ≤ m^p, 1 ≤ m^p log m. `upper_even_explicit` and `upper_odd_explicit`: the recursion gives a_(r+2)(m) + 2 ≤ 4m(r + 3)(a_r(m) + 2) (`ar_step`), hence `ar_odd_bound` and `ar_even_bound` by induction; the rest of the bracket is at most (13 + 5k)m (`b7_rest`). So `B7 (2*p) m` ≤ 6 (8pm)^p and `B7 (2*p+1) m` ≤ 18 (8(p + 1)m)^p log m, and `thm3` gives the bounds, since 2^(2p−1) · 6 + 1 ≤ 4 · 4^p and 2^(2p) · 18 + 1 ≤ 19 · 4^p.
+
+The text gives the last sentence of Theorem 2 as an equivalent form of the bounds for mast_k(n). The Lean proof does not go through these bounds: the lower bounds come directly from the tuple V_(k−1)(h) (Proposition 3) and the upper bounds from Theorem 3.
+
+**Natural numbers.** Of the statements of version 6, only `lower_mk` has a subtraction, `k - 1`, which is exact since k ≥ 2. In `pick_h`, `m / (2 * k)` is the division of natural numbers rounded down. The seven main quantitative theorem conclusions of `Thm2Order.lean` and `Thm3LogLog.lean` (`thm3_loglog`, `lower_even`, `lower_odd`, `upper_even`, `upper_odd`, `thm2_order_even`, `thm2_order_odd`) and the conclusions of the theorems and lemmas of `Thm2Const.lean` compare real numbers. `lower_mk`, parts of `pick_h`, and several `MkBasic` lemmas concern natural numbers or propositions.
+
+**Logarithms.** `Real.logb 2 0 = 0` in Lean. In the statements the arguments of the logarithms are positive: M_k(m) ≥ m ≥ 2 for k, m ≥ 2 (`mk_spec` and `mkprop_le` of `MkBasic.lean`), so log M_k(m) ≥ 1. (The proof of `thm3_loglog` also treats the case log M_k(m) = 0, which does not occur.)
+
+**Axioms.** All theorems of the four files use only `propext`, `Classical.choice` and `Quot.sound` (see `#print axioms` at the end of each file). The files have no `sorry`.
+
+**`MkBasic.lean`** is the file of the same name in the Lean folder of AMR-2026-053 (`../../common-subtrees-number-of-trees/lean/Mk/MkBasic.lean`), unchanged (the same SHA-256). It proves the relations between `MkProp`, `mast` and `Mk`.
+
 ## The copy of the Erdős–Szekeres theorem
 
 The Archive of Mathlib, which contains the Erdős–Szekeres theorem, is not compiled into the Mathlib library, so the theorem cannot be imported. The file contains a copy of the Mathlib file `Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean` at commit `0df444a360eaa60ab8c11dca51a86af692955474`, between `section ErdosSzekeres` and `end ErdosSzekeres`. The copy is unchanged, except that its `import` lines were moved to the top of the file (one of them, `Mathlib.Order.Interval.Finset.Nat`, was already there). Its copyright notice is kept: Copyright (c) 2020 Bhavik Mehta, released under the Apache 2.0 license as described in the file `LICENSE` of Mathlib. The rest of the file uses only the theorem `Theorems100.erdos_szekeres` from it.
@@ -214,3 +253,16 @@ lean SeveralTrees.lean
 ```
 
 The check needs Lean 4 v4.33.1 and Mathlib at commit 0df444a, with Mathlib on the `LEAN_PATH`. On the machine of the report the check took 35 seconds and used 4.1 GB of memory. The file is checked as one file; it does not import the file of AMR-2026-062, but contains it.
+
+The files of version 6 are built in this order, with a directory `build` in this folder added at the end of the `LEAN_PATH`:
+
+```
+mkdir -p build
+for f in SeveralTrees MkBasic Thm2Order Thm3LogLog Thm2Const; do
+  lean -o build/$f.olean $f.lean
+done
+```
+
+(`Thm3LogLog.lean` imports only `SeveralTrees.lean`, so it can also be built right after it; `Thm2Const.lean` imports `Thm2Order.lean` and `Thm3LogLog.lean`.) Each step should print no errors. `SeveralTrees.lean` prints warnings (unused simp arguments, deprecated names and the like); the four files of version 6 print none. Each file prints the output of its `#print axioms` lines. On an Apple M4 Max, `MkBasic.lean`, `Thm2Order.lean`, `Thm3LogLog.lean` and `Thm2Const.lean` took about 4, 12, 16 and 5 seconds, with at most 3.1 GB of memory.
+
+`SHA256SUMS` lists the checksums of the files in this folder.
