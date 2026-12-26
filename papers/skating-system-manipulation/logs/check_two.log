@@ -1,0 +1,6 @@
+exact solver against all pairs of ballots, m=4: 2000 instances, 1524 yes; no disagreement
+n=2: 2 sequences, 2 are sums of two permutations; reduction correct in both winner models (m=5, 28 other voters)
+n=3: 5 sequences, 5 are sums of two permutations; reduction correct in both winner models (m=7, 54 other voters)
+n=4: 18 sequences, 16 are sums of two permutations; reduction correct in both winner models (m=9, 88 other voters)
+n=5: 73 sequences, 59 are sums of two permutations; reduction correct in both winner models (m=11, 130 other voters)
+control: in the unique-winner profiles the question for co-winners has a different answer in 16 cases; in the co-winner profiles a is never the unique winner

@@ -1,0 +1,1 @@
+q=16 c=1 degen=0 n=25 NONE nodes=52236242

@@ -6,7 +6,7 @@
 
 ## Abstract
 
-An identifying code of a graph is a set S of vertices such that the sets N[v] ∩ S are nonempty and distinct for all vertices v. For a locating-dominating set this is required only for the vertices outside S. For every d ≥ 3 and every n with nd even we determine the minimum size of an identifying code and of a locating-dominating set over all d-regular graphs with n vertices. In each case the answer is the least s that passes a simple count of the sizes of distinct subsets of an s-element set. For locating-dominating sets there is one family of exceptions, which comes from parity. If n is larger than about d²/2, the values are ⌈2n/(d+2)⌉ and ⌈2n/(d+3)⌉.
+An identifying code of a graph is a set S of vertices such that the sets N[v] ∩ S are nonempty and distinct for all vertices v. For a locating-dominating set this is required only for the vertices outside S. For every 3 ≤ d ≤ n − 1 with nd even we determine the minimum size of an identifying code and of a locating-dominating set over all d-regular graphs with n vertices. For d = n − 1 the graph is complete and has no identifying code. In all other cases the answer is the least s that passes a simple count of the sizes of distinct subsets of an s-element set. For locating-dominating sets there is one family of exceptions, which comes from parity. If n is larger than about d²/2, the values are ⌈2n/(d+2)⌉ and ⌈2n/(d+3)⌉.
 
 ## 1 Definitions and results
 
@@ -240,5 +240,6 @@ The Lean proof was written by Claude and compiled twice by Claude. It was not re
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-795](../../reviews/ANS-795-codex-audit-061.md)): the abstract and `README.md` state the condition $`3\le d\le n-1`$ and that a complete graph has no identifying code. Theorem 1 had both; no theorem or proof changed.
 - 2026-12-25 (version 2): Lean proof of the lower bounds of Theorem 1 and of Corollary 2 (`lean/`, Section 10), and the notes on it in the status, Sections 7 and 9 and `README.md`. The statements, the proofs in the text, the programs and the data are unchanged.
 - 2026-12-25 (version 1): first version.

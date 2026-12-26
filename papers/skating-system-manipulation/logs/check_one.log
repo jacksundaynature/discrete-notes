@@ -1,0 +1,10 @@
+m=1, 0..6 other voters: 7 profiles, 14 instances (both winner models), 14 yes; no disagreement
+m=2, 0..8 other voters: 45 profiles, 180 instances (both winner models), 108 yes; no disagreement
+m=3, 0..6 other voters: 924 profiles, 5544 instances (both winner models), 2784 yes; no disagreement
+m=4, 0..3 other voters: 2925 profiles, 23400 instances (both winner models), 12880 yes; no disagreement
+m=5, 0..1 other voters: 121 profiles, 1210 instances (both winner models), 730 yes; no disagreement
+random m=4: 1500 profiles, 12000 instances, 5784 yes; no disagreement
+random m=5: 400 profiles, 4000 instances, 1709 yes; no disagreement
+random weighted m=4: 1500 profiles, 12000 instances, 5728 yes; no disagreement
+random weighted m=5: 300 profiles, 3000 instances, 1335 yes; no disagreement
+control (condition for earlier stages dropped), m=4: 916 profiles with a wrong answer

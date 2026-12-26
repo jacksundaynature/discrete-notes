@@ -6,7 +6,7 @@ Rendering note: all formulas are displayed correctly only in the [version on the
 
 ## Abstract
 
-Let $`b=(2N-1)a\pm D`$ with $`1\le D\lt a`$ (or $`b=2Na`$), $`h=a+b`$, and let $`c`$ be large, at a distance $`y\le D`$ from an odd multiple of $`a`$ modulo $`h`$, on one side. Part II (AMR-2026-048) gives the least period of the Grundy values of the subtraction game with the moves $`a,b,c`$. It is $`b+c`$, a divisor of $`h`$, or $`a+c`$. Part II gives the preperiod only in the middle case, and for the lower sign only if $`a\ge2D`$. Here we give the preperiod in the two outer cases, and we remove the condition $`a\ge2D`$. There are exactly two exceptional families for the lower sign, with $`N=2`$ and $`N=3`$. All formulas hold for $`c\ge2Nh`$. They contain a number $`T`$ and a few numbers from a finite process on $`D`$ cells that involves only $`N,D,I,y`$. We show that $`T`$ is given by a procedure like the Euclidean algorithm and one first passage along an explicit word, and that $`T\le2N-3`$ in all cases.
+Let $`b=(2N-1)a\pm D`$ with $`1\le D\lt a`$ (or $`b=2Na`$), $`h=a+b`$, and let $`c`$ be large, at a distance $`y\le D`$ from an odd multiple of $`a`$ modulo $`h`$, on one side. Part II (AMR-2026-048) gives the least period of the Grundy values of the subtraction game with the moves $`a,b,c`$. It is $`b+c`$, a divisor of $`h`$, or $`a+c`$. Part II gives the preperiod only in the middle case, and for the lower sign only if $`a\ge2D`$. Here we give the preperiod in the two outer cases, and we remove the condition $`a\ge2D`$. There are exactly two exceptional families for the lower sign, with $`N=2`$ and $`N=3`$. All formulas hold for $`c\ge2Nh`$. They contain a number $`T`$ and a few numbers from a finite process on $`D`$ cells that involves only $`N,D,I,y`$. We show that $`T`$ is given by a procedure like the Euclidean algorithm and one first passage along an explicit word, and that $`T\le2N-3`$ for $`N\ge2`$, while $`T=0`$ for $`N=1`$.
 
 ## 1 Results
 
@@ -643,3 +643,7 @@ ANS-592 is about this text. It confirms that the theorems and the two repairs ar
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820 (2026).
 - [M] H. Manabe, Purely periodic three-move subtraction games, arXiv:2609.05358 (2026).
 - [MP] I. Miklós, L. Post, Superpolynomial period lengths of the winning positions in the subtraction game, arXiv:2312.02426 (2023).
+
+## Changes
+
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-794](../../reviews/ANS-794-codex-audit-055.md)): the abstract states the bound $`T\le2N-3`$ for $`N\ge2`$ only; for $`N=1`$ we have $`T=0`$. Corollary 4 had this restriction; no theorem or proof changed.

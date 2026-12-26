@@ -6,7 +6,7 @@
 
 ## Abstract
 
-In the asynchronous push&pull protocol every vertex of a connected graph calls a uniformly random neighbour at rate one, and a rumour known to one of the two is then known to both. Acan, Collevecchio, Mehrabian and Wormald proved that the expected time until all $`n`$ vertices know the rumour is less than $`4n`$, and asked for the best constant. For the path, started at an end, the expected time is $`n-5/3`$. We conjecture that this is the maximum. We prove this for all trees and for all connected graphs of maximum degree at most four, in a stronger form that holds for every order in which the vertices can learn the rumour, and with the path as the only case of equality. The proof for maximum degree four uses a certificate of rational numbers and a finite exact check. For all connected graphs we prove the bound $`(3-\sqrt2)(n-1)<1.586\,n`$. For the protocol with pull only we prove the sharp bound $`2n-3`$.
+In the asynchronous push&pull protocol every vertex of a connected graph calls a uniformly random neighbour at rate one, and a rumour known to one of the two is then known to both. Acan, Collevecchio, Mehrabian and Wormald proved that the expected time until all $`n`$ vertices know the rumour is less than $`4n`$, and asked for the best constant. For the path with $`n\ge3`$ vertices, started at an end, the expected time is $`n-5/3`$. We conjecture that this is the maximum for $`n\ge3`$. We prove this for all trees and for all connected graphs of maximum degree at most four, in a stronger form that holds for every order in which the vertices can learn the rumour, and with the path as the only case of equality. The proof for maximum degree four uses a certificate of rational numbers and a finite exact check. For all connected graphs we prove the bound $`(3-\sqrt2)(n-1)<1.586\,n`$. For the protocol with pull only we prove the sharp bound $`2n-3`$.
 
 ## 1. The model and the results
 
@@ -336,3 +336,7 @@ Weights of vertices and edges alone, that is, the potential (6.1) without $`\chi
 
 - [ACMW] H. Acan, A. Collevecchio, A. Mehrabian, N. Wormald, On the push&pull protocol for rumour spreading, arXiv:1411.0948.
 - [M] A. Mehrabian, *Diameter and Rumour Spreading in Real-World Network Models*, PhD thesis, University of Waterloo, 2015.
+
+## Changes
+
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-793](../../reviews/ANS-793-codex-audit-048.md)): the abstract and `README.md` say that the value $`n-5/3`$ and the conjecture are for $`n\ge3`$. For $`n=2`$ the expected time is $`1/2`$. The theorems had this restriction; no theorem or proof changed.

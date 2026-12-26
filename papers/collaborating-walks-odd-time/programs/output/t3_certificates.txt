@@ -1,0 +1,2 @@
+certified sigma-cells 100 failed []  => D_v >= -q* 0.0006
+control e=0 at 0.05 certifies: False

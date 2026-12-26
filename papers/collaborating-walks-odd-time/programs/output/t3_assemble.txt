@@ -1,0 +1,3 @@
+direct: min surplus/deficit 1.274264233715968 11.974138044739897
+small L: two states 1.382070631460393  one state 1.7099418518841716
+ALL OK

@@ -1,0 +1,34 @@
+n = 1: 1 rooted forests, 1 pairs (forest, m), 1 labelings, 1 orbits: order and sieving correct
+n = 2: 2 rooted forests, 3 pairs (forest, m), 4 labelings, 3 orbits: order and sieving correct
+n = 3: 4 rooted forests, 8 pairs (forest, m), 22 labelings, 11 orbits: order and sieving correct
+n = 4: 9 rooted forests, 23 pairs (forest, m), 167 labelings, 58 orbits: order and sieving correct
+n = 5: 20 rooted forests, 62 pairs (forest, m), 1508 labelings, 375 orbits: order and sieving correct
+n = 6: 48 rooted forests, 178 pairs (forest, m), 16778 labelings, 3114 orbits: order and sieving correct
+n = 7: 115 rooted forests, 495 pairs (forest, m), 211387 labelings, 29839 orbits: order and sieving correct
+n = 8: 286 rooted forests, 286 pairs (forest, m), 314994 labelings, 22564 orbits (only m = n): order and sieving correct
+rooted trees with at most 7 vertices, all m: correct
+increasing labelings that need not be packed, forests with at most 4 vertices: 76 cases correct
+combs C_n, orders of K-promotion for m = n + 1, ..., 2n:
+  n = 3: [6, 24, 15]
+  n = 4: [12, 120, 720, 35]
+  n = 5: [60, 360, 5040, 40320, 315]
+  n = 6: [60, 2520, 20160, 362880, 403200, 693]
+n = 1: the usual q-hook formula sieves for 1 of 1 trees
+n = 2: the usual q-hook formula sieves for 1 of 1 trees
+n = 3: the usual q-hook formula sieves for 2 of 2 trees
+n = 4: the usual q-hook formula sieves for 4 of 4 trees
+n = 5: the usual q-hook formula sieves for 8 of 9 trees
+n = 6: the usual q-hook formula sieves for 15 of 20 trees
+n = 7: the usual q-hook formula sieves for 26 of 48 trees
+n = 8: the usual q-hook formula sieves for 46 of 115 trees
+n = 9: the usual q-hook formula sieves for 74 of 286 trees
+control: the usual formula for the comb C_3 is rejected: True
+n = 1: 1 constructions, 1 pairs (poset, m), 1 labelings: order and sieving correct
+n = 2: 3 constructions, 4 pairs (poset, m), 5 labelings: order and sieving correct
+n = 3: 9 constructions, 15 pairs (poset, m), 33 labelings: order and sieving correct
+n = 4: 30 constructions, 63 pairs (poset, m), 308 labelings: order and sieving correct
+n = 5: 102 constructions, 259 pairs (poset, m), 3434 labelings: order and sieving correct
+n = 6: 367 constructions, 1118 pairs (poset, m), 47559 labelings: order and sieving correct
+four-element diamond, m = 4: order 2, polynomial (1, 1)
+control, a constant polynomial is rejected: True
+ALL CHECKS PASSED

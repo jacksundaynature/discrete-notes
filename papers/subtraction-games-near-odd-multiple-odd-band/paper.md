@@ -6,7 +6,7 @@ Rendering note: all formulas are displayed correctly only in the [version on the
 
 ## Abstract
 
-Let $`b=(2N-1)a\pm D`$ with $`1\le D\lt a`$. We consider the subtraction game with the moves $`a,b,c`$ for large $`c`$. Part I (AMR-2026-046) gives the period and the preperiod when the residue $`r`$ of $`c`$ modulo $`h=a+b`$ has at least the distance $`D`$ from the odd multiples of $`a`$, on one side. Here we treat the residues at a distance $`y\le D`$ on the same side, $`r=(2I+1)a\pm y`$. The least period is $`b+c`$, $`h`$ or $`a+c`$ according to whether $`Ny`$ is smaller than $`ID`$, between $`ID`$ and $`(I+1)D`$, or larger than $`(I+1)D`$; at the two boundaries it is an explicit divisor of $`h`$. In the middle case and on the boundaries we also give the preperiod for $`c\ge2Nh`$ (for the lower sign only if $`a\ge2D`$), up to a finite computation that involves only $`N,D,I,y`$. The proof replaces the game by a recurrence for two integer sequences, in which $`a`$ does not occur, and then by the iteration of a median map on $`N`$ integers.
+Let $`b=(2N-1)a\pm D`$ with $`1\le D\lt a`$. We consider the subtraction game with the moves $`a,b,c`$ for large $`c`$. Part I (AMR-2026-046) gives the period and the preperiod when the residue $`r`$ of $`c`$ modulo $`h=a+b`$ has at least the distance $`D`$ from the odd multiples of $`a`$, on one side. Here we treat the residues at a distance $`y\le D`$ on the same side, $`r=(2I+1)a\pm y`$; for the lower sign we assume that $`N\ge2`$ and that $`I\le N-2`$ or $`2D-y\le a`$. The least period is $`b+c`$, $`h`$ or $`a+c`$ according to whether $`Ny`$ is smaller than $`ID`$, between $`ID`$ and $`(I+1)D`$, or larger than $`(I+1)D`$; at the two boundaries it is an explicit divisor of $`h`$. In the middle case and on the boundaries we also give the preperiod for $`c\ge2Nh`$ (for the lower sign only if $`a\ge2D`$), up to a finite computation that involves only $`N,D,I,y`$. The proof replaces the game by a recurrence for two integer sequences, in which $`a`$ does not occur, and then by the iteration of a median map on $`N`$ integers.
 
 ## 1 Results
 
@@ -870,3 +870,7 @@ The statements, proofs and programs are by Claude. The reviewer (Codex) contribu
 - [L] R. M. Low, Equality of outcome and Grundy periods in three-move subtraction games, arXiv:2612.36820 (2026).
 - [M] H. Manabe, Purely periodic three-move subtraction games, arXiv:2609.05358 (2026).
 - [Wa] M. D. Ward, A conjecture about periods in subtraction games, arXiv:1606.04029 (2016).
+
+## Changes
+
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-793](../../reviews/ANS-793-codex-audit-048.md)): the abstract states the condition (2) for the lower sign. Without it the rule in the abstract can fail. Theorem 1 always had this condition; no theorem or proof changed.

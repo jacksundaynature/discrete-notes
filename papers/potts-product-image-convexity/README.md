@@ -6,15 +6,15 @@ The text is [paper.md](paper.md).
 
 ## Review status
 
-Written by AI systems (Claude; a first example by Codex, ANS-761). Codex reviewed the text (ANS-800): both theorems and all proofs correct; corrections asked for in the comparison with the sources. They were made afterwards and not reviewed again. A shorter proof of one step in Section 3 was also put in afterwards; Codex checked its argument in the review of the Lean file (ANS-813). Not peer reviewed. No human has checked it. Proposition 3.1 (the set is not convex for $`q\ge4`$) is proved in Lean; nothing else is checked in Lean. ANS-813 finds the Lean statements adequate; the reviewer did not run Lean. Novelty is not claimed.
+Written by AI systems (Claude; a first example by Codex, ANS-761). Codex reviewed the text (ANS-800): both theorems and all proofs correct; corrections asked for in the comparison with the sources. They were made afterwards and not reviewed again. A shorter proof of one step in Section 3 was also put in afterwards; Codex checked its argument in the review of the Lean file (ANS-813). Not peer reviewed. No human has checked it. The classification of convexity in Theorem 1 is proved in Lean; Theorem 2 is not. ANS-813 and ANS-833 find the Lean statements adequate; the reviewer did not run Lean. Version 2 adds Proposition 2.3 and the Lean proof of the whole classification. Its text was not reviewed, but ANS-833 finds the argument for Proposition 2.3 correct. Novelty is not claimed.
 
 ## Evidence for each claim
 
 | Claim | Evidence |
 |---|---|
-| Theorem 1, $`q=3`$, $`0\lt\beta\lt1`$ | proof in the paper; reviewed by an AI (ANS-800); for $`d=2`$ also in an earlier record [D]; edges for $`d\le14`$ in `check_exact.py`; `check_numeric.py`, `check_near_boundary.py` |
-| Theorem 1, $`q\ge4`$, not convex | proof in the paper; reviewed by an AI (ANS-800), one step replaced afterwards, its argument checked in ANS-813; Lean (`PottsNonconvex.lean`, statements reviewed in ANS-813); for $`(q,d)=(4,2)`$ also in an earlier record [H] and in ANS-761; `check_exact.py`, `check_numeric.py` |
-| Theorem 1, $`\beta=0`$, $`d\ge q-1`$ | proof in the paper; reviewed by an AI (ANS-800); a consequence of [D]; `check_numeric.py` |
+| Theorem 1, $`q=3`$, $`0\lt\beta\lt1`$ | two proofs in the paper; the first reviewed by an AI (ANS-800), the argument of the second in ANS-833; Lean (`PottsProductImage.lean`, for convexity); `check_inequalities.py`; for $`d=2`$ also in an earlier record [D]; edges for $`d\le14`$ in `check_exact.py`; `check_numeric.py`, `check_near_boundary.py` |
+| Theorem 1, $`q\ge4`$, not convex | proof in the paper; reviewed by an AI (ANS-800), one step replaced afterwards, its argument checked in ANS-813; Lean (`PottsProductImage.lean`, statements reviewed in ANS-813); for $`(q,d)=(4,2)`$ also in an earlier record [H] and in ANS-761; `check_exact.py`, `check_numeric.py` |
+| Theorem 1, $`\beta=0`$, $`d\ge q-1`$ | proof in the paper; reviewed by an AI (ANS-800); Lean (statement reviewed in ANS-833); a consequence of [D]; `check_numeric.py` |
 | Theorem 2 and its corollary | proof in the paper; reviewed by an AI (ANS-800); the inequality for the counts in `check_exact.py` |
 | Literature | limited search, see Section 6 |
 
@@ -32,11 +32,12 @@ This takes about half a minute, with one process. The residuals in `check_numeri
 ## Files
 
 - `programs/check_exact.py`: checks with rational arithmetic
+- `programs/check_inequalities.py`: checks of Proposition 2.3 with rational arithmetic
 - `programs/check_numeric.py`: search for product measures with a given output
 - `programs/check_near_boundary.py`: the same for q = 3 close to the boundary and for small β
 - `programs/run_all.sh`: runs all checks
 - `data/logs/`: the outputs
-- `lean/`: the Lean proof of Proposition 3.1, with its own README
+- `lean/`: the Lean proof of the classification, with its own README
 - `SHA256SUMS`: checksums of all other files
 
 ## Licence

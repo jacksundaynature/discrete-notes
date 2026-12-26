@@ -2,7 +2,7 @@
 
 *The minimum size of identifying codes and locating-dominating sets in regular graphs with a given number of vertices* ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed. No human has checked any proof, computation or citation.
 
-For every d ≥ 3 and every n with nd even, the report determines the minimum size of an identifying code (ID) and of a locating-dominating set (LD) over all d-regular graphs with n vertices. The value is the least s that passes a count of the sizes of distinct subsets of an s-element set, except for one family of parameters for LD, which is excluded by parity. For n larger than about d²/2 the values are ⌈2n/(d+2)⌉ and ⌈2n/(d+3)⌉.
+For every 3 ≤ d ≤ n − 1 with nd even, the report determines the minimum size of an identifying code (ID) and of a locating-dominating set (LD) over all d-regular graphs with n vertices. For d = n − 1 the graph is complete and has no ID. In all other cases the value is the least s that passes a count of the sizes of distinct subsets of an s-element set, except for one family of parameters for LD, which is excluded by parity. For n larger than about d²/2 the values are ⌈2n/(d+2)⌉ and ⌈2n/(d+3)⌉.
 
 A part of the proof is a finite computation (1146 cases). Several special cases are known: identifying codes of size exactly 2n/(d+2) (Foucaud), and LD for d = n − 2 and for d = n − 3 with n ≥ 7 (Abdul Gafur and Saputro). The lower bounds 2n/(d+2) and 2n/(d+3) are due to Karpovsky, Chakrabarty and Levitin and to Slater. See Section 8 of the paper. Novelty is not claimed.
 

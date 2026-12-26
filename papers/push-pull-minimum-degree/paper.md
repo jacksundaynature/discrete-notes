@@ -529,6 +529,7 @@ On 2026-12-24 we made two web searches for bounds of this kind for regular graph
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-794](../../reviews/ANS-794-codex-audit-055.md)): `README.md` states the condition $`n\ge3`$, which the text assumes from Section 1 on. The text itself is unchanged.
 - Version 2 (2026-12-24): Theorems 1.6, 1.7 and 1.8 and Section 7 are new. Theorem 1.4 has $`40`$ in place of $`45`$; for this, $`x_i`$ in Section 5.2 is a vertex of the largest degree in the whole interval $`I_i`$, Lemma 5.3 has better bounds, and the finite conditions are stated as Lemma 5.4 for two cases. The programs `min_degree.py` and `check_min_degree.py` were changed accordingly, and `order_constant.py`, `check_mean.py` and `simulate.py` are new. Sections 7 to 9 of version 1 are now Sections 8 to 10. Sections 2, 3, 4, 5.1 and 6 are unchanged, except for one section number in Section 4.
 - Version 1 (2026-12-24): first public version.
 

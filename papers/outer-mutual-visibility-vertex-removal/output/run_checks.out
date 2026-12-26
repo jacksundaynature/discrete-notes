@@ -1,0 +1,64 @@
+comb L 4 k 6 vertices 25: mu_o(G-x) 6, mu_o(G) 5 ok
+comb L 4 k 7 vertices 29: mu_o(G-x) 7, mu_o(G) 5 ok
+comb L 4 k 8 vertices 33: mu_o(G-x) 8, mu_o(G) 5 ok
+comb L 4 k 9 vertices 37: mu_o(G-x) 9, mu_o(G) 5 ok
+comb L 4 k 10 vertices 41: mu_o(G-x) 10, mu_o(G) 5 ok
+comb L 4 k 11 vertices 45: mu_o(G-x) 11, mu_o(G) 5 ok
+comb L 6 k 6 vertices 37: mu_o(G-x) 6, mu_o(G) 5 ok
+comb L 6 k 7 vertices 43: mu_o(G-x) 7, mu_o(G) 5 ok
+comb L 6 k 8 vertices 49: mu_o(G-x) 8, mu_o(G) 5 ok
+comb L 6 k 9 vertices 55: mu_o(G-x) 9, mu_o(G) 5 ok
+comb L 6 k 10 vertices 61: mu_o(G-x) 10, mu_o(G) 5 ok
+comb L 6 k 11 vertices 67: mu_o(G-x) 11, mu_o(G) 5 ok
+comb L 6 k 12 vertices 73: mu_o(G-x) 12, mu_o(G) 5 ok
+comb L 6 k 13 vertices 79: mu_o(G-x) 13, mu_o(G) 5 ok
+comb L 6 k 14 vertices 85: mu_o(G-x) 14, mu_o(G) 5 ok
+comb L 6 k 15 vertices 91: mu_o(G-x) 15, mu_o(G) 5 ok
+comb L 8 k 6 vertices 49: mu_o(G-x) 6, mu_o(G) 5 ok
+comb L 8 k 7 vertices 57: mu_o(G-x) 7, mu_o(G) 5 ok
+comb L 8 k 8 vertices 65: mu_o(G-x) 8, mu_o(G) 5 ok
+comb L 8 k 9 vertices 73: mu_o(G-x) 9, mu_o(G) 5 ok
+comb L 8 k 10 vertices 81: mu_o(G-x) 10, mu_o(G) 5 ok
+comb L 8 k 11 vertices 89: mu_o(G-x) 11, mu_o(G) 5 ok
+comb L 8 k 12 vertices 97: mu_o(G-x) 12, mu_o(G) 5 ok
+comb L 8 k 13 vertices 105: mu_o(G-x) 13, mu_o(G) 5 ok
+comb L 8 k 14 vertices 113: mu_o(G-x) 14, mu_o(G) 5 ok
+comb L 8 k 15 vertices 121: mu_o(G-x) 15, mu_o(G) 5 ok
+comb L 8 k 16 vertices 129: mu_o(G-x) 16, mu_o(G) 5 ok
+comb L 8 k 17 vertices 137: mu_o(G-x) 17, mu_o(G) 5 ok
+comb L 8 k 18 vertices 145: mu_o(G-x) 18, mu_o(G) 5 ok
+comb L 8 k 19 vertices 153: mu_o(G-x) 19, mu_o(G) 5 ok
+comb L 4 k 12 vertices 49: mu_o(G-x) 12, mu_o(G) 6 (outside the range of Theorem 1)
+C3: n 3 degrees 2..2 girth 3; mu_o(H) 3 mu_o(G) 3; packing a 1, diameter-2 set b 3, condition (P) 1, ok nodes 4
+C4: n 4 degrees 2..2 girth 4; mu_o(H) 4 mu_o(G) 4; packing a 1, diameter-2 set b 4, condition (P) 0, ok nodes 7
+C5: n 5 degrees 2..2 girth 5; mu_o(H) 5 mu_o(G) 5; packing a 1, diameter-2 set b 5, condition (P) 0, ok nodes 9
+C6: n 6 degrees 2..2 girth 6; mu_o(H) 6 mu_o(G) 5; packing a 2, diameter-2 set b 3, condition (P) 0, ok nodes 11
+C7: n 7 degrees 2..2 girth 7; mu_o(H) 7 mu_o(G) 5; packing a 2, diameter-2 set b 3, condition (P) 1, ok nodes 7
+C8: n 8 degrees 2..2 girth 8; mu_o(H) 8 mu_o(G) 5; packing a 2, diameter-2 set b 3, condition (P) 1, ok nodes 16
+C9: n 9 degrees 2..2 girth 9; mu_o(H) 9 mu_o(G) 5; packing a 3, diameter-2 set b 3, condition (P) 1, ok nodes 22
+C10: n 10 degrees 2..2 girth 10; mu_o(H) 10 mu_o(G) 5; packing a 3, diameter-2 set b 3, condition (P) 1, ok nodes 20
+C11: n 11 degrees 2..2 girth 11; mu_o(H) 11 mu_o(G) 5; packing a 3, diameter-2 set b 3, condition (P) 1, ok nodes 23
+C12: n 12 degrees 2..2 girth 12; mu_o(H) 12 mu_o(G) 5; packing a 4, diameter-2 set b 3, condition (P) 1, ok nodes 22
+C13: n 13 degrees 2..2 girth 13; mu_o(H) 13 mu_o(G) 5; packing a 4, diameter-2 set b 3, condition (P) 1, ok nodes 27
+C14: n 14 degrees 2..2 girth 14; mu_o(H) 14 mu_o(G) 5; packing a 4, diameter-2 set b 3, condition (P) 1, ok nodes 31
+Petersen: n 10 degrees 3..3 girth 5; mu_o(H) 10 mu_o(G) 10; packing a 1, diameter-2 set b 10, condition (P) 0, ok nodes 79
+Heawood: n 14 degrees 3..3 girth 6; mu_o(H) 14 mu_o(G) 8; packing a 2, diameter-2 set b 7, condition (P) 0, ok nodes 1176
+McGee: n 24 degrees 3..3 girth 7; mu_o(H) 24 mu_o(G) 9; packing a 5, diameter-2 set b 4, condition (P) 1, ok nodes 825
+Tutte 8-cage: n 30 degrees 3..3 girth 8; mu_o(H) 30 mu_o(G) 10; packing a 6, diameter-2 set b 4, condition (P) 1, ok nodes 3079
+K4 subdivided once: n 10 degrees 2..3 girth 6; mu_o(H) 10 mu_o(G) 7; packing a 2, diameter-2 set b 4, condition (P) 0, ok nodes 74
+K4 subdivided twice: n 16 degrees 2..3 girth 9; mu_o(H) 16 mu_o(G) 7; packing a 4, diameter-2 set b 4, condition (P) 1, ok nodes 47
+K5 subdivided twice: n 25 degrees 2..4 girth 9; mu_o(H) 25 mu_o(G) 9; packing a 5, diameter-2 set b 5, condition (P) 1, ok nodes 144
+Petersen subdivided once: n 25 degrees 2..3 girth 10; mu_o(H) 25 mu_o(G) 7; packing a 7, diameter-2 set b 4, condition (P) 1, ok nodes 333
+random graphs with 5 to 11 vertices: 235 connected ones tested, condition (P) in 0
+C++ checks passed
+L 4 k 6 mu_o(G) = 5 numbers of sets by size [25, 111, 118, 62, 12] ok
+L 4 k 7 mu_o(G) = 5 numbers of sets by size [29, 151, 199, 128, 34] ok
+L 4 k 8 mu_o(G) = 5 numbers of sets by size [33, 192, 280, 203, 62] ok
+L 4 k 9 mu_o(G) = 5 numbers of sets by size [37, 237, 382, 302, 101] ok
+L 4 k 10 mu_o(G) = 5 numbers of sets by size [41, 283, 484, 394, 134] ok
+L 4 k 11 mu_o(G) = 5 numbers of sets by size [45, 330, 591, 494, 171] ok
+L 6 k 6 mu_o(G) = 5 numbers of sets by size [37, 183, 134, 66, 12] ok
+L 6 k 9 mu_o(G) = 5 numbers of sets by size [55, 412, 556, 425, 140] ok
+L 4 k 6 mu_o(G-x) = 6
+Python checks passed
+ALL CHECKS PASSED

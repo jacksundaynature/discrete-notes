@@ -1,0 +1,3 @@
+q=16 c=1 degen=1 n=17 NONE nodes=135501022
+q=17 c=3 degen=1 n=18 NONE nodes=313082612
+q=17 c=1 degen=1 n=18 NONE nodes=586598533

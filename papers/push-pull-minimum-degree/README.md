@@ -2,7 +2,7 @@
 
 *Asynchronous push&pull rumour spreading: the bound of the path for regular graphs and for graphs of large minimum degree* ([paper.md](paper.md)). A sequel to [AMR-2026-049](../push-pull-slowest-graph/paper.md). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
-Every vertex of a connected graph with n vertices calls a random neighbour at rate one, and a rumour known to one of the two is then known to both. How long can it take on average until everybody knows it? For a path, started at an end, the mean is n − 5/3, and AMR-2026-049 conjectures that this is the maximum. This report proves the bound n − 5/3 for all regular graphs, for some ranges of degrees, and for all graphs in which every vertex has at least 28 neighbours. If all vertices have many neighbours, the mean is at most about n/2, and this cannot be improved. This is version 2; the changes are listed at the end of the paper.
+Every vertex of a connected graph with n vertices calls a random neighbour at rate one, and a rumour known to one of the two is then known to both. How long can it take on average until everybody knows it? For a path with n ≥ 3 vertices, started at an end, the mean is n − 5/3, and AMR-2026-049 conjectures that this is the maximum. This report proves, for n ≥ 3, the bound n − 5/3 for all regular graphs, for some ranges of degrees, and for all graphs in which every vertex has at least 28 neighbours. If all vertices have many neighbours, the mean is at most about n/2, and this cannot be improved. This is version 2; the changes are listed at the end of the paper.
 
 ## Evidence for each claim
 

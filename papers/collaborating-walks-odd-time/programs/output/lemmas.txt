@@ -1,0 +1,10 @@
+vertex/time cases 2431449 with D_v<0: 2
+F min slack 5.370e-111 
+M min slack -1.906e-15 
+light min slack 1.036e-01 
+bad min slack 4.404e-135 
+G min slack 2.932e-10 
+GG min slack 5.717e-10 
+total min slack 2.732e-10 
+flip min slack -1.055e-01 (control, must be negative)
+ALL OK

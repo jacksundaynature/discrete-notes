@@ -2,7 +2,7 @@
 
 *The slowest graph for asynchronous push&pull rumour spreading: trees, maximum degree four, and a linear bound for all graphs* ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
 
-Every vertex of a connected graph with n vertices calls a random neighbour at rate one, and a rumour known to one of the two is then known to both. How long can it take on average until everybody knows it? The known bound is 4n (Acan, Collevecchio, Mehrabian, Wormald). For a path, started at an end, the mean is n − 5/3, and we conjecture that this is the maximum.
+Every vertex of a connected graph with n vertices calls a random neighbour at rate one, and a rumour known to one of the two is then known to both. How long can it take on average until everybody knows it? The known bound is 4n (Acan, Collevecchio, Mehrabian, Wormald). For a path with n ≥ 3 vertices, started at an end, the mean is n − 5/3, and we conjecture that this is the maximum for n ≥ 3.
 
 ## Evidence for each claim
 

@@ -1,0 +1,17 @@
+q=3 ell: identity and signs hold for 12 greedy sets (largest 3); control, whole plane: Delta = -18 (negative: True)
+q=3 hyp: identity and signs hold for 12 greedy sets (largest 4); control, whole plane: Delta = -9 (negative: True)
+q=4 char2: identity and signs hold for 12 greedy sets (largest 4); control, whole plane: Delta = -32 (negative: True)
+q=5 hyp: identity and signs hold for 12 greedy sets (largest 5); control, whole plane: Delta = -50 (negative: True)
+q=5 ell: identity and signs hold for 12 greedy sets (largest 5); control, whole plane: Delta = -75 (negative: True)
+q=7 ell: identity and signs hold for 12 greedy sets (largest 7); control, whole plane: Delta = -196 (negative: True)
+q=7 hyp: identity and signs hold for 12 greedy sets (largest 8); control, whole plane: Delta = -147 (negative: True)
+q=8 char2: identity and signs hold for 12 greedy sets (largest 12); control, whole plane: Delta = -256 (negative: True)
+q=9 hyp: identity and signs hold for 12 greedy sets (largest 9); control, whole plane: Delta = -324 (negative: True)
+q=3 R-set with 4 > q points: Delta,Z,H,I = (0, 0, 12, 4), inequality (5) holds: True
+q=7 R-set with 8 > q points: Delta,Z,H,I = (0, 8, 48, 8), inequality (5) holds: True
+q=9 graph j=1: outside points that can be added without a right triangle: 0
+q=16 graph j=2: outside points that can be added without a right triangle: 0
+q=25 graph j=1: outside points that can be added without a right triangle: 0
+p=3 three parallel isotropic lines x=0,1,t: largest right-triangle-free sets {2: 4}, bound p+3 = 6
+p=5 three parallel isotropic lines x=0,1,t: largest right-triangle-free sets {2: 5, 3: 5, 4: 5}, bound p+3 = 8
+p=7 three parallel isotropic lines x=0,1,t: largest right-triangle-free sets {2: 7, 3: 9, 4: 7, 5: 9, 6: 7}, bound p+3 = 10

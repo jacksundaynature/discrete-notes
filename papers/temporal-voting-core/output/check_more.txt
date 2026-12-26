@@ -1,0 +1,5 @@
+Theorem 1: 150 elections, 241 stable outcomes, all in Core; 217 of the others are not
+Prop 4: 600 elections, Core always reached; most steps 6
+Prop 5: changes with 1, 2, 3 rounds: 0 -5/42 <= -255/182 ; all 455 sets R blocked
+Weights 0,1,2: no outcome provides wCore (216 outcomes); with 0/1 weights one does
+ALL CHECKS PASSED

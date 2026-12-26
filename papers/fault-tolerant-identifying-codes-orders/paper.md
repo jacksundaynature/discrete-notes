@@ -212,7 +212,33 @@ and $`s(d+1-s)\le3X+2I\le3X+R\le\frac32\delta`$. ∎
 
 *ERR:IC.* Here $`5X\le\delta`$, so $`X<2q/5`$, and at least $`n-s-X`$ non-detectors have $`x_v=3`$. So $`\frac{q(s-2)}{15}-\frac{2q}5<s+\frac{s(s-1)}6`$. Multiply by 15. ∎
 
-*Proof of the lower bound in Theorem 8 (b).* The slack of a code of size $`F(d,n)`$ is less than $`2q`$. By Lemma 10 there is a constant $`C`$ such that such a code satisfies $`s\ge2d-C`$. Let $`n`$ be the largest number with $`nd`$ even and $`F(d,n)<2d-C`$. Then $`n_0(d)>n`$. For the next number $`n'\le n+2`$ with $`n'd`$ even we have $`2d-C\le F(d,n')\le\frac pqn'+2`$. So $`n\ge\frac qp(2d-C-2)-2`$. Since $`q/p=\frac d3+O(1)`$, this gives $`n_0(d)\ge\frac23d^2-O(d)`$. ∎
+*Proof of the lower bound in Theorem 8 (b).* The slack of a code of size $`F(d,n)`$ is less than $`2q`$. By Lemma 10, and the addition after this proof, there is a constant $`C`$ such that such a code satisfies $`s\ge2d-C`$. Let $`n`$ be the largest number with $`nd`$ even and $`F(d,n)<2d-C`$. Then $`n_0(d)>n`$. For the next number $`n'\le n+2`$ with $`n'd`$ even we have $`2d-C\le F(d,n')\le\frac pqn'+2`$. So $`n\ge\frac qp(2d-C-2)-2`$. Since $`q/p=\frac d3+O(1)`$, this gives $`n_0(d)\ge\frac23d^2-O(d)`$. ∎
+
+*Addition to this proof (2026-12-26), pointed out by the audit [ANS-794](../../reviews/ANS-794-codex-audit-055.md).* Lemma 10 gives no information if $`s\le8`$, and the first version of this proof did not exclude this case. The report supplies the argument; the following is its text.
+
+> All identifying signatures $`N_S[v]`$ are distinct nonempty subsets of $`S`$. Consequently,
+>
+> ```math
+> d+1\le n\le2^s-1.
+> ```
+>
+> Thus $`s\to\infty`$ whenever $`d\to\infty`$; in particular, $`s\ge9`$ for $`d\ge255`$.
+>
+> For DET:IC, Lemma 10 then gives
+>
+> ```math
+> 6d+7 <\frac{3s(s+8)}{s-8} =3s+48+\frac{384}{s-8} \le3s+432.
+> ```
+>
+> Hence $`s>2d-425/3`$.
+>
+> For ERR:IC,
+>
+> ```math
+> 5d+3 <\frac{(5/2)s(s+5)}{s-8} =\frac52s+\frac{65}{2}+\frac{260}{s-8} \le\frac52s+\frac{585}{2}.
+> ```
+>
+> Again $`s\ge2d-O(1)`$. The finitely many smaller degrees can be absorbed into the constant.
 
 *Proof of the lower bound in Theorem 7 for $`d\ge8`$.* The number $`F(d,n)`$ does not decrease if $`n`$ grows. Indeed, at an exceptional $`n`$ we have $`\delta_0=1`$, and for the next admissible number the rounded bound is larger by one. Let $`n`$ be the largest admissible number with $`F(d,n)\le d`$. If $`d`$ is even, $`n=\lfloor d(2d+1)/4\rfloor`$ and the slack for $`s=d`$ is 0 or 2. If $`d`$ is odd, $`n`$ is even and $`d(2d+1)-4n\equiv d+2\pmod8`$. So the slack for $`s=d`$ is $`3,5,7,9`$ for $`d\equiv1,3,5,7\pmod8`$; for $`d\equiv7`$ the next even number has $`\delta_0=1`$, is exceptional, and has $`F=d+1`$. In all cases $`F(d,n)=d`$. A code of this size would satisfy $`d\le\frac32\delta`$ by Lemma 9. This is false for even $`d\ge8`$, and for $`d\ge9,11,13,15`$ in the four classes of odd $`d`$. So $`n_0(d)`$ is at least the next admissible number, which is the number in the theorem. ∎
 
@@ -224,7 +250,7 @@ and $`s(d+1-s)\le3X+2I\le3X+R\le\frac32\delta`$. ∎
 
 **Proposition.** Let $`d\ge6`$, let $`nd`$ be even and $`s=F(d,n)\ge d+1`$. Then some $`d`$-regular graph with $`n`$ vertices has a RED:IC of size $`s`$.
 
-*Proof.* Let $`\delta`$ be the slack. If $`n`$ is not exceptional, $`\delta\le2d`$; otherwise $`d`$ is odd and $`\delta=2d+2`$. Let $`r\in\lbrace0,1,2,3\rbrace`$ with $`r\equiv\delta\pmod4`$ if $`d`$ or $`\delta`$ is even and $`r\equiv-\delta\pmod4`$ if both are odd. Let $`X=(\delta-r)/2`$. This is an integer, and $`0\le X\le d+1`$, because $`\delta\ne1`$. As in Section 5, $`s\equiv r\pmod4`$.
+*Proof.* Let $`\delta`$ be the slack. If $`n`$ is not exceptional, $`\delta\le2d`$; otherwise $`d`$ is odd and $`\delta=2d+2`$. Let $`r\in\lbrace0,1,2,3\rbrace`$ with $`r\equiv\delta\pmod4`$ if $`d`$ or $`\delta`$ is even and $`r\equiv-\delta\pmod4`$ if both are odd. Let $`X=(\delta-r)/2`$. This is an integer, and $`X\le d+1`$. Also $`X\ge0`$, that is, $`r\le\delta`$: if $`d`$ or $`\delta`$ is even, $`r`$ is the remainder of $`\delta`$ modulo 4; if both are odd, then $`\delta\ne1`$, so $`\delta\ge3\ge r`$. (For even $`d`$ the slack $`\delta=1`$ can occur; then $`r=1`$ and $`X=0`$.) As in Section 5, $`s\equiv r\pmod4`$.
 
 *The graph $`H`$.* Let $`S=\lbrace0,\dots,s-1\rbrace`$, read modulo $`s`$. The *length* of a pair $`\lbrace x,y\rbrace`$ is the smaller of the residues of $`x-y`$ and $`y-x`$ in $`\lbrace0,\dots,s-1\rbrace`$. The first $`4+r`$ elements form a star $`K_{1,3+r}`$, the *first star*, with centre $`1,2,2,3`$ for $`r=0,1,2,3`$. The others are divided into blocks $`o,o+1,o+2,o+3`$, each a star $`K_{1,3}`$ with centre $`o+1`$. This is possible because $`s\ge7`$ and $`s\equiv r\pmod4`$, and the degrees are at most $`6\le d`$. All edges of $`H`$ have length at most 3, and $`\sum_C(4e_C-3t_C)=r`$.
 
@@ -366,6 +392,7 @@ On 2026-12-24 we searched issues, pull requests and code on GitHub, DataCite (wh
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-794](../../reviews/ANS-794-codex-audit-055.md)): two repairs in proofs. In the proof of the lower bound in Theorem 8 (b) the case of a small $`s`$ was not excluded; the argument of the report is quoted after the proof. In Section 7 the reason given for $`X\ge0`$ was false for even $`d`$, where the slack 1 can occur; the reason is corrected. The statements of all theorems are unchanged.
 - 2026-12-25 (version 3): the Lean proof now also covers the first table of Theorem 3 and the cases $`n=4,6`$ in the column "Small $`n`$" of Theorem 2; the passages on Lean were updated. The theorems, the proofs in the text, the programs and the data are unchanged.
 - 2026-12-24 (version 2): Theorem 3 for all $`n`$; Theorems 7 and 8 and Sections 6 to 8, which answer two questions that version 1 left open in its Section 8; new programs; a Lean proof of Theorem 1 (a) and of the main rows of Theorem 2. The later sections were renumbered.
 - 2026-12-24 (version 1): first version.

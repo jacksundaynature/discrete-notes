@@ -36,7 +36,7 @@ So the three factors of $`n`$ are the exact minimum densities over all finite $`
 - *DET:IC.* Every component of $`H`$ consists of a cycle of length $`2\ell`$ with $`\ell\ge3`$ and one pendant vertex at every second vertex of the cycle. Every non-detector $`v`$ has $`x_v\in\lbrace2,3\rbrace`$. The sets $`N_S[v]`$ of all vertices $`v`$ with $`x_v=2`$, detectors included, form a partition of $`S`$.
 - *ERR:IC.* $`H`$ is obtained from a simple cubic graph, not necessarily connected, by subdividing every edge once, and $`x_v=3`$ for every non-detector $`v`$.
 
-**Corollary 4.** If equality holds for a DET:IC, then $`n`$ is a multiple of $`6\Delta+7`$. There is a cubic graph with $`n`$ vertices and a DET:IC of exactly $`\frac{18}{25}n`$ vertices if and only if $`n`$ is a positive multiple of 50.
+**Corollary 4.** If equality holds for a DET:IC, then $`n`$ is a multiple of $`6\Delta+7`$. For $`n\ge1`$ there is a cubic graph with $`n`$ vertices and a DET:IC of exactly $`\frac{18}{25}n`$ vertices if and only if $`n`$ is a positive multiple of 50.
 
 For comparison, an ordinary identifying code in a graph of maximum degree $`\Delta`$ has at least $`2n/(\Delta+2)`$ vertices. This is a theorem of Karpovsky, Chakrabarty and Levitin; we cite it from [FP].
 
@@ -216,5 +216,6 @@ On 2026-12-24 we searched issues and pull requests on GitHub, DataCite (which co
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-793](../../reviews/ANS-793-codex-audit-048.md)): the second sentence of Corollary 4 is restricted to $`n\ge1`$, because the empty graph satisfies the conditions trivially. The proof is unchanged.
 - 2026-12-24 (version 2): Lean proof of Theorem 1 (`lean/`); the statements about it in the status note, in Sections 8 and 9, and in `README.md`.
 - 2026-12-24 (version 1): first version.

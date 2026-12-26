@@ -1,0 +1,73 @@
+2026年 12月26日 土曜日 10時29分11秒 JST
+part 0/12 q=25 c=5 n=26 nc=0 NONE nodes=2728382389 :
+       56.59 real        56.47 user         0.05 sys
+2026年 12月26日 土曜日 10時30分08秒 JST
+part 1/12 q=25 c=5 n=26 nc=0 NONE nodes=2613596897 :
+       55.23 real        54.87 user         0.04 sys
+2026年 12月26日 土曜日 10時31分03秒 JST
+part 2/12 q=25 c=5 n=26 nc=0 NONE nodes=2567827183 :
+       53.93 real        53.76 user         0.07 sys
+2026年 12月26日 土曜日 10時31分57秒 JST
+part 3/12 q=25 c=5 n=26 nc=0 NONE nodes=2541450739 :
+       57.47 real        53.04 user         0.05 sys
+2026年 12月26日 土曜日 10時32分54秒 JST
+part 4/12 q=25 c=5 n=26 nc=0 NONE nodes=2451531955 :
+       51.91 real        51.18 user         0.05 sys
+2026年 12月26日 土曜日 10時33分46秒 JST
+part 5/12 q=25 c=5 n=26 nc=0 NONE nodes=2357347102 :
+       54.64 real        49.98 user         0.06 sys
+2026年 12月26日 土曜日 10時34分41秒 JST
+part 6/12 q=25 c=5 n=26 nc=0 NONE nodes=2267030931 :
+       47.85 real        47.46 user         0.06 sys
+2026年 12月26日 土曜日 10時35分29秒 JST
+part 7/12 q=25 c=5 n=26 nc=0 NONE nodes=2241398380 :
+       46.50 real        46.33 user         0.06 sys
+2026年 12月26日 土曜日 10時36分15秒 JST
+part 8/12 q=25 c=5 n=26 nc=0 NONE nodes=2195460133 :
+       45.63 real        45.38 user         0.04 sys
+2026年 12月26日 土曜日 10時37分01秒 JST
+part 9/12 q=25 c=5 n=26 nc=0 NONE nodes=2070674352 :
+       42.64 real        42.56 user         0.04 sys
+2026年 12月26日 土曜日 10時37分44秒 JST
+part 10/12 q=25 c=5 n=26 nc=0 NONE nodes=2064413039 :
+       42.80 real        42.62 user         0.05 sys
+2026年 12月26日 土曜日 10時38分26秒 JST
+part 11/12 q=25 c=5 n=26 nc=0 NONE nodes=1875787150 :
+       38.88 real        38.77 user         0.04 sys
+2026年 12月26日 土曜日 10時39分05秒 JST
+part 0/12 q=25 c=1 n=26 nc=0 NONE nodes=5418686937 :
+      114.42 real       114.13 user         0.10 sys
+2026年 12月26日 土曜日 10時41分00秒 JST
+part 1/12 q=25 c=1 n=26 nc=0 NONE nodes=5230114835 :
+      120.16 real       112.39 user         0.21 sys
+2026年 12月26日 土曜日 10時43分00秒 JST
+part 2/12 q=25 c=1 n=26 nc=0 NONE nodes=5043726877 :
+      106.40 real       105.46 user         0.14 sys
+2026年 12月26日 土曜日 10時44分46秒 JST
+part 3/12 q=25 c=1 n=26 nc=0 NONE nodes=4899830789 :
+      102.23 real       101.77 user         0.14 sys
+2026年 12月26日 土曜日 10時46分29秒 JST
+part 4/12 q=25 c=1 n=26 nc=0 NONE nodes=4783537499 :
+      101.21 real       100.24 user         0.18 sys
+2026年 12月26日 土曜日 10時48分10秒 JST
+part 5/12 q=25 c=1 n=26 nc=0 NONE nodes=4663846222 :
+      100.34 real        98.88 user         0.31 sys
+2026年 12月26日 土曜日 10時49分50秒 JST
+part 6/12 q=25 c=1 n=26 nc=0 NONE nodes=4605019804 :
+      104.37 real       101.37 user         0.27 sys
+2026年 12月26日 土曜日 10時51分35秒 JST
+part 7/12 q=25 c=1 n=26 nc=0 NONE nodes=4371346113 :
+      105.00 real        97.48 user         0.45 sys
+2026年 12月26日 土曜日 10時53分20秒 JST
+part 8/12 q=25 c=1 n=26 nc=0 NONE nodes=4244146963 :
+      110.48 real        99.10 user         0.46 sys
+2026年 12月26日 土曜日 10時55分10秒 JST
+part 9/12 q=25 c=1 n=26 nc=0 NONE nodes=4074202066 :
+       99.33 real        91.74 user         0.37 sys
+2026年 12月26日 土曜日 10時56分49秒 JST
+part 10/12 q=25 c=1 n=26 nc=0 NONE nodes=3988136050 :
+       95.70 real        88.23 user         0.33 sys
+2026年 12月26日 土曜日 10時58分25秒 JST
+part 11/12 q=25 c=1 n=26 nc=0 NONE nodes=3616568202 :
+       79.99 real        78.53 user         0.11 sys
+DONE

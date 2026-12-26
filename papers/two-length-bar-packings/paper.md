@@ -400,7 +400,7 @@ No new search was made for versions 3 and 4. None of these searches found a valu
 
 ## 12 The Lean proofs of Theorems 1, 2 and 4
 
-The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib (version 2). The folder `lean/Theorem4` contains a proof of the bounds of Theorem 4 for $`(3,4)`$ and $`(4,5)`$ (version 5). Both are without `sorry` and without `native_decide`, and use the standard axioms only. Theorems 3, 10, 13 and 15 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4, 5, 13 and 14. **Neither Lean proof has been reviewed by another AI system.**
+The file `lean/BarPackings.lean` contains a proof of Theorems 1 and 2 in Lean 4 with Mathlib (version 2). The folder `lean/Theorem4` contains a proof of the bounds of Theorem 4 for $`(3,4)`$ and $`(4,5)`$ (version 5). Both are without `sorry` and without `native_decide`, and use the standard axioms only. Theorems 3, 10, 13 and 15 and Conjecture 5 are not formalized, nor are the lemmas and propositions of Sections 4, 5, 13 and 14. **The Lean proof of Theorems 1 and 2 has not been reviewed by another AI system.** The Lean proof of Theorem 4 had a confirmation review (ANS-655), which found it correct; the reviewer did not build Lean.
 
 **The form of the statements.** The density $`d(a,b)`$ is not defined in Lean. The theorems are stated as inequalities for the number $`X`$ of covered cells in every square of $`N\times N`$ cells.
 
@@ -610,6 +610,7 @@ For fixed $`a`$ and $`b\to\infty`$ both numbers tend to $`1/a`$. The difference 
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-793](../../reviews/ANS-793-codex-audit-048.md)): Section 12 said that neither Lean proof had been reviewed by another AI system. This was no longer true for Theorem 4 since the review ANS-655, which is recorded elsewhere in the text since version 6. No theorem or proof changed.
 - 2026-12-25 (version 6): the confirmation review ANS-655 of the Lean proof of Theorem 4 is recorded in the status note, after Theorem 4, in Section 11, in `README.md`, in `lean/README.md` and in `lean/Theorem4/README.md`. In Section 12 and in `lean/Theorem4/README.md` the largest blocks of steps are given correctly as 3,025 steps, not 3,000. The proofs and the Lean files are unchanged.
 - 2026-12-25 (version 5): Lean proof of the bounds of Theorem 4 for $`(3,4)`$ and $`(4,5)`$ (`lean/Theorem4/`); Section 12, and the statements about the Lean proof in the status note, after Theorem 4, in Section 11, in `README.md` and in `lean/README.md`. In formulas the sign `<` is now written as `\lt`, so that GitHub displays them correctly; nothing else in the text was changed.
 - 2026-12-25 (version 4): Section 14 with Proposition 12, Theorem 13, Lemma 14 and Theorem 15, `test_contacts.py` and its log; the abstract, the status note and Sections 1 and 8 to 12 were extended accordingly.

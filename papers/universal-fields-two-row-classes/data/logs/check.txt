@@ -1,0 +1,19 @@
+1 lifts/steps bad 0
+2 two classes stationary 200 /200; third class moves 200 /200
+3 q 2 3 generic rows consistent: [False, False, False, False, False, False]
+3 q 2 2 classes consistent: [True, True, True, True, True, True]
+3 q 3 3 generic rows consistent: [False, False, False, False, False, False]
+3 q 3 2 classes consistent: [True, True, True, True, True, True]
+3 fixed [False]
+3 fixed [False]
+3 fixed [False]
+4 lead P*tp  const -Q*th
+5 beta 0.0 eps 0.01 |x-y| 0.12359 E|X_n-y| 0.04085
+5 beta 0.0 eps 0.001 |x-y| 0.12204 E|X_n-y| 0.01239
+5 beta 0.0 eps 0.0001 |x-y| 0.12194 E|X_n-y| 0.00403
+5 beta 0.5 eps 0.01 |x-y| 0.01425 E|X_n-y| 0.013
+5 beta 0.5 eps 0.001 |x-y| 0.01366 E|X_n-y| 0.00401
+5 beta 0.5 eps 0.0001 |x-y| 0.01357 E|X_n-y| 0.00128
+5 beta 2.0 eps 0.01 |x-y| 0.01475 E|X_n-y| 0.01903
+5 beta 2.0 eps 0.001 |x-y| 0.01447 E|X_n-y| 0.00584
+5 beta 2.0 eps 0.0001 |x-y| 0.01428 E|X_n-y| 0.00184

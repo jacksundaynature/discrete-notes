@@ -1,0 +1,4 @@
+vectors of words satisfying all inequalities: 656
+inequalities with equality exactly at the ends of an edge: 432
+points of the polygon with a product measure constructed: 3008 - constructed factors: 8543
+control, points outside refused: 1147

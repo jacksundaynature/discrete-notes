@@ -1,0 +1,3 @@
+example: PAV-local optimum violates Core with ((0, 1, 2), (0, 1, 2, 3)) ; after tie-break: [1, 1, 1, 0] in Core
+{'elections': 1500, 'rand_out': 1500, 'rand_viol': 143, 'score_viol': 20, 'pav_only_viol': 0, 'wcore_rand_viol': 128, 'nonint_rand_viol': 9}
+ALL CHECKS PASSED

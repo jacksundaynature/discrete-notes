@@ -235,7 +235,7 @@ The proof of Theorem 8 uses the table and the inequality $`R(d)\lt d^2`$ for $`2
 | Theorem 8: the table; different words have different pairs $`(n(w),x(w))`$ | $`d\le26`$; all 64682 words with letters at most 26 and at most 1500 leaves |
 | $`R(d)\lt d^2`$ | $`27\le d\le3000`$ (for $`d=26`$ both sides are 676) |
 
-In these examples the least number of leaves of the two trees is between 6 and 576. For $`f=1`$, where $`\delta_f`$ is the number of vertices, it is 48, for $`(2,3,2,4)`$ and $`(4,4,3)`$. (With different numbers of leaves there are smaller examples.)
+In these examples the least number of leaves of the two trees is between 6 and 576. Among words over $`\lbrace2,3,4\rbrace`$, the least common number of leaves for $`f=1`$, where $`\delta_f`$ is the number of vertices, is 48, for $`(2,3,2,4)`$ and $`(4,4,3)`$. (With different numbers of leaves there are smaller examples.)
 
 Control: `check_sound.py` reports failures if the construction in Section 3 is used for $`S=\lbrace2,3,4\rbrace`$ or $`\lbrace2,3,4,5\rbrace`$, if a pair with the same size is claimed for random values with 300 bits up to 3000 leaves, and if the pair for $`d^2`$ and $`d^3`$ is claimed below 48 leaves. `check_plane.py` reports failures if all rows of squares in Theorem 7 are put at the same height, if $`R(d)\lt d^2`$ is claimed for $`20\le d\le26`$, and if one entry of the table is changed.
 
@@ -272,4 +272,5 @@ On 2026-12-24 we searched for a proof or a counterexample of the conjecture. On 
 
 ## Changes
 
+- 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-791](../../reviews/ANS-791-codex-audit-035.md)): a sentence in Section 8 on the least number of leaves, 48, now says that it is about words over $`\lbrace2,3,4\rbrace`$. With all out-degrees allowed there are smaller examples, for instance $`(2,2,3)`$ and $`(6,2)`$ with 12 leaves. No theorem or proof changed.
 - Version 1 (2026-12-24): first public version.

@@ -1,0 +1,5 @@
+example: D_v = ['-6762940000/432151571189786409', '33515050/534747603', '133520050/3565518767603', '100780150/1604242809']
+sum 0.12553296095573144 = gap True  D_0<0 True True
+random chains x splits 900 min gap 0
+control, non-reversible (3,3): -1/192
+ALL OK

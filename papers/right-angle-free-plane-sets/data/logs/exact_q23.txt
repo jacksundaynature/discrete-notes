@@ -1,0 +1,4 @@
+part 0/1 q=23 c=5 n=24 nc=0 NONE nodes=3736774158 :
+part 0/1 q=23 c=1 n=24 nc=0 NONE nodes=7371647515 :
+part 0/1 q=23 c=5 n=23 nc=1 NONE nodes=4415029785 :
+part 0/1 q=23 c=1 n=23 nc=1 NONE nodes=8751172748 :

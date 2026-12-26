@@ -1,0 +1,4 @@
+8 size 12 right triangles 0 | control wrong kappa 64 | control min after adding any point 20
+16 size 24 right triangles 0 | control wrong kappa 384 | control min after adding any point 40
+32 size 48 right triangles 0 | control wrong kappa 1024 | control min after adding any point None
+64 size 96 right triangles 0 | control wrong kappa 6144 | control min after adding any point None

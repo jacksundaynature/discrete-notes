@@ -1,0 +1,26 @@
+q=3 c=2 degen=1 n=4 NONE nodes=7
+q=3 c=1 degen=1 n=5 NONE nodes=10
+q=4 c=1 degen=1 n=5 NONE nodes=42
+q=5 c=2 degen=1 n=6 NONE nodes=98
+q=5 c=1 degen=1 n=6 NONE nodes=249
+q=7 c=3 degen=1 n=8 NONE nodes=1736
+q=7 c=1 degen=1 n=9 NONE nodes=2848
+q=8 c=1 degen=1 n=9 NONE nodes=9295
+q=9 c=4 degen=1 n=12 NONE nodes=18245
+q=9 c=1 degen=1 n=10 NONE nodes=33785
+q=11 c=2 degen=1 n=12 NONE nodes=251864
+q=11 c=1 degen=1 n=12 NONE nodes=530801
+q=13 c=2 degen=1 n=14 NONE nodes=3038367
+q=13 c=1 degen=1 n=14 NONE nodes=5722889
+# right triangles only (W)
+q=4 c=1 degen=0 n=5 NONE nodes=45
+q=8 c=1 degen=0 n=12 FOUND nodes=13 0,0 7,7 6,7 4,7 5,6 5,5 5,4 0,3 3,2 2,2 1,2 0,1
+q=8 c=1 degen=0 n=13 NONE nodes=5018
+q=3 c=1 degen=0 n=5 NONE nodes=12
+q=5 c=1 degen=0 n=6 NONE nodes=425
+q=7 c=1 degen=0 n=10 FOUND nodes=9 0,0 6,6 5,6 4,6 1,6 0,5 3,4 2,3 2,2 3,1
+q=7 c=1 degen=0 n=11 NONE nodes=3308
+q=9 c=1 degen=0 n=10 NONE nodes=91779
+q=11 c=1 degen=0 n=12 NONE nodes=1289056
+q=13 c=1 degen=0 n=16 FOUND nodes=2773 0,0 12,12 11,12 8,12 7,12 3,10 5,9 4,9 2,9 1,9 3,8 3,7 3,3 10,0 9,0 6,0
+q=13 c=1 degen=0 n=17 NONE nodes=7379582

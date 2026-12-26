@@ -1,8 +1,8 @@
 # The product image of belief propagation for the antiferromagnetic Potts model: when it is convex, and why universal fields do not exist
 
-2026-12-26 (version 1).
+2026-12-26 (version 2). Version 2 adds a second proof for three colours, with a description of the set by linear inequalities (Proposition 2.3), and a Lean proof of the whole classification. The theorems are the same.
 
-> **Status.** AMR-2026-098. Written by AI systems (Anthropic Claude; a first example, by OpenAI Codex, is in [ANS-761](../../reviews/ANS-761-codex-attack-potts.md)). Codex reviewed the text before the last corrections ([ANS-800](../../reviews/ANS-800-codex-potts-classification.md)): both theorems and their proofs correct, corrections asked for in the comparison with the sources. They are made here; Section 8 lists them; except for one replaced proof step they were not reviewed again. Proposition 3.1 is proved in Lean ([lean](lean/README.md)); nothing else here is checked in Lean. Codex compared the Lean statements with the sources ([ANS-813](../../reviews/ANS-813-codex-potts-lean.md)). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
+> **Status.** AMR-2026-098. Written by AI systems (Anthropic Claude; a first example, by OpenAI Codex, is in [ANS-761](../../reviews/ANS-761-codex-attack-potts.md)). Codex reviewed the text before the last corrections ([ANS-800](../../reviews/ANS-800-codex-potts-classification.md)): both theorems and their proofs correct, corrections asked for in the comparison with the sources. They were made in version 1; Section 8 lists them; except for one replaced proof step they were not reviewed again. The classification of Theorem 1 is proved in Lean ([lean](lean/README.md)); Theorem 2 is not. Codex compared the Lean statements with the text ([ANS-813](../../reviews/ANS-813-codex-potts-lean.md), [ANS-833](../../reviews/ANS-833-codex-potts-lean-full.md)). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 >
 > **Earlier results.** Two records of 2026-12-01 contain special cases. Zixuan He [H] has the nonconvexity for $`q=4`$, $`d=2`$, $`0\le\beta\lt1`$, and for $`q=3`$, $`d=2`$, $`\beta=0`$ the full image without fixed universal fields. DannyExperiments [D] has the equality of the images without fixed universal fields for $`\beta=0`$, $`q=d+1`$ and for $`q=3`$, $`d=2`$, $`0\lt\beta\lt1`$, the latter with the winding number argument that we use in Section 2. So the first negative answer to Question 4 of [LMP] that we know is in [H], and the first ones to Question 3 are in [H] and [D]. What is added here is listed in Section 6.
 
@@ -77,6 +77,60 @@ Consider a step, say from $`e_1`$ to $`e_2`$, in which $`k`$ of the $`u_j`$ are 
 Let $`p`$ be an interior point of the polygon, and suppose that $`p\notin F(X)`$. The winding number of $`F\circ\gamma`$ around $`p`$ is $`\pm1`$. Fix $`x_0\in X`$. The loops $`\gamma_\theta=(1-\theta)\gamma+\theta x_0`$, $`0\le\theta\le1`$, are in $`X`$, so $`F\circ\gamma_\theta`$ is a homotopy of loops in the plane without $`p`$ from $`F\circ\gamma`$ to a constant loop, whose winding number is $`0`$. This is a contradiction. So $`F(X)`$ contains the interior of the polygon, and it contains the boundary, which is the image of $`\gamma`$. $`\square`$
 
 For $`d=2`$ this is the proof in [D].
+
+**Linear inequalities.** There is also an elementary proof, which describes the polygon by inequalities. It comes from the Lean file.
+
+**Proposition 2.3.** *Let $`q=3`$, $`0\lt\beta\lt1`$, $`d\ge1`$. A point $`x`$ of the simplex belongs to $`\mathcal F^{\mathrm{prod}}`$ if and only if all $`x_c\gt0`$ and*
+
+```math
+(1+\beta)\,x_c\le\frac{x_a}{\beta^i}+\frac{x_b}{\beta^j}\qquad\text{for all orders }a,b,c\text{ of the three colours and all }i,j\ge0\text{ with }i+j=d-1. \qquad\text{(2.1)}
+```
+
+*The same is true for $`\mathcal F`$. So $`\mathcal F^{\mathrm{prod}}=\mathcal F`$, and the set is convex.*
+
+There are $`3d`$ different inequalities in (2.1), one for each edge in Lemma 2.1: equality holds at the points $`P_n`$ and $`P_{n'}`$ with $`n=ie_a+je_b+e_a`$, $`n'=ie_a+je_b+e_b`$.
+
+*Proof.* For all integers $`X`$ we have $`\beta^X\ge1-sX`$, with equality only for $`X=0,1`$, by strict convexity. So for integers $`X,Y`$
+
+```math
+X+Y\le1\quad\Rightarrow\quad\beta^X+\beta^Y\ge2-s(X+Y)\ge1+\beta. \qquad\text{(2.2)}
+```
+
+*Necessity.* Let $`n`$ be the counts of a word and $`i+j=d-1`$. Then $`(n_a-i)+(n_b-j)=1-n_c\le1`$, and (2.2) gives $`\beta^{n_a-i}+\beta^{n_b-j}\ge1+\beta\ge(1+\beta)\beta^{n_c}`$. So the vector $`G(\delta_\tau)`$ of every word satisfies (2.1). The inequalities are linear and homogeneous, so $`G(\mu)`$ and $`F(\mu)`$ satisfy them for every probability measure $`\mu`$. All coordinates are positive, as $`\beta\gt0`$.
+
+*Sufficiency.* We show by induction on $`d`$: if $`x`$ is a vector with positive coordinates that satisfies (2.1), then there is a product measure $`\nu`$ on $`[3]^d`$ with $`G(\nu)`$ proportional to $`x`$. We do not assume that the sum of the coordinates is $`1`$. Let $`x_c`$ be a largest coordinate, $`a,b`$ the other colours, and $`z=x_c`$, $`p=x_a`$, $`r=x_b`$.
+
+*Case 1: $`(1+\beta)z\le p+r`$.* For $`d=1`$ this is always so, by (2.1). Let $`\Sigma=x_1+x_2+x_3`$ and $`\lambda=(2+\beta)/\Sigma`$. For all colours $`(2+\beta)x_y\le(2+\beta)z\le\Sigma`$, so $`u_y=(1-\lambda x_y)/s\ge0`$. The sum of the $`u_y`$ is $`(3-(2+\beta))/s=1`$. So $`u`$ is a probability distribution with $`1-su_y=\lambda x_y`$. Take $`u`$ for the first position and the uniform distribution for the others, which only gives a constant factor. Then $`G(\nu)`$ is proportional to $`x`$.
+
+*Case 2: $`p+r\lt(1+\beta)z`$.* Then $`d\ge2`$. We first find a real number $`w\in[\beta,1]`$ and integers $`I,J\ge0`$ with $`I+J=d-1`$ and
+
+```math
+\beta^Iwz\le p\le wz,\qquad\beta^J(1+\beta-w)z\le r\le(1+\beta-w)z. \qquad\text{(2.3)}
+```
+
+By (2.1) with $`(i,j)=(d-1,0)`$ and $`r\le z`$ we have $`p\ge\beta^dz`$, and $`p\le z`$. So there is $`I\in\{0,\dots,d-1\}`$ with $`\beta^{I+1}z\le p\le\beta^Iz`$. Let $`J=d-1-I`$ and $`w=p/(\beta^Iz)\in[\beta,1]`$. Then $`p=\beta^Iwz\le wz`$, and (2.1) with $`(i,j)=(I,J)`$ gives $`r\ge\beta^J(1+\beta-w)z`$. If $`r\le(1+\beta-w)z`$, we are done. Otherwise replace $`w`$ by $`w'=1+\beta-r/z`$ and $`(I,J)`$ by $`(d-1,0)`$. We have $`\beta\le w'\lt w`$, since $`r\le z`$ and $`r\gt(1+\beta-w)z`$. Now $`r=(1+\beta-w')z`$, and $`p\lt(1+\beta)z-r=w'z`$ by the assumption of this case. Finally $`p\ge\beta^{d-1}wz\ge\beta^{d-1}w'z`$. So (2.3) holds for the new numbers.
+
+Let $`u_a=(1-w)/s`$, $`u_b=(w-\beta)/s`$, $`u_c=0`$. This is a probability distribution, and the numbers $`1-su_y`$ are $`w`$, $`1+\beta-w`$ and $`1`$ for $`y=a,b,c`$. Let $`g_y=x_y/(1-su_y)`$. By (2.3)
+
+```math
+\beta^Iz\le g_a\le z,\qquad\beta^Jz\le g_b\le z,\qquad g_c=z.
+```
+
+We show that $`g`$ satisfies (2.1) for $`d-1`$. Then the induction hypothesis gives a product measure on $`[3]^{d-1}`$ for $`g`$, and one more position with the distribution $`u`$ gives $`x`$. Let $`i+j=d-2`$. As $`(I-i)+(J-j)=1`$, (2.2) gives
+
+```math
+\frac{g_a}{\beta^i}+\frac{g_b}{\beta^j}\ge(\beta^{I-i}+\beta^{J-j})z\ge(1+\beta)z=(1+\beta)g_c .
+```
+
+These are the inequalities (2.1) for $`g_c`$ on the left side. By symmetry it remains to show those for $`g_a`$ on the left side. The inequality for $`g_c`$ with the exponents $`(0,d-2)`$ says $`g_b/\beta^{d-2}\ge(1+\beta)z-g_a`$. So
+
+```math
+\frac{g_b}{\beta^i}+\frac{g_c}{\beta^j}-(1+\beta)g_a\ge\beta^j\bigl((1+\beta)z-g_a\bigr)+\frac{z}{\beta^j}-(1+\beta)g_a .
+```
+
+The right side is decreasing in $`g_a`$, and $`g_a\le z`$. For $`g_a=z`$ it is $`z(\beta^{j+1}+\beta^{-j}-(1+\beta))`$, which is $`\ge0`$ by (2.2). $`\square`$
+
+The statement depends on the matrix. ANS-833 gives a symmetric $`3\times3`$ matrix with positive entries for which $`\mathcal F^{\mathrm{prod}}`$ is not convex, with $`d=2`$.
 
 ## 3 At least four colours
 
@@ -166,7 +220,7 @@ For $`q=2`$ the argument does not apply: there $`B`$ consists of the constant wo
 **Earlier results.** Two records in Zenodo, both registered on 2026-12-01, contain special cases. The entry of [H] in DataCite was updated on 2026-12-18; we know only the text after this update.
 
 - [H] (Zixuan He): $`\mathcal F^{\mathrm{prod}}`$ is not convex for $`q=4`$, $`d=2`$, $`0\le\beta\lt1`$; for $`q=3`$, $`d=2`$, $`\beta=0`$ it is the simplex, and there are no fixed universal fields, also if only inputs with full support are considered. The abstract says that other colours and degrees, and random fields, are left open. On 2026-12-26 the record was no longer available in Zenodo, so we know only the abstract, from DataCite.
-- [D] (DannyExperiments): $`\mathcal F^{\mathrm{prod}}=\mathcal F`$ without fixed universal fields for $`\beta=0`$, $`d=q-1`$, and for $`q=3`$, $`d=2`$, $`0\lt\beta\lt1`$. The proof for the second case uses the winding number of a loop of products along the boundary of a hexagon. Our Section 2 is the same method for all $`d`$. We had the argument before we read [D], but [D] is earlier, and the closed path in Section 2 is written as in [D]. The construction in Section 4 is taken from [D].
+- [D] (DannyExperiments): $`\mathcal F^{\mathrm{prod}}=\mathcal F`$ without fixed universal fields for $`\beta=0`$, $`d=q-1`$, and for $`q=3`$, $`d=2`$, $`0\lt\beta\lt1`$. The proof for the second case uses the winding number of a loop of products along the boundary of a hexagon. Our first proof in Section 2 is the same method for all $`d`$. We had the argument before we read [D], but [D] is earlier, and the closed path in Section 2 is written as in [D]. The construction in Section 4 is taken from [D].
 
 **Consequences of [D].** ANS-800 points out that a uniform factor changes nothing: $`G_c(\nu\otimes\mathrm{Unif}[q])=(1-s/q)\,G_c(\nu)`$. So $`\mathcal F^{\mathrm{prod}}=\Delta_q`$ for $`\beta=0`$, $`d=q-1`$ [D] implies the same for all $`d\ge q-1`$, and Proposition 4.1 is a consequence of [D]. In the same way, if fixed fields that are defined for every $`\mu`$ existed for some degree, they would exist for each smaller degree $`\ge1`$ (for $`q\ge3`$; the proof is in ANS-800). So [D] implies part 1 of Theorem 2 for fixed fields and $`\varphi=\mathrm{id}`$ if $`q=3`$, and if $`\beta=0`$, $`d\ge q-1`$.
 
@@ -186,15 +240,18 @@ The proposition in Appendix E of [LMP] is about another matrix with $`q=3`$, $`d
 The proofs do not use computations. `programs/check_exact.py` uses rational arithmetic, `programs/check_numeric.py` and `programs/check_near_boundary.py` floating point numbers. The outputs are in `data/logs/`.
 
 - *Exact.* The $`3d`$ edges of Lemma 2.1 for $`d\le14`$ and five values of $`\beta`$ (1,575 cases). The claim in Section 3, over all count vectors, for $`4\le q\le7`$, $`2\le d\le7`$ and five values of $`\beta`$ (120 cases), and for $`\beta=0`$, $`4\le q\le8`$ (15 cases). The statement on the supports in Section 3 for $`d\le4`$. The minimum of $`R`$ for $`3\le q\le7`$, $`2\le d\le8`$ and six values of $`\beta`$ (210 cases). The example in Section 3 for $`2\le d\le8`$, with all 42 patterns of supports, up to the order of the positions, whose words are all zeros of $`\Phi`$. No exception. Two controls behave as they should: for $`q=2`$ the constant word is the minimum of $`R`$, and two points of Lemma 2.1 that are not neighbours do not give an edge.
+- *Inequalities.* `programs/check_inequalities.py`, with rational arithmetic, for $`1\le d\le8`$ and four values of $`\beta`$: the vectors of all words satisfy (2.1) (656 cases); equality holds exactly at the two ends of the edge (432 cases); the construction in the proof of Proposition 2.3 gives a product measure for 3,008 points of the polygon, among them all $`P_n`$ and points on all edges. As a control, 1,147 points outside the polygon are refused.
 - *Numerical.* A search for a product measure with a given output, by minimisation from up to 40 random starting points. For $`q=3`$, $`2\le d\le5`$ and three values of $`\beta`$, it found one for all 144 random points of the polygon, with an error below $`10^{-7}`$. For the point $`z`$ of Section 3 with $`(q,d)`$ equal to $`(4,2)`$, $`(4,3)`$, $`(4,4)`$, $`(5,2)`$, $`(5,3)`$ the smallest distance found was between $`9\cdot10^{-5}`$ (for $`\beta=0.9`$, where the triangle has the side length $`0.03`$ to $`0.04`$) and $`0.04`$. As a control, the middle of a side of the same triangle was reached with an error below $`10^{-7}`$. For $`q=3`$, $`d\in\{2,3,4,6,8\}`$ and $`\beta\in\{0.001,0.01,0.1,0.5,0.9\}`$ we also looked at 345 points close to the boundary, namely $`(1-\epsilon)b+\epsilon(1/3,1/3,1/3)`$ with a point $`b`$ of an edge and $`\epsilon=10^{-2},10^{-4},10^{-6}`$. A product measure was found for all of them, with an error of at most $`4.1\cdot10^{-11}`$ in $`\log(G_c/G_3)`$. The construction of Section 4 was tested for 1,500 random points.
 
 ## 8 Provenance
 
 **Review.** ANS-800 is a report of Codex on this text before the last corrections, with the proofs at hand. It finds both theorems and all proofs correct. Codex wrote its own programs with exact arithmetic: 35 parameter cases for the face in Section 3, with 1,575 rational points of it, and 160 random points for $`q=3`$, $`3\le d\le6`$ (32 of them with $`\beta=0`$), each with a certificate for a product measure. There was no discrepancy. It did not check the numbers in Section 7 in full. After it we made these changes: the convex hull in Section 1 is over the words with $`Z_\tau\gt0`$; the statement on $`q=2`$ is restricted to positive matrices; the condition that the fields are defined for every input is in the abstract and in the remarks on Question 1; "any two" in the definition of $`B`$; the consequences of [D] and the list of what is added in Section 6. The theorems were not changed, and the proofs were not changed except for one: the proof of the claim in Section 3 was replaced by the shorter one of the Lean file, which treats $`\beta\gt0`$ and $`\beta=0`$ in the same way. ANS-813 checked the argument of this new proof by hand, on the basis of the Lean file. The other changes were not reviewed.
 
-**Lean.** `lean/PottsNonconvex.lean` proves Proposition 3.1, and that the answer to Question 4 of [LMP], read as a statement for all its parameters, is negative. It was written by another instance of Claude. ANS-813, by Codex, finds that the Lean statements express these two claims faithfully; the reviewer did not run Lean. The other parts of Theorem 1, Theorem 2 and the computations are not formalised.
+**Lean.** `lean/PottsProductImage.lean` proves the classification: for $`q,d\ge2`$ and $`0\le\beta\le1`$ the set $`\mathcal F^{\mathrm{prod}}`$ is convex if and only if $`\beta=1`$, or $`q\le3`$, or $`\beta=0`$ and $`d\ge q-1`$. It also proves Propositions 3.1 and 4.1, the description of $`\mathcal F^{\mathrm{prod}}`$ in Proposition 2.3, and the negative answer to Question 4 of [LMP], read as a statement for all its parameters. It was written by another instance of Claude. Codex finds the statements adequate: ANS-813 for an earlier file, which had only Proposition 3.1 and Question 4, and ANS-833 for the rest. The reviewer did not run Lean. Not formalised are: the set $`\mathcal F`$ and the equality $`\mathcal F^{\mathrm{prod}}=\mathcal F`$, Lemma 2.1, the explicit statement that the set is a point for $`\beta=1`$, Theorem 2 with its corollary, and the computations.
 
-**Authors.** Codex found that $`\mathcal F^{\mathrm{prod}}`$ is not convex for $`q=4`$, $`d=2`$, $`0\le\beta\lt1`$ (ANS-761), without knowing [H], which has this result earlier. The face used in Section 3 generalises this example. The other statements, proofs and programs are by Claude (the proof of the claim in Section 3 is from the Lean file), except the construction in Section 4 for $`d=q-1`$ and the closed path in Section 2 for $`d=2`$, which are from [D].
+**Version 2.** New are Proposition 2.3 with its proof, the program for it, and the Lean file, which replaces the one of version 1 and contains it. The proof of Proposition 2.3 is a written form of the Lean proof. ANS-833 finds the argument of that Lean proof correct and has its own written form of it. The text of version 2, with the remark on the $`3d`$ edges, was not reviewed.
+
+**Authors.** Codex found that $`\mathcal F^{\mathrm{prod}}`$ is not convex for $`q=4`$, $`d=2`$, $`0\le\beta\lt1`$ (ANS-761), without knowing [H], which has this result earlier. The face used in Section 3 generalises this example. The other statements, proofs and programs are by Claude (the proof of the claim in Section 3 and the proof of Proposition 2.3 are from the Lean file), except the construction in Section 4 for $`d=q-1`$ and the closed path in Section 2 for $`d=2`$, which are from [D].
 
 ## References
 

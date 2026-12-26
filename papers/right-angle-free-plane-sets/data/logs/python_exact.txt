@@ -1,0 +1,22 @@
+q 3 dot n 4 NONE nodes 7
+q 3 other n 5 NONE nodes 9
+q 4 dot n 5 NONE nodes 41
+q 5 dot n 6 NONE nodes 246
+q 5 other n 6 NONE nodes 99
+q 7 dot n 8 NONE nodes 1723
+q 7 other n 9 NONE nodes 2827
+q 8 dot n 9 NONE nodes 9298
+q 9 dot n 10 NONE nodes 33574
+q 9 other n 12 NONE nodes 17707
+q 11 dot n 12 NONE nodes 247581
+q 11 other n 12 NONE nodes 530081
+3 dot only lines  check  nodes 12
+3 other NONCOLLINEAR [((0,), (0,)), ((0,), (1,)), ((1,), (2,))] check 0 nodes 4
+5 dot NONCOLLINEAR [((0,), (0,)), ((0,), (1,)), ((0,), (2,)), ((1,), (3,)), ((1,), (4,))] check 0 nodes 8
+5 other only lines  check  nodes 150
+7 dot only lines  check  nodes 2602
+7 other NONCOLLINEAR [((0,), (0,)), ((0,), (1,)), ((0,), (2,)), ((0,), (3,)), ((2,), (5,)), ((3,), (5,)), ((4,), (5,))] check 0 nodes 12
+9 dot only lines  check  nodes 45607
+9 other NONCOLLINEAR [((0, 0), (0, 0)), ((0, 0), (0, 1)), ((0, 0), (0, 2)), ((1, 0), (1, 0)), ((1, 0), (1, 1)), ((1, 0), (1, 2)), ((2, 0), (2, 0)), ((2, 0), (2, 1)), ((2, 0), (2, 2))] check 0 nodes 64
+11 dot only lines  check  nodes 323459
+11 other NONCOLLINEAR [((0,), (0,)), ((0,), (1,)), ((0,), (2,)), ((0,), (4,)), ((0,), (5,)), ((0,), (7,)), ((1,), (3,)), ((3,), (10,)), ((4,), (8,)), ((5,), (6,)), ((9,), (9,))] check 0 nodes 333

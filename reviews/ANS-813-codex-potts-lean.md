@@ -1,12 +1,12 @@
 # ANS-813: the Lean file of AMR-2026-098
 
-> *Editorial note (2026-12-26; added on publication, not part of the report).* The report is about `PottsNonconvex.lean` of [AMR-2026-098](../papers/potts-product-image-convexity/paper.md), with the text and the Lean README before their last changes; the line numbers of P and R refer to those versions. In particular, Section 3 of the text now has the proof that is checked here. The program of the reviewer is not included. In this copy a title is added and links to local files are removed or replaced; nothing else was changed. SHA-256 of the original report: `47b364c7356ecc933bcb08656b8d31baf37b22b2af2c15f967132f21577d7f3c`.
+> *Editorial note (2026-12-26; added on publication, not part of the report).* The report is about `PottsNonconvex.lean` of [AMR-2026-098](../papers/potts-product-image-convexity/paper.md), with the text and the Lean README before their last changes; the line numbers of P and R refer to those versions. In particular, Section 3 of the text now has the proof that is checked here. Since version 2 the file is replaced by `PottsProductImage.lean`, which contains its definitions and proofs. The program of the reviewer is not included. In this copy a title is added and links to local files are removed or replaced; nothing else was changed. SHA-256 of the original report: `47b364c7356ecc933bcb08656b8d31baf37b22b2af2c15f967132f21577d7f3c`.
 
 **Verdict: ADEQUATE for Proposition 3.1 and the negative answer to Question 4.** The Lean statements faithfully express these claims in their stated parameter ranges. The common-slope argument is correct and can replace the proof of Proposition 3.1 in the report. This does not certify the remaining parts of Theorem 1.
 
 References below use:
 
-- **L:** [PottsNonconvex.lean](../papers/potts-product-image-convexity/lean/PottsNonconvex.lean), SHA-256 `0caffd5b7d7e84a167430d8b4fe66d98b8f0f0e91798cc19ae892486aa3f2f40`.
+- **L:** PottsNonconvex.lean (the file of version 1), SHA-256 `0caffd5b7d7e84a167430d8b4fe66d98b8f0f0e91798cc19ae892486aa3f2f40`.
 - **R:** the Lean README (an earlier version).
 - **P:** the selected report (an earlier version), SHA-256 `5316783e144b6b3a3246f229a0f41b47cd2b6ed21705998eeb502c0bc5f64c1a`. The requested `find` search returned exactly one `paper.md`.
 - **S:** the local source TeX of [arXiv:2411.06541v2](https://arxiv.org/abs/2411.06541v2).

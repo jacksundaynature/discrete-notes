@@ -1,0 +1,22 @@
+OK   K1
+OK   K2 A3
+OK   K2 A5
+OK   K2 cut
+OK   K3 cut
+OK   light: c(7/20)>0
+OK   4qN2<delta for q<=13/20
+OK   T3 case1a  min ratio 1.133
+OK   T3 case1b ratio 2.565
+OK   T3 case1c ratio 1.238
+OK   T3 case1d eps<=1/5 ratio 1.286
+OK   T3 case1d eps>=1/5 ratio 17.866
+OK   T3 case2a min ratio 1.040
+OK   T3 case2b min ratio 1.058
+OK   T5 case1a  min ratio 1.366
+OK   T5 case1b ratio 2.471
+OK   T5 case1c ratios 1.609 1.404
+OK   T5 case1d eps<=1/5 ratio 3.427
+OK   T5 case1d eps>=1/5 ratio 37.012
+OK   T5 case2a min ratio 1.233
+OK   T5 case2b min ratio 3.038
+ALL OK
