@@ -1,0 +1,1 @@
+borders with a one: 65795 ; critical words r=4, N=3b: 2 ; bad 0 ; control violated 45619

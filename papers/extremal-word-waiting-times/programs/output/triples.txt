@@ -1,0 +1,8 @@
+2 2 max 5/2 count 2 candidate 5/2 OK
+2 3 max 25/4 count 2 candidate 25/4 OK
+2 4 max 113/8 count 2 candidate 113/8 OK
+2 5 max 481/16 count 2 candidate 481/16 OK
+2 6 max 1985/32 count 2 candidate 1985/32 OK
+3 2 max 33/7 count 6 candidate 33/7 OK
+3 3 max 339/22 count 6 candidate 339/22 OK
+4 2 max 38/5 count 12 candidate 38/5 OK

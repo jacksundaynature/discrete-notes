@@ -1,0 +1,30 @@
+PASS formula = direct first-step system, p>=0 (300 random sets)
+PASS pair q=2 k=2 pairs=6 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=2 k=3 pairs=28 equality=6 expected=6; control bound (R-1)/2 violated 8x
+PASS pair q=2 k=4 pairs=120 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=2 k=5 pairs=496 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=2 k=6 pairs=2016 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=2 k=7 pairs=8128 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=2 k=8 pairs=32640 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=2 k=9 pairs=130816 equality=6 expected=6; control bound (R-1)/2 violated 6x
+PASS pair q=3 k=2 pairs=36 equality=18 expected=18; control bound (R-1)/2 violated 18x
+PASS pair q=3 k=3 pairs=351 equality=18 expected=18; control bound (R-1)/2 violated 18x
+PASS pair q=3 k=4 pairs=3240 equality=18 expected=18; control bound (R-1)/2 violated 18x
+PASS pair q=3 k=5 pairs=29403 equality=18 expected=18; control bound (R-1)/2 violated 18x
+PASS pair q=4 k=2 pairs=120 equality=36 expected=36; control bound (R-1)/2 violated 36x
+PASS pair q=4 k=3 pairs=2016 equality=36 expected=36; control bound (R-1)/2 violated 36x
+PASS pair q=4 k=4 pairs=32640 equality=36 expected=36; control bound (R-1)/2 violated 36x
+PASS pair q=5 k=2 pairs=300 equality=60 expected=60; control bound (R-1)/2 violated 60x
+PASS pair q=5 k=3 pairs=7750 equality=60 expected=60; control bound (R-1)/2 violated 60x
+PASS lower (with equality) and upper bound q=2 k=2 sets=15; tight-by-1 control hits 2,5
+PASS lower (with equality) and upper bound q=2 k=3 sets=255; tight-by-1 control hits 4,3
+PASS lower (with equality) and upper bound q=2 k=4 sets=2400; tight-by-1 control hits 55,170
+PASS lower (with equality) and upper bound q=3 k=2 sets=511; tight-by-1 control hits 12,7
+PASS run set q=2 k=4 j=1 s=3 E=113/8 >= 14, upper=50/3
+PASS run set q=2 k=4 j=2 s=8 E=53/8 >= 6, upper=8
+PASS run set q=2 k=6 j=1 s=3 E=1985/32 >= 62, upper=218/3
+PASS run set q=2 k=6 j=2 s=8 E=965/32 >= 30, upper=38
+PASS run set q=2 k=6 j=3 s=20 E=233/16 >= 14, upper=18
+PASS run set q=3 k=4 j=1 s=5 E=1054/27 >= 39, upper=222/5
+PASS run set q=3 k=4 j=2 s=21 E=332/27 >= 12, upper=102/7
+failures 0

@@ -1,0 +1,17 @@
+2 2 bad 0 {'const,run k-1': 4, 'const-const': 2, 'alternating': 2}
+2 3 bad 0 {'const,run k-1': 4, 'const,other': 8, 'const-const': 2, 'q=2,k<=5 enumerated': 6, 'b,d<t': 12, 'alternating': 2, 'U const': 2}
+2 4 bad 0 {'const,run k-1': 4, 'const,other': 24, 'const-const': 2, 'q=2,k<=5 enumerated': 22, 'b,d<t': 132, 'alternating': 2, 'U const': 2}
+2 5 bad 0 {'const,run k-1': 4, 'const,other': 56, 'const-const': 2, 'q=2,k<=5 enumerated': 54, 'b,d<t': 756, 'alternating': 2, 'U const': 2}
+2 6 bad 0 {'const,run k-1': 4, 'const,other': 120, 'const-const': 2, 'U period>=3': 112, 'b,d<t': 3540, 'U alternating': 6, 'alternating': 2, 'U const': 2}
+2 7 bad 0 {'const,run k-1': 4, 'const,other': 248, 'const-const': 2, 'U period>=3': 240, 'b,d<t': 15252, 'U alternating': 6, 'alternating': 2, 'U const': 2}
+2 8 bad 0 {'const,run k-1': 4, 'const,other': 504, 'const-const': 2, 'U period>=3': 496, 'b,d<t': 63252, 'U alternating': 6, 'alternating': 2, 'U const': 2}
+2 9 bad 0 {'const,run k-1': 4, 'const,other': 1016, 'const-const': 2, 'U period>=3': 1008, 'b,d<t': 257556, 'U alternating': 6, 'alternating': 2, 'U const': 2}
+3 2 bad 0 {'const,run k-1': 12, 'const-const': 6, 'const,other': 6, 'b,d<t': 12, 'alternating': 6, 'U const': 6}
+3 3 bad 0 {'const,run k-1': 12, 'const,other': 60, 'const-const': 6, 'b,d<t': 426, 'U nonconst q>=3': 48, 'alternating': 6, 'U const': 12}
+3 4 bad 0 {'const,run k-1': 12, 'const,other': 222, 'const-const': 6, 'b,d<t': 5556, 'U nonconst q>=3': 210, 'alternating': 6, 'U const': 12}
+3 5 bad 0 {'const,run k-1': 12, 'const,other': 708, 'const-const': 6, 'b,d<t': 55938, 'U nonconst q>=3': 696, 'alternating': 6, 'U const': 12}
+4 2 bad 0 {'const,run k-1': 24, 'const-const': 12, 'const,other': 24, 'b,d<t': 72, 'alternating': 12, 'U const': 24}
+4 3 bad 0 {'const,run k-1': 24, 'const,other': 216, 'const-const': 12, 'b,d<t': 3096, 'U nonconst q>=3': 180, 'alternating': 12, 'U const': 36}
+4 4 bad 0 {'const,run k-1': 24, 'const,other': 984, 'const-const': 12, 'b,d<t': 61272, 'U nonconst q>=3': 948, 'alternating': 12, 'U const': 36}
+control (bound b+d<=0 instead of t) bad = 42 must be >0
+TOTAL BAD 0

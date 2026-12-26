@@ -1,0 +1,27 @@
+system = border sum: 1365 bad 0
+two ones, n<=40, 7 biases: 273 cases, bad 0 ; control (formula shifted) rejected 259
+r 3 N<= 26 theorem cases ok 182 bad so far 0
+r 4 N<= 18 theorem cases ok 119 bad so far 0
+r 5 N<= 15 theorem cases ok 84 bad so far 0
+r 6 N<= 12 theorem cases ok 49 bad so far 0
+r 7 N<= 9 theorem cases ok 28 bad so far 0
+outside hypothesis (3, 1) same maximisers for all 7 biases 1011x2
+outside hypothesis (4, 1) same maximisers for all 7 biases 11011x1
+outside hypothesis (4, 2) same maximisers for all 7 biases 101101x1
+outside hypothesis (5, 1) same maximisers for all 7 biases 110111x2
+outside hypothesis (5, 2) same maximisers for all 7 biases 1011011x2
+outside hypothesis (5, 3) same maximisers for all 7 biases 01101101x2
+outside hypothesis (5, 7) same maximisers for all 7 biases 010010100101x6
+outside hypothesis (6, 1) same maximisers for all 7 biases 1110111x1
+outside hypothesis (6, 2) same maximisers for all 7 biases 11011011x1
+outside hypothesis (6, 3) same maximisers for all 7 biases 101101101x1
+outside hypothesis (6, 4) same maximisers for all 7 biases 0110110110x1
+outside hypothesis (6, 8) same maximisers for all 7 biases 00110011001100x1
+outside hypothesis (6, 9) same maximisers for all 7 biases 010100101001010x1
+outside hypothesis (7, 1) same maximisers for all 7 biases 11101111x2
+outside hypothesis (7, 2) same maximisers for all 7 biases 110111011x1
+outside hypothesis (7, 3) same maximisers for all 7 biases 1011011011x2
+outside hypothesis (7, 4) same maximisers for all 7 biases 01101101101x2
+outside hypothesis (7, 5) same maximisers for all 7 biases 010110101101x6
+outside hypothesis (7, 9) same maximisers for all 7 biases 1000110001100011x4
+TOTAL BAD 0
