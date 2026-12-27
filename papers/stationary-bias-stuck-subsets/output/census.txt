@@ -1,0 +1,18 @@
+z total strong strong_stuck also_sync (survivor order sorted Z)
+survivor z=1 bias=-16 maps [4 ] [5 ]
+1 2 1 1 1
+survivor z=2 bias=-8 maps [4 2 ] [2 5 ]
+2 18 6 1 0
+survivor z=3 bias=0 maps [2 6 4 ] [6 5 2 ]
+survivor z=3 bias=0 maps [4 2 6 ] [6 5 2 ]
+3 384 112 2 2
+4 15000 4212 0 0
+5 933120 262368 0 0
+r tested strong_sync_stuck zero positive
+zero 8 3 4 0 2 7 6 5 0 0 0 6 4 5 5 2 1 5
+0 1 1 1 0
+1 144 16 0 0
+2 9792 127 0 0
+zero 8 3 2 0 6 7 4 5 0 0 0 6 4 5 5 2 1 5
+3 417792 1105 1 0
+negative controls passed

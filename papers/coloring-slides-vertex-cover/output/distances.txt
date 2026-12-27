@@ -1,0 +1,7 @@
+All graphs n=2..5, q=3, labeled and quotient distances agree
+instances 254250 distance counts (-1 unreachable) [(-1, 118296), (0, 36816), (1, 67080), (2, 27108), (3, 4590), (4, 360)]
+Forest refinement 94896 cut counts [(-1, 21468), (0, 25428), (1, 36840), (2, 7560), (3, 3240), (4, 360)]
+Signed relaxation 2, real 3, endpoint (1, 0, 0, 2, 2)
+Cut table (total, leaves, middle) [(6, 4, 2), (3, 2, 1), (4, 3, 1), (4, 3, 1), (4, 3, 1), (4, 3, 1)]
+Cut minimum 3, real 4, endpoint (1, 0, 2, 2, 2, 1, 1, 1)
+Negative controls passed: budgets 2 and 3 fail, doubled-color star infeasible

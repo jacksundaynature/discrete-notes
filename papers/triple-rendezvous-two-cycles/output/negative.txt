@@ -1,0 +1,4 @@
+short rejected expected (True, 7), obtained (True, 8)
+permutations rejected expected (True, None), obtained (False, None)
+early rejected expected (True, 15), obtained (True, 2)
+odd rejected expected (True, 5), obtained (True, 6)

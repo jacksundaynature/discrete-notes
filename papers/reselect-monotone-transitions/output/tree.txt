@@ -1,0 +1,7 @@
+N=5 I=2 k=3 j=3 2/5 368 333 333
+N=5 I=2 k=3 j=3 3/7 732 682 682
+N=5 I=2 k=3 j=3 1/2 62 62 62
+N=5 I=2 k=3 j=3 3/5 408 448 448
+N=5 I=3 k=3 3/7 2928 2998 2998
+record prefixes with multiplicity 436640
+states, positive-mass ties, distinct continuation payoffs 2632 17 464

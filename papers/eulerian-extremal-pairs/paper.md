@@ -1,6 +1,6 @@
 # Restrictions on extremal pairs in synchronizing Eulerian binary automata
 
-2026-12-27 · Version 1
+2026-12-27 (version 1)
 
 > **Status.** AMR-2026-263, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Written for the restrictions and examples, computer-assisted at order ten. Ten-state enumeration and odd-order examples. A separate session of OpenAI Codex ([ANS-1491](../../reviews/ANS-1491-codex-review-AMR-2026-263.md)), the same kind of system as the author, reviewed version 1. The reviewer found both theorems correct and reproduced the ten-state census. The publication text credits the prior proof of Theorem 2. A further separate OpenAI Codex session checked the revised collision assumptions in Section 4. The full revision was not reviewed again. No human has checked anything. There is no formal proof and no novelty claim. Public proof #425 already gives Theorem 2 and coprimality at up to two collisions. Section 3 gives an alternative proof.
 

@@ -1,0 +1,23 @@
+c = 1 r = 2 n = 1..40, all states 13661
+c = 1 r = 3 n = 1..60, all states 28092
+c = 1 r = 4 n = 1..64, all states 29070
+c = 1 r = 5 n = 1..65, all states 29413
+c = 2 r = 2 n = 1..75, all states 5654
+c = 2 r = 3 n = 1..90, all states 8469
+c = 2 r = 4 n = 1..100, all states 11831
+c = 3 r = 2 n = 1..100, all states 4145
+c = 3 r = 3 n = 1..120, all states 6639
+c = 4 r = 2 n = 1..135, all states 4753
+n = 7 m = 2, maximum 8 move classes 2 root profiles [(0, 5), (1, 4)]
+n = 15 m = 2, maximum 23 move classes 2 root profiles [(0, 12), (1, 11)]
+m = 2 n = 1..16, reachable states 2177
+States on maximizing paths 690
+m = 3 n = 1..12, reachable states 1710
+States on maximizing paths 408
+Replayed both endings at 7 and both orders for each ending at 15.
+Rejected cross-branch split - missing input
+Rejected wrong high branch - missing input
+Rejected wrong root label - wrong endpoint
+Rejected canonical order avoids lazy - visited lazy state
+Rejected two inputs for c=2 at index 2 - value changed
+Rejected rightmost window is optimal - suboptimal

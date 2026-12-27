@@ -1,0 +1,8 @@
+Zhang, even, odd: r=2..12 passed; even singular: r=3..12 passed
+control [0, 2, 1, 5, 0, 3] [1, 2, 3, 0, 5, 4] (True, 8)
+control [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4] [1, 2, 3, 4, 5, 0, 7, 8, 9, 10, 6] (False, None)
+control [0, 1, 2, 3, 4, 5, 6, 9, 8, 0, 1] [1, 2, 3, 4, 5, 6, 7, 8, 0, 10, 9] (True, 2)
+control [1, 9, 3, 4, 2, 8, 7, 9, 5, 10, 0] [1, 2, 3, 4, 5, 0, 7, 8, 6, 9, 10] (True, 14)
+cycles 3 3 maps 14400 synchronizing 11340 maximum 6
+cycles 4 2 maps 10800 synchronizing 7808 maximum 8
+cycles 5 1 maps 4320 synchronizing 3000 maximum 6

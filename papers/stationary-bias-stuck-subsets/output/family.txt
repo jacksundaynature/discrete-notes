@@ -1,0 +1,11 @@
+z total strong strong_stuck (alpha,beta) in order [4,2,6,9,10][:z]
+1 2 1 1 [((4,), (5,))]
+distinct certificates 1 0 cycle_above_two 0 at_deadline 0
+2 18 6 1 [((2, 4), (5, 2))]
+distinct certificates 2 1 cycle_above_two 0 at_deadline 1
+3 384 112 2 [((2, 4, 6), (5, 6, 2)), ((6, 2, 4), (5, 6, 2))]
+distinct certificates 3 22 cycle_above_two 16 at_deadline 8
+4 15000 4212 0 []
+distinct certificates 4 870 cycle_above_two 714 at_deadline 126
+5 933120 262368 0 []
+distinct certificates 5 55368 cycle_above_two 47880 at_deadline 2760

@@ -1,0 +1,2 @@
+m 1 targets 3 ball sizes 74 1458 minimum via intersection 5 budget 4 fails
+m 2 targets 3 ball sizes 1346 19401 minimum via intersection 9 budget 8 fails

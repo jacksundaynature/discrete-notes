@@ -1,0 +1,5 @@
+m 1 optimum 5 rejected budget 4 states discovered 84
+m 2 optimum 9 rejected budget 8 states discovered 427
+m 3 optimum 13 rejected budget 12 states discovered 1542
+m 4 optimum 17 rejected budget 16 states discovered 4412
+m 5 optimum 21 rejected budget 20 states discovered 10611

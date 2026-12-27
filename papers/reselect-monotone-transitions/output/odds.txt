@@ -1,0 +1,6 @@
+exact tree comparisons 2632
+N up to 40 row pairs 11440 positive coefficients 235300
+reverse filtering -40 35
+drop boundary term -70 200
+artificial rank weights 8 3872016
+artificial rank weights 9 -409212

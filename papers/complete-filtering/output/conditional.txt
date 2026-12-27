@@ -1,0 +1,3 @@
+Count disclosed: 2 <= N <= 40, all I and m: 11440
+Control rejected equality with the disclosed positions at I=3, n=1, m=2
+PASS

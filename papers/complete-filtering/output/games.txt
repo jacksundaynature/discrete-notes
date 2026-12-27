@@ -1,0 +1,6 @@
+Classical cutoffs, first loss and value comparisons through n=100
+Control rejected universal strictness at N=3, I=1, x=1/2
+Control rejected equal first derivatives at N=4, I=1: 5/12 < 11/24
+Full trees: 2 <= N <= 8, every I, x = 0, 1/4, 1/2, 3/4, 1: 140
+Lexicographic endpoint checks: 28
+PASS

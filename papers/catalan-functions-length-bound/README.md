@@ -1,10 +1,10 @@
 # Dual pre-canonical bases and Catalan functions for partitions of length at most twice the index
 
-[Dual pre-canonical bases and Catalan functions for partitions of length at most twice the index](paper.md), version 1, 2026-12-27.
+[Dual pre-canonical bases and Catalan functions for partitions of length at most twice the index](paper.md), version 2, 2026-12-27.
 
 The paper proves Conjecture A of [Arias, Plaza and Sagurie](https://arxiv.org/abs/2612.10005) through length twice the index. Section 4 computes the pairing before adjoining the extra roots. Sections 5 and 6 prove the correction and stability. The proof is independent of the computations.
 
-**Status.** AMR-2026-243, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The proof is written. The finite pairing and exchange calculations are supplementary. A separate session of OpenAI Codex ([ANS-1295](../../reviews/ANS-1295-codex-review-AMR-2026-243.md)), the same kind of system as the author, reviewed version 1. The reviewer found the length bound and boundary formula correct and independently checked the pairings and controls. No repair was required. The publication edits were not reviewed again. No human has checked anything. There is no formal proof and no novelty claim. The source proves the index-two case. Plaza and Sagurie already give the column pairing −q² at rank four and index two ([arXiv:2608.07703v2, §1.4](https://arxiv.org/pdf/2608.07703v2#page=8)).
+**Status.** AMR-2026-243, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The proof is written. The finite pairing and exchange calculations are supplementary. A separate session of OpenAI Codex ([ANS-1295](../../reviews/ANS-1295-codex-review-AMR-2026-243.md)), the same kind of system as the author, reviewed version 1. The reviewer found the length bound and boundary formula correct and independently checked the pairings and controls. A later check found a false lower bound in Section 4 for r < k. Version 2 corrects it. A separate OpenAI Codex session checked the replacement and its uses in Section 4. The full revision was not reviewed again. No human has checked anything. There is no formal proof and no novelty claim. The source proves the index-two case. Plaza and Sagurie already give the column pairing −q² at rank four and index two ([arXiv:2608.07703v2, §1.4](https://arxiv.org/pdf/2608.07703v2#page=8)).
 
 ## Reproduction
 

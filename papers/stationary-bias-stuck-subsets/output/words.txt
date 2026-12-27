@@ -1,0 +1,13 @@
+n weights bias first_length extending_words_at_first_length
+9 [6, 2, 1, 1, 1, 8, 1, 4, 3] 0 9 1
+10 [1, 2, 2, 1, 2, 2, 1, 2, 1, 1] 0 10 3
+9 [6, 2, 1, 8, 4, 3, 1, 1, 1] 0 9 1
+10 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1] 8 9 2
+11 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1, 1] 16 9 2
+12 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1, 1, 1] 24 9 2
+13 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1, 1, 1, 1] 32 9 2
+14 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1, 1, 1, 1, 1] 40 9 2
+15 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1] 48 9 2
+16 [6, 2, 1, 8, 4, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 56 9 2
+three-cycle: aaabab [0, 1, 6, 7] no U+p through depth six, bbabab extends
+strict sign rejects equality, deadline rejects positive ten-state case
