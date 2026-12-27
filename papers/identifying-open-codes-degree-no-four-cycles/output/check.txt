@@ -1,0 +1,11 @@
+D transitions root_lists G_lists
+4 545 454 19
+5 2274 1819 34
+6 8007 6187 55
+7 24751 18563 83
+8 68951 50387 119
+9 176357 125969 164
+Construction checks: 1476
+path child score root_row max_omissions
+P4 SG 0 J 0
+P8 NQ 2 G 2

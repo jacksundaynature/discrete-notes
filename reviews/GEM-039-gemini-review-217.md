@@ -1,0 +1,70 @@
+# GEM-039: review of AMR-2026-217
+
+> *Editorial note (2026-12-27; added on publication, not part of the report).* The report is by Google Gemini (model gemini-4-neon-high) and is about a draft of version 1 of [AMR-2026-217](../papers/identifying-open-codes-degree-no-four-cycles/paper.md). Section 5 now charges the missing unit and traces equality. The checker was revised and Section 7 separates the cyclic count from the total. GEM-040 reviews version 1. The reviewer’s own verification programs are not included. In this copy a title and this note are added. Nothing else was changed. SHA-256 of the original report: `4374f50640d006febf82b7a299874e186e8ac5843dbd95f3c8a02ab0f4dff3fd`.
+
+GAP
+
+### Main theorem: limiting density and finite maximum (formula (1)) — **GAP**
+The claimed result itself—that for every $D \ge 4$ and $n \ge 5$,
+$$\max_{G \in \mathcal{G}_D(n)} \gamma^{\mathrm{IOC}}(G) = n - \left\lceil \frac{n-2}{2D-1} \right\rceil,$$
+attained by a tree at every order, with limiting density $\rho_D = \frac{2D-2}{2D-1}$—is **true**, and the definitions match the standard identifying open code (open locating-dominating set) definition in the source problem. However, the supplied proof of the tree upper bound contains a false intermediate inequality in Section 6 (equation (3)), which leaves the $Y_v = G$ case unproved as written and propagates into Section 7 (see the detailed breakdown below).
+
+### Lower-bound construction: full construction at $n = (2D-1)h + 2$ (Section 1) and all intermediate orders $n \ge 5$ (Section 2), plus Section 3 examples — **CORRECT**
+- **Reason and check:** Verified line by line analytically and computationally.
+  - For $n = qh + 2$ ($q = 2D - 1$), the vertex count $h + 2(h-1) + 2(Dh - 2(h-1)) = qh + 2$, degree bound $\Delta = D$, open twin-freeness, partition bound $m \le h$ via the sets $B_u$, and validity of omitting all $h$ centers are all airtight. At $h = 1$, this gives the subdivided star $K_{1,D}^*$ of order $2D + 1$ with $\gamma^{\mathrm{IOC}} = 2D$, which attains (1) rather than violating it.
+  - For intermediate orders $n \ge 5$, with $h = \lceil (n-2)/q \rceil$ and $r = qh + 2 - n \in \{0, \dots, q-1\}$, every residue and small-order boundary works:
+    - For $h = 1$ ($5 \le n \le 2D+1$): even $r$ leaves at least $2$ length-$2$ paths (down to $P_5$ at $n = 5$); odd $r$ occurs only for even $n \ge 6$ and leaves at least $2$ length-$2$ paths plus $1$ direct leaf.
+    - For $h \ge 2$: deletion capacities at the two endpoints are $2(D-2) \ge D-1$ (even $r$) and $(D-3) + (D-2) = 2D-5 \ge D-2$ (odd $r$), both holding for all $D \ge 4$. Reserving two paths at the endpoint receiving the direct leaf ensures that center keeps at least two neighbors in the code, preventing the singleton collision that breaks naive trimming. The partition sets $B_u$ (including the direct leaf, whose singleton trace $\{u_1\}$ holds regardless of whether the leaf is omitted and forces every other member of $B_{u_1}$ to be kept) give $m \le h$, and the specified code gives $m \ge h$.
+  - Independently built and verified the exact Section 2 construction (endpoint deletions only) directly from the IOC definition for all $4 \le D \le 9$ and $5 \le n \le 250$ (all $1{,}476$ cases passed). Independently verified the three Section 3 examples ($D = 4$, orders $11, 16, 44$) with an exact tree DP solver, confirming exact optima $\gamma^{\mathrm{IOC}} = 9, 14, 38$.
+
+### Local criterion, subtree DP guarantees (Section 4), and local size certificate (Section 5) — **CORRECT**
+- **Reason and check:** Verified analytically case by case and by exhaustive computation.
+  - In a connected $C_4$-free graph of order at least $2$, two distinct vertices share at most one neighbor, so open twins are precisely two leaves with a common neighbor, and a set $C$ is an IOC iff every $N(v) \cap C$ is nonempty and no kept vertex is the sole kept neighbor of two vertices.
+  - The parity split into independent parts $A_v$ and $B_v$, the base leaf type $NL$ ($a=1, b=0$), all five Column rules, and all three Row rules are mutually exclusive, exhaustive, and satisfy every entry of the guarantee tables.
+  - Equation (2) is an exact consequence of $s_v = a_v + b_v = \sum_u s_u + g - \mathbf{1}_{\{Y_v = G\}}$ and $|T_v| = 1 + \sum_u |T_u|$. All five columns of the lower-bound table $V(XY)$ hold for every $D \ge 4$ ($q \ge 7$, $2k \le q-1$). Independently checked (2) over all valid child multisets of size $1 \le k \le D-1$ (with at most one $NL$) for $4 \le D \le 9$ ($545; 2{,}274; 8{,}007; 24{,}751; 68{,}951; 176{,}357$ transitions), with $0$ failures.
+
+### Closing at a leaf — tree upper bound (Section 6) — **WRONG** (false intermediate inequality (3); repairable **GAP** for the tree bound itself)
+- **Reason and counterexample:** Equation (3) claims that keeping $v$ free and omitting $r$ when $Y_v \in \{G, Q\}$ (or keeping $r$ when $Y_v = J$) produces $m_0$ omissions satisfying
+  $$m_0 \ge \sum_u s_u + \mathbf{1}_{\{Y_v \ne J\}}, \qquad q m_0 - n \ge M - 2 + q \mathbf{1}_{\{Y_v \ne J\}}.$$
+  This is **false whenever $Y_v = G$**. By the Row rule in Section 4, when $Y_v = G$ we have $b_v = B_0 - 1 = \left(\sum_u a_u\right) - 1$, not $\sum_u a_u$. Omitting $r$ adds $+1$, while the parent-omitted guarantee for $B_v$ scores $b_v = B_0 - 1$; the $+1$ and $-1$ cancel, giving only
+  $$m_0 \ge A_0 + (B_0 - 1) + 1 = \sum_u s_u, \qquad q m_0 - n \ge M - 2.$$
+  (Keeping $r$ and using the third column of $G$, with diff $+1$, also gives only $A_0 + (b_v + 1) = \sum_u s_u$.)
+  - **Explicit counterexample to (3):** Take the path $P_8$ ($v_1 - v_2 - \dots - v_8$, $D \ge 4$), rooted at leaf $r = v_1$ with neighbor $v = v_2$. Bottom-up states are: $v_8: NL\ (1,0)$, $v_7: SG\ (0,0)$, $v_6: PJ\ (1,0)$, $v_5: FJ\ (0,1)$, $v_4: FQ\ (1,0)$, $v_3: NQ\ (1,1)$ with $s_{v_3} = 2$. At $v = v_2$, the sole child $v_3$ has $X_{v_3} = N$, so $Y_v = G \ne J$. Equation (3) claims $m_0 \ge 2 + 1 = 3$, whereas brute force over all $2^8 = 256$ subsets shows $m(P_8) = 2$ ($\gamma^{\mathrm{IOC}}(P_8) = 6$). A second counterexample at $n = 8$ is the tree $r - v - u - w$ with two length-$2$ paths attached at $w$ ($u$ has type $NJ$, $s_u = 2$, $Y_v = G$, eq. (3) claims $m_0 \ge 3$, exact $m = 2$). For $D \le 4$, equation (3) fails at some root leaf on $2, 5, 8, 15, 31$ trees at orders $n = 8, 9, 10, 11, 12$, respectively.
+  - Because of this error, the subsequent line *"For $Y_v \ne J$, $M \ge -2(D-1) = -(q-1)$, so (3) gives at least $-1$"* does **not** prove $q m_0 - n \ge -2$ for $Y_v = G$ (without the bogus $+q$, that bound yields only $-q-1$).
+  - Note also that the supplied script checked the same buggy expression `m - 2 + q*(row != 'J') >= -2`, missing the error on all $19, 34, 55, 83, 119, 164$ root multisets with $Y_v = G$ for $D = 4, \dots, 9$.
+- **Exact missing/corrected step:** Replace $\mathbf{1}_{\{Y_v \ne J\}}$ in (3) by $\mathbf{1}_{\{Y_v = Q\}}$:
+  $$m_0 \ge \sum_u s_u + \mathbf{1}_{\{Y_v = Q\}}, \qquad q m_0 - n \ge M - 2 + q \mathbf{1}_{\{Y_v = Q\}}.$$
+  Then:
+  - For $Y_v = Q$: $M \ge -(q-1)$ gives $q m_0 - n \ge -1 > -2$.
+  - For $Y_v = G$: by the Row rule, every child $u$ of $v$ has column letter $N$, hence $V(X_u Y_u) \ge q - 2$. Since $v$ has at least one child ($n \ge 5$), $M \ge q - 2$, giving $q m_0 - n \ge M - 2 \ge q - 4 \ge 3 > -2$.
+  - For $Y_v = J$: the argument in Section 6 (including the sole-$SG$ case with actual weights $2q - 4$ without $L$ and $q - 4$ with $L$ plus another child, and excluding $P_4$ since $n \ge 5$) is correct, aside from a brief self-contradictory phrasing (*"it must have an $L$ child ... In fact $SG$ can arise without $L$"*).
+
+### Classification of equality trees at $n = (2D-1)h + 2$ (Section 7) — **GAP**
+- **Reason and check:** The statement is **true**, and all four downward equality implications ($PQ \to D-1$ children in $\{SG, FG\}$ of weight $-2$; $SG(-2) \to$ single $NL$ leaf; $FG(-2) \to$ single $NJ(q-1)$; $NJ(q-1) \to$ single $PQ(0)$) are completely valid, including when $H$ has vertices of degree $D$ (since every finite tree $H$ has a leaf, $T$ has a pendant length-$2$ path and rooting at its leaf recovers $H$).
+- **Exact missing step:** The opening sentence *"In (3) equality at $-2$ requires $Y_v = J$, with total actual child weight zero"* inherits the Section 6 bug, because excluding $Y_v = G$ from equality relied on the false bound for $Y_v \ne J$. Using the corrected $Y_v = G$ estimate above ($q m_0 - n \ge q - 4 \ge 3 > -2$), $Y_v = G$ is strictly excluded from equality, completing the proof.
+- Also independently confirmed via exhaustive tree enumeration that the full construction is the unique maximizing tree at $n = 9, 16, 23$ for $D = 4$ and at $n = 11, 20$ for $D = 5$.
+
+### Extension to graphs with cycles — **CORRECT**
+- **Reason and check:** Verified analytically in every case and tested algorithmically on all $73{,}857$ cyclic graphs in $\mathcal{G}_4(n)$ for $5 \le n \le 12$ ($8$ pure cycles, $69{,}177$ consecutive high vertices, $4{,}667$ degree-$2$ cycle neighbor whose next neighbor $w$ has no leaf neighbor, and $5$ alternating cycles).
+  - Edge lifting preserves feasibility because every nonempty trace that changes grows to size $\ge 2$ and $C_4$-freeness forbids equal traces of size $\ge 2$.
+  - Induction on $|E(G)|$ over $\bigcup_{n \ge 5} \mathcal{G}_D(n)$ works cleanly across all cases: pure cycles of length $\ge 5$ reduce to $P_n$; consecutive high vertices delete their shared edge without creating leaves; a triangle with one high vertex $u$ and two degree-$2$ vertices $x, w$ has no leaf at $w$ and reduces validly by deleting $ux$; any cycle failing both edge deletions must alternate high vertices (each with a leaf neighbor) and degree-$2$ vertices and have even length $L \ge 6$ (odd $L$ forces consecutive high vertices, $L = 4$ is $C_4$-free), hence order $n \ge 3(L/2) \ge 9$. Deleting a degree-$2$ cycle vertex $x$ yields a connected open twin-free $C_4$-free graph of order $n - 1 \ge 8 \ge 5$ in which both neighbors $u, w$ of $x$ are forced by their leaves, so restoring and omitting $x$ gives $m(G) \ge m(G - x) + 1$ and $q m(G) - n \ge (q m(G-x) - (n-1)) + (q - 1) > -2$.
+  - Minor expository remark: the opening note *"A small-order issue arises if edge deletion ends at $P_4$. We handle it explicitly"* is vestigial for $n \ge 5$, since edge deletion preserves $n \ge 5$ and vertex deletion starts at $n \ge 9$.
+
+### Comparison with the earlier family — **CORRECT**
+- **Reason and check:** Verified algebraically and via exact tree DP on the earlier-family path construction for $D = 4, h = 2, \dots, 8$ ($n = 14, 20, 26, 32, 38, 44, 50$).
+  - At $n = (2D-2)h + 2 = (q-1)h + 2$ ($h \ge 2$), the earlier construction has $\gamma^{\mathrm{IOC}} = n - h$, whereas (1) gives $n - \lceil (q-1)h / q \rceil = n - h + \lfloor h / q \rfloor$, so the deficit is $\lfloor h / (2D-1) \rfloor$. For $D = 4$, $n = 14, 20, 26, 32, 38$ are optimal and $n = 44$ ($h = 7$) is the first strict gap ($37$ vs. $38$). The limiting density difference is $\frac{2D-2}{2D-1} - \frac{2D-3}{2D-2} = \frac{1}{(2D-2)(2D-1)}$.
+
+### Computed exhaustive searches and controls — **WRONG** (one erroneous table entry at $n = 13$ and faulty root-check script; all other reported counts **CORRECT**)
+- **Checked by completely independent C++ and Python programs written from the definitions:**
+  - **Trees ($D \le 4$, $5 \le n \le 23$; $D \le 5$, $5 \le n \le 20$):** **CORRECT.** Independently enumerated all non-isomorphic open twin-free trees using centroid decomposition and computed exact $m(T)$ via exact tree DP, cross-checked against raw bitmask backtracking through $n = 14$ ($D \le 4$) and $n = 13$ ($D \le 5$). Every single tree count, min $m$, and tie count matches all $35$ rows of the table.
+  - **Labeled control ($D \le 4$, $4 \le n \le 7$):** **CORRECT.** Independently enumerated all labeled graphs and matched `24/12`, `207/147`, `3510/720`, `80160/2100`, with $m(P_4) = 0$.
+  - **Connected graphs, cycles allowed ($D \le 4$, $5 \le n \le 12$; unrestricted, $5 \le n \le 11$):** **CORRECT.** Independently enumerated all connected $C_4$-free graphs with canonical individualization-refinement and raw IOC backtracking; every count of admissible graphs, min $m$, ties, and cyclic ties matches through $n = 12$ ($D \le 4$) and $n = 11$ (unrestricted).
+  - **Connected graphs, $D \le 4$, $n = 13$:** **WRONG.** The table reports `426,996` in the `D<=4 graphs` column (which for $5 \le n \le 12$ is the total count of admissible connected graphs, trees plus cyclic graphs). Independent enumeration gives **427,151** admissible connected graphs in total: **426,996** cyclic graphs plus **155** trees (`426,996 + 155 = 427,151`), with `min m = 2`, `ties = 6` ($3$ trees + $3$ cyclic). The reported `426,996` is the cyclic-only count erroneously placed in the all-graphs column (while `Ties = 6` and `Of these ties, cyclic = 3` are correct).
+  - **Local certificate check table ($4 \le D \le 9$):** **WRONG** as a verification of the root inequality. While the counts of nonleaf transitions and root lists match, the check enforced the flawed formula `M - 2 + q*(Yv != J) >= -2` instead of `M - 2 + q*(Yv == Q) >= -2` (which still passes once corrected, with $0$ failures).
+
+### What I did not check
+- Exhaustive tree enumeration beyond $n = 23$ for $D \le 4$, beyond $n = 20$ for $D \le 5$, or for $D \ge 6$ (relying instead on the analytic proof for general $D$ and $n$).
+- Exhaustive connected graph enumeration beyond $n = 13$ for $D \le 4$, beyond $n = 11$ for unrestricted degree, or for $D \ge 5$ with cycles.
+- Computational verification of the DP transition table for $D \ge 10$ or of the intermediate construction for $D \ge 10$ or $n > 250$ (verified analytically for all $D \ge 4$ and $n \ge 5$).
+- Direct retrieval of the published paper by Chakraborty, Foucaud, and Henning (network access was not used; consistency with the source problem was checked against the quoted definitions and statements in the earlier answer).
+- Execution performance, runtime limits, or peak memory usage of the supplied binaries.

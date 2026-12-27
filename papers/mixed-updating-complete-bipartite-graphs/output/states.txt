@@ -1,0 +1,18 @@
+K2 dB benefit 0 0
+star4 dB benefit 0 0 0 0
+K2,3 dB benefit 0 0 0 0 0
+triangle dB benefit -1/6 -1/6 -1/6
+path4 dB benefit 1/18 11/126 11/126 1/18
+paw dB benefit -9/104 -9/104 -9/104 -3/208
+cycle6 dB benefit 1/6 1/6 1/6 1/6 1/6 1/6
+63 full-state comparisons passed
+K(2,16) 0 C -1379999/25350 -14707228/38025 D 4065311/25350 14203732/38025 mean -3683933/10530
+quadratic 3491/1170 -14288/585 -4036/585 447552/4225
+residual failures after adding 1 to A 49
+K(2,16) 9/10 C 1364201551/142574784 5512213699/9183493440 D 13243895729/142574784 -123128879299/9183493440 mean 10734266801/6722844480
+quadratic -50063807/10232640 33980447/43940160 -125749/54720 4475520/43681
+residual failures after adding 1 to A 49
+K(2,16) 1 C -103/24 -323/576 D 103/24 323/576 mean -79/81
+quadratic -151/72 -11/576 -79/576 0
+residual failures after adding 1 to A 49
+28 count-chain comparisons passed

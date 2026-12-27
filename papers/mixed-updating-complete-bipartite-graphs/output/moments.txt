@@ -1,0 +1,5 @@
+delta 0 benefit -1445/4212 cost penalty 7937/1170 slope -3683933/10530
+delta 9/10 benefit 61456/21008889 cost penalty 992405911/746982720 slope 10734266801/6722844480
+delta 1 benefit 0 cost penalty 79/81 slope -79/81
+Moment and sign checks passed for 1 <= m <= 12, m <= n <= 40, delta = k/20 for k = 0,...,20.
+Threshold comparison passed on the same part sizes at delta = 99999/100000.
