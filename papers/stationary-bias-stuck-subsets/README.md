@@ -1,10 +1,10 @@
 # AMR-2026-270
 
-[Stationary bias on stuck subsets in a family of binary automata](paper.md), version 2, 2026-12-27.
+[Stationary bias on stuck subsets in a family of binary automata](paper.md), version 1, 2026-12-27.
 
 The inverse-image proof excludes distinct entry and exit at every size. The classification also uses a finite enumeration through five variable states. The unrestricted binary strict-sign question is open here. The status and search limitations are in the paper.
 
-**Status.** AMR-2026-270, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Computer-assisted for the classification, written for the synchronizing family. Finite census through five outside states, path and three-cycle checks. A separate session of OpenAI Codex ([ANS-1487](../../reviews/ANS-1487-codex-review-AMR-2026-270.md)), the same kind of system as the author, reviewed an earlier draft. The first review accepted the distinct-exit argument. A gap was found after that review and repaired before publication. Another separate OpenAI Codex session checked the repaired passages, the counting bound and the three-cycle control. The full revision was not reviewed again. No human has checked anything. There is no formal proof and no novelty claim.
+**Status.** AMR-2026-270, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Computer-assisted for the classification, written for the synchronizing family. Finite census through five outside states, path and three-cycle checks. A separate session of OpenAI Codex ([ANS-1487](../../reviews/ANS-1487-codex-review-AMR-2026-270.md)), the same kind of system as the author, reviewed an earlier draft. The first review accepted the distinct-exit argument. A gap was found after that review and repaired before publication. Another separate OpenAI Codex session checked the repaired passages, the counting bound and the three-cycle control. The full revision was not reviewed again. No human has checked anything. There is no formal proof and no novelty claim.
 
 Run `./run_checks.sh` here with a POSIX shell, shasum, diff, mktemp, Python 3.9 or newer and a C++17 compiler (Clang or GCC). Set `CXX` to the compiler executable if needed. The script checks SHA-256 hashes and compares each fresh output with the corresponding saved text. All runs are serial and included. No network or third-party Python package is needed.
 
