@@ -1,0 +1,4 @@
+q=4 modulus=0x13 rank5=12 rank6=0 collinear triple rejected, punctured rank=5
+q=8 modulus=0x43 rank5=6 rank6=54 collinear triple rejected, punctured rank=6
+q=16 modulus=0x11d rank5=14 rank6=238 collinear triple rejected, punctured rank=6
+q=32 modulus=0x409 rank5=30 rank6=990 collinear triple rejected, punctured rank=6

@@ -1,0 +1,18 @@
+length stacks final-sizes
+7 2 5 30
+8 2 10 30
+9 2 15 30
+10 2 20 30
+11 2 25 30
+12 2 30 30
+13 3 5 30 30
+14 3 10 30 30
+15 3 15 30 30
+16 3 20 30 30
+17 3 25 30 30
+18 3 30 30 30
+rejected *2 bad edge
+rejected *55 stalled
+rejected *555 stalled
+rejected 222* stalled
+rejected 25 stalled

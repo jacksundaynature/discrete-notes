@@ -1,0 +1,8 @@
+q=4 lines=20 centers=6 small classes completed=12 external centers rejected=10
+q=8 Proposition 4.1 sizes: [8, 9, 9, 9, 9, 10, 10]
+q=8 lines=72 centers=10 small classes completed=60 external centers rejected=54
+q=16 successive squares starting at e: [8, 12, 15, 10]
+q=16 shifted class 1: [(0, 0), (0, 15), (1, 0), (1, 12), (5, 3), (5, 10), (6, 3), (6, 8), (9, 4), (9, 5), (12, 2), (12, 5), (13, 4), (13, 12), (14, 2), (14, 8), (15, 10), (15, 15)]
+q=16 deletion and size-preserving swap rejected, swap maximum: 3
+q=16 lines=272 centers=18 small classes completed=252 external centers rejected=238
+q=32 lines=1056 centers=34 small classes completed=1020 external centers rejected=990

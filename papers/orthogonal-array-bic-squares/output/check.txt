@@ -1,0 +1,18 @@
+order 10 passed, cells per square 90
+order 38 passed, cells per square 1406
+order 52 passed, cells per square 2652
+order 80 passed, cells per square 6320
+order 94 passed, cells per square 8742
+rejected product m = 2
+rejected product m = 3
+rejected 91-pair row target for position 1 missing (1, 0)
+rejected 91-pair row target for position 2 missing (2, 0)
+rejected 91-pair row target for position 3 missing (3, 0)
+rejected (2, 1) with 3 column
+rejected (1, 2) with 0 column
+rejected (1, 2) with 1 alphabet
+single-square relabelling passed individual tests, pair defects [46, 42, 0]
+partial records and residual degrees passed for n = 7 and 10 through 100
+rejected starters modulo 8
+rejected starters modulo 9
+rejected altered starter modulo 7

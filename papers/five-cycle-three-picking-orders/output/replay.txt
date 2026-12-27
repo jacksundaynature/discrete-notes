@@ -1,0 +1,22 @@
+Boundary 1534322511244 ranking of 2 12345abcdefgh defect 21 0
+Boundary 1534322511244 ranking of 2 12345abdcefgh defect 21 1
+12 and 12 verified on both groups
+12 and 15 verified on both groups
+12 and 23 verified on both groups
+12 and 21 verified on both groups
+12 and 34 verified on both groups
+12 and 32 verified on both groups
+12 and 45 verified on both groups
+12 and 43 verified on both groups
+12 and 51 verified on both groups
+12 and 54 verified on both groups
+Unordered pairs including repetitions: 45150
+Defeated 1532432511424 1243524511533 12534abcdefgh c2a5134bdefgh 3a1245bcdefgh 4b1235acdefgh c2b5134adefgh 1c324a5bdefgh 1c432ab5defgh
+Defeated 1532432511424 1243514322535 12a345bcdefgh 23ba145cdefgh 3b1245acdefgh 4ca1235bdefgh 5ca1234bdefgh 15324bacdefgh 12435acbdefgh
+Defeated 1243524511533 1243514322535 12ac345bdefgh 54bc123adefgh 4bc1235adefgh 3c1245abdefgh 2ac1345bdefgh 15342bcadefgh 15342acbdefgh
+Rotations 012 3541235211244 abcdefghijklm
+Rotations 012 4152341322355 adbcefhgijklm
+Rotations 012 5213452433411 bcdaeghfijklm
+Rotations 013 3541235211244 abcdefghijklm
+Rotations 013 4152341322355 bdaecghfijklm
+Rotations 013 1324513544522 daebchfgijklm

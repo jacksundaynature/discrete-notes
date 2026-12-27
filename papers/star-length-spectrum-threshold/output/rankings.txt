@@ -1,0 +1,8 @@
+Direct sincere-play comparison: 4 small words, both directions passed
+78 turns, 46 arcs, 144 deletions. All pass.
+A centre to leaf, leaf to centre: -76 0
+S centre to leaf, leaf to centre: 0 0
+T centre to leaf, leaf to centre: -5 -1
+Swap 2 3 rejected only on A to C with defect 1
+Swap 43 62 rejected only on T0 to C with defect 18
+Swap 64 78 rejected only on S14 to C with defect 14

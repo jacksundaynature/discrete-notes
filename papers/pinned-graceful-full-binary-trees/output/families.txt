@@ -1,0 +1,8 @@
+A example 0 28 1 27 2 26 3 25 4 24 5 14 19 13 6 15 10 9 23 12 7 16 11 8 22 21 17 20 18
+A t = 1..100: 100 passed, 100 side swaps and 100 complements rejected
+B example 0 12 1 11 2 10 6 7 8 4 5 9 3
+B t = 1..100: 100 passed, 100 side swaps and 100 complements rejected
+C example 0 18 1 17 2 16 3 15 9 10 11 7 8 12 5 6 13 14 4
+C t = 1..100: 100 passed, 100 side swaps and 100 complements rejected
+D example 0 16 1 15 2 14 3 8 9 10 6 11 12 7 5 4 13
+D t = 1..100: 100 passed, 100 side swaps and 100 complements rejected

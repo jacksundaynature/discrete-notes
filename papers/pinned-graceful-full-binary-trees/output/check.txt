@@ -1,0 +1,18 @@
+Seven-vertex controls: valid accepted, bad differences, pin and labels rejected.
+order shapes marked single-orbit
+3 1 1 1
+5 1 1 1
+7 2 2 2
+9 3 3 3
+11 6 6 6
+13 11 12 10
+15 23 24 22
+17 46 50 42
+19 98 107 89
+21 207 231 184
+23 451 504 401
+25 983 1112 861
+27 2179 2477 1898
+29 4850 5560 4189
+31 10905 12558 9381
+Totals excluding the singleton: 19766 22648

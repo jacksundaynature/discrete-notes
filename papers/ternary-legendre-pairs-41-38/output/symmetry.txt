@@ -1,0 +1,6 @@
+26 sets 79959 orbits 5075 mass 1562275 assignments 3051776
+real 5422 4216 profiles, 8 matching profiles
+order three 50 40 profiles, 4 matching profiles
+38 sets 92683553 orbits 3959874 mass 2707475148 assignments 33354503296
+real 1400056 1300258 profiles, 0 matching profiles
+order three 3150 2911 profiles, 0 matching profiles

@@ -1,0 +1,10 @@
+R-C fixed and mixed OK, residues 1 2 3 4 5 6
+R-B1 fixed and mixed OK, residues 1 2 3 4 5 6
+R-B2 fixed and mixed OK, residues 1 2 3 4 5 6
+R-B3 fixed and mixed OK, residues 1 2 3 4 5 6
+C-B1 fixed and mixed OK, residues 0 1 2 3 4 5 6
+C-B2 fixed and mixed OK, residues 0 1 2 3 4 5 6
+C-B3 fixed and mixed OK, residues 0 1 2 3 4 5 6
+B1-B2 fixed and mixed OK, residues 1 2 3 4 5 6
+B1-B3 fixed and mixed OK, residues 1 2 3 4 5 6
+B2-B3 fixed and mixed OK, residues 1 2 3 4 5 6

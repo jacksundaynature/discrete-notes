@@ -1,0 +1,51 @@
+C A -76
+A C 0
+C S0 0
+S0 C 0
+C S1 0
+S1 C 0
+C S10 0
+S10 C 0
+C S11 0
+S11 C 0
+C S12 0
+S12 C 0
+C S13 0
+S13 C 0
+C S14 0
+S14 C 0
+C S2 0
+S2 C 0
+C S3 0
+S3 C 0
+C S4 0
+S4 C 0
+C S5 0
+S5 C 0
+C S6 0
+S6 C 0
+C S7 0
+S7 C 0
+C S8 0
+S8 C 0
+C S9 0
+S9 C 0
+C T0 -5
+T0 C -1
+C T1 -5
+T1 C -1
+C T2 -5
+T2 C -1
+C T3 -5
+T3 C -1
+C T4 -5
+T4 C -1
+C T5 -5
+T5 C -1
+C T6 -5
+T6 C -1
+Rejected 2 3 [('A', 'C', 1)]
+Rejected 43 62 [('T0', 'C', 18)]
+Rejected 64 78 [('S14', 'C', 14)]
+Relaxation at 24,6 (a,u,v,w,z,first admissible centre start): [(1, 15, 0, 0, 0, 1), (2, 13, 0, 0, 0, 3)]
+25 through 54: 328 gap lengths including 3n, zero surviving tuples

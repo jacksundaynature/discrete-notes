@@ -1,0 +1,3 @@
+size sets minLeft maxLeft maxRight leftOver16 topShift bottomShift
+31 10628 14 17 17 1532 182 182
+32 23544 15 17 17 6267 414 414

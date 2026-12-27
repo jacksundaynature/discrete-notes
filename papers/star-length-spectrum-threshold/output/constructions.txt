@@ -1,0 +1,3 @@
+Centre-first prefix reversal at n = 3 passes only for j = 0 or n
+Centre-first prefix reversal at n = 25 passes only for j = 0 or n
+Both intervals at orders 3 through 55: 5726 words passed
