@@ -1,0 +1,4 @@
+length 9 rank counts [(5, 511), (6, 3650)]
+pairs 8654880 disjoint 0 disagreements 0
+length 8 rank counts [(4, 31), (5, 930), (6, 3200)]
+pairs 8654880 disjoint 151 disagreements 0

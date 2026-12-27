@@ -1,0 +1,13 @@
+labelled binary trees 10395
+trivial group 423
+group of order two 15
+cores 438
+placement orbits 78351
+clean deletions 0 0
+clean deletions 1 192
+clean deletions 2 5904
+clean deletions 3 28680
+clean deletions 4 43575
+excess with both singletons and all deletion entries 0
+excess without singletons 24
+excess without deletions 6129

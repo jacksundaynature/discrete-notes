@@ -1,0 +1,24 @@
+W containing e1 and e2: 174251
+W 0 88
+W 1 70
+W 2 12
+W 3 3
+W 5 1
+T containing 1: 155
+T 0 2 4 8 cache 154
+T 1 2 4 16 cache 154
+T 2 2 4 24 cache 154
+T 3 2 4 32 cache 154
+T 4 2 4 56 cache 154
+T 5 2 8 16 cache 154
+T 6 2 8 32 cache 154
+T 7 2 12 16 cache 154
+T 8 2 12 20 cache 154
+T 9 2 12 36 cache 154
+T 10 2 12 48 cache 154
+r: frames triples passed solutions
+r 0: 968 1015021568 562 0
+r 1: 770 1049624576 1271 0
+r 2: 132 207618048 344 0
+r 3: 33 69206016 72 0
+r 5: 11 11534336 28800 0

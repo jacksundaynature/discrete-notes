@@ -1,0 +1,6 @@
+A 2 (p,e,Q/2) [(2, 1, 8), (2, 2, 12)] minimum 8
+A 3 (p,e,Q/2) [(2, 1, 14), (3, 1, 18)] minimum 14
+A 4 (p,e,Q/2) [(2, 1, 16), (3, 1, 16), (4, 1, 8)] minimum 8
+A 5 (p,e,Q/2) [(2, 1, 8)] minimum 8
+All winning triples agree with full search, m=19..100
+Fixed list and periodic values agree, m=19..2538, shift 2520

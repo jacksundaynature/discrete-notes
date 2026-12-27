@@ -1,0 +1,6 @@
+Construction checked for d=5..12, each remainder, zero to two full branches
+d=6 m=16 exact recurrence minimum 80 scaled, constructions m=16,21,...,101
+d 5 cap 20 attainable (a,residue) with cost at most cap 20
+d=5 template minimum agrees for m=21..2540
+d 6 cap 48 attainable (a,residue) with cost at most cap 119
+d=6 template minimum 16 for m=51,56,...,501
