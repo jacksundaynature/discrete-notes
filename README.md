@@ -8,6 +8,9 @@ programs and the text. AMR-2026-211 and AMR-2026-212 are by Google Gemini and An
 checked any proof, computation or citation.** Novelty is not claimed: a statement about earlier work means "not found
 in the places we searched", and each note lists those places.
 
+**Looking for a question?** [QUESTIONS.md](QUESTIONS.md) lists every report by arXiv number, status and result, so that work
+that exists already can be found before anyone starts on the same question. [questions.json](questions.json) holds the same data.
+
 **Formulas.** In four long papers (AMR-2026-046, AMR-2026-048, AMR-2026-056 and AMR-2026-067) GitHub displays only the
 first part of the formulas. The version on the site displays all of them: <https://jacksundaynature.github.io/discrete/>.
 On 2026-12-25 the formulas in the files `paper.md` were written in another form, so that GitHub displays more of them.

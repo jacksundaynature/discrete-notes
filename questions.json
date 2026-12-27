@@ -1,0 +1,2322 @@
+[
+ {
+  "report": "AMR-2026-275",
+  "title": "Principal minors from one stationary visit-count law",
+  "status": "partial result",
+  "arxiv": [
+   "2611.14587"
+  ],
+  "result": "For a chain on d states (d ≥ 6), recovering all principal minors from one stationary count law requires at least d visits in general. With at most two zero holding probabilities, every length from d+1 onward suffices. Two restricted classes have sharp thresholds d and d−1. The general minimum remains open here. Pemmasani’s supplement already contains the restricted rational identity and three-state examples.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/stationary-visit-minors/",
+  "source": "papers/stationary-visit-minors/paper.md"
+ },
+ {
+  "report": "AMR-2026-274",
+  "title": "Packing Boolean intervals across three consecutive ranks near the center",
+  "status": "partial result",
+  "arxiv": [
+   "2607.04794"
+  ],
+  "result": "In the central range, disjoint Boolean intervals across three ranks attain half the middle level size rounded down whenever the dimension differs from twice the middle rank by at most four. The packing for dimension 19 and middle rank 7 has 25,194 intervals. Zheng reports all central cases through dimension 23. The general question remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/boolean-interval-packing/",
+  "source": "papers/boolean-interval-packing/paper.md"
+ },
+ {
+  "report": "AMR-2026-273",
+  "title": "Game zero forcing on joins with at most eight nonuniversal vertices per factor",
+  "status": "partial result",
+  "arxiv": [
+   "2608.04579"
+  ],
+  "result": "For connected factors of order at least three with at most eight nonuniversal vertices each, the game zero forcing number of their join is at least the sum of their game zero forcing numbers. This includes all pairs of orders three through nine. Earlier certificates cover orders through eight per factor. The unrestricted question remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/zero-forcing-joins/",
+  "source": "papers/zero-forcing-joins/paper.md"
+ },
+ {
+  "report": "AMR-2026-272",
+  "title": "Exact cop and round counts for directional localization on nearly complete bipartite graphs",
+  "status": "answered",
+  "arxiv": [
+   "2609.01745"
+  ],
+  "result": "Start with a complete bipartite graph with parts of sizes k+1 and k for k at least two. Each vertex added to the smaller side misses one neighbor. With zero, one or two distinct missing neighbors, k cops need one, two or three rounds respectively. With at least three, k+1 cops are necessary and win in one round. The product theorem and a public suggestion also settle the existence question.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/directional-localization-rounds/",
+  "source": "papers/directional-localization-rounds/paper.md"
+ },
+ {
+  "report": "AMR-2026-271",
+  "title": "Two forces in the two-player zero forcing game",
+  "status": "partial result",
+  "arxiv": [
+   "2608.04579"
+  ],
+  "result": "For connected noncomplete graphs of minimum degree at least two, three sufficient conditions give a game zero forcing number at most the order minus two. Equality holds if each complement component is a clique or a complete bipartite graph. The general question remains open here. Annor and Howerton already treated complete bipartite graphs.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-forces/",
+  "source": "papers/two-forces/paper.md"
+ },
+ {
+  "report": "AMR-2026-270",
+  "title": "Stationary bias on stuck subsets in a family of binary automata",
+  "status": "partial result",
+  "arxiv": [
+   "2609.21603"
+  ],
+  "result": "In a family extending Miccinesi’s six-state core, strong connectivity and stuckness force the entry to be the only exit. For the specified subset the only nonnegative stationary bias occurs in Miccinesi’s Proposition 9(i), up to relabelling. A synchronizing family has positive bias and first extends at length nine for every order at least ten. The general equal-weight binary question remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/stationary-bias-stuck-subsets/",
+  "source": "papers/stationary-bias-stuck-subsets/paper.md"
+ },
+ {
+  "report": "AMR-2026-269",
+  "title": "Monotone transitions and strategic convexity in the one-step reselect game",
+  "status": "answered",
+  "arxiv": [
+   "2607.27033"
+  ],
+  "result": "For every cut in the one-step reselect game, the transition index and first acceptance time are nondecreasing in filter strength along each fixed relative-order path under the stated tie rules. The game is strategically convex. Hanson, Jones and Kim give the harmonic formulas and the decision rule in a restricted range.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/reselect-monotone-transitions/",
+  "source": "papers/reselect-monotone-transitions/paper.md"
+ },
+ {
+  "report": "AMR-2026-268",
+  "title": "Longest plays in generalized and branching Zeckendorf games",
+  "status": "answered",
+  "arxiv": [
+   "2612.21935"
+  ],
+  "result": "In the constant-coefficient game all longest plays from a fixed finite position have the same move counts and admit a common lazy rearrangement. With a shared root, labelled counts can differ even up to branch permutations. The rearrangement preserves labels. In each longest play all combines of index at least two use one branch. Aggregate uniqueness follows from the projection of Alberti et al. and the classical counts.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/longest-zeckendorf-plays/",
+  "source": "papers/longest-zeckendorf-plays/paper.md"
+ },
+ {
+  "report": "AMR-2026-267",
+  "title": "Sliding to a proper coloring with a small vertex cover",
+  "status": "partial result",
+  "arxiv": [
+   "2609.09837"
+  ],
+  "result": "Slide-CD admits an exact fixed-parameter algorithm for at most three colors when identifying equal open neighborhoods gives a forest. For larger palettes that algorithm optimizes over cut-restricted targets. A common-neighbor condition gives another exact case. The report gives a parameterized approximation scheme on general graphs. The exact budget problem on general graphs remains open here. Decker and Siebertz treat arbitrary swaps separately.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/coloring-slides-vertex-cover/",
+  "source": "papers/coloring-slides-vertex-cover/paper.md"
+ },
+ {
+  "report": "AMR-2026-266",
+  "title": "First attainment on doubling orbits for minimum string assembly",
+  "status": "partial result",
+  "arxiv": [
+   "2612.24934"
+  ],
+  "result": "The corrected search determines 17,937 of the 25,973 stabilization indices left open by Masierak, including all cases with at least seven symbols. The remaining 8,036 include 6,416 counted by subtraction. A separate proof gives an infinite family with index zero. The initial grid and finite tests are Masierak’s.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/string-assembly-stabilization/",
+  "source": "papers/string-assembly-stabilization/paper.md"
+ },
+ {
+  "report": "AMR-2026-265",
+  "title": "Does complete filtering maximize the probability of choosing the best?",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2607.27033"
+  ],
+  "result": "Complete filtering maximizes the probability of selecting the best candidate. With three candidates and one early interview, every filter gives probability one half. In every other case complete filtering wins strictly against each weaker filter. The report determines the leading gain from disclosing the early high positions. The endpoint comparison uses the classical monotonicity proved by Bruss.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/complete-filtering/",
+  "source": "papers/complete-filtering/paper.md"
+ },
+ {
+  "report": "AMR-2026-264",
+  "title": "Triple rendezvous in binary automata with two permutation cycles or a letter of minimum rank",
+  "status": "partial result",
+  "arxiv": [
+   "2609.19173"
+  ],
+  "result": "For synchronizing binary automata with one letter of rank ⌈n/2⌉, the maximum triple rendezvous time is r + 2 at n = 2r and r + 3 at n = 2r + 1 for n ≥ 6. Requiring the other letter to be singular lowers the even maximum to r + 1. The report also treats two-cycle classes. The unrestricted conjecture remains open here. Zhang gives the lower construction and the defect-one rotation lemma. Perera’s public proof summary describes the block-sum argument.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/triple-rendezvous-two-cycles/",
+  "source": "papers/triple-rendezvous-two-cycles/paper.md"
+ },
+ {
+  "report": "AMR-2026-263",
+  "title": "Restrictions on extremal pairs in synchronizing Eulerian binary automata",
+  "status": "partial result",
+  "arxiv": [
+   "2609.21603"
+  ],
+  "result": "In synchronizing Eulerian binary automata of even order at least four, extremal pairs and their complements require at least eight states with one predecessor per letter. The odd-order family exhibits extremal pairs at the maximum collision count. The general converse remains open here. Public proof #425 already gives Theorem 2 and coprimality at up to two collisions. Section 3 gives an alternative proof.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/eulerian-extremal-pairs/",
+  "source": "papers/eulerian-extremal-pairs/paper.md"
+ },
+ {
+  "report": "AMR-2026-262",
+  "title": "Sharp reset thresholds for two codeword lengths",
+  "status": "partial result",
+  "arxiv": [
+   "2611.05675"
+  ],
+  "result": "For finite maximal prefix codes with two coprime codeword lengths m < k the maximum reset threshold is 2km − k − m. The report characterizes equality and proves the proposed height bound through four over arbitrary alphabets and through five over binary alphabets. The general question remains open here. Gusev and Pribavkina proved the coprimality criterion. Chadha obtained the consecutive-length case, including equality.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-codeword-lengths/",
+  "source": "papers/two-codeword-lengths/paper.md"
+ },
+ {
+  "report": "AMR-2026-261",
+  "title": "Worst-case DFA size for finite word subtraction games",
+  "status": "answered",
+  "arxiv": [
+   "2611.09157"
+  ],
+  "result": "For each fixed alphabet size q ≥ 2 and maximum move length n, the worst-case minimal DFA size is Θ((2q)^n). A sparse binary dictionary requires exactly (n + 1)2^(n − 1) states. The worst case grows exponentially in the total-length budget even over a unary alphabet. The period construction in Subtraction Games Can Count and Compute and the sparse example in public issue 30286 already rule out polynomial bounds. Section 1 cites both and the independent solution.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/word-subtraction-dfa-size/",
+  "source": "papers/word-subtraction-dfa-size/paper.md"
+ },
+ {
+  "report": "AMR-2026-259",
+  "title": "Pure threshold words on 28 letters and all alphabets of size at least 640",
+  "status": "answered",
+  "arxiv": [
+   "2612.29453"
+  ],
+  "result": "Pure threshold words grow exponentially at alphabet size 28 and at every size at least 640. The construction leaves the even sizes 30 through 638 untreated. Gruznov covered even sizes 12 through 26 and credits Tunev and Shur for odd sizes 7 through 101. Currie, Mol and Rampersad proved exponential growth for the larger language allowing equality at higher periods.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/pure-threshold-words/",
+  "source": "papers/pure-threshold-words/paper.md"
+ },
+ {
+  "report": "AMR-2026-258",
+  "title": "The reset threshold of the completed Figure 3 family",
+  "status": "answered",
+  "arxiv": [
+   "2610.07044"
+  ],
+  "result": "For every integer p ≥ 3 the completed Figure 3 automaton has reset threshold 3p² + 4p − 1. This proves that the specified word is shortest. Wang and Dong supplied the reset word and verified optimality for parameters 3 through 10. Their marked-state result rules out merging state zero before length 4p.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/figure-three-reset-threshold/",
+  "source": "papers/figure-three-reset-threshold/paper.md"
+ },
+ {
+  "report": "AMR-2026-257",
+  "title": "Avoidance by principal Latin isotopes from order 128",
+  "status": "partial result",
+  "arxiv": [
+   "2610.20008"
+  ],
+  "result": "For any two Latin squares of order at least 128, more than 1.7% of row permutations admit a column permutation avoiding all agreements. The list version allows up to (1 − ε) log n forbidden entries per cell and as many occurrences of each symbol per line for every fixed 0 < ε < 1 and sufficiently large n. Orders 8–127 remain open here for general pairs. Cambie and Wanless proved existence for sufficiently large orders and reported checks through seven. A fixed-list argument appears in public issue 22783.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/principal-latin-isotopes/",
+  "source": "papers/principal-latin-isotopes/paper.md"
+ },
+ {
+  "report": "AMR-2026-256",
+  "title": "A triangular-number test for binary LCP and LCD distance gaps",
+  "status": "answered",
+  "arxiv": [
+   "2612.40561"
+  ],
+  "result": "A triangular-number test determines the binary LCP–LCD distance gap in every case left undecided by Zheng’s Theorem 4. The gaps at length 496 and 480 in dimension nine are two and three, respectively. Unbounded gaps at rates bounded away from zero remain open here. Zheng’s Theorem 4 gives the two endpoints. The proof adapts the rank inequality in Zheng’s Lemma 1.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/binary-distance-gaps/",
+  "source": "papers/binary-distance-gaps/paper.md"
+ },
+ {
+  "report": "AMR-2026-255",
+  "title": "Cyclic difference matrices with adders at orders 9p",
+  "status": "partial result",
+  "arxiv": [
+   "2612.20554"
+  ],
+  "result": "Set q = 677,987,138,466 and k = 99q. For every prime p > (4kq^k)² congruent to 1 modulo q, a four-row cyclic difference matrix with an adder exists at order 9p. The general problem remains open here. Lu reduces the problem to 81, 243 and orders 9p. Wu and Peng give ordinary five-column difference matrices at twelve orders of the form 9p. The adder condition requires an additional check. The character estimate uses Lange and Winterhof’s Lemma 1.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cyclic-difference-matrices-adders/",
+  "source": "papers/cyclic-difference-matrices-adders/paper.md"
+ },
+ {
+  "report": "AMR-2026-254",
+  "title": "The second smallest group order for unique multiset sums",
+  "status": "answered",
+  "arxiv": [
+   "2612.19109"
+  ],
+  "result": "For n ≥ 3 the two smallest distinct orders of finite abelian groups supporting unique multiset sums are 2^(n − 1) and 3 × 2^(n − 2). Below the second order the group is elementary abelian of exponent two and the labels form an affine basis. For eight labels this excludes orders 129–191. Genkin gives the small cases and sharp examples. The proof adapts Renneson’s cyclic argument. Hsieh obtained a lower bound of 184 for eight labels outside the elementary abelian case. Lean4Human reports partial results for differences of order three and group orders divisible by 2^(n − 4).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/unique-multiset-sum-gap/",
+  "source": "papers/unique-multiset-sum-gap/paper.md"
+ },
+ {
+  "report": "AMR-2026-253",
+  "title": "Reversible cyclic Steiner quadruple systems of order 4p",
+  "status": "partial result",
+  "arxiv": [
+   "2610.25951"
+  ],
+  "result": "A reversible cyclic Steiner quadruple system of order 4p exists for every prime p congruent to 7 or 11 modulo 12. The general spectrum remains open here. The classification by Chang et al. includes order 28 (Theorem 14). Liu and Feng’s Theorem 1.3 on the stronger symmetry requires each odd prime divisor to be 1 or 5 modulo 12.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/reversible-cyclic-quadruple-systems/",
+  "source": "papers/reversible-cyclic-quadruple-systems/paper.md"
+ },
+ {
+  "report": "AMR-2026-252",
+  "title": "The sharp good-slope gap modulo five times a power of three",
+  "status": "partial result",
+  "arxiv": [
+   "2611.01465"
+  ],
+  "result": "For every integer e ≥ 1, a non-extremal permutation modulo 5 × 3^e has at most 6 × 3^(e − 1) good slopes. Equality is attainable. At 135 the maximum is 54. The general gap question remains open here. Bhunia gives the equality construction, the cases 15 and 45 and a descent criterion. Bhunia and Petkov leave 135 open. The overlap check cited Badalov and Kyzlasov from Petkov’s references. The original deposits were inaccessible during that check.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/good-slopes-five-times-ternary/",
+  "source": "papers/good-slopes-five-times-ternary/paper.md"
+ },
+ {
+  "report": "AMR-2026-251",
+  "title": "Eight points in general position on level two over the field of order 32",
+  "status": "computation",
+  "arxiv": [
+   "2610.28541"
+  ],
+  "result": "Eight points in general position on level two first occur at field order 32, in one projective class represented by a triangle and a five-point Frobenius orbit. At order 23 the maximum is seven, with three projective classes. The general problem remains open here. Gökhan Mergen’s Table I gives the minimum 23 at length seven and the upper bound 32 at length eight. The review record mentions an earlier uncertified search for equality. The threshold is presented as a verification with possible prior overlap.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/level-two-eight-points/",
+  "source": "papers/level-two-eight-points/paper.md"
+ },
+ {
+  "report": "AMR-2026-250",
+  "title": "Cyclic additive perfect codes in binary alphabet dimensions four and six",
+  "status": "partial result",
+  "arxiv": [
+   "2611.13044"
+  ],
+  "result": "For q = 2, cyclic additive perfect codes exist for every alphabet dimension k from two through seven and every m ≥ 2. The dimension-four certificate at length 273 gives binary dimension 1080. For general parameters the paper improves the sufficient bound on the extension degree. The general question remains open here. Li and Yuan cover prime dimensions and large degrees and give a restriction-of-scalars criterion. The orbit and parameter restrictions in two earlier line-spread constructions leave cases here uncovered. See Jameson and Sheekey and Feng and Lu.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cyclic-additive-perfect-codes/",
+  "source": "papers/cyclic-additive-perfect-codes/paper.md"
+ },
+ {
+  "report": "AMR-2026-249",
+  "title": "Self-orthogonal Pauli labels for additive near-MDS codes",
+  "status": "partial result",
+  "arxiv": [
+   "2612.27234"
+  ],
+  "result": "Of three additive near-MDS examples, only the length-24 code admits self-orthogonal Pauli labels with independent coordinate bijections. The minimum number of coordinate swaps is seven. For the length-five family a criterion using elementary divisors applies even to arbitrary bijections. The general question remains open here. The binary cases apply the symplectic criterion of Calderbank, Rains, Shor and Sloane. The determinant test uses Rains’s puncture-code argument and Grassl’s extension. The pairing argument for alternating matrix pencils is classical (Goldstein and Guralnick, Mackey et al., Theorem 6.2).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/pauli-labels-near-mds/",
+  "source": "papers/pauli-labels-near-mds/paper.md"
+ },
+ {
+  "report": "AMR-2026-248",
+  "title": "Displayed trees one reticulation beyond switching saturation",
+  "status": "partial result",
+  "arxiv": [
+   "2612.00047"
+  ],
+  "result": "One reticulation beyond switching saturation, the report determines the maximum number of displayed trees for 7–12 leaves and all multiples of six from 18 onward. For n ≥ 151 the maximum at n + 6 leaves is 128 times the maximum at n leaves. Five constants in the eventual formula remain unevaluated. Pons Viver gives the threshold, witnesses and a grafting lower bound. Murakami and Semple give the tree-child maximum. A tree-child network has at most n − 1 reticulations. Jung bounds stars for reticulation-visible components.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/displayed-trees-beyond-saturation/",
+  "source": "papers/displayed-trees-beyond-saturation/paper.md"
+ },
+ {
+  "report": "AMR-2026-247",
+  "title": "A sharp greedy bound for Network-PD on ultrametric tree-child networks",
+  "status": "answered",
+  "arxiv": [
+   "2612.04446"
+  ],
+  "result": "For greedy selection by largest marginal gain over all unused leaves, the sharp uniform Network-PD guarantee is 1 − 1/e. On binary ultrametric tree-child networks with positive integer lengths, every tie rule gives the same final set in a family approaching this bound. Whether a different polynomial-time algorithm can improve the factor remains open here. Schestag and Weller give the general bound and a restricted candidate rule for level-one networks. Their level-two example rules out nested optima. Bordewich, Semple and Wicke give the general guarantee in Corollary 5.2. Their hardness reduction assigns both incoming arcs weight one. The hardness result for scanwidth three concerns exact optimization.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/greedy-ultrametric-diversity/",
+  "source": "papers/greedy-ultrametric-diversity/paper.md"
+ },
+ {
+  "report": "AMR-2026-246",
+  "title": "Species richness and feature diversity after an extinction cascade",
+  "status": "answered",
+  "arxiv": [
+   "2612.15930"
+  ],
+  "result": "On a surviving supercritical birth–death tree under a catalytic cascade, the retained fraction of feature diversity exceeds the retained fraction of species richness at every positive finite tree age, in ratios of expectations. This also holds for each interior feature age. In the large-tree limit both inequalities are strict exactly when species retention is positive. Otherwise both fractions vanish. The source compares both losses with phylogenetic diversity. The earlier comparison for independent survival uses a common retention probability. See Overwater, Pelletier and Steel, eq. (2.2), 2023.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/extinction-cascade-diversity/",
+  "source": "papers/extinction-cascade-diversity/paper.md"
+ },
+ {
+  "report": "AMR-2026-245",
+  "title": "Sharp additive loss for pairwise proportionality in ranking compression",
+  "status": "answered",
+  "arxiv": [
+   "2610.23193"
+  ],
+  "result": "For n voters and 1 ≤ k ≤ n output rankings the sharp worst-case additive loss is min(⌊k/2⌋, ⌊k(n − k)/n⌋). One unit first fails at eight voters and four outputs. The proof also characterizes all feasible nondecreasing support demands. Fishburn and Graham’s lexicographic Ramsey theorem supplies the structural restriction used for the lower bound.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/pairwise-ranking-compression/",
+  "source": "papers/pairwise-ranking-compression/paper.md"
+ },
+ {
+  "report": "AMR-2026-244",
+  "title": "Semi-connectedness from the highest ascent coefficient",
+  "status": "partial result",
+  "arxiv": [
+   "2612.31202"
+  ],
+  "result": "For a connected oriented graph, symmetry of the highest ascent coefficient forces semi-connectedness through 11 vertices when both end components are nontrivial, and through 12 when all interior components are singletons. With singleton interiors there is also an all-size proof if either end has at most four vertices or is a tournament. The general question remains open here. The source reports full-symmetry tests through eight vertices and proves the unique-end condition. Earlier results include the acyclic and directed-unicyclic cases.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/semi-connectedness-ascent-symmetry/",
+  "source": "papers/semi-connectedness-ascent-symmetry/paper.md"
+ },
+ {
+  "report": "AMR-2026-243",
+  "title": "Dual pre-canonical bases and Catalan functions for partitions of length at most twice the index",
+  "status": "partial result",
+  "arxiv": [
+   "2612.10005",
+   "2608.07703"
+  ],
+  "result": "Conjecture A on dual pre-canonical bases and Catalan functions holds for partitions of length at most twice the index k. At rank 2k the report computes the exact correction needed for the smaller root ideal. Longer partitions for k ≥ 3 remain open here. The source proves the index-two case. Plaza and Sagurie already give the column pairing −q² at rank four and index two (arXiv:2608.07703v2, §1.4).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/catalan-functions-length-bound/",
+  "source": "papers/catalan-functions-length-bound/paper.md"
+ },
+ {
+  "report": "AMR-2026-242",
+  "title": "Connected anonymous and neutral rank-PJR+ selection with three seats left",
+  "status": "partial result",
+  "arxiv": [
+   "2612.13647"
+  ],
+  "result": "Connected anonymous and neutral rank-PJR+ selection is possible with at most three seats or with an invariant funded prefix leaving at most three seats. The report also gives a sufficient condition with four seats left. The unrestricted question has a negative answer. A counterexample by alvinhhh uses nine seats, 54 voters and 2,958 candidates. The arbitrary four-seat case remains undecided here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/connected-rank-pjr-selection/",
+  "source": "papers/connected-rank-pjr-selection/paper.md"
+ },
+ {
+  "report": "AMR-2026-241",
+  "title": "Elementary positivity for three toric matchings in transverse width at most five",
+  "status": "partial result",
+  "arxiv": [
+   "2612.21013"
+  ],
+  "result": "For three toric matchings the winding polynomial on a line is elementary-positive if the transverse width is at most five or the line is within one lattice step of either transverse extreme. All directions are covered through 27 black vertices. Qian proved the reduction for three matchings to twisted honeycombs and the horizontal three-column case. Zhang and Cui treated the horizontal six-column case for all heights and twists. Kuang and Yu proved a transverse large-step criterion and, combined with the column theorems, coverage of all lines at horizontal period at most six. Together with the width bound, the large-step criterion gives the corollary for at most 27 black vertices.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/toric-matchings-width-five/",
+  "source": "papers/toric-matchings-width-five/paper.md"
+ },
+ {
+  "report": "AMR-2026-240",
+  "title": "Minimum backgammon parking fibres",
+  "status": "partial result",
+  "arxiv": [
+   "2611.29890"
+  ],
+  "result": "For backgammon parking the minimum fibre and all minimizers are computed through 15 cars. There is a unique unrestricted minimizer at each size from 12 through 15. With the first n − 3 entries increasing, the unique winner for n ≥ 7 is 4, 5, …, n, 3, 2, 1. The limsup of the nth root of the unrestricted minimum is strictly below e. The source tabulates through 10. PSOK reports both minimizers at 11 and the prefix recurrence. Codex and Filipp Zakharov give the labelled-board recurrence.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/backgammon-parking-fibres/",
+  "source": "papers/backgammon-parking-fibres/paper.md"
+ },
+ {
+  "report": "AMR-2026-239",
+  "title": "Recovering caterpillars from four colours with large leaf counts",
+  "status": "partial result",
+  "arxiv": [
+   "2610.31785"
+  ],
+  "result": "Within each class at a common scale, the four-colour principal specialization recovers a caterpillar up to reversal. The first class allows distinct positive leaf weights, zero gaps and coincident subset sums. The second allows arbitrary residual words at the stated common padding, at every spine length. The full conjecture remains open here. The all-length padding result uses the weighted-path inverse from the 14 December note. The earlier four-colour archive reports recovery through six spine sites, the reversal family and comparisons through order 33.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/four-colour-caterpillars/",
+  "source": "papers/four-colour-caterpillars/paper.md"
+ },
+ {
+  "report": "AMR-2026-238",
+  "title": "Strict log-concavity near the extreme graphical descent numbers",
+  "status": "partial result",
+  "arxiv": [
+   "2612.10295"
+  ],
+  "result": "For all sufficiently large n, graphical descent rows with min(d, k − d) ≤ n^(1/5) have strictly log-concave coefficients, where d counts descents and k counts thresholds. With o(√n) thresholds this holds eventually for every row. The general conjecture remains open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/graphical-descents-log-concavity/",
+  "source": "papers/graphical-descents-log-concavity/paper.md"
+ },
+ {
+  "report": "AMR-2026-237",
+  "title": "Total acquisition on king strips of height nine and applications to exceptional squares",
+  "status": "partial result",
+  "arxiv": [
+   "2612.32412"
+  ],
+  "result": "On ordinary king strips of height nine the minimum number of stacks is ⌈3b/22⌉ for every length b ≥ 8. The exceptional squares of sides 39, 53 and 59 take 24, 43 and 53 stacks, respectively. The minimum for side 21 is seven or eight",
+  "page": "https://jacksundaynature.github.io/discrete/papers/king-strips-height-nine/",
+  "source": "papers/king-strips-height-nine/paper.md"
+ },
+ {
+  "report": "AMR-2026-236",
+  "title": "Source and sink deletion along a directed path in a symmetric oriented graph",
+  "status": "partial result",
+  "arxiv": [
+   "2612.31201"
+  ],
+  "result": "For a directed path entering a rooted graph, symmetry of the chromatic quasisymmetric function implies symmetry after deleting a source if the path is sufficiently long. A tournament may feed the path. Reversal gives sink deletion. An exhaustive check extends the acyclic case to nine vertices. The general question remains open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/symmetric-oriented-path-deletion/",
+  "source": "papers/symmetric-oriented-path-deletion/paper.md"
+ },
+ {
+  "report": "AMR-2026-235",
+  "title": "When do vertex orders give the maximum number of excedance polynomials?",
+  "status": "answered",
+  "arxiv": [
+   "2612.39302"
+  ],
+  "result": "For each fixed core, a finite list of conditions on subdivision lengths decides whether vertex orders give the maximum number of distinct excedance polynomials. For at least three parallel paths equality holds exactly for distinct lengths or the diamond",
+  "page": "https://jacksundaynature.github.io/discrete/papers/vertex-orders-excedance-polynomials/",
+  "source": "papers/vertex-orders-excedance-polynomials/paper.md"
+ },
+ {
+  "report": "AMR-2026-234",
+  "title": "Eight stacks are necessary and sufficient on the 10 by 22 hexagonal parallelogram",
+  "status": "answered",
+  "arxiv": [
+   "2612.32412"
+  ],
+  "result": "Hocquard asked whether seven stacks suffice on the 10 by 22 hexagonal parallelogram. The minimum is eight. The upper bound already follows from Remark 6.14",
+  "page": "https://jacksundaynature.github.io/discrete/papers/total-acquisition-hexagonal-10-by-22/",
+  "source": "papers/total-acquisition-hexagonal-10-by-22/paper.md"
+ },
+ {
+  "report": "AMR-2026-233",
+  "title": "The smallest Neumaier graph of coherent rank five",
+  "status": "answered",
+  "arxiv": [
+   "2609.02218"
+  ],
+  "result": "The smallest Neumaier graph of coherent rank five has 70 vertices and is unique up to isomorphism. It is the distance-three graph of the line graph of KG(7,3). This answers Greaves and Tan’s Question 5.2",
+  "page": "https://jacksundaynature.github.io/discrete/papers/neumaier-coherent-rank-five/",
+  "source": "papers/neumaier-coherent-rank-five/paper.md"
+ },
+ {
+  "report": "AMR-2026-232",
+  "title": "Fractional arc colorings of Euclidean square grids",
+  "status": "partial result",
+  "arxiv": [
+   "2601.19043"
+  ],
+  "result": "For the fractional arc chromatic number of the Euclidean square grid, the asymptotic upper bound is (5/6 + o(1))n. The report gives exact values through side 10 and a lower bound of 425/77 at side 11. The general evaluation in Problem 6.2 remains open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fractional-arc-colorings-square-grids/",
+  "source": "papers/fractional-arc-colorings-square-grids/paper.md"
+ },
+ {
+  "report": "AMR-2026-231",
+  "title": "Three picking orders suffice for thirteen items on the five-cycle",
+  "status": "partial result",
+  "arxiv": [
+   "2612.02800"
+  ],
+  "result": "For thirteen goods on the five-cycle, a menu of three picking orders gives each ranking profile an order guaranteeing envy-freeness up to any good on every edge. Three are necessary among tight orders. Whether two unrestricted orders suffice remains open here (arXiv:2612.02800v2, Problem 6.4)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/five-cycle-three-picking-orders/",
+  "source": "papers/five-cycle-three-picking-orders/paper.md"
+ },
+ {
+  "report": "AMR-2026-230",
+  "title": "The sharp threshold for the length spectrum of a star",
+  "status": "answered",
+  "arxiv": [
+   "2612.02800"
+  ],
+  "result": "The two-interval formula for universal picking lengths on a star holds for every order from 25 onward. At order 24 a word of length 78 violates the formula. This answers the first question of Problem 6.2 in arXiv:2612.02800v2, which gave 55 as sufficient",
+  "page": "https://jacksundaynature.github.io/discrete/papers/star-length-spectrum-threshold/",
+  "source": "papers/star-length-spectrum-threshold/paper.md"
+ },
+ {
+  "report": "AMR-2026-229",
+  "title": "Pinned graceful labelings beyond full binary combs",
+  "status": "partial result",
+  "arxiv": [
+   "2607.12597"
+  ],
+  "result": "For rooted full binary trees with alternating extreme labels fixed along a longest root-to-leaf path, four infinite families extend the comb result of Dumitru and Nacu (arXiv:2607.12597v2, Q3). Every prescribed longest root-to-leaf path works through order 31. Conjecture 2.2 remains open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/pinned-graceful-full-binary-trees/",
+  "source": "papers/pinned-graceful-full-binary-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-228",
+  "title": "Three mutually orthogonal array-bic squares of order ten",
+  "status": "answered",
+  "arxiv": [
+   "2611.17855"
+  ],
+  "result": "Adriaensen, Bamberg and Williford (arXiv:2611.17855v1, Q3) ask for three mutually orthogonal array-bic squares of some order above seven. Order ten works, as do all orders 7m + 3 with m positive and coprime to six and all sufficiently large orders",
+  "page": "https://jacksundaynature.github.io/discrete/papers/orthogonal-array-bic-squares/",
+  "source": "papers/orthogonal-array-bic-squares/paper.md"
+ },
+ {
+  "report": "AMR-2026-227",
+  "title": "Total acquisition on hexagonal parallelograms of width five",
+  "status": "answered",
+  "arxiv": [
+   "2612.32412"
+  ],
+  "result": "Hocquard (arXiv:2612.32412v3, Chapter 9, item 8) asked whether the total acquisition number of a width-five hexagonal parallelogram is ⌈n/6⌉ for every length n ≥ 7. It is. The upper bound appears in Remark 6.14",
+  "page": "https://jacksundaynature.github.io/discrete/papers/total-acquisition-width-five/",
+  "source": "papers/total-acquisition-width-five/paper.md"
+ },
+ {
+  "report": "AMR-2026-225",
+  "title": "A ternary Legendre pair at length 41 and restrictions at length 38",
+  "status": "partial result",
+  "arxiv": [
+   "2611.31067"
+  ],
+  "result": "A ternary Legendre pair exists at length 41. At length 38 both component autocorrelations must have trivial unit stabilizer, and at most one normalized compression can have conjugate reflection symmetry. Existence at 38 and Conjecture 10 of arXiv:2611.31067v1 remain open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/ternary-legendre-pairs-41-38/",
+  "source": "papers/ternary-legendre-pairs-41-38/paper.md"
+ },
+ {
+  "report": "AMR-2026-224",
+  "title": "Two inequivalent minimum arc colorings of the affine plane in even order",
+  "status": "partial result",
+  "arxiv": [
+   "2601.19043"
+  ],
+  "result": "For every power of two q ≥ 8 the affine plane has two inequivalent minimum arc colorings with identical class sizes and the same largest class. This settles the uniqueness part of Problem 6.3 of arXiv:2601.19043v2 for q ≥ 16. Nonuniqueness at eight with different sizes was known. The general classification remains open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/affine-plane-minimum-arc-colorings/",
+  "source": "papers/affine-plane-minimum-arc-colorings/paper.md"
+ },
+ {
+  "report": "AMR-2026-222",
+  "title": "When mixed updating favors cooperation on complete bipartite graphs",
+  "status": "partial result",
+  "arxiv": [
+   "2612.17061"
+  ],
+  "result": "Brewster (arXiv:2612.17061, Section 4) asked when a mixture of two evolutionary update rules can favor cooperation. On a complete bipartite graph with parts m ≤ n and a uniformly placed single cooperator, some strict mixture favors cooperation to first order for some donation game exactly when n/m > 3 + 2√2. A polynomial-time test decides benefit blindness for each starting vertex on a connected graph. The size of finite gains remains open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/mixed-updating-complete-bipartite-graphs/",
+  "source": "papers/mixed-updating-complete-bipartite-graphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-219",
+  "title": "Locating-dominating sets in connected cubic graphs",
+  "status": "partial result",
+  "arxiv": [
+   "2406.19278"
+  ],
+  "result": "Chakraborty, Hakanen and Lehtilä (arXiv:2406.19278, Problems 22 and 23) ask about equality and the sharp asymptotic bound for connected cubic graphs. In the twin-free bipartite case only the cube needs half the vertices. Every other graph of order n in this class has a locating-dominating set of size at most n/2 − ⌈n/16382⌉. The general questions remain open here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/locating-dominating-sets-cubic-graphs/",
+  "source": "papers/locating-dominating-sets-cubic-graphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-218",
+  "title": "Cops who must see the robber on Hamming graphs: the exact number in dimension four",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "On H(d,n) the cops see the robber if they match at least one coordinate. For d = 4 and n ≥ 2 exactly ⌈(n+1)/3⌉ cops are necessary and sufficient to guarantee a sighting. The lower bounds are ⌈3n/10⌉ for d = 5 and ⌈2n/7⌉ for d ≥ 6. The limiting ratios for d ≥ 5 remain open here. Follows AMR-2026-152",
+  "page": "https://jacksundaynature.github.io/discrete/papers/visible-robber-hamming-dimension-four/",
+  "source": "papers/visible-robber-hamming-dimension-four/paper.md"
+ },
+ {
+  "report": "AMR-2026-217",
+  "title": "The exact maximum of the identifying open code number in graphs of bounded degree without 4-cycles",
+  "status": "answered",
+  "arxiv": [
+   "2407.09692"
+  ],
+  "result": "Chakraborty, Foucaud and Henning (arXiv:2407.09692) asked whether their bound (2D−1)n/(2D) can be attained at arbitrarily large orders for fixed D ≥ 4. For connected open twin-free graphs on n ≥ 5 vertices with maximum degree at most D and no 4-cycle, the largest minimum code size is n − ⌈(n−2)/(2D−1)⌉. A tree attains it at every order. The answer is no",
+  "page": "https://jacksundaynature.github.io/discrete/papers/identifying-open-codes-degree-no-four-cycles/",
+  "source": "papers/identifying-open-codes-degree-no-four-cycles/paper.md"
+ },
+ {
+  "report": "AMR-2026-216",
+  "title": "Level-4 semi-directed phylogenetic networks are encoded by quinnets",
+  "status": "answered",
+  "arxiv": [
+   "2610.07855"
+  ],
+  "result": "Holtgrefe, Huber, van Iersel and Moulton (arXiv:2610.07855, Section 5) asked whether the restrictions to five leaves determine a binary semi-directed phylogenetic network of level four. They determine every such network of level at most four, even against a binary competitor of arbitrary level",
+  "page": "https://jacksundaynature.github.io/discrete/papers/level-four-networks-quinnets/",
+  "source": "papers/level-four-networks-quinnets/paper.md"
+ },
+ {
+  "report": "AMR-2026-215",
+  "title": "Extremal best mixing times of trees with given order and diameter",
+  "status": "partial result",
+  "arxiv": [
+   "2510.24387",
+   "2508.02804"
+  ],
+  "result": "For simple random walk on trees of given order and diameter, a polynomial-time recurrence finds the smallest and largest best mixing times and recovers all extremal trees. Explicit classifications through diameter five. For fixed diameter d ≥ 5 and m edges the minimum eventually has the form 3/2 + c_d(m)/m with periodic integer c_d. All maximizers are described for d ≥ 5 and m ≥ max(12d, 2d^(3/2))",
+  "page": "https://jacksundaynature.github.io/discrete/papers/tree-best-mixing-time-order-diameter/",
+  "source": "papers/tree-best-mixing-time-order-diameter/paper.md"
+ },
+ {
+  "report": "AMR-2026-214",
+  "title": "Nonexistence of nondegenerate [8,3] rank-metric intersecting codes over the field of 64 elements",
+  "status": "partial result",
+  "arxiv": [
+   "2604.02004"
+  ],
+  "result": "Borello, Polverino and Zullo (arXiv:2604.02004, Remark 4.5) asked whether a nondegenerate rank-metric intersecting code of length eight and dimension three exists over the degree-six extension of the field of order q. For q = 2 none exists. Other field sizes lie outside the proof",
+  "page": "https://jacksundaynature.github.io/discrete/papers/binary-rank-metric-intersecting-codes/",
+  "source": "papers/binary-rank-metric-intersecting-codes/paper.md"
+ },
+ {
+  "report": "AMR-2026-213",
+  "title": "The semiproduct finite model property of SOL and S5",
+  "status": "answered",
+  "arxiv": [
+   "2607.17928"
+  ],
+  "result": "Shehtman and Shkatov (arXiv:2607.17928, Remark 6.3) conjectured the semiproduct finite model property for SOL and S5. It holds. Every formula that fails in such a semiproduct fails in one with both factors finite. The separate matching question stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/sol-s5-semiproduct-finite-model/",
+  "source": "papers/sol-s5-semiproduct-finite-model/paper.md"
+ },
+ {
+  "report": "AMR-2026-212",
+  "title": "Density bounds for error-correcting locating-dominating sets in the triangular and king grids",
+  "status": "partial result",
+  "arxiv": [
+   "2212.08193"
+  ],
+  "result": "Jean and Seo (arXiv:2212.08193) asked to improve the lower bounds on the minimum density of an error-correcting locating-dominating set in the triangular and king grids. Both published intervals are narrowed: king grid [8028706/18646875, 22/51] (published [15/38, 7/16]), triangular grid [4519805243/9234000000, 24/49] (published [3/7, 1/2]). Neither density is determined. Related: AMR-2026-209, AMR-2026-211",
+  "page": "https://jacksundaynature.github.io/discrete/papers/error-correcting-ld-triangular-king-grids/",
+  "source": "papers/error-correcting-ld-triangular-king-grids/paper.md"
+ },
+ {
+  "report": "AMR-2026-211",
+  "title": "Minimum densities of fault-tolerant identifying and locating codes in infinite grids",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Minimum densities of fault-tolerant identifying and locating codes in the square, triangular, hexagonal and king grids, narrowing the published intervals (Jean and Seo). Eight are determined: DET:IC square 14/23, triangular 8/15, hexagonal 3/4; DET:LD hexagonal 5/8, king 3/8; RED:LD square 7/16; ERR:OLD square 7/8; RED:IC king 1/3. Two intervals are narrowed: RED:IC hexagonal to [28/45, 17/27], DET:IC king to [35/72, 1/2]. RED:IC king = 1/3 may be contained in Honkala, Karpovsky and Levitin (2006), which was not read. Related: AMR-2026-209, AMR-2026-210",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fault-tolerant-codes-infinite-grids/",
+  "source": "papers/fault-tolerant-codes-infinite-grids/paper.md"
+ },
+ {
+  "report": "AMR-2026-210",
+  "title": "Redundant locating-dominating sets in the square grid have minimum density 7/16",
+  "status": "answered",
+  "arxiv": [
+   "2209.04500"
+  ],
+  "result": "Jean and Seo (arXiv:2209.04500) gave the interval [2/5, 7/16] for the minimum density of a redundant locating-dominating set in the square grid. The minimum is 7/16. The same lower bound holds on every torus C_m □ C_n with m, n ≥ 3, with equality if 8 divides m and n. Related: AMR-2026-209",
+  "page": "https://jacksundaynature.github.io/discrete/papers/redundant-locating-dominating-square-grid/",
+  "source": "papers/redundant-locating-dominating-square-grid/paper.md"
+ },
+ {
+  "report": "AMR-2026-209",
+  "title": "Error-correcting locating-dominating sets in the square grid: the minimum density is 2/3",
+  "status": "answered",
+  "arxiv": [
+   "2212.08193"
+  ],
+  "result": "Jean and Seo (arXiv:2212.08193, Conjecture 1) conjectured that the minimum density of an error-correcting locating-dominating set in the square grid is 2/3. Yes, it is 2/3, for the upper density over balls. On every torus C_m □ C_n with m, n ≥ 3 such a set has at least 2mn/3 elements. Related: AMR-2026-210. The journal version of the source (2025) was not read",
+  "page": "https://jacksundaynature.github.io/discrete/papers/error-correcting-locating-dominating-square-grid/",
+  "source": "papers/error-correcting-locating-dominating-square-grid/paper.md"
+ },
+ {
+  "report": "AMR-2026-208",
+  "title": "Error-correcting identifying codes in regular graphs: the exact range of the formula for every degree",
+  "status": "answered",
+  "arxiv": [],
+  "result": "For error-correcting identifying codes in d-regular graphs, the number n₀(d) from which on the formula F(d, n) of AMR-2026-058 is the exact minimum size, for every d ≥ 6: it is the lower bound L(d) of AMR-2026-094, with a closed form for d ≥ 24. Error-detecting codes are not treated",
+  "page": "https://jacksundaynature.github.io/discrete/papers/error-correcting-identifying-codes-every-degree/",
+  "source": "papers/error-correcting-identifying-codes-every-degree/paper.md"
+ },
+ {
+  "report": "AMR-2026-207",
+  "title": "Three rooted binary tree shapes are determined by their one-leaf deletions",
+  "status": "partial result",
+  "arxiv": [
+   "2608.25446"
+  ],
+  "result": "Basire and Hendriksen (arXiv:2608.25446) characterised when two rooted binary trees can be recovered from the trees obtained by deleting one leaf, and asked about three trees. For unlabelled trees: a multiset of three trees with n leaves is determined if n ≥ 9, and in general not if 4 ≤ n ≤ 8. Labelled trees are not treated",
+  "page": "https://jacksundaynature.github.io/discrete/papers/three-tree-shapes-one-leaf-deletions/",
+  "source": "papers/three-tree-shapes-one-leaf-deletions/paper.md"
+ },
+ {
+  "report": "AMR-2026-206",
+  "title": "Quaternary words of every length avoiding abelian squares cyclically",
+  "status": "answered",
+  "arxiv": [
+   "2006.06307"
+  ],
+  "result": "For every n there is a word of length n over four letters that avoids abelian squares cyclically, so A(4) = 2, with A(k) as in AMR-2026-154. This answers a question of Peltomäki and Whiteland (arXiv:2006.06307), who proved 2 ≤ A(4) ≤ 3",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cyclic-abelian-squares-four-letters/",
+  "source": "papers/cyclic-abelian-squares-four-letters/paper.md"
+ },
+ {
+  "report": "AMR-2026-205",
+  "title": "Two memory states suffice for Adam on acyclic arenas with three target sets of size two",
+  "status": "partial result",
+  "arxiv": [
+   "2611.38855"
+  ],
+  "result": "In a generalized reachability game Eve must visit each of k target sets and Adam tries to prevent this. Neider (arXiv:2611.38855) refuted for k ≥ 5 the conjecture that on acyclic arenas with target sets of size at most two Adam needs only two memory states, and left k = 3 and k = 4 open. For k = 3 two states suffice, and with an example of Neider this is exact. The case k = 4 remains open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/adam-memory-three-targets-acyclic/",
+  "source": "papers/adam-memory-three-targets-acyclic/paper.md"
+ },
+ {
+  "report": "AMR-2026-204",
+  "title": "Cyclic pivot Gray codes for spanning trees of graphs without a K4 minor",
+  "status": "theorem",
+  "arxiv": [
+   "2603.28614"
+  ],
+  "result": "Every finite connected graph without a K4 minor (in particular every outerplanar graph) has a cyclic list of its spanning trees, each once, in which consecutive trees, also the last and the first, differ by exchanging two edges with a common end. Only the cyclic form is treated: that every graph has such a list as a path (Problem 1 of Bonamy, Hoffmann, Legrand-Duchesne and Rote, arXiv:2603.28614) is stated in a preprint of J. Chang (Zenodo, 10.5281/zenodo.25308006), whose proof was not checked",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cyclic-pivot-gray-codes-no-k4-minor/",
+  "source": "papers/cyclic-pivot-gray-codes-no-k4-minor/paper.md"
+ },
+ {
+  "report": "AMR-2026-203",
+  "title": "s-Club Cluster Edge Deletion on cactus graphs is polynomial for unbounded s",
+  "status": "partial result",
+  "arxiv": [
+   "2510.07065"
+  ],
+  "result": "s-Club Cluster Edge Deletion asks for at most k edges of a graph whose deletion leaves only components of diameter at most s. Gaikwad (arXiv:2510.07065) listed the feedback edge set number as a parameter to explore. This question is not answered. With s and k in the input the problem is solvable in polynomial time on cactus graphs, in particular on graphs with feedback edge number at most 1. For trees, a result of Farley, Hedetniemi and Proskurowski (1981) was known; it is cited from its abstract. Continues AMR-2026-169",
+  "page": "https://jacksundaynature.github.io/discrete/papers/s-club-cluster-edge-deletion-cactus/",
+  "source": "papers/s-club-cluster-edge-deletion-cactus/paper.md"
+ },
+ {
+  "report": "AMR-2026-202",
+  "title": "Vertex guarding of two-stage guillotine rectangulations",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "It is NP-complete to decide whether k vertex guards cover all rectangles of a guillotine rectangulation (AMR-2026-192). This remains so for two-stage rectangulations: vertical cuts into strips, then horizontal cuts across single strips. The minimum is found in polynomial time if the number of strips or the number of rectangles per strip is bounded. Strengthens AMR-2026-192",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-stage-guillotine-vertex-guarding/",
+  "source": "papers/two-stage-guillotine-vertex-guarding/paper.md"
+ },
+ {
+  "report": "AMR-2026-201",
+  "title": "Non-transitive st-orientations of graphs of small diameter",
+  "status": "answered",
+  "arxiv": [
+   "2306.03196"
+  ],
+  "result": "Deciding whether a graph with given s, t has an st-orientation without transitive arcs is NP-complete for graphs of diameter exactly d, for every d ≥ 3 (a question of Binucci, Liotta, Montecchiani, Ortali and Piselli, arXiv:2306.03196, for diameters 3 to 5). Recognising cover graphs of posets is NP-complete for graphs of diameter 3",
+  "page": "https://jacksundaynature.github.io/discrete/papers/nt-st-orientations-small-diameter/",
+  "source": "papers/nt-st-orientations-small-diameter/paper.md"
+ },
+ {
+  "report": "AMR-2026-200",
+  "title": "LinkStones on cactus graphs and on graphs with one cycle",
+  "status": "partial result",
+  "arxiv": [
+   "2612.31793"
+  ],
+  "result": "LinkStones (Oginuma and Shinoda, arXiv:2612.31793) is a game of occupying the vertices of a connected graph. It can be analysed block by block; all winning openings are found in polynomial time if every block is an edge, a cycle or a complete graph, in particular on cactus graphs, and the graphs with exactly one cycle on which the second player wins are described. The authors had named classes of graphs beyond trees as a direction for further research. Open: hypercubes, rectangular boards with four or more rows, general graphs",
+  "page": "https://jacksundaynature.github.io/discrete/papers/linkstones-cactus-graphs/",
+  "source": "papers/linkstones-cactus-graphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-199",
+  "title": "A constant factor approximation of Nash welfare in symmetric appreciation of friends games",
+  "status": "partial result",
+  "arxiv": [
+   "2605.19030"
+  ],
+  "result": "In a symmetric appreciation of friends game each of n agents values a friend at n and any other agent at -1. A deterministic polynomial-time algorithm approximates the largest Nash welfare within a constant factor (less than 3000). Pagano and Schlenga (arXiv:2605.19030) had the ratio 2n and asked whether it is tight. Open: a good constant, a polynomial-time approximation scheme, games in which friendship is not mutual",
+  "page": "https://jacksundaynature.github.io/discrete/papers/nash-welfare-friends-constant-factor/",
+  "source": "papers/nash-welfare-friends-constant-factor/paper.md"
+ },
+ {
+  "report": "AMR-2026-198",
+  "title": "Fault-tolerant locating-dominating sets in cubic graphs: the exact range of the formula",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "For cubic graphs, the exact set of orders n for which the formula F(3, n) of AMR-2026-072 is the least size of an error-detecting or error-correcting locating-dominating set over all cubic graphs with n vertices: every even n ≥ 8 for error-detecting sets (not 4, 6), and n = 6 and every even n ≥ 10 for error-correcting sets (not 4, 8; so not an interval). Also for connected graphs",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cubic-locating-dominating-exact-range/",
+  "source": "papers/cubic-locating-dominating-exact-range/paper.md"
+ },
+ {
+  "report": "AMR-2026-197",
+  "title": "Perfect partitions of the derangements of 8, 9 and 10 points",
+  "status": "partial result",
+  "arxiv": [
+   "2611.07118"
+  ],
+  "result": "Brualdi, Chiang and Li asked whether, for every n ≥ 2, the derangements of n points can be partitioned into sets of n − 1 that pairwise differ at every point (Question 1.2 and Conjecture 5.1 of arXiv:2611.07118, which states that n ≥ 8 is open). Explicit partitions for n = 8, 9 and 10, at least two for each. For general n the question stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/perfect-partitions-orders-8-10/",
+  "source": "papers/perfect-partitions-orders-8-10/paper.md"
+ },
+ {
+  "report": "AMR-2026-196",
+  "title": "Colex ranking of necklaces and Lyndon words in time 2^O(√n) for a fixed alphabet",
+  "status": "partial result",
+  "arxiv": [
+   "2607.05324"
+  ],
+  "result": "Gabrić and Sawada (arXiv:2607.05324) asked how to rank and unrank necklaces and Lyndon words of length n efficiently in colexicographic order. For an alphabet of k letters this can be done with poly(n, k) · 2^O(√(n log k)) bit operations, by counting the words with a given suffix. No polynomial-time algorithm is given. A small automaton cannot recognize one suffix condition on the least rotation; this is not a lower bound for counting",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colex-ranking-necklaces/",
+  "source": "papers/colex-ranking-necklaces/paper.md"
+ },
+ {
+  "report": "AMR-2026-195",
+  "title": "Fair lotteries for binary chores: exact envy-freeness and equitability in expectation, EFX and EQX in every outcome",
+  "status": "partial result",
+  "arxiv": [
+   "2608.26410"
+  ],
+  "result": "Hosseini, Pathak, Xia and Zhang (arXiv:2608.26410) asked whether binary chores with normalized costs always admit a lottery that is envy-free and equitable in expectation with every outcome EFX and EQX. Yes for at most five agents and any number of chores (three to five agents by computer), yes if there are at most as many chores as agents or if any two agents together dislike fewer chores than there are agents, and yes, with a single allocation, if each of the n agents dislikes at least n(n−1)² chores that are not disliked by all. The general question is not answered",
+  "page": "https://jacksundaynature.github.io/discrete/papers/binary-chores-lotteries/",
+  "source": "papers/binary-chores-lotteries/paper.md"
+ },
+ {
+  "report": "AMR-2026-192",
+  "title": "Vertex guarding of guillotine rectangulations is NP-complete",
+  "status": "answered",
+  "arxiv": [
+   "2611.36704"
+  ],
+  "result": "A rectangulation divides a rectangle into rectangles, no four of which meet at a point; a guard at a vertex covers the rectangles at this vertex. Cruz and Tomás (arXiv:2611.36704) proved that it is NP-complete to decide whether k guards suffice, and conjectured a polynomial-time algorithm for guillotine rectangulations, which arise by repeated full cuts. The problem is NP-complete for these too, so the conjecture is false unless P = NP",
+  "page": "https://jacksundaynature.github.io/discrete/papers/guillotine-rectangulations-vertex-guarding/",
+  "source": "papers/guillotine-rectangulations-vertex-guarding/paper.md"
+ },
+ {
+  "report": "AMR-2026-191",
+  "title": "Bounded-Density Vertex Deletion below density one is W[1]-complete parameterized by the feedback edge number",
+  "status": "answered",
+  "arxiv": [
+   "2606.26012"
+  ],
+  "result": "Can at most k vertices of a graph be deleted so that every nonempty subgraph H of the rest has at most τ times as many edges as vertices? Raupach, Breitkopf, Herrmann and Nichterlein (arXiv:2606.26012) left open the complexity of this problem for the feedback edge number as parameter. For rational τ < 1 in the input it is W[1]-complete, even on simple graphs of maximum degree three; for every fixed τ < 1 it is fixed-parameter tractable; for larger τ this follows from the source. Not classified: the feedback edge number together with k",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bounded-density-vertex-deletion-feedback-edge/",
+  "source": "papers/bounded-density-vertex-deletion-feedback-edge/paper.md"
+ },
+ {
+  "report": "AMR-2026-190",
+  "title": "Zero-sum subsequences modulo p but not modulo p²: the case (r, p) = (4, 3) and a bound on repeated values, for a question of Li, Ling, Sun and Zhu",
+  "status": "partial result",
+  "arxiv": [
+   "2610.19965"
+  ],
+  "result": "w_r(n) is the least N such that among any N integer vectors of dimension r, each nonzero modulo n, some have a sum that is 0 modulo n but not modulo n². Li, Ling, Sun and Zhu (arXiv:2610.19965) asked whether w_r(n) = 2r(n − 1) + 1 always holds. The report proves w_4(3) = 17 and, for primes p, a bound on repeated values modulo p in sequences without such a sum. The value w_3(3) = 13, computed again here, was proved earlier in Lean on the AFTD platform. The general question stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/zero-sum-modulo-p-not-p2/",
+  "source": "papers/zero-sum-modulo-p-not-p2/paper.md"
+ },
+ {
+  "report": "AMR-2026-189",
+  "title": "Acyclic cuts in tournaments: NP-completeness for fixed bounds",
+  "status": "answered",
+  "arxiv": [
+   "2511.20246"
+  ],
+  "result": "For all fixed k1, k2 ≥ 2 it is NP-complete to decide whether a tournament has a partition into two sets with at least k1 and k2 vertices such that the arcs between them form an acyclic digraph. This is on Problem 3 of Bang-Jensen, Picasarri-Arrieta and Yeo (arXiv:2511.20246), and it is the case not settled in AMR-2026-153. A natural procedure that guesses a bounded number of vertices fails on some tournaments",
+  "page": "https://jacksundaynature.github.io/discrete/papers/acyclic-cuts-fixed-bounds/",
+  "source": "papers/acyclic-cuts-fixed-bounds/paper.md"
+ },
+ {
+  "report": "AMR-2026-188",
+  "title": "Envy-cycle elimination: best responses need not be approximately EF1",
+  "status": "partial result",
+  "arxiv": [
+   "2605.31253"
+  ],
+  "result": "Amanatidis, Birmpas and Reiffenhäuser (arXiv:2605.31253) asked whether, for four or more agents who may misreport, every agent has a best response under envy-cycle elimination that is approximately EF1 from her perspective, or whether a positive best-response value suffices. For the variants Standard, Priority and Preferred-Item the answer to both is no, for every number of agents from four on and every α > 0. The variant Best-Item is not settled",
+  "page": "https://jacksundaynature.github.io/discrete/papers/envy-cycle-best-responses-ef1/",
+  "source": "papers/envy-cycle-best-responses-ef1/paper.md"
+ },
+ {
+  "report": "AMR-2026-186",
+  "title": "Four states are not enough to make two coalition announcements do more than one",
+  "status": "answered",
+  "arxiv": [
+   "2612.30854"
+  ],
+  "result": "In coalition announcement logic two consecutive announcements of one agent can do more than one; Dolgorukov (arXiv:2612.30854) gave a model with five states and conjectured that four states are not enough (Conjecture 1). This is proved for two agents, by a short reduction to finitely many cases and a computer check that takes a few seconds",
+  "page": "https://jacksundaynature.github.io/discrete/papers/coalition-announcements-four-states/",
+  "source": "papers/coalition-announcements-four-states/paper.md"
+ },
+ {
+  "report": "AMR-2026-185",
+  "title": "At least φ^(n/2 − o(n)) sharp ternary Burrows–Wheeler images for n ≡ 0, 3 (mod 4)",
+  "status": "partial result",
+  "arxiv": [
+   "2606.01267"
+  ],
+  "result": "For the number S₃(n) of sharp Burrows–Wheeler images of length n on three letters, Kumallagov (arXiv:2606.01267) proved a lower bound of 2^(n/64 − 8) and an upper bound of order 2^(n/2) up to a factor n, and asked about the growth rate. For n ≡ 0 and 3 (mod 4) the lower bound is raised to φ^(n/2 − o(n)), about 2^(0.347n), with φ the golden ratio. Whether there is a common growth rate for even and odd lengths is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/sharp-ternary-bwt-images/",
+  "source": "papers/sharp-ternary-bwt-images/paper.md"
+ },
+ {
+  "report": "AMR-2026-183",
+  "title": "Triple arrays of size (q+1) × q² from the affine plane AG(2,q), for every prime power q > 2",
+  "status": "answered",
+  "arxiv": [
+   "2512.08681"
+  ],
+  "result": "For every prime power q > 2 there is a triple array with q + 1 rows, q² columns and q(q + 1) symbols that comes from the affine plane AG(2, q), as Gordeev and Öhman (arXiv:2512.08681, Conjecture 9.1) conjectured. For odd q this is a theorem of Bagchi and Bagchi, given here with a short direct proof; for q = 2^m ≥ 8 there is an explicit formula, for q = 4 a table",
+  "page": "https://jacksundaynature.github.io/discrete/papers/triple-arrays-affine-planes/",
+  "source": "papers/triple-arrays-affine-planes/paper.md"
+ },
+ {
+  "report": "AMR-2026-182",
+  "title": "Large series-parallel and planar broadcast graphs without a universal vertex",
+  "status": "answered",
+  "arxiv": [
+   "2601.23104"
+  ],
+  "result": "Evangelista, Harutyunyan and Khanlari (arXiv:2601.23104) constructed series-parallel broadcast graphs with 2^(k−1) + 2^⌊k/2⌋ vertices and planar ones with 2^(k−1) + 2^(⌊3k/4⌋−1) vertices, and asked about universal vertices. There are graphs of exactly these orders without a universal vertex, series-parallel for every k ≥ 2 and planar for every k ≥ 3. A question of Hell and Seyffarth (1998) with a larger threshold is not settled for large k",
+  "page": "https://jacksundaynature.github.io/discrete/papers/broadcast-graphs-without-universal-vertex/",
+  "source": "papers/broadcast-graphs-without-universal-vertex/paper.md"
+ },
+ {
+  "report": "AMR-2026-181",
+  "title": "Maximizing Nash welfare is NP-hard in appreciation of friends games",
+  "status": "theorem",
+  "arxiv": [
+   "2605.19030",
+   "2501.00976",
+   "2512.20261"
+  ],
+  "result": "In an appreciation of friends game each of n agents values a friend at n and any other agent at -1. Finding a partition of maximal Nash welfare is NP-hard, even if friendship is mutual and the friendship graph is connected, and there is no fully polynomial-time approximation scheme unless P = NP. Pagano and Schlenga (arXiv:2605.19030) had left the hardness open. Open: hardness of approximation within a constant factor",
+  "page": "https://jacksundaynature.github.io/discrete/papers/nash-welfare-friends-hardness/",
+  "source": "papers/nash-welfare-friends-hardness/paper.md"
+ },
+ {
+  "report": "AMR-2026-179",
+  "title": "The smallest connected graph that two 1-visibility cops cannot clean has 14 vertices",
+  "status": "partial result",
+  "arxiv": [
+   "2507.00941"
+  ],
+  "result": "Two cops who see only their neighbourhoods clean a graph of gas that spreads along the edges. They clean every connected graph with at most 13 vertices, so a smallest connected graph that they cannot clean has 14 vertices; an example is the Heawood graph, by Bašić, Davies, Džuklevski, Gvozdić and Mogge (arXiv:2507.00941), who had asked this (Open problem 20). Their Conjecture 18, that two such cops clean at least 10 vertices or everything, holds for at most 13 vertices and stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-one-visibility-cops-14-vertices/",
+  "source": "papers/two-one-visibility-cops-14-vertices/paper.md"
+ },
+ {
+  "report": "AMR-2026-176",
+  "title": "Linear four-uniform hypergraphs without a crown: the case r = 4 of a conjecture of Adak and Verma, and a partial result for larger r",
+  "status": "partial result",
+  "arxiv": [
+   "2607.16854"
+  ],
+  "result": "A linear r-uniform hypergraph is crown-free if it has no three pairwise disjoint edges together with a fourth edge that meets all three. Adak and Verma (arXiv:2607.16854, Conjecture 9) conjectured that with n vertices, s of them of degree at least 2r, it has at most r(n − s)/(r − 1) edges; the case r = 3 was known. The case r = 4 is proved. For r ≥ 5 only a partial result, with a vertex of degree Δ ≥ 2r and n ≤ (r − 1)Δ + 2r + 2; the general case is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/crown-free-linear-hypergraphs/",
+  "source": "papers/crown-free-linear-hypergraphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-175",
+  "title": "The transpose of a non-trivial quad array is never a quad array",
+  "status": "answered",
+  "arxiv": [
+   "2512.08681"
+  ],
+  "result": "A quad array is a triple array with one more condition on intersections. Gordeev and Öhman (arXiv:2512.08681) asked whether the transpose of a quad array can be a quad array too (Question 9.6). For non-trivial arrays it cannot; a short proof uses only the divisibility conditions on the parameters. Trivial triple arrays with at least two rows and columns are quad arrays in both orientations",
+  "page": "https://jacksundaynature.github.io/discrete/papers/quad-array-transposes/",
+  "source": "papers/quad-array-transposes/paper.md"
+ },
+ {
+  "report": "AMR-2026-174",
+  "title": "Adaptive step sizes do not improve the 1/k distance rate of Frank-Wolfe for variational inequalities: a trapezoid in the plane",
+  "status": "answered",
+  "arxiv": [
+   "2610.17127"
+  ],
+  "result": "Harks (arXiv:2610.17127) proved that the Frank-Wolfe method for a class of variational inequalities on polytopes has last-iterate distance O(1/k) with suitable prescribed steps, and asked whether adaptive steps can do better with one oracle call per step. For the last iterate they cannot: for one quadratic on a trapezoid in the plane, no rule for the steps and the vertices gives distance o(1/k). For exact line search and short steps the distance can be at least of order k^(−1/2). Averages, the best iterate, away steps and several oracle calls are not treated",
+  "page": "https://jacksundaynature.github.io/discrete/papers/frank-wolfe-adaptive-steps-distance-rate/",
+  "source": "papers/frank-wolfe-adaptive-steps-distance-rate/paper.md"
+ },
+ {
+  "report": "AMR-2026-172",
+  "title": "Uniform safety of two-stage stateful traversals is NL-complete",
+  "status": "answered",
+  "arxiv": [
+   "2612.02336"
+  ],
+  "result": "Dong and Li (arXiv:2612.02336) studied when a pipeline of traversals with a shared finite state may be fused into one traversal, and left open a lower bound for two stages when every initial state is allowed. That problem is NL-complete, already when all alphabets have two letters; membership in NL is theirs. A shortest counterexample can have length of order m^2 for m states, the order of their upper bound 2m^2 − 1",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-stage-stateful-traversals/",
+  "source": "papers/two-stage-stateful-traversals/paper.md"
+ },
+ {
+  "report": "AMR-2026-171",
+  "title": "TARS-graphs of proper circular-arc graphs are pancyclic",
+  "status": "partial result",
+  "arxiv": [
+   "2502.17227"
+  ],
+  "result": "The TARS-graph of a graph G has the dominating sets of G as vertices; two are adjacent if one arises from the other by adding or removing a vertex or by sliding a token along an edge. Messinger and Pipes (arXiv:2502.17227) asked whether all TARS-graphs are pancyclic, or at least hamiltonian. They are pancyclic for every proper circular-arc graph with at least one edge, for example for cycles, their powers and proper interval graphs. The general question is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/tars-graphs-pancyclic/",
+  "source": "papers/tars-graphs-pancyclic/paper.md"
+ },
+ {
+  "report": "AMR-2026-169",
+  "title": "s-Club Cluster Edge Deletion is W[1]-hard parameterized by the feedback vertex set number",
+  "status": "partial result",
+  "arxiv": [
+   "2510.07065"
+  ],
+  "result": "s-Club Cluster Edge Deletion asks for at most k edges of a graph whose deletion leaves only components of diameter at most s. Gaikwad (arXiv:2510.07065) listed the parameter feedback vertex set number as open. With s and k part of the input the problem is W[1]-hard for it, even on connected graphs with the feedback vertex set given. The questions of the same paper on the feedback edge set number and on modular width are not decided",
+  "page": "https://jacksundaynature.github.io/discrete/papers/s-club-cluster-edge-deletion-fvs/",
+  "source": "papers/s-club-cluster-edge-deletion-fvs/paper.md"
+ },
+ {
+  "report": "AMR-2026-168",
+  "title": "Approval rankings by turns: Pareto optimality at every size, PJR at multiples of the number of voters",
+  "status": "partial result",
+  "arxiv": [
+   "2612.35194"
+  ],
+  "result": "An approval ranking gives a committee of each size. If voters take turns, all prefixes can be made fractionally Pareto optimal; with cyclic turns of the n voters PJR holds at all multiples of n and at the sizes next to them, and with at most three different ballots a suitable order gives PJR at every size. Open: PJR and weak Pareto optimality at every size in general (Becker and Frank)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/approval-ranking-turns/",
+  "source": "papers/approval-ranking-turns/paper.md"
+ },
+ {
+  "report": "AMR-2026-167",
+  "title": "A PTAS for discrete Hitting Set with bounded piercing degree, and a subquadratic relaxation of the piercing hypothesis",
+  "status": "partial result",
+  "arxiv": [
+   "2609.30829"
+  ],
+  "result": "Banik, Raman and Ray (arXiv:2609.30829) gave approximation schemes by local search for Set Cover and Discrete Independent Set with points and planar regions in which every region is pierced by at most r others, and asked for comparable guarantees for Hitting Set. For every fixed r local search is a PTAS for unweighted Hitting Set too. All three schemes also work under a weaker hypothesis, a subquadratic number of piercing pairs in every subfamily. The radius is far from practical, and how far the hypothesis can be relaxed is not settled",
+  "page": "https://jacksundaynature.github.io/discrete/papers/hitting-set-bounded-piercing-ptas/",
+  "source": "papers/hitting-set-bounded-piercing-ptas/paper.md"
+ },
+ {
+  "report": "AMR-2026-166",
+  "title": "Are the spans of unextendible biseparable bases locally indistinguishable? A three-qubit counterexample and a computation for 27 three-qutrit examples",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2508.17154"
+  ],
+  "result": "Bera, Bhunia, Biswas, Chattopadhyay and Sarkar (arXiv:2508.17154) call it natural to expect that no orthonormal basis of the span of their unextendible biseparable bases can be perfectly discriminated by local operations and classical communication, and the same for the complements. For their three-qubit example with six states neither is so: both spaces have an orthogonal basis identified by one product measurement. For their 27 three-qutrit examples the expectation on the spans is right, by computer; the complements there are not treated",
+  "page": "https://jacksundaynature.github.io/discrete/papers/biseparable-bases-spans-distinguishable/",
+  "source": "papers/biseparable-bases-spans-distinguishable/paper.md"
+ },
+ {
+  "report": "AMR-2026-165",
+  "title": "A computer-free proof of the matching bound for gap-free graphs in which every vertex is exceptional",
+  "status": "answered",
+  "arxiv": [
+   "2611.00961"
+  ],
+  "result": "Dupont García (arXiv:2611.00961) proved with a computer search that the edge ideal of a gap-free graph with matching number at most 5 has regularity at most 3, and asked for a proof without computer. The report gives one: a nonempty gap-free graph in which every vertex is exceptional has matching number at least 6. The reduction from algebra to graphs is that of the source, and the bound of 12 vertices is essentially due to Eriksson",
+  "page": "https://jacksundaynature.github.io/discrete/papers/gap-free-graphs-matching-bound/",
+  "source": "papers/gap-free-graphs-matching-bound/paper.md"
+ },
+ {
+  "report": "AMR-2026-163",
+  "title": "Resistance curvature of Cartesian products: a threshold on one factor",
+  "status": "partial result",
+  "arxiv": [
+   "2608.20778"
+  ],
+  "result": "If a connected graph H with m ≥ 2 vertices has a random spanning tree with equal expected degrees (for example, H vertex-transitive or Hamiltonian), then for every connected graph G the Cartesian product of G and H is resistance nonnegative iff it is resistance positive iff a linear program on G has value below m. For trees G this means m at least the maximum degree; for K_{a,b} with b > a it means b at most am. A partial answer to a question of Guo, Sun and Yang (arXiv:2608.20778)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/resistance-curvature-products/",
+  "source": "papers/resistance-curvature-products/paper.md"
+ },
+ {
+  "report": "AMR-2026-162",
+  "title": "Transparent rectangle visibility graphs: every graph with at most 14 edges, and complements of cycle powers",
+  "status": "answered",
+  "arxiv": [
+   "2506.14522"
+  ],
+  "result": "In a transparent rectangle visibility graph (TRVG) the vertices are disjoint axis-parallel rectangles, adjacent when a horizontal or vertical line meets the interiors of both. Every graph with at most 14 edges is a TRVG, so K_{3,5}, with 15 edges, is a non-TRVG with the least number of edges. The complement of the a-th power of the n-cycle is not a TRVG for a ≥ 3 and 2a + 5 ≤ n ≤ 2a + 7. These are Conjectures 11 and 12 of Juntarapomdach and Kittipassorn (arXiv:2506.14522)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/transparent-rectangle-visibility-14-edges/",
+  "source": "papers/transparent-rectangle-visibility-14-edges/paper.md"
+ },
+ {
+  "report": "AMR-2026-161",
+  "title": "The additive sensitivity of the smallest suffixient set is Θ(√n)",
+  "status": "answered",
+  "arxiv": [
+   "2506.05638"
+  ],
+  "result": "One insertion, deletion, substitution or rotation in a word of length n changes the size of a smallest suffixient set by at most 20⌈√(n+2)⌉ + 2, for every alphabet. Fujimaru, Navarro, Romana and Urbina (arXiv:2506.05638) proved a lower bound of order √n and conjectured that this is the true order; so it is, for alphabets with at least two letters. The report also gives their lower bound for every large n on a binary alphabet",
+  "page": "https://jacksundaynature.github.io/discrete/papers/suffixient-set-sensitivity/",
+  "source": "papers/suffixient-set-sensitivity/paper.md"
+ },
+ {
+  "report": "AMR-2026-160",
+  "title": "Pareto-optimal Nash equilibria in reachability games: the decision problem is Σ₂ᵖ-complete",
+  "status": "answered",
+  "arxiv": [
+   "2505.07501"
+  ],
+  "result": "Bhaduri (arXiv:2505.07501) asked whether it is P^NP-hard to decide if a concurrent reachability game has a pure Nash equilibrium whose payoff is Pareto optimal among the payoffs of all plays. The problem is Σ₂ᵖ-complete, already for simple turn-based games in which only two players ever have a choice; so it is P^NP-hard. The same holds for turn-based games with costs, where the arXiv version of a paper by Brihaye, Bruyère, Goeminne and Thomasset lists NP-hardness and membership in Σ₂ᵖ; its journal version could not be read",
+  "page": "https://jacksundaynature.github.io/discrete/papers/pareto-equilibria-reachability/",
+  "source": "papers/pareto-equilibria-reachability/paper.md"
+ },
+ {
+  "report": "AMR-2026-159",
+  "title": "Swapping in roommate matching with binary symmetric preferences is not strategy-proof under any selection rule",
+  "status": "answered",
+  "arxiv": [
+   "2508.14194"
+  ],
+  "result": "Leng and Roy (arXiv:2508.14194) conjectured that their swapping algorithm for roommates with binary symmetric preferences is not strategy-proof under any rule for the choice of the swap. An instance with six agents shows this: with the true report and with one false report by one agent there is exactly one allowed swap in every step, and the false report raises the true utility of that agent from 1 to 2. The example extends to more agents",
+  "page": "https://jacksundaynature.github.io/discrete/papers/roommate-swapping-not-strategy-proof/",
+  "source": "papers/roommate-swapping-not-strategy-proof/paper.md"
+ },
+ {
+  "report": "AMR-2026-158",
+  "title": "Doubly prime stable-marriage instances: the least number of reachable states and the spectrum of proposal totals",
+  "status": "answered",
+  "arxiv": [
+   "2610.05617"
+  ],
+  "result": "Ishida (arXiv:2610.05617) calls a stable-marriage instance doubly prime if it decomposes neither as an input nor as a run of deferred acceptance. The least number of reachable states of such an instance of size n is 3·2^(n−1) − 1. Every instance that attains it makes exactly 2n − 1 proposals; the converse fails for every n ≥ 3. Every integer from 2n − 1 to n^2 − n + 1 is the number of proposals of some instance. This answers Problems A and C of that paper",
+  "page": "https://jacksundaynature.github.io/discrete/papers/doubly-prime-stable-marriage/",
+  "source": "papers/doubly-prime-stable-marriage/paper.md"
+ },
+ {
+  "report": "AMR-2026-157",
+  "title": "Counterexamples to a conjecture of Sadhu on Zarankiewicz numbers just below the design threshold",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2608.07607"
+  ],
+  "result": "Sadhu (arXiv:2608.07607) conjectured that for odd s the Zarankiewicz number z(m,n;s,t) just below the design threshold misses the upper bound of Roman by exactly one if a suitable design exists. This is false: z(m,n;3,2) ≤ 4n + 3 for every m ≡ 2, 4 (mod 6), m ≥ 8, and n = C(m,3)/4 − 8, where the conjecture gives 4n + 4. A question of the same paper on s = 4, t = 3 is answered for m ≡ 1 (mod 3), with further exclusions for s = 3 and a sequence with a deficit of order m^2. Some small cases and a part of the statement on s = 4 follow from earlier bounds",
+  "page": "https://jacksundaynature.github.io/discrete/papers/zarankiewicz-below-design-threshold/",
+  "source": "papers/zarankiewicz-below-design-threshold/paper.md"
+ },
+ {
+  "report": "AMR-2026-155",
+  "title": "Temporally disjoint path covers of oriented stars: a maximum flow, and why the definition matters",
+  "status": "partial result",
+  "arxiv": [
+   "2609.13877"
+  ],
+  "result": "Par (arXiv:2609.13877) left open the complexity of Temporally Disjoint Path Cover on oriented stars if the arcs on both sides may have several time labels. With the definition of that paper (half-open intervals) it is a maximum flow problem and polynomial. With the closed intervals of the published version of the paper that introduced the problem (Chakraborty, Dailly, Foucaud and Klasing) it is NP-complete, even with at most two labels on every arc, and also with one label on every arc of one side",
+  "page": "https://jacksundaynature.github.io/discrete/papers/temporal-path-cover-stars/",
+  "source": "papers/temporal-path-cover-stars/paper.md"
+ },
+ {
+  "report": "AMR-2026-154",
+  "title": "Binary words of every length avoiding abelian 5-powers cyclically",
+  "status": "answered",
+  "arxiv": [
+   "2006.06307"
+  ],
+  "result": "A(k) is the least N such that for every n some word of length n over k letters avoids abelian N-powers cyclically. Peltomäki and Whiteland (arXiv:2006.06307) proved 5 ≤ A(2) ≤ 8 and asked whether A(2) = 5. Yes, A(2) = 5: for every n there is a binary word of length n that avoids abelian 5-powers cyclically. A(2) ≤ 6 was proved before in Lean in a public repository; the framework was used before for A(3) = 3",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cyclic-abelian-fifth-powers/",
+  "source": "papers/cyclic-abelian-fifth-powers/paper.md"
+ },
+ {
+  "report": "AMR-2026-153",
+  "title": "Finding an acyclic cut with two large sides in a tournament is NP-complete",
+  "status": "partial result",
+  "arxiv": [
+   "2511.20246"
+  ],
+  "result": "It is NP-complete to decide whether a tournament has a partition into two sets with at least k1 and k2 vertices such that the arcs between them form an acyclic digraph, if k1 and k2 are part of the input. This is on Problem 3 of Bang-Jensen, Picasarri-Arrieta and Yeo (arXiv:2511.20246); the case of fixed k1, k2 ≥ 2 is not settled in this report, see AMR-2026-189. Bipartite tournaments with acyclic dichromatic number at most 2 cannot be described by finitely many forbidden induced subdigraphs; the complexity of recognizing them (Problem 40) is not decided",
+  "page": "https://jacksundaynature.github.io/discrete/papers/acyclic-cuts-tournaments/",
+  "source": "papers/acyclic-cuts-tournaments/paper.md"
+ },
+ {
+  "report": "AMR-2026-152",
+  "title": "Seeing the robber on three-dimensional Hamming graphs takes exactly ⌈(n+1)/3⌉ cops",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2509.05196"
+  ],
+  "result": "In a game of Cops and Robbers the cops see the robber only within distance d−1. On the product H(d,n) of d complete graphs with n vertices, Jones and Kinnersley (arXiv:2509.05196) conjectured that (1+o(1))n/(d+1) cops are needed to be sure of seeing the robber. This is false for every d ≥ 3: at least n/(2+H_{d−1}) are needed, H being the harmonic number, and for d = 3 the exact value is ⌈(n+1)/3⌉. The limit of the number divided by n exists for every d; its value for d ≥ 4 is not determined",
+  "page": "https://jacksundaynature.github.io/discrete/papers/seeing-the-robber-hamming-graphs/",
+  "source": "papers/seeing-the-robber-hamming-graphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-151",
+  "title": "Shortened universal cycles for multidimensional permutations exist for every length in Kitaev and Qiu's range",
+  "status": "answered",
+  "arxiv": [
+   "2603.01005",
+   "2204.02910"
+  ],
+  "result": "Kitaev and Qiu (arXiv:2603.01005) shortened universal words for d-dimensional permutations of length n by means of equal entries and asked whether universal cycles exist for all these lengths. They do, for all n ≥ 3 and d ≥ 2. For d = 2 this is a theorem of Kirsch, Lidický, Sibley and Sprangel (arXiv:2204.02910); for n ≥ 4 the step to all d is a short application of their proof, row by row; for n = 3 and d ≥ 3 there is a separate construction",
+  "page": "https://jacksundaynature.github.io/discrete/papers/shortened-universal-cycles/",
+  "source": "papers/shortened-universal-cycles/paper.md"
+ },
+ {
+  "report": "AMR-2026-150",
+  "title": "No exact (p,q)-theorem for splitting point sets with hyperplanes",
+  "status": "answered",
+  "arxiv": [
+   "2609.02180"
+  ],
+  "result": "Portal and Rubin (arXiv:2609.02180) proved a (p,q)-theorem for splitting finite point sets with hyperplanes: an α-splitting condition gives a bounded number of hyperplanes that β-split all sets, for some β < α. They asked whether β = α is possible. It is not, for any α in (0, 1/2], any dimension d ≥ 2 and any p ≥ q ≥ d+1, also for pairwise disjoint sets in general position and for measures with smooth densities. In dimension 1 the answer is yes",
+  "page": "https://jacksundaynature.github.io/discrete/papers/no-exact-pq-hyperplane-splitting/",
+  "source": "papers/no-exact-pq-hyperplane-splitting/paper.md"
+ },
+ {
+  "report": "AMR-2026-149",
+  "title": "Linear-size unit-disk obstacle representations of rooted binary trees",
+  "status": "answered",
+  "arxiv": [
+   "2611.36677"
+  ],
+  "result": "Every rooted binary tree with n vertices has a strictly upward planar drawing with integer vertices and O(n) disjoint unit disks with integer centres such that two vertices see each other exactly if they are adjacent, in a box of width O(n^7) and height O(n). This answers a question of Di Giacomo, Haase, Kindermann and Liotta (arXiv:2611.36677), who had O(n log n) disks on a polynomial grid; without the grid O(n) was known. The true order of the width is not known",
+  "page": "https://jacksundaynature.github.io/discrete/papers/unit-disk-obstacles-binary-trees/",
+  "source": "papers/unit-disk-obstacles-binary-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-148",
+  "title": "Mostar equality cores of maximum degree three have exponential size",
+  "status": "answered",
+  "arxiv": [
+   "2610.00829"
+  ],
+  "result": "Kat (arXiv:2610.00829) constructed for every cyclomatic number c a rooted cactus of maximum degree three and order O(4^c) such that, after a long path is attached at the root, the Mostar index of the line graph equals that of the graph, and asked whether a polynomial order is possible. It is not: every such cactus with root degree two has at least 2^(7c/32−3/2) edges, and more than 4^(c−3)/c^4 for c ≥ 32. Nothing is said about graphs that are not cacti",
+  "page": "https://jacksundaynature.github.io/discrete/papers/mostar-equality-cores-exponential/",
+  "source": "papers/mostar-equality-cores-exponential/paper.md"
+ },
+ {
+  "report": "AMR-2026-147",
+  "title": "Grids, long cylinders and long tori are not two-token sliding graphs",
+  "status": "partial result",
+  "arxiv": [
+   "2606.03765"
+  ],
+  "result": "The vertices of the two-token sliding graph of G are the independent pairs of vertices of G; its edges are the moves of one token along an edge of G. The product of X and Y is not such a graph if each of X and Y is a path with at least three vertices or a cycle with at least five. This settles the grids, and the cylinders and tori whose cycles have length at least 5, in a table of open cases of Hoang (arXiv:2606.03765). Products with a cycle of length 3 or 4 were treated in public by others, which the authors of the report did not verify; three tokens stay open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-token-sliding-grids-tori/",
+  "source": "papers/two-token-sliding-grids-tori/paper.md"
+ },
+ {
+  "report": "AMR-2026-146",
+  "title": "Z8-additive Hadamard codes of length 16 with binary rank 6 and 7: a caveat for \"equivalent to a canonical code\"",
+  "status": "answered (counterexample)",
+  "arxiv": [],
+  "result": "Among the Gray images (map of Carlet) of subgroups of Z_8^4 there are Hadamard codes of length 16 with binary rank 6 and 7, while the codes of the canonical recursive family have rank 5. So several printed sentences, that every Z_{2^s}-linear Hadamard code is equivalent to a canonical one, do not hold for all subgroups with the definitions printed there; read for the canonical family only, they are not affected. There are exactly three classes of pure Z_8-linear Hadamard codes of length 16",
+  "page": "https://jacksundaynature.github.io/discrete/papers/z8-hadamard-codes-length-16/",
+  "source": "papers/z8-hadamard-codes-length-16/paper.md"
+ },
+ {
+  "report": "AMR-2026-145",
+  "title": "Arithmetic visibility in polygons: a degree bound in the number of reflex vertices, and a remark on rational conics",
+  "status": "partial result",
+  "arxiv": [
+   "2610.19506"
+  ],
+  "result": "In a model of Barrett (arXiv:2610.19506) sight in a polygon may bend along an arc of an algebraic curve of bounded degree with coefficients in a number field. In a rational simple polygon with r reflex vertices every rational interior point sees every point of the polygon with coordinates in a given real number field, along a curve of degree at most 4r + 2 with coefficients in that field. This answers one of the questions of Problem 10.2 of that paper; the others are not addressed. A second, direct application of an argument of the source shows that the guard of its Proposition 5.2 does not see every quadratic target in the upper arm of its L-shaped gallery along rational conics",
+  "page": "https://jacksundaynature.github.io/discrete/papers/rational-conics-and-polygon-degree/",
+  "source": "papers/rational-conics-and-polygon-degree/paper.md"
+ },
+ {
+  "report": "AMR-2026-144",
+  "title": "Two agents: iterated picking sequences converge under adjacent swaps",
+  "status": "answered",
+  "arxiv": [
+   "2610.23040"
+  ],
+  "result": "Two agents announce rankings, a picking sequence hands out the items, and an agent may swap two neighbouring items of her ranking if she gains. This process has no cycles, for every number of items, every picking sequence, all starting rankings and all additive values; an explicit order goes up in each step. For Round Robin this is Conjecture 3.15 of arXiv:2610.23040. Open: a good upper bound for the number of steps. The citation lists of OpenAlex and Semantic Scholar could not be checked",
+  "page": "https://jacksundaynature.github.io/discrete/papers/iterated-round-robin/",
+  "source": "papers/iterated-round-robin/paper.md"
+ },
+ {
+  "report": "AMR-2026-142",
+  "title": "One green equation for the three-colour Schur numbers S(3;2,2,k): the test x+y+(k−2)z=t works exactly for 3 ≤ k ≤ 5 and k = 10, 11, 12",
+  "status": "answered",
+  "arxiv": [
+   "2612.27463"
+  ],
+  "result": "For the three-colour Schur numbers S(3;2,2,k) Ahmed, Boza and Revuelta (arXiv:2612.27463) asked when one equation, x + y + (k−2)z = t, is enough as the test for the colour green. For k ≥ 3 it gives the right number exactly for k = 3, 4, 5, 10, 11, 12, and it gives exactly the extremal colourings for these k except 12",
+  "page": "https://jacksundaynature.github.io/discrete/papers/schur-numbers-single-green-equation/",
+  "source": "papers/schur-numbers-single-green-equation/paper.md"
+ },
+ {
+  "report": "AMR-2026-140",
+  "title": "Online Ramsey numbers of stars versus long paths: the lower bound (k+3)/4 is not sharp for k ≥ 5",
+  "status": "partial result",
+  "arxiv": [
+   "2608.27405"
+  ],
+  "result": "The online Ramsey number of a star with k edges versus a path or cycle with n vertices is (L_k + o(1))n. Beilis, Curbelo and Koizumi (arXiv:2608.27405) showed (k+3)/4 ≤ L_k ≤ (k+3)/3 and asked whether the lower bound is sharp for k > 3. For every k ≥ 5 it is not, and L_5 ≤ 5/2. The exact values are not determined. For k = 4 another public repository had claimed the exact value earlier; that claim was not verified here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/online-ramsey-stars-long-paths/",
+  "source": "papers/online-ramsey-stars-long-paths/paper.md"
+ },
+ {
+  "report": "AMR-2026-138",
+  "title": "Throttling for randomized zero forcing on trees, paths and cycles",
+  "status": "partial result",
+  "arxiv": [
+   "2602.16300"
+  ],
+  "result": "In randomized zero forcing every white vertex picks a random neighbour in each round and becomes blue if that neighbour is blue; with equal weights this is the PULL protocol of rumour spreading. The throttling number is the least value of the number of initial blue vertices plus the expected time. With equal weights, its largest value for trees with n vertices is (1 + o(1))√(n ln n), and for paths and cycles it is (2 + o(1))√n. This is on a question of Geneson, Hicks, Lichtenberg, Moon and Robles (arXiv:2602.16300); nothing new is claimed for complete graphs, and results on PULL with several sources may exist that were not found",
+  "page": "https://jacksundaynature.github.io/discrete/papers/randomized-zero-forcing-throttling/",
+  "source": "papers/randomized-zero-forcing-throttling/paper.md"
+ },
+ {
+  "report": "AMR-2026-135",
+  "title": "Z4Z8-additive Hadamard codes exist: a length-16 example and all possible types",
+  "status": "answered",
+  "arxiv": [
+   "2610.00142",
+   "2609.09969",
+   "1809.00008"
+  ],
+  "result": "A subgroup of Z4^p × Z8^q with p, q ≥ 1 can have a binary Hadamard code as its Gray image. Recent papers (arXiv:2610.00142, arXiv:2609.09969) call this existence question open. The least length is 16, with an explicit example. A group Z8^a × Z4^b × Z2^c occurs if and only if a, b ≥ 1, and then p and q are determined. The existence part also follows from a known construction of Shi, Wu and Krotov (arXiv:1809.00008); the converse is proved directly. The binary code of the example is also the image of a code over Z8 alone",
+  "page": "https://jacksundaynature.github.io/discrete/papers/z4z8-additive-hadamard-codes/",
+  "source": "papers/z4z8-additive-hadamard-codes/paper.md"
+ },
+ {
+  "report": "AMR-2026-133",
+  "title": "An absolute (3/2+ε)-approximation for offline bin packing with a per-bin maximum delay",
+  "status": "answered",
+  "arxiv": [
+   "2609.29589"
+  ],
+  "result": "Items with sizes and arrival times are packed into bins of capacity one; a bin costs one plus the time between its first and its last arrival. For the offline problem Lu, Ren and Liu (arXiv:2609.29589) gave a polynomial algorithm with absolute ratio 2, showed that no ratio below 3/2 is possible unless P = NP, and asked for an improvement of the factor 2. For every ε > 0 there is a polynomial algorithm with absolute ratio 3/2 + ε. The exponent of the running time is huge, so this is not a practical algorithm",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bin-packing-per-bin-delay/",
+  "source": "papers/bin-packing-per-bin-delay/paper.md"
+ },
+ {
+  "report": "AMR-2026-132",
+  "title": "Untouchable sets of size 2q+1 in PG(2,q) for q ≡ 1 (mod 4): partial results — a family of three half-conics, sets on three lines, and Dover's conic question",
+  "status": "partial result",
+  "arxiv": [
+   "2409.14213",
+   "2505.08551"
+  ],
+  "result": "Partial results on sets of 2q+1 points in PG(2,q), q ≡ 1 (mod 4), that no line meets in exactly one point. A family made of halves of three conics gives such sets exactly for q = 17, 29, 41, 49. For q ≥ 9 no such set lies on three lines except for at most one point. There is none for q = 5, and for q = 5, 9, 13 none contains a conic. The general existence question and the conjecture of Dover on conics for q ≥ 17 stay open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/untouchable-sets-2q-plus-1/",
+  "source": "papers/untouchable-sets-2q-plus-1/paper.md"
+ },
+ {
+  "report": "AMR-2026-131",
+  "title": "Adding an edge can leave the cover time unchanged",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2608.27474"
+  ],
+  "result": "Adding a missing edge can leave the expected cover time of simple random walk unchanged: for the path with 15 vertices and the edge joining the two neighbours of the middle vertex it is 245 before and after, from the middle and as maximum over the starts. This disproves two conjectures of Si (arXiv:2608.27474); the fixed-start one fails for an infinite family of trees",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cover-time-equal-after-edge/",
+  "source": "papers/cover-time-equal-after-edge/paper.md"
+ },
+ {
+  "report": "AMR-2026-130",
+  "title": "Forbidding K_n − e and a linear forest with components of at most four vertices: near optimal colorability",
+  "status": "partial result",
+  "arxiv": [
+   "2612.18147"
+  ],
+  "result": "If H is a linear forest whose components have at most four vertices, then for every n ≥ 4 there is a constant c such that all graphs without an induced H and without an induced K_n − e satisfy χ ≤ max{c, ω}. This settles these forests in a problem of Ju and Huang, restated as Problem 1.2 of Zhao and Zhuang (arXiv:2612.18147). The cases with at most five vertices, aP_1, aP_1 + P_2, and P_4 + P_2 for n = 4 were known; aP_1 + bP_2 is in AMR-2026-117. The constant is explicit and very large",
+  "page": "https://jacksundaynature.github.io/discrete/papers/near-optimal-small-paths/",
+  "source": "papers/near-optimal-small-paths/paper.md"
+ },
+ {
+  "report": "AMR-2026-128",
+  "title": "A better threshold for the h most frequent sumset sizes",
+  "status": "partial result",
+  "arxiv": [
+   "2611.07303"
+  ],
+  "result": "For large q the h most frequent sizes of the h-fold sumset hA, over all k-element subsets A of {1, …, q}, are known. Awan, Miller, Nguyen, Senger and Wong (arXiv:2611.07303) asked whether their bound for the q from which this holds, of order h^(2k−1), can be improved. For fixed k ≥ 4 it can be taken of order h^(2k−4). The constant is very large, so for small h the earlier bound is smaller; the best exponent is not determined. For k = 3 the exact value h + 2 follows shortly from known results. Version 2 adds the exact values for k = 4 and h = 2, …, 27, by computer; that they seem to grow like h^2 is only an observation, not proved",
+  "page": "https://jacksundaynature.github.io/discrete/papers/frequent-sumset-sizes-threshold/",
+  "source": "papers/frequent-sumset-sizes-threshold/paper.md"
+ },
+ {
+  "report": "AMR-2026-127",
+  "title": "How many compositional graphoids are representable by discrete random variables?",
+  "status": "answered",
+  "arxiv": [
+   "2504.11978"
+  ],
+  "result": "At least 2^(2^(n−2)) compositional graphoids are representable by n discrete random variables, and at most n^(2^(n+1)) conditional independence structures of n ≥ 4 discrete variables exist. So the growth conjectured by Boege (arXiv:2504.11978, Conjecture 5.1) holds with exponent ε = 1, and no ε > 1 is possible. Almost none of the compositional graphoids is representable by discrete variables. That all representable structures together grow doubly exponentially was known; the upper bound is a case of a known zero-pattern theorem",
+  "page": "https://jacksundaynature.github.io/discrete/papers/compositional-graphoids-count/",
+  "source": "papers/compositional-graphoids-count/paper.md"
+ },
+ {
+  "report": "AMR-2026-126",
+  "title": "Gaussian distance to convexity and the negative part of the Hessian: on Question 5 of Ferreira Pinto, Marcussen, Mossel and Nadimpalli",
+  "status": "partial result",
+  "arxiv": [
+   "2511.11498"
+  ],
+  "result": "On Question 5 of Ferreira Pinto, Marcussen, Mossel and Nadimpalli (arXiv:2511.11498): is the Gaussian distance of a Lipschitz function to convexity at most a polynomial in the dimension times the mean of the negative part of the Hessian? With the L2 distance that the paper defines the answer is no, already in dimension one. Which convention the authors intended is unclear. In dimension one the inequality holds if both sides are taken in L1 or both in L2, and in a form for the squared distance; for these forms the case of higher dimension is not decided here",
+  "page": "https://jacksundaynature.github.io/discrete/papers/gaussian-distance-to-convexity/",
+  "source": "papers/gaussian-distance-to-convexity/paper.md"
+ },
+ {
+  "report": "AMR-2026-125",
+  "title": "Run lengths and squares of dyadic order in the all-one pattern sequences: two conjectures of Hendel",
+  "status": "answered",
+  "arxiv": [
+   "2505.20547"
+  ],
+  "result": "For m ≥ 3 let s_m(n) be the parity of the number of possibly overlapping occurrences of the block 1^m in the binary expansion of n. The lengths of the maximal runs of zeros in this sequence are only those in the five families found by Hendel, and for every i ≥ m − 1 there are exactly two distinct squares of order 2^i, complements of each other. These are Conjectures 8 and 13 of Hendel (arXiv:2505.20547)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/run-lengths-all-one-patterns/",
+  "source": "papers/run-lengths-all-one-patterns/paper.md"
+ },
+ {
+  "report": "AMR-2026-124",
+  "title": "Graphs of k-local words are not finitely defined: the odd wheels",
+  "status": "answered",
+  "arxiv": [
+   "2506.19493"
+  ],
+  "result": "For every k ≥ 2 the class of graphs that are represented by k-local words is not defined by finitely many forbidden induced subgraphs: every odd wheel with at least five rim vertices is a minimal forbidden one. This answers a question of Böll et al. (arXiv:2506.19493). It is a short consequence of the classical fact that odd wheels are not word-representable. A remark records that their second question has a positive answer that follows from known results: for every k ≥ 2, the class of graphs that are represented by words with every letter exactly k times lies in the factorial layer",
+  "page": "https://jacksundaynature.github.io/discrete/papers/local-words-odd-wheels/",
+  "source": "papers/local-words-odd-wheels/paper.md"
+ },
+ {
+  "report": "AMR-2026-123",
+  "title": "Ex-ante envy-freeness in expected bundle costs and ex-post EF1 can conflict for four chores",
+  "status": "partial result",
+  "arxiv": [
+   "2607.10232",
+   "2007.06754"
+  ],
+  "result": "Aziz et al. (arXiv:2607.10232) asked whether ex-ante envy-freeness and ex-post EF1 are compatible beyond additive utilities. If ex-ante envy-freeness compares the expected costs of the realized bundles, they are not always compatible for chores: there is an example with three agents and four chores, and for three agents four chores are the least number. If it is read as a property of the marginal probabilities, the example is not a counterexample. For two agents with monotone valuations the two are compatible, for goods and for chores, under both readings; this follows from a published theorem of Goldberg et al. (arXiv:2007.06754) and was missed in version 1. For goods only with three or more agents the question is not answered",
+  "page": "https://jacksundaynature.github.io/discrete/papers/chores-expected-costs-ef1/",
+  "source": "papers/chores-expected-costs-ef1/paper.md"
+ },
+ {
+  "report": "AMR-2026-122",
+  "title": "Coning preserves circuits in the generic cofactor matroids",
+  "status": "answered",
+  "arxiv": [
+   "2610.12036"
+  ],
+  "result": "The cone of a graph G without isolated vertices is a circuit of the generic cofactor matroid C_(d+1) if and only if G is a circuit of C_d. Dewar and Vermant (arXiv:2610.12036) wrote that this is not known. The argument is short, and most of it is the coning theorem of Whiteley; the theorem may already be known to specialists. A consequence, relative to two lemmas of the source, is that their construction of rigidity matroids also works for cofactor matroids",
+  "page": "https://jacksundaynature.github.io/discrete/papers/coning-cofactor-circuits/",
+  "source": "papers/coning-cofactor-circuits/paper.md"
+ },
+ {
+  "report": "AMR-2026-121",
+  "title": "Decomposition before assembly for the operations named in Conjecture D of Rabel and Runge",
+  "status": "partial result",
+  "arxiv": [
+   "2609.03697"
+  ],
+  "result": "On Conjecture D of Rabel and Runge (arXiv:2609.03697), about computing causal effects by graphical operations. For the operations that the conclusion of the conjecture names, all decompositions can be done before all gluing steps. If hiding of nodes is allowed at any point as an operation of its own, this fails, already for two nodes; then one marginalization at the end is enough. This does not settle every reading of the conjecture, and the reading that the authors intend is not known",
+  "page": "https://jacksundaynature.github.io/discrete/papers/decomposition-before-gluing/",
+  "source": "papers/decomposition-before-gluing/paper.md"
+ },
+ {
+  "report": "AMR-2026-118",
+  "title": "Fair Shares and Varied Pairs is simple for every number of almonds",
+  "status": "answered",
+  "arxiv": [
+   "2505.04919"
+  ],
+  "result": "The impartial game Fair Shares and Varied Pairs from *Winning Ways* is played on heaps of almonds: a move divides a heap into equal heaps or unites two heaps of different sizes. For every number of almonds the only congruence relation on its positions is equality; the game is simple in the sense of Baltushkin, Ernst and Sieben, who conjectured this (arXiv:2505.04919v2, Question 8.9). Which families of known games are simple is not treated",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fair-shares-varied-pairs-simple/",
+  "source": "papers/fair-shares-varied-pairs-simple/paper.md"
+ },
+ {
+  "report": "AMR-2026-117",
+  "title": "Graphs without an induced matching of size m and without K_n − e are near optimal colorable",
+  "status": "partial result",
+  "arxiv": [
+   "2612.18147"
+  ],
+  "result": "Graphs without an induced matching of size m and without an induced K_n − e satisfy χ ≤ max{c, ω}, with an explicit constant c depending on m and n, for all m and all n ≥ 4. This settles the forests aP_1 + bP_2 in a problem of Ju and Huang, restated as Problem 1.2 of Zhao and Zhuang (arXiv:2612.18147); b ≤ 1, 2P_2 and P_1 + 2P_2 were known. All linear forests with components of at most four vertices are in AMR-2026-130, with a much larger constant. The constant has to be at least 6m/5 − 3",
+  "page": "https://jacksundaynature.github.io/discrete/papers/near-optimal-matchings/",
+  "source": "papers/near-optimal-matchings/paper.md"
+ },
+ {
+  "report": "AMR-2026-116",
+  "title": "How accurate must predictions be for online approximate EFX with two agents?",
+  "status": "answered",
+  "arxiv": [
+   "2508.04779"
+  ],
+  "result": "Goods arrive one at a time and are given to one of two agents with additive valuations; the algorithm is deterministic and has predictions of all values, whose accuracy is one minus the total variation distance from the truth. Melissourgos and Protopapas (arXiv:2508.04779) asked whether a positive accuracy is necessary to guarantee an a-EFX allocation for 0 < a ≤ 1/2. Yes: accuracy 1/2 + a/(1+a) is necessary, for every a in (0, 1]; for 1/2 < a ≤ 1 also accuracy 1 − (1−a)/(2+3a), which improves the known bound except at a = 2/3 and a = 1. The mechanism of the first proof is that of an earlier theorem of the same authors. The exact threshold is open for every a < 1",
+  "page": "https://jacksundaynature.github.io/discrete/papers/online-efx-prediction-accuracy/",
+  "source": "papers/online-efx-prediction-accuracy/paper.md"
+ },
+ {
+  "report": "AMR-2026-115",
+  "title": "Huffman-shaped trees maximize the number of tie-permitting labeled histories for every number of events",
+  "status": "answered",
+  "arxiv": [
+   "2602.07426",
+   "2511.16799"
+  ],
+  "result": "Among all rooted trees with n leaves in which every internal vertex has r children, the Huffman tree for equal weights has the most tie-permitting labeled histories with exactly z events, for every z. This proves Conjecture 20(ii) of Dickey and Rosenberg (arXiv:2602.07426) and, for r = 2, Conjecture 14(ii) of arXiv:2511.16799. It is the only maximizer if z > ⌈log_r n⌉; for z = ⌈log_r n⌉ all maximizers are determined",
+  "page": "https://jacksundaynature.github.io/discrete/papers/simultaneous-histories-huffman-trees/",
+  "source": "papers/simultaneous-histories-huffman-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-114",
+  "title": "The chromatic number has no weakly awesome hyperparameterisation",
+  "status": "answered",
+  "arxiv": [
+   "2511.05285"
+  ],
+  "result": "No hyperparameterisation of the chromatic number is weakly awesome. This answers a question at the end of Section 6 of Bešter Štorgel, Dallard, Lozin, Milanič and Zamaraev (arXiv:2511.05285v3). The graphs are iterated substitutions into the cycle of length five: every induced subgraph H has chromatic number at most ω(H)², but every vertex set at least as large as the chromatic number has a large independence number",
+  "page": "https://jacksundaynature.github.io/discrete/papers/chromatic-number-not-weakly-awesome/",
+  "source": "papers/chromatic-number-not-weakly-awesome/paper.md"
+ },
+ {
+  "report": "AMR-2026-113",
+  "title": "PAV and the Droop quota in temporal voting",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "In temporal voting one candidate is chosen per round. Two elections are given in which the only maximiser of PAV violates axioms at the Droop quota: wCore, Core and FJR in one, EJR+ in the other. In committee elections PAV satisfies the Droop version of EJR+ (Casey and Elkind). Outcomes with Droop EJR+ exist for at most 9 voters or at most 3 rounds. Open: existence of outcomes with Droop EJR+ or Droop Core in general",
+  "page": "https://jacksundaynature.github.io/discrete/papers/temporal-droop-pav/",
+  "source": "papers/temporal-droop-pav/paper.md"
+ },
+ {
+  "report": "AMR-2026-112",
+  "title": "Many stationary walks cover at least as much as one: odd total time",
+  "status": "answered",
+  "arxiv": [],
+  "result": "Several independent stationary copies of a finite reversible Markov chain visit on average at least as many states as one stationary copy run for the total time, also when the total time is odd. This proves a conjecture of Dey, Kim and Terlov. The inequality for a single state holds if its stationary mass is at most 7/20 and fails in general",
+  "page": "https://jacksundaynature.github.io/discrete/papers/collaborating-walks-odd-time/",
+  "source": "papers/collaborating-walks-odd-time/paper.md"
+ },
+ {
+  "report": "AMR-2026-111",
+  "title": "Manipulating the Skating System Single: easy for one voter, NP-complete for two",
+  "status": "answered",
+  "arxiv": [],
+  "result": "Skating System Single is a voting rule of Horn, Nüsken, Rothe and Seeger, who left open how hard it is for voters without weights to make a given candidate win by strategic ballots. For one manipulator it is in P, by bipartite matching; for a coalition it is NP-complete, already for two manipulators. Both hold for the unique-winner and for the co-winner form",
+  "page": "https://jacksundaynature.github.io/discrete/papers/skating-system-manipulation/",
+  "source": "papers/skating-system-manipulation/paper.md"
+ },
+ {
+  "report": "AMR-2026-108",
+  "title": "For which orders do acceptable graphs for the generic rigidity matroid exist?",
+  "status": "answered",
+  "arxiv": [
+   "2610.12036"
+  ],
+  "result": "Dewar and Vermant (arXiv:2610.12036) construct symmetric abstract d-rigidity matroids from graphs on n vertices that they call acceptable; for d = 2 they left n = 8, 9 and 11 open. The report gives explicit graphs for these orders (for n = 8 the existence was reported before in a public repository) and determines all pairs (d, n) with d ≥ 2 and n ≥ d + 3 for which such a graph exists: n = d + 3 only for d = 3, n = d + 4 for all d, n = d + 5 for all d ≥ 3, n ≥ d + 6 for all d",
+  "page": "https://jacksundaynature.github.io/discrete/papers/acceptable-graphs-rigidity-matroid/",
+  "source": "papers/acceptable-graphs-rigidity-matroid/paper.md"
+ },
+ {
+  "report": "AMR-2026-107",
+  "title": "Universal external fields for multispin systems exist only if the interaction matrix has at most two classes of rows",
+  "status": "partial result",
+  "arxiv": [
+   "2411.06541"
+  ],
+  "result": "Universal external fields for Weitz's reduction with more than two spins (Liu, Mani and Pernice, Questions 1 and 2). For a positive interaction matrix and at least two neighbours they exist if and only if the rows of the matrix belong to at most two classes up to scalar factors, even if the fields may be random and only an inequality for a continuous distance that separates points is required. This contains the Potts model with q ≥ 3, β > 0 and β ≠ 1; for proper colourings (β = 0, q ≥ 3) there are no such fields either (Theorem 2). Read literally, Question 2 has the answer yes for a trivial reason, the zero pseudometric, and the inequality can also be satisfied for the discrete metric",
+  "page": "https://jacksundaynature.github.io/discrete/papers/universal-fields-two-row-classes/",
+  "source": "papers/universal-fields-two-row-classes/paper.md"
+ },
+ {
+  "report": "AMR-2026-106",
+  "title": "The window conjecture for Kravitz sets: Δ₄₂,₀({0, …, 461}) = 126",
+  "status": "answered",
+  "arxiv": [
+   "2510.16522"
+  ],
+  "result": "A set of integers in {0, …, 461} without x, y, z (equal ones allowed) with x + y − 2z = 42 has at most 126 elements, as conjectured by Lev, Matolcsi, Pach and Varga (arXiv:2510.16522). In {0, …, 307} the maximum is 84. It follows that A + A − 2A = F_p whenever p ≥ 11 is prime and A ⊆ F_p has more than 3p/11 elements; for p = 11 this is sharp. For large p the bound (1/4 + o(1))p of Ju is better. The journal version of the source could not be read",
+  "page": "https://jacksundaynature.github.io/discrete/papers/kravitz-sets-window-126/",
+  "source": "papers/kravitz-sets-window-126/paper.md"
+ },
+ {
+  "report": "AMR-2026-105",
+  "title": "Average-tree phylogenetic diversity is #P-hard on orchard networks and on normal networks",
+  "status": "answered",
+  "arxiv": [
+   "2604.27745"
+  ],
+  "result": "Can the average-tree phylogenetic diversity of a given set of taxa be computed in polynomial time on orchard networks (a question of van Iersel, Jones, Schestag, Scornavacca and Weller)? It is #P-hard, even for the set of all taxa; for a prescribed set of taxa it is #P-hard even on normal networks",
+  "page": "https://jacksundaynature.github.io/discrete/papers/phylogenetic-diversity-orchard-networks/",
+  "source": "papers/phylogenetic-diversity-orchard-networks/paper.md"
+ },
+ {
+  "report": "AMR-2026-104",
+  "title": "Cyclic sieving for K-promotion on packed labelings of rooted trees",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "For every rooted tree and every number m of labels, a recursion over the tree gives the order of K-promotion on the m-packed labelings and a polynomial with nonnegative coefficients that shows cyclic sieving. The exponents contain the orders on the subtrees. The recursion also works for posets built from points by disjoint unions and by adding a minimum or a maximum. This is about two questions of Kimble, Sagan and St. Dizier; their question for which trees the usual q-hook formula works stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cyclic-sieving-packed-tree-labelings/",
+  "source": "papers/cyclic-sieving-packed-tree-labelings/paper.md"
+ },
+ {
+  "report": "AMR-2026-103",
+  "title": "Removing a vertex can raise the outer mutual-visibility number from 5 to any larger integer",
+  "status": "answered",
+  "arxiv": [
+   "2505.19340"
+  ],
+  "result": "μ_o(G) is the largest size of a set S of vertices such that every vertex of S is joined to every vertex of G by a shortest path without interior vertices in S. Dokyeesun and Bujtás asked whether μ_o(G − x) ≤ a·μ_o(G) + b for some constants a, b (Problem 6.1 of arXiv:2505.19340). No: for every k ≥ 6 there is a graph with μ_o(G) = 5 and μ_o(G − x) = k, so no function of μ_o(G) is an upper bound. For N vertices the ratio can have order N^(2/3)/(log N)^(1/3). If x has degree d, then μ_o(G − x) ≤ 2^(d−1)(μ_o(G) + 1). The largest order of the ratio is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/outer-mutual-visibility-vertex-removal/",
+  "source": "papers/outer-mutual-visibility-vertex-removal/paper.md"
+ },
+ {
+  "report": "AMR-2026-102",
+  "title": "The axioms for PJR+ and EJR+ work for every monotone quota",
+  "status": "answered",
+  "arxiv": [
+   "2605.04612"
+  ],
+  "result": "Dong and Peters (arXiv:2605.04612) characterized the proportionality notions PJR+ and EJR+ for approval-based committee elections by axioms, for the Hare quota, and expected the same for the Droop quota. It is true, and it holds for every nondecreasing function d with d(0) = 0 and d(n) ≤ k that says how many of the k seats a group of s among n voters deserves. The proof is theirs, with the quota replaced. Also, for every such d, which single axioms can be left out; for the Hare and the Droop quota with n, k ≥ 2 none, except the monotonicity axiom (adding approvals of winners) in the exact characterizations for n = k = 2",
+  "page": "https://jacksundaynature.github.io/discrete/papers/proportionality-axioms-any-quota/",
+  "source": "papers/proportionality-axioms-any-quota/paper.md"
+ },
+ {
+  "report": "AMR-2026-101",
+  "title": "Symmetric difference and degeneracy of graphs are not weakly awesome, and a weakly awesome hyperparameter that is not awesome",
+  "status": "answered",
+  "arxiv": [
+   "2511.05285"
+  ],
+  "result": "For every k there is a graph in which every induced subgraph H has degeneracy at most 2ω(H) and symmetric difference at most 4ω(H), while the independence variants of the two parameters are at least k and k-2. So neither is weakly awesome, and neither is awesome, in the sense of Bešter Štorgel, Dallard, Lozin, Milanič and Zamaraev (arXiv:2511.05285v3). That degeneracy is not awesome was announced in 2023 as a theorem of Girão, McCarty, Steiner and Wiederrecht; we found no published proof. Also: three artificial basic hyperparameters that are weakly awesome but not awesome, one of them monotone and inheritable",
+  "page": "https://jacksundaynature.github.io/discrete/papers/degeneracy-symmetric-difference-not-awesome/",
+  "source": "papers/degeneracy-symmetric-difference-not-awesome/paper.md"
+ },
+ {
+  "report": "AMR-2026-100",
+  "title": "A linear-time graph transformation that increases the tree-independence number by exactly one",
+  "status": "answered",
+  "arxiv": [
+   "2511.05285",
+   "2111.04543"
+  ],
+  "result": "Add a new vertex w to a graph G and join w to every vertex of G by two paths of length two. This increases the tree-independence number (α-treewidth), the α-pathwidth and the α-treedepth of every graph by exactly one. This answers Question 6.4 of Bešter Štorgel, Dallard, Lozin, Milanič and Zamaraev (arXiv:2511.05285v3). With one path instead of two, the α-treewidth increases by one if and only if G has an edge",
+  "page": "https://jacksundaynature.github.io/discrete/papers/tree-independence-plus-one/",
+  "source": "papers/tree-independence-plus-one/paper.md"
+ },
+ {
+  "report": "AMR-2026-099",
+  "title": "Core stability in temporal voting is always satisfiable",
+  "status": "answered",
+  "arxiv": [
+   "2609.35826"
+  ],
+  "result": "In temporal voting one candidate is chosen per round. Phillips, Elkind, Teh and Wąs stated the satisfiability of the axioms Core and wCore as open. It is proved that every temporal election has an outcome that provides Core, and hence wCore. The outcomes are those of Proposition 5.4 of Teh (arXiv:2609.35826), who proved their existence and another property: no change in one round increases PAV, or keeps it and lowers the least satisfaction. Without the second condition a PAV maximiser can violate wCore. A polynomial-time local search with a perturbed score (Teh) can stop at an outcome that violates wCore. Open: an algorithm polynomial also in the number of rounds",
+  "page": "https://jacksundaynature.github.io/discrete/papers/temporal-voting-core/",
+  "source": "papers/temporal-voting-core/paper.md"
+ },
+ {
+  "report": "AMR-2026-098",
+  "title": "The product image of belief propagation for the antiferromagnetic Potts model: when it is convex, and why universal fields do not exist",
+  "status": "answered",
+  "arxiv": [
+   "2411.06541"
+  ],
+  "result": "Is the set of outputs of belief propagation on product measures convex for the antiferromagnetic Potts model with q colours, degree d and parameter β (Liu, Mani and Pernice, Question 4)? For 0 < β < 1 if and only if q ≤ 3, for β = 0 if and only if q ≤ 3 or d ≥ q − 1; for β = 1 it is a point. For q ≥ 3 and β < 1 there are no universal fields that are defined for every input, not even random ones. Special cases are in two earlier Zenodo records (He; DannyExperiments), among them (q, d) = (4, 2) and (3, 2) and β = 0, d = q − 1",
+  "page": "https://jacksundaynature.github.io/discrete/papers/potts-product-image-convexity/",
+  "source": "papers/potts-product-image-convexity/paper.md"
+ },
+ {
+  "report": "AMR-2026-097",
+  "title": "A graph of order 25 that contradicts a conjecture on domination in self-centred graphs",
+  "status": "answered (counterexample)",
+  "arxiv": [],
+  "result": "A graph with 25 vertices such that it and its complement have radius and diameter 2, and its domination number is 6. This contradicts a conjecture of Arumugam, Hegde and Kulamarva, that the domination number is at most ⌈√n⌉ for such graphs. The conjecture was refuted before, for large n, by Newton (2026) from a theorem of Al-Yakoob and Tuza (2002). As a supplement: the least order of a counterexample is 22, 23, 24 or 25; which one is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/graph-order-25-domination-self-centred/",
+  "source": "papers/graph-order-25-domination-self-centred/paper.md"
+ },
+ {
+  "report": "AMR-2026-096",
+  "title": "Packing chromatic and Grundy packing chromatic numbers of well-covered trees",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "The packing chromatic number and the Grundy packing chromatic number are not equal for all well-covered graphs, which answers a question of Gözüpek and Peterin. For the corona of a star with m leaves they are 3 and m + 2. For the corona of any tree with at least three vertices they are different, so among the well-covered trees equality holds only for the paths with 1, 2 and 4 vertices. The two numbers also differ for the corona of every connected graph that is not complete and has radius at most 6 or at most 14 vertices",
+  "page": "https://jacksundaynature.github.io/discrete/papers/grundy-packing-well-covered-trees/",
+  "source": "papers/grundy-packing-well-covered-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-095",
+  "title": "Sets without right angles in a plane over a finite field",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sets without right angles in the plane over F_q: at most (7−√29)q + 1/2 points, also if only right triangles are forbidden; in that problem 3q/2 points are possible for q = 2^k ≥ 8; exactly q points for 11 ≤ q ≤ 25; for many q that are not prime there are q-point examples that are not lines. It is not known if more than q points are possible for some q > 9",
+  "page": "https://jacksundaynature.github.io/discrete/papers/right-angle-free-plane-sets/",
+  "source": "papers/right-angle-free-plane-sets/paper.md"
+ },
+ {
+  "report": "AMR-2026-094",
+  "title": "Fault-tolerant identifying codes in regular graphs: a lower bound for the range of the formula, and exact values for small degrees",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "For error-detecting and error-correcting identifying codes, a lower bound for the number n₀(d) from which on the formula F(d, n) of AMR-2026-058 is the minimum size over all d-regular graphs with n vertices: n₀(d) > (2/3)d² + (2/5)d − 4 (error-correcting) and n₀(d) > (2/3)d² + (4/9)d − 5 (error-detecting), for all d outside two short lists. A sharpened form of the bound is the exact value for 6 ≤ d ≤ 58 and 6 ≤ d ≤ 56, respectively; conjectured for all d ≥ 6",
+  "page": "https://jacksundaynature.github.io/discrete/papers/identifying-codes-range-lower-bound/",
+  "source": "papers/identifying-codes-range-lower-bound/paper.md"
+ },
+ {
+  "report": "AMR-2026-093",
+  "title": "The cover time of the taxi drive: exact values on trees, the slowest graphs, and the cycle",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "A taxi on a connected graph repeatedly drives on a shortest path to a uniformly random other vertex. The mean time until all vertices are visited is given exactly for every tree; for the path with n vertices it is n(n−1)/2, and the variance is given too. Among trees the path is fastest for 4 ≤ n ≤ 9 and the star for n ≥ 10. The largest mean over trees is (n²/3)(ln n − ½ ln ln n + O(1)), and over all connected graphs (1+o(1))(n²/3) ln n. For the cycle the mean has the order n; an exact formula is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/taxi-drive-cover-time/",
+  "source": "papers/taxi-drive-cover-time/paper.md"
+ },
+ {
+  "report": "AMR-2026-092",
+  "title": "Reversing the order of environments: when does the fixation probability change?",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "A mutant appears at a random phase of a periodic sequence of environments. Does its fixation probability change if the sequence is reversed? For two environments never if the period is at most 5 or the population has two individuals, whatever the update rule; for period 6 it does, from three individuals on for five common rules and from four on for two death–birth type rules. For weak selection of strength s the difference is O(s³); for the birth–death Moran process the coefficient of s³ is given for all N, and for one sequence of period 6 it is positive for all N from 3 on",
+  "page": "https://jacksundaynature.github.io/discrete/papers/reversing-environments-fixation/",
+  "source": "papers/reversing-environments-fixation/paper.md"
+ },
+ {
+  "report": "AMR-2026-091",
+  "title": "Routing to two loss servers by a stale snapshot: when it hurts and the best bias",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Two servers without waiting room, arrival rate λ, service rate μ, and a router that knows only a snapshot of both servers, renewed at rate ν. Always using the server seen idle loses fewer jobs than a fair coin if and only if ν(ν + μ) > λμ. Among all rules that use only the snapshot the best one is given in closed form: a bias towards the server seen idle, which is always positive and is total if and only if λ/μ ≤ (ρ + 1)(√(ρ + 1) − 1), ρ = ν/μ",
+  "page": "https://jacksundaynature.github.io/discrete/papers/loss-servers-stale-snapshots/",
+  "source": "papers/loss-servers-stale-snapshots/paper.md"
+ },
+ {
+  "report": "AMR-2026-090",
+  "title": "How far from EFX can a maximum Nash welfare allocation be if the values are bounded?",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Additive valuations of indivisible goods, with at least as many goods as agents and only positive values. If all values are integers from 1 to K, every maximum Nash welfare allocation is β-EFX with β = min{1/q, (q + 1)/K}, q = ⌊√K⌋, and this is best possible. If the values are real with ratio at most K for each agent, the best constant is 1/√K. The sharp example for square K is already in a preprint of Lin, Wu and Zhou",
+  "page": "https://jacksundaynature.github.io/discrete/papers/nash-welfare-efx-bounded-values/",
+  "source": "papers/nash-welfare-efx-bounded-values/paper.md"
+ },
+ {
+  "report": "AMR-2026-089",
+  "title": "Bethe trees have the largest algebraic connectivity among trees of bounded degree",
+  "status": "answered",
+  "arxiv": [],
+  "result": "Let d ≥ 3. The Bethe tree of height h, in which all vertices except the leaves have degree d and all leaves have distance h from the centre, has a larger algebraic connectivity than every other tree with maximum degree at most d and at least as many vertices. For equal numbers of vertices this is Conjecture 4.2 of Kolokolnikov (2015); a preprint of Z. He, registered on 2026-11-30, announces an earlier proof of it, which we could not read",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bethe-trees-algebraic-connectivity/",
+  "source": "papers/bethe-trees-algebraic-connectivity/paper.md"
+ },
+ {
+  "report": "AMR-2026-088",
+  "title": "Heraclitus walks whose step set contains 1 and 2",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Start at 0 and always move to the unused integer of least absolute value whose distance is in a set S. If S contains 1 and 2, then for every s in S the first s + 1 terms are exactly the first s + 1 integers in the order 0, 1, −1, 2, −2, …, so every integer occurs if S is infinite. Sloane conjectured the last statement for all infinite S that contain 1; without 2 it is not settled here. The mechanism is due to Caveney for the squares together with 2. Also bounds for \\|a(n)\\| − n/2 in terms of the gaps of S",
+  "page": "https://jacksundaynature.github.io/discrete/papers/heraclitus-walks-steps-one-two/",
+  "source": "papers/heraclitus-walks-steps-one-two/paper.md"
+ },
+ {
+  "report": "AMR-2026-087",
+  "title": "The partition game CUT when the least odd cut lies between twice and three times the least even cut",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "In the game CUT(C) a move divides one heap into c + 1 heaps, c in C. Dailly, Duchêne, Larsson and Paris conjectured arithmetic-periodic nim-values if C does not contain both 1 and 2. Let 1 be in C, 2 not in C, x the least even and y the least odd element greater than 1. A formula is given for y ≤ 2x − 1, and the periodicity is proved for 2x + 1 ≤ y ≤ 3x − 1 if y > 19x/9 or x ≤ 60. For y > 3x it was proved earlier by others. Open: x ≥ 62 with 2x + 1 ≤ y ≤ 19x/9",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cut-games-middle-odd-cut/",
+  "source": "papers/cut-games-middle-odd-cut/paper.md"
+ },
+ {
+  "report": "AMR-2026-086",
+  "title": "How many steady states can one reversible reaction with power-law rates have?",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Several species flow in and out of a system, and one reversible reaction acts between them, with nonnegative real kinetic orders. The gap of a species is the difference of its two orders; it is assumed throughout that each gap is 0 or has the sign of the net production of the species. Then there are at most three positive steady states for all orders with given gaps and all constants if and only if, on each side of the reaction, there is at most one species or every gap is 0 or at least 1 in absolute value. Otherwise five nondegenerate steady states are possible, already for two species, and no bound holds for every number of species. New in version 2, degenerate steady states included: there are never more than 3n for n species; for two species the maximum is exactly five if the bound three fails; and there is a bound that does not depend on n if all species are on one side, the gaps are bounded below by a positive number, and the ratios of inflow to net production differ by a bounded factor. For mass action the bound three was known (Correia 2026), and a theorem of Koiran, Portier and Tavenas already gives a linear bound, 15n + 18. Whether there is a bound for a fixed common gap below 1 without a condition on the inflows is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/power-law-reversible-reaction-steady-states/",
+  "source": "papers/power-law-reversible-reaction-steady-states/paper.md"
+ },
+ {
+  "report": "AMR-2026-085",
+  "title": "The maximum permanent of circulants with three ones per row and no 2×2 block of ones",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Among the n×n circulant 0-1 matrices with three ones in each row and no 2×2 submatrix of ones, n ≥ 7, the largest permanent is p(m)^(n/m), where m is the smallest divisor of n with m ≥ 7 and p(m) is the permanent of I + P + P³ of order m (24, 33, 45, 65, 91 for m = 7, …, 11). All matrices with equality are described, and the upper bound holds for all finite abelian groups in place of the cyclic group",
+  "page": "https://jacksundaynature.github.io/discrete/papers/max-permanent-circulants-three-ones/",
+  "source": "papers/max-permanent-circulants-three-ones/paper.md"
+ },
+ {
+  "report": "AMR-2026-083",
+  "title": "The minimum size of comparator networks that repair one displaced element",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Take a sorted sequence of n elements and move one element by at most d places. The least number of comparators in a network that sorts every sequence obtained in this way is n − 1 for d = 1, n − 1 + ⌊(n − 1)/2⌋ for d = 2, and 2n − 3 for every d ≥ 3. The same holds if two elements at distance at most d are exchanged instead, and also if comparators that put the larger value on the wire with the smaller number are allowed. The least number for networks of depth O(log n), and for more than one displaced element, is not treated",
+  "page": "https://jacksundaynature.github.io/discrete/papers/comparator-networks-one-displaced-element/",
+  "source": "papers/comparator-networks-one-displaced-element/paper.md"
+ },
+ {
+  "report": "AMR-2026-082",
+  "title": "Extremal waiting times for words: pairs, sets, and words with a given number of ones",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Letters are drawn independently until one word of a given set appears as a block. For uniform letters from an alphabet of size q, the expected time for two different words of length k is at most (q + q² + … + q^k)/2, half of the maximum for one word, and all 3q(q−1) pairs with equality are listed. For s words the maximum is at most (q^k/s)(⌈log_q s⌉ + q/(q−1)), and for fixed q this is the right order for all s ≥ 2. For a coin with any bias and words with r ones and N zeros, with (r−1)⌈N/(r+1)⌉ ≤ N, the slowest words are determined; they do not depend on the bias. Without this condition the last question is open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/extremal-word-waiting-times/",
+  "source": "papers/extremal-word-waiting-times/paper.md"
+ },
+ {
+  "report": "AMR-2026-079",
+  "title": "Fault-tolerant locating-dominating sets in regular graphs: the exact range of the formula",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "For every d ≥ 4, the exact number n₀(d) from which on the formula F(d, n) of AMR-2026-072 is the minimum size of an error-detecting or error-correcting locating-dominating set over all d-regular graphs with n vertices (nd even). It holds whenever F(d, n) > 2d − 2, and with one exception for each kind (d = 5 and d = 9) it fails at the largest such n with F(d, n) = 2d − 2. For identifying codes the constants of AMR-2026-077 are lowered to 21 and 19, for d ≥ 78 and d ≥ 72, and with AMR-2026-094 n₀(d) is determined for 6 ≤ d ≤ 110 and 6 ≤ d ≤ 120",
+  "page": "https://jacksundaynature.github.io/discrete/papers/exact-range-fault-tolerant-locating-dominating/",
+  "source": "papers/exact-range-fault-tolerant-locating-dominating/paper.md"
+ },
+ {
+  "report": "AMR-2026-078",
+  "title": "Subtraction games {a, b, c}: overlapping defects and the stable range of c",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Continues AMR-2026-076. There the bound w(h+1)/2 + h for the third move c, beyond which the type of the least period is stable, was reduced for coprime a, b to an inequality Δ ≤ Λ + κ/2 + 1 about the motion of the defects of the rows. Here Δ ≤ Λ is proved for all residue classes in which the least period is a+c for large c, and for all classes in which the first row has no overlapping defects, in particular for a ≤ c mod (a+b) ≤ b. Classes with the period b+c for large c remain open in two families given by a formula; for them a criterion on the first row is proved. For b ≥ a(a−4) the bound is proved to be enough for all residue classes, with the inequality Δ ≤ Λ + κ/2 + 1",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-kink-overlaps/",
+  "source": "papers/subtraction-games-kink-overlaps/paper.md"
+ },
+ {
+  "report": "AMR-2026-077",
+  "title": "Fault-tolerant codes in regular graphs: an explicit range, and cycles",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "For error-detecting and error-correcting locating-dominating sets and identifying codes, the formula F(d, n) of AMR-2026-072 and AMR-2026-058 for the minimum size over all d-regular graphs with n vertices holds, with a connected graph, whenever nd is even, F(d, n) ≥ 2d + C and d ≥ d₀, with explicit C and d₀ (269 and 829 for error-detecting locating-dominating sets). For d = 2 and seven of eight kinds of codes the minimum over all 2-regular graphs with n vertices is attained by the cycle; for identifying codes this fails exactly for odd n ≥ 11",
+  "page": "https://jacksundaynature.github.io/discrete/papers/explicit-range-fault-tolerant-codes/",
+  "source": "papers/explicit-range-fault-tolerant-codes/paper.md"
+ },
+ {
+  "report": "AMR-2026-076",
+  "title": "Subtraction games {a, b, c}: an explicit bound for c in the stable range",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Continues AMR-2026-061. For the moves a < b < c put h = a+b and w = b−a. In AMR-2026-061 the least period of the Grundy values for large c is a+c, or b+c, or a divisor of a+b, depending only on c modulo a+b, but without a bound for c. Here c ≥ 2hw + a = 2(b² − a²) + a is proved to be large enough for all a < b, and c ≥ max(w(h+1)/2 + h, w(h−1)) for coprime a, b. A family in a paper of Zhang shows that a bound Chw + O(h) for all a < b needs C ≥ 1/2. For coprime a, b the smaller bound w(h+1)/2 + h is reduced to an inequality, which is proved in a special case and is open in general",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-large-third-move-bound/",
+  "source": "papers/subtraction-games-large-third-move-bound/paper.md"
+ },
+ {
+  "report": "AMR-2026-075",
+  "title": "Codes in regular graphs can be moved to connected graphs",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Let d ≥ 3, and let S be an identifying code, a locating-dominating set, or a redundant, error-detecting or error-correcting variant of one of them, in a d-regular graph with at least two components. Then edges can be exchanged such that the graph stays d-regular and becomes connected, and S is still a set of the same kind. So for every positive n the minimum size over all d-regular graphs with n vertices is attained by a connected graph; for AMR-2026-064 this was open. For d = 2 it is false for identifying codes (n = 11)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/connected-codes-regular-graphs/",
+  "source": "papers/connected-codes-regular-graphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-074",
+  "title": "Signed cyclic words with one minus sign and the exclusion process on a ring",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Continuation of AMR-2026-071. For the same rule, the start words whose final word has exactly one minus sign are put in bijection with words in three letters with marks, by a cycle lemma, which gives their number for each number m of lost pairs of runs. A statistic on these start words has the configurations of the partially asymmetric exclusion process on a ring with one second-class particle as its values; the generating functions for the single m are a refinement of the stationary weights, which are their sums over m up to a common factor. The statistic is given by one explicit rule for all m (marked letters go around a circle and take free places), which is a special case of an algorithm of Martin for queues on a ring and has a direct proof here. The rule comes from the relations of the operators, not from the motion of the signs, and the statistic is not unique",
+  "page": "https://jacksundaynature.github.io/discrete/papers/signed-cyclic-words-one-minus-sign/",
+  "source": "papers/signed-cyclic-words-one-minus-sign/paper.md"
+ },
+ {
+  "report": "AMR-2026-073",
+  "title": "The density of sign changes in the final word of a random signed cyclic word",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Continuation of AMR-2026-071. A cyclic word of ℓ odd integers changes by a rule that uses only the signs of neighbouring entries. If the absolute value of the sum is less than ℓ, it becomes a word of signs. If the letters of the start word are independent, with a random sign and a geometric distribution of the excess with the ratio P (plus) or Q (minus), then the proportion of places where the final word changes its sign tends to 2ρ(1 − ρ)(1 − P)(1 − Q)/(1 + PQ) as ℓ → ∞, where ρ is the limit of the share of plus signs, for 0 < ρ < 1; the errors and the probabilities of deviations are exponentially small. The proof uses the trace formula of AMR-2026-071 with a self-adjoint operator whose largest eigenvalue and eigenvector are explicit",
+  "page": "https://jacksundaynature.github.io/discrete/papers/signed-cyclic-words-density/",
+  "source": "papers/signed-cyclic-words-density/paper.md"
+ },
+ {
+  "report": "AMR-2026-072",
+  "title": "The minimum size of fault-tolerant locating-dominating sets in regular graphs",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "A redundant, error-detecting or error-correcting locating-dominating set in a graph with n vertices and maximum degree at most d has at least 2n/(d + 1), 3n/(d + 2) or 3n/(d + 1) elements, respectively. For every d ≥ 3 and every n ≥ 6(d + 2)² with nd even, the smallest size over all d-regular graphs with n vertices is this bound rounded up, and larger by one for the first two kinds in certain cases that come from parity and are listed exactly. For redundant sets this holds exactly from the least even n ≥ d(d + 1)/2 on for odd d and from d(d + 2)/2 + 1 on for even d; for the other two kinds the corresponding number is (2/3)d² + O(d). The minimum is attained by connected graphs for n ≥ 6(d + 2)², and for redundant sets in the whole range. Known before: the arguments for the first and the third bound, and the three constants for d = 3 (Jean and Seo). The paper of Slater (2002) that introduced error-detecting sets could not be read; it may contain the general bound for them",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fault-tolerant-locating-dominating-sets/",
+  "source": "papers/fault-tolerant-locating-dominating-sets/paper.md"
+ },
+ {
+  "report": "AMR-2026-071",
+  "title": "Signed cyclic words: a direct proof of the trace formula, and permutations with an alternating part",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Continuation of AMR-2026-067. The formula from there, by which the generating function of the number of all start words of a given final word is the trace of a product of simple operators, is proved directly, for all numbers of lost pairs of runs at once: as a trace over stacks of remaining excess, where the change of a sign in the final word becomes a triangular operator on polynomials whose inverse is a known difference operator for the continuous q-Hermite polynomials. The numbers c_m(d) of AMR-2026-067 count permutations with an increasing part and an alternating part by a pattern; these permutations describe the start entries before a certain first place that have as many changes of the sign as possible. Several parts are known results or special cases of them (Atakishiyev and Klimyk; Chebikin; Josuat-Vergès) and are cited as such",
+  "page": "https://jacksundaynature.github.io/discrete/papers/signed-cyclic-words-trace-proof/",
+  "source": "papers/signed-cyclic-words-trace-proof/paper.md"
+ },
+ {
+  "report": "AMR-2026-070",
+  "title": "Sparse maximal packings of bars on the triangular lattice",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Bars of k cells in the three directions of the triangular lattice, placed so that no further bar can be added; the question of AMR-2026-020, AMR-2026-037 and AMR-2026-044 for this lattice. Let t(k) be the infimum of the density of covered cells. Then 3k/(2k² + 1) ≤ t(k) ≤ 2k/(k² + 1) for every k ≥ 2, and the lower limit of k·t(k) is at least 54341/31250 = 1.738912. For 3 ≤ k ≤ 9 there is a table of bounds, for example 0.542961 ≤ t(3) ≤ 5/9. For k ≤ 60 there is a lower bound in terms of Fibonacci numbers; it is the best one of the report for 10 ≤ k ≤ 51 and k = 53, 54, 55, 57, 59. The certificate for 1.738912 also gives a lower bound for the segment problem of AMR-2026-044. The value is determined only for k = 2, where t(2) = 2/3; t(k) for every k ≥ 3 and the limit of k·t(k) stay open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/triangular-lattice-bar-packings/",
+  "source": "papers/triangular-lattice-bar-packings/paper.md"
+ },
+ {
+  "report": "AMR-2026-069",
+  "title": "The largest average time of synchronous push&pull rumour spreading: trees, and a linear bound for all graphs",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel of AMR-2026-066 and synchronous counterpart of AMR-2026-049. In synchronous push&pull rumour spreading on a tree with n ≥ 3 vertices the expected number of rounds until all vertices know the rumour is at most (4/3)n − 2, with equality only for a path started at an end; this is Conjecture 1.4 of AMR-2026-066 for trees. The same is proved for all connected graphs with maximum degree at most six. For all connected graphs it is at most (3 − √2) n, about 1.586 n, where Acan, Collevecchio, Mehrabian and Wormald have 4.6 n, and for pull only at most 2n − 3, which is attained. The conjecture remains open for graphs that have a cycle and a vertex of degree at least seven; an example shows that the method used for maximum degree six cannot reach degree eight",
+  "page": "https://jacksundaynature.github.io/discrete/papers/push-pull-synchronous-average/",
+  "source": "papers/push-pull-synchronous-average/paper.md"
+ },
+ {
+  "report": "AMR-2026-068",
+  "title": "Common quartets of caterpillars and one binary tree",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-060 and AMR-2026-062. Let P_k(m) be the least n such that any k − 1 caterpillars and any unrooted binary tree on the same n labelled leaves have a common induced subtree with m leaves. For common quartets, 2^k + 2 ≤ P_k(4) ≤ (5/4) · 2^k + 1 for all k ≥ 2, where the lower bound is the known value for k caterpillars (Snir and Yuster, 2026); before, the upper bound in AMR-2026-062 was 5^(2^(k−2)) + 1. The upper bound is attained for k = 2 and k = 3, and with the help of a computer P_4(4) = 19 and P_5(4) ≤ 39, so 34 ≤ P_5(4) ≤ 39. For general m a lower bound that is better than the one in AMR-2026-062",
+  "page": "https://jacksundaynature.github.io/discrete/papers/common-quartets-caterpillars-and-a-tree/",
+  "source": "papers/common-quartets-caterpillars-and-a-tree/paper.md"
+ },
+ {
+  "report": "AMR-2026-067",
+  "title": "Cyclic words of odd integers under a sign-driven rule: stopping time and numbers of start words",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "A cyclic word of ℓ odd integers changes by u_n → u_n + sgn u_{n+1} − sgn u_n, all entries at once, and the absolute value of the sum is less than ℓ. After at most ℓ − 2 + min(J₊, J₋) steps all entries are ±1, where J₊ and J₋ are the sums of (\\|u_n\\| − 1)/2 over the positive and the negative entries; this is attained. The number of start words of a given final word is determined if only one sign has entries larger than 1 in absolute value, if the final word has only one minus sign, if no run of equal signs vanishes, if exactly one pair of runs is lost, and in general: the generating function of the number of all start words is the trace of a product of simple operators, one factor for each run of the final word; for each number of lost pairs of runs it is a rational function with an explicit denominator. For any number of vanishing runs, the ends and the totals of the runs of the start word determine the final word. The numbers in the first case coincide in part with known numbers for the TASEP",
+  "page": "https://jacksundaynature.github.io/discrete/papers/signed-cyclic-words/",
+  "source": "papers/signed-cyclic-words/paper.md"
+ },
+ {
+  "report": "AMR-2026-066",
+  "title": "The guaranteed time of push&pull rumour spreading: best constants",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel of AMR-2026-049 and AMR-2026-065. The guaranteed time of push&pull rumour spreading on a connected graph with n vertices is the time after which all vertices know the rumour with probability at least 1 − 1/n, for every start. It is at most log n + 1 times the average time and at most (1/4 + o(1)) n log n, for the asynchronous and the synchronous protocol; for the asynchronous one it is at least log n − 1, and some graphs have log n + O(log log n). These leading constants are the best possible and answer the parts of a question of Acan, Collevecchio, Mehrabian and Wormald that are about the guaranteed time. For the synchronous average time the maximum (4/3)n − 2, the value of the path, is a conjecture; AMR-2026-069 proves it for trees and for maximum degree at most six",
+  "page": "https://jacksundaynature.github.io/discrete/papers/push-pull-guaranteed-time/",
+  "source": "papers/push-pull-guaranteed-time/paper.md"
+ },
+ {
+  "report": "AMR-2026-065",
+  "title": "The fastest graph for asynchronous push&pull rumour spreading",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Counterpart of AMR-2026-049. For the asynchronous push&pull protocol on connected graphs with n vertices, the smallest mean time until all vertices know the rumour is ½ log n + ½ log log n + O(1), over all graphs and starts; for the worst start of the graph the smallest value is ½ log n + Θ(log log n). So the best constant in the lower bound (1/5) log n of Acan, Collevecchio, Mehrabian and Wormald is 1/2. The fast graphs have a hub and a sparse random graph on the other vertices. The fastest graphs for n ≤ 8 are determined",
+  "page": "https://jacksundaynature.github.io/discrete/papers/push-pull-fastest-graph/",
+  "source": "papers/push-pull-fastest-graph/paper.md"
+ },
+ {
+  "report": "AMR-2026-064",
+  "title": "The minimum size of identifying codes and locating-dominating sets in regular graphs with a given number of vertices",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "An identifying code (ID) is a set S of vertices such that the sets N[v] ∩ S are nonempty and distinct for all vertices v; for a locating-dominating set (LD) this is required only outside S. For every 3 ≤ d ≤ n − 1 with nd even, the smallest size of an ID and of an LD over all d-regular graphs with n vertices (for d = n − 1, a complete graph, there is no ID) is the least s that passes a count of the sizes of distinct subsets of an s-element set, except for one family of parameters for LD that parity excludes. For n larger than about d²/2 the values are ⌈2n/(d+2)⌉ and ⌈2n/(d+3)⌉. Known before: these two lower bounds (Karpovsky, Chakrabarty and Levitin; Slater), the graphs with an ID of size exactly 2n/(d+2) (Foucaud), and the values of LD for d = n − 2 and for d = n − 3, n ≥ 7 (from results of Abdul Gafur and Saputro)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/identifying-codes-regular-graphs/",
+  "source": "papers/identifying-codes-regular-graphs/paper.md"
+ },
+ {
+  "report": "AMR-2026-063",
+  "title": "Subtraction games {a, b, c} with large c: when the least period is a greatest common divisor",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Continues AMR-2026-061. For b ≥ 3a and all large enough c: if the least period p of the Grundy values of the moves a, b, c divides at least two of the sums a+b, a+c, b+c, then p is the greatest common divisor of those that it divides. For b < 3a this is proved for some residues of c modulo a+b. If b ≥ 3a and the distance δ of b to the nearest odd multiple of a is at most 5, then p is always the greatest common divisor of those sums that it divides. Not proved in general: the other residues for b < 3a, which are close to 0, and that p = a+b if p divides only a+b; both are proved only under conditions. This is a part of the second statement of the conjecture of Ward (2016), for large c. No explicit bound for c is given",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-large-third-move-gcd/",
+  "source": "papers/subtraction-games-large-third-move-gcd/paper.md"
+ },
+ {
+  "report": "AMR-2026-062",
+  "title": "Common subtrees of caterpillars and one binary tree",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Let P(m) be the least n such that any caterpillar and any unrooted binary tree on the same n labelled leaves have a common induced subtree with m leaves. Then P(m) = p_(m−1) + 1 for all m ≥ 4, where 1, 2, 5, 12, 29, 70, … are the Pell numbers; for example P(6) = 30. So the largest common subtree that can be guaranteed for n leaves has log n / log(1 + √2) + O(1) leaves; the order log n was known (Martin and Thatte, 2013). For k − 1 caterpillars and one binary tree the least number is between p_(m−3)^q + 1 and p_(m−1)^q + 1 with q = 2^(k−2). For rooted trees with bounded monotone chains the largest number of leaves is a Delannoy number, and if the agreement sets are bounded as well, it is a sum of Delannoy numbers",
+  "page": "https://jacksundaynature.github.io/discrete/papers/common-subtrees-caterpillars-and-a-tree/",
+  "source": "papers/common-subtrees-caterpillars-and-a-tree/paper.md"
+ },
+ {
+  "report": "AMR-2026-061",
+  "title": "Subtraction games {a, b, c} with large c: the least period is a+c, b+c or a divisor of a+b",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "For all a < b and all large enough c (depending on a and b), the least period of the Grundy values of the moves a, b, c is a+c, or b+c, or a divisor of a+b; which one holds depends only on c modulo a+b. This is the first statement on the period in the conjecture of Ward (2016), for large c; Flammenkamp (1997) conjectured it for the sequence of wins and losses, which has the same least period by a theorem of Low. The least preperiod of wins and losses is affine in c in each class. The second statement of the conjecture (the period is the greatest common divisor of those sums that it divides) is proved for large c if the period does not divide a+b, and in special cases otherwise; AMR-2026-063 proves it in more cases. No explicit bound for c is given here; AMR-2026-076 gives one",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-large-third-move/",
+  "source": "papers/subtraction-games-large-third-move/paper.md"
+ },
+ {
+  "report": "AMR-2026-060",
+  "title": "The number of leaves that force a common subtree of caterpillars",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-055. Let κ_k(m) be the least n such that any k caterpillars on the same n labelled leaves have a common induced subtree with m leaves. Then κ_k(m) = (m − 3)^(2^(k−1) − 1) · (m − 3 + 2^k) + 1 for all k ≥ 2 and m ≥ 4, for example κ_3(5) = 81. The value for m = 4 was known (Snir and Yuster, 2026), and so was the upper bound (m − 1)^(2^(k−1)) + 1 (Humphries, 2008); the value for k = 2 is in AMR-2026-055, and bounds for k = 2 that differ by 1 are, according to a review report, in the thesis of Kleinman (2012)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/common-subtrees-of-caterpillars-exact/",
+  "source": "papers/common-subtrees-of-caterpillars-exact/paper.md"
+ },
+ {
+  "report": "AMR-2026-059",
+  "title": "Subtraction games {a, b, c} with b near an odd multiple of a: a supplement to Part I",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Supplement to AMR-2026-046. For b = (2N−1)a+δ with N ≥ 2, 1 ≤ δ < a, and large c that is smaller than a multiple of a+b by less than δ: the least period of the Grundy values of the moves a, b, c is a+c, and the least preperiod is given by the formula of AMR-2026-046, with one exceptional formula. This is the gap between two cases of AMR-2026-046. For b = a+δ the game is purely periodic; this is known (Manabe). The residues r = 2Ia+z with 0 < z < δ, 0 ≤ I < N remain open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple-supplement/",
+  "source": "papers/subtraction-games-near-odd-multiple-supplement/paper.md"
+ },
+ {
+  "report": "AMR-2026-058",
+  "title": "The minimum size of fault-tolerant identifying codes in regular graphs with a given number of vertices",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-054. For every d ≥ 3 and all large n with nd even, the smallest redundant, error-detecting or error-correcting identifying code over all d-regular graphs with n vertices has the size of the lower bound of AMR-2026-054, rounded up, except for a few residue classes of n, in which it is larger by one. For d = 3, 4 and 5 the answer is given for every n, for example ⌈18n/25⌉ for error-detecting codes in cubic graphs and even n ≥ 10, plus one if n ≡ 18 (mod 50). The number from which on the formula holds is determined for redundant codes and every d, and is (2/3)d² + O(d) for the other two kinds. For redundant codes in cubic graphs with n ≤ 20 the values were known (Jean and Seo)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fault-tolerant-identifying-codes-orders/",
+  "source": "papers/fault-tolerant-identifying-codes-orders/paper.md"
+ },
+ {
+  "report": "AMR-2026-057",
+  "title": "Asynchronous push&pull rumour spreading: the bound of the path for regular graphs and for graphs of large minimum degree",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-049. For the asynchronous push&pull protocol the mean time until all n ≥ 3 vertices know the rumour is at most n − 5/3 for all connected regular graphs, for graphs with degrees in certain ranges, and for all connected graphs of minimum degree at least 28, whatever the maximum degree is. For minimum degree at least 40 the bound holds for every order in which the vertices can learn the rumour. For minimum degree tending to infinity the mean time is at most (1/2 + o(1))n, and 1/2 is the best possible; for a bound that holds for every order the constant is between 0.5329 and 0.618…. For all connected graphs the bound n − 5/3 remains a conjecture",
+  "page": "https://jacksundaynature.github.io/discrete/papers/push-pull-minimum-degree/",
+  "source": "papers/push-pull-minimum-degree/paper.md"
+ },
+ {
+  "report": "AMR-2026-056",
+  "title": "Subtraction games {a, b, c} with b near an odd multiple of a, III: preperiods in the odd band",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-048. For b = (2N−1)a ± D with 1 ≤ D < a, or b = 2Na, and c at a distance y ≤ D from an odd multiple of a modulo a+b, on one side (for the lower sign without some residues near a+b), and c ≥ 2N(a+b): the least preperiod of the Grundy values of the moves a, b, c also in the two outer cases of the table of AMR-2026-048, and for the lower sign without the condition a ≥ 2D, with exactly two exceptional families. The formulas contain a number T and a few numbers from a finite process with N, D, I, y; T is given by a procedure like the Euclidean algorithm and a first passage along an explicit word, and T ≤ 2N−3 for N ≥ 2, while T = 0 for N = 1. The case a = 1 was known (Miklós and Post; Eriksson). The other residues, except those of AMR-2026-046 and AMR-2026-059, remain open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple-preperiods/",
+  "source": "papers/subtraction-games-near-odd-multiple-preperiods/paper.md"
+ },
+ {
+  "report": "AMR-2026-055",
+  "title": "Common subtrees of caterpillars",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-053, for caterpillars. Let κ_k(m) be the least n such that any k caterpillars on the same n labelled leaves have a common induced subtree with m leaves. Then κ_2(m) = m² − 2m − 2 for all m ≥ 4, and κ_k(m) ≤ 2^k (m − 3)^(2^(k−1)) + 1 for k ≥ 2, m ≥ 5. With the lower bound of AMR-2026-053, log κ_k(m) = 2^(k−1) log(m − 3) + O(k), uniformly in m ≥ 5. The exact value for all k ≥ 2, m ≥ 4 is in AMR-2026-060. For two caterpillars only the exact upper bound for m ≥ 6 is not in the thesis of Humphries (2008), as far as the reviewer read it; the lower bound, the values for m = 4, 5 and upper bounds that are larger by at most 4 are known; according to a review report, an upper bound that is larger by only 1 is in the thesis of Kleinman (2012)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/common-subtrees-of-caterpillars/",
+  "source": "papers/common-subtrees-of-caterpillars/paper.md"
+ },
+ {
+  "report": "AMR-2026-054",
+  "title": "Fault-tolerant identifying codes: sharp lower bounds in terms of the maximum degree",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-051. In every finite graph with n vertices and maximum degree at most Δ, a redundant, error-detecting or error-correcting identifying code has at least 4n/(2Δ + 1), 18n/(6Δ + 7) or 15n/(5Δ + 3) vertices, respectively. Each bound is attained by infinitely many connected d-regular graphs for every d = Δ ≥ 3, and the codes with equality are described. The three bounds for Δ = 3 were known (Jean and Seo; AMR-2026-051). A bound of the same type for a related kind of code, 30n/(10d + 11) in d-regular graphs, is in a paper of Honkala, Karpovsky and Levitin (2006), according to the reviewer; we could not read that paper",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fault-tolerant-identifying-codes-degree/",
+  "source": "papers/fault-tolerant-identifying-codes-degree/paper.md"
+ },
+ {
+  "report": "AMR-2026-053",
+  "title": "Common subtrees of many trees: the dependence on the number of trees",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-052. Let M_k(m) be the least n such that any k unrooted binary trees on the same n labelled leaves have a common induced subtree with m leaves. For m ≥ 5 it is more than (m − 3)^(2^(k−1)), already for caterpillars, so it grows doubly exponentially in the number k of trees. With a new upper bound, log log M_k(m) = k + O(log k) for every fixed m ≥ 5, and it is of the order k log(2 + m/k) uniformly for all k ≥ 2, m ≥ 5. For m = 4 the growth in k is only singly exponential (literature). For two caterpillars a stronger lower bound was known (Humphries, 2008)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/common-subtrees-number-of-trees/",
+  "source": "papers/common-subtrees-number-of-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-052",
+  "title": "Common subtrees of several leaf-labelled binary trees",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Let mast_k(n) be the largest m such that any k unrooted binary trees on the same n labelled leaves have a common induced subtree with m leaves. For every fixed k ≥ 2 the order of magnitude is found, with L = log n: L^(2/k) for even k, and (L/log L)^(2/(k−1)) for odd k. The case k = 2 is a theorem of Markin. The order is the same if one of the trees is a caterpillar. Also an explicit bound, uniform in k, for the number of leaves that forces a common subtree with m leaves. Version 2 compares with Chapter 7 of the thesis of Humphries (2008), which treats the same numbers, on the basis of the report ANS-581; only the reviewer has read the chapter, and its bounds for general trees are not compared",
+  "page": "https://jacksundaynature.github.io/discrete/papers/common-subtrees-of-several-trees/",
+  "source": "papers/common-subtrees-of-several-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-051",
+  "title": "Error-detecting identifying codes: the minimum density in cubic graphs and in four infinite grids",
+  "status": "answered",
+  "arxiv": [
+   "2208.06052"
+  ],
+  "result": "An error-detecting identifying code (DET:IC) is a set of detectors on the vertices of a graph that locates an intruder even if one detector wrongly stays silent. In every finite cubic graph such a code has density at least 18/25, and this is the best constant. The refutation of the conjectured bound 3/4 (Jean and Seo, Conjecture 1 of arXiv:2208.06052v1) and graphs of density 18/25 are earlier work, by the project trureturing (October 2026). The smallest cubic graph with a code below 3/4 has 22 vertices. The least density is 3/4 for the hexagonal grid, 14/23 for the square grid, 8/15 for the triangular grid and 35/72 for the king grid",
+  "page": "https://jacksundaynature.github.io/discrete/papers/error-detecting-identifying-codes/",
+  "source": "papers/error-detecting-identifying-codes/paper.md"
+ },
+ {
+  "report": "AMR-2026-050",
+  "title": "Maximal packings of the square grid by horizontal bars of one length and vertical bars of another",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Horizontal bars of a cells and vertical bars of b cells are placed on the square grid so that no further bar can be added; d(a,b) is the least density of covered cells. AMR-2026-020 and AMR-2026-037 treat a = b. For all a, b ≥ 2 there is a packing of density (a + b)/(ab + 1). This is the minimum if a, b ≥ 4 and the ratio a/b is between 1/2 and 2, if a, b ≥ 5 and the ratio is between 1/5 and 5, and for the pair (3,4). It is also the minimum if the shorter length is 4, 5, 6, 7 or 8 and the longer one is at most 28, 60, 90, 105 or 120, respectively. Two bounds are proved by hand from the contacts between the bars, without a limit on the ratio: for a, b ≥ 3 the density is at least (a + b)/(ab + 1) for packings without certain chains of parallel bars (Theorem 13), and for a, b ≥ 4 a weaker lower bound holds for all packings (Theorem 15); that the loss from these chains is always recovered is not proved. For a = 2 the density (a + b)/(ab + 1) is not the minimum: d(2,b) = b/(2b − 1) for every b ≥ 2. The other pairs are open, and it is a conjecture that (3,3) is the only exception for a, b ≥ 3",
+  "page": "https://jacksundaynature.github.io/discrete/papers/two-length-bar-packings/",
+  "source": "papers/two-length-bar-packings/paper.md"
+ },
+ {
+  "report": "AMR-2026-049",
+  "title": "The slowest graph for asynchronous push&pull rumour spreading: trees, maximum degree four, and a linear bound for all graphs",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "In the asynchronous push&pull protocol every vertex of a connected graph with n vertices calls a random neighbour at rate one, and a rumour known to one of the two is then known to both. For n ≥ 3 the mean time until all know it is at most n − 5/3 for trees and for all connected graphs of maximum degree at most four, with equality only for a path started at an end; it is a conjecture for all connected graphs. For all connected graphs the bound (3 − √2)(n − 1) < 1.586 n is proved; the bound 4n was known. For the protocol with pull only the sharp bound is 2n − 3",
+  "page": "https://jacksundaynature.github.io/discrete/papers/push-pull-slowest-graph/",
+  "source": "papers/push-pull-slowest-graph/paper.md"
+ },
+ {
+  "report": "AMR-2026-048",
+  "title": "Subtraction games {a, b, c} with b near an odd multiple of a, II: the odd band",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-046. For b = (2N−1)a ± D with 1 ≤ D < a, or b = 2Na, and large c at a distance y ≤ D from an odd multiple of a modulo a+b, on one side (for the lower sign without some residues near a+b): the least period of the Grundy values of the moves a, b, c is b+c, a+b or a+c, according to whether Ny is smaller than ID, between ID and (I+1)D, or larger, where 2I+1 is the odd multiple; at the two boundaries it is an explicit divisor of a+b. In the middle case and at the boundaries also the least preperiod for c ≥ 2N(a+b), up to a finite computation with N, D, I, y (for the lower sign only if a ≥ 2D). Parts of the table may have been known to Ward's group as observations. The preperiod in the two outer cases, and for the lower sign without the condition a ≥ 2D, is given in AMR-2026-056. The other residues, except those of AMR-2026-046 and AMR-2026-059, remain open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple-odd-band/",
+  "source": "papers/subtraction-games-near-odd-multiple-odd-band/paper.md"
+ },
+ {
+  "report": "AMR-2026-047",
+  "title": "Universal tanglegrams need more than n^2.08 edges",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "A tanglegram is a pair of rooted binary trees with the same number of leaves and a perfect matching between their leaves. Let q(n) be the least size of a tanglegram that contains every tanglegram of size n. Then q(n) ≥ c·n^2.084 for some c > 0 and all n ≥ 1; the lower bound of Clifton et al., by counting, has the order n². It follows from a general condition, a finite sum in two parameters r and γ that must be larger than 2, which gives q(n) ≥ c·n^(2+γ). The upper bound of Clifton et al. is not improved, and the exponent stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/universal-tanglegrams/",
+  "source": "papers/universal-tanglegrams/paper.md"
+ },
+ {
+  "report": "AMR-2026-046",
+  "title": "Subtraction games {a, b, c} with b near an odd multiple of a: explicit preperiods for large c",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "For b = (2N−1)a ± δ with N ≥ 2, 1 ≤ δ < a, and large c: for about a proportion ½(1−(δ−1)/a) of the residues of c modulo a+b, the least period of the Grundy values of the moves a, b, c is a+c, and the least preperiod is given explicitly, as T(b+c) plus a term that does not depend on c, with two exceptional formulas. For δ = 1, together with purely periodic cases, this covers every residue. The purely periodic cases are not new (Manabe), and parts of the rest were known to Ward's group as observations without a proof. For δ ≥ 2 some residues remain open here; AMR-2026-048 and AMR-2026-059 give the least period for parts of them",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-near-odd-multiple/",
+  "source": "papers/subtraction-games-near-odd-multiple/paper.md"
+ },
+ {
+  "report": "AMR-2026-045",
+  "title": "The size of a smallest universal binary tree and the number of ordered factorizations",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "The least number u(n) of leaves of a rooted binary tree that contains every rooted binary tree with n leaves. A known inequality of Gawrychowski and Łopuszański gives u(n) ≥ F(n), where F(n) is the number of ordered factorizations of the integers up to n (OEIS A173382); this explains an observation of Clifton et al. only in part: F is a natural lower bound, and a finite computation shows that u(n) = F(n) exactly for n ≤ 10 and n = 12. The computed values are u(12) to u(20) = 28, 30, 34, 36, 44, 47, 54, 57, 64 (u(19) was not reviewed); those for n = 12, 13, 14, the bound u(15) ≤ 36 and the number 535 of smallest trees for n = 12 were published earlier, on 2026-12-01, in two manuscripts in a public repository (vltanh/phylogenetics-open-questions), and are recomputed here. For large n, u(n) ≥ 1.0179 F(n). An upper bound u(n) ≤ v(n) by a known construction, with equality for n ≤ 20, was not reviewed either. Version 2 cites an earlier record that version 1 had missed ([doi:10.5281/zenodo.24567082](https://doi.org/10.5281/zenodo.24567082)); its more general construction gives a bound u(n) ≤ f(n) with f(33) = 154 < 155 = v(33), so u(n) = v(n) does not hold for all n (not reviewed). The growth rate of u(n) stays open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/universal-binary-trees/",
+  "source": "papers/universal-binary-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-044",
+  "title": "Maximal packings of the cubic lattice by bars: bounds for the minimum density",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Maximal packings of the cubic lattice by bars of m cells, the three-dimensional form of the question of AMR-2026-020 and AMR-2026-037. Let δ₃(m) be the least density of covered cells and c₃ the lower limit of m·δ₃(m). Then 1.5003 < c₃ ≤ 2; a simple count gives only c₃ ≥ 3/2. For m = 3, 4, 5, 6 there are packings with the densities 21/40, 4/9, 25/67 and 10/31, each below the least density for the square grid. The value of c₃, and δ₃(m) for every m ≥ 3, stay open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cubic-lattice-bar-packings/",
+  "source": "papers/cubic-lattice-bar-packings/paper.md"
+ },
+ {
+  "report": "AMR-2026-043",
+  "title": "Colonization times: core-by-core orders in balanced complete bipartite graphs with pendant leaves",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Supplement to AMR-2026-042. For the complete bipartite graph K_(s,s), s ≥ 2, with any numbers of pendant leaves at all its vertices, the product inequality of AMR-2026-024 is proved for the core-by-core orders only, in which all leaves at a vertex of K_(s,s) are occupied before the next vertex of K_(s,s). Nothing is proved for other orders, so neither the product inequality for these graphs nor a bound for their colonization time follows. For unequal sides K_(a,b) the inequality is open; an appendix (new in version 2) proves parts of the argument and shows by explicit orders that three ways to complete it fail. Three exact examples show that core-by-core orders do not always give the largest value of the sum that the proof estimates",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colonization-balanced-bipartite-core-by-core/",
+  "source": "papers/colonization-balanced-bipartite-core-by-core/paper.md"
+ },
+ {
+  "report": "AMR-2026-042",
+  "title": "Colonization times: a product bound for complete bipartite graphs with pendant leaves at two vertices",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-024 and AMR-2026-038. For every complete bipartite graph K_(a,b) with a, b ≥ 2 in which at most two vertices have pendant leaves, in any numbers, the star with the same number of vertices is an upper bound for the colonization time, for the mean and in the stochastic order of the continuous-time process. This follows from the product inequality of these reports, which is proved here for these graphs. The same holds for graphs composed by bridges of such pieces, complete graphs with pendant leaves, and pieces of diameter at most two. Equality is not discussed; for connected graphs in general the product inequality remains a conjecture",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colonization-complete-bipartite-leaves/",
+  "source": "papers/colonization-complete-bipartite-leaves/paper.md"
+ },
+ {
+  "report": "AMR-2026-041",
+  "title": "Subtraction games {a, ka, c} with even k: an explicit preperiod, and the bound k − 1 for its slope",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Supplement to AMR-2026-035. For the moves a, ka, c with even k ≥ 4 and c at least a constant times a, where the constant depends only on k: the least preperiod of the Grundy values is Ec + β, where E and β come from a short recursion along a two-letter word. E is at most k − 1 for every a, and this value occurs. For fixed k there are finitely many linear formulas, one for each range of the residue of c. For a = 1 the preperiod was known (Zhang)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-a-ka-c-preperiod/",
+  "source": "papers/subtraction-games-a-ka-c-preperiod/paper.md"
+ },
+ {
+  "report": "AMR-2026-040",
+  "title": "Sound Colless-like balance indices: rational weights and weights in a space of dimension three",
+  "status": "exposition",
+  "arxiv": [],
+  "result": "A Colless-like index of a rooted tree with any out-degrees depends on weights f(d) of the out-degrees; it is sound if it is zero only for fully symmetric trees. Mir, Rosselló and Rotger conjectured in 2018 that no f with natural numbers as values gives a sound index. This follows from known theorems of Klarner (1982) and of Kolpakov and Talambutsa (2022) on semigroups of affine maps, already if f(2), f(3), f(4) are rational; the note points this out, writes out a proof and adds an explicit bound for a counterexample with integer weights. In the other direction there are sound indices with all weights in the space generated by 1, √2 and √3 over the rational numbers. Whether a space of dimension 2 is enough is left open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/sound-colless-like-indices/",
+  "source": "papers/sound-colless-like-indices/paper.md"
+ },
+ {
+  "report": "AMR-2026-039",
+  "title": "The least Colless-type index of k-ary trees and Lev's generalized Takagi function",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Let every inner vertex of a rooted tree have exactly k children, and let it contribute the largest minus the smallest number of leaves below its children. For k = 3 and k = 4 the balanced tree has the least total among all such trees with the same number of leaves, for every size; this follows from an inequality of Lev for a generalized Takagi function. For every k ≥ 5 it fails for infinitely many sizes. Also a formula for the least total for k = 3 and 4, more general contributions, uniqueness, and a direct proof for k = 3 and 4. The case k = 2 is the Colless index and was known",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colless-k-ary-trees/",
+  "source": "papers/colless-k-ary-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-038",
+  "title": "Colonization times: a product bound for complete graphs with pendant leaves",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-024. For every complete graph with m ≥ 3 vertices and any numbers of pendant leaves, the star with the same number of vertices is an upper bound for the colonization time, for the mean and in the stochastic order of the continuous-time process. This follows from a product inequality for the growth rates along every order of occupation. The same holds for graphs composed by bridges of such pieces and pieces of diameter at most two. Equality is not discussed; for connected graphs in general the product inequality remains a conjecture",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colonization-complete-graphs-leaves/",
+  "source": "papers/colonization-complete-graphs-leaves/paper.md"
+ },
+ {
+  "report": "AMR-2026-037",
+  "title": "Goddard's conjecture on maximal packings of the square grid by bars is false only for bars of three cells",
+  "status": "answered",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-020. For bars of m cells and every m ≥ 4, the least density of a maximal packing of the square grid is 2m/(m² + 1), as Goddard conjectured in 1995 for m ≥ 3. For m = 3 the least density is 24/41 and not 3/5, by AMR-2026-020, so m = 3 is the only exception. The bound also holds in every square of N × N cells, up to an error term of 2864·N covered cells",
+  "page": "https://jacksundaynature.github.io/discrete/papers/goddard-bar-packings/",
+  "source": "papers/goddard-bar-packings/paper.md"
+ },
+ {
+  "report": "AMR-2026-036",
+  "title": "Powers of the imbalance: when maximally balanced trees minimize weighted Colless-type indices",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-033 and AMR-2026-034, with the contributions (a − b)^p·w(n) for 1 ≤ p ≤ 2. If w ≥ 0 and n^(p−1)·w(n) is nondecreasing, the maximally balanced tree has the least total; if n^(p−1)·w(n) is strictly increasing, it is the only minimizer. For real p ≥ 1 and q it is optimal for (a − b)^p/n^q for every number of leaves if and only if q is at most the smaller of p − 1 and 1. For general weights the condition is not necessary",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colless-imbalance-powers/",
+  "source": "papers/colless-imbalance-powers/paper.md"
+ },
+ {
+  "report": "AMR-2026-035",
+  "title": "Subtraction games {a, ka, c}: the period for all large c, and Zhang's linearity conjecture for the bases {a, ka}",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-028. Subtraction games with the moves a, ka and a large third move c. For every even k ≥ 4 the least period of the Grundy values is c + a, or c + ka, or a divisor of (k + 1)a, and linear inequalities in the residue of c modulo (k + 1)a decide which; the preperiod is at most a constant times c. With results from the literature this proves Zhang's linearity conjecture for all pairs a, ka with a ≥ 1 and k ≥ 2. Also the preperiod for one family of residues, for all even k ≥ 4, and explicit formulas for even k ≤ 10",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-a-ka-c/",
+  "source": "papers/subtraction-games-a-ka-c/paper.md"
+ },
+ {
+  "report": "AMR-2026-034",
+  "title": "Maximally balanced trees minimize weighted quadratic Colless indices when n w(n) is nondecreasing",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-033. Let each vertex with a and b leaves on its two sides and n = a + b contribute (a − b)²w(n). If w ≥ 0 and n·w(n) is nondecreasing, the maximally balanced tree has the least total; if n·w(n) is strictly increasing, it is the only minimizer. The same holds for more general costs. For contributions f(a − b)/n^q with f(0) = 0, f(1) > 0 and q > 1 it fails to be optimal for infinitely many numbers of leaves, however fast f grows",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colless-quadratic-weights/",
+  "source": "papers/colless-quadratic-weights/paper.md"
+ },
+ {
+  "report": "AMR-2026-033",
+  "title": "Maximally balanced trees minimize weighted Colless indices with nondecreasing weights",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Companion to AMR-2026-030 and AMR-2026-031. The maximally balanced tree has the least weighted Colless index for every nonnegative nondecreasing weight, and also for more general costs of the splits; under a strict inequality it is the only minimizer. Also the numbers of leaves for which the greedy-from-the-bottom tree is optimal for all nondecreasing weights, and those for which the maximally balanced tree is optimal for all nonincreasing weights",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colless-balanced-trees/",
+  "source": "papers/colless-balanced-trees/paper.md"
+ },
+ {
+  "report": "AMR-2026-032",
+  "title": "How small can an MSTD set of dimension $`d`$ be?",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "The smallest size m(d) of a finite set A of affine dimension d with more sums than differences, that is, with A + A larger than A − A: 2d − 64√d ≤ m(d) ≤ (16/3)d + O(1), 13 ≤ m(3) ≤ 15 and m(4) ≤ 21, and at least 3(d − 1) + 1 elements if A is symmetric except for one point. The values m(1) = 8 (Hegarty) and m(2) = 11 (Zhu) were known. The value of m(3) and the limit of m(d)/d are open",
+  "page": "https://jacksundaynature.github.io/discrete/papers/mstd-dimension/",
+  "source": "papers/mstd-dimension/paper.md"
+ },
+ {
+  "report": "AMR-2026-031",
+  "title": "For which numbers of leaves is the greedy-from-the-bottom tree optimal for every nonincreasing weight?",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Supplement to AMR-2026-030. The greedy-from-the-bottom tree with n leaves has the least weighted Colless index for every nonnegative nonincreasing weight if and only if n is a power of two or three times a power of two. Also the exact conditions on the weights for n = 5, 6, 7, and an equivalent system of linear inequalities for all n together, of which no finite part implies the rest",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colless-monotone-weights/",
+  "source": "papers/colless-monotone-weights/paper.md"
+ },
+ {
+  "report": "AMR-2026-030",
+  "title": "A concavity condition under which greedy-from-the-bottom trees minimize weighted Colless indices",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-023. If each vertex with j leaves below it gets a weight w(j) such that w is nonincreasing and (j − 1)w(j) is nondecreasing and concave, the greedy-from-the-bottom tree has the least weighted Colless index; with strict concavity it is the only such tree for n ≥ 5. None of the three conditions can be dropped, but they are not necessary",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colless-concave-weights/",
+  "source": "papers/colless-concave-weights/paper.md"
+ },
+ {
+  "report": "AMR-2026-029",
+  "title": "Fang's Conjecture 5.5 for binary words of length 16: the answer can depend on the cyclic shift",
+  "status": "computation",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-021 and AMR-2026-026. Conjecture 5.5 of Fang for the binary words of length 16: it fails for exactly 32 of them, and for these the conjectured form fails for all large exponents. The 32 words lie in 8 classes under cyclic shift, and each of these classes also contains words for which the conjecture holds, so the answer can depend on the cyclic shift",
+  "page": "https://jacksundaynature.github.io/discrete/papers/most-frequent-subsequences-length-16/",
+  "source": "papers/most-frequent-subsequences-length-16/paper.md"
+ },
+ {
+  "report": "AMR-2026-028",
+  "title": "Subtraction games with two fixed moves and one varying move: the games {3, 8, c}, and Zhang's linearity conjecture for all two-move bases with a + b ≤ 52",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Subtraction games with the moves a < b fixed and a third move c that varies: the least preperiod and the least period of the Grundy values for the moves 3, 8, c, for every c, with explicit words (the values for c ≥ 23 were already known from a theorem of Brink; version 1 did not say so), and Zhang's linearity conjecture with modulus a + b for all 650 pairs with a + b ≤ 52. The conjecture for all pairs stays open; AMR-2026-035 proves it for the pairs in which b is a multiple of a, and AMR-2026-061 proves the part on the period for all pairs",
+  "page": "https://jacksundaynature.github.io/discrete/papers/subtraction-games-three-moves/",
+  "source": "papers/subtraction-games-three-moves/paper.md"
+ },
+ {
+  "report": "AMR-2026-026",
+  "title": "When is the most frequent subsequence of a periodic word itself periodic? Fang's Conjecture 5.5 for short periods",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "Sequel to AMR-2026-021. For which periodic binary words Conjecture 5.5 of Fang holds: a sufficient condition, a criterion for words with several critical cycles, and the complete answer for the words of length at most 15. Up to cyclic shift, reversal and exchange of letters it fails only for 0001011 and for the square of this word, in both cases proved for a set of exponents of positive density; it holds for the second exceptional word, 000100111011 of length 12. Length 16 is treated in AMR-2026-029. Also the bounds μ₃ ≤ 1.3730 and μ₄ ≤ 1.2915",
+  "page": "https://jacksundaynature.github.io/discrete/papers/most-frequent-subsequences-short-periods/",
+  "source": "papers/most-frequent-subsequences-short-periods/paper.md"
+ },
+ {
+  "report": "AMR-2026-025",
+  "title": "The minimum number of matching coalescent histories",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "The least number of matching coalescent histories of a rooted binary tree with m leaves grows with exponential rate exactly 4; the correction to the logarithm has the order N^(3/5) (log N)^(−2/5), where N = m − 1",
+  "page": "https://jacksundaynature.github.io/discrete/papers/min-coalescent-histories/",
+  "source": "papers/min-coalescent-histories/paper.md"
+ },
+ {
+  "report": "AMR-2026-024",
+  "title": "Colonization times: the star is the slowest tree, the slowest graph of diameter two, and the slowest large graph",
+  "status": "partial result",
+  "arxiv": [],
+  "result": "The star has the longest colonization time among all trees, among all graphs of diameter at most two, and among all connected graphs with more than 300,000 vertices, for every starting vertex, and is the only slowest graph there. The result for large graphs is about the mean only; for connected graphs in general, the range from 9 to 300,000 vertices stays open. Since version 3 also the upper bound, without a statement on equality, for complete graphs K_m with pendant leaves in which at most one vertex of K_m has more than m − 1 leaves, and for graphs composed by bridges of such pieces and pieces of diameter at most two; AMR-2026-038 removes the condition on the numbers of leaves",
+  "page": "https://jacksundaynature.github.io/discrete/papers/colonization-times/",
+  "source": "papers/colonization-times/paper.md"
+ },
+ {
+  "report": "AMR-2026-023",
+  "title": "The minimum of the equal weights Colless index of binary trees",
+  "status": "answered",
+  "arxiv": [],
+  "result": "The least equal weights Colless index of a rooted binary tree with n leaves, for every n, with all trees that attain it and their number; for the weights 1/(n − θ) with 1 < θ < 2, the only optimal tree",
+  "page": "https://jacksundaynature.github.io/discrete/papers/equal-weights-colless/",
+  "source": "papers/equal-weights-colless/paper.md"
+ },
+ {
+  "report": "AMR-2026-022",
+  "title": "Determinants of sparse 0-1 matrices: the projective-plane bound at every density",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "For every k ≥ 8, an n × n matrix with entries 0 and 1 and at most kn ones has absolute determinant at most e^(n C_k), the value for direct sums of incidence matrices of projective planes of order k − 1, and only these attain it (for 3 ≤ k ≤ 14 this was proved earlier by Tripodo)",
+  "page": "https://jacksundaynature.github.io/discrete/papers/sparse-determinants/",
+  "source": "papers/sparse-determinants/paper.md"
+ },
+ {
+  "report": "AMR-2026-021",
+  "title": "The most frequent subsequence of a periodic word: a growth-rate formula, the bound μ₂ ≤ 1.5268, and a counterexample to a conjecture of Fang",
+  "status": "answered (counterexample)",
+  "arxiv": [],
+  "result": "The growth rate of the most frequent subsequence of a periodic word as a joint spectral radius, the bound μ₂ ≤ 1.5268 for binary words, and a word of period 16 that is a counterexample to Conjecture 5.5 of Fang",
+  "page": "https://jacksundaynature.github.io/discrete/papers/most-frequent-subsequences/",
+  "source": "papers/most-frequent-subsequences/paper.md"
+ },
+ {
+  "report": "AMR-2026-020",
+  "title": "Maximal packings of the square grid by bars of three and of four cells: the minimum densities are 24/41 and 8/17",
+  "status": "answered (counterexample)",
+  "arxiv": [],
+  "result": "Place bars of m cells, horizontal or vertical, on the square grid so that no further bar can be added. For m = 3 the least possible density of covered cells is 24/41, which is smaller than the value 3/5 conjectured by Goddard in 1995 (a counterexample with density 35/59 is in an earlier public repository of S. S. Lo); for m = 4 it is 8/17, the conjectured value. For m = 3 the covered set of a periodic packing of least density is unique up to translations, rotations and reflections, but the bars can be placed in uncountably many ways. The cases m ≥ 5 are settled in AMR-2026-037",
+  "page": "https://jacksundaynature.github.io/discrete/papers/maximal-bar-packings/",
+  "source": "papers/maximal-bar-packings/paper.md"
+ }
+]
