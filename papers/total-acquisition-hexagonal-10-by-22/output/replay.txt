@@ -1,0 +1,2 @@
+moves 212 final [((2, 2), 31), ((2, 8), 24), ((2, 13), 31), ((2, 19), 24), ((7, 2), 31), ((7, 8), 24), ((7, 13), 31), ((7, 19), 24)]
+nonedge, overload, empty destination and shortened play detected

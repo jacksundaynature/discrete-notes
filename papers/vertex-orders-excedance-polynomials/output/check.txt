@@ -1,0 +1,88 @@
+Census 4 3 passing 2
+Census 5 10 passing 2
+Census 6 56 passing 2
+Theta (1, 2, 2) N 2 D 2
+Theta totals 4 1 passing 1
+Theta (1, 2, 2, 2) N 4 D 2
+Theta (1, 2, 3) N 3 D 3
+Theta (2, 2, 2) N 4 D 2
+Theta totals 5 3 passing 1
+Theta (1, 2, 2, 2, 2) N 8 D 3
+Theta (1, 2, 2, 3) N 6 D 5
+Theta (1, 2, 4) N 4 D 4
+Theta (1, 3, 3) N 5 D 4
+Theta (2, 2, 2, 2) N 8 D 3
+Theta (2, 2, 3) N 5 D 4
+Theta totals 6 6 passing 1
+Theta (1, 2, 2, 2, 2, 2) N 16 D 3
+Theta (1, 2, 2, 2, 3) N 12 D 6
+Theta (1, 2, 2, 4) N 8 D 6
+Theta (1, 2, 3, 3) N 9 D 6
+Theta (1, 2, 5) N 5 D 5
+Theta (1, 3, 4) N 6 D 6
+Theta (2, 2, 2, 2, 2) N 16 D 3
+Theta (2, 2, 2, 3) N 11 D 5
+Theta (2, 2, 4) N 7 D 5
+Theta (2, 3, 3) N 7 D 5
+Theta totals 7 10 passing 2
+Theta (1, 2, 2, 2, 2, 2, 2) N 32 D 4
+Theta (1, 2, 2, 2, 2, 3) N 24 D 8
+Theta (1, 2, 2, 2, 4) N 16 D 8
+Theta (1, 2, 2, 3, 3) N 18 D 10
+Theta (1, 2, 2, 5) N 10 D 8
+Theta (1, 2, 3, 4) N 12 D 12
+Theta (1, 2, 6) N 6 D 6
+Theta (1, 3, 3, 3) N 14 D 6
+Theta (1, 3, 5) N 8 D 8
+Theta (1, 4, 4) N 8 D 6
+Theta (2, 2, 2, 2, 2, 2) N 32 D 4
+Theta (2, 2, 2, 2, 3) N 23 D 7
+Theta (2, 2, 2, 4) N 15 D 7
+Theta (2, 2, 3, 3) N 16 D 9
+Theta (2, 2, 5) N 8 D 6
+Theta (2, 3, 4) N 9 D 9
+Theta (3, 3, 3) N 10 D 4
+Theta totals 8 17 passing 4
+Chords 02 03 04 26 N,D (22, 21) difference {}
+Cycle, signed sums, complement edges
+012 1 1 34,45,56
+023 1 -1 45,56
+026 1 1 34,45
+034 1 1 12,26,56
+0123 2 0 45,56
+0126 2 2 34,45
+0234 2 0 56
+0326 0 2 45
+0456 0 2 12,23
+01234 3 1 56
+02654 1 -1 -
+03456 1 3 12
+04326 -1 1 -
+23456 1 1 01
+012654 2 0 -
+023456 2 2 -
+026543 0 -2 -
+032654 0 0 -
+0123456 3 3 -
+0126543 1 -1 -
+Rejected: equal polynomials imply equal absolute circulations
+Chords 02 04 N,D (9, 9) difference {(3, 1, 2): 1, (3, 1, 3): -2, (3, 1, 4): 1}
+Cycle, signed sums, complement edges
+012 1 1 34,45,56
+0234 0 -2 56
+0456 -2 0 12,23
+01234 1 -1 56
+023456 -2 -2 -
+0123456 -1 -1 -
+Rejected: single-cycle distributions suffice
+Rejected: count a loop once in the degree
+Formal identity 1 vertices 6 two orders OK, vectors 6 extra with relaxed bounds 0
+Formal identity 2 vertices 7 two orders OK, vectors 4 extra with relaxed bounds 0
+Formal identity 3 vertices 8 two orders OK, vectors 24 extra with relaxed bounds 0
+Formal identity 4 vertices 6 two orders OK, vectors 16 extra with relaxed bounds 8
+Formal identity 5 vertices 7 two orders OK, vectors 6 extra with relaxed bounds 0
+Formal identity 6 vertices 6 two orders OK, vectors 6 extra with relaxed bounds 0
+Formal identity 7 vertices 5 two orders OK, vectors 7 extra with relaxed bounds 2
+Rejected: allow saturation on nonfundamental cycles
+Formal identity 8 vertices 8 two orders OK, vectors 12 extra with relaxed bounds 0
+Rejected: a monomial fixes the number of long cycles

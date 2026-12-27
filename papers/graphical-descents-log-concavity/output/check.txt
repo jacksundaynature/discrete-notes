@@ -1,0 +1,36 @@
+n=6 S=(2, 6) normalized row 1 divided by [4]! [1, 2, 3, 5, 5, 3, 2, 1]
+quotient triple [2, 3, 5] determinant -1
+control determinant -2
+rejected validate strict log-concavity
+control determinant -1
+rejected validate support or symmetry
+control determinant -1152921504606846976
+rejected validate strict log-concavity
+rejected agree coefficient mismatch
+rejected agree coefficient mismatch
+through 1 sets 1 rows 1 strict triples 0
+through 2 sets 3 rows 4 strict triples 0
+through 3 sets 7 rows 12 strict triples 4
+through 4 sets 15 rows 32 strict triples 42
+5 (2, 3, 4, 5) 0 0 [1]
+5 (2, 3, 4, 5) 1 1 [4, 9, 9, 4]
+5 (2, 3, 4, 5) 2 3 [6, 16, 22, 16, 6]
+5 (2, 3, 4, 5) 3 6 [4, 9, 9, 4]
+5 (2, 3, 4, 5) 4 10 [1]
+through 5 sets 31 rows 80 strict triples 236
+6 (2, 5) 0 0 [1, 4, 9, 14, 16, 14, 9, 4, 1]
+6 (2, 5) 1 1 [1, 5, 15, 33, 56, 76, 84, 76, 56, 33, 15, 5, 1]
+6 (2, 5) 2 5 [1, 5, 13, 24, 34, 38, 34, 24, 13, 5, 1]
+through 6 sets 63 rows 192 strict triples 1006
+7 (2, 4, 6) 0 0 [1, 5, 13, 23, 30, 30, 23, 13, 5, 1]
+7 (2, 4, 6) 1 1 [1, 7, 26, 67, 132, 209, 273, 298, 273, 209, 132, 67, 26, 7, 1]
+7 (2, 4, 6) 2 4 [1, 7, 27, 73, 152, 256, 358, 422, 422, 358, 256, 152, 73, 27, 7, 1]
+7 (2, 4, 6) 3 9 [1, 6, 19, 42, 71, 96, 106, 96, 71, 42, 19, 6, 1]
+through 7 sets 127 rows 448 strict triples 3664
+through 8 sets 255 rows 1024 strict triples 12050
+through 9 sets 511 rows 2304 strict triples 36884
+through 10 sets 1023 rows 5120 strict triples 107030
+through 11 sets 2047 rows 11264 strict triples 298008
+through 12 sets 4095 rows 24576 strict triples 802842
+permutation/set pairs 347741
+sha256 31742c65c2209017427a48a2ce7cf0ff3fdc213836504d8484d1d60986f234a4

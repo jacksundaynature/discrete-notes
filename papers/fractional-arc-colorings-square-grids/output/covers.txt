@@ -1,0 +1,14 @@
+n=3 representatives=3 fold=32 cost=7/4
+n=4 representatives=2 fold=8 cost=2
+n=5 representatives=4 fold=64 cost=21/8
+n=6 representatives=2 fold=8 cost=3
+n=7 representatives=10 fold=368 cost=167/46
+n=8 representatives=4 fold=8 cost=4
+n=9 representatives=13 fold=184 cost=106/23
+n=10 representatives=9 fold=408 cost=5
+Small controls rejected: dropped image and collinear color at each order
+n=27 arcs=1685 fold=1584 before trimming=[(1584, 441), (2112, 288)] cost=49801/1584
+(22, 22) old=2/3 corrected=1
+(23, 23) old=2/3 corrected=1
+n=52 arcs=4541 fold=2520 before trimming=[(2520, 2539), (3360, 165)] cost=29873/630
+Large controls rejected at both orders: omitted side family and repeated-residue triple

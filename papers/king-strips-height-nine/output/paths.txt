@@ -1,0 +1,5 @@
+21x21: 1653 vertex visits, 8 roots
+28x28: 3108 vertex visits, 12 roots
+9x21: 740 vertex visits, 3 roots
+9x22: 783 vertex visits, 3 roots
+9x29: 1034 vertex visits, 4 roots

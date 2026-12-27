@@ -1,0 +1,9 @@
+length 0 tournament order 0 symmetric indices [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26]
+length 1 tournament order 0 symmetric indices [12, 13, 14, 15, 16, 22, 23, 24, 26]
+length 2 tournament order 0 symmetric indices [12, 13, 14, 15, 16, 22, 23, 24, 26]
+length 3 tournament order 0 symmetric indices [12, 13, 14, 15, 16, 22, 23, 24, 26]
+length 5 tournament order 0 symmetric indices [12, 13, 14, 15, 16, 22, 23, 24, 26]
+length 6 tournament order 0 symmetric indices [12, 13, 14, 15, 16, 22, 23, 24, 26]
+length 6 tournament order 2 symmetric indices [12, 13, 14, 15, 16, 22, 23, 24, 26]
+Two-vertex cap: direct 131293440 wrong truncation 1024437105
+162 finite alphabet identities passed, 108 cases rejected both faulty factors.

@@ -1,0 +1,6 @@
+n=3 sum=14 D=8 calls(including control)=58 D-1 rejected
+n=5 sum=84 D=32 calls(including control)=4376 D-1 rejected
+n=6 sum=24 D=8 calls(including control)=197746 D-1 rejected
+n=7 sum=167 D=46 calls(including control)=443333 D-1 rejected
+n=9 sum=11448 D=2484 calls(including control)=31587923 D-1 rejected
+n=11 sum=2550 D=462 full=1120 maximum=462 top-sum<11=633 profiles=149 calls(including control)=204796598 D-1 rejected

@@ -1,0 +1,9 @@
+Controls passed: two forks, five-vertex chord, bent path, directed path, triangle extension.
+n candidates balanced endpoints symmetric source_fail sink_fail
+3 2 2 2 2 0 0
+4 8 6 6 6 0 0
+5 64 32 28 16 0 0
+6 1024 318 158 45 0 0
+7 32768 6350 940 136 0 0
+8 2097152 272324 6042 435 0 0
+9 268435456 25083860 74302 1437 0 0

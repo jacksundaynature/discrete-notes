@@ -1,0 +1,13 @@
+9 x b: all 142 lengths from 8 to 149
+28x28: 1 pieces, 12 stacks, deficit 8
+39x39: 8 pieces, 24 stacks, deficit 63
+46x46: 10 pieces, 33 stacks, deficit 62
+53x53: 15 pieces, 43 stacks, deficit 29
+56x56: 4 pieces, 48 stacks, deficit 32
+59x59: 13 pieces, 53 stacks, deficit 17
+61x61: 11 pieces, 57 stacks, deficit 41
+63x63: 22 pieces, 61 stacks, deficit 57
+72x72: 27 pieces, 79 stacks, deficit 30
+102x121: 47 pieces, 187 stacks, deficit 0
+102x121 multiplicities: [((8, 33), 18), ((9, 22), 25), ((15, 44), 4)]
+Rejected gap, overlap, unlisted piece and incorrect total.

@@ -1,0 +1,6 @@
+9x21: 186 moves, sizes [60, 64, 65]
+9x22: 195 moves, sizes [66, 66, 66]
+9x29: 257 moves, sizes [64, 65, 66, 66]
+21x21: 433 moves, sizes [47, 51, 52, 52, 56, 56, 63, 64]
+28x28: 772 moves, sizes [64, 64, 64, 64, 66, 66, 66, 66, 66, 66, 66, 66]
+Rejected 20 certificate mutations plus illegal absorption and adjacent roots.

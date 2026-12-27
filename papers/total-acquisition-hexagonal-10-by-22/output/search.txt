@@ -1,0 +1,3 @@
+edges=369 singles=54
+single=1 layouts=411063 screened=23327 nodes=23857 positive=49861 survivors=0
+single=0 layouts=5026671 screened=246223 nodes=1033644 positive=1476705 survivors=0
