@@ -1,0 +1,5 @@
+Full FD minus SR, enclosing endpoints in millionths
+1 54812 60781
+2 46972 52279
+A -24000 -17351
+B -46055 -40187

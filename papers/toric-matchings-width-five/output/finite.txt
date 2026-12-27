@@ -1,0 +1,34 @@
+example (6, 1, 1, 1, 1) 66 [((0, 0, 2), 12), ((0, 3, 0), 2)]
+example (12, 4, 1, 0, 3) 276 [((0, 0, 1), 168), ((1, 1, 0), 12)]
+example (12, 7, 1, 2, 2) 330 [((0, 0, 2), 168), ((0, 3, 0), 6)]
+example (6, 2, 2, 2, 2) 270 [((0, 0, 2), 216), ((0, 3, 0), 2)]
+example (9, 5, 2, 1, 4) 2364 [((0, 0, 1), 2202), ((1, 1, 0), 18)]
+invalid period control rejected
+near 6 1 2 66
+near 9 2 3 570
+near 12 2 5 4374
+near 15 2 5 33762
+near 18 2 8 266310
+near 21 2 8 2113410
+near 24 2 10 16843014
+near 27 2 10 134479362
+near total {'cases': 15, 'terms': 51, 'colorings': 153740868}
+interior 12 2 4 600
+interior 15 1 1 636
+interior 18 8 16 23196
+interior 21 2 3 14796
+interior 24 11 26 390420
+interior 27 10 19 808962
+interior total {'cases': 34, 'terms': 69, 'colorings': 1238610}
+wide 12 3 3 216
+wide 15 3 3 1800
+wide 16 4 4 720
+wide 18 5 8 11568
+wide 20 10 11 14910
+wide 21 4 7 22056
+wide 23 1 2 7728
+wide 24 22 37 341844
+wide 25 6 6 101250
+wide 26 1 2 26832
+wide 27 10 18 728586
+wide total {'cases': 69, 'terms': 101, 'colorings': 1257510}

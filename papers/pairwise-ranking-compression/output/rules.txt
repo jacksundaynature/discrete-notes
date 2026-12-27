@@ -1,0 +1,5 @@
+n=1 tables=4 triples=6 survivors=2
+n=2 tables=16 triples=36 survivors=4
+n=3 tables=256 triples=216 survivors=6
+control: majority passes reversal and fails transitivity
+n=4 tables=65536 triples=1296 survivors=8

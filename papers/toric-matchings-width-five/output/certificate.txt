@@ -1,0 +1,29 @@
+steps 1 2 states 3 arcs 6 determinant terms 3
+X,Y,u powers 0 0 9 coefficient 91
+X,Y,u powers 0 0 10 coefficient 107
+X,Y,u powers 0 0 11 coefficient 128
+X,Y,u powers 0 0 12 coefficient 64
+X,Y,u powers 0 1 3 coefficient 8
+X,Y,u powers 0 1 4 coefficient 3
+X,Y,u powers 0 1 5 coefficient 29
+X,Y,u powers 0 1 6 coefficient 16
+X,Y,u powers 0 1 7 coefficient 35
+X,Y,u powers 0 1 8 coefficient 24
+X,Y,u powers 0 2 2 coefficient 2
+X,Y,u powers 0 2 4 coefficient 12
+X,Y,u powers 1 0 2 coefficient 5
+X,Y,u powers 1 0 3 coefficient 10
+X,Y,u powers 1 0 4 coefficient 10
+X,Y,u powers 1 0 6 coefficient 1
+X,Y,u powers 1 0 7 coefficient 23
+X,Y,u powers 1 0 8 coefficient 72
+X,Y,u powers 1 1 1 coefficient 5
+X,Y,u powers 1 1 2 coefficient 5
+X,Y,u powers 1 1 3 coefficient 1
+X,Y,u powers 1 2 0 coefficient 1
+X,Y,u powers 2 0 3 coefficient 1
+steps 1 5 states 36 arcs 54 determinant terms 38
+sheets sign 1 dimension 9 determinant [((0, 0, 0), 1), ((0, 0, 1), -8), ((0, 0, 3), 16), ((0, 1, 0), -2), ((0, 1, 1), 8), ((0, 1, 2), -4), ((0, 2, 0), 1), ((1, 0, 2), -8)]
+sheets sign -1 dimension 6 determinant [((0, 0, 0), 1), ((0, 0, 2), -4), ((0, 1, 0), 1)]
+negative control rejected [((0, 0, 1), 3), ((1, 1, 0), -3), ((3, 0, 0), 1)]
+negative control rejected [((0, 0, 1), -1), ((1, 1, 0), 1)]

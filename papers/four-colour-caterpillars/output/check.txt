@@ -1,0 +1,12 @@
+restricted contrast k=20, grid 0..20, rank 53 of 55
+score determinant 184320
+direct colour enumeration vs packed integers: 126 oriented compositions, n=4..9
+gap example (1, 0, 2, 0, 0, 0, 3) [410, 164, 160, 80] 5/4
+gap example (1, 0, 3, 0, 0, 0, 2) [410, 164, 200, 80] 1
+gap reconstructions 576
+three-colour tie from section 6 [0, 0, 0, 0, 0, 3, 18, 72, 204, 438, 750, 1023, 1128, 1023, 750, 438, 204, 72, 18, 3]
+four-colour degree 8 [378, 374]
+family j=1..7: unequal at 2, equal at 3, normalized difference at 4 = -70/729
+order 31 tie 0xc8007e57348f8000 0 4 343570085499879629550759444480
+mirror signs modulo reversal, unit magnitudes k=2..20: all distinct
+nonunit control, two orientations tie in scaled distance sum [485, 485]

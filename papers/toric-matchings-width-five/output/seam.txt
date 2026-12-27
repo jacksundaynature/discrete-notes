@@ -1,0 +1,16 @@
+columns 3 words 6 moves 24
+height 4 shift 0 count 270 [((0, 2, 0), 6), ((1, 0, 1), 72)]
+height 4 shift 1 count 270 [((0, 1, 1), 72), ((2, 0, 1), 6)]
+height 4 shift 2 count 276 [((0, 0, 2), 168), ((1, 1, 1), 12)]
+tests 48 terms 284
+columns 6 words 90 moves 804
+height 4 shift 0 count 12546 [((0, 2, 0), 90), ((1, 0, 1), 3912)]
+height 4 shift 1 count 13086 [((0, 1, 1), 4344), ((2, 0, 1), 6)]
+height 4 shift 2 count 28308 [((0, 0, 2), 27984), ((1, 1, 1), 36)]
+height 4 shift 3 count 13086 [((0, 2, 1), 6), ((1, 0, 2), 4344)]
+height 4 shift 4 count 12546 [((0, 1, 2), 3912), ((2, 0, 2), 90)]
+height 4 shift 5 count 20100 [((0, 0, 3), 19128), ((1, 1, 2), 108)]
+rotation 1 determinant at ones [1, -8, -78, 372, 1929, -8100, -21588, 100272, 100512, -711296, 85888, 2615808, -2495232, -3290112, 6552576, -2985984, 0]
+rotation -1 determinant at ones [1, 0, 42, 0, 585, 0, 2700, 0, 0, 0, 0, 0, 0, 0, 0]
+integral half-sum control rejected in degree 4
+tests 96 terms 568

@@ -1,0 +1,3 @@
+both minima and all ties agree through 15
+tie and final-swap controls passed
+exponential comparisons passed

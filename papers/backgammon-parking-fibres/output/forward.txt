@@ -1,0 +1,16 @@
+forward 1 1 1
+forward 2 2 2
+one-letter tail: 231 gives 4, 132 gives 5
+forward 3 4 3
+forward 4 8 2
+forward 5 17 3
+three-letter tail: 345216, 345261, 456321 each give 41
+forward 6 36 2
+forward 7 75 2
+forward 8 160 2
+forward 9 351 2
+forward 10 726 2
+forward 11 1600 2
+forward 12 3365 1
+last pair swapped 3421, largest moved 3396
+wrong vacancy rule at 213 5

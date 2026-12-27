@@ -1,0 +1,8 @@
+m n k domain profiles disconnected max_union max_fair
+4 4 2 all 17550 0 6 6
+5 3 3 all 295240 0 6 6
+6 2 3 all 259560 0 10 10
+4 4 2 paired 78 0 6 6
+5 6 3 paired 37820 0 6 6
+6 4 3 paired 64980 0 16 18
+6 4 4 paired 64980 0 6 6

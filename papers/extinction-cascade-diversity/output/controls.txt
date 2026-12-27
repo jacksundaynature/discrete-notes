@@ -1,0 +1,6 @@
+multiplier 2 deletion violations out of 3840: 0
+multiplier 1 deletion violations out of 3840: 0
+multiplier 1/2 deletion violations out of 3840: 80
+clade starts and sizes: 4095 gap words, 78 masses agree
+counting every carrier rejected at n=12
+fixed three-tip tree: FD > SR at zero loss, FD < SR at loss log(2)

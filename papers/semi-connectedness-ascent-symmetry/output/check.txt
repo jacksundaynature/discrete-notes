@@ -1,0 +1,20 @@
+controls passed
+3 vertices, labeled and unlabeled by initial pair count [(0, 2)] [(0, 1)]
+4 vertices, labeled and unlabeled by initial pair count [(0, 66)] [(0, 4)]
+5 vertices, labeled and unlabeled by initial pair count [(0, 6528), (1, 930), (2, 480), (4, 60)] [(0, 61), (1, 10), (2, 4), (4, 1)]
+reversed 03 12 24 34 40 41 chain 31744 fork 15424 survivors 0
+004d5905e027f1c19dffc21d6f22c83e1a8664c7fe6cb293a4760f2d2c867983
+100e49c1f7f7d2ea738e019388241136c5ecff8a6f5b416cb06a3f0c5321e5bf
+reversed 03 12 23 24 34 40 41 chain 31744 fork 20480 survivors 0
+53b220387ad5c4bb24c792281fac4c579bfc32880f50d0b9003b8b516ab9819d
+3cd8ee066b35860d7663bdf9f577a9a9ca93e1bd96de39e7a465bd3c0c45f43e
+reversed 03 12 23 24 31 34 40 chain 31744 fork 20480 survivors 0
+5019b247c6b10caf894e6f283c1bd10f5df1a9a23a40711bd9bf1e92c587fb26
+285515fe4d1b7193d41dfeaa73cf5eb090ae628955d91e004a7bd425e810d57f
+reversed 03 12 14 23 31 34 40 chain 31744 fork 20480 survivors 0
+0c8a3edf72e15b281559ecea571161094d0af7d4b5330574e94d1d13711f14a9
+0bb0a1e4b62e62f1f9cf333802ae207259543109185883acb901a6ee15162fa2
+reversed 03 12 14 23 24 31 34 40 chain 31744 fork 27136 survivors 0
+44f20583aadc8a7e98e49ddb9bb3442b0c324a1506924a18863dc4453809686e
+82152b8b6722de42951a9900e6778c24cebbec12694752991689b6320aced1f9
+middle tested 1764 uniform for four pairs 55 also for three 0

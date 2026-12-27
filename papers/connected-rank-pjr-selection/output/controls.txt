@@ -1,0 +1,4 @@
+Tight support: abc rejected, abd and acd accepted
+Full-quota run 013, fair target 024: both 023 and 034 fail
+Unanimous second-rank and exact-quota first-rank controls rejected
+96 voters: 220 triples, 68 fair, components 1 <-> 1 and 66 fixed
