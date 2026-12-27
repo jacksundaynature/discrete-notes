@@ -1,0 +1,7 @@
+Small witnesses below 0.024
+Integrated bounds 2 3233/375 55597/7500
+Integrated bounds 3 191913/10000 136051/7500
+Integrated bounds 4 511079/15000 251167/7500
+Upper bounds (incident, opposite, negative triple, four) in millionths [-132691, 122971, 123204, 40026]
+Cost and failure upper bounds in millionths 516247 982940
+Freedman denominator verified

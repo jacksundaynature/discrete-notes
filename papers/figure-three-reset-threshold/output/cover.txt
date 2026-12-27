@@ -1,0 +1,7 @@
+Rejected shortened T_0 endpoint at (p,k,t,x) = (6, 0, 0, 1)
+0 T Z C D cumulative checks 63
+1 T A B C D cumulative checks 153
+2 T A B C D cumulative checks 245
+3 T A B R Y V C D cumulative checks 388
+4 T E H J I O F G W K P U cumulative checks 589
+All symbolic checks passed

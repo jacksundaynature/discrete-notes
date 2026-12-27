@@ -1,0 +1,6 @@
+n=5 binary inputs of lengths 0..12 compared with least periods: 8191
+Rejected controls: 00 across join, copied window at shift 1, L=214 (213 passes)
+n=28 blocks=58 ordered joins=3248 pure=3248
+window descriptions=782130 distinct=376698 conflicts=0
+a=95 b=90 c=95 L=185
+K+1-nD=2189 K-h(L+h)=776

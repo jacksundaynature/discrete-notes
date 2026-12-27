@@ -1,0 +1,41 @@
+p threshold visited-through-first-singleton-layer
+3 38 199
+4 63 597
+5 94 1587
+6 131 3951
+7 174 9454
+8 223 21998
+9 278 50157
+10 339 112623
+11 406 249841
+p distinct-label-set-pairs
+6 331
+7 434
+8 550
+9 679
+10 821
+11 976
+12 1144
+13 1325
+14 1519
+15 1726
+16 1946
+17 2179
+18 2425
+19 2684
+20 2956
+21 3241
+22 3539
+23 3850
+24 4174
+25 4511
+26 4861
+27 5224
+28 5600
+29 5989
+30 6391
+31 6806
+32 7234
+Reset word and last-letter deletion
+p=3..64: prefix has two images, full word resets to 2
+Omitting C_0 rejected: (20, 'a', [3, 24], [4, 23, 25])

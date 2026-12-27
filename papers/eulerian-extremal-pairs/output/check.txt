@@ -1,0 +1,12 @@
+odd family k=2..40: reset and both lengths confirmed
+k=2..6: all subsets and forward word tests confirmed
+ten states: length 9, counts [(2, 1), (3, 510), (4, 1)] reset to 3
+rejected noncoprime witness
+rejected extremality of (0, 3)
+rejected extremality of (0, 1, 3, 4)
+rejected extremality of (0, 1, 3, 4, 6)
+rejected extremality of (0, 1, 2)
+rejected incorrect degrees
+rejected reset in block example
+rejected pair exclusion with three letters
+rejected no attainment at n=2

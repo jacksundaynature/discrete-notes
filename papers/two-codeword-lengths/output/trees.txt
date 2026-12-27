@@ -1,0 +1,7 @@
+k trees unsync max ties restricted unsync max ties two-length
+2 3 1 1 2 0 0 -1 0 2
+3 21 1 7 2 0 0 -1 0 16
+4 651 19 17 2 141 5 10 4 270
+5 457653 13 31 2 204765 12 20 2 65804
+Forward and reverse distances agree. Examples 10, 20, 22 passed.
+Uniform codes and one-letter-too-small budgets rejected at heights 2..5.

@@ -1,0 +1,2 @@
+1 <= m < k <= 15: 71 exact thresholds, 34 nonsynchronizing
+Rejected truncated witnesses and constant b inputs for every coprime pair.

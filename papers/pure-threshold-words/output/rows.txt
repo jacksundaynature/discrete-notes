@@ -1,0 +1,7 @@
+h=12 inputs=256 starts=12 periods=1..42 failures=0
+h=13 inputs=256 starts=13 periods=1..45 failures=0
+h=14 inputs=256 starts=14 periods=1..48 failures=0
+h=15 inputs=4096 starts=15 periods=1..51 failures=0
+h=16 inputs=256 starts=16 periods=1..54 failures=0
+Control: 00 at the first two input positions rejected for all five h
+Integer bounds: h=639..10000; all window phases: h=639..700

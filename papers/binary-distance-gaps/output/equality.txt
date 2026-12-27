@@ -1,0 +1,4 @@
+dimension 3 coefficient bound 2 full rank trials 30240
+nonnegative (odd support size, value at zero) counts []
+dimension 4 coefficient bound 1 full rank trials 5781888
+nonnegative (odd support size, value at zero) counts [((6, 0), 2520), ((6, 4), 1680), ((6, 8), 280), ((10, 0), 1680), ((10, 4), 840), ((10, 12), 168)]

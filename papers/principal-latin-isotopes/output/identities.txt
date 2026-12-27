@@ -1,0 +1,9 @@
+Labelling 012453 degrees [4, 2, 2, 4, 2, 2] [3, 2, 3, 3, 2, 3]
+Same side 96768 65664
+Opposite side 81216 81216
+Order three, avoiding pairs 0
+Order three, avoiding pairs 36
+Order ten, all 100 cells passed
+Insertion identity 8 1 2 28 1489969
+Insertion identity 6 2 3 14 88272
+All indicated cyclic rectangles, orders 2 through 9 passed
