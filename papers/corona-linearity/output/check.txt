@@ -1,0 +1,19 @@
+Connected labeled bases of orders 2..5: 771 direct tests: 2313
+Clique family: distance tests 25 direct tests 28
+Control: early equality rejected in 12 direct tests
+Index / empty / forbidden direction
+0 [1, 3, 7, 9, 10, 11] [2, 6, 8]
+1 [0, 2, 6, 8] [5, 7, 10, 11]
+2 [1, 5, 7, 10, 11] [0, 4, 6, 8]
+3 [0, 4, 6, 8] [1, 5, 7, 10, 11]
+4 [3, 5, 7, 10, 11] [0, 6]
+5 [2, 4, 6, 9] [3, 11]
+6 [1, 3, 5, 11] [2, 4, 8, 9]
+7 [0, 2, 4, 8, 9] [1, 3, 5, 11]
+8 [1, 3, 7] [0, 2, 4, 9]
+9 [0, 5, 7, 10, 11] [1, 4, 6, 8]
+10 [0, 2, 4, 9] [1, 3, 5]
+11 [0, 2, 4, 6, 9] [1, 3, 5]
+Control: reversing the test gives q=3 instead of 0 at p=10, s=9
+Expanded graphs and weighted optimizations: 63
+Control: deleting edge 11-8 destroys the directed witness for 10 to 8

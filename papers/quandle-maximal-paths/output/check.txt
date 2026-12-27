@@ -1,0 +1,10 @@
+Quandle and maps passed. Split-tag control: 84 failed pairs.
+Hopf: inclusion {5: 12} both ends {4: 12, 5: 12}
+Period -> ordered pairs: {1: 21, 2: 210, 3: 42, 7: 84, 14: 84}
+1 vertices, maximal, forward-only, constant: 21 {2: 13} {1: 8, 2: 13} {2: 20}
+Cyclic words agree at n = 3
+3 vertices, maximal, forward-only, constant: 63 {2: 55} {1: 8, 2: 55} {2: 62}
+Cyclic words agree at n = 7
+7 vertices, maximal, forward-only, constant: 105 {2: 55} {1: 50, 2: 55} {2: 104}
+21 vertices, maximal, forward-only, constant: 147 {2: 97} {1: 50, 2: 97} {2: 146}
+All 21 odd exponents from 1 through 41 passed in both directions.

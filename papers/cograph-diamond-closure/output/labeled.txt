@@ -1,0 +1,13 @@
+n labeled generating fastest slowest
+1 1 1 1 1
+2 2 2 2 2
+3 8 8 2 6
+4 64 52 2 24
+5 1024 472 2 120
+6 32768 5504 2 720
+P4 generates, edge count rejected 32 observed 4
+mixed pair generates, edge count rejected 4 observed 2
+reuse additions immediately, time rejected 1 observed 2
+unreduced union, time rejected 3 observed 2
+distance alone, time rejected 2 observed 3
+K2 plus singleton, new edges per round [3, 2, 4, 3]
