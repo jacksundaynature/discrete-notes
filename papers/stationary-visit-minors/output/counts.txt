@@ -1,0 +1,17 @@
+6 untuned different minors 4 counts [0, 0, 0, 0, 16, 48]
+6 tuned different minors 4 counts [0, 0, 0, 4, 0, 48]
+6 unit-weight untuned differences through d-1: [0, 0, 0, 0, 16]
+6 shortcut rejects equality at 4 and d-1: 4 16
+7 untuned different minors 4 counts [0, 0, 0, 0, 0, 20, 68]
+7 tuned different minors 4 counts [0, 0, 0, 0, 4, 0, 68]
+7 unit-weight untuned differences through d-1: [0, 0, 0, 0, 0, 20]
+7 shortcut rejects equality at 4 and d-1: 4 60
+8 untuned different minors 4 counts [0, 0, 0, 0, 0, 0, 24, 92]
+8 tuned different minors 4 counts [0, 0, 0, 0, 0, 4, 0, 92]
+8 unit-weight untuned differences through d-1: [0, 0, 0, 0, 0, 0, 24]
+8 shortcut rejects equality at 4 and d-1: 4 264
+9 untuned different minors 4 counts [0, 0, 0, 0, 0, 0, 0, 28, 120]
+9 tuned different minors 4 counts [0, 0, 0, 0, 0, 0, 4, 0, 120]
+9 unit-weight untuned differences through d-1: [0, 0, 0, 0, 0, 0, 0, 28]
+9 shortcut rejects equality at 4 and d-1: 4 1020
+four states: [0, 6, 0, 19, 16, 44]

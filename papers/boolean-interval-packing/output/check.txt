@@ -1,0 +1,9 @@
+controls: valid cube accepted, 9 corruptions rejected
+d=1 m=8 r=4 cases=24 intervals=2581
+d=2 m=9 r=4 cases=28 intervals=5914
+d=3 m=12 r=5 cases=34 intervals=58100
+d=4 m=15 r=6 cases=48 intervals=637930
+n=7 k=3 middle=35 intervals=17
+n=10 k=4 middle=210 intervals=105
+n=19 k=7 middle=50388 intervals=25194
+PASS

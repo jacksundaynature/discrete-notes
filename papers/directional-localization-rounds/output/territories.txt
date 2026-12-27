@@ -1,0 +1,57 @@
+k sizes n cops cases failed-invariant control
+2 () 5 1 15 0 A resolves
+2 () 5 2 30 3 A resolves
+2 (1,) 6 1 18 0 A resolves
+2 (1,) 6 2 45 3 A resolves
+2 (1, 1) 7 1 21 0 A resolves
+2 (1, 1) 7 2 63 2 A resolves
+2 (1, 1, 1) 8 1 24 0 A resolves
+2 (1, 1, 1) 8 2 84 0 A resolves
+2 (2, 2, 2) 11 1 33 0 A resolves
+2 (2, 2, 2) 11 2 165 0 A resolves
+3 () 7 2 84 0 A resolves
+3 () 7 3 140 4 A resolves
+3 (1,) 8 2 112 0 A resolves
+3 (1,) 8 3 224 4 A resolves
+3 (1, 1) 9 2 144 0 A resolves
+3 (1, 1) 9 3 336 2 A resolves
+3 (1, 1, 1) 10 2 180 0 A resolves
+3 (1, 1, 1) 10 3 480 0 A resolves
+3 (1, 1, 1, 1) 11 2 220 0 A resolves
+3 (1, 1, 1, 1) 11 3 660 0 A resolves
+3 (2, 2, 2, 2) 15 2 420 0 A resolves
+3 (2, 2, 2, 2) 15 3 1820 0 A resolves
+4 () 9 3 420 0 A resolves
+4 () 9 4 630 5 A resolves
+4 (1,) 10 3 600 0 A resolves
+4 (1,) 10 4 1050 5 A resolves
+4 (1, 1) 11 3 825 0 A resolves
+4 (1, 1) 11 4 1650 2 A resolves
+4 (1, 1, 1) 12 3 1100 0 A resolves
+4 (1, 1, 1) 12 4 2475 0 A resolves
+4 (1, 1, 1, 1, 1) 14 3 1820 0 A resolves
+4 (1, 1, 1, 1, 1) 14 4 5005 0 A resolves
+4 (2, 2, 2, 2, 2) 19 3 4845 0 A resolves
+4 (2, 2, 2, 2, 2) 19 4 19380 0 A resolves
+5 () 11 4 1980 0 A resolves
+5 () 11 5 2772 6 A resolves
+5 (1,) 12 4 2970 0 A resolves
+5 (1,) 12 5 4752 6 A resolves
+5 (1, 1) 13 4 4290 0 A resolves
+5 (1, 1) 13 5 7722 2 A resolves
+5 (1, 1, 1) 14 4 6006 0 A resolves
+5 (1, 1, 1) 14 5 12012 0 A resolves
+5 (1, 1, 1, 1, 1, 1) 17 4 14280 0 A resolves
+5 (1, 1, 1, 1, 1, 1) 17 5 37128 0 A resolves
+6 () 13 5 9009 0 A resolves
+6 () 13 6 12012 7 A resolves
+6 (1,) 14 5 14014 0 A resolves
+6 (1,) 14 6 21021 7 A resolves
+6 (1, 1) 15 5 21021 0 A resolves
+6 (1, 1) 15 6 35035 2 A resolves
+6 (1, 1, 1) 16 5 30576 0 A resolves
+6 (1, 1, 1) 16 6 56056 0 A resolves
+6 (1, 1, 1, 1, 1, 1, 1) 20 5 108528 0 A resolves
+6 (1, 1, 1, 1, 1, 1, 1) 20 6 271320 0 A resolves
+3 (1, 2, 3) 13 2 312 0 A resolves
+3 (1, 2, 3) 13 3 1144 0 A resolves

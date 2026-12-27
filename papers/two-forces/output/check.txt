@@ -1,0 +1,14 @@
+bound fails on K4..K10 and stars of even order 4..10
+K5 minus one edge: {(2,1),(2,2)}
+K2,4: standard 4, hostile tie-break 5
+deleted classes {44} {43,44} {34} {43} {33}
+1 1 1 0 0 0 0
+2 2 2 0 0 0 0
+3 5 4 1 0 0 0
+4 11 7 3 1 0 0
+5 26 10 6 6 4 0
+6 66 17 11 16 21 1
+Total 111 41 21 23 25 1
+K10 minus P4 and K10 minus K3: exact pairs confirmed
+tripartite 30, common vertex 12, bridge 9
+Petersen {(3,2)}

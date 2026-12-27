@@ -1,0 +1,26 @@
+example 1 mover 2 other-mask 4
+example 2 mover 3 other-mask 4
+example 3 mover 2 other-mask 12 differences 1131 725
+example 4 mover 3 other-mask 4 differences 74 23
+example 5 mover 2 other-mask 12 differences 0 0
+core 2 types 2 latest 5
+core 3 types 4 latest 5
+order 3 connected 2 exceptions 0
+core 4 types 11 latest 5
+order 4 connected 6 exceptions 0
+core 5 types 34 latest 5
+order 5 connected 21 exceptions 0
+core 6 types 156 latest 5
+order 6 connected 112 exceptions 0
+core 7 types 1044 latest 5
+order 7 connected 853 exceptions 0
+core 8 types 12346 latest 6
+graph 96 160 192 128 128 131 133 126 f=4 I=5 residual 5,4 5,4 5,4
+graph 224 160 192 128 128 131 133 127 f=4 I=5 residual 5,4 5,4 5,4
+graph 160 160 192 64 128 131 12 55 f=4 I=5 residual 5,4 5,4 5,4
+order 8 connected 11117 exceptions 3
+graph 400 160 192 384 129 2 4 287 137 f=5 I=6 residual 6,5 6,5 6,5
+graph 336 416 448 128 257 130 261 302 215 f=5 I=6 residual 6,5 6,5 6,5
+graph 176 416 448 320 129 131 268 311 206 f=5 I=6 residual 5,5 5,5 5,5
+graph 328 336 416 65 386 132 267 308 215 f=5 I=6 residual 6,5 6,5 6,5
+order 9 connected 261080 exceptions 4

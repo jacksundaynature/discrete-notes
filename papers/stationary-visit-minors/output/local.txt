@@ -1,0 +1,5 @@
+four-vertex compatible patterns: {'one': 8128, 'twins': 2240, 'matching': 240, 'split': 576, 'path': 48}
+mixed coefficient tests: m = 2..20, products 0..5
+mixed determinant splits: all subsets at shifts 0 and 1, sizes 4..8
+six-visit mixed pair uniqueness rejected at products 35 25
+mixed-pair elimination tests: 468

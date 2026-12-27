@@ -1,0 +1,12 @@
+C4: opposite whites allow no force, adjacent whites give both players a force.
+Cycle square: endpoint sees two whites, inner source sees one.
+Controls passed: blocking, last seed, contest, ties, K2 pair, P4 pair.
+All seven rows agree with full seed sets and ordinary closure.
+clique 1 root seeds ((2, 2),)
+clique 2 root seeds ((2, 2),)
+clique 3 root seeds ((3, 2), (3, 3))
+layer 4 vs 2 [23, 72, 25, 74]
+clique 4 root seeds ((3, 3),)
+layer 5 vs 3 [0, 0, 0, 0]
+clique 5 root seeds ((4, 3), (4, 4))
+clique 6 root seeds ((4, 4),)
