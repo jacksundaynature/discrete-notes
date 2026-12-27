@@ -1,0 +1,17 @@
+v 28 matching 0 A removed [0, 1, 6] transfers True through zero 117 blocks 819
+rejected 28 antipodal cross-pairs allowed
+v 44 matching 0 A removed [2, 3, 8] transfers False through zero 301 blocks 3311
+rejected 44 one block removed at zero
+rejected 44 extra block at zero
+rejected 44 central B shift omitted
+v 76 matching 1 A removed [2] transfers False through zero 925 blocks 17575
+rejected 76 one block removed at zero
+rejected 76 extra block at zero
+v 92 matching 1 A removed [2, 13, 16] transfers False through zero 1365 blocks 31395
+v 124 matching 2 A removed [8] transfers False through zero 2501 blocks 77531
+v 172 matching 3 A removed [16] transfers False through zero 4845 blocks 208335
+v 188 matching 3 A removed [2, 25, 32] transfers False through zero 5797 blocks 272459
+v 236 matching 4 A removed [2, 27, 40] transfers False through zero 9165 blocks 540735
+v 268 matching 5 A removed [12] transfers False through zero 11837 blocks 793079
+v 284 matching 5 A removed [2, 37, 48] transfers False through zero 13301 blocks 944371
+v 412 matching 8 A removed [0, 15, 102] transfers True through zero 28085 blocks 2892755

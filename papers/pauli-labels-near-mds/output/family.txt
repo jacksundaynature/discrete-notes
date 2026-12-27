@@ -1,0 +1,5 @@
+p, dimension, forms, histogram of compatible form counts: 2 2 1 [(0, 2)]
+p, dimension, forms, histogram of compatible form counts: 3 2 2 [(0, 26), (2, 1)]
+p, dimension, forms, histogram of compatible form counts: 2 4 28 [(0, 5712), (3, 112)]
+scalar (2, 0) successful sign choices [(1, 1, -1, -1, -1), (-1, -1, 1, 1, 1)]
+scalar (0, 1) successful sign choices []

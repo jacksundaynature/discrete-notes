@@ -1,0 +1,11 @@
+positions 4 rows 2 families 3 maximum 4
+positions 4 rows 3 families 0 maximum -1
+positions 5 rows 2 families 180 maximum 10
+positions 5 rows 3 families 240 maximum 5
+positions 6 rows 2 families 360 maximum 16
+positions 6 rows 3 families 1800 maximum 7
+Control: allowing swaps admits 20 forbidden triples
+Both payment intervals covered
+analytic numerator 17 -46
+analytic numerator 18 69
+analytic numerator 19 184

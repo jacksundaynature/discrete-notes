@@ -1,0 +1,35 @@
+Order tests [70, 3214, 937, 2693]
+Nonzero masks in order [1, 2, 3, 116, 117, 118, 119, 300, 301, 302, 303, 344, 345, 346, 347]
+Norm exponents [0, 1, 14, 6, 12, 10, 4, 5, 2, 7, 3, 9, 8, 11, 13]
+Multiplier 664
+Step 15 distinct nonzero syndromes 4095
+Step 45 distinct nonzero syndromes 1365
+Power bases accepted out of 4096 0
+Tower 4 9
+Rank of Frobenius minus identity 8
+Derivative determinant 15
+Norm exponents [0, 1, 4, 2, 8, 5, 10, 3, 14, 9, 7, 6, 13, 11, 12]
+Repeated last column, image size 8
+Tower 6 21
+Eighth-power translation verified
+Rank of Frobenius minus identity 20
+Derivative determinant 24
+Norm exponents [0, 1, 8, 2, 16, 9, 45, 3, 53, 17, 13, 10, 41, 46, 24, 4, 32, 54, 36, 18, 27, 14, 49, 11, 30, 42, 61, 47, 21, 25, 51, 5, 59, 33, 23, 55, 34, 37, 29, 19, 39, 28, 38, 15, 6, 50, 56, 12, 58, 31, 40, 43, 44, 62, 20, 48, 57, 22, 7, 26, 60, 52, 35]
+Repeated last column, image size 32
+k 4 counts [2, 1, 2] threshold 12
+Cases beyond restriction below threshold [3, 6, 9]
+k 6 counts [2, 1, 2, 3, 6] threshold 30
+Cases beyond restriction below threshold [21]
+k 8 counts [2, 1, 2, 3, 6, 9, 18] threshold 84
+B 232 C 40146509439381484339200000
+Subfield control 4 3 6
+Subfield control 4 9 6
+Subfield control 6 21 4
+Tower 4 9
+Rank of Frobenius minus identity 8
+Derivative determinant 0
+Rejected as expected repeated factor
+Tower 4 9
+Rank of Frobenius minus identity 4
+Rejected as expected fixed space
+PASS

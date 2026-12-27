@@ -1,0 +1,9 @@
+projection rank 4 copies 1 tuples 0
+projection rank 4 copies 2 tuples 28
+projection rank 4 copies 3 tuples 336
+projection rank 2 copies 1 tuples 12
+projection rank 2 copies 2 tuples 400
+projection rank 2 copies 3 tuples 10944
+projection rank 0 copies 1 tuples 28
+projection rank 0 copies 2 tuples 784
+projection rank 0 copies 3 tuples 21952

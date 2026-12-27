@@ -1,0 +1,11 @@
+15 6
+45 18
+135 54
+175 100
+189 90
+405 162
+539 378
+1573 1210
+identity 72 fails equality at 54
+double multiples of 5 36 fails equality at 54
+swap 0 and 1 1 fails equality at 54

@@ -1,0 +1,13 @@
+four paired 11550 11 75
+cores, no site, two sites 168 165 3
+good (((pq)z)((pz)q))
+good (((pq)z)((qz)p))
+good (((pz)q)((qz)p))
+fixed leaf: total, injective, minimum pq cherries 1710 6 2
+slots 0 budget 7,6 168 132
+slots 1 budget 7,6 228 87
+slots 2 budget 7,6 240 63
+slots 3 budget 7,6 288 156
+slots 4 budget 7,6 708 378
+slots 5 budget 7,6 1734 942
+slots 6 budget 7,6 - 2328

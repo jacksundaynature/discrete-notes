@@ -1,0 +1,6 @@
+44 13 seeds 3311 blocks 13244 triples, exchanged orbit represented by (0, 1, 3, 38)
+44 delete first fails with 12364 covered triples
+44 positive branch only fails with 10604 covered triples
+76 23 seeds 17575 blocks 70300 triples, exchanged orbit represented by (0, 1, 3, 10)
+76 delete first fails with 67564 covered triples
+76 positive branch only fails with 58444 covered triples

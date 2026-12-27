@@ -1,0 +1,6 @@
+D5 upper 106 lower 105 pairs 11130 peak 45
+D6 upper 280 lower 945 pairs 264600 peak 108
+C6 upper 280 lower 945 pairs 264600 peak 233
+D7 upper 726 lower 10395 pairs 7546770 peak 235
+T5 upper 1734 lower 105 pairs 182070 peak 244
+T6 upper 2328 lower 945 pairs 2199960 peak 501

@@ -1,0 +1,10 @@
+n=3 stem survivals: prefix=(1/2,1/2,0), full=(1/3,1/3,1/3), both=(1/2,1/2,1/3)
+n=3 exact recurrence comparisons=16384
+n=4 exact recurrence comparisons=170544
+n=3 greedy orders=12
+n=4 greedy orders=48
+n=5 greedy orders=240
+n=6 greedy orders=1440
+n=7 greedy orders=10080
+n=8 greedy orders=80640
+control missing C1: bottom bracket=47/14 > 3

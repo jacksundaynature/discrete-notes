@@ -1,0 +1,9 @@
+n=3 vertices=51 arcs=62 leaves=14 orders=12,2 G=1243/162 O=341/42
+  unique column optimum in both versions over 3003 budget sets
+n=4 vertices=83 arcs=102 leaves=22 orders=48,2 G=16987/2048 O=655/72
+  unique column optimum in both versions over 170544 budget sets
+n=5 vertices=123 arcs=152 leaves=32 orders=240,2 G=278761/31250 O=1109/110
+n=6 vertices=171 arcs=212 leaves=44 orders=1440,2 G=5345873/559872 O=1727/156
+n=7 vertices=227 arcs=282 leaves=58 orders=10080,2 G=117343759/11529602 O=2533/210
+control flat: strict preference fails, R1=7/8, C4=8/9
+control uniform: strict preference fails, R1=29/32, L1.2=29/32

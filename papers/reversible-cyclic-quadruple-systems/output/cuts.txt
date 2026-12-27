@@ -1,0 +1,3 @@
+small lengths 333
+large candidates 72973 largest first witness 12
+loop control p=71, roots in Y [8, 62]

@@ -1,0 +1,4 @@
+27 OK, 11 forms and 6 + 6 differences plus adder, 3 corruptions rejected
+45 OK, 11 forms and 6 + 6 differences plus adder, 3 corruptions rejected
+65 OK, 11 forms and 6 + 6 differences plus adder, 3 corruptions rejected
+Rejected: both representatives in the square coset

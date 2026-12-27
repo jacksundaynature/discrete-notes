@@ -1,0 +1,19 @@
+new sum 124 (('a', ('b', 'c')), ('d', ('e', ('f', 'g')))) (('a', ('b', 'd')), ('c', (('e', 'f'), 'g'))) a b
+new sum 125 (('a', ('b', 'c')), ('d', ('e', ('f', 'g')))) (('a', ('b', 'e')), (('c', 'f'), ('d', 'g'))) a g
+example 62 63 16 109
+new sum 126 (('a', ('b', 'c')), ('d', ('e', ('f', 'g')))) (('a', ('b', 'e')), ((('c', 'd'), 'f'), 'g')) f g
+marked cases / max / frequency 10080 109 64
+sum distribution [(102, 52), (103, 104), (104, 164), (105, 432), (106, 208), (112, 60), (113, 56), (114, 168), (115, 168), (116, 324), (117, 352), (118, 808), (119, 976), (120, 384), (121, 1200), (122, 1032), (123, 688), (124, 1512), (125, 1184), (126, 208)]
+two-port host [128, 63, 63]
+host 128 deleting a to g [62, 62, 59, 59, 62, 62, 63]
+extended pair 8192
+n, displays 18 1048446
+n, displays 24 134201088
+n, displays 30 17177739264
+K, q minimum, first n 2 4 30
+K, q minimum, first n 4 8 53
+K, q minimum, first n 6 12 76
+K, q minimum, first n 8 17 105
+K, q minimum, first n 10 21 128
+K, q minimum, first n 12 25 151
+integer bounds passed; q=24, K=12 fails the terminal capacity test

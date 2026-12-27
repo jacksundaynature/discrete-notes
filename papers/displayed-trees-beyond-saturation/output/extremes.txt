@@ -1,0 +1,4 @@
+18 extreme sizes and intersection 63 63 0
+24 extreme sizes, intersection, union 8064 8064 0 16128
+24 extreme sizes, intersection, union 8064 8064 4 16124
+collapsed pure clades rejected

@@ -1,0 +1,35 @@
+counts 2 1 0 0 0 0 0
+counts 3 1 0 0 0 0 0
+counts 4 1 2 0 0 0 0
+counts 5 1 6 0 0 0 0
+counts 7 1 20 0 0 0 0
+counts 8 1 30 0 0 0 0
+counts 9 1 42 0 0 0 0
+counts 11 1 72 72 0 0 0
+counts 13 1 110 360 0 0 0
+counts 16 1 182 2232 0 0 0
+counts 17 1 210 3960 0 0 0
+counts 19 1 272 9000 0 0 0
+fifth (2, 3) 60 [106, 26, 4, 2]
+fifth (2, 5) 60 [92, 40, 6, 4]
+fifth (2, 6) 120 [122, 14, 1, 0]
+fifth (3, 4) 60 [120, 20, 2, 0]
+fifth (3, 7) 60 [102, 30, 4, 6]
+fifth (3, 14) 60 [116, 24, 6, 0]
+counts 23 1 420 29520 2520 0 0
+images 23 840 (49, 142, 455)
+external [(0, 189), (1, 252), (2, 105)] obstructions 12 25
+images 23 840 (49, 143, 180)
+external [(0, 189), (1, 252), (2, 105)] obstructions 13 27
+images 23 840 (49, 148, 226)
+external [(0, 189), (1, 252), (2, 105)] obstructions 12 26
+conic 6 600
+conic 7 0
+counts 25 1 506 48240 17640 0 0
+counts 27 1 600 74160 46200 0 0
+counts 29 1 702 109800 190680 0 0
+counts 31 1 812 156672 492240 0 0
+counts 32 1 870 180720 602280 1680 0
+images 32 1680 (67, 136, 565, 888)
+Frobenius cycle [(2, 21), (4, 28), (16, 23), (13, 24), (27, 7)]
+Negative controls passed

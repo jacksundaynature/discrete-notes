@@ -1,0 +1,12 @@
+Five lines: 11 signed histograms OK
+Rejected: missing negative line
+Rerouted default edges by projection: [219, 192, 183, 198, 216, 225, 225, 225, 225, 216, 198]
+Rejected: zero default step
+81-point plane: all 11 projections, including all 45 seed translates, OK
+Rejected: lost z coordinate
+Star over F_5: positive, negative = 23529 23519
+Rejected: unrefined star
+Rejected: missing star row
+Rejected: repeated star row
+b, r, q, k = 314930 4185105793 677987138466 67120726708134
+Full grids would give 54916958215746

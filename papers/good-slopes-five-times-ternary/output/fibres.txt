@@ -1,0 +1,10 @@
+ternary maps 3 [(1, 18), (2, 6), (3, 3)]
+ternary maps 9 [(1, 18846), (2, 810), (3, 18), (6, 6), (9, 3)]
+strictness control 3 2
+strictness control 9 6
+strictness control 27 18
+strictness control 81 54
+ratio 2 mixed trials 36000 horizontal trials 145800 survivors 0 0
+ratio 3 mixed trials 36000 horizontal trials 145800 survivors 0 0
+ratio 4 mixed trials 36000 horizontal trials 145800 survivors 0 0
+singleton control admits matching vertical labels
