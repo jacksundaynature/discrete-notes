@@ -1,0 +1,8 @@
+P1..P12, C3..C12, r=0..n, V/E/M
+Subset decisions: 589776
+Budget decisions (0..n+1): 5394
+Rejected antipodes v1 v3 (1, 1)
+Rejected two invisible edges e2 e9 (2, 2, 2, 2)
+Rejected adjacent long gaps e2 e3 (2, 0, 2)
+Rejected mixed long gap v2 e2 (2, 1, 0)
+Rejected missing endpoint v1 e0 (0, 2)

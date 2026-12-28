@@ -1,0 +1,15 @@
+edges [(5, 11), (5, 31), (5, 41), (7, 29), (7, 43), (11, 23)]
+survivors [5, 7, 13, 17, 19, 37]
+triples up to 810 [455, 595, 665]
+two plus one [595, 665, 1105, 1235, 1547, 1729]
+rejected smaller budget 2 != 6
+separate survivors [5, 7, 13] [17, 19, 23, 29, 31, 37, 41, 43]
+rejected separate bins miss a conflict 5 != 1
+m, units, allowed 2 5760 1485
+m, units, allowed 4 5760 1485
+m, units, allowed 6 5760 2970
+rejected sieving a divisor of m 2970 != 1485
+m, units, allowed 10 5760 1980
+mass before 3/4 after 1 cost 256 entropy 4096/27
+rejected missing change of scale 108 != 256
+binomial bounds confirmed for r = 1 through 40

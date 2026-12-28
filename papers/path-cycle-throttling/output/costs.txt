@@ -1,0 +1,6 @@
+Orders 1..5000 plus transition samples: 8472 orders, max 376504
+Closed costs compared with radius enumeration: 101652
+Rejected C4 M s 0 false 3 actual 4
+Rejected C8 E s 1 false 3 actual 4
+Rejected P2 V s 1 false 1 actual 2
+Rejected P2 E s 0 false 1 actual 0

@@ -1,0 +1,13 @@
+k bound total with_3 with_3_and_5
+2 24 1 1 1
+rejected extra products [21]
+rejected extra products [33]
+3 240 0 0 0
+4 3360 0 0 0
+5 73920 0 0 0
+6 1921920 0 0 0
+2 54 4 3 1
+3 810 10 6 5
+multiples of 3 [255, 345, 435, 561, 705, 795]
+4 17010 14 7 6
+5 561330 26 8 8
