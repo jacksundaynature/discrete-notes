@@ -1,0 +1,19 @@
+CRT covers and first free endpoint verified for 3 cutoffs, 3 lengths and all single exclusions
+Control rejected: coprimality after adjoining 2
+average uncovered out of 21 (5, 7, 11) 144/11
+average uncovered out of 21 (7, 11, 13) 2160/143
+average uncovered out of 21 (11, 13, 17) 40320/2431
+Control rejected: three roots even when shifts collide
+lower 5 R 25 terms 7 main 560/1667
+lower 5 R 55 terms 14 main 129329200/461663557
+lower 5 R 90 terms 23 main 645094049600/2710640316641
+lower 7 R 25 terms 6 main 560/1247
+lower 7 R 55 terms 13 main 129329200/364666657
+lower 7 R 90 terms 21 main 645094049600/2045387077991
+lower 11 R 25 terms 5 main 560/1037
+lower 11 R 55 terms 12 main 129329200/316168207
+lower 11 R 90 terms 20 main 645094049600/1803476809391
+lower 13 R 25 terms 4 main 560/869
+lower 13 R 55 terms 11 main 129329200/277369447
+lower 13 R 90 terms 19 main 645094049600/1609948594511
+Control rejected in all 12 cases: treating common prime factors as independent

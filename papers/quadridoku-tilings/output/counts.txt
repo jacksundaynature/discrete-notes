@@ -1,0 +1,13 @@
+Exterior openings for initial labels 0 and 3 are {2,3,4} and {5,0,1}.
+Hexagon accepted. Parallel crossing, wrong degree and broken opposite pair rejected.
+Nine short chords pass ordinary three-colouring and fail the direction test.
+length runs regular connected feasible assignments
+3 4 1 1 0 0
+3 8 8 4 0 0
+4 6 1 1 1 1
+4 7 4 4 3 3
+4 8 2 2 1 30
+4 9 8 8 0 0
+4 10 17 12 1 15
+4 11 79 62 0 0
+All checks passed.

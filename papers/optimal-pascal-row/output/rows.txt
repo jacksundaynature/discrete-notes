@@ -1,0 +1,49 @@
+X=2..400, prime pairs 17391 blocks 24861 nested overcounts 13529
+Half-row sweep checked against binomials for X=2..100
+Control rejected: equality in the digit lower bound at X=9, p=2
+Control rejected: ignoring the central position at X=5, p=3
+n 2 minimum 2 winning rows 2
+n 3 minimum 10 winning rows 5
+n 4 minimum 56 winning rows 8
+n 5 minimum 252 winning rows 9
+n 6 minimum 2310 winning rows 11
+n 7 minimum 12012 winning rows 14
+n 8 minimum 24024 winning rows 14
+n 9 minimum 680680 winning rows 17
+n 10 minimum 1007760 winning rows 20
+n 11 minimum 10581480 winning rows 21
+n 12 minimum 82372752 winning rows 24
+n 13 minimum 1029659400 winning rows 25
+n 14 minimum 2868336900 winning rows 27
+n 15 minimum 72382733280 winning rows 34
+n 16 minimum 211116305400 winning rows 35
+n 17 minimum 211116305400 winning rows 35
+n 18 minimum 4011209802600 winning rows 35
+n 19 minimum 133573286426580 winning rows 39
+n 20 minimum 133573286426580 winning rows 39
+Control rejected: first feasible row always wins
+fixed 28 80313433200
+fixed 29 77636318760
+fixed 30 1164544781400
+fixed 31 265447707525
+fixed 32 257403837600
+fixed 33 223534911600
+fixed 34 72382733280
+fixed 35 211116305400
+fixed 36 584629768800
+fixed 37 2163130144560
+fixed 38 1191289065120
+fixed 39 1161506838492
+fixed 40 15486757846560
+fixed 41 4123097868240
+fixed 42 57723370155360
+quotients 6247 8746 1017 3364 433 1182 8747 6248 717 2302 229 8748 2573
+h 0 removable [] denominator 43729
+h 1 removable [] denominator 43730
+h 2 removable [] denominator 43731
+h 3 removable [] denominator 43732
+h 4 removable [] denominator 43733
+h 5 removable [(8747, 1, [8746, 17493])] denominator 382541298
+h 6 removable [] denominator 43735
+h 12 removable [(21871, 1, [21870])] denominator 956659411
+Control rejected: no saving at h=5
