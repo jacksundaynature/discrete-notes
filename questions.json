@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-333",
+  "title": "A single nondegenerate fold for spherical minimal annuli",
+  "status": "answered",
+  "arxiv": [
+   "2607.23534"
+  ],
+  "result": "[2607.23534v5](https://arxiv.org/abs/2607.23534v5). Consider de Oliveira’s first rotational family of free boundary minimal annuli in caps larger than a hemisphere in the unit three-sphere. The cap radius has a unique critical point, a maximum with strictly negative second derivative. Each radius strictly between π/2 and the maximum occurs for exactly two non-congruent annuli in this family. The result leaves the full Jacobi nullity and higher branches undetermined. Pigazzini proved that critical points exist and are isolated and that each intermediate radius occurs at least twice. Naff and Zhu described the maximum in simulations. Manuel Ruivo de Oliveira proved embeddedness and containment for this branch. Parise and Zhu treat caps smaller than a hemisphere in Theorem 9.2. Lima assumes a symmetry condition for balls in a hemisphere or hyperbolic space. Dorofeev and Pigazzini study hyperbolic catenoids.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/spherical-minimal-annuli/",
+  "source": "papers/spherical-minimal-annuli/paper.md"
+ },
+ {
   "report": "AMR-2026-332",
   "title": "The ball locally minimises all three elementary symmetric functions of the first Maxwell cluster",
   "status": "answered",
