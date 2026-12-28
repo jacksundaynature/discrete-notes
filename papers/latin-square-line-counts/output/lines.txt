@@ -1,0 +1,4 @@
+n=3: 1 reduced squares, rank 21 on all (mod 101)
+n=4: 4 reduced squares, rank 45 on all (mod 101)
+n=5: 56 reduced squares, rank 78 on all (mod 101)
+Control: without symmetry, nonzero matrix passes support and column tests, D[6,0]=3

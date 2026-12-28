@@ -1,0 +1,11 @@
+p=3, X^4 coefficients low to high (1, 0, 0, 1), sizes [1, 40, 20, 20]
+I^2: [1, 0, 0, 0]
+A^2: [40, 19, 20, 20]
+B^2: [20, 6, 1, 6]
+C^2: [20, 6, 6, 1]
+Control: three directions times B on those directions: [2, 5, 8], closure fails
+p=5, X^4 coefficients low to high (2, 0, 2, 1), sizes [1, 312, 104, 208]
+I^2: [1, 0, 0, 0]
+A^2: [312, 155, 156, 156]
+B^2: [104, 20, 3, 20]
+C^2: [208, 72, 72, 63]

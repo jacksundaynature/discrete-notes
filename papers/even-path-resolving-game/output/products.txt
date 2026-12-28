@@ -1,0 +1,9 @@
+base_order resolving_triple_assignments metric_dimension
+2 36 6
+3 0 10
+4 1296 12
+K2 lexicographic path: n starter win_by_n_minus_1 win_by_n
+6 R False True
+6 S False True
+8 R False True
+8 S False True

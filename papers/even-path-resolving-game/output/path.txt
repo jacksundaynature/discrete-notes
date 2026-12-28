@@ -1,0 +1,11 @@
+n locating_half_minus_one locating_blocking_transversals lower_errors upper_errors
+6 2 4 0 0
+8 6 4 0 0
+P8 locating triples: [(1, 4, 6), (1, 5, 7), (2, 4, 6), (2, 4, 8), (3, 5, 7), (3, 5, 8)]
+10 19 6 0 0
+12 54 6 0 0
+14 151 6 0 0
+16 416 8 0 0
+18 1136 8 0 0
+20 3086 8 0 0
+Swapped pairs rejected at n=6: 2 6
