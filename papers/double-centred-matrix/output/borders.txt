@@ -1,0 +1,10 @@
+n up to 1 pairs 5
+n up to 2 pairs 40
+n up to 3 pairs 166
+n up to 4 pairs 496
+n up to 5 pairs 1211
+n up to 6 pairs 2576
+repeated core 2248 at least one zero weight 2511
+rejected wrong trace
+rejected wrong residue magnitude
+rejected wrong residue sign

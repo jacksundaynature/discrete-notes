@@ -1,0 +1,17 @@
+players 3 states 102
+(1, 2, 2, 2) E 5/4 f* 48/35 drift 15/14
+(2, 2, 2, 2) E 2 f* 96/55 drift 6/11
+players 4 states 155
+players 5 states 197
+players 6 states 227
+players 7 states 246
+players 8 states 258
+four-player drift grid 715
+(1, 1, 30, 30) 6/5
+(2, 2, 30, 30) 6967782/5446555
+(1, 102, 102, 102) 762252855/482211014
+rejected E(2,2,2,2) = 9/4
+rejected E always <= f*
+rejected E always >= f*
+rejected drift >= 63/110
+rejected drift <= 3/2

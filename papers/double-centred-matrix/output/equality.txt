@@ -1,0 +1,6 @@
+four-point cases 693 counts K1 K2 K3 K4 mixed 25 25 3 1 5
+rejected (1, 0, 0, 0) K2
+rejected (0, 0, 4, 0) K1
+rejected (0, 0, 1, 0) mixed
+rejected (0, 0, 0, 1) K4
+Ky Fan tests 97698 equalities 3618

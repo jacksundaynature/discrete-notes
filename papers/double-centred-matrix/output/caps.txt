@@ -1,0 +1,4 @@
+integer caps 21344 all accepted 19041 some but not all 1791
+nonunique cases 9172 without a nonempty sufficient cap 414
+core (4, 2) radius 2, scaled costs 20 24
+core (3, 2) radius 2, scaled costs 6 7
