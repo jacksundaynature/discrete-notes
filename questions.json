@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-288",
+  "title": "The area of the planar relative wet part",
+  "status": "partial result",
+  "arxiv": [
+   "2509.11702"
+  ],
+  "result": "[2509.11702v1](https://arxiv.org/abs/2509.11702v1). Fodor and Papvári proposed an expansion for the area cut off by translates of a convex body. The planar relative wet area has an expansion in powers of the cube root of the cut area under a strict curvature gap and in integer powers for coincident bodies. For the unit disk the fourth coefficient is −π/192. With six continuous derivatives and positive curvature, mixed contact can force a remainder at least of order δ log(1/δ) after the leading term, ruling out the proposed expansion. The random-polygon comparison uses additional geometric data. The report leaves recovery from the random coefficients alone open.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/relative-wet-area/",
+  "source": "papers/relative-wet-area/paper.md"
+ },
+ {
+  "report": "AMR-2026-287",
+  "title": "Strict increase of Jacobi Widom factors in the inner disk",
+  "status": "answered",
+  "arxiv": [
+   "2409.02623"
+  ],
+  "result": "[2409.02623v1](https://arxiv.org/abs/2409.02623v1). The report proves Christiansen and Rubin’s Conjecture 5.2(1). Jacobi Widom factors increase strictly from degree zero to their known limit throughout the closed disk of squared radius 1/8 centered at (1/4, 1/4), except at the four classical weights. At those weights the positive-degree factors are constant.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/jacobi-widom-factors/",
+  "source": "papers/jacobi-widom-factors/paper.md"
+ },
+ {
   "report": "AMR-2026-286",
   "title": "Sharp third-moment stability for Rademacher sums",
   "status": "answered",
