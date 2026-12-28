@@ -1,0 +1,9 @@
+mask 0: 1
+mask 1: 37
+mask 2: 266
+mask 3: 1213
+mask 4: 7093
+mask 5: 0
+mask 6: 111263
+mask 7: 139314
+n=9 inputs=261080 pass2=142755 zero3_among_pass2=38 unresolved=0 pass3=253977 fallback=478220

@@ -1,0 +1,3 @@
+Clique cases admitting augmentation: 14651
+Multipartite: 123 common-neighbor bound: 58
+All cases passing either local test violate the second screen.

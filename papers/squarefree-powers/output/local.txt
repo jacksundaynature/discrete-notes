@@ -1,0 +1,5 @@
+Augmenting pairs with essential neighbors: 784
+Meet a local condition: 32 disconnected among them: 32
+Order, all, connected: 9 274668 261080
+Order, all, connected: 10 12005168 11716571
+Join supports at or above threshold through order 12: 10935

@@ -1,0 +1,4 @@
+squares 48 boards 40
+labelled 1128960 supports 127680 127680
+minimum support 27
+pairs 1920 exceptional strip pairs 3868 full pairs 275952 residual 0

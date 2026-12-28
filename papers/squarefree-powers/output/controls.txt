@@ -1,0 +1,3 @@
+Five disjoint edges: screens 2,3,4 rejected
+Complete graph: powers 2,3,4 accepted
+Complement of crown: screen 2 passed, power 2 rejected, power 3 accepted

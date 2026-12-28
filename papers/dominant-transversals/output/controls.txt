@@ -1,0 +1,7 @@
+Source (17), left: 3 transversals, all dominant
+subsquare 4 disjoint from diagonal 0
+subsquare 5 disjoint from diagonal 2112
+binary order 7: dominant diagonals among 64 2
+binary order 15, lift counts 128 128 128 128 128 128 128
+binary order 15, lift counts 128 128 128 128 128 128 128
+binary order 15, lift counts 128 0 0 0 0 0 0
