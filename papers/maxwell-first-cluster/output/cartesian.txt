@@ -1,0 +1,2 @@
+37639/10000 degrees 1 to 6 and mixed 1+2+3+4 matched, both controls rejected
+941/250 degrees 1 to 6 and mixed 1+2+3+4 matched, both controls rejected

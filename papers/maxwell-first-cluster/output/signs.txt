@@ -1,0 +1,11 @@
+k bracket 2.743707 2.743708, reversed sign rejected
+c in 3.7639 3.764
+r2 in 1.7639 1.764
+r3 in 3.089 3.091
+r4 in 4.27 4.28
+A in 0.434 0.436
+C1,2 in 3.954 3.957
+C2,2 in 3.519 3.522
+C3,2 in 3.084 3.087
+Cj,3 in 0.112 0.120
+Tail inequality verified at n=4. Rotation and splitting controls rejected.

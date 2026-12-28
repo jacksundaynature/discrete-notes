@@ -1,0 +1,13 @@
+certified samples 380
+rejected constant in sector one at boundary
+rejected negative trial at positivity
+rejected zero trial at positivity
+rejected wide interval at left
+rejected swapped enclosures at left
+sector 0 field /100 545 546 energy ratio /1000 497 501
+sector 1 field /100 854 855 energy ratio /1000 551 554
+sector 2 field /100 1139 1141 energy ratio /1000 574 577
+sector 3 field /100 1411 1413 energy ratio /1000 587 590
+sector 4 field /100 1674 1676 energy ratio /1000 596 598
+decreasing gap cells 270 negative gap cells 36
+oscillator integral -31120809/26214400 rejected 0.581 with same trial
