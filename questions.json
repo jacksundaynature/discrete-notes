@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-329",
+  "title": "The first Maxwell eigenvalue increases along a convex deformation of the ball",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2607.26983"
+  ],
+  "result": "[2607.26983v2](https://arxiv.org/abs/2607.26983v2). A degree-six radial deformation of the unit ball in three dimensions increases the first Maxwell eigenvalue with electric boundary conditions by more than t²/4 for every nonzero t of magnitude at most 10⁻⁵⁰. The domains are smooth and strictly convex. The same bound holds after rescaling to the volume or the surface area of the ball. This disproves both parts of Conjecture 1.6. Lamberti, Provenzano and Sempio used nonconvex domains. Lamberti and Zaccaron’s first variation vanishes in this direction. Henrot, Mazari-Fouquer, Privat and Stantejsky study the perimeter–eigenvalue product.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/maxwell-ball/",
+  "source": "papers/maxwell-ball/paper.md"
+ },
+ {
   "report": "AMR-2026-328",
   "title": "Localized magnetic fields and the sharp half-flux threshold",
   "status": "answered (counterexample)",
