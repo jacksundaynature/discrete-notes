@@ -1,0 +1,5 @@
+Zero shifts, phase remainders, pi and logarithms passed
+Weight bounds passed on 228 closed parameter intervals and by beta estimates
+Both negative-error ranges passed, including the amplitude cost
+Positive-error mode count and final minimum passed
+Rejected clipped cosine, perturbed quadratic and reduced log allowance

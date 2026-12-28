@@ -1,0 +1,9 @@
+Floor in units of 1e-10, each upper endpoint is one unit higher
+alpha Q c w1 w2
+-0.49 3.1557652641 0.5839828323 0.7651963587 0.0957821985
+First-mode signed error at x=49/25: -0.7860444264
+-0.40 3.2825455860 0.5375029207 0.7602422272 0.0967200171
+-0.30 3.4218901538 0.4916485746 0.7550847285 0.0976291023
+-0.272 3.4606399853 0.4797720974 0.7537006665 0.0978612444
+Eight reversed projection signs rejected
+First mode plus absolute tail allowance exceeds one at the test point
