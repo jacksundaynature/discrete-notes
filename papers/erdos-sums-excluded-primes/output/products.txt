@@ -1,0 +1,4 @@
+Euler coefficients: 960 pure-power omissions rejected: 432
+Critical products: 32 unit multipliers rejected: 30
+Harmonic comparison: reversed signs rejected: 380
+Exponential certificate: degree 20 passes, degree 8 insufficient.

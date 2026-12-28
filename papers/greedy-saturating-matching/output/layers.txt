@@ -1,0 +1,9 @@
+n 1 orbits 2 costs 0..3 [1, 1, 0, 0]
+n 2 orbits 5 costs 0..3 [1, 3, 1, 0]
+n 3 orbits 21 costs 0..3 [1, 12, 8, 0]
+n 4 orbits 401 costs 0..3 [1, 56, 342, 2]
+1 1 equal 4 strict 0
+1 2 equal 6 strict 4
+1 3 equal 29 strict 13
+2 2 equal 12 strict 13
+Rejected cost 3 on the three-cube despite target-only feasibility.

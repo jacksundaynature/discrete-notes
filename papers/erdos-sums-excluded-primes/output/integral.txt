@@ -1,0 +1,7 @@
+k floor(3*2^k - scaled_model) upper_degree
+8 16 32
+16 71 64
+32 341 128
+64 1592 256
+128 7065 512
+All 5 reversed remainder signs rejected.

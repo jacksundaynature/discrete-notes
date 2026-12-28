@@ -1,0 +1,5 @@
+15 rows, cost 3, accepted
+rejected unused cheaper singleton
+rejected reused row
+rejected duplicate sample
+rejected missing vertex
