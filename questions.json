@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-298",
+  "title": "Maximum weight of strongly identity-forcing matrices in two ranges",
+  "status": "partial result",
+  "arxiv": [
+   "2510.27076"
+  ],
+  "result": "[2510.27076v1](https://arxiv.org/abs/2510.27076v1). Cao and Tsai conjecture that the maximum number of ones in an n by n binary matrix where each one lies in an ordered k by k identity is k + t² + 3t, where t = n − k and n ≥ k ≥ 3. The report proves the formula for k ≤ 5, t ≤ 3 or 2t ≥ k(k − 2). The source gives the construction and the case k = 3. The cases k ≥ 6 with 4 ≤ t < k(k − 2)/2 remain open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/identity-forcing-matrices/",
+  "source": "papers/identity-forcing-matrices/paper.md"
+ },
+ {
+  "report": "AMR-2026-297",
+  "title": "Trees with prescribed integer Laplacian spectral radius and maximum degree",
+  "status": "answered",
+  "arxiv": [
+   "2604.09972"
+  ],
+  "result": "[2604.09972v4](https://arxiv.org/abs/2604.09972v4). Dong and Zhang ask whether every integer a ≥ 4 and integer r with a + 2 − 2√a < r ≤ a − 1 occur as the Laplacian spectral radius and maximum degree of a tree. The report answers yes for every pair. Dong and Zhang proved the square case in Theorem 1.5. The construction uses their branch recursion and intervals of integer labels.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/integer-laplacian-trees/",
+  "source": "papers/integer-laplacian-trees/paper.md"
+ },
+ {
   "report": "AMR-2026-296",
   "title": "Linearity of higher squarefree powers by vertex deletion",
   "status": "partial result",
