@@ -1,0 +1,9 @@
+verified angle
+verified radius
+verified auxiliary
+verified numerator
+verified transport
+verified derivative
+verified critical derivative
+verified angle change
+verified slope change
