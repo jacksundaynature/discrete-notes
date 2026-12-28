@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-315",
+  "title": "How often is Pathak's character invariant negative?",
+  "status": "answered",
+  "arxiv": [
+   "2610.18065"
+  ],
+  "result": "[2610.18065v1](https://arxiv.org/abs/2610.18065v1). The limiting proportion of negative invariants lies in [0.022644151, 0.023965200] for odd primitive real characters ordered by conductor and in [0.001349855, 0.001404485] for even imprimitive real nonprincipal characters counted at each modulus. The report gives a finite approximation with an explicit error bound for each limit. The second limit exceeds twice the observed proportion through modulus one million. Pathak gives the finite proportions. AMR-2026-284 addresses degree thresholds. Granville and Soundararajan study the distribution of quadratic L-values at one. The report treats the joint distribution with the correction term.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/negative-character-densities/",
+  "source": "papers/negative-character-densities/paper.md"
+ },
+ {
+  "report": "AMR-2026-314",
+  "title": "Sharp Turán cutoffs for partitions by crank parity",
+  "status": "partial result",
+  "arxiv": [
+   "2307.02013"
+  ],
+  "result": "[2307.02013v2](https://arxiv.org/abs/2307.02013v2). For partitions with even and odd crank, the report gives the least shifts from which all Jensen polynomials of each degree 2 through 20 have only real zeros. In degree four the shifts are 372 and 371. The inequality indices are one higher. For every degree d ≥ 2 the report gives a finite rule for the exact minimum, with an upper bound of 16,000,000 times d to the sixth power. A simple formula for the last failure remains open here. Dong and Ji give the cutoffs in degrees two and three. Larson and Wagner study ordinary partitions, as does Dominik M. B. The overlap reviewer could only check the metadata of the citing paper by Dou, Wang, Zhang and Zhong.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/crank-parity-cutoffs/",
+  "source": "papers/crank-parity-cutoffs/paper.md"
+ },
+ {
   "report": "AMR-2026-313",
   "title": "Secondary terms after cancellation in shifted products",
   "status": "answered",
