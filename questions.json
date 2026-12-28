@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-309",
+  "title": "Exact metric dimension throttling on paths and cycles",
+  "status": "answered",
+  "arxiv": [
+   "2510.00530"
+  ],
+  "result": "[2510.00530v1](https://arxiv.org/abs/2510.00530v1). For paths and cycles the report gives exact standard, edge and mixed metric dimension throttling numbers for both minimum radii, zero and one. This answers the path and cycle question in §8 of the preprint by Brimkov et al. The journal definitions allow radius zero. Tillquist, Frongillo and Lladser and Geneson and Yi give the positive-radius vertex formulas at fixed radius. Brimkov et al. give the gap bounds used for edge and mixed resolution. The edge capacity allows only one unseen edge in total.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/path-cycle-throttling/",
+  "source": "papers/path-cycle-throttling/paper.md"
+ },
+ {
+  "report": "AMR-2026-308",
+  "title": "Counting admissible products at depth k",
+  "status": "partial result",
+  "arxiv": [
+   "2611.21013"
+  ],
+  "result": "[2611.21013v1](https://arxiv.org/abs/2611.21013v1). At depth k in the Webster–Webster search tree, admissible products have the same exponential rate as unrestricted square-free products for every fixed positive excess β. For a fixed conflict-free set D of prescribed odd primes, let L be the sum of log((p − 1)/(p − 2)) over p in D. The rate is c(β − L) above L and the count is eventually zero at or below L. The rate over the whole tree remains open here. Webster and Webster give the unrestricted rate and the fixed-divisor density. Their lower-bound construction eventually includes both 2 and 3.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/admissible-depth-k-products/",
+  "source": "papers/admissible-depth-k-products/paper.md"
+ },
+ {
   "report": "AMR-2026-307",
   "title": "At most six Fibonacci numbers in an MSTD set with exactly three wildcards",
   "status": "answered",
