@@ -1,0 +1,8 @@
+length 1 distinct moment vectors 7
+length 2 distinct moment vectors 28
+length 3 distinct moment vectors 84
+length 4 distinct moment vectors 210
+length 5 distinct moment vectors 462
+First isolation and second isolation for r=0,1,4 passed. Shortened annihilators failed.
+Residual at zero with the extra z factor: 32/9
+First two power sums failed to distinguish the control triples.

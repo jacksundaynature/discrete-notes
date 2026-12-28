@@ -1,0 +1,11 @@
+84 phase lists, coherent 7
+block 0 determinant -1279071129600
+block 37 determinant 906060428553314304
+block 1200 determinant -68029353376302593444104857600
+primitive directions 80 primes 5 7 11 13
+common-root triples 1685
+signed floor reductions 4800
+quadratic columns 41704167500
+smooth counts and maximum 2500 3900 4063 4087 4096 631
+smooth counts and maximum 2501 3887 4069 4090 4096 509
+smooth counts and maximum 1 5 54 192 1588 23691823

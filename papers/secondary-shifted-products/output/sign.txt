@@ -1,0 +1,5 @@
+p(4098) = 7206972143688712227378764160255135734335191771187049196412983385759
+negative, zero, positive: 57 0 4039
+Rejected positivity from 113 and negativity at 115.
+error majorant 28617/31 lower bound 243/512
+Rejected the same positivity test with error constant 5000.

@@ -1,0 +1,9 @@
+N 1 degree 7 values of y 8 OK
+N 2 degree 7 values of y 8 OK
+N 3 degree 10 values of y 11 OK
+N 4 degree 13 values of y 14 OK
+N 5 degree 16 values of y 17 OK
+N 6 degree 19 values of y 20 OK
+N 7 degree 22 values of y 23 OK
+N 8 degree 25 values of y 26 OK
+Rejected missing fourth moment, quadratic-only leading orders and missing linear term.
