@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-307",
+  "title": "At most six Fibonacci numbers in an MSTD set with exactly three wildcards",
+  "status": "answered",
+  "arxiv": [
+   "2612.25432"
+  ],
+  "result": "[2612.25432v1](https://arxiv.org/abs/2612.25432v1). A finite set of integers with more sums than differences and exactly three non-Fibonacci elements contains at most six distinct Fibonacci numbers. Six is attained, counting zero as Fibonacci and 1 once. This settles the first part of Chu’s Question 3.4. Marica published the witness in 1969. Issue 45231 gives the same example and reports preliminary exclusions at core sizes 11 and 12. Zhu and vzhu08-math-results address growth and leave exact finite values open.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fibonacci-three-wildcards/",
+  "source": "papers/fibonacci-three-wildcards/paper.md"
+ },
+ {
+  "report": "AMR-2026-306",
+  "title": "Nonvanishing and row bounds for the edge ideals of generalized Andrásfai graphs with the exterior cycle removed",
+  "status": "partial result",
+  "arxiv": [
+   "2605.11320"
+  ],
+  "result": "[2605.11320v1](https://arxiv.org/abs/2605.11320v1). For generalized Andrásfai graphs with the exterior cycle removed, every predicted Betti position of the edge ideal is nonzero over every field. With m = k − 1, n = tm + 2 and r = j − 1 between 1 and t, row j has exactly the sizes 2r through rm if n > r(4m − 6), r = t or k ≤ 4. In general a nonzero entry in column i of such a row satisfies i + j ≤ rm + m − 1. The sharp cutoff for the remaining intermediate rows stays open here. The nonvanishings follow by extending the matching of Asensio, García-Marco and Gimenez using their fold. The cover lemma follows from Dao and Schweig’s edgewise-domination theorem.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/andrasfai-betti-support/",
+  "source": "papers/andrasfai-betti-support/paper.md"
+ },
+ {
   "report": "AMR-2026-305",
   "title": "Line counts in association schemes containing a Latin square graph",
   "status": "answered",
