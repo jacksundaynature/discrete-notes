@@ -1,0 +1,5 @@
+grid, positive differences, sum, first u and t differences
+342144 16533 328559878248 96 2592
+Linear perturbation detected
+ordinary terms, sum, quadratic coefficients
+15230 30003872 32 32

@@ -1,0 +1,20 @@
+group n m M1 M2 D
+S3 2 0 0 0 0
+S4 4 2 6 4 4
+S4 x C2 8 12 88 164 256
+S4 x C2 twice the gap 512
+S4 controls rejected: central vertex and fixed representatives
+S5 6 5 22 24 34
+S6 10 17 146 309 608
+S3^1 2 0 0 0 0
+S3^2 8 12 80 128 64
+S3^3 26 132 3024 16896 40128
+S3^4 80 1080 68000 1042880 9990400
+D8^1 3 0 0 0 0
+D8^2 21 78 1344 5640 13608
+D8^3 117 2403 235548 5627880 92440116
+three-degrees degree histogram [(1, 16), (15, 24), (31, 8)]
+three-degrees 48 312 13104 135096 2396160
+mixed-lines degree histogram [(0, 4), (7, 16), (9, 2), (17, 8)]
+mixed-lines 30 133 3258 19413 149076
+negative-control 9 8 42 37 -3

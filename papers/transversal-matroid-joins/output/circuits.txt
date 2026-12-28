@@ -1,0 +1,10 @@
+local circuits and minimum weight 90 0
+global mask, circuits, minimum weight 1 60466176 1
+global mask, circuits, minimum weight 2 60466176 1
+global mask, circuits, minimum weight 3 47158953820 2
+global mask, circuits, minimum weight 4 60466176 1
+global mask, circuits, minimum weight 5 47158953820 2
+global mask, circuits, minimum weight 6 47158953820 2
+global mask, circuits, minimum weight 7 10358999799885 3
+extra pair rejected, minimum weight -1
+one-block comparison passed for all seven nonempty masks

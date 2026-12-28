@@ -1,0 +1,2 @@
+ordered products, strict, equality 22500 22436 64
+binary spaces, zero radical, strict, mixed 2824 2669 2500 630

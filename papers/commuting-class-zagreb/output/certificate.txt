@@ -1,0 +1,4 @@
+terms, sum, minimum, [u^2], [t^2]
+15230 30003872 1 32 32
+degrees 3 6 5 5 5 5 1 1
+Negative coefficient rejected
