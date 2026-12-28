@@ -1,0 +1,6 @@
+n alphabet inputs contact_inputs gaps gaps_with_higher_block_maximum
+12 2 4094 4094 9217 0
+9 3 19170 4758 8961 1669
+7 4 14196 1780 2449 482
+P13 single radii rejected (117 pairs), mixed witness accepted
+P16 endpoint 8 < 65/8 gap loss 1972/195
