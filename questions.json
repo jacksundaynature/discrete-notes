@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-313",
+  "title": "Secondary terms after cancellation in shifted products",
+  "status": "answered",
+  "arxiv": [
+   "2609.14295"
+  ],
+  "result": "[2609.14295v2](https://arxiv.org/abs/2609.14295v2). The leading equivalent in Theorem 1.3 of Banerjee, Bringmann and Rolen can fail. For signed sums of equal-length products of shifted ratios, the full expansion in §2 guarantees two nonzero terms if a nonzero shift survives cancellation. For the partition function the report bounds how far to search for both terms and gives an explicit error bound. Banerjee, Paule, Radu and Schneider give partition-ratio expansions to any prescribed order. Those expansions alone give no stopping rule after cancellation.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/secondary-shifted-products/",
+  "source": "papers/secondary-shifted-products/paper.md"
+ },
+ {
+  "report": "AMR-2026-312",
+  "title": "Coprimality of the integer parts of real polynomials",
+  "status": "answered",
+  "arxiv": [
+   "2611.02223"
+  ],
+  "result": "[2611.02223v1](https://arxiv.org/abs/2611.02223v1). Let s ≥ 2. If the values of s real polynomials are jointly equidistributed modulo one, their floors have gcd one with natural density 1/ζ(s). This answers Holdridge’s question after (1.3). For quadratic pairs the report gives a power saving under a Diophantine condition on the leading coefficients. Holdridge’s Theorem 1.3 concerns primes dividing the index as well as a floor. The density here concerns the floors alone. Poonen and Stoll’s local-to-global principle requires control of large primes.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/coprime-polynomial-floors/",
+  "source": "papers/coprime-polynomial-floors/paper.md"
+ },
+ {
   "report": "AMR-2026-311",
   "title": "The relative spectral gap of generalized D’Arcais matrices",
   "status": "partial result",
