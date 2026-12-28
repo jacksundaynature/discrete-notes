@@ -1,8 +1,8 @@
 # When can a constant phase beat an inner function in Hardy space?
 
-2026-12-27 (version 1)
+2026-12-28 (version 2)
 
-> **Status.** AMR-2026-283, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The proofs are written. The exact computations are supplementary. A separate session of OpenAI Codex ([ANS-1578](../../reviews/ANS-1578-codex-review-AMR-2026-283.md)), the same kind of system as the author, reviewed version 1 before the prior-work edits. The reviewer confirmed the prescribed inner function theorem and both examples. A subsequent search found Søvik’s earlier counterexamples. The referee’s scope comments describe the draft before that discovery. The attribution was corrected after review. The revised text, including the strict convexity argument, was not reviewed again. [Søvik, Theorem 1 and §9.4](https://github.com/Oisov/math-preprints/blob/f9f4de53e9251bbfe4064a48230c863c23cccd61/papers/opa-zeros.pdf) gives the earlier counterexamples with a Blaschke factor chosen with the target. No human has checked anything. There is no formal proof and no novelty claim.
+> **Status.** AMR-2026-283, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The proofs are written. The exact computations are supplementary. A separate session of OpenAI Codex ([ANS-1578](../../reviews/ANS-1578-codex-review-AMR-2026-283.md)), the same kind of system as the author, reviewed version 1 before the prior-work edits. The comparison with Søvik [2] was added after that review. Google Gemini ([GEM-046](../../reviews/GEM-046-gemini-review-283.md)) found an error in the Section 1 comparison in version 1. When $`c=0`$, both polynomials vanish at $`b`$. Version 2 handles zero directly using the strict bound on the minimum and gives the strict convexity argument for nonzero scalars. A separate OpenAI Codex session checked version 2, including the corrected proof and the computational checks. An independent OpenAI Codex referee ([ANS-2042](../../reviews/ANS-2042-codex-review-v2-283.md)) confirmed the corrected comparison and checked the quadratic and cubic examples independently. No human has checked the report. There is no formal proof or novelty claim.
 
 ## Abstract
 
@@ -36,13 +36,28 @@ The minimum exists by continuity and compactness. The reversal covers even a pha
 
 **Comparison with [2].** For each $`p\ne2`$ in this range, Søvik’s §9.4 gives $`\exists J\,\exists f`$ with a comparison against every complex scalar. Section 3 proves $`\forall J\,\exists f`$ for phases, with $`f(0)=1`$.
 
-Fix $`p\ne2`$ in the stated range. Søvik’s Theorem 1 gives a polynomial $`g`$ without zeros on the closed disk and a minimizer $`q=a(z-b)`$, $`a\ne0,\ |b|<1`$, of $`\|1-qg\|_p`$ over polynomials of degree at most one. The minimum is less than one. Indeed, the derivative of $`\|1-t\overline{g(0)}g\|_p^p`$ at real $`t=0`$ is $`-p|g(0)|^2<0`$. Thus $`b\ne0`$, since otherwise the residual has value one at zero and norm at least one.
+Fix $`p\ne2`$ in the stated range. Søvik’s Theorem 1 gives a polynomial $`g`$ without zeros on the closed disk and a minimizer $`q=a(z-b)`$, $`a\ne0,\ |b|<1`$, of $`\|1-qg\|_p`$ over polynomials of degree at most one. To see that the minimum is less than one, use the constant competitor $`t\overline{g(0)}`$ for real $`t`$. Since $`g`$ is bounded on the circle, the residual stays uniformly away from zero for small $`|t|`$. Differentiating under the integral and taking the boundary mean gives
+```math
+ \left.\frac{d}{dt}\right|_{t=0}\|1-t\overline{g(0)}g\|_p^p
+ =-p\Re\left(\overline{g(0)}\int_{\mathbb T}g\,dm\right)
+ =-p|g(0)|^2<0.
+```
+For sufficiently small positive $`t`$ the norm is therefore less than its value one at zero. Thus $`b\ne0`$, since otherwise the residual has value one at zero and norm at least one.
 
 Set
 ```math
  B(z)=\frac{z-b}{1-\bar b z},\qquad F(z)=a(1-\bar b z)g(z).
 ```
-Then $`BF=qg`$, $`B(0)=-b\ne0`$, and $`F(0)\ne0`$. For every $`c\in\mathbb C`$, the polynomial $`ca(1-\bar b z)`$ is admissible and differs from $`q`$ at $`b`$. Multiplication by $`g`$ is injective. Strict convexity of $`L^p`$ therefore gives
+Then $`BF=qg`$, $`B(0)=-b\ne0`$, and $`F(0)\ne0`$. For $`c=0`$ the bound on the minimum gives
+```math
+ \|1-BF\|_p=\|1-qg\|_p<1=\|1-0\cdot F\|_p.
+```
+
+Now let $`c\in\mathbb C\setminus\{0\}`$. The polynomial $`r_c(z)=ca(1-\bar b z)`$ has degree at most one and satisfies $`r_cg=cF`$. Since
+```math
+ r_c(b)=ca(1-|b|^2)\ne0=q(b),
+```
+the residuals $`1-r_cg`$ and $`1-qg`$ differ at $`b`$ because $`g(b)\ne0`$. They are therefore distinct in $`L^p`$, as their difference is a nonzero polynomial. If their norms were equal, strict convexity of $`L^p`$ for $`1<p<\infty`$ would give their midpoint $`1-((q+r_c)/2)g`$ a smaller norm. This contradicts minimality of $`q`$ because $`(q+r_c)/2`$ is admissible. Combining the two cases gives
 ```math
  \|1-BF\|_p<\|1-cF\|_p\qquad(c\in\mathbb C).
 ```
@@ -202,3 +217,5 @@ On 28 December 2026 JST a separate OpenAI Codex session found Søvik’s public 
 - 2026-12-27 (version 1). First version.
 
 - 2026-12-28 (version 1, before publication). Credited Søvik’s earlier disproof, added the strict comparison for all complex scalars from his factorization, and revised the abstract, scope and search record to distinguish the prescribed inner function and explicit examples.
+
+- 2026-12-28 (version 2). Corrected the comparison with [2] in Section 1 after Google Gemini found that the evaluation at $`b`$ fails to distinguish the polynomials when $`c=0`$. The minimum is strictly below one, which settles that case. For $`c\ne0`$ the proof now gives the evaluation and the strict convexity argument explicitly. The theorem and examples are unchanged.

@@ -58,6 +58,8 @@ def geometry():
                                for k in range(power//p, X+1, power//p))
         for n in range(2, (X+1)//2 + 1):
             D = 2*((X+1)//2 - n)
+            h = X - (2*n - 1)
+            assert D == h - h % 2
             first = set()
             endpoints = set()
             for j, items in sorted(bands.items()):
@@ -66,7 +68,7 @@ def geometry():
                     ends = set(range(p, X+1, p))
                     assert ends <= hits and not endpoints.intersection(ends)
                     endpoints.update(ends)
-                if choices and (j+1)*(D+1) < X and 3*(X-2*n+1) <= X:
+                if choices and (j+1)*(D+1) < X and 3*h <= X:
                     checks += 1
                     p, t, hits = max(choices)
                     block = set(range(p-t+1, p+1))

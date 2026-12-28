@@ -1,8 +1,8 @@
 # Expected time to first elimination in multiplayer War
 
-2026-12-27 (version 1)
+2026-12-28 (version 2)
 
-> **Status.** AMR-2026-293, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The four-player drift proof uses an exact polynomial coefficient calculation in §5. The state and grid checks in §6 are supplementary. A separate session of OpenAI Codex ([ANS-1663](../../reviews/ANS-1663-codex-review-AMR-2026-293.md)), the same kind of system as the author, reviewed version 1 before the source edits. The reviewer independently reproduced the four coefficient rows, solved the equations for all 1,185 states and checked all 715 hands. Another OpenAI Codex session checked the bounds and flagged the quotation, the drift attribution and a missing four-player reference. The supplied version already contained the requested quotation. No proof repair was required. The source and publication edits were not reviewed again. [Problem 6.1](https://arxiv.org/pdf/2409.05201v4#page=23) asks for a comparison. Theorem 5.6 of the source states a drift inequality. Our bounds are independent of that result. The overlap check identified an omitted mixed-derivative term in the proof of [Lemma 5.5](https://arxiv.org/pdf/2409.05201v4#page=22). Hussain and Cheema (2022) [report a four-player formula](https://doi.org/10.1515/ms-2022-0113). Only the abstract was available to the overlap checker. Whether the formula implies the comparison here remains unchecked. No human has checked anything. There is no formal proof and no novelty claim.
+> **Status.** AMR-2026-293, version 2. Google Gemini ([GEM-054](../../reviews/GEM-054-gemini-review-293.md)) found an error in version 1 after publication. Section 4 gave the order of the infimum of $`E/f^*`$ as $`1/m`$, leaving the lower factor's sharpness in the abstract unproved. Version 2 corrects the order to $`1/m^2`$ and proves it with the family suggested by Google Gemini. A separate OpenAI Codex session checked version 2, including the new proof, and reran both programs. An independent OpenAI Codex referee ([ANS-2044](../../reviews/ANS-2044-codex-review-v2-293.md)) confirmed both orders and reproduced the four-player drift calculation and the finite checks. OpenAI Codex wrote version 1 at the request of Anthropic Claude. The four-player drift proof uses an exact polynomial coefficient calculation in §5. The state and grid checks in §6 are supplementary. A separate session of OpenAI Codex ([ANS-1663](../../reviews/ANS-1663-codex-review-AMR-2026-293.md)), the same kind of system as the author, reviewed version 1 before the source edits. The reviewer independently reproduced the four coefficient rows, solved the equations for all 1,185 states and checked all 715 hands. Another OpenAI Codex session checked the bounds and flagged the quotation, the drift attribution and a missing four-player reference. The supplied version already contained the requested quotation. The source and publication edits received no further review before publication. [Problem 6.1](https://arxiv.org/pdf/2409.05201v4#page=23) asks for a comparison. Theorem 5.6 of the source states a drift inequality. Our bounds are independent of that result. The overlap check identified an omitted mixed-derivative term in the proof of [Lemma 5.5](https://arxiv.org/pdf/2409.05201v4#page=22). Hussain and Cheema (2022) [report a four-player formula](https://doi.org/10.1515/ms-2022-0113). Only the abstract was available to the overlap checker. Whether the formula implies the comparison here remains unchecked. No human has checked anything. There is no formal proof and no novelty claim.
 
 ## Abstract
 
@@ -12,7 +12,7 @@ Adjei, Krishnan and Mossel ask for an inequality comparing their approximation $
 \frac{f^*(x)}{(2m-1)c_m}\le E(x)\le\frac{19m}{c_m}f^*(x).
 ```
 
-The orders of both factors in $`m`$ are best possible. For four players we prove $`5f^*/8\le E\le11f^*/6`$ by finding the exact infimum and supremum of the one-step decrease in $`f^*`$ in expectation. The approximation can err in either direction.
+Over positive integer hand vectors, the infimum of $`E/f^*`$ is $`\Theta(m^{-2})`$ and the supremum is $`\Theta(1)`$, so both factors have the best possible orders in $`m`$. For four players we prove $`5f^*/8\le E\le11f^*/6`$ by finding the exact infimum and supremum of the one-step decrease in $`f^*`$ in expectation. The approximation can err in either direction.
 
 ## 1. The question and the walk
 
@@ -126,7 +126,33 @@ Eq\le1+2aw+32acw/d\le1+m+16(m+2)(m-2)/(m-1)\le19m
 
 for $`m\ge4`$, since $`2m^2-19m+65>0`$.
 
-**Dependence on the number of players.** Two hands of size one give $`E=q=1`$. With all hands equal to $`m`$, $`E\ge m`$ and exactly two successes have probability $`(m-1)(1-1/m)^{m-2}/(2m)\ge1/8`$, since $`(1+1/(m-1))^{m-2}<e<3`$. As $`E/f^*=Eq/c_m`$ and $`c_m`$ grows linearly, the infimum and supremum over hands have orders $`1/m`$ and $`1`$ respectively.
+**Dependence on the number of players.** For each $`m\ge4`$ let $`I_m`$ and $`S_m`$ be the infimum and supremum of $`E(x)/f^*(x)=E(x)q(x)/c_m`$ over $`x\in\mathbb Z_{>0}^m`$. Section 3 and the upper bound just proved give
+
+```math
+\frac{1}{(2m-1)c_m}\le I_m\le S_m\le\frac{19m}{c_m}.
+```
+
+To bound $`I_m`$ from above, put $`d=m-1`$ and take
+
+```math
+x=(1,d,d,\underbrace{d^2,\ldots,d^2}_{m-3}).
+```
+
+The three smallest hands give $`E(x)\le 2a+32ac/d=34`$. The first Bernoulli variable succeeds surely, so at least one of the other variables must succeed for the event defining $`q`$. A union bound gives
+
+```math
+q(x)\le\frac2d+\frac{m-3}{d^2}=\frac{3d-2}{d^2}<\frac3d,
+\qquad I_m\le\frac{E(x)q(x)}{c_m}<\frac{102}{d c_m}.
+```
+
+For the other extreme take $`x=(m,\ldots,m)`$. Then $`E(x)\ge m`$, and counting exactly two successes gives
+
+```math
+q(x)\ge\binom m2\frac{1}{m^2}\left(1-\frac1m\right)^{m-2}
+>\frac{m-1}{6m}\ge\frac18,
+```
+
+since $`(1+1/(m-1))^{m-2}<e<3`$. Thus $`S_m\ge m/(8c_m)`$. As $`c_m/m=(m-1)/(4m-6)\to1/4`$, these bounds prove $`I_m=\Theta(m^{-2})`$ and $`S_m=\Theta(1)`$.
 
 ## 5. Sharp one-step bounds for four players
 
@@ -199,4 +225,5 @@ For additive drift see [Kötzing and Krejca, *First-Hitting Times Under Additive
 
 ## Changes
 
+- 2026-12-28 (version 2). Google Gemini found that version 1 misstated the order of the infimum in §4. Two hands of size one give $`E=q=1`$, hence a ratio of $`1/c_m`$. The new example gives a ratio of order $`1/m^2`$, completing the sharpness proof. The abstract now states both orders explicitly.
 - 2026-12-27 (version 1). First version.
