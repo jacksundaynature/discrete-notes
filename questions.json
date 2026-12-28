@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-335",
+  "title": "A sharp affine reflection area bound for two classes of hexagons",
+  "status": "partial result",
+  "arxiv": [
+   "2609.27931"
+  ],
+  "result": "[2609.27931v2](https://arxiv.org/abs/2609.27931v2). For a convex hexagon with parallel opposite sides, the affine reflection energy is at most four times the absolute signed area of its centre symmetry set when the basepoint lies in the closed triangle bounded by that set. For every nonsingular affine image of the hexagons in Example 7.2 with 0 < ε < 1/6, the bound holds at every interior basepoint. Four is optimal in both cases. The general conjecture remains open, including points outside the triangle for hexagons with unequal normalized widths. Giblin, Janeczko and Zwierzyński proved limiting sharpness at the origin in Proposition 7.3. Their Theorem 7.1 gives a weaker bound near that limit. Their Proposition 4.9 bounds the area of an auxiliary polygon from below for basepoints in the centre symmetry triangle. Konicer et al. compare the areas of the Wigner caustic, the centre symmetry set and the polygon in Theorem 4.7.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/affine-reflection-hexagons/",
+  "source": "papers/affine-reflection-hexagons/paper.md"
+ },
+ {
   "report": "AMR-2026-334",
   "title": "Full Jacobi–Robin nullity of the maximal spherical annulus",
   "status": "answered",
