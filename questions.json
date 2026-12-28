@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-284",
+  "title": "Effective thresholds for exceptional zeros of generalized Ramanujan polynomials",
+  "status": "answered",
+  "arxiv": [
+   "2610.18065"
+  ],
+  "result": "[2610.18065v1](https://arxiv.org/abs/2610.18065v1). For the exceptional zeros of generalized Ramanujan polynomials, the report gives an explicit arithmetic upper bound and an algorithm for the least index of the eventual zero count. Waldschmidt’s transcendence measure gives a stronger large-conductor estimate via a resultant. Pathak already reported 7,025 negative invariants among 303,968 primitive odd real characters through conductor one million. The report recomputes the totals and determines the least indices and last mismatches. The maximum least index in this range is 41,129 at conductor 899,563.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/ramanujan-zero-thresholds/",
+  "source": "papers/ramanujan-zero-thresholds/paper.md"
+ },
+ {
+  "report": "AMR-2026-283",
+  "title": "When can a constant phase beat an inner function in Hardy space?",
+  "status": "theorem",
+  "arxiv": [
+   "2511.08000"
+  ],
+  "result": "[2511.08000v2](https://arxiv.org/abs/2511.08000v2). Søvik gave counterexamples to Conjecture 4.3 for every p between 1 and infinity except 2, choosing the inner function with the target. For each prescribed nonconstant inner function, the phase comparison holds for every admissible function exactly at two. At every other exponent a bounded analytic function with value one at zero reverses it for every phase. One quadratic example works throughout [63/16, 65/16]. A cubic family works on both sides of two.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/hardy-phase-comparison/",
+  "source": "papers/hardy-phase-comparison/paper.md"
+ },
+ {
   "report": "AMR-2026-282",
   "title": "Direct products and elementary abelian central quotients in the Zagreb inequality for commuting conjugacy classes",
   "status": "partial result",
