@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-303",
+  "title": "Distance-two mutual visibility and domination in hypercubes",
+  "status": "partial result",
+  "arxiv": [
+   "2510.10284"
+  ],
+  "result": "[2510.10284v1](https://arxiv.org/abs/2510.10284v1). Does the distance-two mutual-visibility chromatic number of every hypercube equal its domination number? Equality holds at powers of two and their predecessors and through dimension eight. At optimum the possible numbers of classes outside all radius-one balls are 0, 1 or 3 in dimension five and 0 or 4 in dimension six. In dimension nine the chromatic number is between 59 and 62. Its exact value and the general question remain open here. Babu and coauthors give the domination upper bound and the class structure. The perfect-code cases follow by the Hamming construction and volume.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/hypercube-visibility/",
+  "source": "papers/hypercube-visibility/paper.md"
+ },
+ {
+  "report": "AMR-2026-302",
+  "title": "The minimum interface of a fault-free cube partition for five through 2n+1 boxes",
+  "status": "answered",
+  "arxiv": [
+   "2607.15894"
+  ],
+  "result": "[2607.15894v1](https://arxiv.org/abs/2607.15894v1). For a cube of integer side n ≥ 3 partitioned into k ≥ 2 boxes with positive integer side lengths and no fault plane, the internal interface area is at least 2n² + n + k − 6. Equality is attainable exactly for 5 ≤ k ≤ 2n + 1. No such partition exists with two to four boxes. Lago Gómez proved the six-box law and reported several small minima, including area 24 for eight boxes at side three. The report proves that value directly and refutes the suggested floating-area estimate.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/fault-free-cube-partitions/",
+  "source": "papers/fault-free-cube-partitions/paper.md"
+ },
+ {
   "report": "AMR-2026-301",
   "title": "Canonical join graphs with no extremal semidistributive realization",
   "status": "answered",
