@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-305",
+  "title": "Line counts in association schemes containing a Latin square graph",
+  "status": "answered",
+  "arxiv": [
+   "2604.06538"
+  ],
+  "result": "[2604.06538v2](https://arxiv.org/abs/2604.06538v2). If the graph of one Latin square is a whole relation of a symmetric association scheme, every strongly regular relation has Latin square type. Each other nonidentity relation of valency k gives each vertex exactly k/(n−1) neighbors on every row, column or symbol class missing it, where n is the order of the square. For orthogonal arrays with unrestricted numbers of coordinates, a strongly regular relation can fall outside Latin square type. Van Dam, Koolen and Xiong proved the lattice case and gave the 81-vertex scheme that supplies a five-coordinate counterexample. The family follows from the cyclotomic construction of van Dam and Muzychuk.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/latin-square-line-counts/",
+  "source": "papers/latin-square-line-counts/paper.md"
+ },
+ {
+  "report": "AMR-2026-304",
+  "title": "The Maker–Breaker resolving number of lexicographic products with even paths",
+  "status": "answered",
+  "arxiv": [
+   "2512.00813"
+  ],
+  "result": "[2512.00813v1](https://arxiv.org/abs/2512.00813v1). For every finite simple connected graph G of order m ≥ 2 and every integer ℓ ≥ 3, Resolver needs exactly mℓ moves on the lexicographic product of G with the path on 2ℓ vertices, whoever starts. Spoiler can force Resolver to take half of each path layer even when one vertex there is undominated. Savitha, Klavžar and James gave the upper bound and both exact lengths for the six-vertex path.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/even-path-resolving-game/",
+  "source": "papers/even-path-resolving-game/paper.md"
+ },
+ {
   "report": "AMR-2026-303",
   "title": "Distance-two mutual visibility and domination in hypercubes",
   "status": "partial result",
