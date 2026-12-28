@@ -1,0 +1,15 @@
+1.5 .65 .97 scaled half-period 28.04741547
+1.5 .65 .99 scaled half-period -27.16385693
+1 .15 .51 scaled half-period 422.5359275
+1 .15 .53 scaled half-period -481.2105872
+1 .05 .501 scaled half-period 157.0005971
+1 .05 .51 scaled half-period -1117.606265
+5 branch pairs and 5 energy derivatives agree
+rational band margins verified
+limiting coefficient 14.54485954001 integral at lambda=6 0.8437587514
+h 0.01 width / U^3 9.89359
+h 0.001 width / U^3 11.11656
+h 0.0001 width / U^3 11.72396
+h 1e-12 width / U^3 13.28877
+h 1e-40 width / U^3 14.06846
+all 13 negative controls rejected
