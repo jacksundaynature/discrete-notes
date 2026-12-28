@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-286",
+  "title": "Sharp third-moment stability for Rademacher sums",
+  "status": "answered",
+  "arxiv": [
+   "2608.17802"
+  ],
+  "result": "[2608.17802v1](https://arxiv.org/abs/2608.17802v1). Gao and Qian proved the sharp three-dimensional case and gave a lower bound for the dimension-free stability constant. The report proves their Conjecture 6.6 in every dimension. For a unit coefficient vector, the gap between the third absolute moments of the flat and given Rademacher sums is at least (5√3 − 6√2) times the sum of squared deviations of the squared coefficients from their mean. Equality holds exactly for flat absolute values and for signed permutations of (1, 1, 0)/√2 in dimension three.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/rademacher-third-moment/",
+  "source": "papers/rademacher-third-moment/paper.md"
+ },
+ {
+  "report": "AMR-2026-285",
+  "title": "Sharp bounds for normals to closed polygonal curves in three-space",
+  "status": "answered",
+  "arxiv": [
+   "2602.06645"
+  ],
+  "result": "[2602.06645v3](https://arxiv.org/abs/2602.06645v3). Panina and Siersma proved lower bounds of 8 and 10 for the maximum number of normals to generic nonplanar closed polygons and to knotted ones, respectively. Both bounds are sharp over the respective classes with more than four edges. The report gives unknots with 5–10 edges attaining 8 and trefoils with 6–11 edges attaining 10. For every larger edge count the report constructs unknots with at most 10 normals from any point and trefoils with at most 12. Sharpness at each larger count remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/polygonal-curve-normals/",
+  "source": "papers/polygonal-curve-normals/paper.md"
+ },
+ {
   "report": "AMR-2026-284",
   "title": "Effective thresholds for exceptional zeros of generalized Ramanujan polynomials",
   "status": "answered",
