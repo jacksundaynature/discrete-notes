@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-317",
+  "title": "Edge-dependent bounds for centered maximal variation on paths through eighteen vertices",
+  "status": "partial result",
+  "arxiv": [
+   "2603.12462"
+  ],
+  "result": "[2603.12462v1](https://arxiv.org/abs/2603.12462v1). For paths on 3 through 18 vertices the variation of the centered maximal function is bounded by a weighted sum of the absolute differences of the input magnitudes. At edge k the weight is 1 − 1/(1 + max(k, n − k)). The unrestricted centered conjecture for n > 18 remains unresolved here. Zeng used signed cuts on eleven vertices. Variation of centered maximal averages on paths and lines gives the sharp uniform constant and equality cases through eighteen. That draft, Sharp peak counts and A level-set bound for the variation of centered maximal averages cover the special classes in Theorem 2.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/edge-dependent-path-variation/",
+  "source": "papers/edge-dependent-path-variation/paper.md"
+ },
+ {
   "report": "AMR-2026-316",
   "title": "Uniform approximation by normalized Bessel functions below the Dai–Gorbachev–Tikhonov threshold",
   "status": "answered",
