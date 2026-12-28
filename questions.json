@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-326",
+  "title": "The first positive Steklov–Neumann eigenvalue of a disk with an eccentric circular hole",
+  "status": "answered",
+  "arxiv": [
+   "2412.17124"
+  ],
+  "result": "[2412.17124v1](https://arxiv.org/abs/2412.17124v1). For a circular hole of fixed radius in a disk, with zero normal derivative on the hole and the Steklov condition on the outer circle, the first positive eigenvalue decreases strictly as the distance between centers increases as long as the hole stays strictly inside the disk. Every positive eigenvalue has multiplicity exactly two. Basak, Paoli, Sannipoli and Verma compared each displacement with the concentric case. Diao and Zhang derived a related planar reflection formula for the two-sided Steklov problem. AMR-2026-325 compares two prescribed distances for nearly circular ellipses.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/eccentric-insulated-annulus/",
+  "source": "papers/eccentric-insulated-annulus/paper.md"
+ },
+ {
   "report": "AMR-2026-325",
   "title": "An ellipse with a moving insulated hole: a counterexample to vertical increase",
   "status": "answered (counterexample)",
