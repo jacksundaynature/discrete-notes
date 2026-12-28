@@ -1,0 +1,9 @@
+p=2  alpha=0  beta=0  degrees 0..12 passed, 13 wrong ratios rejected
+p=2  alpha=-1/2  beta=-1/2  degrees 0..12 passed, 13 wrong ratios rejected
+p=2  alpha=5/3  beta=-1/3  degrees 0..12 passed, 13 wrong ratios rejected
+p=2  alpha=-4/5  beta=-2/3  degrees 0..12 passed, 13 wrong ratios rejected
+p=2  alpha=1/3  beta=7/4  degrees 0..12 passed, 13 wrong ratios rejected
+n=  16  4^n J/n divided by (pi/2) = 1.07823817
+n=  64  4^n J/n divided by (pi/2) = 1.01953873
+n= 256  4^n J/n divided by (pi/2) = 1.00488329
+n=1024  4^n J/n divided by (pi/2) = 1.00122073

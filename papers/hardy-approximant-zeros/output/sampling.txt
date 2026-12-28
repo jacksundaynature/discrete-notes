@@ -1,0 +1,5 @@
+Numerical checks passed: p = 2 N = 1..24
+Numerical checks passed: p = 4 N = 1..24
+Numerical checks passed: p = 6 N = 1..24
+Numerical checks passed: p = 8 N = 1..24
+Uniform p=4 trial rejected for N=2..24

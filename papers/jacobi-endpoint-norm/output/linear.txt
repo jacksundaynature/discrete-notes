@@ -1,0 +1,8 @@
+p=1  J/I encloses 3/2  width < 10^-18  wrong numerator rejected
+p=11/10  J/I encloses 31/20  width < 10^-18  wrong numerator rejected
+p=3/2  J/I encloses 7/4  width < 10^-18  wrong numerator rejected
+p=2  J/I encloses 2  width < 10^-18  wrong numerator rejected
+p=7/3  J/I encloses 13/6  width < 10^-18  wrong numerator rejected
+p=4  J/I encloses 3  width < 10^-18  wrong numerator rejected
+p=13/2  J/I encloses 17/4  width < 10^-18  wrong numerator rejected
+p=4  n=1  16 times shifted trial integral = 83/24 < 9/2

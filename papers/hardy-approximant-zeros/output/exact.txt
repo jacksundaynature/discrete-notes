@@ -1,0 +1,4 @@
+Exact shift and derivative identities: N=1..32, p=2,4,6,8,10
+Hilbert optimum: 32 passed. Nonoptimal moment controls rejected: 155/155
+Quartic N=2: exact cubic reduction passed. Equal coefficients rejected
+Projection p=4: square checked to order 64. Wrong exponent defect = -48/125

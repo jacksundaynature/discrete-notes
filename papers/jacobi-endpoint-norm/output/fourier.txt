@@ -1,0 +1,10 @@
+p=2  degrees 1..20  moments, both integrals and constant passed
+  20 changed constant terms and 20 changed ratios rejected
+p=4  degrees 1..20  moments, both integrals and constant passed
+  20 changed constant terms and 20 changed ratios rejected
+p=6  degrees 1..20  moments, both integrals and constant passed
+  20 changed constant terms and 20 changed ratios rejected
+p=8  degrees 1..20  moments, both integrals and constant passed
+  20 changed constant terms and 20 changed ratios rejected
+p=10  degrees 1..20  moments, both integrals and constant passed
+  20 changed constant terms and 20 changed ratios rejected
