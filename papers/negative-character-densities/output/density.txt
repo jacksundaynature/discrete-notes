@@ -1,0 +1,10 @@
+family 1  y 29  R 40000  delta 164132249  V 4097679
+states 59049  weight 25684239974400  c 374485274924 671708414567
+K 4193  center -936367330937  m 207  retained 99998226206900
+negative lower billionths 22644151
+positive lower billionths 976034800
+family 2  y 19  R 12000  delta 318121775  V 353
+states 390625  weight 8918138880  c 416077930540 588439631983
+K 1430  center 501777533205  m 122  retained 99999817177299
+negative lower billionths 1349855
+positive lower billionths 998595515

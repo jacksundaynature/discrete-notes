@@ -1,0 +1,10 @@
+family 1 assignments 81 through n = 128
+family 2 assignments 625 through n = 128
+rejected missing marks
+assignments detecting error 544
+rejected repeated factors
+assignments detecting error 544
+local counts through 31 passed, overlap control rejected
+odd conductor 3 cutoff 30 partial maximum 1 floor scaled by 10^8 18513002
+odd conductor 163 cutoff 163 partial maximum 9 floor scaled by 10^8 -13369921
+even example modulus 6211590

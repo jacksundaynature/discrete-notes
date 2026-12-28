@@ -1,0 +1,3 @@
+odd total 303968
+even total 3422260  negative 1995
+one per even conductor 151973

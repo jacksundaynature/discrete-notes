@@ -1,0 +1,5 @@
+band 0 minimum floor 89814843 reversed sign rejected
+band 1 minimum floor 78323630 reversed sign rejected
+band 2 minimum floor 21085224 reversed sign rejected
+band 3 minimum floor 93031094 reversed sign rejected
+Exponential inequality passed; replacing 2.718 by 2.700 fails
