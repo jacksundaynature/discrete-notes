@@ -1,0 +1,4 @@
+12 geometries, 6 iterates, modes 1..8: 4608 exact entries passed
+rejected: divide by output index - 504 mismatches
+rejected: drop higher intermediate modes - 9 mismatches
+rejected: omit factor two - 96 mismatches
