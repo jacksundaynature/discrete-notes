@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-282",
+  "title": "Direct products and elementary abelian central quotients in the Zagreb inequality for commuting conjugacy classes",
+  "status": "partial result",
+  "arxiv": [
+   "2411.03170"
+  ],
+  "result": "[2411.03170v2](https://arxiv.org/abs/2411.03170v2). For commuting conjugacy class graphs, the Zagreb inequality becomes strict under direct products of two nonabelian groups satisfying it. A smallest counterexample must be directly indecomposable. The inequality holds for every elementary abelian central quotient of rank four. Das, Nath and Shang treated abelian central quotients of order p³. The general question remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/commuting-class-zagreb/",
+  "source": "papers/commuting-class-zagreb/paper.md"
+ },
+ {
+  "report": "AMR-2026-281",
+  "title": "An unbounded additive gap between joins and ear decompositions in connected transversal matroids",
+  "status": "answered",
+  "arxiv": [
+   "2608.01059"
+  ],
+  "result": "[2608.01059v1](https://arxiv.org/abs/2608.01059v1). For every positive integer b, there is a connected transversal matroid of rank 12b+18 on 24b+39 elements with maximum join size 5b+9 and ear parameter 6b+9. This disproves equality and gives an unbounded additive gap. Bai, Bérczi and Nalam gave cographic and paving examples. The constant-factor question remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/transversal-matroid-joins/",
+  "source": "papers/transversal-matroid-joins/paper.md"
+ },
+ {
   "report": "AMR-2026-280",
   "title": "Equal rack and quandle counts for inequivalent graph automorphism actions",
   "status": "partial result",
