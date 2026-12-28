@@ -1,0 +1,10 @@
+p = 5/3 moments -I/4 1/2
+p = 3/2 moments -I/4 1/2
+p = 4/3 moments -I/4 1/2
+p = 4 moments -I/4 1/2
+p = 3 moments -I/4 1/2
+p = 5/2 moments -I/4 1/2
+p = 9/4 moments -I/4 1/2
+complex example R = 1 gap at i = -1/2
+complex example R = 776 gap at i = 934577149/2
+Hessian eigenvectors checked. Reversed signs rejected.

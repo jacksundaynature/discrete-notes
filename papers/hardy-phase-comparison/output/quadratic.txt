@@ -1,0 +1,4 @@
+16 times inner and best phase: 5537 5793
+8 phases, 5 real parts: checked. Wrong value and slope rejected.
+Periods 5 and 9 pass. Period 4 aliases to 5665.
+Interval test passes at 1/16 and fails at 1/8.

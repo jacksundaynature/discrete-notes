@@ -1,0 +1,25 @@
+parity 1 upper thousandths 344 279 192
+parity 2 upper thousandths 106 78 78
+constant and parameter checks passed
+finite splitting and derivative: 408 pairs passed
+-163 [] I,J outward at scale 10^12 -128401649306 -128401649294 294366251740 294366251763
+even signs [-1, -1, -1, -1]
+-163 [2] I,J outward at scale 10^12 -46229802157 -45741520906 545044329096 546020891597
+even signs [-1, -1, -1, -1]
+certified transition 13 least index 13
+a0,a1,E2 numerator before normalization 2 11575 -39458338/3
+89 [2, 5, 11, 17] I,J outward at scale 10^12 -10620344459 -10620284853 381141340353 381141459563
+even signs [-1, -1, -1, -1]
+certified transition 37 least index 38
+a0,a1,E2 numerator before normalization 33280 153163156652800/3 -412836183640700286956339200/9
+degree 4 -2591573403569538976090430672891626302188584960/81
+-892747 [] I,J outward at scale 10^12 -59181564913 -59181564901 295526082801 295526082824
+even signs [-1, -1, -1, -1]
+degree 5 derivative scaled floor 80524365
+-899563 [] I,J outward at scale 10^12 -7307506 -7307494 300537541438 300537541461
+even signs [1, 1, 1, -1]
+even scaled floors 19779501241 1087573364 30581333 -34386919
+certified transition 41129 least index 41129
+-117723 [] I,J outward at scale 10^12 5883129 5883141 344766857908 344766857931
+-929467 [] I,J outward at scale 10^12 7066914 7066926 301284858825 301284858848
+rejected: quartet omitted at 163, linear sign at 5, two shifted records, missing factor at 2

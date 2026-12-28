@@ -1,0 +1,7 @@
+m = 1 R = 1 phase gap = -160 denominator 16
+m = 1 R = 392 phase gap = 118937498 denominator 1
+m = 2 R = 1 phase gap = -224 denominator 16
+m = 2 R = 392 phase gap = 118935930 denominator 1
+m = 3 R = 1 phase gap = -224 denominator 16
+m = 3 R = 392 phase gap = 118935930 denominator 1
+Even p from 2 to 64: both signs checked, only p=2 has zero slope.

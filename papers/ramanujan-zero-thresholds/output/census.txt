@@ -1,0 +1,13 @@
+limit count negative e0 e2 e4 e6 e8 e10 max_o conductor max_n0
+sample 163 h=1 sign=-1 e=0 o=1
+1000 305 11 11 0 0 0 0 0 73 772 75
+10000 3043 80 76 4 0 0 0 0 953 4387 955
+100000 30392 714 669 39 6 0 0 0 8193 53155 8195
+sample 117723 h=44 sign=1 e=0 o=0
+sample 850228 h=134 sign=-1 e=2 o=38663
+sample 892747 h=95 sign=-1 e=0 o=5
+sample 899563 h=114 sign=-1 e=6 o=41127
+sample 929467 h=116 sign=1 e=0 o=0
+1000000 303968 7025 6596 407 21 1 0 0 41127 899563 41129
+largest cutoff 524288
+other lower bound (scaled) 61113910062
