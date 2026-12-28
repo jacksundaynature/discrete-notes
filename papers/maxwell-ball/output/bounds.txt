@@ -1,0 +1,4 @@
+root test 37/1080 -1094143/68124672 wrong lower endpoint 8 rejected
+lower bounds for S and shift 19/13 57/169
+shell identity at 24 tuples, reversed mixed term rejected
+remainder margins passed

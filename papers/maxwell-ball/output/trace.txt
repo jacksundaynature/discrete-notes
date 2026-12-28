@@ -1,0 +1,3 @@
+mean square 9/104 gradient energy 189/52
+3 x 3 projection on 24 tuples verified
+controls rejected: reversed transverse field and reversed transverse derivative
