@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-292",
+  "title": "Sub-additivity of the greedy saturating matching number under free combination",
+  "status": "partial result",
+  "arxiv": [
+   "2503.14061"
+  ],
+  "result": "[2503.14061v1](https://arxiv.org/abs/2503.14061v1). Simon and Telle ask whether the greedy saturating matching number is sub-additive under free combination. The inequality holds if one factor meets a local counting condition, if both costs are one, or if each domain has at most five points. Explicit products realize every integer from the larger cost to the sum. The general question remains open.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/greedy-saturating-matching/",
+  "source": "papers/greedy-saturating-matching/paper.md"
+ },
+ {
+  "report": "AMR-2026-291",
+  "title": "Eventual monotonicity of Erdős sums with a thin set of excluded primes",
+  "status": "answered",
+  "arxiv": [
+   "2611.11418"
+  ],
+  "result": "[2611.11418v1](https://arxiv.org/abs/2611.11418v1). Padhi asks when the sums of 1/(n log n) eventually increase with k. Each sum runs over integers n with exactly k prime factors counted with multiplicity, all drawn from a fixed set of primes. If the sum of (log p)/p over excluded primes converges, the sums eventually increase strictly when 2 is retained and decrease strictly otherwise. This proves Conjecture 7.1. With 2 retained the report gives the quadratic, k log k and linear terms in the correction scaled by 2^k.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/erdos-sums-excluded-primes/",
+  "source": "papers/erdos-sums-excluded-primes/paper.md"
+ },
+ {
   "report": "AMR-2026-290",
   "title": "Nonexistence of 18.9 and 22.11 quadridoku tilings",
   "status": "answered",
