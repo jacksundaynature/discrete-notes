@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-319",
+  "title": "Taylor signs of extremizers for Bernstein–Nikolskii inequalities",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2609.32072"
+  ],
+  "result": "[2609.32072v1](https://arxiv.org/abs/2609.32072v1). In degree two with derivative order 1 and p = 1/1024, every real centered trigonometric extremizer has nonzero Taylor coefficients of orders 3, 4 and 5 with opposite signs at 3 and 5. This disproves full alternation in Problem 8. With the parity of the derivative order imposed, alternation holds in both spaces for every finite p > 0. The unrestricted entire-function case for 0 < p < 1 and positive derivative order remains open here. Gorbachev’s 2021 survey asks for full alternation. The sign failure occurs above the derivative order. The example rules out the parity assertion printed in Gorbachev and Martyanov (2019). The overlap reviewer could not verify the full 2020 letter.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/taylor-signs/",
+  "source": "papers/taylor-signs/paper.md"
+ },
+ {
+  "report": "AMR-2026-318",
+  "title": "Prefix defect in Pascal rows",
+  "status": "partial result",
+  "arxiv": [
+   "2609.23024"
+  ],
+  "result": "[2609.23024v2](https://arxiv.org/abs/2609.23024v2). Choose n distinct entries from one Pascal row to minimize their LCM over all rows. The prefix defect is the fewest gaps before the last chosen entry in the increasing half of a row among all optimal choices. For 13,642 of the first 30,000 sizes this defect is positive. Its maximum in that range is 42, attained only at 18,829–18,831. For X ≤ n < 2X, restricting the search to the first H + 1 admissible rows gives about X H log H / log X positive cases as H grows with H log H = o(log X). It remains open whether the unrestricted defect is unbounded and how often it is positive asymptotically. Huber certified the transitions at 15 and 41. OEIS A399069 records the minimum LCM. AMR-2026-289 studies the location of optimal rows.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/pascal-prefix-defect/",
+  "source": "papers/pascal-prefix-defect/paper.md"
+ },
+ {
   "report": "AMR-2026-317",
   "title": "Edge-dependent bounds for centered maximal variation on paths through eighteen vertices",
   "status": "partial result",
