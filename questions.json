@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-328",
+  "title": "Localized magnetic fields and the sharp half-flux threshold",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2505.08595"
+  ],
+  "result": "[2505.08595v1](https://arxiv.org/abs/2505.08595v1). Fix the areas of a bounded simply connected planar domain and a simply connected field patch compactly contained in it, both with C¹ boundaries. Concentric disks maximize the lowest magnetic Neumann eigenvalue up to half a flux quantum in absolute value. At zero flux all pairs tie. Elsewhere in this interval the maximizing pair is unique up to common translation. An elliptical patch in the unit disk at flux one reverses the comparison. Smooth noncircular patches give counterexamples at every absolute flux above one half except the higher half-integers. The general large-flux question for circular patches remains open here. Ghosh and Kachmar assume a circular patch in their large-flux corollary. Colbois, Léna, Provenzano and Savo treat a uniform field.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/localized-magnetic-flux/",
+  "source": "papers/localized-magnetic-flux/paper.md"
+ },
+ {
+  "report": "AMR-2026-327",
+  "title": "Steklov growth on warped products with disconnected boundary",
+  "status": "answered",
+  "arxiv": [
+   "2512.15416"
+  ],
+  "result": "[2512.15416v1](https://arxiv.org/abs/2512.15416v1). Let the compact connected base have dimension at least two and smooth nonempty boundary of area S. Let the closed connected fibre have dimension n. For 1 ≤ p < n − 2 and C > 0, each positive Steklov eigenvalue is unbounded over smooth positive warping functions h with ∫ hᵖ ≤ C and h = 1 on the boundary, even for disconnected boundary. With h ≤ H, the supremum at index k is asymptotic to (Cλₖ/S) H^(n − 2 − p), where λₖ is the corresponding fibre Laplace eigenvalue. Thin strips connect the boundary collars in one family that realizes all these limits. The superseding paper by Brisson, Colbois, Girouard, Gittins and Lagacé-Taylor retains the connected-boundary hypothesis under the integral constraint. The original paper gives the upper bound.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/warped-steklov-growth/",
+  "source": "papers/warped-steklov-growth/paper.md"
+ },
+ {
   "report": "AMR-2026-326",
   "title": "The first positive Steklov–Neumann eigenvalue of a disk with an eccentric circular hole",
   "status": "answered",
