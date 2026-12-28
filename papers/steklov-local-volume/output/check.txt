@@ -1,0 +1,4 @@
+cutoff cases 324 doubled-width rejections 88
+interval cases 4, wrong leading coefficients rejected 4
+plateau cases 80 zero loss rejected 80
+ladder cases 30, weakened column rejections 15
