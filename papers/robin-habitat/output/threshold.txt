@@ -1,0 +1,6 @@
+3 9 sigma in 15427/5000 6171/2000 p_c in 14091/5000 28183/10000 q_c in 4449/1000 4451/1000
+6 12 sigma in 15427/2500 61709/10000 p_c in 11999/2000 14999/2500 q_c in 113/10 1131/100
+1125 exact residual differences agree
+rejected: wrong sign of translation
+rejected: flat branch lost
+rejected: wrong ordering at p=2

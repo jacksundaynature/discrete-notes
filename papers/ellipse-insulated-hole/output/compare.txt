@@ -1,0 +1,6 @@
+Width 1/125 lower 22765625000/77336184539 cut 47/160 upper 111607/380600
+Rejected: centered far trial
+Rejected: width 1/100
+Rejected: discarding all higher modes in the mass
+Width 1/400 lower 40891648000000/137114410826133 cut 59/200 coarse upper 22273/75625
+Explicit width: 36 rational comparisons passed

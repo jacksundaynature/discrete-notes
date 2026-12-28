@@ -1,0 +1,14 @@
+B H q = 3 9 1 lower integers = 29197 28879 28805 28975 29406 30137 31238 32826 35086
+rejected: left endpoint at low potential
+B H q = 3 9 5 lower integers = 31062 31178 31377 31687 32149 32830 33825 35282 37424
+rejected: centre at high potential
+B H q = 9 3 5 lower integers = 37424 35282 33825 32830 32149 31687 31377 31178 31062
+B H q = 3 3 1 lower integers = 28361 27799 27418 27197 27125 27197 27418 27799 28361
+B H q = 3 3 6 lower integers = 31138 31235 31296 31330 31341 31330 31296 31235 31138
+B H q = 0 0 1 lower integers = 11127 11646 12036 12279 12361 12279 12036 11646 11127
+B H q = 0 9 0 lower integers = 16447 17419 18534 19822 21326 23104 25234 27829 31060
+Every bracket for 10000 k has width 1 and signs +,-.
+B H q a = 6 12 1 0 1000 k between 5767 5768
+B H q a = 6 12 1 3/8 1000 k between 5265 5266
+B H q a = 6 12 12 0 1000 k between 6190 6191
+B H q a = 6 12 12 3/8 1000 k between 6224 6225

@@ -1,0 +1,6 @@
+Tested modes up to frequency 1, extension and active shortening: 2226 5447
+Controls rejected: half extension and excessive shortening
+Interval tests: 9 rectangle tests: 243
+Square counts at 2.1 and 2.2: 1 and 0
+Control rejected: interval at b=1/2, length 2
+Direct lifted trace comparisons: 1344

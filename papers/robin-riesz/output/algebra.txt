@@ -1,0 +1,8 @@
+Interval minima 1..20000 and square phase bounds passed
+Control rejected: interval loss 1/2 at x=3/2
+Exact beta moments and volume comparisons: 14784
+Control rejected: double extension on every test cube of side 3c
+Phase lower bounds: 2480
+Control rejected: derivative bounded above by 1 at u*v=1/4
+Inclusive Dirichlet disk counts: 7260
+Control rejected: area loss 1 on the disk of radius 3/2

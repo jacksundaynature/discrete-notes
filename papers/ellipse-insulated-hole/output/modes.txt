@@ -1,0 +1,4 @@
+Annular modes 1 through 64 at 12 radius pairs passed
+Fourier and polar comparisons: 256
+Unit direction at radius 2 and offset 3/4: energy, mass, angular integral divided by pi 11076/3025 692/55 1073002/166375
+Rejected reversed dipole, missing radius factor and positive tail flux
