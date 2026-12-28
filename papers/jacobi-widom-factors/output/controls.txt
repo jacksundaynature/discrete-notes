@@ -1,0 +1,8 @@
+Rejected: peak order
+Rejected: node order
+Rejected: initial margin
+Rejected: degree zero
+Rejected: slit phase
+Rejected: reflection factor
+3/5 3/10 W1 <= 1064178 / 10^6, W2 >= 1067036 / 10^6
+61/100 57/500 W1 <= 1211802 / 10^6, W2 >= 1211842 / 10^6

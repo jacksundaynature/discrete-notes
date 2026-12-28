@@ -1,0 +1,14 @@
+Rejected: arc half-length used as chord half-length
+Arc-length jets: center and fourth-order depth agree
+Rejected: one endpoint ordering only
+Rejected: missing tangential motion
+Arc determinant and trigonometric area variation agree
+Rejected: classical multiplier at fourth order
+Disks in y: W4 = -3/320 G4 = -1/60 D4 = 1/30
+Rejected: zero fourth wet coefficient for equal disks
+Rejected: quadratic radial loss
+Equal disks: wet terms through degree four agree, W4 = -pi/192
+Rejected: extra pair factor
+Beta transform: n = 2..13, powers = 1..7
+Rejected: one extra inverse power of distance
+Corner exponent balances: m = 8..32

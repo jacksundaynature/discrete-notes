@@ -1,0 +1,2 @@
+Verified cells: 2560
+Both strict inequalities passed on [1/1024, 1023/1024].
