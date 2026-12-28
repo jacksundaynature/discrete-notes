@@ -1,0 +1,11 @@
+conservation OK, mutation rejected
+potential OK, mutation rejected
+even radial solution OK, mutation rejected
+odd radial solution OK, mutation rejected
+fundamental pair OK, mutation rejected
+odd trace OK, mutation rejected
+rotation OK, mutation rejected
+rotation trace OK, mutation rejected
+energy flux OK, mutation rejected
+Both angle primitives OK, sign mutations rejected
+Angle derivative and odd defect threshold OK, mutations rejected

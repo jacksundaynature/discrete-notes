@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-334",
+  "title": "Full Jacobi–Robin nullity of the maximal spherical annulus",
+  "status": "answered",
+  "arxiv": [
+   "2607.23534"
+  ],
+  "result": "[2607.23534v5](https://arxiv.org/abs/2607.23534v5). For de Oliveira’s first rotational family of free boundary minimal annuli in the unit three-sphere, the full real Jacobi–Robin nullity is three at every critical point of the cap radius and two at every other parameter in 0 < a < 1/2. In particular, every maximizer has nullity three. Two fields come from rotations preserving the ball. At a critical point the normal variation of the family supplies the third. The limiting annulus at a = 0 has nullity two. At a maximum, uniqueness for the radial equation at one endpoint and an energy estimate suffice to complete the count. Away from critical points a comparison with the first contact excludes the odd radial field. Pigazzini proved the even radial criterion and a lower bound of three at critical points. His Proposition 4.9 gives the two rotation fields. Manuel Ruivo de Oliveira constructed the annuli. Naff and Zhu ask about Killing fields in Question 6.6. Their continuity argument covers radii at most π/2. Pigazzini’s earlier mode-one argument and the radial kernel calculation of Dorofeev and Pigazzini concern hyperbolic space. Zhao studies the Euclidean unit ball. AMR-2026-333 proves uniqueness and nondegeneracy of the maximum. The nullity argument here needs only its existence.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/spherical-annulus-nullity/",
+  "source": "papers/spherical-annulus-nullity/paper.md"
+ },
+ {
   "report": "AMR-2026-333",
   "title": "A single nondegenerate fold for spherical minimal annuli",
   "status": "answered",

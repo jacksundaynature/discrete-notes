@@ -1,0 +1,4 @@
+Numerical shooting passed for a = 0, .01, .1, .25, .35, .4, .45, .48, .49
+Even and odd data for k = 0, 1, 2, 3. Reversed Robin sign and wrong frequency rejected.
+Moving-endpoint finite differences checked for the eight positive parameters.
+Additional shooting zero in (.35, .40): even trace and radius slope near zero.
