@@ -1,0 +1,7 @@
+normalized triples=93 keys=27
+d=4 graphs=729 representatives=42 prefixes=6169 retained=6169 leaves=98704 legal=20582
+labelled retained legal=5541744 margin=0 count=16 J=0 count=33968 joint=0
+d=5 graphs=59049 representatives=582 prefixes=160082912 retained=505 leaves=161142 legal=167
+labelled retained legal=67200 margin=-6 count=67200 J=-3 count=44160 joint=44160
+margin prefixes=350 candidates=161130 legal=167 normalized=2100 strictly_better=0
+J prefixes=187 candidates=66 legal=23 normalized=1380 strictly_better=0

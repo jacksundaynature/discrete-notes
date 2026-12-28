@@ -1,0 +1,15 @@
+n 3 vertices 30 arrows excluding loops 67 OK
+n 4 vertices 34 arrows excluding loops 79 OK
+n 5 vertices 38 arrows excluding loops 91 OK
+n 6 vertices 42 arrows excluding loops 103 OK
+n 7 vertices 46 arrows excluding loops 115 OK
+n 8 vertices 50 arrows excluding loops 127 OK
+n 9 vertices 54 arrows excluding loops 139 OK
+n 10 vertices 58 arrows excluding loops 151 OK
+delete unfactored
+reverse unfactored
+duplicate direction pair opposite
+directed path rejected
+diamond rejected: cover has no least generator
+rows elements 152461 covers 998653 pairs 368
+columns elements 152461 covers 998653 pairs 368

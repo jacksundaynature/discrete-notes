@@ -1,0 +1,7 @@
+rectangles 11040, permutation pairs 10640
+excluded X difference 0 (0 means none), exceptional pairs 2
+excluded X difference 1 (0 means none), exceptional pairs 2
+excluded X difference 2 (0 means none), exceptional pairs 2
+excluded X difference 3 (0 means none), exceptional pairs 2
+excluded X difference 4 (0 means none), exceptional pairs 2
+excluded X difference 5 (0 means none), exceptional pairs 2

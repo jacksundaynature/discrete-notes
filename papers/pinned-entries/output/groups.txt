@@ -1,0 +1,4 @@
+order 6, vector group 0, successful triples 364
+order 7, vector group 0, successful triples 8000
+order 9, vector group 0, successful triples 343000
+order 9, vector group 1, successful triples 343000

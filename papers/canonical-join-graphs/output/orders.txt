@@ -1,0 +1,4 @@
+triangle-free edges 43 colorings 600 coloring/order pairs 3600 extendible under walk test 0
+universal common neighbor control accepted
+bare core n 3 passing orders 600
+bare core n 4 passing orders 20560
