@@ -1,0 +1,10 @@
+H=16: doubled mode-zero target rejected
+H=16: modes 0..4 passed; controls rejected
+H=25: modes 0..4 passed; controls rejected
+H=36: modes 0..4 passed; controls rejected
+H=49: modes 0..4 passed; controls rejected
+H=64: modes 0..4 passed; controls rejected
+H=81: modes 0..4 passed; controls rejected
+H=100: modes 0..4 passed; controls rejected
+H=121: modes 0..4 passed; controls rejected
+H=144: modes 0..4 passed; controls rejected

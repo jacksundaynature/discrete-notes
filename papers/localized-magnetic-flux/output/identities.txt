@@ -1,0 +1,4 @@
+level identity and reversed cross-term control 18750
+annular factorization and doubled remainder control 625
+disk harmonic moments 1..14, two centers and two radii
+both unequal-axis controls rejected at order 2

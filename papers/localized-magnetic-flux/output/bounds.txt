@@ -1,0 +1,9 @@
+ellipse lower and disk upper 2/773 1/768
+flux j/64, 1 <= j <= 512: 32 radial cases, 473 gap cases
+gap coefficient 39/1024
+rejected separation
+rejected corner
+rejected gap
+rejected flux profile
+rejected parameters
+mode zero loses at the outer edge at 33/64
