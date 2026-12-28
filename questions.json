@@ -1,5 +1,27 @@
 [
  {
+  "report": "AMR-2026-294",
+  "title": "All minimisers of the double-centred matrix problem",
+  "status": "answered",
+  "arxiv": [
+   "2607.09670"
+  ],
+  "result": "[2607.09670v1](https://arxiv.org/abs/2607.09670v1). The report answers the equality question in version 1 for every unitarily invariant norm. It describes all minimisers and their affine hull, tests uniqueness and gives explicit inequalities for Ky Fan norms. It also decides when one operator norm bound on the remaining block describes all minimisers. Even for three points every nonempty such bound can admit a nonminimiser. The indexed version 2 abstract already reports the nuclear, strictly convex and spectral cases. Overlap with the full revised paper remains unchecked.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/double-centred-matrix/",
+  "source": "papers/double-centred-matrix/paper.md"
+ },
+ {
+  "report": "AMR-2026-293",
+  "title": "Expected time to first elimination in multiplayer War",
+  "status": "answered",
+  "arxiv": [
+   "2409.05201"
+  ],
+  "result": "[2409.05201v4](https://arxiv.org/abs/2409.05201v4). Adjei, Krishnan and Mossel ask how their approximation compares with the expected time to first elimination in multiplayer War. The report bounds the expected time above and below by multiples of the approximation for every positive initial hand vector with at least four players. The best lower factor has order 1/m and the best upper factor has constant order for m players. For four players the ratio of expected time to the approximation lies between 5/8 and 11/6. These constants come from sharp one-step drift bounds. The report leaves the sharp bounds on the time ratio itself undetermined. Hussain and Cheema (2022) report a four-player formula. The overlap checker had only the abstract and could not determine whether the formula implies these bounds.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/multiplayer-war/",
+  "source": "papers/multiplayer-war/paper.md"
+ },
+ {
   "report": "AMR-2026-292",
   "title": "Sub-additivity of the greedy saturating matching number under free combination",
   "status": "partial result",
