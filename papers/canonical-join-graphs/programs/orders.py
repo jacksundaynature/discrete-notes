@@ -1,4 +1,4 @@
-"""Check order obstructions using only an undirected edge list and closed neighborhoods."""
+"""Check order obstructions by testing possible witnesses in partial orientations."""
 from itertools import permutations, combinations
 
 
@@ -44,15 +44,18 @@ def colorings(neighbors, colors):
 
 
 def compatible(adj, arcs):
-    # Only reject paths already present. Extra edges may complete new paths.
-    for b, c in arcs:
-        common = adj[b] & adj[c]
-        for a, end in arcs:
-            if end == b:
-                possible = common & adj[a]
-                for start, d in arcs:
-                    if start == c and possible.isdisjoint(adj[d]):
-                        return False
+    # Loops are implicit. An unassigned edge is possible in either direction.
+    rows = {v: {v} for v in adj}
+    cols = {v: {v} for v in adj}
+    for u, v in arcs:
+        rows[u].add(v)
+        cols[v].add(u)
+    possible_rows = {v: adj[v] - (cols[v] - {v}) for v in adj}
+    possible_cols = {v: adj[v] - (rows[v] - {v}) for v in adj}
+    for u, v in reversed(arcs):
+        if not any(rows[z] <= possible_rows[u] and cols[z] <= possible_cols[v]
+                   for z in possible_rows[u] & possible_cols[v]):
+            return False
     return True
 
 
@@ -65,6 +68,20 @@ def extend(adj, arcs, free):
     return any(extend(adj, arcs + [(u, v)], free[1:]) for u, v in [(a,b), (b,a)])
 
 
+def regression():
+    # The old walk test would reject this complete acyclic orientation.
+    arcs = [('a','b'), ('b','c'), ('c','d'), ('b','z'), ('z','c')]
+    adj = {v: {v} for v in 'abcdz'}
+    for u, v in arcs:
+        adj[u].add(v)
+        adj[v].add(u)
+    assert not set.intersection(*(adj[v] for v in 'abcd'))
+    assert compatible(adj, arcs)
+    path = {v: adj[v] - {'z'} for v in 'abcd'}
+    assert not compatible(path, arcs[:3])
+    print('five-vertex counterexample accepted, path on four vertices rejected')
+
+
 def obstruction():
     adj, x, y, p, q = graph(3)
     thin = [(a,b) for a in adj for b in adj[a] if a < b and len(adj[a] & adj[b]) == 2]
@@ -75,7 +92,11 @@ def obstruction():
     assert len(thin) == 43 and len(neighbors) == 24
     assert sum(len(s)-1 for s in adj.values()) == 134
     free = [(t, v) for i in range(3) for t, v in
-            [(p[i],x[i]), (p[i],x[(i+1) % 3]), (q[i],x[i])]]
+            [(p[i],x[i]), (p[i],x[(i+1) % 3]), (q[i],x[i]),
+             (p[i],y[i]), (q[i],y[i]), (x[i],y[i]), (y[i],x[(i+1) % 3])]]
+    assert len(free) == 21
+    assert set(map(frozenset, thin + list(combinations(x, 2)) + free)) == {
+        frozenset((a, b)) for a in adj for b in adj[a] if a < b}
     total = accepted = 0
     for colors in colorings(neighbors, {}):
         oriented = [tuple(sorted(pair, key=colors.get)) for pair in thin]
@@ -83,12 +104,8 @@ def obstruction():
             total += 1
             accepted += extend(adj, oriented + list(combinations(order, 2)), free)
     print('triangle-free edges', len(thin), 'colorings', total//6,
-          'coloring/order pairs', total, 'extendible under walk test', accepted)
+          'coloring/order pairs', total, 'pairs admitting an (F) completion', accepted)
     assert total == 3600 and accepted == 0
-    # Relax the common-neighbor test by putting one vertex in every neighborhood.
-    relaxed = {v: s | {-1} for v, s in adj.items()}
-    assert extend(relaxed, oriented + list(combinations(x, 2)), free)
-    print('universal common neighbor control accepted')
 
 
 def core(n):
@@ -112,6 +129,7 @@ def core(n):
     return count
 
 
+regression()
 obstruction()
 assert core(3) == 600
 assert core(4) == 20560
