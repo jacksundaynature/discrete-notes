@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-330",
+  "title": "Local volume near equality in the warped Steklov bound",
+  "status": "answered",
+  "arxiv": [
+   "2512.15416"
+  ],
+  "result": "[2512.15416v1](https://arxiv.org/abs/2512.15416v1). Fix a positive eigenvalue index and set the boundary warping to one. Let δ be the integral upper bound minus the Steklov eigenvalue at that index. As δ tends to zero, the volume over every fixed interior ball grows at least as fast as the inverse cube root of δ in fibre dimension one and as 1/δ in dimension two. Both rates are sharp. In fibre dimensions three and higher the interior can collapse even as the eigenvalue tends to any prescribed positive limit or to infinity. In every fibre dimension n, a uniform positive lower bound on the integral of hⁿ⁻² over a smaller ball forces growth at least as fast as 1/δ, where h is the warping function. The local estimate follows from the cutoff of Brisson, Colbois, Girouard and Gittins. AMR-2026-327 connects collars by thin strips under a different integral constraint. Here a grid of strips attains the reciprocal rate with the integral of hⁿ⁻² over the base tending to one.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/steklov-local-volume/",
+  "source": "papers/steklov-local-volume/paper.md"
+ },
+ {
   "report": "AMR-2026-329",
   "title": "The first Maxwell eigenvalue increases along a convex deformation of the ball",
   "status": "answered (counterexample)",
