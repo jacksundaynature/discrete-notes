@@ -1,0 +1,7 @@
+omitting the normalization rejected by squared comparison
+disk moments 220 wrong radial exponent rejected 200
+endpoint values 44 fair sign rejected 23
+mixed disk moments 220 wrong reflection rejected 50
+projective cells 611 polynomial identities 2444 exponent seven rejected 3
+transferred derivatives 32 missing mixed term rejected 32
+weighted transfers 32 frozen probability rejected 32

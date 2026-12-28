@@ -1,0 +1,4 @@
+powers 4 5 lower floor 584546 upper ceiling 506734
+powers 5 8 lower floor 550496 upper ceiling 373717
+reversal at 1/8: even lower floor 842724 rotated upper ceiling 822598
+negative control: extending the shift to 1/8 fails
