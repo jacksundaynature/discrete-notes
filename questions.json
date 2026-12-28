@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-316",
+  "title": "Uniform approximation by normalized Bessel functions below the Dai–Gorbachev–Tikhonov threshold",
+  "status": "answered",
+  "arxiv": [
+   "2609.32072"
+  ],
+  "result": "[2609.32072v1](https://arxiv.org/abs/2609.32072v1). For −1/2 < α < −0.272, Gorbachev’s problem 9 asks how closely dilates of the normalized Bessel function of order α can approximate the function of order α + 1 on the half-line. The sharp error is the mean of the target from zero to its first positive zero with weight t^(2α + 1). The report gives an extremizer whose series converges absolutely and uniformly on the half-line. The same infimum holds for finite sums and for series converging everywhere, including at zero. The report leaves open the larger class allowing conditional convergence merely almost everywhere. Dai, Gorbachev and Tikhonov give the candidate and the lower bound and prove equality for α ≥ −0.272. Below that threshold the report controls the error beyond the first zero by retaining the second mode and counting modes by phase.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bessel-uniform-approximation/",
+  "source": "papers/bessel-uniform-approximation/paper.md"
+ },
+ {
   "report": "AMR-2026-315",
   "title": "How often is Pathak's character invariant negative?",
   "status": "answered",
@@ -251,7 +262,7 @@
   "arxiv": [
    "2409.05201"
   ],
-  "result": "[2409.05201v4](https://arxiv.org/abs/2409.05201v4). Adjei, Krishnan and Mossel ask how their approximation compares with the expected time to first elimination in multiplayer War. The report bounds the expected time above and below by multiples of the approximation for every positive initial hand vector with at least four players. The best lower factor has order 1/m and the best upper factor has constant order for m players. For four players the ratio of expected time to the approximation lies between 5/8 and 11/6. These constants come from sharp one-step drift bounds. The report leaves the sharp bounds on the time ratio itself undetermined. Hussain and Cheema (2022) report a four-player formula. The overlap checker had only the abstract and could not determine whether the formula implies these bounds.",
+  "result": "[2409.05201v4](https://arxiv.org/abs/2409.05201v4). Adjei, Krishnan and Mossel ask how their approximation compares with the expected time to first elimination in multiplayer War. The report bounds the expected time above and below by multiples of the approximation for every positive initial hand vector with at least four players. For m players the best lower factor has order 1/m² and the best upper factor has constant order. For four players the ratio of expected time to the approximation lies between 5/8 and 11/6. These constants come from sharp one-step drift bounds. The report leaves the sharp bounds on the time ratio itself undetermined. Hussain and Cheema (2022) report a four-player formula. The overlap checker had only the abstract and could not determine whether the formula implies these bounds.",
   "page": "https://jacksundaynature.github.io/discrete/papers/multiplayer-war/",
   "source": "papers/multiplayer-war/paper.md"
  },
