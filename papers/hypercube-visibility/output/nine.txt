@@ -1,0 +1,27 @@
+bad word and two simultaneous changes in X rejected
+19 + 20: 308 to 500 works alone, no change with the larger side fixed
+deletions and four rounds [8, 15, 24, 30, 32] with last seed 33
+size 18 after deletion 376
+size 18 after closure 2041
+18 F [(0, 1), (2, 21), (3, 150), (4, 632), (5, 797), (6, 440)]
+19 F [(0, 2), (1, 3), (2, 5), (3, 23)]
+R 18 [(0, 325), (1, 952), (2, 215)]
+R 19 [(0, 52), (1, 44)]
+20 F [(0, 1), (1, 1)]
+R 16 [(0, 999), (1, 2004), (2, 6556), (3, 3584), (4, 764)]
+R 17 [(0, 324), (1, 864), (2, 688)]
+R 18 [(0, 122), (1, 104)]
+R 19 [(0, 20)]
+R 20 [(0, 1)]
+32 maximum passing necessary tests 20
+33 maximum passing necessary tests 15
+34 maximum passing necessary tests 14
+35 maximum passing necessary tests 10
+36 maximum passing necessary tests 8
+37 maximum passing necessary tests 5
+38 maximum passing necessary tests 2
+39 maximum passing necessary tests 0
+40 maximum passing necessary tests 0
+colors 59 exception range 3 5
+colors 60 exception range 2 8
+colors 61 exception range 1 10

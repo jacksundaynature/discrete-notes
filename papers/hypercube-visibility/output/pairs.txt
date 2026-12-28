@@ -1,0 +1,1 @@
+Both hole sets admit 10 pairs and reject 11.

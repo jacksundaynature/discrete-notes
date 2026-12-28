@@ -1,0 +1,14 @@
+square, distant pair, partial half and untrimmed estimate rejected
+1 maximal sets at zero 1 exceptions 0
+2 maximal sets at zero 3 exceptions 0
+3 maximal sets at zero 5 exceptions 1
+4 maximal sets at zero 9 exceptions 4
+5 maximal sets at zero 16 exceptions 10
+6 maximal sets at zero 27 exceptions 20
+5 7 0 private [(3, 6), (6, 1)]
+5 6 1 private [(3, 4), (4, 2), (5, 1)]
+5 4 3 private [(4, 7)]
+6 12 0 private [(4, 12)]
+6 8 4 private [(4, 4), (5, 8)]
+9 62 0 private [(6, 40), (8, 14), (10, 8)]
+all single deletions fail

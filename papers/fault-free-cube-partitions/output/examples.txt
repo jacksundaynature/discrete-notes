@@ -1,0 +1,17 @@
+side 3 k 5 through 7 checked 3
+side 4 k 5 through 9 checked 9
+side 5 k 5 through 11 checked 33
+side 6 k 5 through 13 checked 129
+side 7 k 5 through 15 checked 513
+side 8 k 5 through 17 checked 24
+side 9 k 5 through 19 checked 28
+side 10 k 5 through 21 checked 32
+side 11 k 5 through 23 checked 36
+side 12 k 5 through 25 checked 40
+side 3, eight boxes, area 24 verified
+sides 3 through 12, eight boxes, area 3n^2, no floating directions
+rejected hole target 36
+rejected overlap target 36
+rejected area target 35
+rejected fault target 37
+rejected area target 23
