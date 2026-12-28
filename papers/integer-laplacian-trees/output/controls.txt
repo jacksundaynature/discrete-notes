@@ -1,0 +1,4 @@
+example accepted; deletion, substitution, excessive degree rejected
+uniform stars of branches accepted for all applicable pairs through 17
+progressions checked by enumeration: 11252 ; wrong parity rejected
+invalid block, empty seed and incomplete propagation rejected

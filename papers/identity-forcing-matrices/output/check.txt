@@ -1,0 +1,18 @@
+n k valid maximum maximizers
+3 3 2 3 1
+4 3 70 7 2
+4 4 2 4 1
+5 3 9060 13 2
+5 4 109 8 3
+5 5 2 5 1
+6 4 16782 14 3
+6 5 156 9 4
+6 6 2 6 1
+7 5 27261 15 4
+7 6 211 10 5
+7 7 2 7 1
+12 constructions accepted and 36 negative controls rejected
+Failed zero estimate: 32 < 33
+Failed omitted-row estimate: 3 > 2
+Parameter triples checked: 36699
+Cases requiring the row pairing argument (k,t,u): [(5, 4, 1), (5, 5, 1)]

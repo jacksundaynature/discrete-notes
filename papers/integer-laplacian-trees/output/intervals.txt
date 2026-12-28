@@ -1,0 +1,4 @@
+parameters: 333
+maximum depth and last maximizer: (58, 343)
+depth zero: 0
+nonstar pairs: 7476
