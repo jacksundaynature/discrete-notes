@@ -1,0 +1,16 @@
+c[0..120] positive, Q[1..120] nonnegative, c[0..5] = [1, 3, 5, 10, 25, 64]
+polynomial / determinant: n=2..8, three weights, n+1 points each
+rejected control: coefficient index i-j
+0.21991178553 < tau < 0.21991178554
+9.722497 < L < 9.722498, 1.000870 < D < 1.000871
+rejected control: F'(1/5) = 0
+n=64 s=0 100 times scaled deficit in (952,953), signs 1,-1
+n=64 s=0 100 times scaled deficit in (3800,3801), signs -1,1
+n=64 s=1 100 times scaled deficit in (191,192), signs 1,-1
+n=64 s=1 100 times scaled deficit in (354,355), signs -1,1
+n=216 s=0 100 times scaled deficit in (977,978), signs 1,-1
+n=216 s=0 100 times scaled deficit in (3908,3909), signs -1,1
+n=216 s=1 100 times scaled deficit in (205,206), signs 1,-1
+n=216 s=1 100 times scaled deficit in (375,376), signs -1,1
+rejected control: sign reversal between scaled deficits 0 and 1/2
+n=4..64, both directions: rejected zero boundary defect

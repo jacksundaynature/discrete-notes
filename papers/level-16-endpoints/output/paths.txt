@@ -1,0 +1,3 @@
+Gamma(2) mod 4: 8 elements, all four sign characters verified.
+Even weights 2..126: zero residuals for both negative signs.
+Flipped upper sign, flipped lower sign, odd part, reversed first edge: all rejected.
