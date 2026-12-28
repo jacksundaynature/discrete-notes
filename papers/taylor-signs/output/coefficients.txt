@@ -1,0 +1,3 @@
+2178 cases per space passed, including initial zeros.
+Quartic residual in ascending order: -3/4 3/4 -3/2 3/8
+Rejected a negative root in each space and a wrong frequency multiplier.

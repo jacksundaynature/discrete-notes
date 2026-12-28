@@ -1,0 +1,6 @@
+Separation and derivative tests passed for 128 odd orders from 1 to 255.
+Reciprocal-root error estimate passed for 1024 pairs.
+Rejected p=1/32 at norm estimate
+Rejected zero displacement at strict gap
+Rejected zero even harmonic at triple
+Rejected individual lower bound at small radius

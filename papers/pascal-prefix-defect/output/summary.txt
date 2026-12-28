@@ -1,0 +1,37 @@
+Direct subset minima through 10 agree
+Source transitions through 41 agree
+at least 1 13642
+at least 2 9097
+at least 3 6961
+at least 5 4024
+at least 10 1031
+at least 15 310
+at least 20 85
+at least 25 20
+at least 30 14
+at least 35 8
+at least 40 3
+at least 42 3
+1 5000 1960
+5001 10000 2260
+10001 15000 2314
+15001 20000 2348
+20001 25000 2369
+25001 30000 2391
+sum 52262
+positive (57, 12270, 12326)
+zero (48, 4612, 4659)
+record 15 1 35
+record 41 3 91
+record 96 5 210
+record 143 6 300
+record 347 9 715
+record 684 10 1395
+record 2182 13 4408
+record 2552 15 5162
+record 3221 21 6501
+record 5590 22 11271
+record 14979 24 30020
+record 17026 25 34105
+record 18829 42 37792
+Local-to-global control (0, 2332) (2, 10054)

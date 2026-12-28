@@ -1,0 +1,14 @@
+Prefix and maximum counts through x=200 agree
+Rejected higher-power proximity at x=90, p=7, h=1
+Rejected rounding down at x=7, p=5
+Central-hole control for eight multipliers passed
+closed 1000 5 4 short 4 earlier filter 5
+closed 1000 9 0 short 0 earlier filter 0
+closed 1000 14 0 short 0 earlier filter 0
+short exclusion only 9380 5 [18769] (1, 18763)
+closed 5000 5 38 short 39 earlier filter 52
+closed 5000 9 1 short 1 earlier filter 1
+closed 5000 14 0 short 0 earlier filter 0
+window 1158 (1, 2318)
+window 5025 (2, 10054)
+Twelve finite sieve forms agree, unsigned weights rejected when nontrivial

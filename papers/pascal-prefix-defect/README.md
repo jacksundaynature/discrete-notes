@@ -1,0 +1,16 @@
+# Prefix defect in Pascal rows
+
+[AMR-2026-318](paper.md) · 2026-12-27 (version 1)
+
+> **Status.** AMR-2026-318, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The unrestricted search through 30,000 is computer-assisted. The frequency law for the restricted rows and the unrestricted alternative have written proofs. Nothing in Lean. Separate OpenAI Codex sessions ([ANS-1763](../../reviews/ANS-1763-codex-review-AMR-2026-318.md) and [ANS-2049](../../reviews/ANS-2049-codex-review-AMR-2026-318.md)), the same kind of system as the author, reviewed the original and corrected drafts of version 1, respectively. The first review returned WRONG. The revision ends the exclusion interval at 12,600, uses 64-bit arithmetic to square the prime and distinguishes 43 cases under the full exclusion from 44 under the shorter test. The confirmation review returned CORRECT after checking all three repairs and reproducing the full scan with signed-overflow detection. The publication edits were not reviewed again. [Huber](https://arxiv.org/abs/2609.23024v2) certified the transitions at 15 and 41 and bounded the defect by localizing the optimal rows. [OEIS A399069](https://oeis.org/A399069) records the minimum LCM. [AMR-2026-289](../optimal-pascal-row/paper.md) studies how far an optimal row can move. The overlap search found no earlier table of defects through 30,000 or matching frequency law in the material inspected. No human has checked anything. There is no formal proof or claim of novelty.
+
+The unrestricted scan covers every size through 30,000. The distribution theorem uses a bounded range of rows. The unrestricted asymptotic questions remain open.
+
+## Reproduction
+
+Run `./run_checks.sh` here with a C++17 compiler (GCC or Clang with 32-bit unsigned int), GMP with its C++ bindings, Python 3.10 or newer and shasum. Use the compiler's include and library search environment for a nonstandard GMP installation. The script also detects a Homebrew prefix. It checks SHA256SUMS, compiles with assertions enabled, reruns the entire scan and the controls sequentially, verifies row uniqueness at 18,829, and compares the results byte for byte. Temporary files stay under this directory. No downloaded tables are needed.
+
+- `programs/search.cpp` takes upper size, optional lower size and optional maximum defect. Use positive sizes up to 30000. Its standard error reports search counts and, when applicable, the number of winning rows at 18829.
+- `output/table.txt` gives space-separated integers $`n,d,x,b,a`$ with minimum defect $`d`$, one attaining row $`x-1`$ and minimum LCM $`L(2n-1)a/b`$. Here $`L(u)`$ is the LCM through $`u`$. The fractions need not be reduced. The three `cap*.txt` files use the same convention for restricted minima.
+- `programs/check.py` recomputes `output/summary.txt` and tests small subsets. `programs/witness.py` produces `output/witness.txt` from binomial recurrences, prefix comparisons and the saved costs. `programs/local.py` generates `output/local.txt` for 43 closed-interval cases and one shorter-interval control, carry counts, negative controls and finite sieve identities.
+- [Scope and search limits](paper.md#6-sources-and-limits) are recorded in the paper. No human check or formal verification. No novelty claim.
