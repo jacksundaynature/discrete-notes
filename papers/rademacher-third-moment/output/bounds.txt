@@ -1,0 +1,11 @@
+pi, mu, c and sqrt(5) bounds verified
+comparison k=0, ascending from degree 3: [-100, -1275, -6325, -15450, -19450, -12075, -2925]
+comparison k=1, ascending from degree 3: [60, 465, 1253, 1427, 791, 296, 92]
+Control rejected: upper quadratic coefficient 1/32 at u=1.
+lower Q endpoint, n >= 4 within its case: 89/600
+lower Q endpoint, n >= 5 within its case: 1/100
+lower Q endpoint, n >= 7 within its case: 239/10500
+deletion and increment bounds verified
+odd stationary endpoint: 180061/23232000
+Control rejected: stationary estimate with upper bound 0.18.
+binomial moments n=1..400 and odd increments n=5,7,...,399 verified

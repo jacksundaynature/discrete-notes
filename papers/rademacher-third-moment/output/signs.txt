@@ -1,0 +1,12 @@
+n= 1 tuples=    6 equality=6
+n= 2 tuples=   27 equality=6
+n= 3 tuples=   83 equality=12
+n= 4 tuples=  209 equality=6
+n= 5 tuples=  461 equality=6
+n= 6 tuples=  923 equality=6
+n= 7 tuples= 1715 equality=6
+n= 8 tuples= 3002 equality=6
+n= 9 tuples= 5004 equality=6
+n=10 tuples= 8007 equality=6
+Control rejected: multiply the sharp constant by 1000001/1000000.
+Control rejected: the sharp gain at every extreme-pair averaging step.
