@@ -1,0 +1,13 @@
+witness 30 29
+rejected: maximum at most five
+adjoin 0 32 33
+rejected: extension is MSTD
+adjoin 21 34 37
+rejected: extension is MSTD
+rejected: old endpoint count at most 2j+c
+rejected: first-index cap 2 preserves the midpoint test
+mixed comparison 0 47 8
+box 6 502656 1
+box 7 215424 0
+box 8 53856 0
+box 9 5984 0

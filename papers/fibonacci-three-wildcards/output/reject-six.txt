@@ -1,0 +1,2 @@
+k zero cores4 cores12 cores28 maxIndex fixed3 free1 free2 free3 doublePairs hits
+6 0 1 1 1 7 1103 44 0 0 0 1

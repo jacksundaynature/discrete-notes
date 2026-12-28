@@ -1,0 +1,5 @@
+parameter pairs 110 witnesses 20625
+layers 3 labels 5 masks 32768 nonzero sums 1570
+layers 4 labels 4 masks 65536 nonzero sums 2562
+layers 5 labels 3 masks 32768 nonzero sums 710
+layers 8 labels 2 masks 65536 nonzero sums 128

@@ -1,0 +1,30 @@
+t=3 k=3 representatives=29 nonempty=255
+j=2 i_min=0 values 4
+j=3 i_min=1 values 6
+j=4 i_min=2 values 4
+j=5 i_min=3 values 1
+t=3 k=5 representatives=686 nonempty=16383
+j=2 i_min=0 values 21 42 21
+j=3 i_min=1 values 98 392 588 394 98
+j=4 i_min=2 values 49 294 735 952 679 266 49
+j=5 i_min=9 values 1
+t=4 k=5 representatives=7684 nonempty=262143
+j=2 i_min=0 values 27 54 27
+j=3 i_min=1 values 207 828 1242 828 207
+j=4 i_min=2 values 414 2484 6210 8280 6228 2502 414
+j=5 i_min=3 values 81 648 2268 4536 5610 4356 2088 588 81
+j=6 i_min=12 values 1
+t=5 k=4 representatives=4111 nonempty=131071
+j=2 i_min=0 values 17 17
+j=3 i_min=1 values 102 204 102
+j=4 i_min=2 values 255 765 765 255
+j=5 i_min=3 values 238 952 1428 952 238
+j=6 i_min=4 values 51 255 510 510 255 51
+j=7 i_min=10 values 1
+t=5 k=5 representatives=96908 nonempty=4194303
+j=2 i_min=0 values 33 66 33
+j=3 i_min=1 values 352 1408 2112 1408 352
+j=4 i_min=2 values 1331 7986 19965 26620 19965 7986 1331
+j=5 i_min=3 values 1331 10648 37268 74538 93170 74624 37444 10736 1331
+j=6 i_min=4 values 121 1210 5445 14520 25410 30382 24970 13860 5005 1100 121
+j=7 i_min=15 values 1
