@@ -1,5 +1,120 @@
 [
  {
+  "report": "AMR-2026-376",
+  "title": "When a moving sync dot splits in the forced swarmalator ring",
+  "status": "partial result",
+  "arxiv": [
+   "2409.05342",
+   "2411.17336",
+   "2606.10282",
+   "2611.13474"
+  ],
+  "result": "[2409.05342v1](https://arxiv.org/abs/2409.05342v1). At K = −2 a prescribed periodic orbit with group sizes proportional to 462, 461, 50 and 27 has a local splitting threshold between 0.6179666939 and 0.6179666960. The orbit loses stability to splitting of its largest group as the forcing decreases. The period-averaged speed has positive slope there. The static threshold in the source concerns another solution. Anwar, Ghosh and O’Keeffe also studied higher dimensions in arXiv:2411.17336. O’Keeffe adds self-propulsion in arXiv:2606.10282. Xu, Xu and Wang treat continuum bifurcations in arXiv:2611.13474. The critical drive for growth from unsteady incoherence remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/swarmalator-splitting/",
+  "source": "papers/swarmalator-splitting/paper.md"
+ },
+ {
+  "report": "AMR-2026-375",
+  "title": "First integrals at resonant equilibria of the generalized Gause system",
+  "status": "partial result",
+  "arxiv": [
+   "2605.04120"
+  ],
+  "result": "[2605.04120v1](https://arxiv.org/abs/2605.04120v1). The report classifies the existence of local first integrals at nondegenerate trace-zero equilibria and all negative rational eigenvalue ratios for constant response. At the origin with αβ ≠ 0 and r = γ ≠ 0, an analytic first integral exists exactly for response exponents at least three. An exceptional Darboux polynomial and integral contradict Theorems 1(a) and 2 of version 1 as stated. The constant-response test also follows from classical regular-singular Riccati theory. Other resonances remain open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/gause-resonant-integrals/",
+  "source": "papers/gause-resonant-integrals/paper.md"
+ },
+ {
+  "report": "AMR-2026-374",
+  "title": "Switching nested stable equilibria with a common input in a three-neuron network",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2511.05517"
+  ],
+  "result": "[2511.05517v1](https://arxiv.org/abs/2511.05517v1). In Geneson’s three-neuron network a common drive increase by any factor from five to eight exchanges two stable equilibria with nested supports for steps and continuous monotone rises lasting at most one millionth of a time unit. Slow ramps preserve both supports. All positive frozen drives give conjugate flows. Wieczorek, Xie and Ashwin discuss rate-induced tipping. Juliana Londono Alvarez studied pulses between distinct two-neuron cliques in her 2024 dissertation, chapter 3. The three-neuron result leaves gaps between the certified ranges.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/nested-support-switching/",
+  "source": "papers/nested-support-switching/paper.md"
+ },
+ {
+  "report": "AMR-2026-373",
+  "title": "Weak foci of the generalized Gause system",
+  "status": "answered",
+  "arxiv": [
+   "2605.04120"
+  ],
+  "result": "[2605.04120v1](https://arxiv.org/abs/2605.04120v1). Every real equilibrium on the specified branch of the generalized Gause system with zero trace and positive determinant is a weak focus of order one or two. Order two requires parameters outside the positive biological regime and occurs for each integer exponent at least three except five. Lamontagne, Coutu and Rousseau already obtained the attracting first-order case for positive parameters at exponent two in Proposition 6.7. The proof can also be checked using the generalized Liénard focus test of Chen, Huang, Ruan and Wang (Lemma 3.1, doi:10.1137/120895858).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/gause-weak-foci/",
+  "source": "papers/gause-weak-foci/paper.md"
+ },
+ {
+  "report": "AMR-2026-372",
+  "title": "Compact perimeter improvements for periodic double tilings of the plane",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2502.08396"
+  ],
+  "result": "[2502.08396v3](https://arxiv.org/abs/2502.08396v3). Compact area-preserving replacements lower perimeter throughout the (3,9) range and in part of the (4,8) range of optimal periodic double tilings. At small-cell fraction 0.1048 the replacement also beats two separate honeycombs. Hales gives the equal-area honeycomb bound. Nobili and Novaga study the near-equal periodic case. The source suggests a second triangle. Teixeira, Graner and Fortes compared mixed bubble arrangements with separate honeycombs. The rest of the strict (4,8) comparison remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/compact-double-tilings/",
+  "source": "papers/compact-double-tilings/paper.md"
+ },
+ {
+  "report": "AMR-2026-371",
+  "title": "Convexity between optimal interpolation nodes first occurs in degree 38",
+  "status": "answered",
+  "arxiv": [
+   "2605.23299"
+  ],
+  "result": "[2605.23299v2](https://arxiv.org/abs/2605.23299v2). The Lebesgue function for optimal interval interpolation first has a strictly convex subinterval between nodes in degree 38. Only the two outer gaps have such subintervals in that degree. All open gaps are strictly concave in degrees 2 through 37. The argument uses the optimality characterization of Kilgore and of de Boor and Pinkus and Eydelzon’s endpoint test.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/optimal-node-convexity/",
+  "source": "papers/optimal-node-convexity/paper.md"
+ },
+ {
+  "report": "AMR-2026-370",
+  "title": "Modified midpoint cubature under refinement and the best error bound from a fixed mesh",
+  "status": "answered",
+  "arxiv": [
+   "2404.17796"
+  ],
+  "result": "[2404.17796v1](https://arxiv.org/abs/2404.17796v1). For integrands with continuous derivatives through order two in each variable and mixed fourth derivative of one weak sign, both modified midpoint rules have nonincreasing absolute error under equal panel subdivision. The sharp factor is one. Even the point samples and trace integrals at finitely many midpoint levels can leave the error unbounded. For fixed full mesh data including endpoints, the sharp absolute error bound is the absolute difference between the midpoint value and the modified trapezoidal value at twice the panel count. Nikolov and Nikolov supply the kernels and point out the coincidence on subregions.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/midpoint-cubature-refinement/",
+  "source": "papers/midpoint-cubature-refinement/paper.md"
+ },
+ {
+  "report": "AMR-2026-369",
+  "title": "When do all even interactions disappear in first-order phase reduction?",
+  "status": "partial result",
+  "arxiv": [
+   "2503.21587",
+   "2606.04904"
+  ],
+  "result": "[2503.21587v2](https://arxiv.org/abs/2503.21587v2). For a common smooth hyperbolically attracting cycle near 1:1 resonance all even couplings cancel at first order exactly when both the orbit and phase gradient reverse sign after half a turn. It suffices to test even polynomials symmetric in the senders at any one common lag other than zero or half a turn. Failure gives a three-phase witness of potentially arbitrarily high degree. León, Muolo, Zhang and Lucas (arXiv:2606.04904) used the quadratic oscillator perturbation and the product coupling before subtraction of its synchronized value. The report computes the first variation of the nonconstant coefficients. Cancellation for a particular even coupling can still occur without the two sign identities.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/even-phase-cancellation/",
+  "source": "papers/even-phase-cancellation/paper.md"
+ },
+ {
+  "report": "AMR-2026-368",
+  "title": "When are mixed swarmalator equilibria unstable?",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2410.18011",
+   "2609.33929"
+  ],
+  "result": "[2410.18011v1](https://arxiv.org/abs/2410.18011v1). With one zero coupling and one negative coupling, every three-particle mixed equilibrium in the question is Lyapunov stable. Two nonzero couplings with nonzero sum imply Lyapunov instability. For nonzero opposite couplings the linear flow is unbounded. Nonlinear instability holds through five particles and under additional conditions in §5. Other opposite-coupling cases remain open here. Tchinda Djeudjo, O’Keeffe and Carletti assume two positive order parameters in §III of arXiv:2609.33929.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/mixed-swarmalator-stability/",
+  "source": "papers/mixed-swarmalator-stability/paper.md"
+ },
+ {
+  "report": "AMR-2026-367",
+  "title": "Counting Einstein metrics on three full flags under a coefficient bound",
+  "status": "partial result",
+  "arxiv": [
+   "2509.09830"
+  ],
+  "result": "[2509.09830v1](https://arxiv.org/abs/2509.09830v1). On the full flags of types A4, B3 and C3, the triple inequalities (C) give exactly 396, 48 and 64 labelled Einstein solutions and 12, 5 and 4 isometry classes, respectively. The region includes all coefficient ratios up to 112. Grama and Martins, Wang, Li and Zhao, and Gao and Wang reported the respective counts. Wang, Li and Zhao already claim completeness for B3. The earlier B3 and C3 completeness arguments were not verified here. Unrestricted completeness remains open in this report.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/flag-einstein-counts/",
+  "source": "papers/flag-einstein-counts/paper.md"
+ },
+ {
   "report": "AMR-2026-366",
   "title": "Initial increase of the normalized first Dirichlet eigenvalue under two curvature flows",
   "status": "answered (counterexample)",
