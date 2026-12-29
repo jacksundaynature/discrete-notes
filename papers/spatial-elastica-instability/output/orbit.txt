@@ -1,0 +1,4 @@
+n=600 angle_error=1.143e-06 tangent_gap=2.051e-06 mean_error=3.851e-08 counts=3,7
+n=1200 angle_error=7.146e-08 tangent_gap=1.282e-07 mean_error=2.407e-09 counts=3,7
+n=2400 angle_error=4.455e-09 tangent_gap=7.998e-09 mean_error=1.500e-10 counts=3,7
+Large positive mass shift removes negative directions.

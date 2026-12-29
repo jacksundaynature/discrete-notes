@@ -1,0 +1,9 @@
+series 0 coefficients [342930796491888, 3847245856536, 17016820356, 36941458, 39116, 16, 0]
+series 1 coefficients [341867523597336, 3836254443584, 16974116878, 36867582, 39068, 16, 0]
+m 2 2/3 1 leaves, maximum depth (2, 1)
+m 3 3/5 1 leaves, maximum depth (5, 3)
+m 4 4/7 1 leaves, maximum depth (8, 3)
+m 5 5/9 1 leaves, maximum depth (14, 5)
+m 6 6/11 7/8 leaves, maximum depth (13, 6)
+m 6 7/8 1 leaves, maximum depth (56, 7)
+control: unmodified row zero exceeds 11/10

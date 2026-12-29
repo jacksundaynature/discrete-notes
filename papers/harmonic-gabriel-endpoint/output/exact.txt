@@ -1,0 +1,6 @@
+exact kernel and weight cases 2160
+exact diameter cases 1782
+radius 1/18 gap 163/6137
+radius 1/17 gap -19/648
+rejected quadratic cost bound at p=2/3
+PASS

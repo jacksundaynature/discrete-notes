@@ -1,0 +1,4 @@
+prefix tests through degree 36: 960 terminal ties: 128
+polynomial input squared sums through degree 36: 289/625 2 3 (constant from degree 2)
+rejected unrestricted prefix inequality, excess: 7713/781250
+rejected coefficient domination for psi=k*z^2 at degree 2: 1/3 > 1/9

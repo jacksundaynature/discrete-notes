@@ -1,0 +1,5 @@
+sum below, equal, above length: 575 175 2325
+exponential control rejected
+control margins 0.12500000 0.00000000 0.12500000
+control margins 0.06250000 0.00000000 0.06250000
+control margins 0.04843750 0.00000000 0.04843750

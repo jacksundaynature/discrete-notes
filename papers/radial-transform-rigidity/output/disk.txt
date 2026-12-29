@@ -1,0 +1,7 @@
+triples 26880 equalities 5376
+valid parameter pairs 17 accepted endpoint tests 231276
+rejected control 1 1/12 0 1/12
+rejected control 1 15/112 0 15/112
+rejected control 2 33/280 0 33/280
+jump included False membership True False True
+jump included True membership True True True

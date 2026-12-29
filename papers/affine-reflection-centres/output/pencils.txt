@@ -1,0 +1,8 @@
+Rejected zero-length edge
+(3, 2, 3, 2, 2, 2) 39 pencils, largest singleton group 0 [('compatible', 232), ('parallel', 80)]
+Universal curved-cell assertion fails on the symmetric control
+(3, 2, 3, 2, 1, 2) 42 pencils, largest singleton group 2 [('compatible', 24), ('parallel', 83), ('single0', 15), ('single1', 37), ('single2', 23), ('triple', 154)]
+(2, 2, 1, 3, 1, 1) 22 pencils, largest singleton group 1 [('compatible', 12), ('parallel', 48), ('single0', 5), ('single1', 9), ('single2', 5), ('triple', 97)]
+(4, 2, 3, 2, 1, 1) 41 pencils, largest singleton group 2 [('compatible', 21), ('parallel', 84), ('single0', 31), ('single1', 30), ('single2', 9), ('triple', 153)]
+(2, 1, 4, 1, 2, 3) 23 pencils, largest singleton group 0 [('compatible', 9), ('parallel', 48), ('triple', 127)]
+(3, 1, 3, 2, 2, 2) 27 pencils, largest singleton group 2 [('compatible', 16), ('parallel', 55), ('single0', 12), ('single1', 23), ('single2', 12), ('triple', 98)]

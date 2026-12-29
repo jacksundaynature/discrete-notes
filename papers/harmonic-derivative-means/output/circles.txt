@@ -1,0 +1,4 @@
+m, peak, improved, original, co-peak, co-original: 1 3.9644234553 13.6214695149 26.1851001157 0.1101228738 0.7273638921
+m, peak, improved, original, co-peak, co-original: 2 26.1851001157 97.0891896751 195.8557940401 0.7273638921 5.4404387233
+rejected radius substitutions, grid cases, rejected phase ties: 18 108 216
+degree-two loss tests: 60

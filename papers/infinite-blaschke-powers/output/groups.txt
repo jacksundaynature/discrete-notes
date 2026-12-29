@@ -1,0 +1,3 @@
+Four groups of degrees 1, 2, 3, 4: all 20 residuals below 1e-9 in magnitude
+All scaled imaginary parts above 0.2
+Initial uncoupled roots and missing exterior terms both rejected at 1e-4

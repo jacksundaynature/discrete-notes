@@ -1,0 +1,2 @@
+Polynomial pairs: 288 nonzero remainders: 141
+Rejected: reversed integral remainder

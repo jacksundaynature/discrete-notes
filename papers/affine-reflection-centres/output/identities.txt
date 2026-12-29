@@ -1,0 +1,14 @@
+coordinate OK
+coordinate OK
+velocity OK
+velocity OK
+centred area OK
+untranslated control rejected
+norm OK
+log primitive sign 1 OK
+log primitive sign -1 rejected
+change to t OK
+single line primitive OK
+moving factor OK
+reversed interval OK
+doubled interval control rejected

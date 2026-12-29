@@ -1,0 +1,20 @@
+p=3/2, c1 to c3: 50/729 17071/531441 22314248/1162261467
+p=3/2, a=1/2, N=20: inside the stated rational interval
+Truncated negative modes detected, c3 loss: 108580/387420489
+a, s, n, capacity, sampled residual, reference difference 0.5 0.5 20 9.0647202836543876192553658914 4.145e-76 0.0
+a, s, n, capacity, sampled residual, reference difference 0.5 0.5 44 9.0647202836543876192553658914 4.145e-76 0.0
+a, s, n, capacity, sampled residual, reference difference 0.5 0 20 4.5587284159353494723644889182 1.083e-15 1.368e-27
+a, s, n, capacity, sampled residual, reference difference 0.5 0 44 4.5587284159353494723644889196 1.253e-30 7.967e-57
+Series degree and rounded bounds 20 4.37102967200861253092833049614 4.37102967200861253092833049614
+a, s, n, capacity, sampled residual, reference difference 0.4 0.1 20 4.3710296720086125309283304961 4.93e-20 1.882e-36
+a, s, n, capacity, sampled residual, reference difference 0.4 0.1 44 4.3710296720086125309283304961 1.176e-39 2.25e-36
+Series degree and rounded bounds 20 6.08269813980314204106772378616 6.08269813980314204106772384035
+a, s, n, capacity, sampled residual, reference difference 0.5 0.25 20 6.0826981398031420410677237863 3.509e-16 8.577e-29
+a, s, n, capacity, sampled residual, reference difference 0.5 0.25 44 6.0826981398031420410677237866 3.457e-31 4.392e-28
+a, s, n, capacity, sampled residual, reference difference 0.5 0.207106781 20 5.7422891323029732759344840553 4.6e-16 4.466e-26
+a, s, n, capacity, sampled residual, reference difference 0.5 0.207106781 44 5.7422891323029732759344840558 4.682e-31 4.416e-26
+Series degree and rounded bounds 45 10.1558520550900147169844192444 10.1558520550900147218135914033
+a, s, n, capacity, sampled residual, reference difference 0.8 0.3 20 10.155852054724057328028406386 5.539e-7 3.66e-10
+a, s, n, capacity, sampled residual, reference difference 0.8 0.3 44 10.155852055090014716942271132 3.782e-12 2.528e-14
+a, s, n, capacity, sampled residual, reference difference 0.8 0.3 64 10.155852055090014717008891018 2.801e-16 2.528e-14
+Half flux and leading term alone rejected

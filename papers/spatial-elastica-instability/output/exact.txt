@@ -1,0 +1,3 @@
+Hessian cases: 17496 reversed sign mismatches: 10368
+Two families: ranks verified for m=3..12. One family fails at m=3.
+Planar cosine: 80 identities passed. Reversed axial term rejected for nonzero cosine.

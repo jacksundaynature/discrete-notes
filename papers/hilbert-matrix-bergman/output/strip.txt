@@ -1,0 +1,4 @@
+mass, drift and tail constants passed
+P 10000 10R 31 floor(1e5 * lower sum) 139447
+P 12000 10R 34 floor(1e5 * lower sum) 231360
+P 8000 10R 31 floor(1e5 * lower sum) 80624
