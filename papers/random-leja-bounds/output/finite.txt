@@ -1,0 +1,15 @@
+four-state MH laws checked: 1280
+rejected: uniform is invariant
+one-transition radius enclosures: s = 2^(-k), k = 1..6
+rejected: replace one MH transition by an exact draw
+exact distance decompositions: 168
+C3 bracket, scaled by 10^18: 19108420073080938917 19108420073080938918
+extra-distance bracket, scaled by 10^18: 11212336807276810673 11212336807276810674
+rejected: freeze I2 at the triple collision
+rejected: equal leading cardinal and Lebesgue amplitudes
+rejected: two-ball miss bound
+mesh block inequalities: m = 16..120
+unscaled tail bound with divisor 2 fails at every odd block end tested
+rejected: use all m signs in the pigeonhole count
+two-state geometric comparisons: 25600
+rejected: retain both states up to twice the positive coordinate

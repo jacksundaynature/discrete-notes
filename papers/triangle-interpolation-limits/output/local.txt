@@ -1,0 +1,6 @@
+Enriched CR 1/9 25/288 7/288
+rejected reversed edge datum on the middle cell
+Morley 8/3 23/9 1/9
+rejected reversed edge datum on the middle cell
+rejected single weight for mixed derivative
+two skew cells: all P2 and P3 basis inputs passed

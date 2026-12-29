@@ -1,0 +1,6 @@
+cardinal matrix: identity (6 by 6)
+4y = (1, 0) signs +-+++- 40 lambda = (40, 10)
+4y = (-1, 0) signs +--++- 40 lambda = (0, 20)
+4y = (1, 1) signs 00+000 40 lambda = (40, 0)
+4y = (-1, -1) signs -+++-+ 40 lambda = (80, 8)
+rejected: signed sum in place of absolute sum at both rational points

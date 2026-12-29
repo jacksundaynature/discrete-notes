@@ -1,0 +1,7 @@
+2 6 corner vectors passed, sign reversals rejected
+nine coefficient norms passed, dimension control rejected
+4 15 corner vectors passed, sign reversals rejected
+6 28 corner vectors passed, sign reversals rejected
+8 45 corner vectors passed, sign reversals rejected
+10 66 corner vectors passed, sign reversals rejected
+12 91 corner vectors passed, sign reversals rejected

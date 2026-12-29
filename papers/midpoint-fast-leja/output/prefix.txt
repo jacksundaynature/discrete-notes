@@ -1,0 +1,6 @@
+control rejected: nonmaximal choice
+n=9 witness ratio 129318777908338233828544616699218750000000000/158599387093064512856618635379043747575911083
+control rejected: lower threshold contradicted by sample
+ties 3 5 7 11 13 15 23 25 27 45 47 49
+last choice 249/512
+strict lower bounds verified, n=2..512, gaps 130816

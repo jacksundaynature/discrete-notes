@@ -1,0 +1,2 @@
+a=4, X=1/2, Y=1: doubled coefficient (1,3) = 1, wrong magnitude 2 rejected
+90 exact polynomial identities passed for both boundary lines

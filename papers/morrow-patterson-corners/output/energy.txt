@@ -1,0 +1,5 @@
+sign 1 maximum squared ratio and indices: 278124432891792889679161273374250751/2768759820159244388348515990048828125 5 4
+sign -1 maximum squared ratio and indices: 644922635748684980269621616/4043484860477916195764296875 7 0
+control: unscaled subtraction rejected 505/567
+control: wrong reflection sign rejected
+Taylor remainder bound passed

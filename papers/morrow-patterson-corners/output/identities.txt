@@ -1,0 +1,11 @@
+72 power-basis energy comparisons passed (up to exchange)
+a 4 row tests 36 incorrect row mismatches 36
+a 6 row tests 90 incorrect row mismatches 90
+a 8 row tests 168 incorrect row mismatches 168
+a 10 row tests 270 incorrect row mismatches 270
+a 12 row tests 396 incorrect row mismatches 396
+a 14 row tests 546 incorrect row mismatches 546
+a 16 row tests 720 incorrect row mismatches 720
+a 18 row tests 918 incorrect row mismatches 918
+a 20 row tests 1140 incorrect row mismatches 1140
+a 22 row tests 1386 incorrect row mismatches 1386

@@ -1,0 +1,5 @@
+off-boundary threshold checks: 18718
+signed polynomial extrema: 1560 triples
+cells=4000 t=10000 scaled M=19.11705 Lambda=76.51149 ratio=4.00226
+cells=16000 t=1000000 scaled M=19.10853 Lambda=76.43481 ratio=4.00004
+rejected: tail ratio 2

@@ -1,0 +1,21 @@
+n= 2 nodes=  6 cardinal, antipodes, signed coefficients OK
+n= 4 nodes= 15 cardinal, antipodes, signed coefficients OK
+n= 6 nodes= 28 cardinal, antipodes, signed coefficients OK
+n= 8 nodes= 45 cardinal, antipodes, signed coefficients OK
+n=10 nodes= 66 cardinal, antipodes, signed coefficients OK
+n=12 nodes= 91 cardinal, antipodes, signed coefficients OK
+n=14 nodes=120 cardinal, antipodes, signed coefficients OK
+n=16 nodes=153 cardinal, antipodes, signed coefficients OK
+degree two: four axis values OK
+rejected: central equality and deletion of the endpoint term
+n, lambda at (cos A, cos B) divided by (n+2)^2
+   6 0.19155238
+  14 0.18559355
+  30 0.18326702
+  62 0.18203749
+ 126 0.18128513
+ 254 0.18082737
+ 510 0.18056195
+1022 0.18041495
+midpoint panels=10000 0.180252539
+midpoint panels=20000 0.180252539

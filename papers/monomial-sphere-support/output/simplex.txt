@@ -1,0 +1,6 @@
+Correction coefficients n=2..32, n=3 obstruction, even surplus and tail endpoints: OK
+Xu recursion versus sum, n=3..32: OK
+Bernstein leaf counts, support sizes 1..24: [1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+Lower moments, d=2..8: [3, 10, 35, 126, 462, 1716, 6435]
+r6 = 283392   error = 1/283392
+Rejected flipped atom and increased sixth coefficient

@@ -1,0 +1,2 @@
+n=9 sample 0.8153800609
+floating threshold tests passed, n=2..15000 (one path)

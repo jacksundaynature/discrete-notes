@@ -1,0 +1,4 @@
+Eighth-grid interior points with rational corners: 15
+Tests by difference 0, 1, 2 through pair degree 16: [1458, 1296, 1458]
+Rejected shifted quadratic representative
+Naive cubic extension changes the value at (1/2,1/2) by 1/4

@@ -1,0 +1,3 @@
+n = 2..33: Laplacian, bottom jet and five support values passed
+missing quartic and reversed nonzero speed controls rejected
+216 rational contact substitutions passed, nonzero square omissions rejected

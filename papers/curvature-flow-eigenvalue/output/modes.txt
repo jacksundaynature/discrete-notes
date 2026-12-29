@@ -1,0 +1,17 @@
+N=128 m=2 t=0.04 ratios 1.0008 0.9995
+N=128 m=2 t=0.02 ratios 1.0002 0.9999
+N=128 m=3 t=0.04 ratios 1.0011 1.0002
+N=128 m=3 t=0.02 ratios 1.0003 1.0000
+N=128 m=4 t=0.04 ratios 1.0004 1.0001
+N=128 m=4 t=0.02 ratios 1.0001 1.0000
+N=128 m=5 t=0.04 ratios 1.0001 1.0000
+N=128 m=5 t=0.02 ratios 1.0000 1.0000
+N=256 m=2 t=0.04 ratios 1.0008 0.9995
+N=256 m=2 t=0.02 ratios 1.0002 0.9999
+N=256 m=3 t=0.04 ratios 1.0011 1.0002
+N=256 m=3 t=0.02 ratios 1.0003 1.0000
+N=256 m=4 t=0.04 ratios 1.0004 1.0001
+N=256 m=4 t=0.02 ratios 1.0001 1.0000
+N=256 m=5 t=0.04 ratios 1.0001 1.0000
+N=256 m=5 t=0.02 ratios 1.0000 1.0000
+Disk zero checks passed. Rejected positive derivative for both speeds on every sampled mode.
