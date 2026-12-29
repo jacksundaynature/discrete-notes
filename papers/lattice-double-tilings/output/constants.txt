@@ -1,0 +1,3 @@
+Machin bounds: 3.14159 < pi < 3.14160.
+At s = 5/13, strict lower bounds for gaps (3;9), (6;6): 417/52000 2207/260000
+Controls: lower-bound test rejects 7/20 and 9/20 as expected.

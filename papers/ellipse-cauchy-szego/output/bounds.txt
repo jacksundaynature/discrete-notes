@@ -1,0 +1,6 @@
+D negative indices and ceilings in thousandths {4: 912, 7: 7983, 11: 2849, 12: 140}
+D finite loss, tail, total (rounded) 0.15038652 0.07690758 0.22729409
+G negative indices and ceilings in thousandths {3: 219, 4: 570, 6: 1068, 7: 743, 9: 32, 10: 527, 11: 528, 13: 287, 15: 35}
+G finite loss, tail, total (rounded) 0.27293044 0.00070332 0.27363375
+center coefficients 1 0 1/32 -1/32 9/256
+endpoint lower bound 479/112000

@@ -1,0 +1,7 @@
+N mod 6 0 n mod 6 3 interior 0
+N mod 6 1 n mod 6 4 interior 1
+N mod 6 2 n mod 6 5 interior 1
+N mod 6 3 n mod 6 0 interior 1
+N mod 6 4 n mod 6 1 interior 1
+N mod 6 5 n mod 6 2 interior 2
+rejected conjugated center

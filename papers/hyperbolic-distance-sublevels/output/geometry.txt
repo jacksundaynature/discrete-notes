@@ -1,0 +1,14 @@
+ball: rational enclosures verified for all three cosines
+ball: endpoint 1.146224977, midpoint 1.151745639
+annulus: gaps -0.0000194813, -0.0000194813, 0.0000000000, 0.1176441689
+cusp: endpoint gap -0.000000399, smallest nonzero-winding midpoint gap 0.780076488
+off-axis: lower 0.250000, level 0.392882, upper 0.542519
+off-axis: smallest sampled excess 0.00170966
+ray: minimum sampled margin 0.0099102
+rejected: ball too small
+rejected: ball too large
+rejected: constant at the target mark
+rejected: positive excess required also at winding zero
+rejected: long witness on the short segment
+ray: minimum sampled margin -0.6278540
+rejected: radial comparison alone

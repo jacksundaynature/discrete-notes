@@ -1,0 +1,5 @@
+Schur: 8 feasible lists, 7 infeasible controls
+level -1: 395 sampled intervals
+level -0.25: 638 sampled intervals
+level 0: 731 sampled intervals
+positive-level control: excluded center between included endpoints

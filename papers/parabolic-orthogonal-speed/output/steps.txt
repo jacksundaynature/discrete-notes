@@ -1,0 +1,3 @@
+Steps: 243
+Rejected reversed sign: 12
+Rejected omitted correction: 8

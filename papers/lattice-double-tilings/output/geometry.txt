@@ -1,0 +1,5 @@
+Lattices: 119 oriented bases per lattice: 180
+Positive reconstructions (one hexagon, two hexagons): 3550 3708
+Square coverage: 5/13 passes, 0.55 fails as expected.
+Triangular lattice: cut 0.35 loses to a rounded triangle.
+Skew lattice: cut 0.45 loses to two straight hexagons.

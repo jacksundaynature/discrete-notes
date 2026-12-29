@@ -1,0 +1,4 @@
+even 64364163/400000000 < sigma < 402276019/2500000000
+reversed endpoint rejected
+odd 1760828403/10000000000 < sigma < 440207101/2500000000
+reversed endpoint rejected

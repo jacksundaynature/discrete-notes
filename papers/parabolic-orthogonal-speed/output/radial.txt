@@ -1,0 +1,4 @@
+Squared radii: 1 136 481/4
+Strict increase from the start: rejected
+Kernel cases: 360 with nonpositive component: 157
+Rejected reversed radial sign: 360

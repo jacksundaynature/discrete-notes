@@ -1,0 +1,5 @@
+46 family cases, degrees 2..24: exact slope, order and global checks passed
+N = 6 slope = 7/2, coefficients = [(1716, 429), (-572, -715), (156, 351), (-20, -65)]
+N = 7 slope = 7/2, coefficients = [(429, 0), (-143, 0), (39, 0), (-5, 0)]
+48 swapped orders, 48 reversals and 48 perturbed slopes rejected
+Zero constant and repeated-root controls rejected
