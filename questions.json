@@ -1,5 +1,115 @@
 [
  {
+  "report": "AMR-2026-386",
+  "title": "Extremal expected products for uniform intervals crossing zero",
+  "status": "answered",
+  "arxiv": [
+   "2604.22667"
+  ],
+  "result": "[2604.22667v2](https://arxiv.org/abs/2604.22667v2). For any uniform intervals straddling zero in dimension at least three the report gives both expected-product extrema and attaining couplings, including when both parity tests fail. Wang and Wang (2011), Corollary 4.1, give the positive-cube minimum and cutoff. Gladkov and Zimin treat three factors. Bernard and coauthors give one extremum for identical intervals with unequal sides in odd dimension.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/signed-uniform-products/",
+  "source": "papers/signed-uniform-products/paper.md"
+ },
+ {
+  "report": "AMR-2026-385",
+  "title": "Maximum survival probability at fixed kernel mass",
+  "status": "answered",
+  "arxiv": [
+   "2408.02528"
+  ],
+  "result": "[2408.02528v3](https://arxiv.org/abs/2408.02528v3). At each positive kernel mass the highest point on chords of a two-parameter set at that mass gives the maximum survival probability. At most two disjoint complete bipartite components suffice. Britton and Trapman solved the product-kernel case. At and above a sufficient threshold the optimizers are exactly the constant-degree kernels.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/kernel-survival/",
+  "source": "papers/kernel-survival/paper.md"
+ },
+ {
+  "report": "AMR-2026-384",
+  "title": "Dimension thresholds for the spherical cap comparison on products of spheres",
+  "status": "partial result",
+  "arxiv": [
+   "2406.13581"
+  ],
+  "result": "[2406.13581v2](https://arxiv.org/abs/2406.13581v2). For k sphere factors the least dimension passing test (65) at every angle is asymptotic to 6k/log(3πk). Its real threshold lies in a strict window of width 7/5. The source treats two factors and propagation by steps of two. The report also gives the sharp common initial distance for the comparison. The optimal dimension for concentration itself remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/spherical-cap-threshold/",
+  "source": "papers/spherical-cap-threshold/paper.md"
+ },
+ {
+  "report": "AMR-2026-383",
+  "title": "More zero-weight edges can eliminate draws in weighted tree games",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2406.00831"
+  ],
+  "result": "[2406.00831v2](https://arxiv.org/abs/2406.00831v2). Increasing the probability of zero weight while decreasing both signed masses can remove draws for all targets and all interior starting capitals at once. The target-two reversal follows from the scalar criterion of Karmakar and coauthors. Holroyd and Martin compare different offspring laws. A separate binary-tree example works at target three.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/zero-weight-draws/",
+  "source": "papers/zero-weight-draws/paper.md"
+ },
+ {
+  "report": "AMR-2026-382",
+  "title": "Generation sizes do not determine fractional isomorphism",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2408.02528"
+  ],
+  "result": "[2408.02528v3](https://arxiv.org/abs/2408.02528v3). Two asymmetric bounded akernels give identical joint generation sizes after every common positive rescaling and different rooted tree laws. The construction uses the restricted projections of Cuesta-Albertos, Fraiman and Ransford. Equal generation-size laws do imply fractional isomorphism if either model has countably many types. The symmetric case remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/generation-sizes/",
+  "source": "papers/generation-sizes/paper.md"
+ },
+ {
+  "report": "AMR-2026-381",
+  "title": "Generalized Poisson extinction bounds and the effect of iteration",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2503.21403"
+  ],
+  "result": "[2503.21403v2](https://arxiv.org/abs/2503.21403v2). Both outer extinction comparisons hold, including the endpoints. At every supercritical mean some intermediate parameters retain the forward comparison at every positive generation and others reverse it from generation two. This refutes the predicted eventual reversal throughout the middle. Bürger’s uniform comparison applies in the outer regions. His addendum concerns the negative binomial law.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/poisson-extinction/",
+  "source": "papers/poisson-extinction/paper.md"
+ },
+ {
+  "report": "AMR-2026-380",
+  "title": "A discontinuous Maker–Breaker transition with leaves hidden among winning branches",
+  "status": "answered",
+  "arxiv": [
+   "2412.08334"
+  ],
+  "result": "[2412.08334v2](https://arxiv.org/abs/2412.08334v2). When each vertex has three children with probability r and none otherwise, both Breaker probabilities jump at r = 8/9 under a signal that hides leaves among winning children. Revealing binary rank alone recovers Vilkas’s full-information values. Here both probabilities strictly exceed those values at the jump. Every fixed truncation of binary rank gives a continuous transition.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/hidden-leaves/",
+  "source": "papers/hidden-leaves/paper.md"
+ },
+ {
+  "report": "AMR-2026-379",
+  "title": "Unequal starting capitals and the probability of a draw on a random tree",
+  "status": "answered",
+  "arxiv": [
+   "2406.00831"
+  ],
+  "result": "[2406.00831v2](https://arxiv.org/abs/2406.00831v2). At target three the draw probability with starting capitals (1, 2) is at least that with (2, 1). Equality holds precisely when all edges have weight zero almost surely or both probabilities vanish. The source gives the row bounds and some zero-draw cases. One fixed law reverses the inequality for targets four through twelve.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/unequal-capitals/",
+  "source": "papers/unequal-capitals/paper.md"
+ },
+ {
+  "report": "AMR-2026-378",
+  "title": "Rotation number near confluence in the deformed RSJ family",
+  "status": "partial result",
+  "arxiv": [
+   "2507.07282"
+  ],
+  "result": "[2507.07282v3](https://arxiv.org/abs/2507.07282v3). At fixed frequency fast rotation has a periodic correction. In the open strip there is eventual integer locking away from a locally finite exceptional set. The forced turning point has a ceiling formula away from shrinking jump regions. The source authors already give the autonomous case in Proposition 27. The detailed jump profiles and some exceptional parameters remain open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/rsj-confluence/",
+  "source": "papers/rsj-confluence/paper.md"
+ },
+ {
+  "report": "AMR-2026-377",
+  "title": "A decrease in unstable area for a modulated spring chain",
+  "status": "partial result",
+  "arxiv": [
+   "2505.22970"
+  ],
+  "result": "[2505.22970v1](https://arxiv.org/abs/2505.22970v1). At coupling 0.6 and drive frequency 0.2 without damping, a third unit reduces unstable area over a full phase period for every amplitude window with lower endpoint between 0 and 0.6 and upper endpoint between 1.5 and 2. Wu’s dissertation raises the same question. Strict separation of Mathieu values at synchrony is classical (DLMF 28.2.25). The periodic ring of Melkani and Paulose has a different boundary condition. The total ordering for lengths 12, 25 and 50 remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/spring-chain-area/",
+  "source": "papers/spring-chain-area/paper.md"
+ },
+ {
   "report": "AMR-2026-376",
   "title": "When a moving sync dot splits in the forced swarmalator ring",
   "status": "partial result",
