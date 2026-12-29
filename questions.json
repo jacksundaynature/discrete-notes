@@ -1,5 +1,126 @@
 [
  {
+  "report": "AMR-2026-356",
+  "title": "Every planar lattice admits a range of minimizing double tilings of type (4;8)",
+  "status": "answered",
+  "arxiv": [
+   "2502.08396"
+  ],
+  "result": "[2502.08396v3](https://arxiv.org/abs/2502.08396v3). Every planar lattice has an open interval of area fractions for which every Euclidean perimeter minimizer among periodic double tilings for that lattice has type (4;8). In particular no lattice excludes this type. The full fixed-lattice profile remains open here. Nobili and Novaga give existence. Nobili, Novaga and Paolini classified the fixed-lattice possibilities and determined the profile when the lattice may vary.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/lattice-double-tilings/",
+  "source": "papers/lattice-double-tilings/paper.md"
+ },
+ {
+  "report": "AMR-2026-355",
+  "title": "Strict parity interlacing and the second Steklov eigenvalue of an eccentric annulus",
+  "status": "answered",
+  "arxiv": [
+   "2412.17124"
+  ],
+  "result": "[2412.17124v1](https://arxiv.org/abs/2412.17124v1). For a circular annulus with fixed radii, the second positive Steklov eigenvalue decreases strictly as the hole moves outward. For nonzero displacement the positive eigenvalues below the reciprocal outer radius are simple and alternate between even and odd modes, starting with an even mode. Diao and Zhang proved the first-eigenvalue result and gave the rank-one formula and local splitting. The argument for the second eigenvalue extends their comparison. The touching limit is an infimum.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/eccentric-annulus-interlacing/",
+  "source": "papers/eccentric-annulus-interlacing/paper.md"
+ },
+ {
+  "report": "AMR-2026-354",
+  "title": "Eventual strict increase of the orthogonal speed of parabolic maps",
+  "status": "answered",
+  "arxiv": [
+   "2506.19562"
+  ],
+  "result": "[2506.19562v1](https://arxiv.org/abs/2506.19562v1). For every parabolic holomorphic self-map of the disk, the distance from the initial point of a fixed ray toward the Denjoy–Wolff point to the projection of an orbit onto that ray eventually increases strictly. The starting point and ray can be chosen independently. Christodoulou and Zarvalis treated positive step. Betsakos and Karamanlis proved strict increase for continuous semigroups. The result here includes zero-step maps and noninjective maps.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/parabolic-orthogonal-speed/",
+  "source": "papers/parabolic-orthogonal-speed/paper.md"
+ },
+ {
+  "report": "AMR-2026-353",
+  "title": "Geodesics in hyperbolic distance sublevels on multiply connected plane domains",
+  "status": "partial result",
+  "arxiv": [
+   "2411.10222"
+  ],
+  "result": "[2411.10222v1](https://arxiv.org/abs/2411.10222v1). For any holomorphic map between marked multiply connected hyperbolic plane domains and every nonpositive level, any two points of a strict sublevel of the source distance minus the image distance admit a joining local geodesic in it. This can fail at every positive level on a round annulus with a suitable mark or on a punctured disk with any mark. All three stronger guarantees fail at every level. The source’s disk theorem gives the convex sets used in the covering argument. The criterion for fixed marked domains leaves the general positive-level threshold unresolved.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/hyperbolic-distance-sublevels/",
+  "source": "papers/hyperbolic-distance-sublevels/paper.md"
+ },
+ {
+  "report": "AMR-2026-352",
+  "title": "A counterexample to first-order pairing of spurious OPUC zeros and electrostatic partner zeros",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2507.15488"
+  ],
+  "result": "[2507.15488v1](https://arxiv.org/abs/2507.15488v1). For one fixed weight on the circle, two spurious zeros of a monic orthogonal polynomial approach 1/2 along a subsequence. Each misses every electrostatic partner by a scaled error bounded away from zero. This disproves first-order pairing. The general counting question remains open. The source discusses separated zeros. The interior expansion of Martínez-Finkelshtein, McLaughlin and Saff has a remainder larger than the scale of the collision.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/opuc-partner-collision/",
+  "source": "papers/opuc-partner-collision/paper.md"
+ },
+ {
+  "report": "AMR-2026-351",
+  "title": "Strongly extreme points in quotients of Hardy spaces",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2603.29103"
+  ],
+  "result": "[2603.29103v1](https://arxiv.org/abs/2603.29103v1). In one quotient of bounded analytic functions, an extreme coset with a unique inner minimizer fails strong extremity and a strongly extreme coset has a unique invertible noninner minimizer. These examples refute both implications of the proposed criterion. For thin interpolating Blaschke sequences the report characterizes strong extremity by uniqueness and convergence of the data moduli to one. Dyakonov characterized ordinary extremity. The general predual criterion follows from separation of convex sets.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/hardy-strong-extremity/",
+  "source": "papers/hardy-strong-extremity/paper.md"
+ },
+ {
+  "report": "AMR-2026-350",
+  "title": "The Cauchy–Szegő function at the center of an ellipse and at infinity",
+  "status": "answered",
+  "arxiv": [
+   "2407.13033"
+  ],
+  "result": "[2407.13033v1](https://arxiv.org/abs/2407.13033v1). As the axis ratio grows from one, the Cauchy–Szegő values at the center of an ellipse and at infinity both increase strictly. The center value is greater for every noncircular ellipse. At the circle both equal one. Barrett and Edholm gave the common limit and local ordering. The fourth-order coefficient at the center is 9/256 in place of the printed 7/200.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/ellipse-cauchy-szego/",
+  "source": "papers/ellipse-cauchy-szego/paper.md"
+ },
+ {
+  "report": "AMR-2026-349",
+  "title": "Minimum degree for Fourier decay of powers of a finite Blaschke product",
+  "status": "answered",
+  "arxiv": [
+   "2401.17520"
+  ],
+  "result": "[2401.17520v1](https://arxiv.org/abs/2401.17520v1). For each integer N ≥ 6 the least degree of a finite Blaschke product for which the largest absolute Fourier coefficient of its nth power has order n^(−1/N) is the integer part of N/2. The source gives degree N in general and degree four for N = 7. Thiran’s allpass formula supplies the real family. The even case uses complex coefficients to control contact around the entire circle.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/minimum-blaschke-degree/",
+  "source": "papers/minimum-blaschke-degree/paper.md"
+ },
+ {
+  "report": "AMR-2026-348",
+  "title": "Residues of minimax rational approximants to the logarithmic Cauchy transform on ellipses",
+  "status": "partial result",
+  "arxiv": [
+   "2507.14971"
+  ],
+  "result": "[2507.14971v1](https://arxiv.org/abs/2507.14971v1). For the logarithmic Cauchy transform on Bernstein ellipses of parameter at least 5, every complex minimax approximant of type (n,n) on the full ellipse or a uniform angular grid of at least 2n + 1 points has simple enclosed poles. The sum of absolute quadrature weights tends uniformly to two. Real minimizers have positive weights, also on full ellipses down to parameter 3. The case of Figure 2 and a general guarantee for greedy AAA remain open here. The classical interpolation theorem recalled by Beckermann, Bisch and Luce assumes prescribed interpolation. On the smallest grid, interpolation alone gives positivity for every parameter greater than one.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/minimax-quadrature-residues/",
+  "source": "papers/minimax-quadrature-residues/paper.md"
+ },
+ {
+  "report": "AMR-2026-347",
+  "title": "Moving a unit hole in an ellipse can increase the second Steklov–Neumann eigenvalue",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2412.17124"
+  ],
+  "result": "[2412.17124v1](https://arxiv.org/abs/2412.17124v1). In an ellipse with semiaxes 8 and 10, moving a unit Neumann hole from (0,1) to (0,3) increases the second positive mixed eigenvalue. The first positive pure Steklov eigenvalue can also increase with distance when the direction changes. Its monotonicity along each fixed ray remains open here. Basak and Verma’s Tables 3 and 4 already show both cross-direction reversals numerically. In a disk the first two positive mixed modes stay paired and decrease together, as shown in AMR-2026-326.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/ellipse-unit-hole/",
+  "source": "papers/ellipse-unit-hole/paper.md"
+ },
+ {
+  "report": "AMR-2026-346",
+  "title": "When does Gauss quadrature match best rational approximation?",
+  "status": "partial result",
+  "arxiv": [
+   "2507.14971"
+  ],
+  "result": "[2507.14971v1](https://arxiv.org/abs/2507.14971v1). For positive Szegő weights on an interval and symmetric analytic Jordan contours, ordinary Gauss quadrature and best rational approximation have equal root rates exactly on Bernstein ellipses. This holds for uniform contour error and worst-case integration error for integrands bounded by one on the contour. On these ellipses the leading contour constants agree exactly for almost everywhere constant weight. Baratchart, Prokhorov and Saff gave the minimal Blaschke product asymptotic that yields the sharp lower bound and, by a quadrature reduction, the leading term for optimal integration. The report proves attainment in the prescribed rational class and treats every asymptotically best contour approximant.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/gauss-rational-rates/",
+  "source": "papers/gauss-rational-rates/paper.md"
+ },
+ {
   "report": "AMR-2026-345",
   "title": "Capacity of a circular lens in the unit disk",
   "status": "answered",
