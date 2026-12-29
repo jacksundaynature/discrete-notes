@@ -1,0 +1,4 @@
+symbolic reversion: linear, cubic, quintic and exceptional specialization OK
+rejected: reversed cubic
+rejected: zero exceptional quintic
+rejected: even potential

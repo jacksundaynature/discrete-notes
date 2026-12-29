@@ -1,0 +1,5 @@
+24 x 24 lags, 257 samples: translated product and probe, shear, radial control OK
+equal lags 0, pi/2, pi: 0, 1, 0; mixed sine moment 1/8
+opposite senders: 24 lags agree with -sin(2a)/2; (pi/4, 5pi/4) gives -1/2
+even m = 2,...,14: support threshold and lagged monomial OK
+constant transverse response: mixed cosine moment 0 -> 1/16

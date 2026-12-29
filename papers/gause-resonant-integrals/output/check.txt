@@ -1,0 +1,7 @@
+origin counts by failure step (0 means passes two): [700, 204, 12, 4]
+origin m=1, B=1, D=0, a=1 fails only at step two
+constant response: coprime 1 <= p <= 7, 1 <= q <= 8, two steps
+interior m=1..16: 16 first failures and 13 second failures
+both boundary branches: failures 1, 2 and pass through 3
+pole at m=5: first failure at degree eight
+exceptional derivative 0, perturbed derivative (x**2 + y - 1)/x

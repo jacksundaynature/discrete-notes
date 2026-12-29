@@ -1,0 +1,11 @@
+zero min inputs to 175/8, p, gap, c, c-input3, min first two to 24, final input 3 (floors in millionths): 2765 3010 13688 50489 47723 201736 -74925
+S/32 min inputs to 175/8, p, gap, c, c-input3, min first two to 24, final input 3 (floors in millionths): 43701 2548 1266 81218 37517 224677 -16627
+F/5 min inputs to 175/8, p, gap, c, c-input3, min first two to 24, final input 3 (floors in millionths): 47667 2408 950 85845 38178 224477 -14485
+S/8 squared margins (lower bounds in millionths): 74230 204086 46306
+S/5 squared margins (lower bounds in millionths): 73981 199830 37307
+F/2 squared margins (lower bounds in millionths): 73424 190402 17342
+S/2 min first two, min p, final input 3 at 1/2 (floors in millionths): 193595 89898 -8475
+2S/3 min first two, min p, final input 3 at 1/2 (floors in millionths): 97749 45751 -190393
+rejected stay F/5
+rejected escape S/5
+rejected stay S/32

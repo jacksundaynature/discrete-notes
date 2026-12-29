@@ -1,0 +1,6 @@
+move first node by 1e-12 rejected at inclusion
+peak at node rejected at gap order
+dependent rows rejected at singular division
+transition at 37 rejected at positive endpoint
+all endpoints negative at 38 rejected at endpoint curvature
+extend strip through inflection rejected at strip curvature

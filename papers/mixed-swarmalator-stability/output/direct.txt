@@ -1,0 +1,10 @@
+N = 3 cumulative exact spectra tested: 36
+N = 4 cumulative exact spectra tested: 84
+N = 5 cumulative exact spectra tested: 204
+N = 6 cumulative exact spectra tested: 348
+N = 7 cumulative exact spectra tested: 600
+N = 8 cumulative exact spectra tested: 888
+N = 9 cumulative exact spectra tested: 1320
+Stable controls and both transverse perturbations passed.
+Ranks at the nilpotent control: [10, 6, 4, 2, 0] (no size-two blocks)
+Zero coupling control passed.

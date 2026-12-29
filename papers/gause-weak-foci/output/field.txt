@@ -1,0 +1,9 @@
+orders 1 and 2, m=1..40: 160 148
+m=3, a=1, r=-1, gamma=alpha=1, b = -41/10 L4,L6 = -23/610 4939867619/5278000356
+m=3, a=1, r=-1, gamma=alpha=1, b = -4 L4,L6 = 0 5/8
+m=3, a=1, r=-1, gamma=alpha=1, b = -39/10 L4,L6 = 11/295 307981168/1027559871
+rejected: trace
+rejected: determinant
+rejected: false center
+rejected: trace
+m=1, b=-2 forces k=0

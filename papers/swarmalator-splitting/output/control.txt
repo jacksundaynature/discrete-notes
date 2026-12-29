@@ -1,0 +1,11 @@
+2048 return 3.08e-10 displaced 0.01897
+group 1 trace 1.287258 mean 0.000000000
+group 2 trace 1.157179 mean -0.000042945
+group 3 trace 0.562212 mean -0.068180956
+group 4 trace -0.322689 mean -0.069397954
+8192 return 1.21e-12 displaced 0.01897
+group 1 trace 1.287258 mean -0.000000000
+group 2 trace 1.157179 mean -0.000042945
+group 3 trace 0.562212 mean -0.068180954
+group 4 trace -0.322689 mean -0.069397954
+100 trace inequalities passed

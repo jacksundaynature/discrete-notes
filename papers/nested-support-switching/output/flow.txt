@@ -1,0 +1,8 @@
+ratio 2 from S,F: S F both step sizes and rise times passed
+ratio 5 from S,F: F S both step sizes and rise times passed
+ratio 6 from S,F: F S both step sizes and rise times passed
+ratio 8 from S,F: F S both step sizes and rise times passed
+ratio 32 from S,F: S S both step sizes and rise times passed
+ratio 64 from S,F: S S both step sizes and rise times passed
+slow rise by 5 from S retains S
+slow rise by 5 from F retains F

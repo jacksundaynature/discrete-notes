@@ -1,0 +1,27 @@
+Full cut identity and bounds OK on 3600 rational pairs
+A generating sets checked, maximum cost 4
+A root data and symmetry OK
+A shifted center rejected
+A missing triangle rejected
+B generating sets checked, maximum cost 5
+B root data and symmetry OK
+B shifted center rejected
+B 0 nodes 18821091 leaves 0
+B missing triangle rejected
+C generating sets checked, maximum cost 5
+C root data and symmetry OK
+C shifted center rejected
+C missing triangle rejected
+C signed swap 0 1 -1 -1 fixed [2, 2, 4, 4]
+C signed swap 0 1 -1 1 fixed []
+C signed swap 0 1 1 -1 fixed []
+C signed swap 0 1 1 1 fixed [2, 2, 4, 4]
+C signed swap 0 2 -1 -1 fixed [2, 2, 4, 4]
+C signed swap 0 2 -1 1 fixed []
+C signed swap 0 2 1 -1 fixed []
+C signed swap 0 2 1 1 fixed [2, 2, 4, 4]
+C signed swap 1 2 -1 -1 fixed [2, 2, 4, 4]
+C signed swap 1 2 -1 1 fixed []
+C signed swap 1 2 1 -1 fixed []
+C signed swap 1 2 1 1 fixed [2, 2, 4, 4]
+A exact Kahler metric covered, pointwise cutoff refuted

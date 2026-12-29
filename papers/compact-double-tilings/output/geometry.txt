@@ -1,0 +1,14 @@
+triangle 0.001000  saving 0.0000002330
+triangle 0.020000  saving 0.0000930736
+triangle 0.037600  saving 0.0003290604
+triangle 0.062250  saving 0.0009026345
+flower   0.070000  saving -0.0003177798
+flower   0.073000  saving 0.0000658271
+flower   0.100000  saving 0.0004000410
+flower   0.104540  saving 0.0000476182
+flower   0.104800  saving 0.0000247458
+flower   0.105070  saving 0.0000006977
+flower   0.105080  saving -0.0000001987
+flower   0.110000  saving -0.0004891603
+flower   0.170000  saving -0.0113082189
+Rejected missing bridges, incorrect period area and false saving at 0.11

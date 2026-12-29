@@ -1,0 +1,3 @@
+eight phases, all lags: baseline, translation, response bias, reordering OK
+Lorenz RK4 500 steps: x twin passes, z twin rejected
+Lorenz RK4 1000 steps: x twin passes, z twin rejected

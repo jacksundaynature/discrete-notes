@@ -1,0 +1,14 @@
+quadratic perturbation: four symbolic coefficients OK
+wrong sign rejected; difference mode zero at w=4, b=-1
+forcing degree 2 at w=1, b=0
+(0, 0) 23/130
+(1, 0) -3*I/80
+(1, -1) -1/20
+(1, 1) -1/30 + I/130
+(2, -1) -1/390 - 11*I/520
+forcing degree 0 at w=1, b=0
+(0, 0) 1/5
+(1, 0) -I/20
+(1, -1) -1/5
+(1, 1) I/20
+(2, -1) 1/20 - I/40
