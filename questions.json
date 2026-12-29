@@ -1,5 +1,115 @@
 [
  {
+  "report": "AMR-2026-366",
+  "title": "Initial increase of the normalized first Dirichlet eigenvalue under two curvature flows",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2502.09485"
+  ],
+  "result": "[2502.09485v7](https://arxiv.org/abs/2502.09485v7). The normalized first Dirichlet eigenvalue can increase initially under inverse mean curvature flow in every dimension at least two and under inward mean curvature flow in every dimension at least three. The initial logarithmic derivative for the inverse flow is unbounded at fixed axial length. Alexa treats a different volume-preserving speed. The planar inward case remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/curvature-flow-eigenvalue/",
+  "source": "papers/curvature-flow-eigenvalue/paper.md"
+ },
+ {
+  "report": "AMR-2026-365",
+  "title": "Normalized torsional rigidity can decrease under inverse mean curvature flow",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2502.09485"
+  ],
+  "result": "[2502.09485v7](https://arxiv.org/abs/2502.09485v7). In every dimension at least two, smooth strictly convex domains defined by polynomials can have strictly decreasing normalized torsional rigidity at the start of inverse mean curvature flow. The source proves monotonicity for an additive deficit under inward flow. Every noncircular ellipse gives the opposite initial sign under inverse flow. The question for ordinary mean curvature flow remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/inverse-flow-torsion/",
+  "source": "papers/inverse-flow-torsion/paper.md"
+ },
+ {
+  "report": "AMR-2026-364",
+  "title": "Sphere support for monomial approximation and the product of squares",
+  "status": "partial result",
+  "arxiv": [
+   "2405.10438"
+  ],
+  "result": "[2405.10438v3](https://arxiv.org/abs/2405.10438v3). An extremal signature for a monomial on the unit ball in dimension at least two can be supported on the sphere if an exponent is zero or one, or if two exponents differ by at most two. In two variables the source gives the disk error. The general existence question remains open here. The reciprocal error for the product of squares is the dimension times the sum over nonempty coordinate subsets of their size raised to the dimension minus one. Xu gave the lower bound and proved equality in dimensions three through five. The proof establishes Xu’s simplex norm conjecture in the remaining dimensions.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/monomial-sphere-support/",
+  "source": "papers/monomial-sphere-support/paper.md"
+ },
+ {
+  "report": "AMR-2026-363",
+  "title": "Which corners maximize the Morrow–Patterson Lebesgue function?",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2412.14595"
+  ],
+  "result": "[2412.14595v1](https://arxiv.org/abs/2412.14595v1). For every positive even degree the two lower corners have smaller Lebesgue values than the upper pair in the source orientation. Only the upper pair maximizes for all sufficiently large even degrees and for even degrees 2 through 18. Beberok gave a quadratic lower bound. The report gives the limiting constant after division by the square of the degree. The assertion for every even degree remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/morrow-patterson-corners/",
+  "source": "papers/morrow-patterson-corners/paper.md"
+ },
+ {
+  "report": "AMR-2026-362",
+  "title": "Subexponential selection loss for midpoint fast Leja points",
+  "status": "partial result",
+  "arxiv": [
+   "2405.05436"
+  ],
+  "result": "[2405.05436v1](https://arxiv.org/abs/2405.05436v1). For midpoint fast Leja points on an interval the nth root of the selection ratio tends to one uniformly over ties. This answers the midpoint case of the pseudo-Leja question of Białas-Cież and Calvi and gives convergence of interpolation for analytic functions. Ma‘u proved the conditional implication and the midpoint comparison. A fixed lower bound above one half remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/midpoint-fast-leja/",
+  "source": "papers/midpoint-fast-leja/paper.md"
+ },
+ {
+  "report": "AMR-2026-361",
+  "title": "Convexity and the choice of origin in a torsion flow",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2502.09485"
+  ],
+  "result": "[2502.09485v7](https://arxiv.org/abs/2502.09485v7). In every dimension at least two, translated strictly convex domains with real-analytic boundary and a point of zero curvature disprove convexity preservation for the torsion flow as stated. For initial domains containing the origin in their interior, all principal curvatures become positive at every positive time of smooth embedded existence. The source uses a nonnegative support function in its proof. Round extinction under that placement remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/torsion-flow-convexity/",
+  "source": "papers/torsion-flow-convexity/paper.md"
+ },
+ {
+  "report": "AMR-2026-360",
+  "title": "Lebesgue constants for three random Leja rules",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2406.11499"
+  ],
+  "result": "[2406.11499v1](https://arxiv.org/abs/2406.11499v1). On the uniform interval the logarithm of the Lebesgue constant is almost surely O((log n)²) for exact sampling, Metropolis–Hastings and random meshes when the latter two use at least a positive constant times j² log(j+1) proposals eventually at stage j. The mesh rule has polynomial growth there but can exceed any prescribed rate for other atomless full-support measures with cubic mesh budgets, contradicting two claims in the source. The real-line comparison is due to Andrievskii and Nazarov. The two December 2026 manuscripts cited in §4 give the circle and planar estimates for fixed quality. For any fixed sample size of at least two on the uniform interval starting at zero, the tail probability decays as a positive constant divided by the threshold squared for exact sampling and for Metropolis–Hastings with the stated transition counts. Almost-sure polynomial growth for these two rules remains open here.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/random-leja-bounds/",
+  "source": "papers/random-leja-bounds/paper.md"
+ },
+ {
+  "report": "AMR-2026-359",
+  "title": "A convergent series for the sharp first-difference constant for averages with non-negative Fourier transform",
+  "status": "answered",
+  "arxiv": [
+   "2604.25074"
+  ],
+  "result": "[2604.25074v1](https://arxiv.org/abs/2604.25074v1). A convergent series with an explicit geometric remainder evaluates the reciprocal sharp first-difference constant for averages with non-negative Fourier transform. The optimal kernel is unique. The weighted alternation lemma of Gaitán, Garzón and Madrid already gives the contact characterization by squaring. Milnor and Tresser give the prescribed critical values construction.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/first-difference-series/",
+  "source": "papers/first-difference-series/paper.md"
+ },
+ {
+  "report": "AMR-2026-358",
+  "title": "Convergence of four discrete interpolation constants on a triangle",
+  "status": "answered",
+  "arxiv": [
+   "2507.04032"
+  ],
+  "result": "[2507.04032v4](https://arxiv.org/abs/2507.04032v4). On every fixed nondegenerate triangle all four discrete interpolation constants assembled in §5 converge to the continuous constants. Kobayashi proved the lower bounds. The report proves the upper bounds by compactness and convergence of boundary moments. The second input space follows v3 and both assemblies. Reading the repeated first space in v4 §4 literally makes the second limit false on the unit right triangle.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/triangle-interpolation-limits/",
+  "source": "papers/triangle-interpolation-limits/paper.md"
+ },
+ {
+  "report": "AMR-2026-357",
+  "title": "Quadratic failure of central symmetry for the Morrow–Patterson Lebesgue function",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2412.14595"
+  ],
+  "result": "[2412.14595v1](https://arxiv.org/abs/2412.14595v1). At the antipode of the Morrow–Patterson node nearest the lower left corner, the Lebesgue function divided by the degree squared tends to an explicit positive constant. For every positive even degree, at each node the value is one and at its antipode it is strictly larger. Beberok gave a quadratic lower bound for the global maximum. Białas-Cież, De Marchi and Suder record the interval minimum argument.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/morrow-patterson-antipodes/",
+  "source": "papers/morrow-patterson-antipodes/paper.md"
+ },
+ {
   "report": "AMR-2026-356",
   "title": "Every planar lattice admits a range of minimizing double tilings of type (4;8)",
   "status": "answered",
