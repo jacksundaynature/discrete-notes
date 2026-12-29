@@ -1,0 +1,3 @@
+unseen cuts C, good openings O, available slots -: 27 tests
+ordinary profiles with finite child ranks through 5 or infinity: 324
+control: each fixed cut misses a good child in some rank-one profile

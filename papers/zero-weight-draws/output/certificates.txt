@@ -1,0 +1,8 @@
+Interior bracket and contraction passed
+Degree comparison for 2 through 8 passed
+Scalar degree-seven signs passed
+Binary lower slack times 10^18: 78250957411485 4378539485977 4488470237109 89361527342
+Binary upper slack times 10^18: 80499901390253 3476525671684 1631839885091 191796930102
+Draw bounds times 10^5: 4000 19 10 10
+Mixed-state lower bounds times 1000: 94 178 267 367 482 609 731 823
+Rejected four controls: larger plus mass, loose contraction, boundary witness, larger safe mass

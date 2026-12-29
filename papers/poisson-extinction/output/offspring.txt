@@ -1,0 +1,17 @@
+lambda 3059587/10000000 curvature + origin +
+lambda 3059589/10000000 curvature - origin +
+lambda 3143253/10000000 curvature - origin +
+lambda 628651/2000000 curvature - origin -
+lambda 77/250 curvature - origin +
+generations 1 through 26 ++++++++++++++++++++++++++
+q in 0.747909522065 0.747909522066
+gamma in 0.769633286061 0.769633286062
+normalized gap upper 0.1885039500 limit lower 0.1885408688
+lambda 39/125 curvature - origin +
+generations 1 through 7 +++----
+lambda 61/200 curvature + origin +
+generations 1 through 40 ++++++++++++++++++++++++++++++++++++++++
+lambda 63/200 curvature - origin -
+generations 1 through 40 ----------------------------------------
+Rejected sign pattern at 0.312 +++++++
+Rejected sign pattern at 0.312 ++-----

@@ -1,0 +1,25 @@
+critical good, neutral, leaf: 3/4 5/36 1/9
+conditional two clean, two plus leaf, three good: 5/18 2/9 1/2
+posterior floor, exponential factor: 27/31 59/62
+gap lower bounds: 1/18 1/243
+horizon 1 p, pbar lower bounds (rounded) 0.30555556 0.12500000
+horizon 2 p, pbar lower bounds (rounded) 0.32098765 0.13425926
+horizon 3 p, pbar lower bounds (rounded) 0.32938957 0.14506173
+horizon 4 p, pbar lower bounds (rounded) 0.33789628 0.15103452
+horizon 5 p, pbar lower bounds (rounded) 0.34337108 0.15527200
+horizon 6 p, pbar lower bounds (rounded) 0.34669191 0.15889972
+horizon 7 p, pbar lower bounds (rounded) 0.34930907 0.16150775
+horizon 8 p, pbar lower bounds (rounded) 0.35131573 0.16334481
+horizon 9 p, pbar lower bounds (rounded) 0.35274331 0.16478079
+cap 1 threshold in 6666666666 6666666667 units of 1e-10
+cap 2 threshold in 7223517244 7223517245 units of 1e-10
+cap 3 threshold in 7599631624 7599631625 units of 1e-10
+cap 5 threshold in 8051643582 8051643583 units of 1e-10
+cap 10 threshold in 8510184435 8510184436 units of 1e-10
+cap 20 threshold in 8750817511 8750817512 units of 1e-10
+cap 40 threshold in 8845937305 8845937306 units of 1e-10
+controls (each false equality must be rejected)
+cut reveals the deleted type 4/39 != 0
+always two good in a triple 4/39 != 1/3
+ignore the cap conditioning 16/9 != 2
+use stronger exponential decay 133/124 != 1

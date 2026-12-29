@@ -1,0 +1,10 @@
+12 nonreal certified
+rejected displaced center
+25 nonreal certified
+rejected displaced center
+50 real interior certified
+rejected displaced center
+12 nonreal certified
+rejected displaced center
+25 real interior certified
+rejected displaced center

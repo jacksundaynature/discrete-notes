@@ -1,0 +1,8 @@
+terminal n=0..12, zero coefficients: 169
+fork coefficients by exponent: {2: '1/27000'}
+shifted n=0..12, zero coefficients: 169
+fork coefficients by exponent: {4: '1/27000'}
+positive n=0..12, zero coefficients: 247
+fork coefficients by exponent: {4: '1/27000', 5: '-1/13500', 6: '1/27000'}
+equality rejected at n=2: changed degree {5: '-1/13500', 6: '1/6750', 7: '-1/13500'}
+equality rejected at n=2: changed sign {4: '1/6750', 5: '-1/3375', 6: '1/6750'}

@@ -1,0 +1,10 @@
+terminal exact tree gap 7.042107775e-09
+terminal lambda 0.125 18 PGF pairs agree, fork gap 7.042107775e-09
+shifted exact tree gap 4.188187408e-10
+shifted lambda 0.08333333333333333 18 PGF pairs agree, fork gap 4.947758806e-10
+shifted exact tree gap 2.443779674e-12
+shifted lambda 2 18 PGF pairs agree, fork gap 1.334258493e-10
+positive lambda 0.25 18 PGF pairs agree, fork gap 1.263606075e-11
+positive lambda 2 18 PGF pairs agree, fork gap 2.177749376e-11
+rejected wrong degree gap -3.835537e-10
+rejected wrong sign gap 1.424556e-09
