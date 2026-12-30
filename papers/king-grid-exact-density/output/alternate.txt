@@ -1,0 +1,7 @@
+22731533 legal, 190 tight
+level 2: 4128603
+level 3: 6722915
+level 4: 9832701
+fixed 73
+retained 3340
+independent labels agree

@@ -1,0 +1,7 @@
+recomputed 3340 strip prices
+joined 2 4729
+joined 3 6060
+arcs 6418 tight 5422
+reversed arcs fail
+51 equalities, raising the target by 1 fails
+exact density 22/51

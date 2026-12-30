@@ -1,0 +1,28 @@
+C5, q=1, r=2: quotient beta_3 on full support = 1
+C5 * K1, q=1, r=2: quotient beta_4 on full support = 1
+Reject extending the split to the linear row of the five-rim wheel at q=2: 5 vs 10
+Reject same-power-only transfer on the eight-rim wheel at q=2: 7 vs 8
+Reject extending the split to the linear row of K2 at q=1: 0 vs 1
+Reject altered wheel formula n=7, q=2: 3 vs 4
+Reject altered wheel formula n=5, q=3: 4 vs 5
+Cycle n=5, q=1, j=1, integral pairing=5
+Cycle n=8, q=1, j=2, integral pairing=8
+Cycle n=11, q=1, j=3, integral pairing=11
+Reject the two-row cancellation on {1,6,7}: 0 vs 1
+Cycle n=7, q=2, j=1, integral pairing=7
+Cycle n=10, q=2, j=2, integral pairing=10
+Cycle n=13, q=2, j=3, integral pairing=13
+Cycle n=9, q=3, j=1, integral pairing=9
+Cycle n=12, q=3, j=2, integral pairing=12
+Cycle n=15, q=3, j=3, integral pairing=15
+Cycle n=11, q=4, j=1, integral pairing=11
+Cycle n=14, q=4, j=2, integral pairing=14
+Cycle n=17, q=4, j=3, integral pairing=17
+Integral cycle pairings and rejected incomplete functionals: 12
+F_2 all labeled 4+3 joins: 1536 powers, 24 with nonlinear full support
+F_2 all labeled 5+2 joins: 6142 powers, 374 with nonlinear full support
+F_3 all labeled 4+3 joins: 1536 powers, 24 with nonlinear full support
+F_2 wheel quotients: 3 <= n <= 8, 1 <= m <= 3, all powers: 108
+F_3 wheel quotients: 3 <= n <= 7, 1 <= m <= 2, all powers: 46
+F_2 wheel quotients: 3 <= n <= 10, 1 <= m <= 1, all powers: 28
+All comparisons passed.

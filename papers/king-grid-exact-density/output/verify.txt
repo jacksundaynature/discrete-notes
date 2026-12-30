@@ -1,0 +1,17 @@
+verified rate 3 round 3 peak 6
+rejected rate 4 round 2 peak 8
+rejected rate 1 round 9 peak 9
+tests 71
+reversed transfer at 194756 gives -223041520
+legal 22731533 tight 190 gap 1267136
+height 1 states 1673972
+height 2 states 4128603
+height 3 states 6722915
+height 4 states 9832701
+arcs 5400218
+verified rate 67542540 round 73 peak 1217719360
+height 4 states 3340
+height 5 states 4729
+height 6 states 6060
+arcs 6418
+verified rate 172380 round 40 peak 3792360

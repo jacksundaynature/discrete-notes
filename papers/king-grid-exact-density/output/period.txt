@@ -1,0 +1,4 @@
+distances [(3, 174), (4, 211), (5, 244), (6, 360), (7, 176), (8, 86), (9, 20), (10, 4)]
+deleting residue zero fails at distance 2
+previous box bound 8028706/18646875
+period density 22/51
