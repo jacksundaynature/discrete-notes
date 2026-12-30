@@ -1,0 +1,14 @@
+delta 1/2 forward 42/55 backward 1142/1485 difference -8/1485
+delta 1 forward 3/5 backward 3/5 difference 0
+delta 2 forward 9/22 backward 161/396 difference 1/396
+delta 5 forward 57/287 backward 1529/7749 difference 10/7749
+distinct parameters 191
+neutral rejected, difference 0
+reversed rejected, difference -1/396
+negative reinforcement rejected, difference -8/1485
+symmetric square rejected, difference 0
+frozen fresh weights rejected, difference 0
+fully used rejected, difference 0
+delta 1/2 mask 0..15 signs -1 -1 1 -1 -1 -1 1 -1 1 -1 1 1 1 -1 1 0
+delta 2 mask 0..15 signs 1 1 -1 1 1 1 -1 1 -1 1 -1 -1 -1 1 -1 0
+delta 5 mask 0..15 signs 1 1 -1 1 1 1 -1 1 -1 1 -1 -1 -1 1 -1 0

@@ -1,0 +1,8 @@
+degree 2 connected labelled graphs on six vertices: 60
+degree 3 connected labelled graphs on six vertices: 70
+degree 4 connected labelled graphs on six vertices: 15
+degree 5 connected labelled graphs on six vertices: 1
+comparisons: 33 maximum error in units of 1e-36 rounded up: 424
+comparisons: 25 maximum error in units of 1e-36 rounded up: 457
+cube and K3,3 exact vectors verified; zero-return control rejected
+cylinders: 21 missing depth factor rejected

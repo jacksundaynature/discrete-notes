@@ -1,0 +1,12 @@
+graphs 1024 Dirichlet rows 5120
+layer generating functions matched at 0, 1/2, 1 for four updates
+expected degree-two equal splits by distance, exact
+2 4/27 4/27
+3 68/2187 68/2187
+4 0 0
+5 0 0
+rejected controls, number of disagreements
+replace each parent count by one in generating function 312
+ignore multiplicities 48
+allow extra neighbors 576
+omit closed walks 4728

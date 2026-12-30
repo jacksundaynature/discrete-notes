@@ -1,0 +1,20 @@
+one input: 84 grids, max H/Q 0.999177
+pair d=2 n=128 H=0.0454352 sampled_Q=0.0569903
+pair d=2 n=256 H=0.0450779 sampled_Q=0.0568123
+pair d=2 n=512 H=0.0449901 sampled_Q=0.0566831
+pair d=3 n=128 H=0.0680719 sampled_Q=0.1018538
+pair d=3 n=256 H=0.0678676 sampled_Q=0.1015117
+pair d=3 n=512 H=0.0678202 sampled_Q=0.1014119
+pair d=5 n=128 H=0.0476321 sampled_Q=0.1309051
+pair d=5 n=256 H=0.0478554 sampled_Q=0.1308498
+pair d=5 n=512 H=0.0479029 sampled_Q=0.1306879
+symmetric mixture k=1 H=0.841471 sampled_Q=1.000000
+symmetric mixture k=8 H=0.141641 sampled_Q=0.339783
+symmetric mixture k=64 H=0.016752 sampled_Q=0.074177
+REJECT arbitrary density k=64 K=6 ratio 1.80805
+REJECT arbitrary density k=1024 K=6 ratio 12.59196
+convex N=32 t*abs(Im)=3.162240
+convex N=256 t*abs(Im)=4.646484
+convex N=4096 t*abs(Im)=6.625489
+convex N=65536 t*abs(Im)=8.604493
+REJECT convex endpoint K=3 C=2 ratio 1.43408

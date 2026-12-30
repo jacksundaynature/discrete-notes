@@ -1,0 +1,10 @@
+grid 1/8: 884 intervals, 9 ties, mean 1
+grid 1/32: 13328 intervals, 33 ties, mean 1
+grid 1/128: 209984 intervals, 129 ties, mean 1
+grid 1/256: 837760 intervals, 257 ties, mean 1
+jump 4/99
+n=16, normalized second difference 0.05265070
+n=64, normalized second difference 0.04604390
+n=256, normalized second difference 0.04344751
+n=1024, normalized second difference 0.04218695
+Rejected unique maximizer, centered tie and same jump at 4.

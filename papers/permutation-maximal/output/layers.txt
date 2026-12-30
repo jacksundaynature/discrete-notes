@@ -1,0 +1,14 @@
+Ternary grid comparisons d=4..12: [('isotropic', 11), ('prism', 18), ('range', 12)]
+Prism counts at (8,2), (12,3): 57 441
+Prism d=4, N=2, squared norm ratio 73/225
+Prism d=4, N=15, squared norm ratio 3401/8649
+Prism d=4, N=30, squared norm ratio 1489/3721
+Prism d=12, scales=1, minimum weight 0.498866
+Prism d=24, scales=2, minimum weight 0.322946
+Prism d=48, scales=4, minimum weight 0.292401
+Prism d=120, scales=10, minimum weight 0.269306
+Prism d=600, scales=50, minimum weight 0.254248
+Prism d=1200, scales=100, minimum weight 0.252155
+All binomial and scale checks passed for d=12..1200.
+Rejected slab layer formula, sign invariance, quarter mass at d=8 k=4, omitted origin.
+Facet second moments passed for d=3..30 and rejected squared height doubled.

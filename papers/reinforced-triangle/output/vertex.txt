@@ -1,0 +1,4 @@
+Three scaled vertex coordinates verified from the unscaled fractions.
+Mixed log-odds derivative verified.
+Cubic cancellation verified. Each of three dropped corrections rejected.
+Strict odds ordering passed for 400 pairs. Reversed ordering rejected.

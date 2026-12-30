@@ -1,0 +1,3 @@
+t=1: 0.4335183548703 < U(t) < 0.4335183548704
+t=3: 0.3455945000215 < U(t) < 0.3455945000216
+shift by one level accepted; equal phases for 1 and 3 rejected

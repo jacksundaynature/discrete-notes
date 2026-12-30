@@ -1,0 +1,5 @@
+c=10 phase=1.00000000 sumsq=0.1403250979 split=0.1518126927 wrong=0.1810045867
+c=10 phase=0.31622777 sumsq=0.1198988086 split=0.1630630125 wrong=0.2151672205
+c=100 phase=1.00000000 sumsq=0.1708670770 split=0.1793858146 wrong=0.1812032738
+c=100 phase=0.10000000 sumsq=0.0783399817 split=0.0072716412 wrong=0.0075642233
+grid/depth comparison passed, unequal pairs control rejected in all four cases

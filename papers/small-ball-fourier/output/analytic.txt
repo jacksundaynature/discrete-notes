@@ -1,0 +1,17 @@
+Gaussian large-term windows: 256 min sampled Q/(sqrt(r)*H) 1.079076
+quadratic n=1 H=0.1580892 Q(3) lower=0.03488372
+quadratic n=2 H=0.03532286 Q(3) lower=0.03143083
+quadratic n=3 H=0.009648009 Q(3) lower=0.03019411
+quadratic n=10 H=1.576474e-05 Q(3) lower=0.02833955
+quadratic n=100 H=6.73989e-20 Q(3) lower=0.02705928
+quadratic n=1000 H=9.211993e-150 Q(3) lower=0.02274197
+REJECT variance-only K=200 for lambda=1000000
+CDF convolution d=2 H=0.0450039 inner_mass=0.0561154
+CDF convolution d=3 H=0.0677687 inner_mass=0.1001430
+CDF convolution d=5 H=0.0479128 inner_mass=0.1288175
+polygon N=32 t*abs(Im)=3.164029
+polygon N=256 t*abs(Im)=4.649336
+polygon N=4096 t*abs(Im)=6.629757
+polygon N=65536 t*abs(Im)=8.610177
+REJECT uniform convex endpoint K=3 C=2
+REJECT unrestricted density K=6 alpha=0.7

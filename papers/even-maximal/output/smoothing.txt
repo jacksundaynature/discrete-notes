@@ -1,0 +1,8 @@
+sigma 0.12: minus input slopes 0.00154 1.05e-06 0.00154
+sigma 0.10: minus input slopes 0.000302 1.04e-08 0.000302
+sigma 0.08: minus input slopes 2.15e-05 3.35e-12 2.15e-05
+sigma 0.07: minus input slopes 2.76e-06 4.56e-15 2.76e-06
+sigma 1e-03: normalized second difference 0.0791800
+sigma 1e-04: normalized second difference 0.0484048
+sigma 1e-05: normalized second difference 0.0431423
+Rejected a uniform slope floor of 1e-10 on the sampled plateau.

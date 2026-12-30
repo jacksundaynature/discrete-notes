@@ -1,0 +1,24 @@
+b = 6.009142941081864, alpha_2 = 0.596851215051278
+p=1  b~4.64872  twice output oscillation~0.52123638
+p=1.2  b~4.83125  twice output oscillation~0.53697408
+p=1.5  b~5.16827  twice output oscillation~0.55943298
+p=1.75  b~5.53284  twice output oscillation~0.57788728
+p=2  b~6.00914  twice output oscillation~0.59685122
+p=3  b~9.74021  twice output oscillation~0.69003882
+p=3 fixed scale single step ratio 0.9771373
+rejected p=3 fixed scale b/2
+p=4  b~14.82803  twice output oscillation~0.80467561
+fixed interval inputs 1819 nonconstant subintervals 28308
+p=1.2  dual tests 52
+p=1.5  dual tests 52
+p=2  dual tests 52
+p=3  dual tests 52
+p=4  dual tests 52
+rejected increased constant
+scale shift -0.1 ratio 0.99974318
+rejected shifted scale -0.1
+scale shift +0.1 ratio 0.99976595
+rejected shifted scale +0.1
+rejected prefix reduction without monotonicity
+rejected reverse inequality without monotonicity
+PASS

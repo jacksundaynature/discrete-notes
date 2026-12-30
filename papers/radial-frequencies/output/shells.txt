@@ -1,0 +1,5 @@
+P0: 75001 upper checks passed, false bound rejected at 435 points
+grid t=1.16555 M=0.851241067 J1=0.851241067 J2=0.851241067
+P1: 75001 upper checks passed, false bound rejected at 269 points
+grid t=1.17220 M=0.853515559 J1=0.849666058 J2=0.851395220
+M1 > M0, J1(P1) < J1(P0), J2(P1) > J2(P0)

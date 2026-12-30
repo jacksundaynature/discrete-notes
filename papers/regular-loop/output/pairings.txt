@@ -1,0 +1,11 @@
+vertices 4 pairings 10395 ordered cases 166320
+root 0 length 2 all 249480 recorded 29160
+root 0 length 3 all 498960 recorded 0
+root 1 length 2 all 249480 recorded 14580
+root 1 length 3 all 498960 recorded 0
+vertices 8 pairings 105 ordered cases 6720
+root 0 length 2 all 5040 recorded 2700
+root 0 length 3 all 10080 recorded 2472
+root 1 length 2 all 5040 recorded 2250
+root 1 length 3 all 10080 recorded 1956
+control equating recorded and total counts rejected

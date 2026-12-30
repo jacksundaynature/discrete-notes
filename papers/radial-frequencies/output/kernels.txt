@@ -1,0 +1,3 @@
+d = 2, 4..32, 64, 128, 1024: inner sign and outer bound passed at x = 0.01..4 by 0.01
+d = 3: sign and integral checks passed at j*pi/100, j = 1..1000
+controls rejected: inner sign at 2*pi and negative variation at alpha=2, z=1

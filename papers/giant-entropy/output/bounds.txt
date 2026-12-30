@@ -1,0 +1,4 @@
+degree 2, common factor removed, strict rational checks
+phase 1 lower bound > 129/1000
+phase 1/10 upper bound < 125/1000
+phase-independent prediction rejected

@@ -1,0 +1,5 @@
+Upper series through 4096 plus integral tail < 3.02536
+Binary triples with kr <= 5000: 20522428
+Lower numerator including baseline, denominator 10^20: 157626586147160638979
+Rounding allowance in units of 10^-20: 438237888
+Certified binary interval: (1.57626, 1.57710)

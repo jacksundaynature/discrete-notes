@@ -1,0 +1,3 @@
+Directed flow and split identities: 10125 passed
+Wrong arrival correction rejected: 10125
+Missing square rejected on all unequal-density cases: 9252

@@ -1,0 +1,11 @@
+PASS polygon lower bound
+PASS first sine interval
+PASS sine integral at 8/5
+PASS sine integral at 2 pi
+PASS slope at u=2
+PASS energy for d >= 4
+PASS energy for d = 2
+PASS cost for d >= 4
+PASS cost for d = 2
+PASS control: weaker gamma bound fails
+PASS control: truncating Si after the cubic at 1.5 is insufficient

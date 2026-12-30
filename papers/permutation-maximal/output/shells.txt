@@ -1,0 +1,20 @@
+Grid vs support counts passed for d=2..6, energy <=7.
+Ellipsoid grid comparisons passed for (4,1), (6,2), (8,3).
+Cone grid comparison (5,2) total: 53
+Lower shell bound passed for k=1..14 and d/k^2 in 2,3,5,10.
+Ellipsoid d=5000 k=1 weight 0.49995000
+Ellipsoid d=5000 k=8 weight 0.45346725
+Ellipsoid d=5000 k=10 weight 0.33038498
+Ellipsoid d=5000 k=15 weight 0.01947067
+Ellipsoid sum marginal maximum norm 2.143520
+Cone d=50000 k=8 weight 0.49493084, nonzero shifts 2500150002
+Cone d=50000 k=9 weight 0.48873680, nonzero shifts 10000000004
+Cone d=50000 k=10 weight 0.47564062, nonzero shifts 333323333600004
+Cone d=50000 k=11 weight 0.44936800, nonzero shifts 333323333600004
+Cone d=50000 k=12 weight 0.40133528, nonzero shifts 8332666693333400004
+Cone d=50000 k=13 weight 0.32622771, nonzero shifts 8332666693333400004
+Cone d=50000 k=14 weight 0.23284758, nonzero shifts 166641668333313333640004
+Cone d=50000 k=15 weight 0.14456580, nonzero shifts 2777111180553222264000240004
+Cone d=50000 k=16 weight 0.08006097, nonzero shifts 2777111180553222264000240004
+Cone sum marginal maximum norm 1.642733
+Rejected dropping translates, cone k=6 isolation, reversed ellipsoid sign, doubled axial variance.

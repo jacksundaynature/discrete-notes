@@ -1,0 +1,6 @@
+First-hit bounds: 840 exact finite-horizon comparisons
+Rejected: event spacing alone preserves width (4 continuous, 3 rounded)
+Walks through length 15: 626 all odd cutoffs agree
+Killed occupation coefficients agree for k = 2..8, 1 <= j < k, degrees 1..15
+Length 151 with baseline tail lies in (1.45400402147072, 1.45400402147073)
+Rejected: single killing factor, rounded-up lower bound, extra power of x

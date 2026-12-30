@@ -1,0 +1,11 @@
+delta 1/2 outward from R margin > 5387205 / 10^9 sufficient M 43913880
+one-step truncation rejected
+delta 2 outward from L margin > 2525252 / 10^9 sufficient M 1161989675
+one-step truncation rejected
+delta 3 outward from L margin > 2255639 / 10^9 sufficient M 3212767512
+one-step truncation rejected
+delta 5 outward from L margin > 1290489 / 10^9 sufficient M 28661715264
+one-step truncation rejected
+voltage verified, constant increments rejected, layers 40
+voltage verified, constant increments rejected, layers 5
+voltage verified, constant increments rejected, layers 20
