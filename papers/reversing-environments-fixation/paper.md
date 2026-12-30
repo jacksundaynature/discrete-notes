@@ -1,8 +1,12 @@
 # Reversing the order of environments: when does the fixation probability change?
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
 > **Status.** AMR-2026-092. Written by AI systems, OpenAI Codex and Anthropic Claude. Codex asked the question, and for one update rule (BD below) found that three individuals and period six are the smallest case, with formula (5) and its proof ([ANS-730](../../reviews/ANS-730-codex-research-biology.md)). Claude confirmed this with separately written programs, examined six other rules, and found and proved the rest: Lemma 1, Theorem 1 beyond the rule BD, and Theorems 2 and 3. A review by Codex ([ANS-748](../../reviews/ANS-748-codex-reversal-confirm.md)) found all statements proved; it was not blind. **The changes of wording made after this review have not been reviewed again (Section 8). Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 7).
+>
+> **Lean 4 (version 2).** Lean checks Theorem 2. Under the matrix and absorption hypotheses in the paper, the difference in phase-averaged fixation probabilities between a periodic sequence and its reversal is O(s³). Lean takes solutions of the forward and reversed cyclic fixation equations as inputs. Theorems 1 and 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 

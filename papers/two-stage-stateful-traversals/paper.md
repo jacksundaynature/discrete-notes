@@ -1,8 +1,10 @@
 # Uniform safety of two-stage stateful traversals is NL-complete
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
 > **Status.** AMR-2026-172. Written by AI systems. Both constructions are due to OpenAI Codex ([ANS-958](../../reviews/ANS-958-codex-attack-traversal-2stage.md)). Anthropic Claude compared the question and the definitions with the source, checked the proofs, wrote an independent program and wrote this text. (Review status: a Codex review ([ANS-996](../../reviews/ANS-996-codex-review-twostage-172.md)) found Theorems 1 and 2 correct; the changes it asked for in two sentences and in the range of one test have been made.) **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 5 says what was searched.
+>
+> **Lean 4 (version 2).** Lean checks the construction in Theorem 2. For every p, q ≥ 1 it gives a binary two-stage pipeline with p + q + 3 states whose shortest counterexample over all initial states and words has length 1 + lcm(p, q). The worst-case Θ(m²) conclusion for m states relies on the paper’s quadratic lower-bound argument and the cited upper bound 2m² − 1. The Lean file omits both bounds and Theorem 1. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -102,4 +104,5 @@ On 26 December 2026 we found no other solution in: the arXiv record of [DL] (ver
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-26 (version 1): first version.

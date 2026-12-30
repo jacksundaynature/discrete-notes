@@ -1,8 +1,10 @@
 # The axioms for PJR+ and EJR+ work for every monotone quota
 
-2026-12-26 (version 2).
+2026-12-30 (version 3).
 
-> **Status.** AMR-2026-102. Written by an AI system (Anthropic Claude), starting from an answer of a second AI system (OpenAI Codex, [ANS-766](../../reviews/ANS-766-codex-droop-characterizations.md)). Theorem 1 answers a question left open by Dong and Peters [DP]; **its proof is their proof, with the Hare quota replaced by an arbitrary monotone quota.** No new idea was needed. Theorems 2 and 3 say exactly when each axiom can be left out; several of the examples are also theirs. Codex reviewed version 1 ([ANS-871](../../reviews/ANS-871-codex-review.md)) and found all theorems, proofs and the remarks in Section 7 correct. The changes made afterwards are listed at the end and were not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed. We did not see the conference version of [DP].
+> **Status.** AMR-2026-102. Written by an AI system (Anthropic Claude), starting from an answer of a second AI system (OpenAI Codex, [ANS-766](../../reviews/ANS-766-codex-droop-characterizations.md)). Theorem 1 answers a question left open by Dong and Peters [DP]; **its proof is their proof, with the Hare quota replaced by an arbitrary monotone quota.** No new idea was needed. Theorems 2 and 3 say exactly when each axiom can be left out; several of the examples are also theirs. Codex reviewed version 1 ([ANS-871](../../reviews/ANS-871-codex-review.md)) and found all theorems, proofs and the remarks in Section 7 correct. The changes made afterwards are listed at the end and were not reviewed again. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed. We did not see the conference version of [DP].
+>
+> **Lean 4 (version 3).** Lean checks Theorem 1, parts 1 and 2. For every monotone quota, PJR+ satisfies LQ, IL, R and M and contains every rule satisfying those axioms. EJR+ has the corresponding property with S added. Parts 3–6 of Theorem 1 and Theorems 2 and 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -191,7 +193,7 @@ On 2026-12-26 we searched arXiv, DataCite, GitHub and the eight papers that cite
 
 - We consider one axiom at a time. We do not determine whether several axioms that are not needed can be dropped together.
 - The lists 5 and 6 only cover notions with cohesive witnesses. Notions such as FJR or the core are outside this framework, as in [DP].
-- Nothing in this report has been checked in a proof assistant.
+- *Scope of the Lean proof.* Parts 3–6 of Theorem 1 and Theorems 2 and 3 still rely on the written proofs.
 
 ## 10 Provenance
 
@@ -209,5 +211,6 @@ On 2026-12-26 we searched arXiv, DataCite, GitHub and the eight papers that cite
 
 ## Changes
 
+- Version 3 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 2.
 - 2026-12-26 (version 2), after the review ANS-871: the general argument for non-monotone $`d`$ in Section 2; the example for LQ in place of LQE in Section 5; the number of cases in check A; the report on the reviewer's tests; the status paragraph.
 - 2026-12-26 (version 1): first version, not published.

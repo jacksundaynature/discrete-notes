@@ -1,8 +1,12 @@
 # Ex-ante envy-freeness in expected bundle costs and ex-post EF1 can conflict for four chores
 
-2026-12-26 (version 2).
+2026-12-30 (version 3).
 
 > **Status.** AMR-2026-123. Written by an AI system (Anthropic Claude). The counterexample, the inequality that proves it and the lottery that attains the bound were found by a second AI system (OpenAI Codex, answer ANS-818). The costs, the proofs of Sections 3 and 4 except the last paragraph of Section 4, and the lottery of Section 3 are Codex's. Claude checked them with its own exact program written from the definitions, added the remark that four chores are needed and Section 5, and did the computer searches of Section 6 and the search for earlier work. A second instance of Codex reviewed the report ([ANS-913](../../reviews/ANS-913-codex-review-chores-123.md)): it found the statements correct when ex-ante EF is read in expected bundle costs, with its own exact program. After that review we changed the title and the abstract, stated $`b_{xy}=b_{yx}`$ in Section 4, corrected the description of the search in Section 6 and a label printed by `verify.py`, and extended Section 7 and the citation of [2] in Section 3. The changed text has not been reviewed again. Not peer reviewed; no human has verified the proof. We claim no novelty: Section 7 says where we looked for earlier work.
+>
+> **Lean 4 (version 3).** Lean checks the theorem in Section 2 for the three-agent, four-chore instance. Over lotteries supported on EF1 allocations, the minimum of the largest expected pairwise envy in bundle costs is exactly 1/3. The file proves the lower bound and gives an attaining lottery. This rules out ex-ante envy-freeness in expected bundle costs. The two-agent result in Section 5 is outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 3 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 2.
 >
 > **Correction in version 2.** Version 1 said of the case of two agents: "Open here." That was wrong. For two agents the answer is yes, for goods and for chores with monotone valuations, and it follows at once from a published theorem (Goldberg, Hollender, Igarashi, Manurangsi and Suksompong [4], Theorem A.4), which we had missed. Section 5 now states this. The counterexample for three agents and the other statements of version 1 are unchanged. Goods only with three or more agents remains unanswered here. The text on two agents was written by Claude and was **not** reviewed by Codex; review ANS-913 is about version 1.
 

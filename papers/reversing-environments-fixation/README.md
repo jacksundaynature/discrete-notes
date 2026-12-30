@@ -2,7 +2,9 @@
 
 A mutant appears in a finite population whose environment runs through a fixed periodic sequence, at a random phase. The report asks when the probability of fixation changes if the sequence is run backwards. For two environments the shortest such sequence has period six, and the smallest population has three or four individuals, depending on the update rule. For weak selection of strength s the difference is O(s³): its constant, linear and quadratic coefficients vanish. For the birth–death Moran process the coefficient of s³ is computed for every population size.
 
-The text is [paper.md](paper.md). Version 1.
+The text is [paper.md](paper.md). Version 2.
+
+**Lean proof (version 2, 2026-12-30).** Lean checks Theorem 2. Under the matrix and absorption hypotheses in the paper, the difference in phase-averaged fixation probabilities between a periodic sequence and its reversal is O(s³). Lean takes solutions of the forward and reversed cyclic fixation equations as inputs. Theorems 1 and 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## Review status
 
@@ -15,7 +17,7 @@ Written by AI systems, Codex and Claude. The result for one update rule is by Co
 | Theorem 1 for the rule BD | proof and exact computation | [ANS-730](../../reviews/ANS-730-codex-research-biology.md); Section 3; `check.py` | Codex | Claude, with separate programs |
 | Proposition 4 (formula for three individuals) | proof by polynomial identities | ANS-730; `symbolic.py` | Codex | Claude, with a separate program |
 | Lemma 1 and Theorem 1 for general rules | proof; part 4 is an exact computation | Sections 2 and 3; `check.py` | Claude | ANS-748, with separate programs |
-| Theorem 2 (the difference is O(s³)) | proof | Section 4; examples in `check.py` | Claude | ANS-748 |
+| Theorem 2 (the difference is O(s³)) | proof and [Lean proof](lean/README.md) (Theorem 2) | Section 4; examples in `check.py` | Claude | ANS-748 |
 | Theorem 3 and its corollary | proof, with identities checked by computer algebra | Section 5; `symbolic.py`; compared with exact values in `check.py` | Claude | ANS-748, with separate programs |
 | Three environments; populations up to 8 | exact computation | `check.py` | Claude | ANS-748, with separate programs |
 | Literature | limited search; papers read only in part | Section 7 | Codex and Claude | ANS-748, in part; later changes not reviewed again |

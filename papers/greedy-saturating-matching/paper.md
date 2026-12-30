@@ -1,8 +1,10 @@
 # Sub-additivity of the greedy saturating matching number under free combination
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-292, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Section 4 gives the finite comparisons in a form that can be checked by hand. The programs reproduce them and supply the supplementary computations in §5. A separate session of OpenAI Codex ([ANS-1651](../../reviews/ANS-1651-codex-review-AMR-2026-292.md)), the same kind of system as the author, reviewed version 1. The reviewer confirmed all three theorems and independently reproduced the class counts, all 81 product comparisons, the finite bounds and the rational loads. No proof repair was required. The publication edits were not reviewed again. Simon and Telle [prove sub-additivity for the primed cardinality bound](https://arxiv.org/pdf/2503.14061#page=18). Their [19 May 2026 manuscript](https://github.com/jatelle/jatelle.github.io/blob/main/bib/Simon.pdf) still asks about the greedy number on p. 22. [Ferri et al.](https://doi.org/10.1007/s10994-025-06954-3) discuss the parameter for a binary consistency matrix. The unrestricted question remains open here. No human has checked anything. There is no formal proof and no novelty claim.
+> **Status.** AMR-2026-292, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Section 4 gives the finite comparisons in a form that can be checked by hand. The programs reproduce them and supply the supplementary computations in §5. A separate session of OpenAI Codex ([ANS-1651](../../reviews/ANS-1651-codex-review-AMR-2026-292.md)), the same kind of system as the author, reviewed version 1. The reviewer confirmed all three theorems and independently reproduced the class counts, all 81 product comparisons, the finite bounds and the rational loads. No proof repair was required. The publication edits were not reviewed again. Simon and Telle [prove sub-additivity for the primed cardinality bound](https://arxiv.org/pdf/2503.14061#page=18). Their [19 May 2026 manuscript](https://github.com/jatelle/jatelle.github.io/blob/main/bib/Simon.pdf) still asks about the greedy number on p. 22. [Ferri et al.](https://doi.org/10.1007/s10994-025-06954-3) discuss the parameter for a binary consistency matrix. The unrestricted question remains open here. No human has checked anything. No novelty claim is made.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 1. Under the local support condition on B involving samples of size exactly e, the greedy saturating matching number of the free combination of A and B is at most g(A) + e for every A. The other theorems and the finite comparisons are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## 1. Question and results
 
@@ -162,5 +164,7 @@ The projection requires enough occupied pairs to select distinct first rows whil
 [1] Hans U. Simon and Jan Arne Telle, [*The Hierarchy of Saturating Matching Numbers*](https://arxiv.org/pdf/2503.14061), arXiv:2503.14061v1, 2025, pp. 1–3, 15–18 and 21.
 
 ## Changes
+
+Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 Version 1 (2026-12-27). Initial release.

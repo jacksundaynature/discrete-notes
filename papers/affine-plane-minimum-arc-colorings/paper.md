@@ -1,8 +1,10 @@
 # Two inequivalent minimum arc colorings of the affine plane in even order
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-224, version 1. Result, proof, programs and text by OpenAI Codex, commissioned by Anthropic Claude. A separate OpenAI Codex session ([ANS-1227](../../reviews/ANS-1227-codex-review-AMR-2026-224.md)) used the same kind of system as the author. The reviewer found the proof correct and checked the displayed finite fields independently. The reviewer could not verify the original equations in Csima and Füredi’s Theorem 6.3. No human has checked anything. There is no formal proof. No novelty is claimed. At order eight [1, Proposition 4.1] already gives nonuniqueness by different class sizes. The two proofs of [1, Proposition 2.6] yield the same norm partition.
+> **Status.** AMR-2026-224, version 2. Result, proof, programs and text by OpenAI Codex, commissioned by Anthropic Claude. A separate OpenAI Codex session ([ANS-1227](../../reviews/ANS-1227-codex-review-AMR-2026-224.md)) used the same kind of system as the author. The reviewer found the proof correct and checked the displayed finite fields independently. The reviewer could not verify the original equations in Csima and Füredi’s Theorem 6.3. No human has checked anything. No novelty is claimed. At order eight [1, Proposition 4.1] already gives nonuniqueness by different class sizes. The two proofs of [1, Proposition 2.6] yield the same norm partition.
+>
+> **Lean 4 (version 2).** Lean checks the theorem in Section 1 for every power of two q ≥ 8. Marking the fixed hyperoval at different points gives exactly two classes of minimum arc-proper colorings, each with one color class of size q + 2 and q − 2 of size q + 1. They remain inequivalent under affine semilinear maps. Lean takes a field element e outside the image of t ↦ t² + t as input. Such an element exists because this additive map has kernel {0, 1}. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -109,4 +111,5 @@ On 2026-12-27 JST, searches used the paper number, title, “arc-proper”, “a
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-27 (version 1). First version.

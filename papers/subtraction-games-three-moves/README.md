@@ -1,6 +1,8 @@
 # AMR-2026-028: status and reproduction
 
-*Subtraction games with two fixed moves and one varying move: the games {3, 8, c}, and Zhang's linearity conjecture for all two-move bases with a + b ≤ 52* (version 3) ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+*Subtraction games with two fixed moves and one varying move: the games {3, 8, c}, and Zhang's linearity conjecture for all two-move bases with a + b ≤ 52* (version 4) ([paper.md](paper.md)). Produced and reviewed by AI systems only. Not peer reviewed; no human has checked it.
+
+**Lean proof (version 4, 2026-12-30).** Lean checks the table in Theorem 1 for the subtraction game {3, 8, c} for every c > 8. It proves the least eventual period and least preperiod in all eleven residue classes modulo 11, including the exceptions at 11, 12, 17 and 22. The separate computation for c ≤ 8 and Theorems 2 and 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 **Version 3** only adds to one item of the list of deposits in Section 9.3 the remark that the record was later removed from Zenodo. The theorems, proofs, programs and data are unchanged.
 
@@ -20,7 +22,7 @@
 |---|---|---|---|
 | Lemmas 6 and 7 | proof | Section 2 | Claude (review of ANS-397); ANS-439 |
 | Lemmas 8 and 9 | proof | Section 2 | ANS-439 |
-| Theorems 1 and 2 | proof with small certificates | Sections 3 and 4; `programs/families.py`, `data/families.txt` | Claude, with a separate program |
+| Theorems 1 and 2 | proof with small certificates and [Lean proof](lean/README.md) (Theorem 1, table for c > 8) | Sections 3 and 4; `programs/families.py`, `data/families.txt` | Claude, with a separate program |
 | Theorem 3 | computer-assisted proof (exact, integers) | Section 5; `programs/prover.py`, `programs/certlib.py`, `data/proof_h*.jsonl` | ANS-439, with its own program `codex_checks/independent_check.py`: the structure of all 21,027 records and the full certificates of 1,458 classes. Claude later ran the same program for all 21,027 classes |
 | Proposition 4 | literature, with a short reduction | Section 6 | ANS-439, which proposed this form; `codex_checks/supplementary_checks.py` compares 4,096 games |
 | Corollary 5 | from Theorem 3 and Proposition 4 | Section 6 | ANS-439, except the value 1393 |

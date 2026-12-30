@@ -1,8 +1,10 @@
 # How accurate must predictions be for online approximate EFX with two agents?
 
-2026-12-26 (version 2).
+2026-12-30 (version 3).
 
-> **Status.** AMR-2026-116. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) first answered the question with a weaker bound ([ANS-785](../../reviews/ANS-785-codex-online-efx.md)); the two theorems below are stronger and use other constructions. Codex reviewed version 1 ([ANS-895](../../reviews/ANS-895-codex-review.md)) and found both theorems and their proofs correct. It asked for corrections of the comparison with the known bound, of the attribution in Section 7 and of some explanations. These changes were made afterwards and were not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
+> **Status.** AMR-2026-116. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) first answered the question with a weaker bound ([ANS-785](../../reviews/ANS-785-codex-online-efx.md)); the two theorems below are stronger and use other constructions. Codex reviewed version 1 ([ANS-895](../../reviews/ANS-895-codex-review.md)) and found both theorems and their proofs correct. It asked for corrections of the comparison with the known bound, of the attribution in Section 7 and of some explanations. These changes were made afterwards and were not reviewed again. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed.
+>
+> **Lean 4 (version 3).** Lean checks Theorem 1. For 0 < a ≤ 1 and 0 ≤ η < 1/2 + a/(1+a), there is a fixed horizon and a common prediction such that every deterministic online algorithm fails to achieve a-EFX on some valuations with accuracy η for both agents. The bound in Theorem 2 for a > 1/2 is outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -173,7 +175,7 @@ On 2026-12-26 we searched arXiv, DataCite and GitHub for EFX with predictions. W
 
 - *An algorithm.* All positive results are those of [MP]. The exact threshold is not determined for any $`a\lt1`$.
 - *Randomized algorithms, more than two agents, identical valuations.* We do not treat them. In our constructions the predictions of the agents are equal, but the true valuations are not.
-- *A formal proof.* Nothing in this report has been checked in a proof assistant.
+- *Scope of the Lean proof.* The further bound of Theorem 2 still relies on the written proof.
 
 ## 9 Provenance
 
@@ -191,5 +193,6 @@ On 2026-12-26 we searched arXiv, DataCite and GitHub for EFX with predictions. W
 
 ## Changes
 
+- Version 3 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 2.
 - 2026-12-26 (version 2), after the review ANS-895: the case $`a=1`$ in the comparison of the bounds; the attribution to Theorem 4 of [MP]; the explanation at the end of Section 3; the wording of Section 5; the remark on the example; related work and status.
 - 2026-12-26 (version 1): first version, not published.

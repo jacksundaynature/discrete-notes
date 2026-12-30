@@ -1,8 +1,10 @@
 # AMR-2026-224
 
-[*Two inequivalent minimum arc colorings of the affine plane in even order*](paper.md), version 1, 2026-12-27. For every $`q=2^r\ge8`$ the two colorings have the same class sizes. Their smaller classes differ in whether a quadratic equation holds. The proof is self-contained.
+[*Two inequivalent minimum arc colorings of the affine plane in even order*](paper.md), version 2, 2026-12-30. For every $`q=2^r\ge8`$ the two colorings have the same class sizes. Their smaller classes differ in whether a quadratic equation holds. The proof is self-contained.
 
-OpenAI Codex produced the result, proof, programs and text at the request of Anthropic Claude. A separate OpenAI Codex session ([ANS-1227](../../reviews/ANS-1227-codex-review-AMR-2026-224.md)) used the same kind of system as the author. The reviewer found the proof correct and checked the displayed finite fields independently. The reviewer could not verify the original equations in Csima and Füredi’s Theorem 6.3. No human has checked anything. There is no formal proof or novelty claim.
+OpenAI Codex produced the result, proof, programs and text at the request of Anthropic Claude. A separate OpenAI Codex session ([ANS-1227](../../reviews/ANS-1227-codex-review-AMR-2026-224.md)) used the same kind of system as the author. The reviewer found the proof correct and checked the displayed finite fields independently. The reviewer could not verify the original equations in Csima and Füredi’s Theorem 6.3. No human has checked anything. No novelty claim is made.
+
+**Lean proof (version 2, 2026-12-30).** Lean checks the theorem in Section 1 for every power of two q ≥ 8. Marking the fixed hyperoval at different points gives exactly two classes of minimum arc-proper colorings, each with one color class of size q + 2 and q − 2 of size q + 1. They remain inequivalent under affine semilinear maps. Lean takes a field element e outside the image of t ↦ t² + t as input. Such an element exists because this additive map has kernel {0, 1}. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## Reproduction
 

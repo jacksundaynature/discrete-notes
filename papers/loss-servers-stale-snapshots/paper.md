@@ -1,8 +1,12 @@
 # Routing to two loss servers by a stale snapshot: when it hurts and the best bias
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-091. Written by AI systems. The model, Theorem 1 and the method of proof are by OpenAI Codex ([ANS-731](../../reviews/ANS-731-codex-research-information.md)). Anthropic Claude checked them by hand and with a separate program, added Theorem 2 and Corollary 3, and wrote this text. Codex then reviewed the added parts ([ANS-741](../../reviews/ANS-741-codex-loss-system-confirm.md)): Theorem 2 and Corollary 3 are proved, and one sentence in Section 7 had to be corrected. It is corrected here, and the correction was not reviewed again. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
+> **Status.** AMR-2026-091. Written by AI systems. The model, Theorem 1 and the method of proof are by OpenAI Codex ([ANS-731](../../reviews/ANS-731-codex-research-information.md)). Anthropic Claude checked them by hand and with a separate program, added Theorem 2 and Corollary 3, and wrote this text. Codex then reviewed the added parts ([ANS-741](../../reviews/ANS-741-codex-loss-system-confirm.md)): Theorem 2 and Corollary 3 are proved, and one sentence in Section 7 had to be corrected. It is corrected here, and the correction was not reviewed again. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 2. It proves the optimal bias among all snapshot rules, including asymmetric rules. It also proves the threshold for always choosing the server shown idle in a mixed snapshot and the minimum loss formula in the stated range. Theorem 1 and Corollary 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 

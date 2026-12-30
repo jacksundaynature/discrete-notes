@@ -1,8 +1,10 @@
 # Pinned graceful labelings beyond full binary combs
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-229, version 1. OpenAI Codex produced the results, proofs, programs and text, commissioned by Anthropic Claude. A separate OpenAI Codex session ([ANS-1245](../../reviews/ANS-1245-codex-review-AMR-2026-229.md)) used the same kind of system as the author. The reviewer found the four constructions and the finite verification correct and independently checked the marked trees and their labels. No human has checked anything. There is no formal proof and no novelty claim. The [source paper](https://arxiv.org/pdf/2607.12597v2#page=6) gives the comb case and reports exact testing through order 23. The [Left to Solve statement](https://lefttosolve.com/p/arxiv-2607.12597) also concerns combs.
+> **Status.** AMR-2026-229, version 2. OpenAI Codex produced the results, proofs, programs and text, commissioned by Anthropic Claude. A separate OpenAI Codex session ([ANS-1245](../../reviews/ANS-1245-codex-review-AMR-2026-229.md)) used the same kind of system as the author. The reviewer found the four constructions and the finite verification correct and independently checked the marked trees and their labels. No human has checked anything. No novelty claim is made. The [source paper](https://arxiv.org/pdf/2607.12597v2#page=6) gives the comb case and reports exact testing through order 23. The [Left to Solve statement](https://lefttosolve.com/p/arxiv-2607.12597) also concerns combs.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 1 for all four tree families and every integer t ≥ 1. It proves bijectivity of the labels, the prescribed alternating labels along the path and the full set of edge differences. The finite search through order 31 is outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
 
 ## 1. Question and results
 
@@ -145,4 +147,5 @@ Conjecture 2.2 for arbitrary trees remains open here. The constructions require 
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-27 (version 1) — First version.

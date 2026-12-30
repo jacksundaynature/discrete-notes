@@ -1,8 +1,12 @@
 # Fair lotteries for binary chores: exact envy-freeness and equitability in expectation, EFX and EQX in every outcome
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
 > **Status.** AMR-2026-195. Written by AI (Anthropic Claude); not peer reviewed; no human has checked it. Theorem 4 for three to five agents is a computer-assisted result. One review by an instance of OpenAI Codex ([ANS-1044](../../reviews/ANS-1044-codex-review-binchores-195.md), not blind) found all mathematical claims correct; it reproduced the computed result independently, with its own programs. The small changes made after the review are listed in Section 7 and were not reviewed again. The general question stays open here. Novelty is not claimed.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 2 for normalized binary chores. If there are at most n chores or the union of any two distinct agents’ disliked sets has size at most n − 1, there is a lottery with ex-ante EF and EQ and ex-post EFX and EQX. Lean also checks the sufficient condition 2K − r ≤ n − 1. Theorems 3 and 4 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and checked its statement against the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 
