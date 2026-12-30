@@ -1,5 +1,149 @@
 [
  {
+  "report": "AMR-2026-418",
+  "title": "Perfect-power differences in blocks of consecutive primes",
+  "status": "answered",
+  "arxiv": [
+   "2602.07558",
+   "2612.03065"
+  ],
+  "result": "[2602.07558v1](https://arxiv.org/abs/2602.07558v1). Infinitely many consecutive prime gaps are perfect powers below exp(1.05 × 10⁷³). For every m ≥ 3, infinitely many blocks of m consecutive primes have all pairwise differences perfect powers and diameter below the triple exponential of (80/21)m + ln m − 0.15. These bounds address Gyarmati’s Problem 2 on improving the constants. Gyarmati supplies the progression strategy. The report uses the Polymath sieve and Stadlmann’s distribution range. The overlap reviewer derived a stronger conditional pair bound from the prescribed-class estimate in Song and Yue’s later 34-shift preprint.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/prime-power-differences/",
+  "source": "papers/prime-power-differences/paper.md"
+ },
+ {
+  "report": "AMR-2026-417",
+  "title": "Five lines suffice in rank three with no six-point arc",
+  "status": "partial result",
+  "arxiv": [
+   "2502.03673"
+  ],
+  "result": "[2502.03673v2](https://arxiv.org/abs/2502.03673v2). For finite rank-three matroids without a six-point arc, the maximum number of lines needed to cover the ground set is five. The projective plane of order three with an extra point attains the bound. This settles t = 6 of Problem 7.4. The general case remains open. Van der Pol, Walsh and Wigal bound the exterior of long lines. The overlap with Yiming Liu’s density result could be assessed only from its indexed abstract.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/five-line-cover/",
+  "source": "papers/five-line-cover/paper.md"
+ },
+ {
+  "report": "AMR-2026-416",
+  "title": "A Prüfer code for uprooted trees with forbidden neighbors of 1",
+  "status": "answered",
+  "arxiv": [
+   "2606.11137"
+  ],
+  "result": "[2606.11137v2](https://arxiv.org/abs/2606.11137v2). A direct code for uprooted trees answers Deepthi, Kumar and Lather’s Question 1. It records the parent of vertex 1 as a distinguished letter and its children as fixed points, so forbidden neighbors restrict independent choices. Deepthi, Kumar and Lather prove the product formula. Kumar, Lather and Sonica (§4.3) and Kim (Lemma 2.1, with reversed labels) give the earlier leaf transformation. The code identifies all children together with the parent.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/uprooted-tree-code/",
+  "source": "papers/uprooted-tree-code/paper.md"
+ },
+ {
+  "report": "AMR-2026-415",
+  "title": "Scaling the argument of a Riordan Δ-sequence by subdiagonal differences",
+  "status": "answered",
+  "arxiv": [
+   "2607.29612"
+  ],
+  "result": "[2607.29612v1](https://arxiv.org/abs/2607.29612v1). For Tenn’s Open Problem 5.1, the first d entries of positive subdiagonal d of a Riordan matrix determine that whole subdiagonal after replacing B(z) by B(jz). The rule is linear with integer polynomial weights over any commutative ring with identity. Over the field of two elements, d − 1 entries fail for infinitely many d. Burlachenko’s B-expansion supplies the forward formula. Tenn’s Proposition 3.1.10 gives the walk conjugation after rearrangement. Cheon, Jin, Kim and Shapiro give the geometric power rule.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/riordan-differences/",
+  "source": "papers/riordan-differences/paper.md"
+ },
+ {
+  "report": "AMR-2026-414",
+  "title": "When two sorting-network extensions of the permutahedron agree",
+  "status": "answered",
+  "arxiv": [
+   "2602.11382"
+  ],
+  "result": "[2602.11382v1](https://arxiv.org/abs/2602.11382v1). For a sorting network with q comparators and r inactive steps, the Goemans and full protocol extensions have dimensions q and q + r. The Goemans extension has between 2q − r and 2q facets. The full protocol extension has 2q. Both inequalities can be strict at every width from two onward. A strict dimension inequality with equal facet counts is possible exactly at widths of four or more. Szusterman’s §5.5 cites Proposition 15 of the author’s 2023 thesis for the affine section. The full protocol system retains all signed coordinates and is unbounded when r is positive.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/sorting-network-lifts/",
+  "source": "papers/sorting-network-lifts/paper.md"
+ },
+ {
+  "report": "AMR-2026-413",
+  "title": "Prescribing both sides of a multiple exchange in a valuated matroid",
+  "status": "partial result",
+  "arxiv": [
+   "2511.16021"
+  ],
+  "result": "[2511.16021v3](https://arxiv.org/abs/2511.16021v3). For Oki and Schwarcz’s two-sided exchange question after Proposition 6.20, the requested integral bound for valuated matroids holds if each set has at most five elements outside the other or if either side has at most one mark. In general a distribution meets both the size and value bounds in expectation. The integral question remains open. Oki and Schwarcz give the rank bound for feasibility. Murota’s Theorem 2.3 gives one-sided exchange. Here both sides are prescribed.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/valuated-exchange/",
+  "source": "papers/valuated-exchange/paper.md"
+ },
+ {
+  "report": "AMR-2026-412",
+  "title": "Marked gaps in Stirling permutations and consecutive elements of partition blocks",
+  "status": "answered",
+  "arxiv": [
+   "2606.20185"
+  ],
+  "result": "[2606.20185v1](https://arxiv.org/abs/2606.20185v1). A bijection explains Bagno and Garber’s Equation (14), Question 6.17. A beginning mark selects the summand. Internal marks record consecutive steps in ranked partition blocks after removing the minima. The map counts partitions with prescribed steps. Barbero G., Salas and Villaseñor give the Ward transform. Elvey Price and Sokal use augmented matchings. Deb and Sokal describe a related rule allowing marks on all ascents.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/marked-stirling-gaps/",
+  "source": "papers/marked-stirling-gaps/paper.md"
+ },
+ {
+  "report": "AMR-2026-411",
+  "title": "Bases of Bose–Burton geometries and complements of binary subspaces",
+  "status": "partial result",
+  "arxiv": [
+   "2502.03673"
+  ],
+  "result": "[2502.03673v2](https://arxiv.org/abs/2502.03673v2). For Conjecture 7.6 of van der Pol, Walsh and Wigal, the sets with the most bases are precisely complements of binary subspaces in every stated size except possibly codimension two in ranks at least nine. Theorem B proves several ranges of Conjecture 7.5 with multiplicities. The affine maximum in Theorem B follows by one contraction from the source’s Theorem 4.5.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bose-burton-bases/",
+  "source": "papers/bose-burton-bases/paper.md"
+ },
+ {
+  "report": "AMR-2026-410",
+  "title": "One modular extension step does not guarantee a tensor product with U₂,₃",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2507.10709"
+  ],
+  "result": "[2507.10709v2](https://arxiv.org/abs/2507.10709v2). A rank-four paving matroid on 28 elements is 1-modular extendable and admits no polymatroid tensor product with U₂,₃. This answers Bérczi et al., §8, Question 1 in the negative. Padró gives a related five-element integer polymatroid with singleton ranks four and six. The question here requires matroid extensions.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/modular-tensor-obstruction/",
+  "source": "papers/modular-tensor-obstruction/paper.md"
+ },
+ {
+  "report": "AMR-2026-409",
+  "title": "Facets of bond polytopes after common-edge deletion",
+  "status": "answered",
+  "arxiv": [
+   "2601.11119"
+  ],
+  "result": "[2601.11119v2](https://arxiv.org/abs/2601.11119v2). For Kolman and Tiwary’s Question 2, matching inequalities describe the bond polytope after common-edge deletion. For k summands with replacement paths, k + 1 local facet rows suffice and can be necessary. The paper counts facets for copies of K₄ and gives a path correction when only one deletion is connected. The inequality rule follows from the source decomposition and projection. The proof of sharpness uses unequal local slacks.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bond-deletion-facets/",
+  "source": "papers/bond-deletion-facets/paper.md"
+ },
+ {
+  "report": "AMR-2026-408",
+  "title": "Extension complexity of bond polytopes after a deleted-edge 2-sum",
+  "status": "partial result",
+  "arxiv": [
+   "2601.11119"
+  ],
+  "result": "[2601.11119v2](https://arxiv.org/abs/2601.11119v2). Deleting a common edge in a graph 2-sum costs at most two facets above the sum of the two bond extension complexities for nonbridges. With a book of triangles as one input, the excess lies in an interval of width two determined by the cost of making one inequality free. With one bridge it can tend to minus infinity. A uniform upper bound in that case remains open here. Kolman and Tiwary’s retained sum gives constant overhead by projection. Two cycles of length at least six already give excess −4. The interval formula follows from Liu’s splitting lemma. Liu also attributes the lower bound to Shitov.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/bond-deletion-cost/",
+  "source": "papers/bond-deletion-cost/paper.md"
+ },
+ {
+  "report": "AMR-2026-407",
+  "title": "Strict loss from sharing inputs in quiver Brascamp–Lieb inequalities",
+  "status": "answered",
+  "arxiv": [
+   "2402.14291"
+  ],
+  "result": "[2402.14291v2](https://arxiv.org/abs/2402.14291v2). Hu’s first quiver Brascamp–Lieb comparison (Theorem 1.11) can be strict. For four maps at two unequal scales the paper bounds the relative loss from sharing an input uniformly in dimension. With a single target, three arrows are necessary and sufficient for strict loss when dimensions and exponents may vary. For the four maps, Ammari’s stability result and Valdimarsson’s Gaussian characterization imply qualitative strictness. Shalom’s estimate, credited to Burger, gives the three-arrow example with unit shears.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/shared-quiver-inputs/",
+  "source": "papers/shared-quiver-inputs/paper.md"
+ },
+ {
+  "report": "AMR-2026-406",
+  "title": "Global solvability of the central bounded-kurtosis tail system",
+  "status": "answered",
+  "arxiv": [
+   "2607.05226"
+  ],
+  "result": "[2607.05226v2](https://arxiv.org/abs/2607.05226v2). For the one-sided tail problem of Li, Han, Jiang and Gao (Theorem 3.1, IIIb), the contact system has a unique solution throughout the central regime. At either feasible endpoint exactly one weight vanishes. The fourth moment parametrizes the interval strictly monotonically. Machina Mathematica’s kurtosis-tail catalog lists the contact reduction, partial feasibility and exact Table 7 witnesses. The overlap reviewer could check the catalog statements only. The report also credits an unpublished solution for the parametrization and examples.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/kurtosis-tail-system/",
+  "source": "papers/kurtosis-tail-system/paper.md"
+ },
+ {
   "report": "AMR-2026-405",
   "title": "Ranks of the two sorting protocol factors for the permutahedron",
   "status": "answered",
