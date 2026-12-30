@@ -1,5 +1,116 @@
 [
  {
+  "report": "AMR-2026-396",
+  "title": "Radial Fourier extremizers with arbitrarily large maximizing frequencies",
+  "status": "answered",
+  "arxiv": [
+   "2508.17938"
+  ],
+  "result": "[2508.17938v1](https://arxiv.org/abs/2508.17938v1). For moment exponents in (0, 1], every radial extremizer attains its positive weighted maximum at arbitrarily high frequencies for positive Fourier weight exponents up to 1/8 in dimension two, 1/2 in dimension three and 1/4 in higher dimensions. This excludes sphere-rate decay there. Saucedo and Tikhonov’s Proposition 5.2 assumes an even positive moment exponent and a local lower bound on the measure.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/radial-frequencies/",
+  "source": "papers/radial-frequencies/paper.md"
+ },
+ {
+  "report": "AMR-2026-395",
+  "title": "Second derivatives of uncentered maximal functions of even decreasing data",
+  "status": "answered",
+  "arxiv": [
+   "2409.12631"
+  ],
+  "result": "[2409.12631v3](https://arxiv.org/abs/2409.12631v3). For every exponent above one, including infinity, smooth even inputs strictly decreasing on the positive half-line disprove both parts of the question. Even with smooth maximal functions and finite norms on both sides, the norm ratios are unbounded. Weigt gives corners for less restricted inputs. Liao, Madrid and Palsson study first derivatives and their joint work with Weigt treats discrete higher derivatives.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/even-maximal/",
+  "source": "papers/even-maximal/paper.md"
+ },
+ {
+  "report": "AMR-2026-394",
+  "title": "Large discrete maximal norms for permutation-invariant convex bodies",
+  "status": "answered",
+  "arxiv": [
+   "2608.17302"
+  ],
+  "result": "[2608.17302v1](https://arxiv.org/abs/2608.17302v1). Permutation-invariant symmetric convex bodies give arbitrarily large discrete maximal norms on square-summable functions using radii from one up to two, excluding two. Niksiński’s earlier construction distinguishes coordinate blocks. The ellipsoids of Bourgain, Mirek, Stein and Wróbel distinguish axes.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/permutation-maximal/",
+  "source": "papers/permutation-maximal/paper.md"
+ },
+ {
+  "report": "AMR-2026-393",
+  "title": "A sharp reverse Hardy inequality from quadratic to power mean oscillation",
+  "status": "partial result",
+  "arxiv": [
+   "2608.08093"
+  ],
+  "result": "[2608.08093v1](https://arxiv.org/abs/2608.08093v1). For nonincreasing functions integrable on initial intervals, the power mean oscillation of the Hardy average sharply controls the quadratic mean oscillation of the input. This proves Conjecture 2 for exponents above one through two. Higher exponents remain open here. Caldera’s Lemma 3.1 already supplies the endpoint kernel bound. Korenovskii (2002) treated ordinary mean oscillation.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/reverse-hardy-bmo/",
+  "source": "papers/reverse-hardy-bmo/paper.md"
+ },
+ {
+  "report": "AMR-2026-392",
+  "title": "Uniform exponential moments for height times width divided by tree size",
+  "status": "partial result",
+  "arxiv": [
+   "2501.00458"
+  ],
+  "result": "[2501.00458v1](https://arxiv.org/abs/2501.00458v1). For unconditioned Bienaymé trees, height times width divided by size, set to zero on infinite trees, has uniformly bounded exponential moments at rates below one quarter. The supremum of the expectation lies between 1.57626 and 3.02536. Its value and attainment remain open. Donderwinkel and Khanfir condition on size. Bounds of Addario-Berry and of Addario-Berry, Devroye and Janson depend on the offspring law.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/tree-height-width/",
+  "source": "papers/tree-height-width/paper.md"
+ },
+ {
+  "report": "AMR-2026-391",
+  "title": "From small balls to Fourier decay for sums of independent polynomial images",
+  "status": "partial result",
+  "arxiv": [
+   "2603.22664"
+  ],
+  "result": "[2603.22664v1](https://arxiv.org/abs/2603.22664v1). For separable polynomial sums of independent log-concave variables a small-ball bound gives Fourier decay with the same exponent and a dimension-free constant. Gaussian quadratics admit an explicit constant. The general conjecture remains open here. Glazer and Mikulincer give a degree-based bound, as does Kosov. Basu, Guo, Zhang and Zorin-Kranich give a related slab estimate with dimension-dependent constants.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/small-ball-fourier/",
+  "source": "papers/small-ball-fourier/paper.md"
+ },
+ {
+  "report": "AMR-2026-390",
+  "title": "Stronger once-reinforcement can destroy recurrence",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2505.05284"
+  ],
+  "result": "[2505.05284v1](https://arxiv.org/abs/2505.05284v1). On a planar chain of parallel blocks, simple random walk is recurrent and every once-reinforced walk with reinforcement greater than one is transient. A two-ray example is recurrent exactly at one. In Theorem 6.1 of Random Walk in Changing Environment, Amir, Benjamini, Gurel-Gurevich and Kozma increase conductances before traversal.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/once-reinforced-rays/",
+  "source": "papers/once-reinforced-rays/paper.md"
+ },
+ {
+  "report": "AMR-2026-389",
+  "title": "The maximal entropy random walk on the Erdős–Rényi giant has no local limit",
+  "status": "answered",
+  "arxiv": [
+   "2512.09166"
+  ],
+  "result": "[2512.09166v1](https://arxiv.org/abs/2512.09166v1). For every fixed mean degree above one, the maximal entropy walk rooted uniformly on the giant component has two distinct subsequential limits for a radius-one statistic of directed transitions. Almost sure local convergence fails under every coupling. Hiesmayr and McKenzie study spectral localization. Van den Esker, van der Hofstad and Hooghiemstra describe lattice fluctuations of distances.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/giant-entropy/",
+  "source": "papers/giant-entropy/paper.md"
+ },
+ {
+  "report": "AMR-2026-388",
+  "title": "A single weighted loop on a random regular graph gives different local limits",
+  "status": "answered",
+  "arxiv": [
+   "2512.09166"
+  ],
+  "result": "[2512.09166v1](https://arxiv.org/abs/2512.09166v1). For fixed degree at least three and loop weight above the stated threshold, the maximal entropy walk on a uniform connected simple regular graph has mutually singular local limits at distinct logarithmic phases modulo one. Benjamini, Hoppen, Ofek, Prałat and Wormald already obtained the oscillating unique-geodesic probability in Theorem 2.6. Lubetzky and Sly studied fixed-length nonbacktracking counts.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/regular-loop/",
+  "source": "papers/regular-loop/paper.md"
+ },
+ {
+  "report": "AMR-2026-387",
+  "title": "The two possible limits of the edge-reinforced branching random walk on a triangle",
+  "status": "answered",
+  "arxiv": [
+   "2509.17777",
+   "2607.16707"
+  ],
+  "result": "[2509.17777v1](https://arxiv.org/abs/2509.17777v1). On the triangle, full dominance and the balanced one-missing-edge limit have probability zero. Almost surely all edge frequencies stay positive at equilibrium or one disappears and the population approaches a nonconstant two-cycle. The source gives positive probability to each surviving scenario. Schapira (arXiv:2607.16707) treats vertex reinforcement.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/reinforced-triangle/",
+  "source": "papers/reinforced-triangle/paper.md"
+ },
+ {
   "report": "AMR-2026-386",
   "title": "Extremal expected products for uniform intervals crossing zero",
   "status": "answered",
