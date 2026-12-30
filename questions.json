@@ -1,5 +1,29 @@
 [
  {
+  "report": "AMR-2026-420",
+  "title": "Regularity of squarefree powers on wheels via Betti numbers of graph joins",
+  "status": "answered",
+  "arxiv": [
+   "2607.04964",
+   "2409.06021",
+   "2604.17100"
+  ],
+  "result": "[2607.04964v2](https://arxiv.org/abs/2607.04964v2). For the join of an n-cycle with a nonempty clique or independent set, the quotient regularity at every nonzero squarefree power q is 2q − 1 + max(0, ⌊(n − 2q)/3⌋) over every field. This answers Wani and Shah’s wheel regularity question. The report derives nonlinear multigraded Betti numbers for graph joins.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/wheel-regularity-graph-joins/",
+  "source": "papers/wheel-regularity-graph-joins/paper.md"
+ },
+ {
+  "report": "AMR-2026-419",
+  "title": "The exact density of error-correcting locating-dominating sets on the infinite king grid",
+  "status": "answered",
+  "arxiv": [
+   "2212.08193"
+  ],
+  "result": "[2212.08193](https://arxiv.org/abs/2212.08193). The minimum density of an error-correcting locating-dominating set on the infinite king grid is 22/51. The lower bound holds along every Følner sequence. This settles the king-grid part of Jean and Seo’s question. AMR-2026-212 supplied the window table and attained the same value under a fixed period constraint.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/king-grid-exact-density/",
+  "source": "papers/king-grid-exact-density/paper.md"
+ },
+ {
   "report": "AMR-2026-418",
   "title": "Perfect-power differences in blocks of consecutive primes",
   "status": "answered",
