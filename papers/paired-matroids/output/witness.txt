@@ -1,0 +1,10 @@
+r d rule transversals one-double two-double equations
+8 1 paired 160 3584 0 11440
+10 1 paired 704 23040 0 167960
+6 1 layers 34 480 0 792
+3 1 parity 0 12 0 15
+4 1 parity 8 48 0 56
+5 1 parity 0 160 0 210
+6 2 parity 32 480 360 792
+8 2 parity 128 3584 6720 11440
+Deleting a nonzero coefficient broke exactly r equations in every case.

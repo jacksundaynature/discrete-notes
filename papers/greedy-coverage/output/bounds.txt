@@ -1,0 +1,6 @@
+quarter mass at 2 exceeds 24/25
+quarter mass at 5/2 exceeds 29/25
+w = 87/100 upper bound rounded up to 1/1000000: -10613 / 1000000
+w = 11/10 upper bound rounded up to 1/1000000: -13566 / 1000000
+rejected control: split
+rejected control: occupancy

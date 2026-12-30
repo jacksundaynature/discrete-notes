@@ -1,0 +1,6 @@
+B = [[2, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 2], [1, 2, 0, 2, 0, 1], [0, 0, 1, 0, 1, 0], [1, 0, 1, 0, 1, 1], [0, 1, 0, 1, 0, 0]]
+U = [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 2, 0], [0, 0, 0, 0, 1], [0, 0, 1, 0, 1], [0, 0, 0, 1, 0]]
+V = [[2, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 2], [1, 0, 0, 0, 0, 1], [0, 1, 0, 1, 0, 0], [0, 0, 1, 0, 1, 0]]
+fooling set [(0, 0), (1, 4), (2, 5), (3, 2), (5, 1)] rejected extra cell (4,0)
+perturbed product rejected, unit-gap and unit-diagonal claims rejected
+all six three-wire sorters of length three: nonnegative ranks 6 and 5

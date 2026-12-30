@@ -1,0 +1,7 @@
+r matrix triangles bases complementary_transversals complementary_others
+4 parity 0 56 8 48
+4 source 3 48 8 24
+6 parity 0 512 32 480
+6 source 5 368 32 160
+8 parity 0 3712 128 3584
+8 source 7 2432 128 896

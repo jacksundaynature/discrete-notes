@@ -1,0 +1,7 @@
+Exact ball character sums: d=1..5, M=0..6, sorted quarter-grid representatives: 385
+d=16, M=1..64, 9 samples: max dr*abs(error)=0.282034, max sum(error^2)=0.080524
+d=36, M=1..216, 9 samples: max dr*abs(error)=0.275835, max sum(error^2)=0.076921
+d=64, M=1..512, 9 samples: max dr*abs(error)=0.273592, max sum(error^2)=0.075858
+d=100, M=1..1000, 9 samples: max dr*abs(error)=0.272544, max sum(error^2)=0.075398
+d=144, M=1..1728, 9 samples: max dr*abs(error)=0.271973, max sum(error^2)=0.075157
+Rejected: wrong parity sign, omitted parity term, shell replacing ball.

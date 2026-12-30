@@ -1,0 +1,9 @@
+2 binary images 2 active edges 1
+2 permutation images 2 active edges 1
+3 binary images 7 active edges 11
+3 permutation images 7 active edges 11
+4 binary images 44 active edges 142
+4 permutation images 47 active edges 148
+5 binary images 581 active edges 3160
+reversed comparator: active with no partner
+universal partner control rejected

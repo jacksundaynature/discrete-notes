@@ -1,0 +1,11 @@
+Mixed branches: OPT=12, r=[3, 2, 2, 2, 3, 2, 2, 2, 4]
+K2,3: OPT=6, one-edge improvement fails, r=[2, 2, 2, 2, 2, 2, 2, 2, 2]
+K3,3: OPT=6, one-edge improvement fails, r=[1, 1, 1, 1, 1, 1, 1, 1, 1]
+Appendix A: OPT=14, r=[3, 3, 3, 3, 3, 3, 3, 3, 5], arbitrary split fails at 5 > 4
+n=4 cubic=2 graphs=0 slack=[] components=[] qualifying=[]
+n=5 cubic=4 graphs=1 slack=[(0, 1)] components=[(2, 1)] qualifying=[(4, 1)]
+n=6 cubic=2 graphs=12 slack=[(0, 12)] components=[(3, 12)] qualifying=[(6, 12)]
+n=6 cubic=6 graphs=28 slack=[(0, 4), (1, 24)] components=[(1, 28)] qualifying=[(8, 24), (9, 4)]
+n=7 cubic=4 graphs=204 slack=[(0, 18), (1, 186)] components=[(2, 198), (3, 6)] qualifying=[(4, 198), (6, 6)]
+n=8 cubic=2 graphs=1200 slack=[(1, 1200)] components=[(3, 1200)] qualifying=[(6, 1200)]
+n=8 cubic=6 graphs=5076 slack=[(0, 36), (1, 3360), (2, 1680)] components=[(1, 3432), (2, 1632), (3, 12)] qualifying=[(4, 1728), (6, 828), (8, 2160), (9, 360)]

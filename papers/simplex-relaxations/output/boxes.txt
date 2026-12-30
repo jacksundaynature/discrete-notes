@@ -1,0 +1,10 @@
+t=4 w=2 n=1 radius=2 total=1686 accepted=6
+t=5 w=2 n=1 radius=1 total=8350 accepted=10
+t=3 w=2 n=2 radius=2 total=1686 accepted=6
+t=4 w=2 n=2 radius=1 total=69576 accepted=12
+t=2 w=1 n=3 radius=3 total=9156 accepted=6
+repeat (1, 0, 0, -1, 0, 1) admitted
+nested (1, 1, -1) admitted
+lower only (-1, 1, 1, 0) admitted
+duplicate (1, -1, 0, 1) admitted
+no aggregate (2, -1, 0, 0) admitted

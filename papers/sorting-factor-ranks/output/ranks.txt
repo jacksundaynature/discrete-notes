@@ -1,0 +1,8 @@
+n = 2 q -> (active sorters, minimal) [(1, [1, 1])]
+n = 3 q -> (active sorters, minimal) [(3, [6, 6])]
+n = 4 q -> (active sorters, minimal) [(5, [12, 12]), (6, [696, 576])]
+n = 5 q -> (active sorters, minimal) [(9, [40, 40])]
+inactive tail, q = 8 ranks 5 and 4
+inactive tail, q = 13 ranks 5 and 4
+active nonsorters: A rank 2 < 3 and B rank 4 > 3
+rank, paired differences and slack checks passed

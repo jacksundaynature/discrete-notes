@@ -1,0 +1,11 @@
+n=10 cuts=511 min(2x)=4 bounds=35 LP=284 oriented tours=362880 first two levels=[(286, 2), (301, 6)]
+n=11 cuts=1023 min(2x)=4 bounds=44 LP=319 oriented tours=3628800 first two levels=[(321, 2), (337, 6)]
+n=12 cuts=2047 min(2x)=4 bounds=54 LP=356 oriented tours=39916800 first two levels=[(358, 2), (375, 6)]
+Rejected: coverage
+Rejected: positive margin
+Rejected: LP cut
+Rejected: dual inequality
+Rejected: metric
+Modified ten vertices: proposed 290, witness 289, minimum 287
+Four vertices: both margins 1, proposed 19, minimum 18
+Shortened path: nine-vertex tour reaches LP bound 251

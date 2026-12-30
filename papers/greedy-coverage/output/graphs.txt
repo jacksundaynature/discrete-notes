@@ -1,0 +1,6 @@
+n 1 degree/budget groups 2 loss counts (budget, edges, loss) []
+n 2 degree/budget groups 18 loss counts (budget, edges, loss) []
+n 3 degree/budget groups 192 loss counts (budget, edges, loss) []
+n 4 degree/budget groups 2500 loss counts (budget, edges, loss) [((2, 6, 1), 96), ((2, 7, 1), 384), ((2, 8, 1), 288)]
+rejected original-degree rule, n=4 k=2 losses 11938
+replacement verified for m=2..9, dropping one blocker fails throughout

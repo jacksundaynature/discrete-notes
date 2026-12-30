@@ -1,0 +1,3 @@
+Contour vs support counts: 30 cases, both half-circles, 4096 midpoints each, error < 1e-10
+Rejected: positive half-circle alone at d=32, M=7, all half frequencies.
+Rejected: parity decay exp(-0.0001*mean) at r=1-1e-6.

@@ -1,0 +1,12 @@
+Feasible integer width bounds: 84
+b floors (0, 0, 0) maximum 19683
+b floors (1, 0, 0) maximum 55296
+b floors (2, 0, 0) maximum 6561
+b floors (1, 1, 0) maximum 65536
+Integral cut width maximum 1 512
+Integral cut width maximum 2 65536
+Integral cut width maximum 3 16777216
+Control: deleting the root path breaks the width bound
+Uniform numerical comparisons passed
+Sufficient bounds: n=160 passed, n=1 rejected
+Numerator controls: cube [1, 4, 1, 0] synthetic failure [1, 10, 2, 1]

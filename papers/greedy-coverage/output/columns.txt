@@ -1,0 +1,2 @@
+64 two-column backgrounds, strict mixture comparisons 26
+predetermined singleton block rejected on 26 backgrounds

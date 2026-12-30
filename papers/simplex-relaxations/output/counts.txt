@@ -1,0 +1,16 @@
+t=1 antichains=3 maximum=1
+t=2 antichains=6 maximum=2
+t=3 antichains=20 maximum=3
+t=4 antichains=168 maximum=6
+t=5 antichains=7581 maximum=10
+t=1 signatures=5 capacity per ordered pair=6
+t=2 signatures=25 capacity per ordered pair=35
+t=3 signatures=125 capacity per ordered pair=200
+t=4 signatures=625 capacity per ordered pair=1125
+t=5 signatures=3125 capacity per ordered pair=6250
+t=6 signatures=15625 capacity per ordered pair=34375
+Omitting the left endpoint merges transfers with distinct changes.
+coordinates=6 radius=2 total=1686
+coordinates=10 radius=1 total=8350
+coordinates=12 radius=1 total=69576
+coordinates=6 radius=3 total=9156

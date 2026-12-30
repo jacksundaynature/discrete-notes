@@ -1,0 +1,3 @@
+Rank 13, primal = dual = 284, all 511 cuts feasible
+Cost <= 286: degree-two multigraphs 21 feasible 1
+Disconnected candidates with parallel edges rejected by cuts
