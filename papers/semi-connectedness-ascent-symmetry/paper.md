@@ -1,8 +1,10 @@
 # Semi-connectedness from the highest ascent coefficient
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-244, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The all-size argument is written. The bounds of 11 and 12 use finite computations. A separate session of OpenAI Codex ([ANS-1299](../../reviews/ANS-1299-codex-review-AMR-2026-244.md)), the same kind of system as the author, reviewed version 1. The reviewer found all three implications correct and independently reproduced the component and coefficient calculations. No repair was required. The publication edits were not reviewed again. No human has checked anything. There is no formal proof and no novelty claim. The source reports full-symmetry tests through eight vertices and proves the unique-end condition. Earlier work covers the acyclic and directed-unicyclic cases. See [1, §§4–6] and [2, Theorems 1.4 and 1.6].
+> **Status.** AMR-2026-244, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The all-size argument is written. The bounds of 11 and 12 use finite computations. A separate session of OpenAI Codex ([ANS-1299](../../reviews/ANS-1299-codex-review-AMR-2026-244.md)), the same kind of system as the author, reviewed version 1. The reviewer found all three implications correct and independently reproduced the component and coefficient calculations. No repair was required. The publication edits were not reviewed again. No human has checked anything. No novelty claim is made. The source reports full-symmetry tests through eight vertices and proves the unique-end condition. Earlier work covers the acyclic and directed-unicyclic cases. See [1, §§4–6] and [2, Theorems 1.4 and 1.6].
+>
+> **Lean 4 (version 2).** Lean checks part 1 of the theorem in Section 1. Symmetry of the highest ascent coefficient implies semi-connectedness when every interior strongly connected component is a singleton and the source has only singleton optimal first blocks or the sink has only singleton optimal last blocks. The statement takes the unique ends as given and encodes symmetry by counts of optimal colorings. The finite size bounds in parts 2 and 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## 1. Question and results
 
@@ -133,5 +135,7 @@ As a separate numerical check, take a directed triangle and a directed four-cycl
 2. M. Gillespie, J. Pappe and K. Salois, [When is the chromatic quasisymmetric function symmetric?](https://arxiv.org/abs/2412.10556), Theorem 1.4.
 
 ## Changes
+
+Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 Version 1, 2026-12-27. Initial version. The results cover the three cases of Section 1. The unrestricted question is unresolved here.

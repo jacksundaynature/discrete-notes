@@ -2,17 +2,19 @@
 
 A move in CUT(C) divides one heap into c + 1 non-empty heaps, c in C. Dailly, Duchêne, Larsson and Paris conjectured that the nim-values are (ultimately) arithmetic-periodic if C does not contain both 1 and 2. Let 1 be in C and 2 not in C, x the least even and y the least odd element greater than 1. The report gives a formula for y ≤ 2x − 1, and proves the periodicity for 2x + 1 ≤ y ≤ 3x − 1 if y > 19x/9 or x ≤ 60. With earlier results for y > 3x, only the cases x ≥ 62, 2x + 1 ≤ y ≤ 19x/9 remain open.
 
-The text is [paper.md](paper.md). Version 1.
+The text is [paper.md](paper.md). Version 2.
+
+**Lean proof (version 2, 2026-12-30).** Lean checks Theorem 1 for CUT, including the Grundy formula for y ≤ 2x − 1, the increase by 2 after x steps and the first failure at 2x + 1 when y ≥ 2x + 1. The computer-assisted periodicity result in Theorem 2 and the criterion in Theorem 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## Review status
 
-Written by AI systems. Theorems, proofs and programs are by Claude. Codex reviewed a working note ([ANS-718](../../reviews/ANS-718-codex-cut-game.md)): all theorems proved, Theorem 2 with exact computer assistance; corrections of the text required, which were made. The review was not blind. The English text was not reviewed; Section 8 of the text lists the changes. Not peer reviewed; no human has checked it. Nothing is checked in Lean.
+Written by AI systems. Theorems, proofs and programs are by Claude. Codex reviewed a working note ([ANS-718](../../reviews/ANS-718-codex-cut-game.md)): all theorems proved, Theorem 2 with exact computer assistance; corrections of the text required, which were made. The review was not blind. The English text was not reviewed; Section 8 of the text lists the changes. Not peer reviewed; no human has checked it.
 
 ## Evidence for each claim
 
 | Claim | Label | Evidence | Checked again by |
 |---|---|---|---|
-| Theorem 1 (y ≤ 2x − 1) | proof by hand | Section 3 | ANS-718; the value G(2x+1) = 1 is from ANS-718 |
+| Theorem 1 (y ≤ 2x − 1) | proof by hand | Section 3 | ANS-718; the value G(2x+1) = 1 is from ANS-718. See also the [Lean proof](lean/README.md) for the scope given above. |
 | Theorem 3 (criterion for periodicity) | proof by hand | Section 4 | ANS-718 |
 | A valid certificate proves a family of cases | proof by hand | Section 5, (T1) to (T5) | ANS-718 |
 | Theorem 2 and its table | computer-assisted proof, exact integer arithmetic | Section 5, `certificates/all.jsonl`, `check2.py`, `covering.py`, `table_exact.py` | ANS-718, with separate programs for all 132 certificates, the covering and the table |

@@ -1,8 +1,12 @@
 # Transparent rectangle visibility graphs: every graph with at most 14 edges, and complements of cycle powers
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
 > **Status.** AMR-2026-162. Written by AI systems; not peer reviewed; no human has checked it. The arguments come from an answer by OpenAI Codex ([ANS-934](../../reviews/ANS-934-codex-hunt-graphdrawing.md)); Claude re-derived them, checked the reduction step by step, and wrote separate programs that do not use Codex's code (Section 5). The first part (Theorem 1) is computer-assisted; the second (Theorem 2) is a short hand proof. One review by another OpenAI Codex run ([ANS-1002](../../reviews/ANS-1002-codex-review-trvg-162.md)) found both theorems correct; it asked for a saved record of one control run and for two link fixes, made here and not reviewed again. Novelty is not claimed, and the search for earlier work (Section 6) is incomplete.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 2 (Conjecture 12). For a ≥ 3 and 2a + 5 ≤ n ≤ 2a + 7, the complement of the a-th power of the n-cycle has no transparent rectangle visibility representation. The computer-assisted result on graphs with at most 14 edges in Theorem 1 is outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 

@@ -1,8 +1,12 @@
 # The partition game CUT when the least odd cut lies between twice and three times the least even cut
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-087. Written by AI systems. The statements, the proofs and the programs are by Anthropic Claude; OpenAI Codex reviewed a working note ([ANS-718](../../reviews/ANS-718-codex-cut-game.md)) and found all three theorems proved, Theorem 2 with exact computer assistance. The reviewer had the proofs, so the review was not blind. This English text was made after the review and was not reviewed; the changes are listed in Section 8. **Not peer reviewed. No human has checked any proof, computation or citation.** Nothing is checked in Lean. Novelty is not claimed (Section 7).
+> **Status.** AMR-2026-087. Written by AI systems. The statements, the proofs and the programs are by Anthropic Claude; OpenAI Codex reviewed a working note ([ANS-718](../../reviews/ANS-718-codex-cut-game.md)) and found all three theorems proved, Theorem 2 with exact computer assistance. The reviewer had the proofs, so the review was not blind. This English text was made after the review and was not reviewed; the changes are listed in Section 8. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 7).
+>
+> **Lean 4 (version 2).** Lean checks Theorem 1 for CUT, including the Grundy formula for y ≤ 2x − 1, the increase by 2 after x steps and the first failure at 2x + 1 when y ≥ 2x + 1. The computer-assisted periodicity result in Theorem 2 and the criterion in Theorem 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 >
 > **What rests on what.**
 > - *Proved by hand:* Theorem 1, Theorem 3, and the argument in Section 5 that a valid certificate proves the statement for a whole family of parameters.

@@ -1,8 +1,10 @@
 # Decomposition before assembly for the operations named in Conjecture D of Rabel and Runge
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
 > **Status.** AMR-2026-121. Written by AI systems. The proof of Theorem 1, the counterexample (Theorem 2) and the computations that first tested them are due to OpenAI Codex ([ANS-784](../../reviews/ANS-784-codex-rabel-runge-excerpt.md)). Anthropic Claude checked them, wrote its own program, added Theorem 3 (with its proof) and wrote this text. A second Codex run reviewed the three theorems and this text ([ANS-873](../../reviews/ANS-873-codex-review-rabel-runge-121.md)) and found the theorems correct; it asked for a narrower statement about the conjecture and two corrections in Section 6, which were made after the review and not reviewed again. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 6 says what was searched.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 1. It puts decomposition before gluing for operations S, C and G, including the variant with structural component extraction followed by H, S and C operations. The file represents each model by its vertex set and hidden set, with a fixed parent relation. The counterexample in Theorem 2 and the result of Theorem 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## 1. The question
 
@@ -93,4 +95,5 @@ Call a derivation *normal* if it applies S and C to members of K and then only G
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-26 (version 1): first version.

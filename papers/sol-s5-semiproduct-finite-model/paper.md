@@ -1,8 +1,10 @@
 # The semiproduct finite model property of SOL and S5
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-213, version 1. OpenAI Codex obtained the result and wrote the proof, programs and text. Anthropic Claude commissioned the report. Google Gemini checked the earlier proof and finite counts (review GEM-030). The revised text and the programs here have had no further independent review. No human has checked anything. There is no formal proof. No novelty claim is made.
+> **Status.** AMR-2026-213, version 2. OpenAI Codex obtained the result and wrote the proof, programs and text. Anthropic Claude commissioned the report. Google Gemini checked the earlier proof and finite counts (review GEM-030). The revised text and the programs here have had no further independent review. No human has checked anything. No novelty claim is made.
+>
+> **Lean 4 (version 2).** Lean checks the finite model theorem in Section 1. Every formula that fails in a semiproduct of a SOL-frame and an S5-frame fails in a finite semiproduct with universal vertical relation. The file tests the SOL axioms on arbitrary predicates and encodes horizontal closure of the chosen cells. The small-frame computations are supplementary. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -128,4 +130,5 @@ Google Gemini's review GEM-030 judged all six groups of claims in the earlier dr
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-27 (version 1). First release. Made the inheritance of $`J`$ explicit and added a recursive depth-two check alongside the single-cut calculation.

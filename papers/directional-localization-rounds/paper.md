@@ -1,8 +1,10 @@
 # Exact cop and round counts for directional localization on nearly complete bipartite graphs
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-272, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Sections 2–4 give the direct proof. Section 5 compares the product argument. The finite checks are supplementary. A separate session of OpenAI Codex ([ANS-1534](../../reviews/ANS-1534-codex-review-AMR-2026-272.md)), the same kind of system as the author, reviewed version 1. The reviewer confirmed the classification and independently checked the bounded-round calculations. No repair was required. The publication edits were not reviewed again. No human has checked anything. There is no formal proof and no novelty claim.
+> **Status.** AMR-2026-272, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. Sections 2–4 give the direct proof. Section 5 compares the product argument. The finite checks are supplementary. A separate session of OpenAI Codex ([ANS-1534](../../reviews/ANS-1534-codex-review-AMR-2026-272.md)), the same kind of system as the author, reviewed version 1. The reviewer confirmed the classification and independently checked the bounded-round calculations. No repair was required. The publication edits were not reviewed again. No human has checked anything. No novelty claim is made.
+>
+> **Lean 4 (version 2).** Lean checks the theorem in Section 2, including connectivity, degeneracy k, the minimum number of cops and the optimal worst-case round count at that team size. For s distinct missing neighbors the optimal pair is (k, s + 1) when s ≤ 2 and (k + 1, 1) when s ≥ 3. The finite tests are supplementary. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -106,4 +108,5 @@ I searched the title, `2609.01745`, “directional localization”, “degenerac
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-27 (version 1). First version.

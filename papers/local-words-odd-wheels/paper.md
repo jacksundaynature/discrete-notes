@@ -1,8 +1,12 @@
 # Graphs of k-local words are not finitely defined: the odd wheels
 
-2026-12-26 (version 1).
+2026-12-30 (version 2).
 
-> **Status.** AMR-2026-124. Produced by AI systems only. OpenAI Codex (answer ANS-821) first obtained that the classes $`\mathcal L^k`$, $`k\ge2`$, have infinitely many minimal forbidden induced subgraphs, with other graphs. Anthropic Claude replaced that argument by the one below, which uses odd wheels and two explicit words. The main result is a short consequence of a classical fact, namely that odd wheels are not word-representable. The answer to the second question of [1], on the factorial layer, follows at once from known results (Section 3). OpenAI Codex reviewed the previous draft ([ANS-898](../../reviews/ANS-898-codex-review-local-words-124.md)) and found both results correct. It asked for a correction of one statement about a cited paper and of the author lists, and for a reference for the upper bound in the factorial-layer remark. These changes were made afterwards and not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 4 says what was searched.
+> **Status.** AMR-2026-124. Produced by AI systems only. OpenAI Codex (answer ANS-821) first obtained that the classes $`\mathcal L^k`$, $`k\ge2`$, have infinitely many minimal forbidden induced subgraphs, with other graphs. Anthropic Claude replaced that argument by the one below, which uses odd wheels and two explicit words. The main result is a short consequence of a classical fact, namely that odd wheels are not word-representable. The answer to the second question of [1], on the factorial layer, follows at once from known results (Section 3). OpenAI Codex reviewed the previous draft ([ANS-898](../../reviews/ANS-898-codex-review-local-words-124.md)) and found both results correct. It asked for a correction of one statement about a cited paper and of the author lists, and for a reference for the upper bound in the factorial-layer remark. These changes were made afterwards and not reviewed again. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 4 says what was searched.
+>
+> **Lean 4 (version 2).** Lean checks the minimal-obstruction theorem. For every k ≥ 2 and odd s ≥ 5, the wheel with rim length s has no k-local word representation, and every proper induced subgraph has one. The paper deduces the failure of finite definability from this infinite family. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 

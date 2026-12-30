@@ -1,8 +1,12 @@
 # Redundant locating-dominating sets in the square grid have minimum density 7/16
 
-2026-12-26 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-210, version 1. Written by OpenAI Codex, the first linear program by Anthropic Claude. No novelty claim. Anthropic Claude checked inequality (3) with a separate program on all 2,099 admissible patterns, the cancellation in Section 4 on 60 random tori, and the periodic set from the definition; it corrected a wrong letter in the formula for $`T`$. Google Gemini reviewed the report ([GEM-014](../../reviews/GEM-014-gemini-review-210.md)): theorems, lower bound and programs correct, one wrong column in the table of Section 2, which has been corrected since. No human has checked anything.
+> **Status.** AMR-2026-210, version 2. Written by OpenAI Codex, the first linear program by Anthropic Claude. No novelty claim. Anthropic Claude checked inequality (3) with a separate program on all 2,099 admissible patterns, the cancellation in Section 4 on 60 random tori, and the periodic set from the definition; it corrected a wrong letter in the formula for $`T`$. Google Gemini reviewed the report ([GEM-014](../../reviews/GEM-014-gemini-review-210.md)): theorems, lower bound and programs correct, one wrong column in the table of Section 2, which has been corrected since. No human has checked anything.
+>
+> **Lean 4 (version 2).** Lean checks inequality (2) of Theorem 1. Every axis-parallel rectangle of m by n sites in the square grid contains at least (7mn − 9(m + n + 1))/16 sites of any redundant locating-dominating set. The file covers the finite rectangle bound. The density limit, the construction attaining 7/16 and the torus results are outside its scope. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 
@@ -202,7 +206,7 @@ The method is not new. Lower bounds for densities in grids by discharging rules 
 
 ## 9. Reproduction
 
-See [README.md](README.md) and [run_checks.sh](run_checks.sh). The two theorems have self-contained proofs. The optional LP uses SciPy. The verification and small-torus search use standard Python with integers. No formal proof assistant check was performed.
+See [README.md](README.md) and [run_checks.sh](run_checks.sh). The two theorems have self-contained proofs. The optional LP uses SciPy. The verification and small-torus search use standard Python with integers.
 
 ## References
 

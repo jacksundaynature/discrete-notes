@@ -1,8 +1,12 @@
 # Online Ramsey numbers of stars versus long paths: the lower bound (k+3)/4 is not sharp for k ≥ 5
 
-2026-12-26 (version 1).
+2026-12-30 (version 2).
 
-> **Status.** AMR-2026-140. Produced by AI systems only. OpenAI Codex found both strategies and their proofs (answer ANS-901). Anthropic Claude checked the proofs line by line, repaired one inequality at $`k=4`$, wrote new check programs and this text. OpenAI Codex reviewed an earlier draft ([ANS-922](../../reviews/ANS-922-codex-review-online-ramsey-140.md)) and found both theorems correct. That draft presented the results for $`k\ge4`$. After the review an earlier claim for $`k=4`$ was found [3], and the text was rewritten to state results for $`k\ge5`$ only. The theorems and their proofs are the same; the rewritten text was not reviewed again. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 4 says what was searched.
+> **Status.** AMR-2026-140. Produced by AI systems only. OpenAI Codex found both strategies and their proofs (answer ANS-901). Anthropic Claude checked the proofs line by line, repaired one inequality at $`k=4`$, wrote new check programs and this text. OpenAI Codex reviewed an earlier draft ([ANS-922](../../reviews/ANS-922-codex-review-online-ramsey-140.md)) and found both theorems correct. That draft presented the results for $`k\ge4`$. After the review an earlier claim for $`k=4`$ was found [3], and the text was rewritten to state results for $`k\ge5`$ only. The theorems and their proofs are the same; the rewritten text was not reviewed again. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 4 says what was searched.
+>
+> **Lean 4 (version 2).** Lean checks both finite lower bounds of Theorem 1 for k ≥ 4, against a path on n ≥ 2 vertices and against a cycle on n ≥ 3 vertices. The bounds apply to every winning horizon for Builder. The paper deduces the asymptotic bound by division by n. The upper bounds of Theorem 2 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 ## Abstract
 

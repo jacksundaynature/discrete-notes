@@ -1,8 +1,10 @@
 # The slowest graph for asynchronous push&pull rumour spreading: trees, maximum degree four, and a linear bound for all graphs
 
-2026-12-24 (version 1)
+2026-12-30 (version 2)
 
 > **Status.** AMR-2026-049. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed working notes with the proofs of all four theorems and found them proved: Theorems 1.1, 1.3 and 1.4 in [ANS-565](../../reviews/ANS-565-codex-pushpull.md), Theorem 1.2 in [ANS-574](../../reviews/ANS-574-codex-pushpull-deg4.md), where the certificate was also checked with an independent program. A confirmation review, [ANS-578](../../reviews/ANS-578-codex-049-confirm.md), found the statements, the proofs and Section 6 of this English text correct. It also found the rewritten programs correct, but could not run the script `run_all.sh`. After that report the script and the exit statuses of the programs were changed, one notation in Section 6 was clarified, and this note, parts of Section 7, Section 9 and the README were updated. These changes have not been reviewed. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 8).
+>
+> **Lean 4 (version 2).** Lean checks the admissible-order bound and equality case of Theorem 1.1. On a tree with n ≥ 3 vertices the sum of reciprocal transmission rates is at most n − 5/3. Equality forces a path listed from one end. The paper obtains the expected-time bound by averaging these sums in (1.1). The probabilistic reduction and Theorems 1.2–1.4 are outside this file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -339,4 +341,5 @@ Weights of vertices and edges alone, that is, the potential (6.1) without $`\chi
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-26 (correction, no new version), after an audit by OpenAI Codex ([ANS-793](../../reviews/ANS-793-codex-audit-048.md)): the abstract and `README.md` say that the value $`n-5/3`$ and the conjecture are for $`n\ge3`$. For $`n=2`$ the expected time is $`1/2`$. The theorems had this restriction; no theorem or proof changed.

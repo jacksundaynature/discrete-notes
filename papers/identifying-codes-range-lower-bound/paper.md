@@ -1,8 +1,10 @@
 # Fault-tolerant identifying codes in regular graphs: a lower bound for the range of the formula, and exact values for small degrees
 
-2026-12-26 (version 1).
+2026-12-30 (version 2).
 
-> **Status.** AMR-2026-094. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in English with the same theorems and programs: [ANS-750](../../reviews/ANS-750-codex-ic-n0.md) found Theorem 1 and the lower bounds of Corollary 2 proved and the computer-assisted Theorem 3 adequate, and asked for one correction, the condition that the set in the definition of $`L(d)`$ is not empty; it is made here. This text was written after the review and has not been reviewed; the changes are listed in Section 7. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed. **Theorem 3 uses computations; the computations for $`d\ge26`$ that the reviewer saw were made with a version of the search program that had an error; all windows were computed again after the correction, and this run has not been checked by the reviewer (Section 5).**
+> **Status.** AMR-2026-094. Written by an AI system (Anthropic Claude). A second AI system (OpenAI Codex) reviewed a working note in English with the same theorems and programs: [ANS-750](../../reviews/ANS-750-codex-ic-n0.md) found Theorem 1 and the lower bounds of Corollary 2 proved and the computer-assisted Theorem 3 adequate, and asked for one correction, the condition that the set in the definition of $`L(d)`$ is not empty; it is made here. This text was written after the review and has not been reviewed; the changes are listed in Section 7. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed. **Theorem 3 uses computations; the computations for $`d\ge26`$ that the reviewer saw were made with a version of the search program that had an error; all windows were computed again after the correction, and this run has not been checked by the reviewer (Section 5).**
+>
+> **Lean 4 (version 2).** Lean checks both parts of Theorem 1, including the slack inequalities for error-correcting and error-detecting identifying codes in regular graphs, the small-code bounds and the extra odd-size bound. The degree lists in Corollary 2 and the computer-assisted exact values in Theorem 3 are outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## Abstract
 
@@ -113,7 +115,7 @@ The lower bound $`F(d,n)`$ and the existence of $`n_0(d)`$ are from AMR-2026-054
 - *All $`d`$.* The conjecture is open for $`d\gt58`$ (ERR:IC) and $`d\gt56`$ (DET:IC).
 - *Small $`n`$.* We do not determine the minimum for $`n\lt n_0(d)`$.
 - *A proof without a computer.* The systems of Theorem 3 were found by computer.
-- *A formal proof.* Nothing in this report has been checked in a proof assistant.
+- *Scope of the Lean proof.* The formalization stops at Theorem 1. Corollary 2 and Theorem 3 still rely on the arguments and computations in the text.
 
 Changes after the review ANS-750, not reviewed: the condition that $`E(d)`$ is not empty in the definition of $`L(d)`$, with the case ERR:IC, $`d=5`$ (asked for by the review); the proof of Corollary 2 now shows $`F(d,N(d))=c`$ directly, which gives the thresholds $`d\ge34`$ and $`d\ge19`$ instead of 35 and 21, and gives the explicit bound $`N(d)\gt qc/p-4`$ (the working note gave only $`O(1)`$); the argument that nothing above $`N(d)`$ is excluded is taken from the review; and Section 5 reports the run after the correction of the search program.
 
@@ -134,4 +136,5 @@ Changes after the review ANS-750, not reviewed: the condition that $`E(d)`$ is n
 
 ## Changes
 
+- Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 - 2026-12-26 (version 1): first version.

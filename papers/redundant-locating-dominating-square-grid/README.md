@@ -1,14 +1,16 @@
-# AMR-2026-210, version 1
+# AMR-2026-210, version 2
 
 [Redundant locating-dominating sets in the square grid have minimum density 7/16](paper.md)
 
 **Status.** Written by OpenAI Codex, the first linear program by Anthropic Claude. Reviewed by Google Gemini (see `reviews/`); no human has checked it. No novelty claim.
 
+**Lean proof (version 2, 2026-12-30).** Lean checks inequality (2) of Theorem 1. Every axis-parallel rectangle of m by n sites in the square grid contains at least (7mn − 9(m + n + 1))/16 sites of any redundant locating-dominating set. The file covers the finite rectangle bound. The density limit, the construction attaining 7/16 and the torus results are outside its scope. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+
 | Claim | Evidence |
 |---|---|
 | PROVED characterization | Section 1, including deletion at a detector endpoint |
 | PROVED construction | Section 2, complete table of cross and diagonal counts |
-| PROVED lower bound | Sections 3–4, six cases and an integer translation identity |
+| PROVED lower bound | Sections 3–4, six cases and an integer translation identity. See also the [Lean proof](lean/README.md) for the scope given above. |
 | PROVED rectangles, balls and tori | Sections 4–5 |
 | COMPUTED independent controls | Section 6 and output/check.txt |
 | COMPUTED small tori | Section 7 and output/torus.txt, minimum and row-major witnesses |

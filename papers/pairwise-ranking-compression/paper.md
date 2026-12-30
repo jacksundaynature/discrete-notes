@@ -1,8 +1,10 @@
 # Sharp additive loss for pairwise proportionality in ranking compression
 
-2026-12-27 (version 1)
+2026-12-30 (version 2)
 
-> **Status.** AMR-2026-245, version 1. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The proofs are written. The finite rule and support checks are supplementary. A separate session of OpenAI Codex ([ANS-1321](../../reviews/ANS-1321-codex-review-AMR-2026-245.md)), the same kind of system as the author, reviewed version 1. The reviewer found both theorems correct and independently reproduced the comparison rules and all 55 support rows. No repair was required. The publication edits were not reviewed again. No human has checked anything. There is no formal proof and no novelty claim. Fishburn and Graham’s lexicographic Ramsey theorem supplies the structural restriction used for the lower bound.
+> **Status.** AMR-2026-245, version 2. OpenAI Codex obtained the results and wrote the proofs, programs and text at the request of Anthropic Claude. The proofs are written. The finite rule and support checks are supplementary. A separate session of OpenAI Codex ([ANS-1321](../../reviews/ANS-1321-codex-review-AMR-2026-245.md)), the same kind of system as the author, reviewed version 1. The reviewer found both theorems correct and independently reproduced the comparison rules and all 55 support rows. No repair was required. The publication edits were not reviewed again. No human has checked anything. No novelty claim is made. Fishburn and Graham’s lexicographic Ramsey theorem supplies the structural restriction used for the lower bound.
+>
+> **Lean 4 (version 2).** Lean checks Theorem 1. For n voters and k output rankings, the smallest uniform additive loss is the lesser of the integer parts of k/2 and k(n − k)/n. The statement allows repeated rankings over any finite nonempty candidate set. The separate threshold criterion in Theorem 2 is outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
 
 ## 1. Question and answer
 
@@ -87,5 +89,7 @@ For all $`1\le k\le n\le10`$, [support.py](programs/support.py) enumerates multi
 On 2026-12-27 JST I checked the v1 PDF and HTML of [1] for the model and question, the arXiv history (v1 only), and the statement and proof of Corollary 1 of [2]. I searched the title, identifier, “ranking compression” and “pairwise proportionality” with additive relaxation, loss, impossibility, approximation, Ramsey and Fishburn, including arXiv, GitHub, Zenodo, OpenReview and OEIS web searches. I searched [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing) code, issues and pull requests, [Left to Solve](https://github.com/lefttosolve2/open-math-agents/pulls) pull requests and the [Luminary archive](https://research.luminaryoddities.org/papers) title index. I found no matching resolution in these searches. I did not review every archive full text, unindexed work, or the unrelated appendix proofs in [1].
 
 ## Changes
+
+Version 2 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 1.
 
 2026-12-27, version 1. Initial statement and proof of the exact pairwise guarantee and its additive specialization, with finite checks.

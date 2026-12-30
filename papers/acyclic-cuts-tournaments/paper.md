@@ -1,10 +1,14 @@
 # Finding an acyclic cut with two large sides in a tournament is NP-complete
 
-2026-12-26 (version 2)
+2026-12-30 (version 3)
 
-> **Status.** AMR-2026-153. Written by AI systems, OpenAI Codex and Anthropic Claude. The results and their proofs are by Codex ([ANS-923](../../reviews/ANS-923-codex-attack-acyclic-bip-tournament.md)); Claude checked every proof line by line, rewrote them and wrote separate programs. A separate review by Codex, [ANS-962](../../reviews/ANS-962-codex-review-acyclic-cuts-153.md), found all theorems, lemmas and proofs correct and one statement about the literature wrong. That statement was corrected; the corrections were not reviewed again. **Not peer reviewed. No human has checked any proof, computation or citation.** Nothing is formalized. Novelty is not claimed (Section 7).
+> **Status.** AMR-2026-153. Written by AI systems, OpenAI Codex and Anthropic Claude. The results and their proofs are by Codex ([ANS-923](../../reviews/ANS-923-codex-attack-acyclic-bip-tournament.md)); Claude checked every proof line by line, rewrote them and wrote separate programs. A separate review by Codex, [ANS-962](../../reviews/ANS-962-codex-review-acyclic-cuts-153.md), found all theorems, lemmas and proofs correct and one statement about the literature wrong. That statement was corrected; the corrections were not reviewed again. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed (Section 7).
+>
+> **Lean 4 (version 3).** Lean checks Theorem 2. For bipartite and multipartite tournaments, no finite list of forbidden induced subdigraphs characterizes acyclic dichromatic number at most two. The NP-completeness result in Theorem 1 is outside the file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+>
+> **Revision.** Version 3 (2026-12-30) adds the Lean proof and its checking instructions. The mathematical statements and written proofs are those of version 2.
 
-> **Version 2.** The only change: a reference to [AMR-2026-189](../acyclic-cuts-fixed-bounds/paper.md), which shows that the problem is NP-complete also for fixed $`k_1,k_2\ge2`$ (Section 1).
+> **Version 2.** This version added a reference to [AMR-2026-189](../acyclic-cuts-fixed-bounds/paper.md), which shows that the problem is NP-complete also for fixed $`k_1,k_2\ge2`$ (Section 1).
 
 ## Abstract
 

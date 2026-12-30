@@ -4,11 +4,13 @@
 
 Every vertex of a connected graph with n vertices calls a random neighbour at rate one, and a rumour known to one of the two is then known to both. How long can it take on average until everybody knows it? The known bound is 4n (Acan, Collevecchio, Mehrabian, Wormald). For a path with n ≥ 3 vertices, started at an end, the mean is n − 5/3, and we conjecture that this is the maximum for n ≥ 3.
 
+**Lean proof (version 2, 2026-12-30).** Lean checks the admissible-order bound and equality case of Theorem 1.1. On a tree with n ≥ 3 vertices the sum of reciprocal transmission rates is at most n − 5/3. Equality forces a path listed from one end. The paper obtains the expected-time bound by averaging these sums in (1.1). The probabilistic reduction and Theorems 1.2–1.4 are outside this file. OpenAI Codex wrote the Lean proof. A separate OpenAI Codex session compiled it and compared its statement with the report. See the [proof and checking instructions](lean/README.md).
+
 ## Evidence for each claim
 
 | Claim in `paper.md` | Label | Evidence | Checked again by |
 |---|---|---|---|
-| Theorem 1.1: maximum n − 5/3 for trees, for every order of learning; equality only for the path | proof; constants by exact computation | Section 3; `lemma_exact.py` | [ANS-565](../../reviews/ANS-565-codex-pushpull.md), with its own program |
+| Theorem 1.1: maximum n − 5/3 for trees, for every order of learning; equality only for the path | proof; constants by exact computation | Section 3; `lemma_exact.py` | [ANS-565](../../reviews/ANS-565-codex-pushpull.md), with its own program. See also the [Lean proof](lean/README.md) for the scope given above. |
 | Theorem 1.2: the same for all connected graphs of maximum degree at most 4 | computer-assisted proof (exact, integers) | Section 6; `certificate.json`, `check_certificate.py` | [ANS-574](../../reviews/ANS-574-codex-pushpull-deg4.md), with its own program |
 | Theorem 1.3: less than 1.586 n for all connected graphs | proof | Section 5 | ANS-565 |
 | Theorem 1.4: at most 2n − 3 for pull only, sharp | proof | Section 4 | ANS-565 |
