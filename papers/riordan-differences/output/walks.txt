@@ -1,0 +1,7 @@
+S(1,1,3) first column: [1, 1, 1, 4, 10, 28, 85, 253]
+reversed conjugation rejected
+walks, recurrence and conjugation agree for rows 0..20 and j=-4..5
+square: [1, 2, 4, 10, 28, 80, 232, 686]
+twice B: [1, 2, 4, 10, 28, 80, 232, 688]
+diagonal scaling: [1, 2, 4, 16]
+argument scaling: [1, 1, 1, 5]

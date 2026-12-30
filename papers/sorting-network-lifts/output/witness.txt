@@ -1,0 +1,12 @@
+rejected deletion of first comparison on 1423
+rejected binary pass witness at n=6, end=5
+rejected partner claim for reversed wire order
+rejected oversized last transfer
+wires 2 images 2 active transitions 1
+wires 3 images 7 active transitions 11
+wires 4 images 44 active transitions 142
+wires 5 images 581 active transitions 3160
+wires 3 swaps [3, 2, 4, 0, 0] scale 20 input [41, 41, 38] upper [6, 6, 13, 0, 12]
+wires 4 length 6 scale 384 input [828, 852, 912, 1248] upper [36, 432, 48, 672, 480, 0]
+wires 5 length 10 scale 640 input [1381, 1420, 1520, 2080, 3199] upper [40, 100, 560, 1119, 60, 720, 80, 1120, 800, 0]
+wires 6 length 15 scale 960 input [2072, 2130, 2280, 3120, 4799, 5759] upper [59, 150, 840, 1679, 960, 60, 150, 840, 1679, 90, 1080, 120, 1680, 1200, 0]

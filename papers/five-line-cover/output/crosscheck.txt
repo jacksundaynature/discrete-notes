@@ -1,0 +1,2 @@
+Marks 4 anchored cores 198 histogram [(4, 8), (5, 190)]
+Marks 5 anchored cores 122 histogram [(1, 12), (2, 54), (3, 24), (4, 32)]

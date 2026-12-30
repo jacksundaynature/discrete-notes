@@ -1,0 +1,16 @@
+vertices of graph, edges, bonds, base dimension, output dimension
+6 8 20 5 8
+7 10 37 6 10
+9 14 86 8 14
+7 9 30 6 9
+8 11 55 7 11
+8 10 41 7 10
+9 12 74 8 12
+9 11 53 8 11
+10 13 94 9 13
+10 12 66 9 12
+11 14 115 10 14
+7 12 38 9 12
+7 11 38 9 11
+control: K4 with omitted root fails the three-apex dimension test
+additional rooted list and face comparisons: 1326

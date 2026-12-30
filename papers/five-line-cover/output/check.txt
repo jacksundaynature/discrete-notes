@@ -1,0 +1,8 @@
+Rejected no five-arc
+Plane plus one point: arc number 5, cover number 5
+Rejected overlapping lines
+Rejected four-line cover
+Rejected no six-arc in the plane of order five
+Graphs on five labels with at least six edges: 386
+Rejected four exterior additions suffice as a bound
+Rejected omitting the four-point line limit

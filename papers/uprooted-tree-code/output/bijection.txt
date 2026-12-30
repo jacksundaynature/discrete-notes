@@ -1,0 +1,8 @@
+3 4 matched in both directions
+4 27 matched in both directions
+5 256 matched in both directions
+6 3125 matched in both directions
+7 46656 matched in both directions
+example (3, (5, 4, 6, 2, 5, 4, 8))
+rejected sink-only decoder on a two-cycle
+rejected last-descent decoder on (5, (5, 2, 2))

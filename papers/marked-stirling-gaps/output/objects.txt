@@ -1,0 +1,13 @@
+order internal all edge_patterns
+0 1 1 1
+1 1 2 1
+2 4 8 2
+3 26 52 5
+4 236 472 15
+5 2752 5504 52
+6 39208 78416 203
+including empty 84455
+33114422 internal [1, 2] ((1, 2, 5), (3, 4, 6))
+33114422 internal [1] ((1, 2, 6), (3, 5), (4, 7))
+33114422 internal [2] ((1, 6), (2, 3), (4, 5, 7))
+rejected unfiltered partner 5 at size 5

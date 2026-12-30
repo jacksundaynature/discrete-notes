@@ -1,0 +1,20 @@
+d= 1 monomials=1
+d= 2 monomials=1
+d= 3 monomials=2
+d= 4 monomials=2
+d= 5 monomials=3
+d= 6 monomials=4
+d= 7 monomials=5
+d= 8 monomials=6
+d= 9 monomials=8
+d=10 monomials=10
+d=11 monomials=12
+d=12 monomials=15
+d=13 monomials=18
+d=14 monomials=22
+d=15 monomials=27
+d=16 monomials=32
+d=17 monomials=38
+d=18 monomials=46
+matched 6048 monomial and column pairs through d=18, s=24
+prefix collisions and distinct leading coordinates mod 2: d=3,5,9,17,33,65,129,257

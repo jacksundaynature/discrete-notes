@@ -1,0 +1,11 @@
+d = 1 single 0.19801980  mixture 0.49074603
+d = 2 single 0.03921184  mixture 0.34709816
+d = 5 single 0.00030447  mixture 0.25861262
+d = 10 single 0.00000009  mixture 0.25015218
+Gaussian checks: 4 dimensions, 11 scales, 3 shared families
+rejected a unit-scale gap, an independent gap, single Gaussian optimality and squared norm 1/2 in dimension one
+cone inclusions checked on 5008 outside pairs in dimension two
+rejected cone exchange and max-norm preservation for one rotation
+shear tests after coordinate exchange: 14400 points, both signs
+rejected the same inclusion for shear coefficient one
+two-arrow overlap at 128 annuli: 127/128 rejects the four-arrow cap

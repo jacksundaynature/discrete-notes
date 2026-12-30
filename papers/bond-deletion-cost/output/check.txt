@@ -1,0 +1,2 @@
+controls: extra projected mask 3, deleted-local rule misses mask 3
+pairs, strict projections (zero bridges, one bridge): [[9645, 0], [11554, 10444]]

@@ -1,0 +1,10 @@
+Flats: 3517 unordered pairs including repeats: 6186403
+modular 536193
+planes adding 1 1331512
+planes adding 2 3386246
+ranks 2,2 with 2 cut lines 414
+ranks 2,2 with 3 cut lines 12
+ranks 2,3 with 1 cut lines 914390
+ranks 2,3 with 2 cut lines 17184
+ranks 2,3 with 3 cut lines 452
+Control with extra plane A1 B2: forced cut rejected

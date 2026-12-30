@@ -1,0 +1,22 @@
+core counts verified through length 4
+control rejected: one per flat 2
+control rejected: rank used as free dimension 39/64 3/8
+rank four, three deletions [(304, 420), (312, 35)]
+binary 4 2 312 one exchange 304
+binary 5 2 21504 one exchange 21184
+binary 5 3 48384 one exchange None
+parallel bound 4 2 223/234
+parallel bound 5 2 1909/1920
+parallel bound 5 3 12269/12348
+parallel bound 6 2 78843731/78408000
+parallel bound 3 2 5/6
+parallel bound 4 3 5309/5544
+parallel bound 5 4 846673/856128
+parallel bound 6 5 11417701283/11450160000
+parallel bound 7 6 3163954571107/3166155067392
+parallel bound 8 7 4016104569218550659/4016741869146359808
+parallel bound 9 8 111757273165956344643805/111760898227873446346752
+parallel bound 10 9 303249011175065545685095640363/303250638480077885990400000000
+parallel bound 11 10 58960148661347677529716778009749915/58960173076832326119790941499293696
+parallel bound 12 11 239163953304314232748869505235763651213253/239163908008320380910939681357079072210944
+control rejected: parallel bound in rank six at c=2 and rank twelve at c=11

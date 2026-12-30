@@ -1,0 +1,3 @@
+example [1, 22, 58, 24, 0] 130 105 25
+order 0..40, r=-2..m, cases 943
+controls on r=0..m: 861 shifted failures 821 omitted failures 821

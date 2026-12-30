@@ -1,0 +1,28 @@
+analytic endpoint comparisons passed
+printed exponent lists agree with input
+assigned exponents verified for 49 multipliers with 50 shifts
+k = 50 P = 5397346292805549782720214077673687806275517530364350655459511599582614290 r = 42
+all differences 1 through 49 pass; log floor and bit upper floor: 10491 10491
+rejected: nonpower at 25
+failures after increment: 24
+rejected: nonpower at 1
+rejected: missing entry
+rejected: oversize step
+rejected: inadmissible
+assigned exponents verified for 35 multipliers with 36 shifts
+k = 36 P = 31610054640417607788145206291543662493274686990 r = 30
+all differences 1 through 35 pass; log floor and bit upper floor: 47652 47653
+rejected: nonpower at 19
+failures after increment: 16
+rejected: nonpower at 1
+rejected: missing entry
+rejected: oversize step
+rejected: inadmissible
+k = 3438 ceiling in ten-thousandths: 104888
+rejected: fixed diameter
+k = 197454 ceiling in ten-thousandths: 149006
+rejected: fixed diameter
+k = 10995550 ceiling in ten-thousandths: 191772
+rejected: fixed diameter
+k = 607150000 ceiling in ten-thousandths: 233896
+rejected: fixed diameter

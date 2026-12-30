@@ -1,0 +1,11 @@
+d family bases good minimal tightened-failures
+4 P 70 16 256 50
+4 Q 70 36 400 18
+4 V 65 64 554 0
+5 P 252 32 1024 180
+5 Q 252 120 2120 42
+5 V 130 128 2216 30
+6 P 924 64 4096 602
+6 Q 924 420 11440 90
+6 V 260 256 8864 152
+Axiom rejection and tightened-bound controls passed in each rank.

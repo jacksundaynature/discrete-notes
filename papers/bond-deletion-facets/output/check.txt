@@ -1,0 +1,10 @@
+copies 2 zero 0 vertices 22 facets 36 by sign (12, 12, 12)
+copies 2 zero 1 vertices 23 facets 40 by sign (0, 28, 12)
+copies 3 zero 0 vertices 73 facets 270 by sign (108, 66, 96)
+copies 3 zero 1 vertices 74 facets 162 by sign (0, 66, 96)
+zero 0 roots 28 no bridge 120 one bridge 195 corrections needed 182
+zero 1 roots 28 no bridge 120 one bridge 195 corrections needed 182
+triangles zero 0 wrong-sign separating values [-2, 0, 0, 2]
+controls zero 0 lost cycle bond, spurious path cut, two-row facets 20 witness missing
+triangles zero 1 wrong-sign separating values [-2, 0, 0, 2]
+controls zero 1 lost cycle bond, spurious path cut, two-row facets 32 witness missing

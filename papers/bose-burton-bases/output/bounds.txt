@@ -1,0 +1,65 @@
+extension 4 2 margin x 10000 floor 9393
+extension 5 2 margin x 10000 floor 6705
+extension 5 3 margin x 10000 floor 9532
+extension 6 2 margin x 10000 floor 4329
+extension 6 3 margin x 10000 floor 8232
+extension 6 4 margin x 10000 floor 9705
+extension 7 2 margin x 10000 floor 1707
+extension 7 3 margin x 10000 floor 7217
+extension 7 4 margin x 10000 floor 9019
+extension 7 5 margin x 10000 floor 9823
+extension 8 2 margin x 10000 floor 236
+extension 8 3 margin x 10000 floor 6301
+extension 8 4 margin x 10000 floor 8502
+extension 8 5 margin x 10000 floor 9445
+extension 8 6 margin x 10000 floor 9895
+Fourier 8 loss ratio x 1000000 floor 717056
+Fourier 9 loss ratio x 1000000 floor 492655
+Fourier 10 loss ratio x 1000000 floor 341878
+Fourier 11 loss ratio x 1000000 floor 239493
+Fourier 12 loss ratio x 1000000 floor 168861
+Fourier 13 loss ratio x 1000000 floor 119509
+Fourier 14 loss ratio x 1000000 floor 84738
+Fourier 15 loss ratio x 1000000 floor 60125
+Fourier 16 loss ratio x 1000000 floor 42661
+Fourier 17 loss ratio x 1000000 floor 30260
+Fourier 18 loss ratio x 1000000 floor 21454
+Fourier 19 loss ratio x 1000000 floor 15204
+Fourier 20 loss ratio x 1000000 floor 10771
+Fourier 21 loss ratio x 1000000 floor 7628
+Fourier 22 loss ratio x 1000000 floor 5401
+Fourier 23 loss ratio x 1000000 floor 3823
+Fourier 24 loss ratio x 1000000 floor 2707
+Fourier 25 loss ratio x 1000000 floor 1916
+Fourier 26 loss ratio x 1000000 floor 1357
+Fourier 27 loss ratio x 1000000 floor 961
+Fourier 28 loss ratio x 1000000 floor 680
+Fourier 29 loss ratio x 1000000 floor 482
+Fourier 30 loss ratio x 1000000 floor 341
+Fourier 31 loss ratio x 1000000 floor 242
+Fourier 32 loss ratio x 1000000 floor 171
+Fourier 33 loss ratio x 1000000 floor 121
+Fourier 34 loss ratio x 1000000 floor 86
+Fourier 35 loss ratio x 1000000 floor 61
+Fourier 36 loss ratio x 1000000 floor 43
+Fourier 37 loss ratio x 1000000 floor 30
+Fourier 38 loss ratio x 1000000 floor 21
+Fourier 39 loss ratio x 1000000 floor 15
+Fourier 40 loss ratio x 1000000 floor 11
+Fourier 41 loss ratio x 1000000 floor 7
+Fourier 42 loss ratio x 1000000 floor 5
+Fourier 43 loss ratio x 1000000 floor 3
+Fourier 44 loss ratio x 1000000 floor 2
+Fourier 45 loss ratio x 1000000 floor 2
+Fourier 46 loss ratio x 1000000 floor 1
+Fourier 47 loss ratio x 1000000 floor 1
+Fourier 48 loss ratio x 1000000 floor 0
+Fourier 49 loss ratio x 1000000 floor 0
+Fourier 50 loss ratio x 1000000 floor 0
+tail at 51, ratio x 1000000 floor 692225
+Fourier 7,3 loss ratio 1709957538302/1638667647855
+control rejected: old inner estimate, term/bound 9664025/5013504
+control rejected unrefined 8,2 margin x 10000 truncated -1084
+control rejected extension 9,2 margin x 10000 truncated -4269
+control rejected Fourier 9,2 margin x 10000 truncated -45637
+control rejected Fourier 6,3 margin x 10000 truncated -4486

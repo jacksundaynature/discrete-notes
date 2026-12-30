@@ -1,0 +1,6 @@
+Example
+Submodularity: 55 monotonicity: 18
+Nonrectangle coefficients all zero. Sum of slacks: -1
+Uniform control
+Submodularity: 55 monotonicity: 18
+Nonrectangle coefficients all zero. Sum of slacks: 16

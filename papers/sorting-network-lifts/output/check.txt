@@ -1,0 +1,23 @@
+rejected perturbed protocol coefficient - failed affine section
+rejected unsorted output - failed affine section
+rejected empty strict interval - infeasible
+rejected duplicate upper bound defines a facet on two wires - implied
+rejected deletable implies inactive - active
+rejected all inactive upper bounds disappear on three wires - fourth upper facet survives
+n = 2 max q = 6 sorters = 6
+ q = 1 strict dimension = False strict size = False count = 1
+ q = 2 strict dimension = True strict size = True count = 1
+ q = 3 strict dimension = True strict size = True count = 1
+ q = 4 strict dimension = True strict size = True count = 1
+ q = 5 strict dimension = True strict size = True count = 1
+ q = 6 strict dimension = True strict size = True count = 1
+n = 3 max q = 6 sorters = 732
+ q = 3 strict dimension = False strict size = False count = 6
+ q = 4 strict dimension = True strict size = True count = 36
+ q = 5 strict dimension = True strict size = True count = 150
+ q = 6 strict dimension = True strict size = True count = 540
+n = 4 max q = 6 sorters = 912
+ q = 5 strict dimension = False strict size = False count = 12
+ q = 6 strict dimension = False strict size = False count = 696
+ q = 6 strict dimension = True strict size = False count = 24
+ q = 6 strict dimension = True strict size = True count = 180

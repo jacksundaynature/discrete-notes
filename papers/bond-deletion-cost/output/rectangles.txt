@@ -1,0 +1,2 @@
+n=5: 9 matching/split counts, no cover with 8 rectangles
+n=6: 15 matching/split counts, no cover with 11 rectangles

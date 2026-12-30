@@ -1,0 +1,7 @@
+Symbolic checks passed for quartics, normalization, moment, derivative and endpoints
+26 strict rational witnesses checked, R = 0.74 to 0.99 in steps of 0.01
+Both boundary witnesses passed weak checks and failed strict checks
+Rejected three perturbations and two signed laws
+t=1/2 kappa=3/2 V=0.667242152 irreducible coefficients [87975, -142072150, 668462167, -1237494312, 1127645824, -506373120, 89731072]
+t=1/2 kappa=2 V=0.726255879 irreducible coefficients [98875, -73824030, 345341355, -642400008, 592968512, -271538688, 49352704]
+t=1/2 kappa=3 V=0.789626515 irreducible coefficients [22113063, -1461878806, 6489504343, -11813656872, 10793374912, -4927099392, 897642496]
