@@ -1,5 +1,98 @@
 [
  {
+  "report": "AMR-2026-428",
+  "title": "Explicit cutoffs for the 100 most biased three-way prime number races",
+  "status": "partial result",
+  "arxiv": [
+   "2407.03530"
+  ],
+  "result": "[2407.03530v1](https://arxiv.org/abs/2407.03530v1). Under GRH and the linear independence hypothesis, the 100 most biased three-way prime number races, counted as ordered triples, occur at reduced moduli at most 420, with only 41 reduced moduli above 120 remaining possible. The 100 largest distinct densities occur only at reduced moduli below 7,000,000,000. This is a partial answer to a question of Nathan Ng. The global list and its order remain open. [Gallego](https://doi.org/10.5281/zenodo.24734917) gave rankings from Monte Carlo estimates, with two additional hypotheses for exhaustiveness.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/most-biased-three-way-races/",
+  "source": "papers/most-biased-three-way-races/paper.md"
+ },
+ {
+  "report": "AMR-2026-427",
+  "title": "Minimum distance multiplicity in maximum planar sets with few distances",
+  "status": "partial result",
+  "arxiv": [
+   "2509.00880",
+   "2612.12529"
+  ],
+  "result": "[2509.00880v1](https://arxiv.org/abs/2509.00880v1). Bao and Yu conjecture that every distance in a maximum planar m-distance set occurs at least three times. The report proves this for 3 ≤ m ≤ 8 from published classifications, and for infinitely many m without them. Assuming the eight-distance classification of a later manuscript it also holds for m = 9. A sharp deletion bound is proved inside regular lattice hexagons. The general planar conjecture remains open. The case of nine distances is stated conditionally on the eight-distance classification of [Amit and Claude](https://hexagonmath.org/pdf/2612.12529v1#page=1), whose computation was not rerun.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/minimum-multiplicity-few-distances/",
+  "source": "papers/minimum-multiplicity-few-distances/paper.md"
+ },
+ {
+  "report": "AMR-2026-426",
+  "title": "Comparing maximal sum-free counts in ternary spaces with a fixed elementary 7-factor",
+  "status": "partial result",
+  "arxiv": [
+   "2506.17401",
+   "2108.04615",
+   "1811.05811"
+  ],
+  "result": "[2506.17401v2](https://arxiv.org/abs/2506.17401v2). For G = 𝔽₃ᵏ ⊕ 𝔽₇ʳ with fixed r, the report finds the asymptotic numbers of maximal sum-free sets under the ordinary and the distinct-entry definitions. Their ratio tends to 3/2 as k grows. This gives a strict comparison in these families, part of a question of Hassler and Treglown. The question for general finite abelian groups remains open here. The ordinary leading term for r = 0 is known from [Hassler and Treglown](https://arxiv.org/abs/2108.04615) (Theorem 1.3). [Liu and Sharifzadeh](https://arxiv.org/abs/1811.05811) give the exponential scale, which does not determine the ratio.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/ternary-maximal-sum-free-counts/",
+  "source": "papers/ternary-maximal-sum-free-counts/paper.md"
+ },
+ {
+  "report": "AMR-2026-425",
+  "title": "Maximum Sidon subsets of multinomial coefficients of orders 17 and 18",
+  "status": "answered",
+  "arxiv": [
+   "2608.02667"
+  ],
+  "result": "[2608.02667v2](https://arxiv.org/abs/2608.02667v2). The largest Sidon subsets of the distinct multinomial coefficients of orders 17 and 18 have sizes 96 and 119. This answers Huber’s Question 14.3 at order 17 and computes the next value. Zeng had already shown s(17) ≥ 96; the upper bound and the order-18 value are the additions here. The order-18 witness gives s(n) ≥ n + 101 for n ≥ 18. Xiaojian Zeng’s [96-element certificate](https://github.com/ArtificialZeng/AI-Has-Taste/blob/2537a78914f784a42b3f6ff3677d93ba0f31e97e/pdfs/smallmac_2/SM2-P58_A_96_element_Sidon_subset_of_the_seventeenth_multinomial_coefficient_layer.pdf) established s(17) ≥ 96 before this report and left optimality open.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/sidon-multinomial-coefficients/",
+  "source": "papers/sidon-multinomial-coefficients/paper.md"
+ },
+ {
+  "report": "AMR-2026-424",
+  "title": "Exact planar flatness constants for a density-one set of interior point bounds",
+  "status": "partial result",
+  "arxiv": [
+   "2604.27260"
+  ],
+  "result": "[2604.27260v2](https://arxiv.org/abs/2604.27260v2). There are constants C and N₀ such that Flt(2,k) = 2N/3 whenever N ≥ N₀ and J(N) ≤ k < J(N+1) − C, where J(N) = ⌊(N² − 3N + 5)/6⌋, with all maximizers described. This gives rational flatness constants for all but O(√X) budgets k ≤ X, a partial answer to a question of Averkov, Codenotti, Freyer and Huang. Rationality for every positive budget remains open. The area theorem with its equality case, on which the proof relies, is from [Averkov, Codenotti, Freyer and Huang](https://arxiv.org/abs/2604.27260v2), who ask the question. No earlier matching result was found in the material searched.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/planar-flatness-interior-points/",
+  "source": "papers/planar-flatness-interior-points/paper.md"
+ },
+ {
+  "report": "AMR-2026-423",
+  "title": "Clusters of maximal points in canonical models of pretransitive GL",
+  "status": "answered",
+  "arxiv": [
+   "2407.08465"
+  ],
+  "result": "[2407.08465v5](https://arxiv.org/abs/2407.08465v5). Dvorkin asks whether all clusters of maximal points in the canonical models of extensions of a pretransitive GL logic are irreflexive singletons. This holds for global maximality for every n ≥ 1. For maximality among the successors satisfying a formula it holds for n = 1 and fails for every n ≥ 2, with clusters of every finite size at least two. Extraction of an induced countermodel with a freely chosen root remains open in general. The global assertion also follows quickly from results in [Dvorkin’s paper](https://arxiv.org/abs/2407.08465v5) (Proposition 3.6, Corollaries 3.2 and 6.1).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/maximal-clusters-pretransitive-gl/",
+  "source": "papers/maximal-clusters-pretransitive-gl/paper.md"
+ },
+ {
+  "report": "AMR-2026-422",
+  "title": "Equilateral lattice polygons at the largest prime factor",
+  "status": "partial result",
+  "arxiv": [
+   "2512.07839",
+   "2503.01911",
+   "2611.25516"
+  ],
+  "result": "[2512.07839v1](https://arxiv.org/abs/2512.07839v1). For every positive squarefree m ≡ 3 (mod 4) with largest prime factor 29, the lattice ℤ × √m ℤ contains a strictly convex equilateral 29-gon, and 29 is the least odd size. This settles Mahabaduge’s Open Problems 2 and 3 at the prime 29 for all 128 parameters. The three-vector construction is classified for every odd prime. The general threshold for primes at least 31 remains open. [Iino and Sakiyama](https://arxiv.org/abs/2503.01911) cover largest primes below 29. [Mahabaduge](https://arxiv.org/abs/2512.07839) and [Misawa, Sawa and Špiranec](https://arxiv.org/abs/2611.25516) give eventual existence without the threshold at 29.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/equilateral-polygons-prime-threshold/",
+  "source": "papers/equilateral-polygons-prime-threshold/paper.md"
+ },
+ {
+  "report": "AMR-2026-421",
+  "title": "Near-maximum sum-free sets outside every maximum set in finite vector spaces",
+  "status": "answered",
+  "arxiv": [
+   "2512.22835"
+  ],
+  "result": "[2512.22835v1](https://arxiv.org/abs/2512.22835v1). For primes p = st + 1 > 32s³ with s = k + ℓ, the report gives the maximum size of a (k,ℓ)-sum-free set in 𝔽ₚⁿ and studies sets outside every maximum set. The least deficit is 1 in dimension one, k − 1 in dimension at least two when ℓ = 1, and at least pⁿ⁻¹/s when ℓ ≥ 2. This answers Problem VI.2 of Wei, Zhang and Ge: uniformly in dimension at least two the triples sought are exactly (k,1,k), while in dimension one every admissible triple works. The exact deficit for ℓ ≥ 2 in higher dimensions remains open. The cyclic maximum and the ordinary sum-free case are established background. For (2,1) the source itself supplies the deficit-one case ([Hamidoune and Plagne](https://www.cmls.polytechnique.fr/perso/plagne.alain/2004-079-001-08.pdf) give related earlier theorems).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/near-maximum-sum-free-sets/",
+  "source": "papers/near-maximum-sum-free-sets/paper.md"
+ },
+ {
   "report": "AMR-2026-420",
   "title": "Regularity of squarefree powers on wheels via Betti numbers of graph joins",
   "status": "answered",
