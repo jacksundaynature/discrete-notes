@@ -1,0 +1,6 @@
+endpoint numerators over 12: -18 -12 -9 -8 -6 -3 0 3 6 8 9 12 18
+tested, feasible, strictly feasible: 4826809 1114471 1023879
+quarter grid strict and two-positive counterexamples: 107163 2442
+exceptions, minimum outside exceptions: 7 1
+violations allowing a negative first gain and two positive gains: 10286
+floor violations among feasible nonexceptions: 1061056

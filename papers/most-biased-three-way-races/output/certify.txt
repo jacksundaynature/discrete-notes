@@ -1,0 +1,4 @@
+Witness ratio 59 upper variance in millionths 50591142
+Witness ratio 71 upper variance in millionths 50118906
+Remaining above 120 [123, 124, 128, 129, 132, 135, 136, 140, 141, 144, 147, 148, 152, 156, 160, 164, 165, 168, 172, 176, 180, 184, 192, 195, 196, 200, 204, 216, 220, 228, 240, 252, 260, 264, 276, 280, 300, 312, 336, 360, 420]
+Stronger elimination and adverse variance controls rejected

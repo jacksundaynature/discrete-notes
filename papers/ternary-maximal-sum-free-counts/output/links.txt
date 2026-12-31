@@ -1,0 +1,18 @@
+rejected ordinary rules in distinct count
+rejected omit the nonzero distinct pair
+rejected only largest ordinary sets
+normalized labels 1012120 1021210 1102102 1110022 1111111 1201201 1220011
+rejected all normalized labels constant
+ordinary triangle links 4
+rejected translations suffice for every label
+distinct triangle links 10
+seed (1,) maximal words 234 with six equal 3
+seed (0, 1) maximal words 225 with six equal 3
+seed (1, 2) maximal words 132 with six equal 0
+[3, 3] ordinary trials, maximal, unique maximal 48 0 0
+rejected every transversal maximal
+[3, 3] distinct trials, maximal, unique maximal 72 0 0
+[3, 3, 3] ordinary trials, maximal, unique maximal 5616 1872 468
+[3, 3, 3] distinct trials, maximal, unique maximal 8424 1872 468
+[3, 3, 7] ordinary trials, maximal, unique maximal 34992 3744 3720
+[3, 3, 7] distinct trials, maximal, unique maximal 52488 4656 4632

@@ -1,0 +1,2 @@
+Integer models: 406
+At p-3 the reflected choice failed and the direct choice worked in every model.

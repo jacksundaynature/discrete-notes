@@ -1,0 +1,21 @@
+3 0 1
+4 1 1
+5 2 2
+6 3 4
+7 5 5
+8 7 7
+9 9 10
+10 12 12
+11 15 15
+12 18 19
+N min max above; triangles checked: 1062
+Rejected closed counts in all cases and translation invariance at N=9.
+Rejected the zero-error transition at p=1: 10 < 12
+1 3 36 -16
+2 12 468 -16
+5 75 17100 -88
+10 300 270900 -88
+20 1200 4323600 -178
+40 4800 69134400 -358
+80 19200 1105977600 -718
+p m twice_area twice_discrepancy above; tilted triangles checked: 80

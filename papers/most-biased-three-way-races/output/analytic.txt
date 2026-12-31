@@ -1,0 +1,25 @@
+Bessel energy 0.649193445
+block 1320 bound (3): 0.4716
+block 1680 bound (3): 0.4074
+block 2040 bound (3): 0.3663
+block 2520 bound (3): 0.3481
+block 3360 bound (3): 0.3296
+block 4999 bound (3): 0.298
+block 1000-1320 bound (4), r in [1,2]: 0.4261
+hand bound for 1000-1320: delta < 0.4435
+R<=32 or R>=128 a>=0.2458 M<=0.013429 d<=0.3658
+  bound 0.2989
+R=64, q!=9240 a>=0.3229 M<=0.0045764 d<=0.4402
+  bound 0.2991
+q=9240 a>=0.4136 M<=0.0052801 d<=0.4887
+  bound 0.2966
+R<=512 a>=0.4795 M<=2.2837e-09 d<=0.0026
+  density below 0.170977558
+R=1024, w<=9 a>=0.4796 M<=2.1786e-09 d<=0.0051
+  density below 0.171422233
+R=1024, w>=10 a>=0.4802 M<=1.1865e-09 d<=0.0038
+  density below 0.171042783
+R>=2048 a>=0.4810 M<=5.7087e-10 d<=0.0053
+  density below 0.171210412
+largest 0.171422233
+analytic checks done

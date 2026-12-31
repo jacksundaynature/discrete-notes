@@ -1,0 +1,5 @@
+p k ell labelled-supports survivors: 13 3 1 2860 12
+p k ell labelled-supports survivors: 11 3 2 495 0
+p k ell labelled-supports survivors: 19 4 2 15504 0
+p k ell labelled-supports survivors: 17 5 3 2040 0
+Rank partitions: 350   Failed naive partitions for s=4: 25

@@ -1,0 +1,5 @@
+above the three-direction bound: 97
+three directions at 29: 16
+87 203 319 435 551 667 1015 1479 1595 2639 3335 5423 5655 11571 17255 20735
+negative controls: (29, 3234846615) and (5, 3) excluded
+all odd primes through 199: constructions and small cofactors checked

@@ -1,0 +1,11 @@
+k h assignments failures(n=1,2,3,4)
+2 0 32 0 0 0 0
+2 1 128 32 0 0 0
+2 2 512 224 0 0 0
+3 0 128 0 0 0 0
+3 1 1024 288 0 0 0
+3 2 8192 3168 0 0 0
+4 0 512 0 0 0 0
+4 1 8192 1792 0 0 0
+4 2 131072 34048 0 0 0
+Detected failures: isolated limits, n=1, missing shortcut

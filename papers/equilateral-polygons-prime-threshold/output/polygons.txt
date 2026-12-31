@@ -1,0 +1,5 @@
+parameters: 128 range: 87 to 3234846615
+largest side: 209506579465457859502
+strict supporting inequalities: 100224
+negative at both 19 and 23: 11 in 13 cases, 12 in 19
+rejected: 2 coverage errors and 128 each of norm, count, closure, support
