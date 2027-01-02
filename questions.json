@@ -1,5 +1,17 @@
 [
  {
+  "report": "AMR-2026-436",
+  "title": "Longest-edge bisection near the path tetrahedron: exact region and number of shapes",
+  "status": "answered",
+  "arxiv": [
+   "2512.07315",
+   "2611.12642"
+  ],
+  "result": "[2512.07315v1](https://arxiv.org/abs/2512.07315v1). Longest-edge bisection cuts a tetrahedron through the midpoint of its longest edge and the opposite edge, and repeats this on the pieces. Michaud and Korotov conjectured that five one-parameter families of tetrahedra near the path tetrahedron produce only finitely many shapes (similarity classes), and could not prove it. The report proves this in the whole conjectured ranges. The numbers of shapes are 20, 20, 20, 20 and 7; the larger numbers printed with the conjecture count some shapes twice, as [Padrón, Trujillo-Pino and Suárez](https://arxiv.org/abs/2611.12642) had already shown, together with the computed values 20 and 7. The proof describes exactly, by linear inequalities, the region around the path tetrahedron in which the process cuts the same edges as for the path tetrahedron itself. In this region the number of shapes is determined by a symmetry group and is 36, 20, 12, 8, 7 or 3; the generic value is 36. A consequence is a condition on the six edge lengths under which a tetrahedron produces at most 37 shapes; apart from boundary cases it contains the nearly equilateral tetrahedra, for which this bound was known. For small parameters the finiteness in the five families also follows from that known theorem.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/longest-edge-bisection-path-tetrahedron/",
+  "source": "papers/longest-edge-bisection-path-tetrahedron/paper.md"
+ },
+ {
   "report": "AMR-2026-435",
   "title": "Cubic Halin graphs are 2-tone 6-colourable",
   "status": "answered",
