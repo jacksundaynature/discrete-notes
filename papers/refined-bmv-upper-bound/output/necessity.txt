@@ -1,0 +1,16 @@
+3 3 words not admissible, all with exact ratio > 1: 0
+3 4 words not admissible, all with exact ratio > 1: 0
+3 5 words not admissible, all with exact ratio > 1: 0
+3 6 words not admissible, all with exact ratio > 1: 0
+3 7 words not admissible, all with exact ratio > 1: 7
+4 4 words not admissible, all with exact ratio > 1: 0
+4 5 words not admissible, all with exact ratio > 1: 7
+4 6 words not admissible, all with exact ratio > 1: 7
+4 7 words not admissible, all with exact ratio > 1: 17
+5 5 words not admissible, all with exact ratio > 1: 7
+5 6 words not admissible, all with exact ratio > 1: 31
+5 7 words not admissible, all with exact ratio > 1: 75
+6 6 words not admissible, all with exact ratio > 1: 35
+6 7 words not admissible, all with exact ratio > 1: 187
+7 7 words not admissible, all with exact ratio > 1: 237
+total 610

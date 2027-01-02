@@ -1,0 +1,9 @@
+word traces checked for the five pairs: 20100
+(3, 3) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9736
+(3, 4) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729
+(3, 5) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729
+(3, 6) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729
+(4, 4) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729
+(3, 7) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729  (control)
+(4, 5) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729  (control)
+(5, 5) largest Re tr W / tr(A^n B^m) with K >= 2: 0.9729  (control)
