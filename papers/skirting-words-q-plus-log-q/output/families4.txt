@@ -1,0 +1,14 @@
+r=4: 1 partitions: 4 families, at most 8 points
+r=4: 2 partitions: 326 families, at most 16 points
+r=4: 3 partitions: 187869 families, at most 24 points
+r=4: 4 partitions: 27924 families, at most 16 points
+r=4: 5 partitions: 8851 families, at most 12 points
+r=4: 6 partitions: 845 families, at most 12 points
+r=4: 7 partitions: 21 families, at most 8 points
+r=4: 8 partitions: 1 families, at most 6 points
+  012 345 ;  013 245 ;  023 145 ;  123 045 ;  014 235 ;  124 035 ;  134 025 ;  234 015 ;
+r=4: 9 partitions: 1 families, at most 6 points
+  012 345 ;  013 245 ;  023 145 ;  123 045 ;  014 235 ;  024 135 ;  034 125 ;  134 025 ;  234 015 ;
+r=4: 10 partitions: 1 families, at most 6 points
+  012 345 ;  013 245 ;  023 145 ;  123 045 ;  014 235 ;  024 135 ;  124 035 ;  034 125 ;  134 025 ;  234 015 ;
+r=4: 11 partitions: 0 families, at most 0 points

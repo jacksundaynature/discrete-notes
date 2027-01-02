@@ -1,0 +1,22 @@
+q= 3 g=4 words= 5  dynamic programme: ok  all words tested: ok
+q= 4 g=5 words= 7  dynamic programme: ok  all words tested: ok
+q= 5 g=6 words= 9  dynamic programme: ok  all words tested: ok
+q= 6 g=6 words=10  dynamic programme: ok  all words tested: ok
+q= 7 g=6 words=11  dynamic programme: ok  all words tested: ok
+q= 8 g=6 words=12  dynamic programme: ok  all words tested: ok
+q= 9 g=6 words=13  dynamic programme: ok  -
+q=10 g=6 words=14  dynamic programme: ok  -
+q=11 g=7 words=16  dynamic programme: ok  -
+q=12 g=7 words=17  dynamic programme: ok  -
+q=13 g=7 words=18  dynamic programme: ok  -
+q=14 g=7 words=19  dynamic programme: ok  -
+q=15 g=7 words=20  dynamic programme: ok  -
+q= 5, 8 words: dynamic programme: ok  all words tested: ok
+  00111
+  22000
+  00022
+  11100
+  11211
+  22122
+  33333
+  44444

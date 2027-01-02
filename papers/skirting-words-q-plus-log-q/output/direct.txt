@@ -1,0 +1,9 @@
+r=2, 5 points, 15 partitions, 1 first partitions: there is a family of 3 partitions
+r=2, 6 points, 45 partitions, 1 first partitions: there is no family of 4 partitions
+r=2, 7 points, 105 partitions, 1 first partitions: there is no family of 4 partitions
+r=3, 8 points, 980 partitions, 2 first partitions: there is a family of 5 partitions
+r=3, 9 points, 2520 partitions, 2 first partitions: there is no family of 6 partitions
+r=3, 10 points, 5670 partitions, 2 first partitions: there is no family of 6 partitions
+r=3, 11 points, 11550 partitions, 2 first partitions: there is no family of 6 partitions
+r=3, 12 points, 21780 partitions, 2 first partitions: there is no family of 6 partitions
+r=3, 13 points, 38610 partitions, 2 first partitions: there is no family of 6 partitions

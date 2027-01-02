@@ -1,0 +1,6 @@
+r=4, 10 points: 22575 partitions, 217 types of pairs
+largest family (search stopped at 11): 10 partitions
+r=4, 11 points: 63525 partitions, 272 types of pairs
+largest family (search stopped at 11): 10 partitions
+r=4, 12 points: 158235 partitions, 303 types of pairs
+largest family (search stopped at 11): 10 partitions
