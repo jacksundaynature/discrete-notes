@@ -1,0 +1,11 @@
+s=2 p=12 9 7 4 4 1 1 1 1 LPT 59 OPT 40 ratio 1.4750 3OPT-2LPT 2 schedule (machine:start:p) 1:0:12 1:16:1 1:21:4 1:29:7 2:2:1 2:7:1 2:12:9 2:25:4 2:33:1
+s=2 p=17 14 7 4 4 1 1 1 1 1 1 LPT 74 OPT 50 ratio 1.4800 3OPT-2LPT 2 schedule (machine:start:p) 1:0:17 1:21:1 1:26:1 1:31:4 1:39:7 2:2:1 2:7:1 2:12:1 2:17:14 2:35:4 2:43:1
+s=3 p=25 20 7 2 2 2 1 1 LPT 85 OPT 57 ratio 1.4912 3OPT-2LPT 1 schedule (machine:start:p) 1:0:25 1:31:20 2:3:2 2:11:1 2:18:1 2:25:7 2:38:2 2:46:2
+s=3 p=31 26 7 2 1 1 1 1 1 1 LPT 103 OPT 69 ratio 1.4928 3OPT-2LPT 1 schedule (machine:start:p) 1:0:31 1:37:26 2:3:1 2:10:1 2:17:1 2:24:1 2:31:7 2:44:2 2:52:1 2:59:1
+s=4 p=32 25 9 3 2 1 1 1 LPT 109 OPT 73 ratio 1.4932 3OPT-2LPT 1 schedule (machine:start:p) 1:0:32 1:40:25 2:4:2 2:14:1 2:23:1 2:32:9 2:49:3 2:60:1
+s=4 p=50 43 10 3 3 3 3 2 2 2 1 LPT 163 OPT 109 ratio 1.4954 3OPT-2LPT 1 schedule (machine:start:p) 1:0:50 1:58:43 2:4:3 2:15:3 2:26:3 2:37:3 2:48:10 2:66:2 2:76:2 2:86:2 2:96:1
+s=6 p=45 34 13 2 1 1 1 1 LPT 154 OPT 103 ratio 1.4951 3OPT-2LPT 1 schedule (machine:start:p) 1:0:45 1:57:34 2:6:1 2:19:1 2:32:1 2:45:13 2:70:2 2:84:1
+s=8 p=72 57 20 7 7 6 5 4 LPT 241 OPT 161 ratio 1.4969 3OPT-2LPT 1 schedule (machine:start:p) 1:0:72 1:88:57 2:8:7 2:31:5 2:52:4 2:72:20 2:108:7 2:131:6
+s=12 p=91 68 34 11 11 6 1 LPT 310 OPT 207 ratio 1.4976 3OPT-2LPT 1 schedule (machine:start:p) 1:0:91 1:115:68 2:12:11 2:47:11 2:82:34 2:140:6 2:170:1
+s=20 p=129 90 54 19 13 13 LPT 448 OPT 299 ratio 1.4983 3OPT-2LPT 1 schedule (machine:start:p) 1:0:129 1:169:90 2:20:13 2:73:13 2:126:54 2:220:19
+s=10 p=51 32 28 9 1 1 LPT 200 OPT 144 ratio 1.3889 3OPT-2LPT 32 schedule (machine:start:p) 1:0:51 1:71:32 1:123:1 2:10:9 2:43:28 2:91:1

@@ -1,0 +1,5 @@
+A. max number of orthogonal sign vectors in R^N, N=1..8: [1, 2, 1, 4, 1, 2, 1, 8]
+   h(d), d=1..8: [1, 2, 4, 4, 8, 8, 8, 8]
+B. h(d), d=1..24: [1, 2, 4, 4, 8, 8, 8, 8, 12, 12, 12, 12, 16, 16, 16, 16, 20, 20, 20, 20, 24, 24, 24, 24] identity verified on 5 random integer matrices for each d
+C. d=5: (support size, minimal supports containing (1,..,1), those with equal weights): [(1, 0, 0), (2, 0, 0), (3, 0, 0), (4, 0, 0), (5, 0, 0), (6, 0, 0), (7, 0, 0), (8, 5, 5)]
+D. cyclic permutation matrix, d=3: the four sign matrices of h(3)=4 give average 0

@@ -1,0 +1,3 @@
+(s, N, pmax) = (2 4 7): both programs agree on all 329 instances
+(s, N, pmax) = (3 4 7): both programs agree on all 329 instances
+(s, N, pmax) = (4 3 13): both programs agree on all 559 instances

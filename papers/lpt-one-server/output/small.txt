@@ -1,0 +1,5 @@
+s=1 n<=6 p<=10: 8007 instances, violations 0, exceptional 0, largest ratio 8/6 at 2 1 1, least 3OPT-2LPT 2 at 2 1 1
+s=2 n<=7 p<=12: 50387 instances, violations 0, exceptional 0, largest ratio 39/27 at 12 9 2 1 1 1, least 3OPT-2LPT 3 at 12 9 2 1 1 1
+s=3 n<=5 p<=18: 33648 instances, violations 0, exceptional 10, largest ratio 52/36 at 16 11 6 2 1, least 3OPT-2LPT 4 at 16 11 6 2 1
+s=4 n<=5 p<=14: 11627 instances, violations 0, exceptional 50, largest ratio 61/43 at 14 13 8 2 1, least 3OPT-2LPT 6 at 14 8 4 2
+s=5 n<=4 p<=24: 20474 instances, violations 0, exceptional 86, largest ratio 63/44 at 19 10 5 4, least 3OPT-2LPT 6 at 19 10 5 4

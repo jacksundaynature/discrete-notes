@@ -1,0 +1,21 @@
+X* d=3 N=3 best residual 1.1e-01
+X* d=3 N=4 best residual 2.6e-01
+X* d=4 N=4 best residual 5.9e-12
+X* d=5 N=5 best residual 8.6e-02
+X* d=5 N=8 best residual 5.5e-02
+cyclic d=3 N=3 best residual 5.8e-01
+cyclic d=3 N=4 best residual 4.7e-16
+cyclic d=3 N=5 best residual 1.2e-01
+cyclic d=3 N=6 best residual 6.3e-13
+cyclic d=3 N=7 best residual 2.2e-15
+cyclic d=4 N=4 best residual 1.8e-14
+cyclic d=5 N=5 best residual 5.5e-13
+cyclic d=6 N=6 best residual 7.8e-14
+cyclic d=7 N=7 best residual 1.7e-12
+random symmetric d=N=3 worst of 6: 4.5e-12
+random symmetric d=N=5 worst of 6: 3.0e-12
+random symmetric d=N=6 worst of 6: 1.9e-12
+random symmetric d=N=7 worst of 6: 8.0e-13
+random Gaussian X, d=N=3: solved 14 of 20; other residuals 5.7e-03 3.7e-02 1.3e-01 2.0e-01 3.3e-01 4.0e-01
+random Gaussian X, d=N=5: solved 20 of 20; other residuals 
+random Gaussian X, d=N=6: solved 20 of 20; other residuals 

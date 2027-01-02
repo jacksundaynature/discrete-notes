@@ -1,0 +1,13 @@
+d= 2: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d= 4: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d= 5: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d= 6: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d= 7: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d= 8: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d= 9: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d=10: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d=11: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d=12: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d=13: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+d=14: 33 matrices, d orthogonal conjugates average to (tr X/d) I, error < 1e-11: True
+cyclic permutation matrix d=3: N conjugates with sum 0 for N=4 and 6<=N<=30, error < 1e-11: True

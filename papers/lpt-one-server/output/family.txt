@@ -1,0 +1,1 @@
+348 pairs (s,r): LPT = 3r(2s+1)+4s and optimum = 2r(2s+1)+4s

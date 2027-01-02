@@ -1,0 +1,9 @@
+# CLA-020: review of AMR-2027-019
+
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-019](../papers/greedy-uniform-trees/paper.md). It is not the text of the report. The reviewer's own programs are not included. It repeats the end of Section 10 of the report.
+
+Verdict: no error in a statement or proof; gaps in the exposition and wording that claimed too much, corrected afterwards.
+
+One separate Anthropic Claude session reviewed the first draft on 2027-01-02. It was told that the draft might be wrong, and it worked without the web and without our programs. So the statements about the literature were not checked by it. It read every proof line by line and found no error in a statement or proof. With its own programs it searched all trees with 3 to 20 vertices and found Table 1 confirmed, each time with one best tree; it confirmed the two fractions for $`n=26`$ exactly, but it did not repeat the search for $`n\ge21`$, so the entries from 21 on, and the minimality at $`n=26`$, rest on our search alone. It reproduced Table 2, and it tested identity (2), Lemmas 1 and 2, inequality (4), and the exact inequalities behind Lemmas 4, 5, 7 and 8 on thousands of random trees, with centres next to each other and with every possible $`T_r`$. Lemma 5(b), 5(c) and Lemma 7 themselves concern trees that are too large for such tests.
+
+It reported gaps in the exposition and wording that claimed too much: the number of centres was stated without proof, $`a_n>0`$ was only quoted from [F], the last statement of Theorem 2 had an unnecessary hypothesis, and the gap between the best and the second best tree was not given. These points were corrected. The corrected text and the added passages (the remark after Lemma 3, the paragraph after Proposition 9, the gaps in Section 8) were not reviewed again. No human has checked anything.

@@ -1,0 +1,6 @@
+s=1: 0 instances with a short critical job (0 exceptional), 389891 with a long one, violations 0
+s=2: 174443 instances with a short critical job (0 exceptional), 217741 with a long one, violations 0
+s=3: 179447 instances with a short critical job (250 exceptional), 213044 with a long one, violations 0
+s=4: 183353 instances with a short critical job (475 exceptional), 211785 with a long one, violations 0
+s=7: 183938 instances with a short critical job (622 exceptional), 206382 with a long one, violations 0
+s=20: 190432 instances with a short critical job (1009 exceptional), 204866 with a long one, violations 0
