@@ -1,5 +1,18 @@
 [
  {
+  "report": "AMR-2026-429",
+  "title": "Which words in two positive semidefinite matrices are bounded by tr(AⁿBᵐ), and the exact range of the refined BMV upper bound",
+  "status": "theorem",
+  "arxiv": [
+   "2603.19927",
+   "2611.33774",
+   "2605.17782"
+  ],
+  "result": "[2603.19927v6](https://arxiv.org/abs/2603.19927v6). The refined Bessis–Moussa–Villani conjecture (Open Quantum Problem 40) asks whether the average of tr W over all words W with n letters A and m letters B is at most tr(AⁿBᵐ) for all positive semidefinite matrices A and B. For n, m ≥ 1 the report proves that this holds if and only if 1/n + 1/m ≥ 1/2, so for 3 ≤ n ≤ m exactly for (3,3), (3,4), (3,5), (3,6) and (4,4). Otherwise the ratio is unbounded already for 3 × 3 matrices. For n, m ≥ 2, equality holds only when A and B commute. The report also characterizes the single words, with any positive real exponents, whose trace is bounded in this way. For two blocks this shows that the condition s + t ≤ 3/2 of Ando, Hiai and Okubo is sharp, which Carlen and Lieb had left open. Known before: the sufficient condition for words ([Ando, Hiai and Okubo, 2000](https://files.ele-math.com/articles/mia-03-32.pdf)), the upper bound for n + m ≤ 8 ([Kumar and Meka](https://arxiv.org/abs/2611.33774)) and for min(n,m) ≤ 2 ([Dinh](https://arxiv.org/abs/2605.17782)), and its failure for n, m ≥ 5 ([Cha and Lee](https://arxiv.org/abs/2603.19927)). The lower bound in the conjecture is not treated.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/refined-bmv-upper-bound/",
+  "source": "papers/refined-bmv-upper-bound/paper.md"
+ },
+ {
   "report": "AMR-2026-428",
   "title": "Explicit cutoffs for the 100 most biased three-way prime number races",
   "status": "partial result",
