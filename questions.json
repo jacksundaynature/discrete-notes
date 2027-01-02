@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-435",
+  "title": "Cubic Halin graphs are 2-tone 6-colourable",
+  "status": "answered",
+  "arxiv": [
+   "2603.18674"
+  ],
+  "result": "[2603.18674v1](https://arxiv.org/abs/2603.18674v1). A cubic Halin graph is a plane tree whose inner vertices have degree 3, with the leaves joined in a cycle. In a 2-tone colouring every vertex gets two colours, adjacent vertices share no colour, and vertices at distance two do not have the same pair. Al Bazzal and Togni proved that seven colours suffice for every cubic Halin graph with at least 6 vertices, and conjectured that six suffice. The report proves the conjecture; since these graphs contain a triangle, the number is exactly 6. It also treats subdivisions, where new vertices of degree 2 are placed on the edges: a subdivision of a cubic Halin graph has a 2-tone colouring with six colours if and only if it does not contain K₄ minus an edge. The only exceptions are K₄, which needs 8 colours, and K₄ with exactly one subdivided edge, which needs 7. A colouring with six colours can be found in linear time.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/cubic-halin-graphs-two-tone/",
+  "source": "papers/cubic-halin-graphs-two-tone/paper.md"
+ },
+ {
   "report": "AMR-2026-434",
   "title": "The A-stable second-order multistep methods with prescribed damping and smallest error constant",
   "status": "answered",
