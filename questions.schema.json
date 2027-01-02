@@ -1,0 +1,173 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "questions.json with evidence (prototype 0.1)",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "report",
+   "title",
+   "status",
+   "arxiv",
+   "result",
+   "page",
+   "source",
+   "repo",
+   "evidence"
+  ],
+  "properties": {
+   "report": {
+    "type": "string",
+    "pattern": "^AMR-\\d{4}-\\d{3}$"
+   },
+   "title": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "arxiv": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "result": {
+    "type": "string"
+   },
+   "page": {
+    "type": "string"
+   },
+   "source": {
+    "type": "string"
+   },
+   "repo": {
+    "type": "string"
+   },
+   "evidence": {
+    "type": "object",
+    "required": [
+     "basis",
+     "lean",
+     "lean_theorems",
+     "lean_commit",
+     "claims",
+     "unverified_literature",
+     "depends_on",
+     "withdrawal",
+     "lean_theorem_count"
+    ],
+    "properties": {
+     "basis": {
+      "oneOf": [
+       {
+        "type": "array",
+        "items": {
+         "enum": [
+          "lean",
+          "lean_part",
+          "proof",
+          "computer_assisted",
+          "computation"
+         ]
+        }
+       },
+       {
+        "const": "unsorted"
+       }
+      ]
+     },
+     "lean": {
+      "enum": [
+       "main",
+       "partial",
+       "none"
+      ]
+     },
+     "lean_theorems": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "lean_commit": {
+      "oneOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "claims": {
+      "oneOf": [
+       {
+        "type": "object",
+        "propertyNames": {
+         "enum": [
+          "lean",
+          "lean_part",
+          "proof",
+          "computer_assisted",
+          "computation",
+          "numerical",
+          "literature",
+          "not_proved",
+          "unsorted"
+         ]
+        },
+        "additionalProperties": {
+         "type": "integer"
+        }
+       },
+       {
+        "const": "unsorted"
+       }
+      ]
+     },
+     "unverified_literature": {
+      "oneOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "const": "unsorted"
+       }
+      ]
+     },
+     "depends_on": {
+      "oneOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^AMR-\\d{4}-\\d{3}$"
+        }
+       },
+       {
+        "const": "unsorted"
+       }
+      ]
+     },
+     "withdrawal": {
+      "enum": [
+       "withdrawn",
+       "no_notice_found",
+       "unsorted"
+      ]
+     },
+     "lean_theorem_count": {
+      "type": "integer"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "additionalProperties": false
+ }
+}

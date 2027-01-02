@@ -1,0 +1,762 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "evidence.json (prototype 0.1)",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "schema",
+  "disclaimer",
+  "sources",
+  "reports"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string"
+  },
+  "schema": {
+   "type": "string"
+  },
+  "disclaimer": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "repo",
+     "commit"
+    ],
+    "properties": {
+     "repo": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+     },
+     "reports": {
+      "type": "integer"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "reports": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "report",
+     "title",
+     "project",
+     "repo",
+     "commit",
+     "path",
+     "page",
+     "evidence",
+     "lean",
+     "claims_state",
+     "claims",
+     "unverified_literature",
+     "dependencies",
+     "withdrawal"
+    ],
+    "properties": {
+     "report": {
+      "type": "string",
+      "pattern": "^AMR-\\d{4}-\\d{3}$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "project": {
+      "type": "string"
+     },
+     "repo": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+     },
+     "path": {
+      "type": "string"
+     },
+     "page": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "object",
+      "required": [
+       "basis",
+       "stated"
+      ],
+      "properties": {
+       "basis": {
+        "oneOf": [
+         {
+          "type": "array",
+          "items": {
+           "enum": [
+            "lean",
+            "lean_part",
+            "proof",
+            "computer_assisted",
+            "computation"
+           ]
+          },
+          "minItems": 1
+         },
+         {
+          "const": "unsorted"
+         }
+        ]
+       },
+       "stated": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "object",
+          "required": [
+           "text",
+           "source"
+          ],
+          "properties": {
+           "text": {
+            "type": "string"
+           },
+           "source": {
+            "type": "object",
+            "required": [
+             "path",
+             "line"
+            ],
+            "properties": {
+             "path": {
+              "type": "string"
+             },
+             "line": {
+              "type": "integer"
+             }
+            },
+            "additionalProperties": false
+           }
+          },
+          "additionalProperties": false
+         }
+        ]
+       }
+      },
+      "additionalProperties": false
+     },
+     "lean": {
+      "type": "object",
+      "required": [
+       "coverage",
+       "scope",
+       "source"
+      ],
+      "properties": {
+       "coverage": {
+        "enum": [
+         "main",
+         "partial",
+         "none"
+        ]
+       },
+       "scope": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "source": {
+        "type": "string"
+       },
+       "repo": {
+        "type": "string"
+       },
+       "commit": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+       },
+       "files": {
+        "oneOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "type": "object",
+          "required": [
+           "folder",
+           "count"
+          ],
+          "properties": {
+           "folder": {
+            "type": "string"
+           },
+           "count": {
+            "type": "integer"
+           }
+          },
+          "additionalProperties": false
+         }
+        ]
+       },
+       "files_last_changed": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+       },
+       "lean_version": {
+        "type": "string"
+       },
+       "lean_version_from": {
+        "type": "string"
+       },
+       "mathlib_commit": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+       },
+       "mathlib_commit_from": {
+        "type": "string"
+       },
+       "mathlib_version": {
+        "type": "string"
+       },
+       "theorems": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "name",
+          "named_in",
+          "kind",
+          "file",
+          "line",
+          "axioms"
+         ],
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "named_in": {
+           "type": "array",
+           "items": {
+            "enum": [
+             "sources.json",
+             "table",
+             "#print axioms",
+             "axiom report"
+            ]
+           }
+          },
+          "kind": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "file": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "line": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "also_in": {
+           "type": "integer"
+          },
+          "axioms": {
+           "type": [
+            "array",
+            "null"
+           ],
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "statements": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "statement",
+          "lean",
+          "read_by"
+         ],
+         "properties": {
+          "statement": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "lean": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "covers": {
+           "enum": [
+            "full",
+            "part"
+           ]
+          },
+          "scope": {
+           "type": "string"
+          },
+          "read_by": {
+           "enum": [
+            "table in the report",
+            "AI, from the scope text"
+           ]
+          },
+          "source": {
+           "type": "object",
+           "required": [
+            "path",
+            "line"
+           ],
+           "properties": {
+            "path": {
+             "type": "string"
+            },
+            "line": {
+             "type": "integer"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "claims_state": {
+      "enum": [
+       "table",
+       "unsorted"
+      ]
+     },
+     "claims": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "statement",
+        "level",
+        "label",
+        "level_from",
+        "rechecked",
+        "source"
+       ],
+       "properties": {
+        "statement": {
+         "type": "string"
+        },
+        "level": {
+         "enum": [
+          "lean",
+          "lean_part",
+          "proof",
+          "computer_assisted",
+          "computation",
+          "numerical",
+          "literature",
+          "not_proved",
+          "unsorted"
+         ]
+        },
+        "label": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "level_from": {
+         "enum": [
+          "label",
+          "Lean column"
+         ]
+        },
+        "content": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "lean": {
+         "type": "string"
+        },
+        "checked_again": {
+         "type": "string"
+        },
+        "due_to": {
+         "type": "string"
+        },
+        "found_by": {
+         "type": "string"
+        },
+        "remark": {
+         "type": "string"
+        },
+        "rechecked": {
+         "enum": [
+          "recorded",
+          "no",
+          "none_recorded",
+          "unsorted"
+         ]
+        },
+        "lean_names": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "lean_statements": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         }
+        },
+        "source": {
+         "type": "object",
+         "required": [
+          "path",
+          "line"
+         ],
+         "properties": {
+          "path": {
+           "type": "string"
+          },
+          "line": {
+           "type": "integer"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "claims_not_parsed": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "unverified_literature": {
+      "type": "object",
+      "required": [
+       "state",
+       "premises",
+       "reading_limits"
+      ],
+      "properties": {
+       "state": {
+        "enum": [
+         "read",
+         "unsorted"
+        ]
+       },
+       "premises": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "result",
+          "used_for",
+          "reading",
+          "compared_by_reviewer",
+          "text",
+          "source"
+         ],
+         "properties": {
+          "result": {
+           "type": "string"
+          },
+          "used_for": {
+           "type": "string"
+          },
+          "reading": {
+           "enum": [
+            "not_read",
+            "abstract_or_secondary",
+            "secondary",
+            "statement_only",
+            "proof_not_checked",
+            "not_checked"
+           ]
+          },
+          "compared_by_reviewer": {
+           "type": "string"
+          },
+          "text": {
+           "type": "string"
+          },
+          "source": {
+           "type": "object",
+           "required": [
+            "path",
+            "line"
+           ],
+           "properties": {
+            "path": {
+             "type": "string"
+            },
+            "line": {
+             "type": "integer"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "reading_limits": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "text",
+          "source"
+         ],
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "source": {
+           "type": "object",
+           "required": [
+            "path",
+            "line"
+           ],
+           "properties": {
+            "path": {
+             "type": "string"
+            },
+            "line": {
+             "type": "integer"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "dependencies": {
+      "type": "object",
+      "required": [
+       "state",
+       "uses",
+       "mentioned_not_sorted",
+       "follows",
+       "used_by"
+      ],
+      "properties": {
+       "state": {
+        "enum": [
+         "read",
+         "read_in_part",
+         "none_mentioned",
+         "unsorted"
+        ]
+       },
+       "uses": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "report",
+          "use",
+          "passages",
+          "withdrawal_state"
+         ],
+         "properties": {
+          "report": {
+           "type": "string",
+           "pattern": "^AMR-\\d{4}-\\d{3}$"
+          },
+          "use": {
+           "enum": [
+            "proof",
+            "computation",
+            "lean",
+            "material",
+            "context"
+           ]
+          },
+          "withdrawal_state": {
+           "enum": [
+            "withdrawn",
+            "no_notice_found",
+            "unsorted"
+           ]
+          },
+          "passages": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "use",
+             "text",
+             "source"
+            ],
+            "properties": {
+             "use": {
+              "enum": [
+               "proof",
+               "computation",
+               "lean",
+               "material",
+               "context"
+              ]
+             },
+             "text": {
+              "type": "string"
+             },
+             "source": {
+              "type": "object",
+              "required": [
+               "path",
+               "line"
+              ],
+              "properties": {
+               "path": {
+                "type": "string"
+               },
+               "line": {
+                "type": "integer"
+               }
+              },
+              "additionalProperties": false
+             }
+            },
+            "additionalProperties": false
+           }
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "mentioned_not_sorted": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^AMR-\\d{4}-\\d{3}$"
+        }
+       },
+       "follows": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^AMR-\\d{4}-\\d{3}$"
+        }
+       },
+       "used_by": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^AMR-\\d{4}-\\d{3}$"
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "withdrawal": {
+      "type": "object",
+      "required": [
+       "state",
+       "checked_at",
+       "words_found"
+      ],
+      "properties": {
+       "state": {
+        "enum": [
+         "withdrawn",
+         "no_notice_found",
+         "unsorted"
+        ]
+       },
+       "checked_at": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+       },
+       "words_found": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "about",
+          "text",
+          "source"
+         ],
+         "properties": {
+          "about": {
+           "enum": [
+            "this_report",
+            "claim_of_an_earlier_text",
+            "review_or_note",
+            "cited_work",
+            "says_nothing_withdrawn",
+            "other_meaning",
+            "unsorted"
+           ]
+          },
+          "text": {
+           "type": "string"
+          },
+          "source": {
+           "type": "object",
+           "required": [
+            "path",
+            "line"
+           ],
+           "properties": {
+            "path": {
+             "type": "string"
+            },
+            "line": {
+             "type": "integer"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ "additionalProperties": false
+}

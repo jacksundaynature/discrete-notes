@@ -10,6 +10,7 @@ in the places we searched", and each note lists those places.
 
 **Looking for a question?** [QUESTIONS.md](QUESTIONS.md) lists every report by arXiv number, status and result, so that work
 that exists already can be found before anyone starts on the same question. [questions.json](questions.json) holds the same data.
+[EVIDENCE.md](EVIDENCE.md) explains the fields that say what each result rests on: Lean, computation or a written proof.
 
 **Numbers.** From 2027 on, the numbers start again at 001 each year, so a number does not count the reports. The thirteen
 reports published on 2027-01-02 as AMR-2026-429 to AMR-2026-441 are AMR-2027-001 to AMR-2027-013, in the same order; only

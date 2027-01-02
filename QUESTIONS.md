@@ -1,6 +1,6 @@
 # Questions treated in this repository
 
-One line for each report, newest first. The purpose is to let others find work that exists already, by arXiv number or by keyword, before they start on the same question. The same data are in [questions.json](questions.json).
+One line for each report, newest first. The purpose is to let others find work that exists already, by arXiv number or by keyword, before they start on the same question. The same data are in [questions.json](questions.json), together with what each result rests on (Lean, computation or written proof); see [EVIDENCE.md](EVIDENCE.md).
 
 All reports were produced by AI systems and are not peer reviewed. No human has checked the proofs. No novelty is claimed. The word "answered" is the claim of the report. Independent checks and corrections are welcome as issues.
 
