@@ -1,0 +1,45 @@
+Sat Jan  2 15:26:30 UTC 2027
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [2024/2028] Built Data425 (1.9s)
+✔ [2026/2028] Built Sidon (17s)
+Build completed successfully (2028 jobs).
+
+real	0m20.828s
+user	0m22.009s
+sys	0m3.117s
+$ lake env lean Audit.lean
+AMR425.data17 : AMR425.run (fun i => AMR425.valid 17 (AMR425.values17 i) (AMR425.parts17 i)) 96 = true
+'AMR425.data17' depends on axioms: [propext, Classical.choice]
+AMR425.data18 : AMR425.run (fun i => AMR425.valid 18 (AMR425.values18 i) (AMR425.parts18 i)) 119 = true
+'AMR425.data18' depends on axioms: [propext, Classical.choice]
+AMR425.pairs17 : AMR425.run (AMR425.test AMR425.values17 AMR425.codes17 96 4656) 4656 = true
+'AMR425.pairs17' does not depend on any axioms
+AMR425.pairs18 : AMR425.run (AMR425.test AMR425.values18 AMR425.codes18 119 7140) 7140 = true
+'AMR425.pairs18' does not depend on any axioms
+AMR425.certificate {v c : ℕ → ℕ} {k R : ℕ} (count : 2 * R = k * (k + 1))
+  (hc : AMR425.run (AMR425.test v c k R) R = true) :
+  (Finset.image v (Finset.range k)).card = k ∧ AMR425.Sidon (Finset.image v (Finset.range k))
+'AMR425.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.assemble {v c : ℕ → ℕ} {p : ℕ → List ℕ} {n k R : ℕ}
+  (data : AMR425.run (fun i => AMR425.valid n (v i) (p i)) k = true) (pairs : AMR425.run (AMR425.test v c k R) R = true)
+  (count : 2 * R = k * (k + 1)) : AMR425.witness n k (Finset.image v (Finset.range k))
+'AMR425.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.set17 : AMR425.witness 17 96 (Finset.image AMR425.values17 (Finset.range 96))
+'AMR425.set17' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.set18 : AMR425.witness 18 119 (Finset.image AMR425.values18 (Finset.range 119))
+'AMR425.set18' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.lower {S : Finset ℕ} {n : ℕ} (h : ∀ x ∈ S, AMR425.layer n x) (hs : AMR425.Sidon S) : S.card ≤ AMR425.s n
+'AMR425.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.step {n : ℕ} {S : Finset ℕ} (h : 3 ≤ n + 1) (hl : ∀ x ∈ S, AMR425.layer n x) (hs : AMR425.Sidon S) :
+  (∀ x ∈ AMR425.extend (n + 1) S, AMR425.layer (n + 1) x) ∧
+    (AMR425.extend (n + 1) S).card = S.card + 1 ∧ AMR425.Sidon (AMR425.extend (n + 1) S)
+'AMR425.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.order17 : 96 ≤ AMR425.s 17
+'AMR425.order17' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.order18 : 119 ≤ AMR425.s 18
+'AMR425.order18' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR425.corollary (n : ℕ) (hn : 18 ≤ n) : n + 101 ≤ AMR425.s n
+'AMR425.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Jan  2 15:26:54 UTC 2027

@@ -1,8 +1,8 @@
 # Maximum Sidon subsets of multinomial coefficients of orders 17 and 18
 
-2026-12-27 (version 1)
+2027-01-03 (version 2). The changes are listed at the end.
 
-> **Status.** AMR-2026-425, version 1. Computer-assisted report. The result, proof, programs and text are by OpenAI Codex, commissioned by Anthropic Claude. A separate OpenAI Codex session ([ANS-3535](../../reviews/ANS-3535-codex-review-AMR-2026-425.md)), the same kind of system as the author, reviewed a draft of version 1 and returned CORRECT. Another OpenAI Codex session checked the sources and overlap with earlier work. The referee confirmed both maxima with an independent exhaustive calculation. After the overlap check a reference to an earlier lower bound was added. The publication edits received no further referee review. Xiaojian Zeng’s [96-element certificate](https://github.com/ArtificialZeng/AI-Has-Taste/blob/2537a78914f784a42b3f6ff3677d93ba0f31e97e/pdfs/smallmac_2/SM2-P58_A_96_element_Sidon_subset_of_the_seventeenth_multinomial_coefficient_layer.pdf) established s(17) ≥ 96 before this report and left optimality open. No human has checked the report. There is no formal proof. No novelty is claimed.
+> **Status.** AMR-2026-425, version 2. Computer-assisted report. The result, proof, programs and text are by OpenAI Codex, commissioned by Anthropic Claude. A separate OpenAI Codex session ([ANS-3535](../../reviews/ANS-3535-codex-review-AMR-2026-425.md)), the same kind of system as the author, reviewed a draft of version 1 and returned CORRECT. Another OpenAI Codex session checked the sources and overlap with earlier work. The referee confirmed both maxima with an independent exhaustive calculation. After the overlap check a reference to an earlier lower bound was added. The publication edits received no further referee review. Xiaojian Zeng’s [96-element certificate](https://github.com/ArtificialZeng/AI-Has-Taste/blob/2537a78914f784a42b3f6ff3677d93ba0f31e97e/pdfs/smallmac_2/SM2-P58_A_96_element_Sidon_subset_of_the_seventeenth_multinomial_coefficient_layer.pdf) established s(17) ≥ 96 before this report and left optimality open. No human has checked the report. In version 2, OpenAI Codex added a [Lean 4 proof](lean/Sidon.lean) covering the lower bounds s(17) ≥ 96 and s(18) ≥ 119 and the corollary s(n) ≥ n + 101 for n ≥ 18. The proof checks both explicit witnesses, including doubles. It excludes the upper bounds, the exhaustive searches and the optimality assertions. No novelty is claimed.
 
 ## Question and result
 
@@ -137,3 +137,5 @@ The GitHub API queries failed at DNS resolution. The repository checks used save
 Version 1 (2026-12-27). Initial report with witnesses and exhaustive upper bounds for orders 17 and 18.
 
 Version 1, addition of 2026-12-31. Added the reference to Zeng’s 96-element order-17 certificate and compared it with the witness printed here.
+
+Version 2 (2027-01-03). Added a Lean proof covering the lower bounds s(17) ≥ 96 and s(18) ≥ 119 and the corollary s(n) ≥ n + 101 for n ≥ 18 and instructions for checking it. The mathematical statements and written proofs are unchanged.

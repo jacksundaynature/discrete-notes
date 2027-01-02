@@ -1,0 +1,37 @@
+Sat Jan  2 15:07:39 UTC 2027
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [2679/2681] Built Average (2.1s)
+Build completed successfully (2681 jobs).
+
+real	0m4.464s
+user	0m4.141s
+sys	0m2.455s
+$ lake env lean Audit.lean
+AMR018.scaled {d N : ℕ} (hN : 0 < N) (U : Fin N → AMR018.Mat d) (X : AMR018.Mat d) :
+  AMR018.Mean U X ↔ ∑ i, U i * X * Matrix.transpose (U i) = ↑N • AMR018.Δ X
+'AMR018.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.entry {d N : ℕ} (e : Fin N → Fin d → ℝ) (X : AMR018.Mat d) (j k : Fin d) :
+  (∑ i, Matrix.diagonal (e i) * X * (Matrix.diagonal (e i)).transpose) j k = X j k * ∑ i, e i j * e i k
+'AMR018.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.signs_uniform {d N : ℕ} (hN : 0 < N) (h : AMR018.Signs d N) : AMR018.Uniform d N
+'AMR018.signs_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.squares {d : ℕ} (M : AMR018.Mat d) : (M * Matrix.transpose M).trace = ∑ j, ∑ k, M j k ^ 2
+'AMR018.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.rigid {d N : ℕ} (S : AMR018.Mat d) (Y : Fin N → AMR018.Mat d)
+  (norm : ∀ (i : Fin N), (Y i * Matrix.transpose (Y i)).trace = (S * Matrix.transpose S).trace)
+  (avg : ∑ i, Y i = ↑N • S) (i : Fin N) : Y i = S
+'AMR018.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.fixed {d N : ℕ} (hN : 0 < N) (U : Fin N → AMR018.Mat d) (ort : ∀ (i : Fin N), AMR018.Orth (U i))
+  (avg : AMR018.Mean U (AMR018.special d)) (i : Fin N) :
+  U i * AMR018.Δ (AMR018.special d) = AMR018.Δ (AMR018.special d) * U i
+'AMR018.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.test_signs {d N : ℕ} (hN : 0 < N) (h : AMR018.Works N (AMR018.special d)) : AMR018.Signs d N
+'AMR018.test_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR018.theorem1 (d N : ℕ) (hN : 0 < N) :
+  (AMR018.Signs d N ↔ AMR018.Uniform d N) ∧
+    (AMR018.Uniform d N ↔ ∀ (X : AMR018.Mat d), AMR018.Works N X) ∧
+      ((∀ (X : AMR018.Mat d), AMR018.Works N X) ↔ AMR018.Works N (AMR018.special d))
+'AMR018.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Jan  2 15:07:45 UTC 2027

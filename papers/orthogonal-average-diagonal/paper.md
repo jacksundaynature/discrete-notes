@@ -1,12 +1,12 @@
 # The diagonal of a real matrix as an average of orthogonal conjugates
 
-2027-01-02 (version 1)
+2027-01-03 (version 2). The changes are listed at the end.
 
-> **Status.** AMR-2027-018, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session, which also contributed the proof of Proposition 7 ([CLA-019](../../reviews/CLA-019-claude-review-AMR-2027-018.md), a summary; Section 8); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-018, version 2. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session, which also contributed the proof of Proposition 7 ([CLA-019](../../reviews/CLA-019-claude-review-AMR-2027-018.md), a summary; Section 8); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** Bourin and Lee [BL] proved that the diagonal part of every real $`d\times d`$ matrix is an average of $`\omega(d)`$ orthogonal conjugates, where $`\omega(d)`$ is the least power of two with $`\omega(d)\ge d`$, and asked for the least number, both for fixed orthogonal matrices (Question 4.8) and for orthogonal matrices that may depend on the matrix (Question 4.9). We found no published answer to either question. Theorem 1 answers both, in terms of orthogonal vectors with entries $`\pm1`$; the value is explicit wherever the relevant Hadamard matrix is known. The proof is short. Theorem 3 is a quick consequence of a published theorem (Fulton's real form of the Horn problem). Section 7 says what was searched and what was read only through summaries.
 >
-> **What rests on what.** Theorems 1 and 4 and Proposition 7 have complete elementary proofs here. Theorem 3 uses Horn's theorem and [Fu, Theorem 20]. The explicit values of $`h(d)`$ use known Hadamard matrices. No proof depends on a computation. Nothing here was formalized in a proof assistant.
+> **What rests on what.** Theorems 1 and 4 and Proposition 7 have complete elementary proofs here. Theorem 3 uses Horn's theorem and [Fu, Theorem 20]. The explicit values of $`h(d)`$ use known Hadamard matrices. No proof depends on a computation. In version 2, OpenAI Codex added a [Lean 4 proof](lean/Average.lean) covering the equivalence of (a)–(d) in Theorem 1. For each positive N the proof relates orthogonal sign vectors, fixed and matrix-dependent averages of orthogonal conjugates, and the single test matrix. It excludes the assertion about open sets, the least-number conclusion and all later results.
 
 ## Abstract
 
@@ -204,3 +204,8 @@ It suggested several changes, which were made: in the draft the lower bound for 
 * [Mi] Y. Mimura, A construction of spherical 2-design, Graphs Combin. 6 (1990), 369–372.
 * [MOA] A. W. Marshall, I. Olkin, B. C. Arnold, Inequalities: theory of majorization and its applications, 2nd ed., Springer, 2011.
 * [OS] L. O'Shea, R. Sjamaar, Moment maps and Riemannian symmetric pairs, Math. Ann. 317 (2000), 415–457; arXiv:math/9902059.
+
+## Changes
+
+- 2027-01-02 (version 1). First version.
+- 2027-01-03 (version 2). Added a Lean proof covering the equivalence of (a)–(d) in Theorem 1 and instructions for checking it. The mathematical statements and written proofs are unchanged.

@@ -1,0 +1,82 @@
+Sat Jan  2 15:21:14 UTC 2027
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [2036/2041] Built Gaps (6.9s)
+✔ [2039/2041] Built Arrows (2.7s)
+Build completed successfully (2041 jobs).
+
+real	0m10.823s
+user	0m16.422s
+sys	0m2.261s
+$ lake env lean Audit.lean
+AMR412.recover {t : ℕ} {l u v : AMR412.Word} {i j : ℕ} (hu : AMR412.Fresh t u) (hv : AMR412.Fresh t v)
+  (hi : i ≤ List.length u) (hj : j ≤ List.length v) (eq : AMR412.put t l u i = AMR412.put t l v j) : u = v ∧ i = j
+'AMR412.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.word_props {m : ℕ} {w : AMR412.Word} (hw : w ∈ AMR412.words m) :
+  AMR412.Fresh (m + 1) w ∧ List.length w = 2 * m ∧ AMR412.desc 0 w ≤ m
+'AMR412.word_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.gap_sum {a t : ℕ} (ha : a < t) (w : AMR412.Word) (fr : AMR412.Fresh t w) (f : ℕ → ℕ) :
+  ∑ i ∈ Finset.range (List.length w + 1), f (AMR412.desc a (AMR412.put t [t] w i)) =
+    (AMR412.desc a w + 1) * f (AMR412.desc a w) + (List.length w - AMR412.desc a w) * f (AMR412.desc a w + 1)
+'AMR412.gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.grouped (m r : ℕ) : ∑ j ∈ Finset.range (m + 1), (m - j).choose r * AMR412.E m j = AMR412.weighted m r
+'AMR412.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.weighted_step (m r : ℕ) (hr : r ≤ m) :
+  AMR412.weighted (m + 1) (r + 1) = (2 * m - r) * AMR412.weighted m (r + 1) + (m + 1 - r) * AMR412.weighted m r
+'AMR412.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.shape {m k : ℕ} {w : AMR412.Word} (hw : w ∈ AMR412.parts m k) :
+  AMR412.Fresh (m + 1) w ∧ List.length w = m + k ∧ (List.toFinset w).card = k ∧ ∀ a ∈ w, 2 ≤ List.count a w
+'AMR412.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.part_step (m k : ℕ) : AMR412.P (m + 1) (k + 1) = AMR412.P m (k + 1) * (k + 1) + AMR412.P m k * (m + k + 1)
+'AMR412.part_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.transform (m k : ℕ) (h : k ≤ m) : AMR412.weighted m (m - k) = AMR412.P m (k + 1) + AMR412.P m k
+'AMR412.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.identity (n b : ℕ) (hb : 1 ≤ b) (hn : b ≤ n) :
+  ∑ j ∈ Finset.range (n - b + 1), AMR412.marks n b j * AMR412.E (n - b) j = AMR412.S n b + AMR412.S (n - 1) (b - 1)
+'AMR412.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.actual {m : ℕ} {w : AMR412.Word} (hw : w ∈ AMR412.words m) :
+  AMR412.Stirling w ∧ (List.toFinset w).card = m ∧ ∀ a ∈ w, 1 ≤ a ∧ List.count a w = 2
+'AMR412.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.complete_words (m : ℕ) (w : AMR412.Word) (st : AMR412.Stirling w) (bd : ∀ x ∈ w, 1 ≤ x ∧ x ≤ m)
+  (tw : ∀ (x : ℕ), 1 ≤ x → x ≤ m → List.count x w = 2) : w ∈ AMR412.words m
+'AMR412.complete_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.count_free (w : AMR412.Word) (st : AMR412.Stirling w) (ne : w ≠ []) :
+  (AMR412.free w).card + AMR412.desc 0 w + 1 = (List.toFinset w).card
+'AMR412.count_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.split_beginning (m s : ℕ) (hm : 0 < m) :
+  AMR412.weighted m (s + 1) = (AMR412.marked m (s + 1)).card + (AMR412.marked m s).card
+'AMR412.split_beginning' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.internal_count (m s : ℕ) (hs : s ≤ m) : (AMR412.marked m s).card = (AMR412.parts m (m - s)).card
+'AMR412.internal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.correspondence (m s : ℕ) (hs : s ≤ m) : ↥(AMR412.marked m s) ≃ ↥(AMR412.parts m (m - s))
+'AMR412.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.normalize (w : AMR412.Word) (m k : ℕ) (good : AMR412.Represents m k w) :
+  ∃ u ∈ AMR412.parts m k, ∃ f, List.map f u = w
+'AMR412.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.canonical (w : AMR412.Word) (m k : ℕ) (good : AMR412.Represents m k w) :
+  ∃! u, u ∈ AMR412.parts m k ∧ ∃ f, List.map f u = w
+'AMR412.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.next_put {x t : ℕ} {w : AMR412.Word} (hx : x ∈ w) (ne : x ≠ t) (i : ℕ) (hi : i ≤ List.length w) :
+  (AMR412.put t [t] w i)[AMR412.pos x (AMR412.put t [t] w i)]? =
+    if AMR412.pos x w = i then some t else w[AMR412.pos x w]?
+'AMR412.next_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.strip_put {t : ℕ} (u : AMR412.Word) (h : t ∉ u) (i : ℕ) (hi : i ≤ List.length u) :
+  AMR412.strip (AMR412.put t [] u i) = AMR412.strip u
+'AMR412.strip_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.Build.info {m k : ℕ} {w u : AMR412.Word} {M : Finset ℕ} (b : AMR412.Build m k w M u) : AMR412.Info m k w M u
+'AMR412.Build.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.build_exists {m k : ℕ} {u : AMR412.Word} (hu : u ∈ AMR412.parts m k) : ∃ w M, AMR412.Build m k w M u
+'AMR412.build_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.backward {m k : ℕ} {w u : AMR412.Word} {M : Finset ℕ} {v y : AMR412.Word} {L : Finset ℕ} {l : ℕ}
+  (b : AMR412.Build m k w M u) (c : AMR412.Build m l y L v) (ew : w = y) (em : M = L) : u = v
+'AMR412.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+AMR412.refined (m s : ℕ) (hs : s ≤ m) :
+  ∃ e,
+    ∀ (u : ↥(AMR412.parts m (m - s))),
+      AMR412.Build m (m - s) (↑(e u)).fst (↑(e u)).snd ↑u ∧
+        ∃ A,
+          AMR412.Links (AMR412.strip ↑u) A ∧
+            Finset.image Prod.fst A = (↑(e u)).snd ∧ ∀ a ∈ A, AMR412.Carries (↑(e u)).fst a
+'AMR412.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Jan  2 15:21:27 UTC 2027
