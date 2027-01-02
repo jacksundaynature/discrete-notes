@@ -1,0 +1,15 @@
+1. Lemma 5: numbers of critical sets by size, both matchings, 2 <= r <= 6, 2r <= n <= 16
+   ok
+2. K_n and D_n are the Alexander duals of the sets without 2 and 3 consecutive elements, 4 <= n <= 14
+   ok
+3. SM and SM_pure with both full simplices added: X_n and Y_n; intersections with the simplices, 6 <= n <= 11
+   ok
+4. Lemma 7 for 6 <= n <= 10000; a_5 > b_5
+   ok  n=6..13: [(2, 2), (2, 3), (3, 3), (4, 4), (4, 5), (4, 5), (5, 6), (6, 7)]
+5. reduced Euler characteristic by transfer matrices, 6 <= n <= 1000
+   ok
+6. corollary: SM(C_{n+3}) has the homology of the double suspension of SM(C_n) iff n = 2, 3 mod 4, 6 <= n <= 2000
+   ok
+7. all Morse matchings on C_n: Ind(C_2n) and two spheres S^(n-2), 4 <= n <= 9
+   ok
+lemmas: ALL OK

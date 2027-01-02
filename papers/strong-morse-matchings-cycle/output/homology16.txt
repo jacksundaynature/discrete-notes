@@ -1,0 +1,49 @@
+1. definition by all n! vertex orders = definition by orientations = words
+   n=4: 20 nonempty faces, ok
+   n=5: 60 nonempty faces, ok
+   n=6: 162 nonempty faces, ok
+   n=7: 420 nonempty faces, ok
+   n=8: 1060 nonempty faces, ok
+2. SM(C_n), reduced homology mod 2 and mod 3
+   n=4: 20 faces, 5*S^1, ok
+   n=5: 60 faces, 1*S^1, ok  (exception n=5)
+   n=6: 162 faces, 5*S^2, ok
+   n=7: 420 faces, 1*S^2 + 2*S^3, ok
+   n=8: 1060 faces, 5*S^3, ok
+   n=9: 2634 faces, 5*S^4, ok
+   n=10: 6480 faces, 1*S^4 + 2*S^5, ok
+   n=11: 15840 faces, 1*S^4 + 2*S^5, ok
+   n=12: 38558 faces, 3*S^5 + 4*S^6, ok
+   n=13: 93600 faces, 1*S^6 + 2*S^7, ok
+   n=14: 226800 faces, 1*S^6 + 2*S^7, ok
+   n=15: 548886 faces, 1*S^6 + 4*S^8, ok
+   n=16: 1327300 faces, 3*S^7 + 2*S^9, ok
+3. SM_pure(C_n)
+   n=6: 5*S^2, ok
+   n=7: 1*S^2 + 2*S^3, ok
+   n=8: 1*S^2 + 2*S^3, ok
+   n=9: 1*S^2 + 4*S^4, ok
+   n=10: 1*S^2 + 2*S^5, ok
+   n=11: 1*S^2 + 2*S^5, ok
+   n=12: 1*S^2 + 4*S^6, ok
+   n=13: 1*S^2 + 2*S^7, ok
+   n=14: 1*S^2 + 2*S^7, ok
+   n=15: 1*S^2 + 4*S^8, ok
+   n=16: 1*S^2 + 2*S^9, ok
+4. the pieces: X_n, the nondominating sets D_n, K_n
+   n=4: X_n 3*S^1; D_n 3*S^0; K_n 1*S^1; ok
+   n=5: X_n 1*S^2; D_n 1*S^1; K_n 1*S^1; ok
+   n=6: X_n 1*S^2; D_n 1*S^1; K_n 2*S^2; ok
+   n=7: X_n 1*S^2; D_n 1*S^1; K_n 1*S^3; ok
+   n=8: X_n 3*S^3; D_n 3*S^2; K_n 1*S^3; ok
+   n=9: X_n 1*S^4; D_n 1*S^3; K_n 2*S^4; ok
+   n=10: X_n 1*S^4; D_n 1*S^3; K_n 1*S^5; ok
+   n=11: X_n 1*S^4; D_n 1*S^3; K_n 1*S^5; ok
+   n=12: X_n 3*S^5; D_n 3*S^4; K_n 2*S^6; ok
+   n=13: X_n 1*S^6; D_n 1*S^5; K_n 1*S^7; ok
+   n=14: X_n 1*S^6; D_n 1*S^5; K_n 1*S^7; ok
+   n=15: X_n 1*S^6; D_n 1*S^5; K_n 2*S^8; ok
+   n=16: X_n 3*S^7; D_n 3*S^6; K_n 1*S^9; ok
+5. subsets of Z/n without r consecutive elements, 2r <= n <= 13
+   done
+homology: ALL OK
