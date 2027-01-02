@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-441",
+  "title": "Rooms with absorbing posts that cannot be lit: fewest sides",
+  "status": "answered",
+  "arxiv": [
+   "2611.13226"
+  ],
+  "result": "[2611.13226v1](https://arxiv.org/abs/2611.13226v1). In some polygons with mirrored walls there are points that no light ray can join. De Winter and Tokarsky study lattice rooms, which are made of tiles of a reflection tiling so that every light path between two special interior points, the sources, runs into a corner. On the tiling by isosceles right triangles a room with two sources has at least 24 sides, and with 1, 2, 3 or 4 absorbing posts at least 18, 17, 16 and 16 sides. They asked for the least number of sides with any number of posts. The report proves that it is 10. More generally, a room whose sources have a bounding box of width w and height h has at least w+h+8 sides, whatever the number of posts. So the least number of sides for at least M sources lies between 4√M+4 and 4√M+8, and it is exactly 4√M+4 when M is an even square. An exhaustive search gives the fewest posts for 10 to 18 sides: 11, 10, 9, 7, 5, 5, 3, 2 and 1. On the square tiling the least number of sides for two sources is 20, by a search, and for M sources it is 6√2·√M + O(1).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/unilluminable-rooms-with-posts/",
+  "source": "papers/unilluminable-rooms-with-posts/paper.md"
+ },
+ {
   "report": "AMR-2026-440",
   "title": "Skirting all words of length q over q letters needs q + (1+o(1)) log₂ q words",
   "status": "theorem",
