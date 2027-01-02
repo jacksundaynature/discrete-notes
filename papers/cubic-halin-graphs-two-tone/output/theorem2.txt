@@ -1,0 +1,1 @@
+certificate2: 9 one-leaf relations, family of 67; 5776 joins, 67 subdivisions and 4489 closing pairs hold; no relation of the family contains another

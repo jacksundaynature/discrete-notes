@@ -1,0 +1,22 @@
+  leaves 1 size 20
+  leaves 2 size 64
+  leaves 3 size 440
+  leaves 3 size 440
+  leaves 4 size 1534
+  leaves 4 size 1416
+  leaves 4 size 736
+  leaves 4 size 1416
+  leaves 4 size 1534
+A: 23 pieces with at most 5 leaves, backtracking equals the join rule, mismatches 0
+B: leaves 3, vertices 4: 1 plane trees planted at a leaf, not 6-colourable 1
+B: leaves 4, vertices 6: 2 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 5, vertices 8: 5 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 6, vertices 10: 14 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 7, vertices 12: 42 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 8, vertices 14: 132 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 9, vertices 16: 429 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 10, vertices 18: 1430 plane trees planted at a leaf, not 6-colourable 0
+B: leaves 11, vertices 20: 4862 plane trees planted at a leaf, not 6-colourable 0
+C: prism, 0 to 2 new vertices on each edge: 19683 graphs, not 6-colourable 0
+C: K_4, 0 to 3 new vertices on each edge: 6-colourable 4077 (exactly those with at least 2 subdivided edges), not 19
+C: K_4 with one subdivided edge: 18 graphs, all 7-colourable; K_4 needs 8

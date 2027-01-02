@@ -1,0 +1,2 @@
+family 14: 225 joins, 0 subdivisions, 196 closing pairs, failures 0
+family 67: 5776 joins, 67 subdivisions, 4489 closing pairs, failures 0
