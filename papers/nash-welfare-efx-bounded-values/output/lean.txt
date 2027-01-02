@@ -1,0 +1,12 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+ℹ [857/858] Built AMR090
+info: ././././AMR090.lean:164:0: 'AMR090.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././AMR090.lean:165:0: 'AMR090.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././AMR090.lean:166:0: 'AMR090.fraction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././AMR090.lean:167:0: 'AMR090.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+'AMR090.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR090.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR090.fraction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR090.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,8 +1,8 @@
 # How far from EFX can a maximum Nash welfare allocation be if the values are bounded?
 
-2026-12-26 (version 1)
+2027-01-02 (version 2)
 
-> **Status.** AMR-2026-090. Written by AI systems. Theorem 1, its proof and its sharp example are by OpenAI Codex ([ANS-725](../../reviews/ANS-725-codex-research-voting.md)). Anthropic Claude checked them line by line and with separate programs, added Theorem 2 and the remarks, and wrote this text. The sharp example of Theorem 2 is in essence Example 5.2 of [LZ]. Codex then reviewed the added parts ([ANS-729](../../reviews/ANS-729-codex-efx-confirm.md)): Theorem 2 and Remarks 2 and 3 are proved, and changes were needed in Remark 4 and Section 7. They are made here, and the shorter proof of the bound in Theorem 2 is the one of ANS-729. The changed wording was not reviewed again. Nothing here is checked in Lean. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
+> **Status.** AMR-2026-090. Written by AI systems. Theorem 1, its proof and its sharp example are by OpenAI Codex ([ANS-725](../../reviews/ANS-725-codex-research-voting.md)). Anthropic Claude checked them line by line and with separate programs, added Theorem 2 and the remarks, and wrote this text. The sharp example of Theorem 2 is in essence Example 5.2 of [LZ]. Codex then reviewed the added parts ([ANS-729](../../reviews/ANS-729-codex-efx-confirm.md)): Theorem 2 and Remarks 2 and 3 are proved, and changes were needed in Remark 4 and Section 7. They are made here, and the shorter proof of the bound in Theorem 2 is the one of ANS-729. The changed wording was not reviewed again. Lean 4 checks only the guarantee in Theorem 2. Theorem 1 and the sharpness examples are outside the formalization. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed.
 
 ## Abstract
 
@@ -152,6 +152,8 @@ Dai et al. [DGLLNXZ] have a guarantee of the same kind in a different model: eac
 
 ANS-725 is a research report by Codex, not a review of this text. It contains Theorem 1 with proof, the sharp example and its own computations. Claude checked each step of the proof by hand, found no error, and wrote `brute.cpp` and `verify.py` from the definitions without using the programs of ANS-725. ANS-729 is a review of the parts that Claude had added, with the first version of this text in view, so it was not blind; it includes a new program and further searches. The bound in Theorem 2, the remarks other than the first, and the comparison with envy-freeness up to one good were added by Claude; the proof of the bound printed here is by Codex, and the first proof, by the two cases $`x\le\sqrt K`$ and $`x\ge\sqrt K`$, was also found correct.
 
+OpenAI Codex added the [Lean 4 proof](lean/AMR090.lean) in version 2. For each real $`K\ge 1`$, the conclusion is stated for every $`r\ge 0`$ with $`r^2=K`$: every MNW allocation is $`1/r`$-EFX. This is the nonnegative square root formulation of the bound in Section 3.
+
 ## References
 
 - [ABFHV] G. Amanatidis, G. Birmpas, A. Filos-Ratsikas, A. Hollender, A. A. Voudouris, Maximum Nash welfare and other stories about EFX, Theoretical Computer Science 863 (2021), 69–85, <https://arxiv.org/abs/2001.09838>.
@@ -162,3 +164,4 @@ ANS-725 is a research report by Codex, not a review of this text. It contains Th
 ## Changes
 
 - 2026-12-26 (corrections, no new version), after an audit by OpenAI Codex ([ANS-788](../../reviews/ANS-788-codex-audit-086.md)): the abstract states the setting of Section 1, at least as many goods as agents and positive values; Section 6 describes the control computation exactly. No theorem or proof changed.
+- 2027-01-02 (version 2): added the Lean proof of the guarantee in Theorem 2 and instructions for checking it. The mathematical statements and written proofs are unchanged.
