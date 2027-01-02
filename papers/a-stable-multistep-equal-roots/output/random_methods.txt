@@ -1,0 +1,12 @@
+k=2: 25 random methods have order 2 exactly and |C| >= 1/12 + y*^2/4, y* >= a tan(pi/2k); smallest (|C|-1/12)/(minimum-1/12) = 1.202
+     quadrature formula = integrals = exact C up to 1e-8 (3 methods); equality for T_sigma up to 1e-18 (12 methods)
+k=3: 25 random methods have order 2 exactly and |C| >= 1/12 + y*^2/4, y* >= a tan(pi/2k); smallest (|C|-1/12)/(minimum-1/12) = 4.2798
+     quadrature formula = integrals = exact C up to 1e-8 (3 methods); equality for T_sigma up to 1e-18 (12 methods)
+k=4: 25 random methods have order 2 exactly and |C| >= 1/12 + y*^2/4, y* >= a tan(pi/2k); smallest (|C|-1/12)/(minimum-1/12) = 4.6686
+     quadrature formula = integrals = exact C up to 1e-8 (3 methods); equality for T_sigma up to 1e-18 (12 methods)
+k=5: 25 random methods have order 2 exactly and |C| >= 1/12 + y*^2/4, y* >= a tan(pi/2k); smallest (|C|-1/12)/(minimum-1/12) = 4.652
+     quadrature formula = integrals = exact C up to 1e-8 (3 methods); equality for T_sigma up to 1e-18 (12 methods)
+k=6: 25 random methods have order 2 exactly and |C| >= 1/12 + y*^2/4, y* >= a tan(pi/2k); smallest (|C|-1/12)/(minimum-1/12) = 10.0
+     quadrature formula = integrals = exact C up to 1e-8 (3 methods); equality for T_sigma up to 1e-18 (12 methods)
+k=7: 25 random methods have order 2 exactly and |C| >= 1/12 + y*^2/4, y* >= a tan(pi/2k); smallest (|C|-1/12)/(minimum-1/12) = 8.5732
+     quadrature formula = integrals = exact C up to 1e-8 (3 methods); equality for T_sigma up to 1e-18 (12 methods)
