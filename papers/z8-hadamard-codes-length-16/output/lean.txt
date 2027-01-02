@@ -1,0 +1,30 @@
+Sat Jan  2 14:49:29 UTC 2027
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+ℹ [3621/3623] Built Hadamard (7.3s)
+info: Hadamard.lean:175:0: 'AMR146.example6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Hadamard.lean:176:0: 'AMR146.example7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3623 jobs).
+
+real	0m13.747s
+user	0m10.260s
+sys	0m3.209s
+$ lake env lean Audit.lean
+def AMR146.Claim : AMR146.Oct → ℕ → Prop :=
+fun u n =>
+  Nat.card ↥(AMR146.C u) = 32 ∧
+    Nat.card ↑(AMR146.H u) = 32 ∧
+      (∀ v ∈ AMR146.H u, ∀ w ∈ AMR146.H u, v ≠ w → hammingDist v w = 8 ∨ hammingDist v w = 16) ∧
+        (∃ v ∈ AMR146.H u, ∃ w ∈ AMR146.H u, hammingDist v w = 8) ∧
+          (∃ v ∈ AMR146.H u, ∃ w ∈ AMR146.H u, hammingDist v w = 16) ∧ AMR146.binaryRank (AMR146.H u) = n
+def AMR146.binaryRank : Set AMR146.Word → ℕ :=
+fun C => Module.finrank AMR146.F ↥(Submodule.span AMR146.F C)
+AMR146.example6 : AMR146.Claim AMR146.U6 6
+AMR146.example7 : AMR146.Claim AMR146.U7 7
+'AMR146.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR146.rank6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR146.rank7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR146.example6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR146.example7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Jan  2 14:49:47 UTC 2027

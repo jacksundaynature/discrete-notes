@@ -1,0 +1,40 @@
+Sat Jan  2 14:51:03 UTC 2027
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [2035/2037] Built Zarankiewicz (3.4s)
+Build completed successfully (2037 jobs).
+
+real	0m4.962s
+user	0m6.694s
+sys	0m1.749s
+$ lake env lean Audit.lean
+def AMR157.Legal : {m n : ℕ} → Matrix m n → Prop :=
+fun {m n} A => ∀ (T : Finset (Fin m)), T.card = 3 → ∀ (i j : Fin n), T ⊆ A i → T ⊆ A j → i = j
+def AMR157.ones : {m n : ℕ} → Matrix m n → ℕ :=
+fun {m n} A => ∑ i, (A i).card
+def AMR157.z : ℕ → ℕ → ℕ :=
+fun m n => {A | Legal A}.sup ones
+AMR157.z_spec (m n t : ℕ) : z m n ≤ t ↔ ∀ (A : Matrix m n), Legal A → ones A ≤ t
+AMR157.z_attained (m n : ℕ) : ∃ A, Legal A ∧ z m n = ones A
+AMR157.matrix_bound {m n : ℕ} {A : Matrix m n} (hm : 8 ≤ m) (res : m % 6 = 2 ∨ m % 6 = 4) (hn : n = m.choose 3 / 4 - 8)
+  (ok : Legal A) : ones A ≤ 4 * n + 3
+AMR157.theorem1 {m n : ℕ} (hm : 8 ≤ m) (res : m % 6 = 2 ∨ m % 6 = 4) (hn : n = m.choose 3 / 4 - 8) : z m n ≤ 4 * n + 3
+'AMR157.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.g_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.restrict_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.odd_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.only_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.row_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.z_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.z_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR157.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Jan  2 14:51:10 UTC 2027

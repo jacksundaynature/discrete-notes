@@ -1,0 +1,40 @@
+Sat Jan  2 14:49:47 UTC 2027
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [2491/2493] Built Bounds (3.3s)
+Build completed successfully (2493 jobs).
+
+real	0m7.765s
+user	0m6.705s
+sys	0m2.071s
+$ lake env lean Audit.lean
+AMR072.theorem1a.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {d : ℕ}
+  (hd : G.maxDegree ≤ d) (S : Finset V) :
+  (RED G S → F Kind.red d (Fintype.card V) ≤ S.card) ∧
+    (DET G S → F Kind.det d (Fintype.card V) ≤ S.card) ∧ (ERR G S → F Kind.err d (Fintype.card V) ≤ S.card)
+AMR072.det_slack.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {S : Finset V} {d : ℕ} (hd : G.maxDegree ≤ d) (h : DET G S) :
+  2 * (3 * Fintype.card V) + (S \ low G S).card ≤ 2 * ((d + 2) * S.card)
+AMR072.odd_nonleaves.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+  {S : Finset V} (h : DET G S) (odd : S.card % 2 = 1) : 3 ≤ (S \ low G S).card
+AMR072.det_odd.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {S : Finset V}
+  {d : ℕ} (hd : G.maxDegree ≤ d) (h : DET G S) (odd : S.card % 2 = 1) : 3 * Fintype.card V + 2 ≤ (d + 2) * S.card
+AMR072.red_even.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {S : Finset V}
+  {d : ℕ} (hd : G.maxDegree ≤ d) (h : RED G S) (eq : 2 * Fintype.card V = (d + 1) * S.card) : S.card % 2 = 0
+AMR072.closed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V)
+  (v : V) : x G S v = (insert v (G.neighborFinset v) ∩ S).card
+'AMR072.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.red_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.err_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.red_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.det_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.red_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.det_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.err_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AMR072.theorem1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat Jan  2 14:49:57 UTC 2027

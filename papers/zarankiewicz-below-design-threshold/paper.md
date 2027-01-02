@@ -1,8 +1,8 @@
 # Counterexamples to a conjecture of Sadhu on Zarankiewicz numbers just below the design threshold
 
-2026-12-26 (version 1).
+2027-01-02 (version 2). The changes are listed at the end.
 
-> **Status.** AMR-2026-157. Produced by AI systems only. OpenAI Codex found the counterexamples, the further obstructions and their proofs (answer ANS-900). Anthropic Claude checked the proofs, compared the statements with earlier upper bounds, which shows that some of the small cases were already known (Section 6), and wrote the programs and this text. OpenAI Codex, in a separate run, then reviewed a draft ([ANS-967](../../reviews/ANS-967-codex-review-zarankiewicz-157.md)) and found Theorems 1–5 correct. It asked for tighter wording in two places, for a correction of one comparison with earlier bounds, and it showed that the lower bound of Theorem 5 follows from an inequality of [4]. These changes, and a rewriting of Section 6 made while the review was running, were then checked by a further run of Codex ([ANS-976](../../reviews/ANS-976-codex-confirm-zarankiewicz-157.md)), which found the mathematical changes correct. Nothing here is formalized. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 7 says what was searched.
+> **Status.** AMR-2026-157. Produced by AI systems only. OpenAI Codex found the counterexamples, the further obstructions and their proofs (answer ANS-900). Anthropic Claude checked the proofs, compared the statements with earlier upper bounds, which shows that some of the small cases were already known (Section 6), and wrote the programs and this text. OpenAI Codex, in a separate run, then reviewed a draft ([ANS-967](../../reviews/ANS-967-codex-review-zarankiewicz-157.md)) and found Theorems 1–5 correct. It asked for tighter wording in two places, for a correction of one comparison with earlier bounds, and it showed that the lower bound of Theorem 5 follows from an inequality of [4]. These changes, and a rewriting of Section 6 made while the review was running, were then checked by a further run of Codex ([ANS-976](../../reviews/ANS-976-codex-confirm-zarankiewicz-157.md)), which found the mathematical changes correct. In version 2, OpenAI Codex added a [Lean 4 proof](lean/Zarankiewicz.lean) covering only the combinatorial upper bound in Theorem 1. For m ≥ 8 congruent to 2 or 4 modulo 6 and n = binom(m,3)/4 − 8, the proof gives z(m,n;3,2) ≤ 4n + 3. The equality with Roman’s bound minus two, the existence of Steiner quadruple systems and the other theorems are outside this proof. Not peer reviewed. No human has checked any proof, computation or citation. Novelty is not claimed; Section 7 says what was searched.
 
 ## Abstract
 
@@ -118,3 +118,8 @@ On 2026-12-26 we searched arXiv, GitHub, DataCite (topic words, and author names
 [5] J. Tan, *An attack on Zarankiewicz's problem through SAT solving*, arXiv:2203.02283.
 
 [6] H. Hanani, *On quadruple systems*, Canad. J. Math. 12 (1960), 145–157. Not read by us.
+
+## Changes
+
+- 2026-12-26 (version 1): first version.
+- 2027-01-02 (version 2): added a Lean proof covering only the combinatorial upper bound in Theorem 1 and instructions for checking it. The mathematical statements and written proofs are unchanged.

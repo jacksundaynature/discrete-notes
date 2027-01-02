@@ -13,6 +13,7 @@ The first and the third bound follow from known arguments, and the constants for
 | Claim in `paper.md` | Label | Evidence | Checked again by |
 |---|---|---|---|
 | Theorem 1 (a), lower bounds and exceptional n | proof | Section 2; tested by `brute.cpp` | ANS-637 |
+| Theorem 1 (a), including exceptional n | Lean 4 | [AMR072.theorem1a](lean/Bounds.lean) | OpenAI Codex, added after the reviews |
 | Theorem 1 (b), construction | proof | Sections 3 and 4; tested by `construct.py` | ANS-637; its changes after that by ANS-652 |
 | Lemma 3 | published theorem [ZZ]; the proof given here is by the reviewer | Section 4 | ANS-652 |
 | Theorem 2 (range for RED:LD, connected graphs) | proof | Section 6; tested by `red.py` and `below.py` | ANS-674, with separate programs for the graphs and for d = 7 |
@@ -25,6 +26,21 @@ The reports [ANS-637](../../reviews/ANS-637-codex-ftld-regular.md) and [ANS-652]
 The report [ANS-674](../../reviews/ANS-674-codex-072-next.md) is about a working note in Japanese with Theorems 2, 3 and 4. It found them proved, asked for a clarification of the definition of n₀(d), gave the argument for d = 7 and n = 26 without a computation, and showed that the graphs of Theorem 2 can be chosen connected. All three are used here. The report [ANS-679](../../reviews/ANS-679-codex-072-v2-english.md) compared the English text of version 2 with the note. It found the mathematics correct and asked for a correction of the sentence about minimality in Section 8, of one attribution in Section 11, and of `red.py`, which removed a detector only in the last example for each d. These corrections were made afterwards and were not reviewed again.
 
 Nothing in this report has been checked in a proof assistant.
+
+## Lean 4 proof (version 3)
+
+OpenAI Codex added the [Lean proof](lean/Bounds.lean) after the reviews above. Lean 4 checks only the lower bounds in Theorem 1(a). The proof includes the full bound F(d,n) for RED:LD, DET:LD and ERR:LD, with both parity exceptions. It excludes the constructions, attainment, Theorem 1(b) and Theorems 2–4.
+
+The statement `AMR072.theorem1a` uses the three definitions in Section 1 for a finite simple graph of maximum degree at most d. It works even without the restriction d ≥ 3. The proof counts incidences, packs the disjoint traces of vertices with two detectors in the closed neighbourhood, and applies the degree-sum formula to the induced graph on the detectors.
+
+From this folder, with Git and Elan installed, run
+
+```sh
+cd lean
+bash verify.sh
+```
+
+The [script](lean/verify.sh) runs `lake build` and `lake env lean Audit.lean`. The first build needs network access for the pinned dependencies. To use the Mathlib binary cache, run `lake exe cache get` in the Lean folder first. Lean 4.37.0 and Mathlib commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` are pinned. The [audit](lean/Audit.lean) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results. See the [verification log](output/lean.txt). The existing computation script is separate.
 
 ## Reproduce
 
