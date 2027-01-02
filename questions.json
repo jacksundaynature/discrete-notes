@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-438",
+  "title": "The exact minimax rate of proximal methods for the sum of a convex and a strongly convex function",
+  "status": "answered",
+  "arxiv": [
+   "2605.08593"
+  ],
+  "result": "[2605.08593v2](https://arxiv.org/abs/2605.08593v2). For the sum of a convex function f and a μ-strongly convex function g, Chari, Jang, Ryu and Açıkmeşe study methods that make 2N calls to the proximal maps of f and g. They measure the squared distance to the solution relative to the squared primal and dual distances at the start. Their method FDR has the worst case 1/(1+4N²μ²), and no method is better than 1/(1+2Nμ)²; they conjecture that FDR is exactly optimal. The report shows that this is false for every N ≥ 1 and every μ > 0, and that the optimal value for deterministic methods in dimension at least 4N+1 is exactly 1/((2N−1)μ+√(1+μ²))². It is attained by an alternating proximal iteration of the same form as FDR with another start and other step sizes, which do not depend on N; so one run is optimal for all N at once. The worst case of FDR is less than twice the optimal value, and the factor 2 is approached. The exact value is also given for any number of calls, for each choice of the function called first, and for orders with repeated calls, and it is the same for the sum of a monotone and a strongly monotone operator. Randomised methods and smaller dimensions are not treated.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/convex-strongly-convex-proximal-minimax/",
+  "source": "papers/convex-strongly-convex-proximal-minimax/paper.md"
+ },
+ {
   "report": "AMR-2026-437",
   "title": "The Möbius function of the weak order on alternating sign matrices is unbounded",
   "status": "answered (counterexample)",
