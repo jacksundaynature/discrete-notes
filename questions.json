@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-430",
+  "title": "The least Frobenius number of a complete intersection numerical semigroup with given multiplicity and embedding dimension",
+  "status": "partial result",
+  "arxiv": [
+   "2608.21556"
+  ],
+  "result": "[2608.21556](https://arxiv.org/abs/2608.21556). Li and Zhang showed that a complete intersection numerical semigroup with embedding dimension e ≥ 2 and multiplicity m exists exactly when m ≥ 2^(e−1), and named the least Frobenius number for given (e, m) as a question for further work. The report proves F ≥ (e−1)m(m^(1/(e−1)) − 1) − 1, with equality exactly when m = q^(e−1); then the only semigroup attaining it is ⟨q^(e−1), q^(e−1)+q^(e−2), …, q^(e−1)+1⟩, so for these pairs the least Frobenius number is (e−1)q^(e−1)(q−1) − 1. For e = 3 the bound is asymptotically sharp for every m: the least conductor is 2m^(3/2) + O(m^(1+ε)). Telescopic semigroups give an upper bound from each factorization of m, and the least values for small pairs are tabulated. The exact value for other m remains open, and so does asymptotic sharpness for e ≥ 4.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/complete-intersection-least-frobenius/",
+  "source": "papers/complete-intersection-least-frobenius/paper.md"
+ },
+ {
   "report": "AMR-2026-429",
   "title": "Which words in two positive semidefinite matrices are bounded by tr(AⁿBᵐ), and the exact range of the refined BMV upper bound",
   "status": "theorem",
