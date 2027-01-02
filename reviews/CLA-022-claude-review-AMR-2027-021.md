@@ -1,0 +1,9 @@
+# CLA-022: review of AMR-2027-021
+
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-021](../papers/weighted-simplex-mu2/paper.md). It is not the text of the report. The reviewer's own programs are not included. It repeats Section 9 of the report.
+
+Verdict: no error in a theorem; one wrong count, claims that went too far, a wrong factor and missing sentences in the exposition, corrected afterwards.
+
+One separate Anthropic Claude session reviewed the first draft on 2027-01-02. It was told that the draft might be wrong, worked without the web, and did not see our programs. It checked every proof line by line, with symbolic computation for the identities, and found no error in a theorem. With its own program it computed the covering radius of $`\mathop{\mathrm{conv}}\nolimits\{(-1,-2),(1,0),(0,c)\}`$ for $`c=3/2,2,3,5`$ and of 42 triangles $`T(p,q,1)`$ (all equal to $`G`$), the largest covering radius over the 49 directions with entries at most 2 for ten weight vectors (all equal to $`\max\{F,G\}`$), and over the directions with entries at most 3 for $`(1,1,2,2)`$ and $`(1,2,2,2)`$ (the same values). It also tested (6), read with the normalized volume, on 40 random triangles, with no violation.
+
+It reported one wrong count (171 directions instead of 145 primitive ones), claims that went too far (that $`(1,1,2,2)`$ is the smallest integral counterexample, that the failure is at most 5%, that the set of weights is open), a missing sentence in the proof of Lemma 1 about translation, a wrong factor in Section 4, a missing reason in Section 1, and an imprecise remark on the grid. All were corrected. It observed the symmetry $`p\leftrightarrow r`$ in Section 5, which we added. The corrected text was not reviewed again. No human has checked anything.

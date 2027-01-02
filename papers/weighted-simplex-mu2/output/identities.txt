@@ -1,0 +1,8 @@
+barycentric values and t = G: 300 random (p,q,r)
+(A),(B),(C) equivalent to the barycentric conditions and without integer solution in [-15,15]^2: 300
+certificate point x: min over translates of the gauge equals G: 300
+G-F identity for w2=w3 and the criterion for w2<=w3: 300
+surface-area bound equals G when p=r, exceeds it by (p-r)/(2 Vol) otherwise: 50+50 cases
+calibration: the same normalization gives equality for S(a,b,c): 20 cases
+(1,1,c,c): G=(c+3)/(2c+2), G-F=(c-1)/((2c+2)(2c+1)) for c=5/4..59/4
+ratio G/F at c=1+sqrt6: 1.050510257217, 7/2-sqrt6 = 1.050510257217; at c0+-0.01: 1.050510048052 1.050510049753
