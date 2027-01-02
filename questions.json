@@ -1,5 +1,18 @@
 [
  {
+  "report": "AMR-2026-432",
+  "title": "The homotopy type of the complex of strong Morse matchings on a cycle",
+  "status": "theorem",
+  "arxiv": [
+   "2609.06844",
+   "1709.04789",
+   "2001.05448"
+  ],
+  "result": "[2609.06844v1](https://arxiv.org/abs/2609.06844v1). Knudson and Owens-White defined the complex SM(C_n) of strong discrete Morse matchings on the cycle with n vertices, computed its homology for n ≤ 21 and wrote that it shows no discernible pattern. The report determines the homotopy type for every n ≥ 6: a wedge of spheres with two parts. The first part is three spheres of dimension 2k−1 if n = 4k, and otherwise one sphere of dimension 2⌊n/4⌋. The second part is four spheres of dimension 2k−2 if n = 3k, and otherwise two spheres of dimension 2⌊n/3⌋−1. For n = 5 this formula fails. As a consequence, going from n to n+3 is a double suspension exactly when n ≡ 2 or 3 (mod 4). The same argument gives a short proof of their theorem on the pure complex. Known before: the homotopy types of the simpler complexes used in the proof (Kozlov, [Nilakantan and Shukla](https://arxiv.org/abs/1709.04789), and [Deshpande and Singh](https://arxiv.org/abs/2001.05448)).",
+  "page": "https://jacksundaynature.github.io/discrete/papers/strong-morse-matchings-cycle/",
+  "source": "papers/strong-morse-matchings-cycle/paper.md"
+ },
+ {
   "report": "AMR-2026-431",
   "title": "Energy stability of explicit Runge–Kutta methods of order 4k with variable steps: a sharp criterion",
   "status": "theorem",
