@@ -1,5 +1,14 @@
 [
  {
+  "report": "AMR-2026-439",
+  "title": "Exact lengths of forced journeys in temporal graphs",
+  "status": "theorem",
+  "arxiv": [],
+  "result": "[doi:10.4230/LIPIcs.SAND.2026.16](https://doi.org/10.4230/LIPIcs.SAND.2026.16). A temporal graph is a sequence of S graphs on the same n vertices, and a strict journey uses at most one edge in each step. If every step contains a path from u to v and S ≥ n−1, there is a strict journey from u to v. Ilcinkas, Morawietz and Toullalan gave two upper bounds for the length of a shortest one: in terms of the average length of the paths, and in terms of a bound k for the length of every path. Their lower bounds do not always meet them. The report shows that both upper bounds are exact whenever they are not weaker than the trivial bound n−1. In particular, for 2 ≤ k ≤ b ≤ n−2, the least number of steps with a path of at most k edges that forces a journey with at most b edges is exactly n−1+⌊(n−k−1)(k−2)/(b−k+1)⌋. The worst cases are already attained when every graph is a tree whose diameter is the distance of u and v, so the exact worst case of the temporal diameter of always connected temporal graphs with diameter at most k in each step follows. The proof translates the problem into scheduling the cells of a rectangular grid. The upper bounds are due to the cited authors.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/forced-short-journeys-temporal-graphs/",
+  "source": "papers/forced-short-journeys-temporal-graphs/paper.md"
+ },
+ {
   "report": "AMR-2026-438",
   "title": "The exact minimax rate of proximal methods for the sum of a convex and a strongly convex function",
   "status": "answered",
