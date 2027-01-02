@@ -4,7 +4,7 @@
 
 > **Status.** AMR-2026-430, version 1. The question was chosen from a list of open questions compiled by Anthropic Claude; the results, proofs, programs, the Lean file and the text are by Anthropic Claude. A separate Anthropic Claude session, the same kind of system as the author, reviewed a draft ([CLA-003](../../reviews/CLA-003-claude-reviews-AMR-2026-430.md), a summary of the review): it had not seen the proofs being written, checked every proof, recomputed with its own programs, compiled the Lean file and compared its statements with the text, and found no error; the changes it asked for are listed in Section 9 and were not reviewed again. **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed; Section 8 says what was searched.
 >
-> **Lean 4.** Lean checks Theorems 1 and 2 for the sets that the file defines as those obtained from $`\mathbb N`$ by $`k`$ gluings: the inequality, that equality forces $`m=q^k`$, that the set $`T_k(q)`$ (defined by its recursion) attains it, and that no other set does. The file also proves the formulas for the multiplicity and the conductor of a gluing, and the inequality of arithmetic and geometric means that the proof uses. That these sets are exactly the complete intersection numerical semigroups with embedding dimension $`k+1`$ (Delorme's theorem and the additivity of the embedding dimension) is quoted from the literature and is not in the file; neither are the list of generators of $`T_k(q)`$, Theorem 3, Proposition 4 and the computations. See Section 7.
+> **Lean 4.** Lean checks Theorems 1 and 2 for the sets that the file defines as those obtained from $`\mathbb N`$ by $`k`$ gluings: the inequality, that equality forces $`m=q^k`$, that the set $`T_k(q)`$ (defined by its recursion) attains it, and that no other set does. The file also proves the formulas for the multiplicity and the conductor of a gluing, and the inequality of arithmetic and geometric means that the proof uses. That these sets are exactly the complete intersection numerical semigroups with embedding dimension $`k+1`$ (Delorme's theorem and the additivity of the embedding dimension) is quoted from the literature and is not in the file; neither are the list of generators of $`T_k(q)`$, Theorem 3, Proposition 4 and the computations. See Section 7, the [Lean file](lean/CIConductor.lean) and the [checking instructions](lean/README.md).
 >
 > **What rests on what.** Theorems 1 to 3 and Proposition 4 are proved by hand. They use Delorme's characterization of complete intersections by gluing and the additivity of the embedding dimension under gluing (quoted, Lemma 1 (c)). The computations of Section 6 are checks and data; no proof depends on them.
 
@@ -175,7 +175,7 @@ For $`e=3`$ the ratio $`c_3(m)/(2m^{3/2})`$ tends to 1 by Theorem 3. For $`e=4`$
 
 ## 7. The Lean formalization
 
-The file `lean/CIConductor.lean` (Lean 4, Mathlib) works with sets of natural numbers. It defines `glue a b S₁ S₂` as $`aS_1+bS_2`$, `NonMin S x` as "$`x`$ is a sum of two nonzero elements of $`S`$", and an inductive predicate `CI k S`: `CI 0 ℕ`, and `CI (k₁+k₂+1) (glue a b S₁ S₂)` whenever `CI k₁ S₁`, `CI k₂ S₂`, `NonMin S₂ a`, `NonMin S₁ b` and `Nat.Coprime a b`. `IsMult S m` says that $`m`$ is the least nonzero element, and `IsCond S c` that $`c`$ is the least number with $`[c,\infty)\subseteq S`$. It proves:
+The file [`lean/CIConductor.lean`](lean/CIConductor.lean) (Lean 4, Mathlib; [checking instructions](lean/README.md)) works with sets of natural numbers. It defines `glue a b S₁ S₂` as $`aS_1+bS_2`$, `NonMin S x` as "$`x`$ is a sum of two nonzero elements of $`S`$", and an inductive predicate `CI k S`: `CI 0 ℕ`, and `CI (k₁+k₂+1) (glue a b S₁ S₂)` whenever `CI k₁ S₁`, `CI k₂ S₂`, `NonMin S₂ a`, `NonMin S₁ b` and `Nat.Coprime a b`. `IsMult S m` says that $`m`$ is the least nonzero element, and `IsCond S c` that $`c`$ is the least number with $`[c,\infty)\subseteq S`$. It proves:
 
 * `isMult_glue`, `isCond_glue`: Lemma 1 (a), (b) (the conductor formula needs only that $`S_1`$, $`S_2`$ are submonoids, $`a\in S_2`$, $`b\in S_1`$, $`a,b\ge1`$ and $`\gcd(a,b)=1`$);
 * `ci_exists`: every set with `CI k S` has a multiplicity and a conductor;
@@ -224,4 +224,4 @@ The reviewer is a system of the same family as the author. No human has checked 
 
 ## Changes
 
-- 2027-01-02 (version 1): first version.
+- 2027-01-02 (version 1): first version. On the same day, after publication, links to the Lean file were added; the content did not change.

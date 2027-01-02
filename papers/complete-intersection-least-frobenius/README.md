@@ -22,6 +22,6 @@
 - `programs/enumerate_ci.py C [kmax mmax]`: all complete intersections with conductor ≤ C by gluing; recomputes generators, conductor and multiplicity from the generators; checks Theorem 1 and the equality cases; prints the least conductors.
 - `programs/presentations.py G`: all numerical semigroups of genus ≤ G, complete intersections by counting minimal relations, compared with the gluing enumeration.
 - `programs/e3_construction.py M`: the construction of Theorem 3 for 4 ≤ m ≤ M (conductor by Lemma 1 (b)).
-- `lean/`: the Lean file and how to check it.
+- [`lean/`](lean/README.md): the [Lean file](lean/CIConductor.lean) and how to check it.
 
 `SHA256SUMS` contains the SHA-256 values of all other files.
