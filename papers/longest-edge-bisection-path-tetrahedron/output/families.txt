@@ -1,0 +1,5 @@
+family 1: cone for alpha in (-0.10355, 0.10355); classes [20] at 12 values, no ties; conjecture [0.01, 0.1]; parent in R1+ for 100*alpha = 1..4 ; at alpha = 0.11 more than 300 classes
+family 2: cone for alpha in (-0.06699, 0.10355); classes [20] at 18 values, no ties; conjecture [-0.06, 0.1]; parent in R1+ for 100*alpha = -4..10 ; at alpha = 0.11 more than 300 classes
+family 3: cone for alpha in (-0.20711, 0.20711); classes [20] at 22 values, no ties; conjecture [0.01, 0.2]; parent in R1+ for 100*alpha = 1..7 
+family 4: cone for alpha in (-0.20711, 0.20711); classes [20] at 42 values, no ties; conjecture [-0.2, 0.2]; parent in R1+ for 100*alpha = -7..7 
+family 5: cone for alpha in (-0.09175, 0.20711); classes [7] at 31 values, no ties; conjecture [-0.09, 0.2]; parent in R1+ for 100*alpha = -9..4 

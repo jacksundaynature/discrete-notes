@@ -1,0 +1,16 @@
+tetrahedron   printed length   classes   normal forms (without / with the angle rule)
+family 1           21            20         21 / 20
+family 2        22-24            20         24 / 24
+family 3        23-26            20         26 / 24
+family 4        23-26            20         26 / 24
+family 5          7-8             7          8 / 8
+Example 3.1        25            21         25 / 25
+Remark 3.3 a       13            12         13 / 13
+Remark 3.3 b       14            13         14 / 14
+Remark 3.3 c       44            36         44 / 40
+T1                 39            37         40 / 39
+T2                 37            37         41 / 41
+T3                 43            37         43 / 43
+T4                 43            37         43 / 43
+T5                 43            37         43 / 43
+T6                 37            37         41 / 41

@@ -1,0 +1,12 @@
+positions up to translation, scaling and -1: {'P': 12, 'Q': 12, 'H': 12} total 36
+Lemma 1: the children of the 36 positions are as stated, all among the 36 positions
+orthonormal frame, start P: 3 classes, ties 0 , largest second/longest squared edge 3/4
+orthonormal frame, start Q: 3 classes, ties 0 , largest second/longest squared edge 3/4
+orthonormal frame, start H: 3 classes, ties 0 , largest second/longest squared edge 3/4
+4000 random forms: (1),(2) hold exactly when the marked edge is the unique longest edge in all 36 positions
+60 random forms in the cone, number of classes: times  {36: 60}
+q = (20, 21, 23, 1, 2, -1) in cone: True classes: 36 ties: 0
+near the Sommerville tetrahedron, number of classes: times  {37: 31}
+Sommerville tetrahedron: 4 classes
+1500 random sets of edges with the conditions of Corollary 4 lie in the cone; numbers of classes of 30 of them:  {37: 30}
+squared edges 2.8, 1.95; 1.9, 1.9, 1.9, 1: 21 classes, ties 0
