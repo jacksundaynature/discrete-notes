@@ -1,0 +1,16 @@
+n=6: paths only, 122 states
+n=6 variant A: Theorem 2 agrees in 616 cases (S,D), S<=20
+n=6 variant A: Theorem 3 agrees in 128 cases (k,S, cost <=k or =k)
+all cases agree
+n=7: paths only, 416 states
+n=7 variant A: Theorem 2 agrees in 795 cases (S,D), S<=20
+n=7 variant A: Theorem 3 agrees in 150 cases (k,S, cost <=k or =k)
+all cases agree
+n=8: paths only, 1472 states
+n=8 variant A: Theorem 2 agrees in 959 cases (S,D), S<=20
+n=8 variant A: Theorem 3 agrees in 168 cases (k,S, cost <=k or =k)
+all cases agree
+n=9: paths only, 5333 states
+n=9 variant A: Theorem 2 agrees in 1105 cases (S,D), S<=20
+n=9 variant A: Theorem 3 agrees in 182 cases (k,S, cost <=k or =k)
+all cases agree

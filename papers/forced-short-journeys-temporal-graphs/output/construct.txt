@@ -1,0 +1,4 @@
+uniform: 881 triples (n,k,S), n <= 16: snapshots of diameter k, shortest journey as in Theorem 3
+average: 550 random triples (n,S,D), n <= 24: shortest journey as in Theorem 2
+threshold: 1096 triples (n,k,b), n <= 22, T <= 70: T-1 steps without a journey of at most b edges
+threshold: the lower bound of the source is not sharp for 424 triples with n <= 22

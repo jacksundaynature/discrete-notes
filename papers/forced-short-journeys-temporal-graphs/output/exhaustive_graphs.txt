@@ -1,0 +1,24 @@
+n=3: 8 snapshots, 6 states
+n=3 variant A: Theorem 2 agrees in 13 cases (S,D), S<=14
+n=3 variant A: Theorem 3 agrees in 26 cases (k,S, cost <=k or =k)
+n=3 variant B: Theorem 2 agrees in 13 cases (S,D), S<=14
+n=3 variant B: Theorem 3 agrees in 26 cases (k,S, cost <=k or =k)
+all cases agree
+n=4: 64 snapshots, 18 states
+n=4 variant A: Theorem 2 agrees in 114 cases (S,D), S<=14
+n=4 variant A: Theorem 3 agrees in 48 cases (k,S, cost <=k or =k)
+n=4 variant B: Theorem 2 agrees in 114 cases (S,D), S<=14
+n=4 variant B: Theorem 3 agrees in 48 cases (k,S, cost <=k or =k)
+all cases agree
+n=5: 1024 snapshots, 58 states
+n=5 variant A: Theorem 2 agrees in 209 cases (S,D), S<=14
+n=5 variant A: Theorem 3 agrees in 66 cases (k,S, cost <=k or =k)
+n=5 variant B: Theorem 2 agrees in 209 cases (S,D), S<=14
+n=5 variant B: Theorem 3 agrees in 66 cases (k,S, cost <=k or =k)
+all cases agree
+n=6: 32768 snapshots, 198 states
+n=6 variant A: Theorem 2 agrees in 295 cases (S,D), S<=14
+n=6 variant A: Theorem 3 agrees in 80 cases (k,S, cost <=k or =k)
+n=6 variant B: Theorem 2 agrees in 295 cases (S,D), S<=14
+n=6 variant B: Theorem 3 agrees in 80 cases (k,S, cost <=k or =k)
+all cases agree

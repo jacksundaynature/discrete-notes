@@ -1,0 +1,4 @@
+n=10: paths only, 19633 states
+n=10 variant A: Theorem 2 agrees in 1230 cases (S,D), S<=20
+n=10 variant A: Theorem 3 agrees in 192 cases (k,S, cost <=k or =k)
+all cases agree
