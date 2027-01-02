@@ -1,0 +1,15 @@
+h(0)=1; jumps of 2 at a = 1 4 10 18 25 40 53 70 90 110 134 157 187 214 250 281 ...
+1 <= a <= 20000:
+  a+2 <= h(a) <= 2a+1: yes
+  h(a) < a+sqrt(a)+3: yes
+  h(a) >= a+0.949 sqrt(a): yes
+100 <= a <= 20000: (h(a)-a)/sqrt(a) is smallest, 0.9494, at a=17615 and largest, 1.0488, at a=110
+a=1 h(a)-a=2 ratio 2.0000
+a=10 h(a)-a=4 ratio 1.2649
+a=100 h(a)-a=10 ratio 1.0000
+a=1000 h(a)-a=31 ratio 0.9803
+a=2000 h(a)-a=43 ratio 0.9615
+a=5000 h(a)-a=68 ratio 0.9617
+a=10000 h(a)-a=95 ratio 0.9500
+a=20000 h(a)-a=135 ratio 0.9546
+Lemmas 3 and 4 hold for all m <= 300 at all points with a+b <= 2m+2

@@ -1,0 +1,4 @@
+n=2 M=0.7600  max window sum 0.7600  Lipschitz const of a,h 17.8  x(kT): 1.0000 -1.0231 1.0467 -1.0709
+n=2 M=0.8000  max window sum 0.8000  Lipschitz const of a,h 18.2  x(kT): 1.0000 -1.1018 1.2140 -1.3376
+n=3 M=0.5000  max window sum 0.5000  Lipschitz const of a,h 21.9  x(kT): 1.0000 -1.0407 1.0830 -1.1271
+n=4 M=0.3500  max window sum 0.3500  Lipschitz const of a,h 50.4  x(kT): 1.0000 -1.0500 1.1025 -1.1576

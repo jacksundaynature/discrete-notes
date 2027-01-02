@@ -1,0 +1,4 @@
+(1) xi(C)+xi(C^T) = 6 int|grad H|^2:  ok
+(2) block copula, beta = 1: xi = 0.5
+(3) W0: max density 0.999983  energy formula ok  limit of F_r + pi(1+2 log 2) = 0.0
+(4) log R: -0.617386 -0.617386

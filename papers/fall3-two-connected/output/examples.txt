@@ -1,0 +1,32 @@
+piece with 8 vertices, a signing with 3 minus edges
+piece with 12 vertices, a signing with 3 minus edges
+piece with 14 vertices, a signing with 4 minus edges
+piece with 16 vertices, a signing with 4 minus edges
+piece with 16 vertices, a signing with 3 minus edges
+piece with 16 vertices, a signing with 5 minus edges
+piece with 18 vertices, a signing with 5 minus edges
+piece with 18 vertices, a signing with 3 minus edges
+piece with 20 vertices, a signing with 5 minus edges
+piece with 20 vertices, a signing with 7 minus edges
+piece with 20 vertices, a signing with 5 minus edges
+piece with 20 vertices, a signing with 7 minus edges
+piece with 20 vertices, a signing with 5 minus edges
+piece with 20 vertices, a signing with 6 minus edges
+piece with 20 vertices, a signing with 6 minus edges
+piece with 20 vertices, a signing with 5 minus edges
+piece with 20 vertices, a signing with 3 minus edges
+piece with 20 vertices, a signing with 5 minus edges
+piece with 22 vertices, a signing with 6 minus edges
+piece with 22 vertices, a signing with 7 minus edges
+piece with 22 vertices, a signing with 4 minus edges
+piece with 22 vertices, a signing with 5 minus edges
+piece with 22 vertices, a signing with 8 minus edges
+piece with 22 vertices, a signing with 5 minus edges
+piece with 22 vertices, a signing with 5 minus edges
+piece with 22 vertices, a signing with 6 minus edges
+piece with 22 vertices, a signing with 6 minus edges
+piece with 22 vertices, a signing with 7 minus edges
+cube example: 50 vertices, |det| 21504 per 21504
+ edges 0-4 0-5 0-6 1-5 8-15 8-16 8-18 9-16 9-17 9-19 10-17 10-18 10-20 11-18 11-19 11-21 12-19 12-20 12-15 13-20 13-16 14-21 14-15 14-17 1-21 13-6 1-7 2-6 2-7 22-29 22-30 22-32 23-30 23-31 24-31 24-32 24-34 25-32 25-33 25-35 26-33 26-34 26-29 27-34 27-35 27-30 28-35 28-29 28-31 2-33 23-4 3-7 3-4 36-43 36-44 36-46 37-44 37-45 37-47 38-45 38-46 38-48 39-46 39-49 40-47 40-48 40-43 41-48 41-49 41-44 42-49 42-43 42-45 3-47 39-5
+ colouring 11120020222120011100120102200122101120022210121110
+random graphs built from pieces: 40 all with |det| = per and coloured; numbers of vertices [50, 50, 68, 68, 68, 68, 68, 68, 72, 72, 72, 72, 84, 86, 88, 94, 98, 98, 102, 106, 106, 106, 108, 108, 110, 114, 116, 116, 116, 116, 118, 118, 120, 120, 120, 122, 122, 124, 124, 128]

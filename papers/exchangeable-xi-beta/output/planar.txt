@@ -1,0 +1,8 @@
+M 4  cells per side  128  gamma 2.05805  c 1.80771  contact set within max-norm 1.950  Solved
+M 4  cells per side  180  gamma 2.05817  c 1.80776  contact set within max-norm 2.005  Solved
+M 4  cells per side  256  gamma 2.05823  c 1.80779  contact set within max-norm 1.967  Solved
+M 4  extrapolated with an error term const/n^2: gamma 2.0583
+M 8  cells per side  128  gamma 2.05807  c 1.80825  contact set within max-norm 1.961  Solved
+M 8  cells per side  180  gamma 2.05831  c 1.80840  contact set within max-norm 1.935  Solved
+M 8  cells per side  256  gamma 2.05844  c 1.80846  contact set within max-norm 1.984  Solved
+M 8  extrapolated with an error term const/n^2: gamma 2.0586
