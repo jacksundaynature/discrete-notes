@@ -1,0 +1,8 @@
+k=2: different orbits 2, intervals [x,z] 3, values of mu: -1:1 1:2
+  complexes K_x(z), z>x, that are not cones: 0; mu(x,z) differs from the predicted value: 0
+k=3: different orbits 9, intervals [x,z] 31, values of mu: -1:12 0:6 1:13
+  complexes K_x(z), z>x, that are not cones: 0; mu(x,z) differs from the predicted value: 0
+k=4: different orbits 126, intervals [x,z] 1474, values of mu: -1:380 0:713 1:381
+  complexes K_x(z), z>x, that are not cones: 2; mu(x,z) differs from the predicted value: 6
+k=5: different orbits 9904, intervals [x,z] 543848, values of mu: -1:69069 0:405709 1:69070
+  complexes K_x(z), z>x, that are not cones: 1137; mu(x,z) differs from the predicted value: 2782

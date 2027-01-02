@@ -1,0 +1,5 @@
+ASM_6, A     x=5|46|246|2456|13456 z=1|12|123|1234|12345: elements >= x 290, elements of [x,z] 290, mu(x,z)=-2, predicted -1, K_x(z) facets: 12345
+ASM_8, B     x=5|47|368|2468|24568|134578|1234578 z=1|12|123|1234|12345|123456|1234567: elements >= x 5101, elements of [x,z] 5101, mu(x,z)=-3, predicted -1, K_x(z) facets: 1234567
+family, m=7  x=5|2457|134567|146|37 z=1|1234|123457|123|13: elements >= x 967, elements of [x,z] 644, mu(x,z)=-3, predicted 0, K_x(z) facets: 13456 12346 1245 1235
+family, m=8  x=1567|12457|7|1268|2345|1345678 z=1234|12345|2|1234|1234|1234568: elements >= x 4649, elements of [x,z] 3300, mu(x,z)=6, predicted 0, K_x(z) facets: 134567 124567 123567 123467 123457
+family, m=4  x=2|124|34 z=1|123|13: elements >= x 14, elements of [x,z] 13, mu(x,z)=-1, predicted 0, K_x(z) facets: 23 13 12

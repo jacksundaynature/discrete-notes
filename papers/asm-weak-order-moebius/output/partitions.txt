@@ -1,0 +1,12 @@
+k=2 distinct orbits 2
+elements 3  mu: -1:1 1:2
+K_x(z) not a cone: 0 ; mu(x,z) differs from the value predicted by x w_J = z: 0
+k=3 distinct orbits 9
+elements 31  mu: -1:12 0:6 1:13
+K_x(z) not a cone: 0 ; mu(x,z) differs from the value predicted by x w_J = z: 0
+k=4 distinct orbits 126
+elements 1474  mu: -1:380 0:713 1:381
+K_x(z) not a cone: 2 ; mu(x,z) differs from the value predicted by x w_J = z: 6
+k=5 distinct orbits 9904
+elements 543848  mu: -1:69069 0:405709 1:69070
+K_x(z) not a cone: 1137 ; mu(x,z) differs from the value predicted by x w_J = z: 2782
