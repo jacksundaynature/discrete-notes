@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-437",
+  "title": "The Möbius function of the weak order on alternating sign matrices is unbounded",
+  "status": "answered (counterexample)",
+  "arxiv": [
+   "2605.08033"
+  ],
+  "result": "[FPSAC 2026, Article 84](https://sites.math.washington.edu/fpsac2026/public/abstracts/h%C3%B6ngesberg.pdf). Hamaker and Reiner defined a weak order on alternating sign matrices that extends the weak order on permutations. Höngesberg, Konvalinka and Rubey extended it to chain quilts, and conjectured that its Möbius function takes only the values −1, 0 and 1. The report gives a matrix of size 6 for which the value of the interval up to the identity matrix is −2. Block sums then give values of absolute value at least 2^⌊n/6⌋ for size n, and a matrix of size 8 gives 3^⌊n/8⌋, so the Möbius function is unbounded. For quilts of type (P, C_k) the conjecture is true if the smaller of k and the rank of P is at most 5, and false for every P and k if it is at least 6. The open interval of the first example is a wedge of two 3-spheres up to homotopy. Hamaker and Reiner had a stronger conjecture on the topology of the intervals, which [Defant](https://arxiv.org/abs/2605.08033) disproved for size 6 with an interval of Möbius value 1; the report shows that it is true for sizes up to 5. How fast the largest value grows remains open.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/asm-weak-order-moebius/",
+  "source": "papers/asm-weak-order-moebius/paper.md"
+ },
+ {
   "report": "AMR-2026-436",
   "title": "Longest-edge bisection near the path tetrahedron: exact region and number of shapes",
   "status": "answered",
