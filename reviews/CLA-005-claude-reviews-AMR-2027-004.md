@@ -1,6 +1,6 @@
-# CLA-005: reviews of AMR-2026-432
+# CLA-005: reviews of AMR-2027-004
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of two reviews of the first draft of [AMR-2026-432](../papers/strong-morse-matchings-cycle/paper.md). It is not the text of the reports, and the reviewers' own programs are not included. It repeats Section 9 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of two reviews of the first draft of [AMR-2027-004](../papers/strong-morse-matchings-cycle/paper.md). It is not the text of the reports, and the reviewers' own programs are not included. It repeats Section 9 of the report.
 
 Verdict: no error in the lemmas, theorems and proofs; one false side remark and missing hypotheses in two remarks, corrected afterwards.
 

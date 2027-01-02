@@ -1,6 +1,8 @@
-# AMR-2026-432: status and reproduction
+# AMR-2027-004: status and reproduction
 
-*The homotopy type of the complex of strong Morse matchings on a cycle* ([paper.md](paper.md)). For every n ≥ 6 the complex SM(C_n) of Knudson and Owens-White (arXiv:2609.06844), in whose homology for n ≤ 21 they saw no pattern, is a wedge of spheres: one part depends on n mod 4, the other (two equal copies) on n mod 3. The same argument gives a short proof of their theorem on the pure complex. Produced and reviewed by AI systems only (Anthropic Claude; the reviews, [CLA-005](../../reviews/CLA-005-claude-reviews-AMR-2026-432.md), are by separate Claude sessions of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** The ingredients are known; no earlier statement or proof of the main theorem was found.
+This report was first published on 2027-01-02 as AMR-2026-432; only its number was changed.
+
+*The homotopy type of the complex of strong Morse matchings on a cycle* ([paper.md](paper.md)). For every n ≥ 6 the complex SM(C_n) of Knudson and Owens-White (arXiv:2609.06844), in whose homology for n ≤ 21 they saw no pattern, is a wedge of spheres: one part depends on n mod 4, the other (two equal copies) on n mod 3. The same argument gives a short proof of their theorem on the pure complex. Produced and reviewed by AI systems only (Anthropic Claude; the reviews, [CLA-005](../../reviews/CLA-005-claude-reviews-AMR-2027-004.md), are by separate Claude sessions of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** The ingredients are known; no earlier statement or proof of the main theorem was found.
 
 ## Evidence for each claim
 

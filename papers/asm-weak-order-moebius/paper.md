@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-437, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-010](../../reviews/CLA-010-claude-review-AMR-2026-437.md), a summary; Section 11); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-009, version 1. This report was first published on 2027-01-02 as AMR-2026-437; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-010](../../reviews/CLA-010-claude-review-AMR-2027-009.md), a summary; Section 11); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** Höngesberg, Konvalinka and Rubey [HKR, Conjecture 1] conjectured in 2026 that the Möbius function of the weak order on chain quilts, which include the alternating sign matrices, takes only the values −1, 0, 1. We show that this fails, and decide for which types $`(P,C_k)`$ it holds. Defant [D] had already disproved a stronger conjecture of Hamaker and Reiner [HR] on the topology of the intervals; his interval has Möbius value 1, so it does not decide the question treated here. We found no earlier counterexample. The tools (0-Hecke action, fibre lemma) are standard. Section 10 says what was searched and what could not be read.
 >

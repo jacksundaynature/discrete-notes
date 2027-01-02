@@ -1,6 +1,8 @@
-# AMR-2026-436: status and reproduction
+# AMR-2027-008: status and reproduction
 
-*Longest-edge bisection near the path tetrahedron: exact region and number of shapes* ([paper.md](paper.md)). The exact set of linear images of the path tetrahedron for which longest-edge bisection cuts the same edges as for the path tetrahedron (Theorem 1); the number of similarity classes there, 36, 20, 12, 8, 7 or 3, from the symmetry group (Theorem 2); finiteness for the five families of Conjecture 3.1 of Michaud and Korotov (arXiv:2512.07315) in the whole conjectured ranges, with 20, 20, 20, 20 and 7 classes (Theorem 3); a condition on the edges for at most 37 classes (Corollary 4). Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-009](../../reviews/CLA-009-claude-review-AMR-2026-436.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** The double counting in the printed orbit lengths and the values 20 and 7 as computed values are known (arXiv:2611.12642).
+This report was first published on 2027-01-02 as AMR-2026-436; only its number was changed.
+
+*Longest-edge bisection near the path tetrahedron: exact region and number of shapes* ([paper.md](paper.md)). The exact set of linear images of the path tetrahedron for which longest-edge bisection cuts the same edges as for the path tetrahedron (Theorem 1); the number of similarity classes there, 36, 20, 12, 8, 7 or 3, from the symmetry group (Theorem 2); finiteness for the five families of Conjecture 3.1 of Michaud and Korotov (arXiv:2512.07315) in the whole conjectured ranges, with 20, 20, 20, 20 and 7 classes (Theorem 3); a condition on the edges for at most 37 classes (Corollary 4). Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-009](../../reviews/CLA-009-claude-review-AMR-2027-008.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** The double counting in the printed orbit lengths and the values 20 and 7 as computed values are known (arXiv:2611.12642).
 
 ## Evidence for each claim
 

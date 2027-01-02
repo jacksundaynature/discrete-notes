@@ -1,6 +1,6 @@
-# CLA-012: review of AMR-2026-439
+# CLA-012: review of AMR-2027-011
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-439](../papers/forced-short-journeys-temporal-graphs/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 7 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-011](../papers/forced-short-journeys-temporal-graphs/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 7 of the report.
 
 Verdict: no error in the theorems, lemmas, corollaries and proofs; missing hypotheses in the abstract and in Section 1, missing explanations in two lemmas and an inexact description of two tests, corrected afterwards.
 

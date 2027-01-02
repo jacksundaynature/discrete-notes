@@ -1,6 +1,6 @@
-# CLA-014: review of AMR-2026-441
+# CLA-014: review of AMR-2027-013
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-441](../papers/unilluminable-rooms-with-posts/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats the end of Section 9 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-013](../papers/unilluminable-rooms-with-posts/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats the end of Section 9 of the report.
 
 Verdict: no error in the theorems, lemmas, proofs and numbers; statements that claimed too much, undefined terms in one formula and small steps that were not written out, corrected afterwards.
 

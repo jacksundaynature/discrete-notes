@@ -1,6 +1,8 @@
-# AMR-2026-439: status and reproduction
+# AMR-2027-011: status and reproduction
 
-*Exact lengths of forced journeys in temporal graphs* ([paper.md](paper.md)). If every snapshot of a temporal graph on n vertices has a u-v path, how long can a shortest strict journey from u to v be? The upper bounds of Ilcinkas, Morawietz and Toullalan (SAND 2026) are shown to be exact, also when all snapshots are trees of bounded diameter. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-012](../../reviews/CLA-012-claude-review-AMR-2026-439.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
+This report was first published on 2027-01-02 as AMR-2026-439; only its number was changed.
+
+*Exact lengths of forced journeys in temporal graphs* ([paper.md](paper.md)). If every snapshot of a temporal graph on n vertices has a u-v path, how long can a shortest strict journey from u to v be? The upper bounds of Ilcinkas, Morawietz and Toullalan (SAND 2026) are shown to be exact, also when all snapshots are trees of bounded diameter. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-012](../../reviews/CLA-012-claude-review-AMR-2027-011.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
 
 ## Evidence for each claim
 

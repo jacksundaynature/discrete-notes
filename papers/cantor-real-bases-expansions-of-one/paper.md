@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-433, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-006](../../reviews/CLA-006-claude-review-AMR-2026-433.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-005, version 1. This report was first published on 2027-01-02 as AMR-2026-433; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-006](../../reviews/CLA-006-claude-review-AMR-2027-005.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** For periodic ("alternate") bases, existence is a theorem of Charlier, Kreczman, Masáková and Pelantová [CKMP] and uniqueness in general is a theorem of Šťovíček and Pelantová [SP]. Both papers say that the non-periodic case is open. We found no earlier statement or proof of Theorems 1–4 for non-periodic bases. Corollary 5 (b) contains the two known theorems with a different proof. Section 8 says what was searched and what could not be read.
 >
@@ -227,7 +227,7 @@ On 2027-01-02 we searched the web for the statements in several wordings (also f
 
 ## 9. Review
 
-One separate Anthropic Claude session reviewed the first draft on 2027-01-02 ([CLA-006](../../reviews/CLA-006-claude-review-AMR-2026-433.md), a summary). It had no access to the session that wrote the proofs or to the web, and was told that the draft might be wrong. So the statements about the literature were not checked by it.
+One separate Anthropic Claude session reviewed the first draft on 2027-01-02 ([CLA-006](../../reviews/CLA-006-claude-review-AMR-2027-005.md), a summary). It had no access to the session that wrote the proofs or to the web, and was told that the draft might be wrong. So the statements about the literature were not checked by it.
 
 It went through every proof line by line and found no error in a theorem, lemma, corollary or remark. Before it read our programs it wrote its own. For Theorem 1 these confirmed the greedy expansions at $`-12\le\ell<85`$ and the quasi-greedy digits up to position 1365 at $`-12\le\ell<21`$ for four solutions, and, with error bounds from Section 3, the two different values of $`b_0`$. They compared the criterion of Theorem 2 with the numerical behaviour for ten sequences $`L`$, among them irregular ones, and checked Lemmas 1 and 2 on 1500 random lists with finite and eventually periodic words, and Theorem 4 (b) with Remark 3 for $`n\le60`$.
 

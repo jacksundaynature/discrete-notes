@@ -1,6 +1,8 @@
-# AMR-2026-434: status and reproduction
+# AMR-2027-006: status and reproduction
 
-*The A-stable second-order multistep methods with prescribed damping and smallest error constant* ([paper.md](paper.md)). Proof, for every number of steps k, of a conjecture of Jensen, Lóczi and Ketcheson (arXiv:2610.22685, Remark 4.5), who proved k = 2: the optimal method has sigma = c(zeta+kappa)^k. The minimum is 1/12 + (1/4)((1-kappa)/(1+kappa))^2 tan^2(pi/(2k)) (Theorem 1). Theorem 2 gives the minimum for any fixed sigma with all zeros in the open unit disk. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-007](../../reviews/CLA-007-claude-review-AMR-2026-434.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
+This report was first published on 2027-01-02 as AMR-2026-434; only its number was changed.
+
+*The A-stable second-order multistep methods with prescribed damping and smallest error constant* ([paper.md](paper.md)). Proof, for every number of steps k, of a conjecture of Jensen, Lóczi and Ketcheson (arXiv:2610.22685, Remark 4.5), who proved k = 2: the optimal method has sigma = c(zeta+kappa)^k. The minimum is 1/12 + (1/4)((1-kappa)/(1+kappa))^2 tan^2(pi/(2k)) (Theorem 1). Theorem 2 gives the minimum for any fixed sigma with all zeros in the open unit disk. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-007](../../reviews/CLA-007-claude-review-AMR-2027-006.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
 
 ## Evidence for each claim
 

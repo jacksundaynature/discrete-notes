@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-441, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-014](../../reviews/CLA-014-claude-review-AMR-2026-441.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-013, version 1. This report was first published on 2027-01-02 as AMR-2026-441; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-014](../../reviews/CLA-014-claude-review-AMR-2027-013.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** De Winter and Tokarsky [WT] determined the least number of sides of a lattice room with two sources and at most four posts, and asked for the least number with any number of posts. The answer, 10, the table for every number of posts, the bound $`N\ge w+h+8`$ and the results for many sources and for the square tiling are ours as far as we know. We found no earlier answer. Section 8 says what was searched and what could not be read.
 >

@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-439, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-012](../../reviews/CLA-012-claude-review-AMR-2026-439.md), a summary; Section 7); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-011, version 1. This report was first published on 2027-01-02 as AMR-2026-439; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-012](../../reviews/CLA-012-claude-review-AMR-2027-011.md), a summary; Section 7); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** Ilcinkas, Morawietz and Toullalan [IMT] (2026) proved two upper bounds for the length of a shortest journey and gave lower bounds that do not always meet them. We show that both upper bounds are best possible whenever they are not weaker than the trivial bound $`n-1`$ (the exact ranges are in Theorem 2 and Corollary 4). New, as far as we know, are the reduction to a scheduling problem (Theorem 1), the constructions, and the fact that the same values hold when all snapshots are connected and have small diameter. The upper bounds themselves are due to [IMT]; we give another proof. Section 6 says what was searched and what could not be read.
 >

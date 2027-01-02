@@ -1,6 +1,8 @@
-# AMR-2026-435: status and reproduction
+# AMR-2027-007: status and reproduction
 
-*Cubic Halin graphs are 2-tone 6-colourable* ([paper.md](paper.md)). Proof of Conjecture 3.1 of Al Bazzal and Togni (arXiv:2603.18674), and an extension to subdivisions: a subdivision of a cubic Halin graph is 2-tone 6-colourable if and only if it does not contain K_4 minus an edge. The proofs are computer-assisted. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-008](../../reviews/CLA-008-claude-review-AMR-2026-435.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
+This report was first published on 2027-01-02 as AMR-2026-435; only its number was changed.
+
+*Cubic Halin graphs are 2-tone 6-colourable* ([paper.md](paper.md)). Proof of Conjecture 3.1 of Al Bazzal and Togni (arXiv:2603.18674), and an extension to subdivisions: a subdivision of a cubic Halin graph is 2-tone 6-colourable if and only if it does not contain K_4 minus an edge. The proofs are computer-assisted. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-008](../../reviews/CLA-008-claude-review-AMR-2027-007.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
 
 ## Evidence for each claim
 

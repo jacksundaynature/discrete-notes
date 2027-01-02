@@ -1,6 +1,6 @@
 [
  {
-  "report": "AMR-2026-441",
+  "report": "AMR-2027-013",
   "title": "Rooms with absorbing posts that cannot be lit: fewest sides",
   "status": "answered",
   "arxiv": [
@@ -11,7 +11,7 @@
   "source": "papers/unilluminable-rooms-with-posts/paper.md"
  },
  {
-  "report": "AMR-2026-440",
+  "report": "AMR-2027-012",
   "title": "Skirting all words of length q over q letters needs q + (1+o(1)) log₂ q words",
   "status": "theorem",
   "arxiv": [
@@ -22,7 +22,7 @@
   "source": "papers/skirting-words-q-plus-log-q/paper.md"
  },
  {
-  "report": "AMR-2026-439",
+  "report": "AMR-2027-011",
   "title": "Exact lengths of forced journeys in temporal graphs",
   "status": "theorem",
   "arxiv": [],
@@ -31,7 +31,7 @@
   "source": "papers/forced-short-journeys-temporal-graphs/paper.md"
  },
  {
-  "report": "AMR-2026-438",
+  "report": "AMR-2027-010",
   "title": "The exact minimax rate of proximal methods for the sum of a convex and a strongly convex function",
   "status": "answered",
   "arxiv": [
@@ -42,7 +42,7 @@
   "source": "papers/convex-strongly-convex-proximal-minimax/paper.md"
  },
  {
-  "report": "AMR-2026-437",
+  "report": "AMR-2027-009",
   "title": "The Möbius function of the weak order on alternating sign matrices is unbounded",
   "status": "answered (counterexample)",
   "arxiv": [
@@ -53,7 +53,7 @@
   "source": "papers/asm-weak-order-moebius/paper.md"
  },
  {
-  "report": "AMR-2026-436",
+  "report": "AMR-2027-008",
   "title": "Longest-edge bisection near the path tetrahedron: exact region and number of shapes",
   "status": "answered",
   "arxiv": [
@@ -65,7 +65,7 @@
   "source": "papers/longest-edge-bisection-path-tetrahedron/paper.md"
  },
  {
-  "report": "AMR-2026-435",
+  "report": "AMR-2027-007",
   "title": "Cubic Halin graphs are 2-tone 6-colourable",
   "status": "answered",
   "arxiv": [
@@ -76,7 +76,7 @@
   "source": "papers/cubic-halin-graphs-two-tone/paper.md"
  },
  {
-  "report": "AMR-2026-434",
+  "report": "AMR-2027-006",
   "title": "The A-stable second-order multistep methods with prescribed damping and smallest error constant",
   "status": "answered",
   "arxiv": [
@@ -87,7 +87,7 @@
   "source": "papers/a-stable-multistep-equal-roots/paper.md"
  },
  {
-  "report": "AMR-2026-433",
+  "report": "AMR-2027-005",
   "title": "The expansions of 1 do not determine a Cantor real base",
   "status": "answered",
   "arxiv": [
@@ -99,7 +99,7 @@
   "source": "papers/cantor-real-bases-expansions-of-one/paper.md"
  },
  {
-  "report": "AMR-2026-432",
+  "report": "AMR-2027-004",
   "title": "The homotopy type of the complex of strong Morse matchings on a cycle",
   "status": "theorem",
   "arxiv": [
@@ -112,7 +112,7 @@
   "source": "papers/strong-morse-matchings-cycle/paper.md"
  },
  {
-  "report": "AMR-2026-431",
+  "report": "AMR-2027-003",
   "title": "Energy stability of explicit Runge–Kutta methods of order 4k with variable steps: a sharp criterion",
   "status": "theorem",
   "arxiv": [
@@ -123,7 +123,7 @@
   "source": "papers/variable-step-runge-kutta-energy/paper.md"
  },
  {
-  "report": "AMR-2026-430",
+  "report": "AMR-2027-002",
   "title": "The least Frobenius number of a complete intersection numerical semigroup with given multiplicity and embedding dimension",
   "status": "partial result",
   "arxiv": [
@@ -134,7 +134,7 @@
   "source": "papers/complete-intersection-least-frobenius/paper.md"
  },
  {
-  "report": "AMR-2026-429",
+  "report": "AMR-2027-001",
   "title": "Which words in two positive semidefinite matrices are bounded by tr(AⁿBᵐ), and the exact range of the refined BMV upper bound",
   "status": "theorem",
   "arxiv": [

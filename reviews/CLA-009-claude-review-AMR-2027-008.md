@@ -1,6 +1,6 @@
-# CLA-009: review of AMR-2026-436
+# CLA-009: review of AMR-2027-008
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-436](../papers/longest-edge-bisection-path-tetrahedron/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 8 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-008](../papers/longest-edge-bisection-path-tetrahedron/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 8 of the report.
 
 Verdict: no counterexample to the theorems or the corollary; one false step in a proof, one incomplete interval in a table and several smaller points, corrected afterwards.
 

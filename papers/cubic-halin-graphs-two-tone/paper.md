@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-435, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-008](../../reviews/CLA-008-claude-review-AMR-2026-435.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-007, version 1. This report was first published on 2027-01-02 as AMR-2026-435; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-008](../../reviews/CLA-008-claude-review-AMR-2027-007.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** Theorem 1 is Conjecture 3.1 of Al Bazzal and Togni [AT], who proved the bound 7. We found no earlier proof. Theorem 2 extends it to subdivisions. The method (finitely many relations of pieces of a tree-like graph) is standard. Section 8 says what was searched and what could not be read.
 >

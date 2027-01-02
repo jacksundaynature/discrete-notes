@@ -1,6 +1,8 @@
-# AMR-2026-430: status and reproduction
+# AMR-2027-002: status and reproduction
 
-*The least Frobenius number of a complete intersection numerical semigroup with given multiplicity and embedding dimension* ([paper.md](paper.md)). For a complete intersection with embedding dimension e ≥ 2 and multiplicity m, F ≥ (e−1)m(m^{1/(e−1)} − 1) − 1, with equality only for m = q^{e−1} and the single semigroup ⟨q^{e−1}, q^{e−1}+q^{e−2}, …, q^{e−1}+1⟩; for e = 3 the bound is asymptotically sharp for every m. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-003](../../reviews/CLA-003-claude-reviews-AMR-2026-430.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed, and the search for earlier work is incomplete.
+This report was first published on 2027-01-02 as AMR-2026-430; only its number was changed.
+
+*The least Frobenius number of a complete intersection numerical semigroup with given multiplicity and embedding dimension* ([paper.md](paper.md)). For a complete intersection with embedding dimension e ≥ 2 and multiplicity m, F ≥ (e−1)m(m^{1/(e−1)} − 1) − 1, with equality only for m = q^{e−1} and the single semigroup ⟨q^{e−1}, q^{e−1}+q^{e−2}, …, q^{e−1}+1⟩; for e = 3 the bound is asymptotically sharp for every m. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-003](../../reviews/CLA-003-claude-reviews-AMR-2027-002.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed, and the search for earlier work is incomplete.
 
 ## Evidence for each claim
 

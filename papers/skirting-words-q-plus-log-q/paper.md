@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-440, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-013](../../reviews/CLA-013-claude-review-AMR-2026-440.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-012, version 1. This report was first published on 2027-01-02 as AMR-2026-440; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-013](../../reviews/CLA-013-claude-review-AMR-2027-012.md), a summary; Section 9); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** The number $`f(q,q)`$ was studied by Adriaensen, Ihringer, Martin and Villagrán [AIMV], who state $`f(q,q)\le 2q-1`$. The better upper bound used here, $`q+\log_2q+O(\log\log q)`$, follows at once from another proposition of the same paper and a classical theorem, although it is not stated there; we do not claim it as new. New, as far as we know, are the lower bound with the same leading terms (Theorem 1), its version for the domination number (Theorem 2), and the exact values for $`5\le q\le15`$ (Theorem 3; for $`q=5`$ only the upper bound is new). Section 8 says what was searched and what could not be read.
 >

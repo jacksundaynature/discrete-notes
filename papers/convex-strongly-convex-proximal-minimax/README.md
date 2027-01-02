@@ -1,6 +1,8 @@
-# AMR-2026-438: status and reproduction
+# AMR-2027-010: status and reproduction
 
-*The exact minimax rate of proximal methods for the sum of a convex and a strongly convex function* ([paper.md](paper.md)). Disproof, for every N, of a conjecture of Chari, Jang, Ryu and Açıkmeşe (arXiv:2605.08593) that their method FDR is exactly optimal, together with the exact optimal value and an optimal method. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-011](../../reviews/CLA-011-claude-review-AMR-2026-438.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
+This report was first published on 2027-01-02 as AMR-2026-438; only its number was changed.
+
+*The exact minimax rate of proximal methods for the sum of a convex and a strongly convex function* ([paper.md](paper.md)). Disproof, for every N, of a conjecture of Chari, Jang, Ryu and Açıkmeşe (arXiv:2605.08593) that their method FDR is exactly optimal, together with the exact optimal value and an optimal method. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-011](../../reviews/CLA-011-claude-review-AMR-2027-010.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
 
 ## Evidence for each claim
 

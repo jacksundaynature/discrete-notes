@@ -1,6 +1,6 @@
-# CLA-010: review of AMR-2026-437
+# CLA-010: review of AMR-2027-009
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-437](../papers/asm-weak-order-moebius/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 11 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-009](../papers/asm-weak-order-moebius/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 11 of the report.
 
 Verdict: no error in the theorems, lemmas, proofs and numbers; one false side remark, some missing reasons and points of wording, corrected afterwards.
 

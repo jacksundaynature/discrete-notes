@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-436, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-009](../../reviews/CLA-009-claude-review-AMR-2026-436.md), a summary; Section 8); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-008, version 1. This report was first published on 2027-01-02 as AMR-2026-436; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-009](../../reviews/CLA-009-claude-review-AMR-2027-008.md), a summary; Section 8); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** That bisection of the path tetrahedron and of its affine images gives at most 36 shapes when the *marked* edges are bisected is known [M, AMP], and so is the fact that for the path tetrahedron itself the marked edges are the longest ones [AMP]. Finiteness, and the list 4, 8, 9, 13, 21, 37 of possible numbers of shapes, are known for the "nearly equilateral" family $`R_1^+`$ [TPS, PTS1]. That the orbit lengths printed in [MK] count some shapes twice, and the computed values 20 and 7 for its five families, are in [PTS2]. We found no earlier version of the following: the exact region in which longest-edge bisection is the marked bisection (Theorem 1), the formula for the number of shapes in that region (Theorem 2), a proof of finiteness for the five families of Conjecture 3.1 of [MK] in the whole conjectured ranges (Theorem 3), and the edge condition of Corollary 4, which is wider than $`R_1^+`$. Section 7 says what was searched and what could not be read.
 >
@@ -240,7 +240,7 @@ What was read and how: the arXiv version of [MK] (version 1, the only one) was r
 
 ## 8. Review
 
-One separate Anthropic Claude session reviewed the first draft on 2027-01-02 ([CLA-009](../../reviews/CLA-009-claude-review-AMR-2026-436.md), a summary). It had no access to the session that wrote the proofs, to our programs or to the web, and was told that the draft might be wrong. So the statements about the literature were not checked by it.
+One separate Anthropic Claude session reviewed the first draft on 2027-01-02 ([CLA-009](../../reviews/CLA-009-claude-review-AMR-2027-008.md), a summary). It had no access to the session that wrote the proofs, to our programs or to the web, and was told that the draft might be wrong. So the statements about the literature were not checked by it.
 
 It wrote its own programs from the definitions in Section 1 and found no counterexample to Theorems 1, 2, 3 or Corollary 4: the equivalence of Theorem 1 on 6000 random forms and on 400 rays to the boundary of the region; Theorem 2 on 350 forms, with all six numbers and the criterion for 36; Theorem 3 at all multiples of 1/100 in the conjectured intervals and within $`10^{-12}`$ of both ends of ours; Corollary 4 on 260 sets of edges. It went through the proofs line by line.
 

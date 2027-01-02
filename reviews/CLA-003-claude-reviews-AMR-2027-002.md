@@ -1,6 +1,6 @@
-# CLA-003: review of AMR-2026-430
+# CLA-003: review of AMR-2027-002
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of a draft of [AMR-2026-430](../papers/complete-intersection-least-frobenius/paper.md). It is not the text of the report, and the reviewer's own programs are not included.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of a draft of [AMR-2027-002](../papers/complete-intersection-least-frobenius/paper.md). It is not the text of the report, and the reviewer's own programs are not included.
 
 The review was made on 2027-01-02 by a separate Anthropic Claude session, the same kind of system as the author. It had not seen the proofs being written and was not told what to expect. It received the draft, its programs and outputs and the Lean file, with the instruction to assume nothing. It read the arXiv version of [LZ] to check the quotations; it did not search for earlier work.
 

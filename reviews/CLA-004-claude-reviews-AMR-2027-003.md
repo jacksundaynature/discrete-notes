@@ -1,6 +1,6 @@
-# CLA-004: reviews of AMR-2026-431
+# CLA-004: reviews of AMR-2027-003
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of three reviews of drafts of [AMR-2026-431](../papers/variable-step-runge-kutta-energy/paper.md). It is not the text of the reports, and the reviewers' own programs are not included. It repeats Section 10 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of three reviews of drafts of [AMR-2027-003](../papers/variable-step-runge-kutta-energy/paper.md). It is not the text of the reports, and the reviewers' own programs are not included. It repeats Section 10 of the report.
 
 Verdict: no mathematical error in the theorems and proofs; the Lean statements say what the report claims.
 

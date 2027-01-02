@@ -1,6 +1,6 @@
-# CLA-002: three reviews of AMR-2026-429
+# CLA-002: three reviews of AMR-2027-001
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of three reviews of drafts of [AMR-2026-429](../papers/refined-bmv-upper-bound/paper.md). It is not the text of the reports, and the reviewers' own programs are not included.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of three reviews of drafts of [AMR-2027-001](../papers/refined-bmv-upper-bound/paper.md). It is not the text of the reports, and the reviewers' own programs are not included.
 
 Three reviews were made on 2027-01-02 by separate Anthropic Claude sessions, the same kind of system as the author. None of them had access to the web, so none checked the statements about the literature.
 

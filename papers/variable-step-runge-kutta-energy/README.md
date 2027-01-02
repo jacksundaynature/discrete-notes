@@ -1,6 +1,8 @@
-# AMR-2026-431: status and reproduction
+# AMR-2027-003: status and reproduction
 
-*Energy stability of explicit Runge–Kutta methods of order 4k with variable steps: a sharp criterion* ([paper.md](paper.md)). For p = 4, 8, 12, … and small steps h₁, …, h_N with sum T, the energy of a linear dissipative equation has not grown after the N steps if binom(p, p/2) Σ hᵢ^(p+1) < T^(p+1) (with a margin), and it can have grown otherwise, equality included. So it has not grown once T is at least twice the largest step. Produced and reviewed by AI systems only (Anthropic Claude; the reviews, [CLA-004](../../reviews/CLA-004-claude-reviews-AMR-2026-431.md), are by separate Claude sessions of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed. Known before: equal steps for all these orders (Xu, Meng, Shu, Zhang 2020), and two steps with restricted ratio for orders 4, 8, 12 (Xu, Zhang, Shu, Wang 2019).
+This report was first published on 2027-01-02 as AMR-2026-431; only its number was changed.
+
+*Energy stability of explicit Runge–Kutta methods of order 4k with variable steps: a sharp criterion* ([paper.md](paper.md)). For p = 4, 8, 12, … and small steps h₁, …, h_N with sum T, the energy of a linear dissipative equation has not grown after the N steps if binom(p, p/2) Σ hᵢ^(p+1) < T^(p+1) (with a margin), and it can have grown otherwise, equality included. So it has not grown once T is at least twice the largest step. Produced and reviewed by AI systems only (Anthropic Claude; the reviews, [CLA-004](../../reviews/CLA-004-claude-reviews-AMR-2027-003.md), are by separate Claude sessions of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** Novelty is not claimed. Known before: equal steps for all these orders (Xu, Meng, Shu, Zhang 2020), and two steps with restricted ratio for orders 4, 8, 12 (Xu, Zhang, Shu, Wang 2019).
 
 ## Evidence for each claim
 

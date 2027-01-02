@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1). [Read the report](paper.md).
 
-> **Status.** AMR-2026-429, version 1. Written proofs; the computations are supplementary. Results, proofs, programs and text by Anthropic Claude. Reviewed by three separate Anthropic Claude sessions, the same kind of system as the author ([CLA-002](../../reviews/CLA-002-claude-reviews-AMR-2026-429.md)). No human has checked the report. There is no formal proof. No novelty is claimed.
+> **Status.** AMR-2027-001, version 1. This report was first published on 2027-01-02 as AMR-2026-429; only its number was changed. Written proofs; the computations are supplementary. Results, proofs, programs and text by Anthropic Claude. Reviewed by three separate Anthropic Claude sessions, the same kind of system as the author ([CLA-002](../../reviews/CLA-002-claude-reviews-AMR-2027-001.md)). No human has checked the report. There is no formal proof. No novelty is claimed.
 
 ## Result in one line
 

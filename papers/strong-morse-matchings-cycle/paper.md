@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-432, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. Two reviews were made by separate Anthropic Claude sessions ([CLA-005](../../reviews/CLA-005-claude-reviews-AMR-2026-432.md), a summary; Section 9); they are systems of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-004, version 1. This report was first published on 2027-01-02 as AMR-2026-432; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. Two reviews were made by separate Anthropic Claude sessions ([CLA-005](../../reviews/CLA-005-claude-reviews-AMR-2027-004.md), a summary; Section 9); they are systems of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** Knudson and Owens-White [KO] defined the complex $`\mathcal{SM}(C_n)`$, computed its homology for $`n\le21`$ and wrote that there is "no discernible pattern". We determine the homotopy type for all $`n\ge6`$. We found no earlier proof or statement of this. The building blocks are known: the homotopy types of the three simpler complexes that appear in the proof are in [Ko], [DS] and [NS]. Theorem 2 (the pure complex) is a theorem of [KO]; only the proof is new. Section 8 says what was searched and what could not be read.
 >
@@ -192,7 +192,7 @@ On 2027-01-02 we searched arXiv for "strong discrete Morse" (three results, none
 
 ## 9. Review
 
-Two separate Anthropic Claude sessions reviewed the first draft on 2027-01-02 ([CLA-005](../../reviews/CLA-005-claude-reviews-AMR-2026-432.md), a summary). They had no access to the session that wrote the proofs or to the web, and were told that the draft might be wrong. So the statements about the literature were not checked by them.
+Two separate Anthropic Claude sessions reviewed the first draft on 2027-01-02 ([CLA-005](../../reviews/CLA-005-claude-reviews-AMR-2027-004.md), a summary). They had no access to the session that wrote the proofs or to the web, and were told that the draft might be wrong. So the statements about the literature were not checked by them.
 
 * *First review (proofs).* It went through every proof step by step and found no error in a lemma, theorem or corollary. With its own programs it confirmed, among other things, the integral homology of $`\mathcal{SM}(C_n)`$ for $`n\le13`$; the triviality of the fundamental groups of $`K_n,X_n,Y_n`$, $`\mathcal{SM}(C_n)`$ and $`\mathcal{SM}_{\mathrm{pure}}(C_n)`$ for $`6\le n\le10`$; the acyclicity of both matchings of Lemma 5 for $`r\le7`$, $`n\le14`$; and the closure map, the fibres and the posets of Lemma 6 (c) for $`n\le10`$.
 * *Second review (computation).* It wrote a program from the definitions before reading ours. It found the integral homology of $`\mathcal{SM}(C_n)`$ for $`4\le n\le17`$ and of $`\mathcal{SM}_{\mathrm{pure}}(C_n)`$ for $`6\le n\le17`$ to be free and as stated, and trivial fundamental groups for $`6\le n\le17`$. Its reduction to critical cells, together with simple connectivity, gives the homotopy type of Theorem 1 for $`6\le n\le14`$ and $`n=17`$ without the proof of this report. It also read the proofs and found no error.

@@ -1,6 +1,8 @@
-# AMR-2026-433: status and reproduction
+# AMR-2027-005: status and reproduction
 
-*The expansions of 1 do not determine a Cantor real base* ([paper.md](paper.md)). For non-periodic Cantor real bases, left open by Charlier, Kreczman, Masáková and Pelantová (arXiv:2603.17819) and by Šťovíček and Pelantová (arXiv:2604.22344): different bases can have the same expansions of 1 (Theorem 1); uniqueness holds among uniformly expanding bases (Theorem 3); a one-sided base exists for every list with the Parry condition, a two-sided one not always (Theorem 4). Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-006](../../reviews/CLA-006-claude-review-AMR-2026-433.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** The periodic case is known.
+This report was first published on 2027-01-02 as AMR-2026-433; only its number was changed.
+
+*The expansions of 1 do not determine a Cantor real base* ([paper.md](paper.md)). For non-periodic Cantor real bases, left open by Charlier, Kreczman, Masáková and Pelantová (arXiv:2603.17819) and by Šťovíček and Pelantová (arXiv:2604.22344): different bases can have the same expansions of 1 (Theorem 1); uniqueness holds among uniformly expanding bases (Theorem 3); a one-sided base exists for every list with the Parry condition, a two-sided one not always (Theorem 4). Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-006](../../reviews/CLA-006-claude-review-AMR-2027-005.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.** The periodic case is known.
 
 ## Evidence for each claim
 

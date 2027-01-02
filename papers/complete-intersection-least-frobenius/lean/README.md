@@ -1,6 +1,6 @@
-# Lean proof for AMR-2026-430
+# Lean proof for AMR-2027-002
 
-[AMR-2026-430](../paper.md) · The least Frobenius number of a complete intersection numerical semigroup with given multiplicity and embedding dimension
+[AMR-2027-002](../paper.md) · The least Frobenius number of a complete intersection numerical semigroup with given multiplicity and embedding dimension
 
 Lean checks Theorems 1 and 2 for the sets that the file defines as those obtained from ℕ by `k` gluings (`CI k S`): the bound `k ^ k * m ^ (k + 1) ≤ (c + k * m) ^ k` for the multiplicity `m` and the conductor `c` (`conductor_bound`, and `conductor_bound'` for every `c'` with `[c', ∞) ⊆ S`), that equality is possible exactly when `m = q ^ k` with `q ≥ 2` (`equality_iff`), that the set `T q k` attains it (`T_attains`), and that no other set does (`unique_extremal`). The file also proves the multiplicity and conductor of a gluing and the inequality of arithmetic and geometric means that the proof uses (from Bernoulli's inequality).
 

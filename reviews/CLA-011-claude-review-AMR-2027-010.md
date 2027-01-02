@@ -1,6 +1,6 @@
-# CLA-011: review of AMR-2026-438
+# CLA-011: review of AMR-2027-010
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-438](../papers/convex-strongly-convex-proximal-minimax/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-010](../papers/convex-strongly-convex-proximal-minimax/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
 
 Verdict: no mathematical error; missing hypotheses in the abstract, an inexact comparison of step sizes, two imprecise descriptions of a program and points of wording, corrected afterwards.
 

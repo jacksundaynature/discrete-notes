@@ -1,6 +1,6 @@
-# Lean proof for AMR-2026-431
+# Lean proof for AMR-2027-003
 
-[AMR-2026-431](../paper.md) · Energy stability of explicit Runge–Kutta methods of order 4k with variable steps: a sharp criterion
+[AMR-2027-003](../paper.md) · Energy stability of explicit Runge–Kutta methods of order 4k with variable steps: a sharp criterion
 
 Lean checks Theorem 1 (`energy_variable_steps`), Theorem 2 (a) (`J_diss`, `energy_sharp`) and, except for the borderline value κ = κ_p, Theorem 3 (a), (b) (`energy_wait_two`, `energy_wait`, `energy_wait_sharp`, `waiting_time`), for real vector spaces with a symmetric positive semidefinite form. The bound `lam` on the step size is chosen before the space, the operator and the list of steps. The counterexamples use one operator `J` on finitely supported sequences, modelled as real polynomials. `waiting_time` contains the existence and uniqueness of α_p = 1/κ_p.
 

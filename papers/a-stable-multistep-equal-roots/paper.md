@@ -2,7 +2,7 @@
 
 2027-01-02 (version 1)
 
-> **Status.** AMR-2026-434, version 1. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-007](../../reviews/CLA-007-claude-review-AMR-2026-434.md), Section 8); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
+> **Status.** AMR-2027-006, version 1. This report was first published on 2027-01-02 as AMR-2026-434; only its number was changed. Written by AI systems: Anthropic Claude obtained the results and wrote the proofs, the programs and this text. One review was made by a separate Anthropic Claude session ([CLA-007](../../reviews/CLA-007-claude-review-AMR-2027-006.md), Section 8); it is a system of the same family as the author, so this is not an independent check in the usual sense. **Not peer reviewed. No human has checked any proof, computation or citation.**
 >
 > **What is known and what is new.** Jensen, Lóczi and Ketcheson [JLK] conjectured that the optimal $`k`$-step method has $`\sigma(\zeta)=c(\zeta+\kappa)^k`$, and proved it for $`k=2`$. We found no proof for $`k\ge3`$. Theorem 1 proves it for every $`k`$ and gives the value and the method; Theorem 2, for an arbitrary fixed $`\sigma`$, seems to be new as well. Section 7 says what was searched and what could not be read.
 >
@@ -197,7 +197,7 @@ On 2027-01-02 we searched the web in about a dozen wordings (the conjecture, its
 
 ## 8. Review
 
-One separate Anthropic Claude session reviewed the first draft on 2027-01-02 ([CLA-007](../../reviews/CLA-007-claude-review-AMR-2026-434.md), a summary). It had no access to the session that wrote the proofs or to the web, and was told that the draft might be wrong. So the statements about the literature were not checked by it, nor were our programs.
+One separate Anthropic Claude session reviewed the first draft on 2027-01-02 ([CLA-007](../../reviews/CLA-007-claude-review-AMR-2027-006.md), a summary). It had no access to the session that wrote the proofs or to the web, and was told that the draft might be wrong. So the statements about the literature were not checked by it, nor were our programs.
 
 It went through every proof line by line and found no error in a theorem, lemma or formula. First it wrote its own program, which works from the definitions in Section 1: for given $`\sigma`$ it parametrizes $`\rho`$ by the order conditions, imposes $`\mathop{\mathrm{Re}}\nolimits(\rho\overline\sigma)\ge0`$ on a grid of the unit circle and minimizes $`|C|`$ by linear programming. For 100 polynomials $`\sigma`$ with $`3\le k\le6`$ the result agrees with Theorem 2, up to a relative error of $`5\cdot10^{-8}`$ for even $`k`$ and, after extrapolation in the grid, $`4\cdot10^{-6}`$ for odd $`k`$; and no value is below the bound (1) by more than this kind of error. It also confirmed the order, error constant and root condition of the methods (2), (3) at 50 digits for samples with $`k\le9`$ (root condition $`k\le7`$), and Lemma 3 for two polynomials.
 

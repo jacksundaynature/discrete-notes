@@ -1,6 +1,6 @@
-# CLA-013: review of AMR-2026-440
+# CLA-013: review of AMR-2027-012
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-440](../papers/skirting-words-q-plus-log-q/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-012](../papers/skirting-words-q-plus-log-q/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
 
 Verdict: no error in the theorems, lemmas, claims and proofs; one result for q = 5 that was partly known, missing conditions in two statements and imprecise remarks, corrected afterwards.
 

@@ -1,6 +1,8 @@
-# AMR-2026-441: status and reproduction
+# AMR-2027-013: status and reproduction
 
-*Rooms with absorbing posts that cannot be lit: fewest sides* ([paper.md](paper.md)). Answers Question 2 of de Winter and Tokarsky (arXiv:2611.13226, Section 10): with any number of posts, the least number of sides of a lattice room with two sources is 10. Also the full table of sides against posts, a bound for many sources that is sharp infinitely often, and the same questions on the square tiling. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-014](../../reviews/CLA-014-claude-review-AMR-2026-441.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
+This report was first published on 2027-01-02 as AMR-2026-441; only its number was changed.
+
+*Rooms with absorbing posts that cannot be lit: fewest sides* ([paper.md](paper.md)). Answers Question 2 of de Winter and Tokarsky (arXiv:2611.13226, Section 10): with any number of posts, the least number of sides of a lattice room with two sources is 10. Also the full table of sides against posts, a bound for many sources that is sharp infinitely often, and the same questions on the square tiling. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-014](../../reviews/CLA-014-claude-review-AMR-2027-013.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
 
 ## Evidence for each claim
 

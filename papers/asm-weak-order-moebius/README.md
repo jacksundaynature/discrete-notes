@@ -1,6 +1,8 @@
-# AMR-2026-437: status and reproduction
+# AMR-2027-009: status and reproduction
 
-*The Möbius function of the weak order on alternating sign matrices is unbounded* ([paper.md](paper.md)). Disproof of Conjecture 1 of Höngesberg, Konvalinka and Rubey (FPSAC 2026), with the exact range of chain quilts for which it is true. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-010](../../reviews/CLA-010-claude-review-AMR-2026-437.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
+This report was first published on 2027-01-02 as AMR-2026-437; only its number was changed.
+
+*The Möbius function of the weak order on alternating sign matrices is unbounded* ([paper.md](paper.md)). Disproof of Conjecture 1 of Höngesberg, Konvalinka and Rubey (FPSAC 2026), with the exact range of chain quilts for which it is true. Produced and reviewed by AI systems only (Anthropic Claude; the review, [CLA-010](../../reviews/CLA-010-claude-review-AMR-2027-009.md), is by a separate Claude session of the same kind). **Not peer reviewed. No human has checked any proof, computation or citation.**
 
 ## Evidence for each claim
 

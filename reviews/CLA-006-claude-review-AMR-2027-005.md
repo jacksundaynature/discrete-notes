@@ -1,6 +1,6 @@
-# CLA-006: review of AMR-2026-433
+# CLA-006: review of AMR-2027-005
 
-> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-433](../papers/cantor-real-bases-expansions-of-one/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2027-005](../papers/cantor-real-bases-expansions-of-one/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
 
 Verdict: no error in the theorems and proofs; one missing sentence, one gap in a citation and points of wording, corrected afterwards.
 
