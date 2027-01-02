@@ -1,0 +1,15 @@
+zigzag rooms Z(a,b), a and b even, 2 to 20: 100 rooms have 2(a+b)+4 sides, ab sources, 3ab+2a+2b+5 posts
+staircase rooms D(j,k), 1 to 5: 25 rooms have 12(j+k) sides and 8jk-2(j+k) sources
+table: 10 sides, 11 posts, two sources: ok
+table: 11 sides, 10 posts, two sources: ok
+table: 12 sides, 9 posts, two sources: ok
+table: 13 sides, 7 posts, two sources: ok
+table: 14 sides, 5 posts, two sources: ok
+table: 15 sides, 5 posts, two sources: ok
+table: 16 sides, 3 posts, two sources: ok
+table: 17 sides, 2 posts, two sources: ok
+table: 18 sides, 1 posts, two sources: ok
+table: 20 sides, 5 posts, two sources (square tiling): ok
+table: 22 sides, 3 posts, two sources (square tiling): ok
+table: 24 sides, 1 posts, two sources (square tiling): ok
+12 rooms of the tables checked

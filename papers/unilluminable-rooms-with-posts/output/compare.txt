@@ -1,0 +1,15 @@
+T 9: both enumerations give the same 4 lines
+T 10: both enumerations give the same 8 lines
+T 11: both enumerations give the same 13 lines
+T 12: both enumerations give the same 29 lines
+T 13: both enumerations give the same 36 lines
+T 14: both enumerations give the same 54 lines
+S 12: both enumerations give the same 1 lines
+S 14: both enumerations give the same 1 lines
+S 16: both enumerations give the same 3 lines
+S 18: both enumerations give the same 4 lines
+S 20: both enumerations give the same 8 lines
+S 22: both enumerations give the same 13 lines
+S 24: both enumerations give the same 22 lines
+S 26: both enumerations give the same 25 lines
+S 28: both enumerations give the same 44 lines
