@@ -1,0 +1,11 @@
+# CLA-011: review of AMR-2026-438
+
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of one review of the first draft of [AMR-2026-438](../papers/convex-strongly-convex-proximal-minimax/paper.md). It is not the text of the report, and the reviewer's own programs are not included. It repeats Section 9 of the report.
+
+Verdict: no mathematical error; missing hypotheses in the abstract, an inexact comparison of step sizes, two imprecise descriptions of a program and points of wording, corrected afterwards.
+
+One separate Anthropic Claude session reviewed the first draft on 2027-01-02. It was told that the draft might be wrong and worked without the web. So the comparison with [CJRA] and the other statements about the literature were not checked by it; the author session compared the class of methods, FDR and the theorems with the arXiv page itself.
+
+It read every proof and found no mathematical error. Before it opened our programs it wrote its own from the definitions. It computed the worst cases of $`M_g`$ and $`M_f`$ for $`2\le K\le5`$ and of FDR for $`N\le3`$ as semidefinite programs, for three values of $`\mu`$; ran its own version of the resisting oracle against the three methods and 960 random adaptive methods; tested Theorem 1 on 4000 random pairs of operators and Corollary 11 on 400 random orders; and tried to find better methods numerically. All results agreed with the text. For $`K=2`$ its search found the claimed optimal value in all four orders and nothing better. For $`K=3`$ its search from random starts was inconclusive, and searches from the claimed optimum found nothing better.
+
+It asked for the hypotheses on the dimension and on deterministic methods in the abstract, a more exact comparison of the step sizes with FDR, and several clarifications of wording. It also found that one test in `check_lower.py` was less strict than described and that the random methods there were less adaptive than described. All this was changed in the text and in the program, which passes a stricter test (it compares the answers at the same points; repeating a whole run, as before, amplifies rounding errors for some random methods). The corrected version was not reviewed again. No human has checked anything.

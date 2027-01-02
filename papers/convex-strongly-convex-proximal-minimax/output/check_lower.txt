@@ -1,0 +1,18 @@
+(A) relations and |x*|^2+|u*|^2 = B_K^2 verified exactly in 240 cases (K <= 30)
+(B) mu=0.1 K=2  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000000
+(B) mu=0.1 K=3  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000
+(B) mu=0.1 K=4  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.001794
+(B) mu=0.1 K=6  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.002786
+(B) mu=0.1 K=8  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.001641
+(B) mu=1 K=2  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000000
+(B) mu=1 K=3  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000
+(B) mu=1 K=4  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000849
+(B) mu=1 K=6  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.002043
+(B) mu=1 K=8  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.002502
+(B) mu=3 K=2  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000000
+(B) mu=3 K=3  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000
+(B) mu=3 K=4  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000039
+(B) mu=3 K=6  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000065
+(B) mu=3 K=8  |x-x*|^2 B_K^2/D:  new, g first 1.000000; new, f first 1.000000; FDR 1.000071
+(B) 600 random methods (also outside the span, adaptive, any order): smallest |x-x*|^2 B_K^2/D >= 1: True
+(B) answers of the finished functions agree with those given during the runs (relative error below 1e-9)
