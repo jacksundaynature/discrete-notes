@@ -1,0 +1,13 @@
+# CLA-004: reviews of AMR-2026-431
+
+> *Editorial note (2027-01-02).* This file is a summary, written by the author session, of three reviews of drafts of [AMR-2026-431](../papers/variable-step-runge-kutta-energy/paper.md). It is not the text of the reports, and the reviewers' own programs are not included. It repeats Section 10 of the report.
+
+Verdict: no mathematical error in the theorems and proofs; the Lean statements say what the report claims.
+
+Three separate Anthropic Claude sessions reviewed drafts of this text on 2027-01-02. They had no access to the session that wrote the proofs or to the web, and were told that the draft might be wrong. So the statements about the literature were not checked by them.
+
+* *First review (proofs and computations of the first draft).* It re-derived Lemmas 1 to 4 and 6, Proposition 5 and Theorems 1 to 3 and found no error. With its own programs it confirmed the coefficients and the reduction for 93 random lists, the table, and both sides of the limit for $`p=4,8,12`$ (171 random lists); it tested sequences with up to $`10^6`$ tiny steps, and it searched for counterexamples by optimizing over small matrices and step lists, in up to 400 digits, for $`p=4`$ and, more briefly, $`p=8`$. It found none. It also found that the energy can grow in the case of equality, which the first draft had left open, with a computation of the coefficient and a numerical confirmation. The matrix $`L_\beta`$ and the idea of Theorem 2 (b) are due to this review; the author session wrote the proof given here.
+* *Second review (Lean).* It compiled the file, replayed the module with the kernel checker of the toolchain, and compared the definitions and six main statements with the text, including tests that the hypotheses can be satisfied. It found the statements correct and asked for the number $`\alpha_p`$ to be linked to the criterion; the lemmas for this link in the file are essentially its own. The existence of $`\alpha_p`$ and `waiting_time` were added afterwards.
+* *Third review (the revised text).* It checked the new proof of Theorem 2 (b) step by step and found it correct. Its own exact expansion in powers of $`t`$ for 40 rational lists ($`p=4,8,12`$, 1 to 5 steps) gave the coefficients $`2(\eta-\eta^*)`$ of $`t`$ and $`2\eta^*-2\eta+2\sigma(2-\|g\|^2)`$ of $`t^2`$, where $`\eta^*=\frac1{C_p(p+1)!}`$, and $`\|g\|^2=1+4\beta^2`$, $`1+41\beta^2`$, $`1+428\beta^2`$ for $`p=4,8,12`$. It read the rest again, compiled the Lean file, and compared the seven main statements. Its remarks concerned wording.
+
+The remarks were followed. The last changes of wording were not reviewed again. The reviewers are systems of the same family as the author. No human has checked anything.

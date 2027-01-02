@@ -1,0 +1,15 @@
+p = 4: matrix J of size 5, elapsed time 1/20: growth exactly for the 4 of 10 lists beyond the limit
+p = 8: matrix J of size 7, elapsed time 1/200: growth exactly for the 4 of 8 lists beyond the limit
+p = 12: matrix J of size 9, elapsed time 1/2000: growth exactly for the 3 of 6 lists beyond the limit
+random dissipative matrices, elapsed time >= 2 * largest step: 38 cases, no growth
+p = 4, steps [1]: gain/t at t = 1e-9 is 6.9444e-03, predicted limit 6.9444e-03
+p = 4, steps [5, 2]: gain/t at t = 1e-9 is 1.7643e-04, predicted limit 1.7643e-04
+p = 8, steps [2, 1]: gain/t at t = 1e-9 is 3.2455e-08, predicted limit 3.2455e-08
+p = 12, steps [3, 2]: gain/t at t = 1e-9 is 3.7021e-14, predicted limit 3.7021e-14
+p = 16, steps [3, 2]: gain/t at t = 1e-9 is 2.5792e-19, predicted limit 2.5792e-19
+p = 20, steps [1]: gain/t at t = 1e-9 is 1.9571e-20, predicted limit 1.9573e-20
+p = 4, 2 steps exactly at the limit (to 2^-400), L_beta with beta = 1/10: gain/(2 sigma t^2) = 0.96000
+p = 4, 4 steps exactly at the limit (to 2^-400), L_beta with beta = 1/10: gain/(2 sigma t^2) = 0.96000
+p = 8, 2 steps exactly at the limit (to 2^-400), L_beta with beta = 1/100: gain/(2 sigma t^2) = 0.99590
+p = 8, 3 steps exactly at the limit (to 2^-400), L_beta with beta = 1/100: gain/(2 sigma t^2) = 0.99590
+p = 12, 2 steps exactly at the limit (to 2^-400), L_beta with beta = 1/200: gain/(2 sigma t^2) = 0.98930

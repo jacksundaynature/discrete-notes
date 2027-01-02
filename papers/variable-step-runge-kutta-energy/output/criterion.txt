@@ -1,0 +1,15 @@
+sum-of-squares identity of the Hilbert matrix and the pivots: ok for indices < 25
+equal steps, p = 4, 8, ..., 28, N = 1, 2, 3, 4: condition fails only for N = 1
+random step sizes: 552 lists, 412 with the condition, 140 without; all entries and the definiteness agree with the paper
+
+  p   alpha_p   ratio rho_p   waiting time kappa_p
+   4  0.69666   2.29663       1.43542
+   8  0.62297   1.65230       1.60522
+  12  0.59101   1.44504       1.69202
+  16  0.57291   1.34143       1.74547
+  20  0.56117   1.27877       1.78200
+  24  0.55288   1.23655       1.80870
+  28  0.54670   1.20606       1.82915
+  40  0.53490   1.15008       1.86951
+  60  0.52493   1.10495       1.90502
+ 100  0.51621   1.06702       1.93719

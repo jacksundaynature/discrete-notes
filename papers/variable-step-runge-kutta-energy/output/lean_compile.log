@@ -1,0 +1,7 @@
+'RKSteps.energy_variable_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RKSteps.energy_wait_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RKSteps.energy_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RKSteps.J_diss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RKSteps.energy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RKSteps.energy_wait_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RKSteps.waiting_time' depends on axioms: [propext, Classical.choice, Quot.sound]
