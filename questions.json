@@ -1,5 +1,16 @@
 [
  {
+  "report": "AMR-2026-440",
+  "title": "Skirting all words of length q over q letters needs q + (1+o(1)) log₂ q words",
+  "status": "theorem",
+  "arxiv": [
+   "2602.01080"
+  ],
+  "result": "arXiv:2602.01080v1. Consider words of length q over q letters. How many words are needed so that every word differs in all positions from at least one of them? This number f(q,q) is the total domination number of the direct product of q complete graphs K_q, and the number of cubes of side 1−1/q that cover the q-dimensional torus. Adriaensen, Ihringer, Martin and Villagrán state f(q,q) ≤ 2q−1. The report shows f(q,q) = q + log₂ q + E(q) with −O(√(log q · log log q)) ≤ E(q) ≤ ½ log₂ log₂ q + O(1). The upper bound is not new: it follows from another proposition of the same paper and a theorem of Kleitman and Spencer and of Katona. The lower bound has a written proof, by a greedy choice and the sunflower lemma, and it also holds for the ordinary domination number. Exact values: f(5,5) = 8, f(q,q) = q+4 for 6 ≤ q ≤ 10 and f(q,q) = q+5 for 11 ≤ q ≤ 15.",
+  "page": "https://jacksundaynature.github.io/discrete/papers/skirting-words-q-plus-log-q/",
+  "source": "papers/skirting-words-q-plus-log-q/paper.md"
+ },
+ {
   "report": "AMR-2026-439",
   "title": "Exact lengths of forced journeys in temporal graphs",
   "status": "theorem",
